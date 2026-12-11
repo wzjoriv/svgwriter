@@ -456,6 +456,10 @@
             <span class="bp">cls</span> <span class="o">=</span> <span class="n">Layer</span>
         <span class="k">elif</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">Path</span> <span class="ow">and</span> <span class="s2">"inkscape:connector-type"</span> <span class="ow">in</span> <span class="n">attributes</span><span class="p">:</span>
             <span class="bp">cls</span> <span class="o">=</span> <span class="n">Connector</span>
+        <span class="k">elif</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">Path</span> <span class="ow">and</span> <span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sodipodi:type"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"star"</span><span class="p">,</span> <span class="s2">"arc"</span><span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">...library.paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Arc</span><span class="p">,</span> <span class="n">Star</span>
+
+            <span class="bp">cls</span> <span class="o">=</span> <span class="n">Star</span> <span class="k">if</span> <span class="n">attributes</span><span class="p">[</span><span class="s2">"sodipodi:type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"star"</span> <span class="k">else</span> <span class="n">Arc</span>
         <span class="n">element</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_attributes</span><span class="p">(</span><span class="n">attributes</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">components</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="p">):</span>
         <span class="n">components</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">element</span><span class="p">,</span> <span class="n">node</span><span class="p">))</span>
@@ -479,7 +483,9 @@
 <span class="sd">    other namespaces keep the prefix the source declared (``inkscape:label``),</span>
 <span class="sd">    and those declarations stay on the root, so writing the tree again uses the</span>
 <span class="sd">    same prefixes. Inkscape rotation centres (``inkscape:transform-center-x`` and</span>
-<span class="sd">    ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`.</span>
+<span class="sd">    ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`. Inkscape layers open</span>
+<span class="sd">    as :class:`~svgwriter.Layer`, connectors as :class:`~svgwriter.Connector`, and stars, polygons and</span>
+<span class="sd">    ellipses drawn with Inkscape's tools as :class:`~svgwriter.paths.Star` and :class:`~svgwriter.paths.Arc`.</span>
 <span class="sd">    Components saved by svgwriter come back as their classes when those are loaded (see the Components</span>
 <span class="sd">    objects guide); anything else opens as the plain SVG it draws, with a</span>
 <span class="sd">    :class:`~svgwriter.errors.ComponentWarning` saying why.</span>

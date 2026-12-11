@@ -345,13 +345,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_HEAD_SIZE</span><span class="p">,</span> <span class="n">DEFAULT_TEETH</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">spiral</span><span class="p">,</span> <span class="n">wave</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">arrow</span><span class="p">,</span> <span class="n">gear</span><span class="p">,</span> <span class="n">regular_polygon</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._symbols</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross</span><span class="p">,</span> <span class="n">heart</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._symbols</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross</span><span class="p">,</span> <span class="n">heart</span><span class="p">,</span> <span class="n">rounded_rect</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Arrow"</span><span class="p">,</span> <span class="s2">"Cross"</span><span class="p">,</span> <span class="s2">"Gear"</span><span class="p">,</span> <span class="s2">"Heart"</span><span class="p">,</span> <span class="s2">"RegularPolygon"</span><span class="p">,</span> <span class="s2">"Spiral"</span><span class="p">,</span> <span class="s2">"Wave"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Arrow"</span><span class="p">,</span> <span class="s2">"Cross"</span><span class="p">,</span> <span class="s2">"Gear"</span><span class="p">,</span> <span class="s2">"Heart"</span><span class="p">,</span> <span class="s2">"RegularPolygon"</span><span class="p">,</span> <span class="s2">"RoundedRect"</span><span class="p">,</span> <span class="s2">"Spiral"</span><span class="p">,</span> <span class="s2">"Wave"</span><span class="p">]</span>
 
 <span class="n">_PARAMS</span> <span class="o">=</span> <span class="s2">"_shape_params"</span>
 
@@ -385,7 +385,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_map_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Map the point parameters (centre or ends) by *matrix* and redraw; sizes stay as given."""</span>
         <span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">_PARAMS</span><span class="p">])</span>
-        <span class="k">for</span> <span class="n">x_name</span><span class="p">,</span> <span class="n">y_name</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"cx"</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"y1"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x2"</span><span class="p">,</span> <span class="s2">"y2"</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">x_name</span><span class="p">,</span> <span class="n">y_name</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"cx"</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"y1"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x2"</span><span class="p">,</span> <span class="s2">"y2"</span><span class="p">)):</span>
             <span class="k">if</span> <span class="n">x_name</span> <span class="ow">in</span> <span class="n">params</span><span class="p">:</span>
                 <span class="n">params</span><span class="p">[</span><span class="n">x_name</span><span class="p">],</span> <span class="n">params</span><span class="p">[</span><span class="n">y_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="n">x_name</span><span class="p">],</span> <span class="n">params</span><span class="p">[</span><span class="n">y_name</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_draw_from</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
@@ -665,6 +665,48 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_draw_from</span><span class="p">({</span><span class="s2">"cx"</span><span class="p">:</span> <span class="n">cx</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">:</span> <span class="n">cy</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="n">size</span><span class="p">})</span>
 
     <span class="fm">__init__</span><span class="o">.</span><span class="n">__signature__</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">_construct</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span></div>
+
+
+
+<div class="viewcode-block" id="RoundedRect">
+<a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.RoundedRect">[docs]</a>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"rounded_rect"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RoundedRect</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A rectangle with round corners that keeps its parameters; see :func:`rounded_rect`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x, y : float</span>
+<span class="sd">        Top-left corner.</span>
+<span class="sd">    width, height : float</span>
+<span class="sd">        Size.</span>
+<span class="sd">    radius : float or tuple of 4 floats, optional</span>
+<span class="sd">        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``; radii that do not</span>
+<span class="sd">        fit shrink together, as CSS ``border-radius`` does. Defaults to 0.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Presentation attributes.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; card = svg.paths.RoundedRect(0, 0, 80, 40, radius=8)</span>
+<span class="sd">    &gt;&gt;&gt; card.radius = (12, 12, 0, 0)</span>
+<span class="sd">    &gt;&gt;&gt; card.width = 100</span>
+<span class="sd">    &gt;&gt;&gt; card.bbox.width, card.radius</span>
+<span class="sd">    (100.0, (12, 12, 0, 0))</span>
+<span class="sd">    """</span>
+
+    <span class="n">_builder</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">rounded_rect</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"Left edge."</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"Top edge."</span><span class="p">)</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="s2">"Width."</span><span class="p">)</span>
+    <span class="n">height</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="s2">"Height."</span><span class="p">)</span>
+    <span class="n">radius</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="s2">"Corner radius, or four: top left, top right, bottom right, bottom left."</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                 <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_from</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="n">radius</span><span class="p">})</span></div>
 
 
 

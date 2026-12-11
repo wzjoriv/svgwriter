@@ -326,7 +326,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.paths._symbols</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Filled symbol presets: heart, callout and cross.</span>
+<span class="sd">Filled symbol presets: heart, callout, cross and rounded rectangles.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -350,7 +350,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">PointLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"callout"</span><span class="p">,</span> <span class="s2">"cross"</span><span class="p">,</span> <span class="s2">"heart"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"callout"</span><span class="p">,</span> <span class="s2">"corner_radii"</span><span class="p">,</span> <span class="s2">"cross"</span><span class="p">,</span> <span class="s2">"heart"</span><span class="p">,</span> <span class="s2">"rounded_rect"</span><span class="p">]</span>
 
 
 <span class="nd">@overload</span>
@@ -580,6 +580,111 @@
     <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">thickness</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span>
     <span class="n">outline</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="o">-</span><span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="p">,</span> <span class="o">-</span><span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">b</span><span class="p">)]</span>
     <span class="k">return</span> <span class="n">Polygon</span><span class="p">([(</span><span class="n">cx</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">+</span> <span class="n">dy</span><span class="p">)</span> <span class="k">for</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="ow">in</span> <span class="n">outline</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">corner_radii</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The four corner radii (top left, top right, bottom right, bottom left), shrunk together like CSS</span>
+<span class="sd">    ``border-radius`` when two on one side add up to more than that side.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    width, height : float</span>
+<span class="sd">        The rectangle's size.</span>
+<span class="sd">    radius : float or tuple of 4 floats</span>
+<span class="sd">        One radius for every corner, or one per corner.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of 4 floats</span>
+<span class="sd">        The radii that fit.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a radius is negative or there are not one or four of them.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths._symbols import corner_radii</span>
+<span class="sd">    &gt;&gt;&gt; corner_radii(100, 40, 30)</span>
+<span class="sd">    (20.0, 20.0, 20.0, 20.0)</span>
+<span class="sd">    &gt;&gt;&gt; corner_radii(100, 40, (10, 0, 5, 0))</span>
+<span class="sd">    (10.0, 0.0, 5.0, 0.0)</span>
+<span class="sd">    """</span>
+    <span class="n">radii</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">radius</span><span class="p">),)</span> <span class="o">*</span> <span class="mi">4</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>  <span class="c1"># noqa: PLR2004</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"give one radius or four (top left, top right, bottom right, bottom left), got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"corner radii must not be negative, got </span><span class="si">{</span><span class="n">radii</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">top_left</span><span class="p">,</span> <span class="n">top_right</span><span class="p">,</span> <span class="n">bottom_right</span><span class="p">,</span> <span class="n">bottom_left</span> <span class="o">=</span> <span class="n">radii</span>
+    <span class="n">sides</span> <span class="o">=</span> <span class="p">((</span><span class="n">width</span><span class="p">,</span> <span class="n">top_left</span> <span class="o">+</span> <span class="n">top_right</span><span class="p">),</span> <span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">bottom_left</span> <span class="o">+</span> <span class="n">bottom_right</span><span class="p">),</span>
+             <span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">top_left</span> <span class="o">+</span> <span class="n">bottom_left</span><span class="p">),</span> <span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">top_right</span> <span class="o">+</span> <span class="n">bottom_right</span><span class="p">))</span>
+    <span class="n">factor</span> <span class="o">=</span> <span class="nb">min</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">side</span> <span class="o">/</span> <span class="n">total</span> <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">total</span> <span class="ow">in</span> <span class="n">sides</span> <span class="k">if</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span> <span class="o">*</span> <span class="n">factor</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">radii</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="rounded_rect">
+<a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.rounded_rect">[docs]</a>
+<span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rounded_rect</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                 <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a rectangle with round corners, each corner its own radius if you like.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x, y : float</span>
+<span class="sd">        Top-left corner.</span>
+<span class="sd">    width, height : float</span>
+<span class="sd">        Size.</span>
+<span class="sd">    radius : float or tuple of 4 floats, optional</span>
+<span class="sd">        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``. Radii that do</span>
+<span class="sd">        not fit shrink together, as CSS ``border-radius`` does. Defaults to 0, square corners.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Path</span>
+<span class="sd">        The closed outline.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a radius is negative or there are not one or four of them.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    RoundedRect : The same shape, keeping its parameters.</span>
+<span class="sd">    callout : A rounded box with a tail.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; card = svg.paths.rounded_rect(0, 0, 80, 40, radius=8)</span>
+<span class="sd">    &gt;&gt;&gt; card.bbox</span>
+<span class="sd">    BBox(x=0.0, y=0.0, width=80.0, height=40.0)</span>
+<span class="sd">    &gt;&gt;&gt; tab = svg.paths.rounded_rect(0, 0, 80, 40, radius=(8, 8, 0, 0))</span>
+<span class="sd">    &gt;&gt;&gt; pill = svg.paths.rounded_rect(0, 0, 80, 40, radius=100)</span>
+<span class="sd">    &gt;&gt;&gt; round(pill.bbox.height, 6)</span>
+<span class="sd">    40.0</span>
+<span class="sd">    """</span>
+    <span class="n">top_left</span><span class="p">,</span> <span class="n">top_right</span><span class="p">,</span> <span class="n">bottom_right</span><span class="p">,</span> <span class="n">bottom_left</span> <span class="o">=</span> <span class="n">corner_radii</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="n">right</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">width</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">height</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">at</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">top_left</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">builder</span> <span class="o">=</span> <span class="n">PathBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="o">*</span><span class="n">at</span><span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">line_x</span><span class="p">,</span> <span class="n">line_y</span><span class="p">),</span> <span class="n">r</span><span class="p">,</span> <span class="p">(</span><span class="n">end_x</span><span class="p">,</span> <span class="n">end_y</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">((</span><span class="n">right</span> <span class="o">-</span> <span class="n">top_right</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">top_right</span><span class="p">,</span> <span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">top_right</span><span class="p">)),</span>
+            <span class="p">((</span><span class="n">right</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="n">bottom_right</span><span class="p">),</span> <span class="n">bottom_right</span><span class="p">,</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">bottom_right</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)),</span>
+            <span class="p">((</span><span class="n">x</span> <span class="o">+</span> <span class="n">bottom_left</span><span class="p">,</span> <span class="n">bottom</span><span class="p">),</span> <span class="n">bottom_left</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="n">bottom_left</span><span class="p">)),</span>
+            <span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">top_left</span><span class="p">),</span> <span class="n">top_left</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">top_left</span><span class="p">,</span> <span class="n">y</span><span class="p">))):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">line_x</span><span class="p">,</span> <span class="n">line_y</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">at</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">line_to</span><span class="p">(</span><span class="n">line_x</span><span class="p">,</span> <span class="n">line_y</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">builder</span><span class="o">.</span><span class="n">arc_to</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">end_x</span><span class="p">,</span> <span class="n">end_y</span><span class="p">)</span>
+        <span class="n">at</span> <span class="o">=</span> <span class="p">(</span><span class="n">end_x</span><span class="p">,</span> <span class="n">end_y</span><span class="p">)</span>
+    <span class="n">builder</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">builder</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 </pre></div>
         </article>

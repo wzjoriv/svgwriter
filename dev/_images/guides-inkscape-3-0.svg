@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="200mm" height="100mm" viewBox="0 0 200 100">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="200mm" height="100mm" viewBox="0 0 200 100">
   <sodipodi:namedview inkscape:document-units="mm">
     <sodipodi:guide position="20,100" orientation="1,0" inkscape:label="margin"/>
   </sodipodi:namedview>
   <g inkscape:groupmode="layer" inkscape:label="Shapes" sodipodi:insensitive="true">
-    <path id="s675722_star" d="M150 30 L155 41.3397 L167.3205 40 L160 50 L167.3205 60 L155 58.6603 L150 70 L145 58.6603 L132.6795 60 L140 50 L132.6795 40 L145 41.3397 Z" inkscape:label="Logo" sodipodi:type="star" sodipodi:sides="6" sodipodi:cx="150" sodipodi:cy="50" sodipodi:r1="20" sodipodi:r2="10" sodipodi:arg1="-1.5707963" sodipodi:arg2="-1.047197555" inkscape:flatsided="false" inkscape:rounded="0" fill="gold" stroke="darkorange" stroke-width="2" transform="rotate(15 150 48.1)" svgwriter:component="star" svgwriter:params="{&quot;cx&quot;:150.0,&quot;cy&quot;:50.0,&quot;outer&quot;:20.0,&quot;inner&quot;:10.0,&quot;sides&quot;:6,&quot;angle&quot;:-89.999998,&quot;twist&quot;:-2e-06,&quot;flatsided&quot;:false,&quot;rounded&quot;:0.0}" svgwriter:hash="1532b7d4511e3e7a"/>
-    <rect id="s675722_box" x="90" y="20" width="20" height="10" fill="teal"/>
+    <path id="s03199a_star" d="M150 30 L155 41.3397 L167.3205 40 L160 50 L167.3205 60 L155 58.6603 L150 70 L145 58.6603 L132.6795 60 L140 50 L132.6795 40 L145 41.3397 Z" inkscape:label="Logo" sodipodi:type="star" sodipodi:sides="6" sodipodi:cx="150" sodipodi:cy="50" sodipodi:r1="20" sodipodi:r2="10" sodipodi:arg1="-1.5707963" sodipodi:arg2="-1.047197555" inkscape:flatsided="false" inkscape:rounded="0" fill="gold" stroke="darkorange" stroke-width="2" transform="rotate(15 150 48.1)"/>
+    <rect id="s03199a_box" x="90" y="20" width="20" height="10" fill="teal"/>
   </g>
 </svg>

@@ -445,7 +445,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    Arc : The same for ellipses and arcs.</span>
 <span class="sd">    star : Plain stars, with rounded tips and arrays.</span>
-<span class="sd">    parametric : The ``Star`` or ``Arc`` behind a path read from an Inkscape file.</span>
+<span class="sd">    parametric : The ``Star`` or ``Arc`` behind a path built with Inkscape's parameters.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -465,6 +465,7 @@
 <span class="sd">    """</span>
 
     <span class="n">shape_type</span> <span class="o">=</span> <span class="s2">"star"</span>
+    <span class="n">_opens_from_attributes</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="nd">@overload</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -702,6 +703,7 @@
 <span class="sd">    """</span>
 
     <span class="n">shape_type</span> <span class="o">=</span> <span class="s2">"arc"</span>
+    <span class="n">_opens_from_attributes</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="nd">@overload</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -860,8 +862,9 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">parametric</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Star</span> <span class="o">|</span> <span class="n">Arc</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The element as a :class:`Star` or :class:`Arc` when it is a parametric path, else None.</span>
 
-<span class="sd">    A path read from an Inkscape file keeps Inkscape's star or arc parameters; this turns that same</span>
-<span class="sd">    path into a ``Star`` or ``Arc`` (in place), so assigning a parameter redraws it.</span>
+<span class="sd">    Opening a file already reads Inkscape's stars and arcs as these classes; this turns a path that carries</span>
+<span class="sd">    the parameters but was built or read some other way into a ``Star`` or ``Arc`` (in place), so assigning</span>
+<span class="sd">    a parameter redraws it.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -880,10 +883,9 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; path = svg.parse('&lt;path xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi='</span>
-<span class="sd">    ...                  '"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" sodipodi:type="star" '</span>
-<span class="sd">    ...                  'sodipodi:sides="5" sodipodi:cx="0" sodipodi:cy="0" sodipodi:r1="4" sodipodi:r2="2" '</span>
-<span class="sd">    ...                  'sodipodi:arg1="0" sodipodi:arg2="0.6" d="M4 0"/&gt;')</span>
+<span class="sd">    &gt;&gt;&gt; path = svg.Path("M4 0", attrs={"sodipodi:type": "star", "sodipodi:sides": 5, "sodipodi:cx": 0,</span>
+<span class="sd">    ...                                "sodipodi:cy": 0, "sodipodi:r1": 4, "sodipodi:r2": 2,</span>
+<span class="sd">    ...                                "sodipodi:arg1": 0, "sodipodi:arg2": 0.6})</span>
 <span class="sd">    &gt;&gt;&gt; star = svg.paths.parametric(path)</span>
 <span class="sd">    &gt;&gt;&gt; star is path, type(star).__name__, star.sides</span>
 <span class="sd">    (True, 'Star', 5)</span>

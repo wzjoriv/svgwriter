@@ -697,7 +697,9 @@ classes, so the result can be edited and written back out. Attributes in
 other namespaces keep the prefix the source declared (<code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>),
 and those declarations stay on the root, so writing the tree again uses the
 same prefixes. Inkscape rotation centres (<code class="docutils literal notranslate"><span class="pre">inkscape:transform-center-x</span></code> and
-<code class="docutils literal notranslate"><span class="pre">-y</span></code>) become the element’s <a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.
+<code class="docutils literal notranslate"><span class="pre">-y</span></code>) become the element’s <a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>. Inkscape layers open
+as <code class="xref py py-class docutils literal notranslate"><span class="pre">Layer</span></code>, connectors as <code class="xref py py-class docutils literal notranslate"><span class="pre">Connector</span></code>, and stars, polygons and
+ellipses drawn with Inkscape’s tools as <code class="xref py py-class docutils literal notranslate"><span class="pre">Star</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">Arc</span></code>.
 Components saved by svgwriter come back as their classes when those are loaded (see the Components
 objects guide); anything else opens as the plain SVG it draws, with a
 <a class="reference internal" href="errors.html#svgwriter.errors.ComponentWarning" title="svgwriter.errors.ComponentWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a> saying why.</p>

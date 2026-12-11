@@ -416,13 +416,13 @@ up; svgwriter converts both ways.</p>
 <h2>Stars, polygons and arcs<a class="headerlink" href="#stars-polygons-and-arcs" title="Link to this heading">¶</a></h2>
 <p>Inkscape draws stars, polygons, ellipses and pie slices as paths with their parameters alongside
 (<code class="docutils literal notranslate"><span class="pre">sodipodi:type=&quot;star&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;arc&quot;</span></code>). These are svgwriter’s own
-<a class="reference internal" href="../reference/paths.html#shapes-that-keep-their-parameters"><span class="std std-ref">shapes that keep their parameters</span></a>: read from a
-file they are plain paths, <code class="docutils literal notranslate"><span class="pre">svg.paths.parametric(path)</span></code> turns one into a <code class="docutils literal notranslate"><span class="pre">svg.paths.Star</span></code> or
-<code class="docutils literal notranslate"><span class="pre">svg.paths.Arc</span></code> in place, and the parameters are saved back so they stay editable with Inkscape’s tools.</p>
+<a class="reference internal" href="../reference/paths.html#shapes-that-keep-their-parameters"><span class="std std-ref">shapes that keep their parameters</span></a>: opening a
+file reads them as <code class="docutils literal notranslate"><span class="pre">svg.paths.Star</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.paths.Arc</span></code>, the way layers open as <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> and connectors as
+<code class="docutils literal notranslate"><span class="pre">svg.Connector</span></code>, and the parameters are saved back so they stay editable with Inkscape’s tools.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
-<span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">parametric</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"Logo"</span><span class="p">])</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="p">[</span><span class="s2">"Logo"</span><span class="p">]</span>                      <span class="c1"># a svg.paths.Star</span>
 <span class="n">star</span><span class="o">.</span><span class="n">sides</span> <span class="o">=</span> <span class="mi">6</span>                          <span class="c1"># redrawn, still an Inkscape star</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
 </pre></div>
@@ -430,6 +430,7 @@ file they are plain paths, <code class="docutils literal notranslate"><span clas
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-inkscape-3-0.svg" />
 </figure>
+<p>A path that carries the parameters but was built some other way (<code class="docutils literal notranslate"><span class="pre">svg.Path(...,</span> <span class="pre">attrs={&quot;sodipodi:type&quot;:</span> <span class="pre">&quot;star&quot;,</span> <span class="pre">...})</span></code>, or parsed by another tool) becomes one with <code class="docutils literal notranslate"><span class="pre">svg.paths.parametric(path)</span></code>.</p>
 </section>
 <section id="export-hints">
 <h2>Export hints<a class="headerlink" href="#export-hints" title="Link to this heading">¶</a></h2>

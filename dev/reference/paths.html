@@ -370,36 +370,43 @@ operations like any other element.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">cross(cx,</span> <span class="pre">cy,</span> <span class="pre">size,</span> <span class="pre">*,</span> <span class="pre">thickness=None)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Polygon</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">callout</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rounded_rect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rounded_rect(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">*,</span> <span class="pre">radius=0)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Path</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">callout</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">callout(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">*,</span> <span class="pre">tail,</span> <span class="pre">shape=&quot;speech&quot;,</span> <span class="pre">corner_radius=8)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Path</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arrow</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arrow</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">arrow(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2,</span> <span class="pre">head=10)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Path</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">grid</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grid</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">grid(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">*,</span> <span class="pre">rows,</span> <span class="pre">cols)</span></code> or <code class="docutils literal notranslate"><span class="pre">*,</span> <span class="pre">spacing</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Path</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spiral</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spiral</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">spiral(cx,</span> <span class="pre">cy,</span> <span class="pre">*,</span> <span class="pre">turns,</span> <span class="pre">start_radius,</span> <span class="pre">end_radius)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Path</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wave</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wave</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">wave(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">*,</span> <span class="pre">amplitude,</span> <span class="pre">wavelength,</span> <span class="pre">kind=&quot;sine&quot;)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Path</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">doc.paths</span></code> reaches the same shapes and adds the result where the document is building: <code class="docutils literal notranslate"><span class="pre">doc.paths.heart(...)</span></code>
+is <code class="docutils literal notranslate"><span class="pre">doc.add(svg.paths.heart(...))</span></code>, and every group has it too (<code class="docutils literal notranslate"><span class="pre">group.paths.star(...)</span></code>). Shape classes
+and shapes you register appear there as well, and editors see each shape’s arguments and result.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">paths</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-<span class="n">doc</span> <span class="o">+=</span> <span class="n">paths</span><span class="o">.</span><span class="n">callout</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">tail</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
-<span class="n">doc</span> <span class="o">+=</span> <span class="n">paths</span><span class="o">.</span><span class="n">heart</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">)</span>
-<span class="n">doc</span> <span class="o">+=</span> <span class="n">paths</span><span class="o">.</span><span class="n">wave</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">callout</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">tail</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">heart</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">wave</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
 <span class="n">badge</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">cutout</span> <span class="o">=</span> <span class="n">badge</span> <span class="o">-</span> <span class="n">paths</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
 </pre></div>
@@ -410,6 +417,19 @@ operations like any other element.</p>
 <img alt="What the code above draws" src="../_images/reference-paths-0-2.svg" />
 </figcaption>
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">rounded_rect</span></code> takes one <code class="docutils literal notranslate"><span class="pre">radius</span></code> for every corner or four, <code class="docutils literal notranslate"><span class="pre">(top_left,</span> <span class="pre">top_right,</span> <span class="pre">bottom_right,</span> <span class="pre">bottom_left)</span></code>; radii that do not fit shrink together, as CSS <code class="docutils literal notranslate"><span class="pre">border-radius</span></code> does, so a large radius gives a
+pill.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">tab</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
+<span class="n">pill</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/reference-paths-1-0.svg" />
+</figure>
 <p>Presets carry a <a class="reference internal" href="../guides/themes.html"><span class="std std-doc">theme role</span></a>, so they follow the document theme: registered shapes
 are <code class="docutils literal notranslate"><span class="pre">shape</span></code> (filled with the palette’s primary color), <code class="docutils literal notranslate"><span class="pre">callout</span></code> is <code class="docutils literal notranslate"><span class="pre">box</span></code>, <code class="docutils literal notranslate"><span class="pre">arrow</span></code> is <code class="docutils literal notranslate"><span class="pre">arrow.line</span></code>, <code class="docutils literal notranslate"><span class="pre">grid</span></code>
 is <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">spiral</span></code> and <code class="docutils literal notranslate"><span class="pre">wave</span></code> are <code class="docutils literal notranslate"><span class="pre">line</span></code>; <code class="docutils literal notranslate"><span class="pre">outline</span></code>, <code class="docutils literal notranslate"><span class="pre">dashed_line</span></code> and <code class="docutils literal notranslate"><span class="pre">dot</span></code>
@@ -419,7 +439,7 @@ are <code class="docutils literal notranslate"><span class="pre">outline</span><
 <section id="shapes-that-keep-their-parameters">
 <h2>Shapes that keep their parameters<a class="headerlink" href="#shapes-that-keep-their-parameters" title="Link to this heading">¶</a></h2>
 <p>The lowercase functions draw plain shapes. The classes <code class="docutils literal notranslate"><span class="pre">paths.Star</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Arc</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.RegularPolygon</span></code>,
-<code class="docutils literal notranslate"><span class="pre">paths.Gear</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Heart</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Spiral</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Wave</span></code> and <code class="docutils literal notranslate"><span class="pre">paths.Cross</span></code>
+<code class="docutils literal notranslate"><span class="pre">paths.Gear</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Heart</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Spiral</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Wave</span></code>, <code class="docutils literal notranslate"><span class="pre">paths.Cross</span></code> and <code class="docutils literal notranslate"><span class="pre">paths.RoundedRect</span></code>
 take the same arguments and keep them: assigning one (<code class="docutils literal notranslate"><span class="pre">gear.teeth</span> <span class="pre">=</span> <span class="pre">8</span></code>) redraws the shape, and they are
 <a class="reference internal" href="../guides/components.html"><span class="std std-doc">components</span></a>, so a saved file opens as the class again. Each is an ordinary
 path or polygon, so every export format draws it. <code class="docutils literal notranslate"><span class="pre">paths.star(...,</span> <span class="pre">parametric=True)</span></code> and
@@ -428,24 +448,25 @@ path or polygon, so every export format draws it. <code class="docutils literal 
 <span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">paths</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-<span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">sides</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">))</span>
-<span class="n">hexagon</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">parametric</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">))</span>
-<span class="n">wheel</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">Gear</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">teeth</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"slategray"</span><span class="p">))</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">sides</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="n">hexagon</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">parametric</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+<span class="n">wheel</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Gear</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">teeth</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"slategray"</span><span class="p">)</span>
 
 <span class="n">star</span><span class="o">.</span><span class="n">sides</span> <span class="o">=</span> <span class="mi">7</span>                          <span class="c1"># 7 tips, redrawn</span>
 <span class="n">star</span><span class="o">.</span><span class="n">rounded</span> <span class="o">=</span> <span class="mf">0.2</span>                      <span class="c1"># smooth corners</span>
 <span class="n">wheel</span><span class="o">.</span><span class="n">teeth</span> <span class="o">=</span> <span class="mi">10</span>
-<span class="n">pie</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">Arc</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">270</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">))</span>
+<span class="n">pie</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arc</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">270</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
 <span class="n">pie</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="s2">"chord"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">sides</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">angle</span><span class="p">),</span> <span class="n">hexagon</span><span class="o">.</span><span class="n">flatsided</span><span class="p">,</span> <span class="n">wheel</span><span class="o">.</span><span class="n">to_params</span><span class="p">())</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/reference-paths-1-0.svg" />
+<img alt="What the code above draws" src="../_images/reference-paths-2-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">Star</span></code> and <code class="docutils literal notranslate"><span class="pre">Arc</span></code> store their parameters under Inkscape’s names too, so they stay editable with Inkscape’s
-star and ellipse tools. A star or arc drawn in Inkscape is read as a plain path; <code class="docutils literal notranslate"><span class="pre">paths.parametric(path)</span></code>
-turns it into a <code class="docutils literal notranslate"><span class="pre">Star</span></code> or <code class="docutils literal notranslate"><span class="pre">Arc</span></code> in place (None for any other element).</p>
+star and ellipse tools. Opening a file reads a star or arc drawn in Inkscape as a <code class="docutils literal notranslate"><span class="pre">Star</span></code> or <code class="docutils literal notranslate"><span class="pre">Arc</span></code>;
+<code class="docutils literal notranslate"><span class="pre">paths.parametric(path)</span></code> does the same in place for a path built or read some other way (None for any other
+element).</p>
 <p><code class="docutils literal notranslate"><span class="pre">corner_radius</span></code> does not combine with <code class="docutils literal notranslate"><span class="pre">parametric=True</span></code>; set <code class="docutils literal notranslate"><span class="pre">rounded</span></code> instead (see also
 <a class="reference internal" href="../guides/inkscape.html"><span class="std std-doc">Inkscape files</span></a>).</p>
 </section>
@@ -901,6 +922,73 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.library.paths.RoundedRect">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RoundedRect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/paths/_classes.html#RoundedRect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.paths.RoundedRect" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_Parametric</span></code>, <a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes._path.Path"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a></p>
+<p>A rectangle with round corners that keeps its parameters; see <a class="reference internal" href="#svgwriter.library.paths.rounded_rect" title="svgwriter.library.paths.rounded_rect"><code class="xref py py-func docutils literal notranslate"><span class="pre">rounded_rect()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Top-left corner.</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Top-left corner.</p></li>
+<li><p><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Size.</p></li>
+<li><p><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Size.</p></li>
+<li><p><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><em>4 floats</em><em>, </em><em>optional</em>) – One radius for every corner, or <code class="docutils literal notranslate"><span class="pre">(top_left,</span> <span class="pre">top_right,</span> <span class="pre">bottom_right,</span> <span class="pre">bottom_left)</span></code>; radii that do not
+fit shrink together, as CSS <code class="docutils literal notranslate"><span class="pre">border-radius</span></code> does. Defaults to 0.</p></li>
+<li><p><strong>**kwargs</strong> – Presentation attributes.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">RoundedRect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">radius</span>
+<span class="go">(100.0, (12, 12, 0, 0))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-paths-7-0-0.svg" />
+</figure>
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.paths.RoundedRect.x">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><a class="headerlink" href="#svgwriter.library.paths.RoundedRect.x" title="Link to this definition">¶</a></dt>
+<dd><p>Left edge.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.paths.RoundedRect.y">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><a class="headerlink" href="#svgwriter.library.paths.RoundedRect.y" title="Link to this definition">¶</a></dt>
+<dd><p>Top edge.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.paths.RoundedRect.width">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><a class="headerlink" href="#svgwriter.library.paths.RoundedRect.width" title="Link to this definition">¶</a></dt>
+<dd><p>Width.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.paths.RoundedRect.height">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><a class="headerlink" href="#svgwriter.library.paths.RoundedRect.height" title="Link to this definition">¶</a></dt>
+<dd><p>Height.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.paths.RoundedRect.radius">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><a class="headerlink" href="#svgwriter.library.paths.RoundedRect.radius" title="Link to this definition">¶</a></dt>
+<dd><p>top left, top right, bottom right, bottom left.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Corner radius, or four</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Spiral">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Spiral</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">turns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/paths/_classes.html#Spiral"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.paths.Spiral" title="Link to this definition">¶</a></dt>
 <dt class="sig sig-object py">
@@ -929,7 +1017,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-7-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-8-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Spiral.cx">
@@ -999,7 +1087,7 @@ Inkscape, and a saved file opens as a <code class="docutils literal notranslate"
 </dd>
 <dt><a class="reference internal" href="#svgwriter.library.paths.star" title="svgwriter.library.paths.star"><code class="xref py py-obj docutils literal notranslate"><span class="pre">star</span></code></a></dt><dd><p>Plain stars, with rounded tips and arrays.</p>
 </dd>
-<dt><a class="reference internal" href="#svgwriter.library.paths.parametric" title="svgwriter.library.paths.parametric"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parametric</span></code></a></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">Star</span></code> or <code class="docutils literal notranslate"><span class="pre">Arc</span></code> behind a path read from an Inkscape file.</p>
+<dt><a class="reference internal" href="#svgwriter.library.paths.parametric" title="svgwriter.library.paths.parametric"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parametric</span></code></a></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">Star</span></code> or <code class="docutils literal notranslate"><span class="pre">Arc</span></code> behind a path built with Inkscape’s parameters.</p>
 </dd>
 </dl>
 </div>
@@ -1018,7 +1106,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-8-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-9-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Star.shape_type">
@@ -1056,7 +1144,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-10-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-11-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1131,7 +1219,7 @@ Inkscape applies it again when it opens the file.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-12-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.paths.Wave.x">
@@ -1266,7 +1354,7 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-13-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-14-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1355,7 +1443,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-16-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1401,7 +1489,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-16-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-16-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-17-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-17-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1659,8 +1747,9 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 <dt class="sig sig-object py" id="svgwriter.library.paths.parametric">
 <span class="sig-name descname"><span class="pre">parametric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.library.paths.Star" title="svgwriter.library.paths._parametric.Star"><span class="pre">Star</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.library.paths.Arc" title="svgwriter.library.paths._parametric.Arc"><span class="pre">Arc</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/paths/_parametric.html#parametric"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.paths.parametric" title="Link to this definition">¶</a></dt>
 <dd><p>The element as a <a class="reference internal" href="#svgwriter.library.paths.Star" title="svgwriter.library.paths.Star"><code class="xref py py-class docutils literal notranslate"><span class="pre">Star</span></code></a> or <a class="reference internal" href="#svgwriter.library.paths.Arc" title="svgwriter.library.paths.Arc"><code class="xref py py-class docutils literal notranslate"><span class="pre">Arc</span></code></a> when it is a parametric path, else None.</p>
-<p>A path read from an Inkscape file keeps Inkscape’s star or arc parameters; this turns that same
-path into a <code class="docutils literal notranslate"><span class="pre">Star</span></code> or <code class="docutils literal notranslate"><span class="pre">Arc</span></code> (in place), so assigning a parameter redraws it.</p>
+<p>Opening a file already reads Inkscape’s stars and arcs as these classes; this turns a path that carries
+the parameters but was built or read some other way into a <code class="docutils literal notranslate"><span class="pre">Star</span></code> or <code class="docutils literal notranslate"><span class="pre">Arc</span></code> (in place), so assigning
+a parameter redraws it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – Any element, such as a path read from an Inkscape file.</p>
@@ -1675,10 +1764,9 @@ path into a <code class="docutils literal notranslate"><span class="pre">Star</s
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">'&lt;path xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi='</span>
-<span class="gp">... </span>                 <span class="s1">'"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" sodipodi:type="star" '</span>
-<span class="gp">... </span>                 <span class="s1">'sodipodi:sides="5" sodipodi:cx="0" sodipodi:cy="0" sodipodi:r1="4" sodipodi:r2="2" '</span>
-<span class="gp">... </span>                 <span class="s1">'sodipodi:arg1="0" sodipodi:arg2="0.6" d="M4 0"/&gt;'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">"M4 0"</span><span class="p">,</span> <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"sodipodi:type"</span><span class="p">:</span> <span class="s2">"star"</span><span class="p">,</span> <span class="s2">"sodipodi:sides"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"sodipodi:cx"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="gp">... </span>                               <span class="s2">"sodipodi:cy"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"sodipodi:r1"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"sodipodi:r2"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+<span class="gp">... </span>                               <span class="s2">"sodipodi:arg1"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"sodipodi:arg2"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">parametric</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">star</span> <span class="ow">is</span> <span class="n">path</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">star</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">star</span><span class="o">.</span><span class="n">sides</span>
 <span class="go">(True, 'Star', 5)</span>
@@ -1750,6 +1838,60 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 <span class="go">5.0</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.library.paths.rounded_rect">
+<span class="sig-name descname"><span class="pre">rounded_rect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes._path.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/paths/_symbols.html#rounded_rect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.paths.rounded_rect" title="Link to this definition">¶</a></dt>
+<dd><p>Build a rectangle with round corners, each corner its own radius if you like.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Top-left corner.</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Top-left corner.</p></li>
+<li><p><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Size.</p></li>
+<li><p><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Size.</p></li>
+<li><p><strong>radius</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><em>4 floats</em><em>, </em><em>optional</em>) – One radius for every corner, or <code class="docutils literal notranslate"><span class="pre">(top_left,</span> <span class="pre">top_right,</span> <span class="pre">bottom_right,</span> <span class="pre">bottom_left)</span></code>. Radii that do
+not fit shrink together, as CSS <code class="docutils literal notranslate"><span class="pre">border-radius</span></code> does. Defaults to 0, square corners.</p></li>
+<li><p><strong>**kwargs</strong> – Presentation attributes forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Path</em> – The closed outline.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a radius is negative or there are not one or four of them.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.library.paths.RoundedRect" title="svgwriter.library.paths.RoundedRect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RoundedRect</span></code></a></dt><dd><p>The same shape, keeping its parameters.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.library.paths.callout" title="svgwriter.library.paths.callout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">callout</span></code></a></dt><dd><p>A rounded box with a tail.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox(x=0.0, y=0.0, width=80.0, height=40.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tab</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">pill</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="go">40.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-paths-27-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-27-0-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/api-reference-paths-27-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-27-0-1.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/api-reference-paths-27-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-27-0-2.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -1891,7 +2033,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-30-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2025,7 +2167,7 @@ on its own works too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-31-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-33-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2068,8 +2210,8 @@ write files.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-30-1-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-paths-30-1-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-32-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-32-1-1.svg" />
 </figcaption>
 </figure>
 <dl class="py function">
@@ -2121,7 +2263,7 @@ False keeps y as it is (image or screen coordinates).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-paths-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-paths-35-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2153,7 +2295,7 @@ its label as the <code class="docutils literal notranslate"><span class="pre">na
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-34-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-34-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-36-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -2223,7 +2365,7 @@ skipped.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-paths-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-36-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-paths-38-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-paths-38-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -2381,6 +2523,14 @@ skipped.</p>
 <li><a class="reference internal" href="#svgwriter.library.paths.RegularPolygon.corner_radius"><code class="docutils literal notranslate"><span class="pre">RegularPolygon.corner_radius</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#svgwriter.library.paths.RoundedRect"><code class="docutils literal notranslate"><span class="pre">RoundedRect</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.paths.RoundedRect.x"><code class="docutils literal notranslate"><span class="pre">RoundedRect.x</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.paths.RoundedRect.y"><code class="docutils literal notranslate"><span class="pre">RoundedRect.y</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.paths.RoundedRect.width"><code class="docutils literal notranslate"><span class="pre">RoundedRect.width</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.paths.RoundedRect.height"><code class="docutils literal notranslate"><span class="pre">RoundedRect.height</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.paths.RoundedRect.radius"><code class="docutils literal notranslate"><span class="pre">RoundedRect.radius</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#svgwriter.library.paths.Spiral"><code class="docutils literal notranslate"><span class="pre">Spiral</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.library.paths.Spiral.cx"><code class="docutils literal notranslate"><span class="pre">Spiral.cx</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.paths.Spiral.cy"><code class="docutils literal notranslate"><span class="pre">Spiral.cy</span></code></a></li>
@@ -2425,6 +2575,7 @@ skipped.</p>
 <li><a class="reference internal" href="#svgwriter.library.paths.outline"><code class="docutils literal notranslate"><span class="pre">outline()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.paths.parametric"><code class="docutils literal notranslate"><span class="pre">parametric()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.paths.regular_polygon"><code class="docutils literal notranslate"><span class="pre">regular_polygon()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.paths.rounded_rect"><code class="docutils literal notranslate"><span class="pre">rounded_rect()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.paths.spiral"><code class="docutils literal notranslate"><span class="pre">spiral()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.paths.star"><code class="docutils literal notranslate"><span class="pre">star()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.paths.swatches"><code class="docutils literal notranslate"><span class="pre">swatches()</span></code></a></li>

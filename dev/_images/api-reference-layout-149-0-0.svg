@@ -1,6 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="133.3333" viewBox="-2 -2 12 8" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="190.3537" height="200" viewBox="-2.5 -2.5 37 38.875" version="1.1">
+  <style type="text/css">.s9e4fe4_filtered-1{filter:url(#s9e4fe4_filter1)}</style>
+  <style id="s9e4fe4_svgwriter-theme" type="text/css">.s9e4fe4_role-raised { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.s9e4fe4_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <filter id="s9e4fe4_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s9e4fe4_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
+      <feOffset id="s9e4fe4_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
+      <feColorMatrix id="s9e4fe4_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="s9e4fe4_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s9e4fe4_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s9e4fe4_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="s9e4fe4_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
+      <feOffset id="s9e4fe4_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
+      <feFlood id="s9e4fe4_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="s9e4fe4_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="s9e4fe4_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
   <g>
-    <circle cx="0" cy="0" r="2" transform="translate(6 2)"/>
-    <rect x="0" y="0" width="4" height="4"/>
+    <rect x="0" y="0" width="32" height="33.875" rx="8" class="s9e4fe4_role-raised s9e4fe4_filtered-1" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px"/>
+    <text transform="translate(8 22.4844)">Hi</text>
   </g>
 </svg>
