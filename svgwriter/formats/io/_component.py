@@ -55,7 +55,7 @@ from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
 from ..._internal._parts import PARTS, apply_edits, saved_edits
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
-from ...model.color import Color
+from ...model.color import NAMED_COLORS, Color, parse_color
 from ...model.elements.core import Element
 from ...model.units import Length
 from ._constants import COMPONENT_SAVED
@@ -324,7 +324,7 @@ class _Encoder:
                 found["state"] = state
             return found
         if isinstance(value, Color):
-            if value.icc is not None:
+            if value._icc is not None:
                 raise _Unsupported("ICC colours aren't data")
             return {"$color": [float(value.r), float(value.g), float(value.b), float(value.a)], "name": value.name}
         if isinstance(value, Length):
@@ -392,7 +392,10 @@ class _Decoder:
         if tag == "$color" and isinstance(body, list) and len(body) == 4:
             name = value.get("name")
             red, green, blue, alpha = (float(channel) for channel in body)
-            return Color(red, green, blue, alpha, name=name if isinstance(name, str) else None)
+            color = Color(red, green, blue, alpha)
+            if isinstance(name, str) and name.lower() in NAMED_COLORS and parse_color(name) == color.opaque:
+                return parse_color(name).with_alpha(alpha)
+            return color
         if tag == "$length" and isinstance(body, list) and len(body) == 2:
             from ...model.units import length
 

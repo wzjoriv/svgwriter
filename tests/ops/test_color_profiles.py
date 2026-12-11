@@ -79,7 +79,7 @@ def test_wrong_component_count_uses_fallback() -> None:
 
 
 def test_color_with_icc_integrates() -> None:
-    color = svg.Color.parse("black").with_icc("icc-color(adobe, 0.157, 0.588, 0.235)")
+    color = svg.Color.parse("black icc-color(adobe, 0.157, 0.588, 0.235)")
     pixel = icc_page(color).rasterize()[2, 2, :3]
     assert np.allclose(pixel, expected(adobe(), SWATCH), atol=0.02)
 

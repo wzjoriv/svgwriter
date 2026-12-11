@@ -9,10 +9,10 @@ TEAL = svg.Color.parse("#0f766e")
 
 @pytest.mark.parametrize("method", ["tint", "shade"])
 def test_tint_and_shade_keep_the_oklab_hue(method):
-    _, _, hue = TEAL.coords("oklch")
+    _, _, hue = TEAL.to("oklch").channels
     for amount in (0.2, 0.5, 0.8):
-        result = svg.Color.from_space("oklab", getattr(TEAL, method)(amount).coords("oklab"))
-        assert result.coords("oklch")[2] == pytest.approx(hue, abs=1.5)
+        result = svg.Color(getattr(TEAL, method)(amount).to("oklab").channels, space="oklab")
+        assert result.to("oklch").channels[2] == pytest.approx(hue, abs=1.5)
 
 
 def test_tint_and_shade_reach_white_and_black_and_keep_alpha():
@@ -23,7 +23,7 @@ def test_tint_and_shade_reach_white_and_black_and_keep_alpha():
 
 
 def test_tint_steps_are_even_in_oklab_lightness():
-    lightness = [TEAL.tint(step / 4).coords("oklab")[0] for step in range(5)]
+    lightness = [TEAL.tint(step / 4).to("oklab").channels[0] for step in range(5)]
     gaps = [b - a for a, b in zip(lightness, lightness[1:], strict=False)]
     assert gaps == pytest.approx([gaps[0]] * 4, rel=0.05)
 

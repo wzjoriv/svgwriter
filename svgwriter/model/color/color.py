@@ -4,8 +4,6 @@ RGBA colors with channels in ``0..1`` and the SVG/CSS color syntaxes.
 
 from __future__ import annotations
 
-from collections.abc import Iterator
-from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
@@ -15,8 +13,8 @@ from ..._internal._drawable import Drawable, color_swatch
 from ..._internal._typing import N
 from ._adjust import ColorAdjustments
 from ._blending import ColorBlending
-from ._channels import Source
 from ._constants import (
+    EQUAL_DECIMALS,
     FUNCTION_RE,
     HEX_LONG,
     HEX_SHORT,
@@ -28,11 +26,12 @@ from ._difference import ColorDifference
 from ._maths import ColorMaths
 from ._named import NAMED_COLORS, standard_name
 from ._parsing import color_function
+from ._space import SRGB, ColorSpace
 from ._tones import ColorTones
+from ._vector import ColorArrays, equal, install
+from ._vector_shapes import VectorShapes
 
 if TYPE_CHECKING:
-    from numpy.typing import DTypeLike
-
     from ...types import AlphaLike, ArrayLike, ColorLike, ColorSpaceName
 
 __all__ = ["Color", "as_color", "clamp", "parse_color"]
@@ -64,19 +63,15 @@ def clamp(value: N, low: N, high: N) -> N:
     return max(low, min(high, value))
 
 
-@dataclass(frozen=True, init=False)
 class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference,
-            Drawable):
-    """An sRGB color with straight alpha; every channel is a float in ``0..1``. Also many colours at once.
+            Drawable, ColorArrays, VectorShapes):
+    """A colour, or many at once: channels in one colour space with straight alpha kept apart.
 
-    A single colour is immutable and iterates as ``r, g, b, a``. ``+ - * /`` work channel by channel in the
-    colour's own space (:meth:`mix` and :meth:`scale` blend and scale); arrays index, slice and assign like numpy.
-
-    ``Color(values, space="srgb", *, alpha=None)`` (a single argument, or values and a space name) takes the colour
-    array form instead: `values` is colour text, a ``Color``, a list of colours, or channels of shape
-    ``(..., 3)`` in `space` (``(..., 4)`` with alpha last) in the CSS units of
-    :func:`~svgwriter.color.convert_array`; `alpha` is one float or an array that broadcasts against
-    the leading shape.
+    ``Color(r, g, b, a=1.0)`` is one sRGB colour, every channel in ``0..1``. ``Color(values, space="srgb", *,
+    alpha=None)`` (a single argument, or values and a space name) takes the general form: `values` is colour
+    text, a ``Color``, a list of colours, or channels of shape ``(..., 3)`` in `space` (``(..., 4)`` with alpha
+    last) in the CSS units of :func:`~svgwriter.color.convert_array`; `alpha` is one float or an array that
+    broadcasts against the leading shape. Leading shape ``()`` is one colour.
 
     Parameters
     ----------
@@ -84,19 +79,15 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
         Red, green and blue in ``0..1``.
     a : float, optional
         Alpha (opacity) in ``0..1``; 1 is opaque. Defaults to 1.0.
-    icc : str, optional
-        An ``icc-color(...)`` specification kept alongside the sRGB value. Defaults to None.
-    name : str, optional
-        Keyword written instead of hex (set when parsed from a name); ignored
-        when comparing. Defaults to None.
-    source : tuple of (str, tuple of float), optional
-        The colour space and unclipped channels the color was given in, as set by
-        :meth:`from_space`, CSS Color 4 text and mixing; None for plain sRGB. Defaults to None.
+    space : str, optional
+        The colour space of `values` in the general form. Defaults to ``"srgb"``.
+    alpha : float or array-like, optional
+        Opacity in the general form. Defaults to None (opaque).
 
     Raises
     ------
     ValueError
-        If any channel is outside ``0..1``; for arrays, if the last axis is not 3 or 4, a value is
+        If any channel is outside ``0..1``; for the general form, if the last axis is not 3 or 4, a value is
         not finite, or alpha leaves ``0..1``, does not broadcast or is given twice.
 
     See Also
@@ -110,22 +101,23 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     CSS string, a ``Color``, or a 3/4-tuple of floats in ``0..1`` (as in
     matplotlib). Use :meth:`from_uint8` for ``0..255`` values.
 
-    ``r``, ``g`` and ``b`` are always sRGB, clipped to its gamut, and drive :attr:`hex`, :attr:`rgba`
-    and SVG output. A color given in another space (``oklch(...)``, ``color(display-p3 ...)``)
-    also keeps that space and its exact values in :attr:`source`: :meth:`coords`, :meth:`mix`,
-    :meth:`tint`, :meth:`delta` and :meth:`to_css` work from them, so wide-gamut colors are not
-    clipped before they are mixed. SVG 1.1 has
-    no alpha in colors, so a translucent ``fill``/``stroke``/``stop-color``/
-    ``flood-color`` also writes the matching ``*-opacity`` attribute.
+    A colour keeps the channels of its own :attr:`space`, unclipped: :attr:`channels` is the truth, and
+    ``oklch(...)`` or ``color(display-p3 ...)`` text keeps exactly what it says. :attr:`r`, :attr:`g`, :attr:`b`,
+    :attr:`rgb`, :attr:`hex` and SVG output are an sRGB view for display, clipped to its gamut and worked out
+    once per single colour. ``+ - * /`` act on the channels in the colour's own space (:meth:`mix` and
+    :meth:`scale` blend and scale). ``==`` and ``hash`` compare the space, the channels (to 9 decimals) and alpha,
+    so a colour and the same colour converted to another space differ. Iterating one colour, or ``np.asarray``
+    of it, gives its channels, then alpha only when it is set. SVG 1.1 has no alpha in colors, so a translucent
+    ``fill``/``stroke``/``stop-color``/``flood-color`` also writes the matching ``*-opacity`` attribute.
 
     A colour array has a :attr:`shape` (the leading axes), :attr:`channels` and :attr:`alpha` kept
     apart, as image pixels are, so ``alpha=0.5`` stays one float however many colours there are.
     :meth:`to`, :meth:`lighten`, :meth:`darken` and :meth:`mix` are vectorised and give what the
     single-colour methods give colour by colour; the other adjustments and measures run colour by
     colour. Indexing, ``len`` and iteration follow numpy over the leading axes, and an index that
-    reaches one colour returns a plain ``Color``. ``==`` compares colour by colour into a bool array.
+    reaches one colour returns a single colour. ``==`` compares colour by colour into a bool array.
     Attributes (``fill=``), themes and text output need one colour; batches take colour arrays.
-    Values are unclipped until output, so colours outside the sRGB gamut keep their values.
+    A single colour is immutable; an array can be written in place.
 
     Examples
     --------
@@ -138,8 +130,8 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     0.5019607843137255
     >>> str(Color.parse("red") + "blue"), str(Color.parse("red").mix("blue"))
     ('#ff00ff', '#800080')
-    >>> Color.parse("rgba(0, 0, 255, 0.25)").a
-    0.25
+    >>> Color([0.7, 0.1, 30], "oklch")
+    Color([0.7, 0.1, 30.0], space="oklch")
     >>> import numpy as np
     >>> ramp = Color(["red"] * 3).mix("blue", np.linspace(0, 1, 3), space="oklch")
     >>> ramp.shape, ramp.hex.tolist(), ramp[1].hex
@@ -148,34 +140,51 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     0.5
     """
 
-    r: float
-    g: float
-    b: float
-    a: float = 1.0
-    icc: str | None = None
-    name: str | None = field(default=None, compare=False)
-    source: Source | None = field(default=None, kw_only=True, repr=False)
+    __slots__ = ("_alpha", "_channels", "_hex", "_icc", "_memo", "_name", "_owner", "_space")
+    __array_ufunc__ = None
 
     def __init__(self, r: float | ArrayLike | ColorLike, g: float | ColorSpaceName | None = None,
-                 b: float | None = None, a: float = 1.0, icc: str | None = None, name: str | None = None, *, source: Source | None = None,
-                 space: ColorSpaceName = "srgb", alpha: AlphaLike | None = None) -> None:
-        if g is None or g.__class__ is str:
-            from ._vector import become
+                 b: float | None = None, a: float = 1.0, *, space: ColorSpaceName = "srgb",
+                 alpha: AlphaLike | None = None) -> None:
+        if g is None or isinstance(g, str):
+            from ._vector import colors_of
 
-            become(self, r, g if isinstance(g, str) else space, alpha)
+            made = colors_of(r, g if isinstance(g, str) else space, alpha=alpha)
+            for slot in Color.__slots__:
+                setattr(self, slot, getattr(made, slot))
             return
-        setter = object.__setattr__
-        setter(self, "r", r)
-        setter(self, "g", g)
-        setter(self, "b", b)
-        setter(self, "a", a)
-        setter(self, "icc", icc)
-        setter(self, "name", name)
-        setter(self, "source", source)
-        for label, value in zip("rgba", (self.r, self.g, self.b, self.a), strict=True):
-            if not 0.0 <= value <= 1.0:
-                hint = "; use Color.from_uint8 for 0..255 values" if value > 1 else ""
+        for label, value in (("r", r), ("g", g), ("b", b), ("a", a)):
+            if not 0.0 <= value <= 1.0:  # type: ignore[operator]
+                hint = "; use Color.from_uint8 for 0..255 values" if value > 1 else ""  # type: ignore[operator]
                 raise ValueError(f"channel {label}={value} is outside 0..1{hint}")
+        data = np.array((r, g, b), dtype=np.float64)
+        data.flags.writeable = False
+        self._channels = data
+        self._alpha = None if a == 1.0 else float(a)
+        self._space = SRGB
+        self._owner = self._name = self._icc = self._memo = self._hex = None
+
+    @classmethod
+    def _single(cls, channels: Any, alpha: Any, space: ColorSpace, name: str | None = None,
+                icc: str | None = None) -> Color:
+        """One colour over a read-only copy of *channels*; an alpha of 1 is no alpha."""
+        made = object.__new__(cls)
+        data = np.array(channels, dtype=np.float64)
+        data.flags.writeable = False
+        made._channels = data
+        made._alpha = None if alpha is None or alpha == 1.0 else float(alpha)
+        made._space = space
+        made._name, made._icc = name, icc
+        made._owner = made._memo = made._hex = None
+        return made
+
+    @classmethod
+    def _of(cls, channels: np.ndarray, alpha: Any, space: ColorSpace, owner: Any = None) -> Color:
+        """Colours over *channels* as given, no copy."""
+        made = object.__new__(cls)
+        made._channels, made._alpha, made._space, made._owner = channels, alpha, space, owner
+        made._name = made._icc = made._memo = made._hex = None
+        return made
 
     @classmethod
     def parse(cls, text: str) -> Color:
@@ -208,16 +217,69 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
         """
         return parse_color(text)
 
-    def __iter__(self) -> Iterator[float]:
-        return iter(self.rgba)
+    def _key(self) -> tuple[Any, ...]:
+        return (self._space, *(round(v, EQUAL_DECIMALS) + 0.0 for v in self._channels.tolist()),
+                round(1.0 if self._alpha is None else self._alpha, EQUAL_DECIMALS))
 
-    def __array__(self, dtype: DTypeLike | None = None, copy: object = None) -> np.ndarray:
-        """Return ``[r, g, b, a]`` as floats in ``0..1`` for NumPy."""
-        return np.array(self.rgba, dtype=dtype or np.float64)
+    def __eq__(self, other: object) -> Any:
+        mine = self._channels.ndim == 1
+        if mine and isinstance(other, str):
+            try:
+                other = parse_color(other)
+            except ValueError:
+                return NotImplemented
+        if mine and isinstance(other, Color) and other._channels.ndim == 1:
+            if other is self:
+                return True
+            if self._space is other._space and self._alpha == other._alpha and (
+                    self._channels.tolist() == other._channels.tolist()):
+                return True
+            return self._key() == other._key()
+        try:
+            return equal(self, other)
+        except (TypeError, ValueError):
+            return NotImplemented
+
+    def __ne__(self, other: object) -> Any:
+        same = self.__eq__(other)
+        return same if same is NotImplemented else ~same if isinstance(same, np.ndarray) else not same
+
+    def __hash__(self) -> int:
+        if self._channels.ndim != 1:
+            raise TypeError(f"unhashable: a colour array of shape {self.shape}")
+        return hash(self._key())
+
+    def __repr__(self) -> str:
+        if self._channels.ndim != 1:
+            return f"Color(shape={self.shape}, space={str(self._space)!r}, alpha={self.has_alpha})"
+        if self._space is SRGB and self._alpha is None and (self._name or parse_color(self.hex) == self):
+            return f"Color({self._name or self.hex!r})"
+        values = self._channels.tolist()
+        if self._space is SRGB and all(0.0 <= v <= 1.0 for v in values):
+            return f"Color({', '.join(map(repr, [*values, *([] if self._alpha is None else [self._alpha])]))})"
+        alpha = "" if self._alpha is None else f", alpha={self._alpha!r}"
+        return f"Color({values!r}, space={str(self._space)!r}{alpha})".replace("'", '"')
+
+    def __str__(self) -> str:
+        return self.svg_value() if self._channels.ndim == 1 else repr(self)
+
+    def __reduce__(self) -> Any:
+        return _restore, (np.array(self._channels), self._alpha, self._space, self._name, self._icc)
 
     def __svgwriter__(self) -> Any:
         """A swatch of this color over a checkerboard (``doc.add(color)``, notebook display)."""
+        if self._channels.ndim != 1:
+            raise TypeError(f"a colour array of shape {self.shape} has no single swatch; index one colour first")
         return color_swatch(self)
+
+
+def _restore(channels: np.ndarray, alpha: Any, space: ColorSpace, name: str | None, icc: str | None) -> Color:
+    if channels.ndim == 1:
+        return Color._single(channels, alpha, space, name, icc)
+    return Color._of(channels, alpha, space)
+
+
+install(Color)
 
 
 def as_color(value: ColorLike) -> Color:
@@ -253,7 +315,7 @@ def as_color(value: ColorLike) -> Color:
     '#ff0000'
     """
     if isinstance(value, Color):
-        if value.shape:
+        if value._channels.ndim != 1:
             raise ValueError(f"expected one color, got a color array of shape {value.shape}; index one color first")
         return value
     if isinstance(value, str):
@@ -277,8 +339,8 @@ def parse_color(text: str) -> Color:
     ``xyz``/``xyz-d65`` or ``xyz-d50``, and ``device-cmyk()``. Both the comma syntax and the modern
     space-separated syntax with ``/ alpha`` work; ``none`` stands for a zero channel; hues take
     ``deg``, ``rad``, ``grad`` or ``turn``. Colors outside the sRGB gamut are clipped to it.
-    ``device-cmyk()`` is the naive formula with no profile; real CMYK goes through a trailing
-    ``icc-color(...)``, which is preserved. Results are cached.
+    ``device-cmyk()`` is the naive formula with no profile. A trailing ``icc-color(...)`` is kept as text and
+    written back by :meth:`Color.svg_value`. Results are cached.
 
     Parameters
     ----------
@@ -316,7 +378,7 @@ def parse_color(text: str) -> Color:
     lowered = standard_name(source).lower()
     if lowered in NAMED_COLORS:
         r, g, b = NAMED_COLORS[lowered]
-        return replace(Color.from_uint8(r, g, b), icc=icc, name=lowered)
+        return _tagged(Color.from_uint8(r, g, b), icc, lowered)
     if lowered.startswith("#"):
         digits = lowered[1:]
         if len(digits) in HEX_SHORT:
@@ -324,8 +386,14 @@ def parse_color(text: str) -> Color:
         if len(digits) not in HEX_LONG or any(d not in "0123456789abcdef" for d in digits):
             raise ValueError(f"invalid hex color: {text!r}")
         channels = [int(digits[i:i + 2], 16) for i in range(0, len(digits), 2)]
-        return replace(Color.from_uint8(*channels), icc=icc)
+        return _tagged(Color.from_uint8(*channels), icc)
     function = FUNCTION_RE.match(lowered)
     if function:
-        return replace(color_function(function.group(1), function.group(2), text), icc=icc)
+        return _tagged(color_function(function.group(1), function.group(2), text), icc)
     raise ValueError(f"unknown color: {text!r}")
+
+
+def _tagged(color: Color, icc: str | None, name: str | None = None) -> Color:
+    if icc is None and name is None:
+        return color
+    return Color._single(color._channels, color._alpha, color._space, name, icc)

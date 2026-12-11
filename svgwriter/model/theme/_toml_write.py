@@ -6,7 +6,6 @@ file when it came from one, so comments, layout, references and expressions surv
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final
 
@@ -32,7 +31,7 @@ TomlValue = str | int | float | list[float] | list[str] | dict[str, Any]
 
 
 def _color(color: Color) -> str | list[float]:
-    exact = Color.parse(color.hex) == replace(color, icc=None)
+    exact = Color.parse(color.hex) == color
     return color.hex if exact else list(color.rgba)
 
 

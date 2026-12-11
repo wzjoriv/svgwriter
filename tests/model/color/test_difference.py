@@ -52,7 +52,7 @@ def test_ciede2000_matches_the_sharma_reference_pairs(first, second, expected):
 
 @pytest.mark.parametrize(("first", "second", "expected"), SHARMA_2005)
 def test_delta_e2000_compares_lab_colors_exactly(first, second, expected):
-    a, b = svg.Color.from_space("lab", first), svg.Color.from_space("lab", second)
+    a, b = svg.Color(first, space="lab"), svg.Color(second, space="lab")
     assert a.delta_e2000(b) == pytest.approx(expected, abs=1e-4)
 
 
@@ -63,7 +63,7 @@ def test_identical_colors_have_no_difference():
 
 def test_delta_is_the_oklab_distance_and_ignores_alpha():
     red, blue = svg.Color.parse("red"), svg.Color.parse("blue")
-    expected = sum((a - b) ** 2 for a, b in zip(red.coords("oklab"), blue.coords("oklab"), strict=False)) ** 0.5
+    expected = sum((a - b) ** 2 for a, b in zip(red.to("oklab").channels, blue.to("oklab").channels, strict=False)) ** 0.5
     assert red.delta(blue.with_alpha(0.2)) == pytest.approx(expected)
     assert svg.Color.parse("black").delta("white") == pytest.approx(1.0, abs=1e-6)
 

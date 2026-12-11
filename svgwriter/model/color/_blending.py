@@ -5,13 +5,13 @@ Color arithmetic: alpha, lightness, mixing and scaling.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import replace
 from numbers import Real
 from typing import TYPE_CHECKING, cast
 
 from ..._internal._typing import Opacity
 from ._channels import ColorChannels
 from ._constants import DEGREES, HUE_METHODS
+from ._space import css_space
 from ._space_info import SPACE_INFO
 from ._spaces import Triple, color_space, convert
 
@@ -79,6 +79,8 @@ def _unpremultiplied(coords: Sequence[float], alpha: float, hue_at: int | None) 
 class ColorBlending(ColorChannels):
     """Adjustments and operators shared by :class:`~svgwriter.model.color.Color`."""
 
+    __slots__ = ()
+
     def with_alpha(self, alpha: Opacity) -> Self:
         """Return the same color with a different alpha.
 
@@ -103,7 +105,14 @@ class ColorBlending(ColorChannels):
         >>> Color.parse("red").with_alpha(0.5).a
         0.5
         """
-        return replace(self, a=float(alpha), name=None if alpha != 1 else self.name)
+        from ._vector import checked_alpha, vector
+
+        if self._channels.ndim != 1 or not isinstance(alpha, Real):
+            return cast("Self", vector(self._channels.copy(), checked_alpha(alpha, self.shape), self._space))
+        if not 0.0 <= alpha <= 1.0:
+            raise ValueError(f"alpha={alpha} is outside 0..1")
+        name = self._name if alpha == 1 else None
+        return type(self)._single(self._channels, float(alpha), self._space, name, self._icc)  # type: ignore[attr-defined, no-any-return]
 
     def lighten(self, amount: Opacity) -> Color:
         """Raise HSL lightness by an amount.
@@ -130,10 +139,11 @@ class ColorBlending(ColorChannels):
         """
         from .color import Color, clamp
 
-        if amount.__class__ is not float and amount.__class__ is not int and not isinstance(amount, Real):
-            from ._vector import promote
+        if self._channels.ndim != 1 or (amount.__class__ is not float and amount.__class__ is not int
+                                        and not isinstance(amount, Real)):
+            from ._vector import lighten
 
-            return promote(cast("Color", self)).lighten(amount)
+            return lighten(cast("Color", self), amount)
         h, s, light = self.hsl
         return Color.from_hsl(h, s, clamp(light + amount, 0.0, 1.0), self.a)
 
@@ -187,9 +197,9 @@ class ColorBlending(ColorChannels):
         -------
         Color
             The blended color; alpha is blended linearly and the other channels are weighted by it (premultiplied,
-            as CSS does), so a transparent color adds no tint. When either color carries a
-            :attr:`source` (a wide-gamut or non-sRGB color), both are mixed from their exact values
-            and the result keeps the mixed values in `space`, so nothing is clipped until output.
+            as CSS does), so a transparent color adds no tint. When either color is in a
+            space other than sRGB, both are mixed from their exact values and the result keeps the mixed values in
+            `space`, so nothing is clipped until output.
 
         Raises
         ------
@@ -221,11 +231,11 @@ class ColorBlending(ColorChannels):
 
         if other.__class__.__name__ == "ndarray":
             raise TypeError("raw arrays are not colors; wrap them as svg.Color(array, space=\"srgb\")")
-        if other.__class__.__name__ == "VectorColor" or (
-                weight.__class__ is not float and weight.__class__ is not int and not isinstance(weight, Real)):
-            from ._vector import promote
+        if (self._channels.ndim != 1 or (isinstance(other, Color) and other._channels.ndim != 1)
+                or (weight.__class__ is not float and weight.__class__ is not int and not isinstance(weight, Real))):
+            from ._vector import mix
 
-            return promote(cast("Color", self)).mix(other, weight, space=space, hue=hue)
+            return mix(cast("Color", self), other, weight, space, hue)
         other = as_color(other)
         target = color_space(space)
         method = hue.replace("_", "-") if isinstance(hue, str) else hue
@@ -235,7 +245,7 @@ class ColorBlending(ColorChannels):
         if method != "shorter" and hue_at is None:
             raise ValueError(f"hue={hue!r} needs a space with a hue (hsl, hwb, lch or oklch), not {space!r}")
         alpha = self.a + (other.a - self.a) * weight
-        start, end = self.coords(space), other.coords(space)
+        start, end = self._values(space), other._values(space)
         lost_start = hue_at is not None and _powerless(target, start)
         lost_end = hue_at is not None and _powerless(target, end)
         start, end = _premultiplied(start, self.a, hue_at), _premultiplied(end, other.a, hue_at)
@@ -251,10 +261,10 @@ class ColorBlending(ColorChannels):
             channels = list(mixed)
             channels[index] = (first + (second - first) * weight) % DEGREES
             mixed = (channels[0], channels[1], channels[2])
-        if self.source is None and other.source is None:
+        if self._space == "srgb" and other._space == "srgb":
             r, g, b = (min(max(c, 0.0), 1.0) for c in convert(mixed, target, "srgb"))
             return Color(r, g, b, alpha)
-        return Color.from_space(space, mixed, alpha)
+        return Color._single(mixed, alpha, css_space(space))
 
     def scale(self, factor: float) -> Color:
         """Multiply the color channels by a factor.

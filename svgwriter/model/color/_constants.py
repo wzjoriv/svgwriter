@@ -14,6 +14,9 @@ __all__ = [
     "BRADFORD_D65_TO_D50",
     "CHANNEL_MAX",
     "COLOR_CHANNELS",
+    "COMPACT_LIMIT",
+    "EQUAL_DECIMALS",
+    "FLOAT32_TOLERANCE",
     "GAMUT_EPSILON",
     "GAMUT_JND",
     "GAMUT_STEPS",
@@ -220,6 +223,12 @@ PARSE_ONLY_NAMES: Final = {"masooma": "green", "rosy": "purple"}
 
 CHANNEL_MAX: Final = 255
 COLOR_CHANNELS: Final = 3
+COMPACT_LIMIT: Final = 4096
+"""Largest 1-D alpha array checked for being uniform (and then kept as one float) when a colour array is made."""
+EQUAL_DECIMALS: Final = 9
+"""Decimals channels and alpha are rounded to for ``==`` and ``hash``, so float noise does not split equal colours."""
+FLOAT32_TOLERANCE: Final = 1e-6
+"""How far apart ``float32`` channels (image pixels) may be and still compare equal."""
 """Channels of a colour in any CSS colour space, before alpha."""
 GAMUT_JND: Final = 0.02
 """Just noticeable OKLab distance below which CSS Color 4 gamut mapping accepts a clipped colour."""

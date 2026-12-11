@@ -147,7 +147,7 @@ class TestArithmetic:
         np.testing.assert_allclose((1 - grid).channels, 1 - grid.channels)
         np.testing.assert_allclose((-grid).channels, -grid.channels)
         np.testing.assert_allclose((grid - svg.colors.red).channels,
-                                   grid.channels - svg.colors.red.coords("oklch"))
+                                   grid.channels - svg.colors.red.to("oklch").channels)
 
     def test_alpha_comes_from_the_left(self):
         left = svg.Color(np.zeros((2, 3)), alpha=0.5)
@@ -177,7 +177,7 @@ class TestArithmetic:
         for got, name in zip(mapped, ["color(display-p3 0 1 0)", "color(display-p3 1 0 0)"], strict=False):
             single = svg.Color.parse(name).to_gamut()
             assert single.in_gamut and got.hex == single.hex
-            lost = abs(single.coords("oklch")[0] - svg.Color.parse(name).coords("oklch")[0])
+            lost = abs(single.to("oklch").channels[0] - svg.Color.parse(name).to("oklch").channels[0])
             assert lost < 0.05
 
 

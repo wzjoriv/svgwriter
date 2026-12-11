@@ -6,13 +6,13 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from numbers import Real
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
 from ._channels import ColorChannels
+from ._vector_maths import VectorMaths
 
 if TYPE_CHECKING:
     from ...types import ArrayLike, ColorLike, ColorSpaceName
-    from .color import Color
 
 __all__ = ["ColorMaths"]
 
@@ -35,36 +35,33 @@ def _divide(a: float, b: float) -> float:
     return a / b
 
 
-class ColorMaths(ColorChannels):
+class ColorMaths(ColorChannels, VectorMaths):
     """Arithmetic and compositing shared by :class:`~svgwriter.model.color.Color` and colour arrays."""
 
     __slots__ = ()
 
-    def _promoted(self) -> Any:
-        from ._vector import promote
-
-        return promote(cast("Color", self))
-
     def _arithmetic(self, other: Any, operation: Operation, reflected: bool) -> Any:
         from .color import Color, as_color
 
+        if self._channels.ndim != 1:
+            return VectorMaths._arithmetic(self, other, operation, reflected)
         if isinstance(other, str):
             other = as_color(other)
-        space = cast("ColorSpaceName", self.space)
-        mine = self.coords()
+        space = self._space
+        mine = self._values()
         if other.__class__ is float or other.__class__ is int or (isinstance(other, Real) and
                                                                   not isinstance(other, bool)):
             value = float(other)
             theirs: Sequence[float] = (value, value, value)
-        elif isinstance(other, Color) and not other.shape:
-            theirs = other.coords(space)
+        elif isinstance(other, Color) and other._channels.ndim == 1:
+            theirs = other._values(space)
         elif isinstance(other, Color) or hasattr(other, "__len__") or hasattr(other, "__array__"):
-            return self._promoted()._arithmetic(other, operation, reflected)
+            return VectorMaths._arithmetic(self, other, operation, reflected)
         else:
             return NotImplemented
         pairs = zip(theirs, mine, strict=True) if reflected else zip(mine, theirs, strict=True)
         result = [operation(a, b) for a, b in pairs]
-        return Color.from_space(space, result, self.a)  # type: ignore[arg-type]
+        return Color._single(result, self._alpha, space)
 
     def __add__(self, other: Any) -> Any:
         """Channel by channel in this color's space: ``color + other``.
@@ -120,7 +117,7 @@ class ColorMaths(ColorChannels):
         >>> (svg.colors.white * 1.5).clip().hex, svg.Color.parse("oklch(1.2 -0.1 400)").clip().to_css("oklch")
         ('#ffffff', 'oklch(1 0 40)')
         """
-        return self._promoted().clip()
+        return VectorMaths.clip(self)
 
     def to_gamut(self, gamut: ColorSpaceName = "srgb") -> Any:
         """The color brought inside an RGB gamut by the CSS Color 4 algorithm: chroma reduced in OKLCH.
@@ -142,7 +139,7 @@ class ColorMaths(ColorChannels):
         >>> p3.in_gamut, p3.to_gamut().in_gamut, p3.to_gamut().hex
         (False, True, '#00fb29')
         """
-        return self._promoted().to_gamut(gamut)
+        return VectorMaths.to_gamut(self, gamut)
 
     def composite(self, backdrop: Any, operator: str = "over", *, k: Sequence[float] = (),
                   opacity: ArrayLike | None = None) -> Any:
@@ -179,7 +176,7 @@ class ColorMaths(ColorChannels):
         >>> svg.colors.red.composite(svg.colors.blue.with_alpha(0.5), "in").hex
         '#ff000080'
         """
-        return self._promoted().composite(backdrop, operator, k=k, opacity=opacity)
+        return VectorMaths.composite(self, backdrop, operator, k=k, opacity=opacity)
 
     def over(self, backdrop: ColorLike | Any, *, opacity: ArrayLike | None = None) -> Any:
         """This color drawn over *backdrop* (source-over), the common case of :meth:`composite`.
@@ -222,4 +219,4 @@ class ColorMaths(ColorChannels):
         >>> svg.Color.parse("#808080").blend("#ff8000", "multiply").hex
         '#804000'
         """
-        return self._promoted().composite(backdrop, mode, opacity=opacity)
+        return VectorMaths.composite(self, backdrop, mode, opacity=opacity)

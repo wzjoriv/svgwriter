@@ -19,6 +19,8 @@ __all__ = ["ColorTones"]
 class ColorTones(ColorChannels):
     """Tints, shades and tone curves shared by :class:`~svgwriter.model.color.Color`."""
 
+    __slots__ = ()
+
     def tint(self, amount: Opacity) -> Color:
         """Mix with white in OKLab.
 
