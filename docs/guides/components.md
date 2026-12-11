@@ -77,7 +77,7 @@ sale.parts.plate.fill = "crimson"     # saved and reopened with the call
 
 The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Box`, `Cascade`, `TextBlock`,
 `Spacer`, `Callout`) come back as live layouts, and the shape classes in `svg.paths` (`Star`, `Arc`, `RegularPolygon`,
-`Gear`, `Arrow`, `Heart`, `Spiral`, `Wave`, `Cross`) come back with their parameters, ready to
+`Gear`, `Arrow`, `Heart`, `Spiral`, `Wave`, `Cross`, `RoundedRect`) come back with their parameters, ready to
 edit:
 
 ```python
@@ -271,6 +271,15 @@ Every component is also an attribute, under its name or its class name: `svg.com
 `svg.components.VStack` are `svg.VStack`, and dotted names nest, so `svg.components.charts.Bar` is the bar
 chart and `svg.components.mypkg.badge` a package's badge. Tab completion lists them, and editors know the
 type of every built-in one.
+
+`doc.components` reads the same names and adds what it makes where the document is building, returning it;
+every group has it too:
+
+```python
+doc = svg.Document(240, 160)
+chart = doc.components.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9})
+badge = doc.components.Star(200, 30, 20, fill="gold")
+```
 
 A component can be as small as a styled shape: `svg.paths.dot`, `dashed_line` and `outline` are function
 components, so a saved file opens them as `dot(...)` again.
