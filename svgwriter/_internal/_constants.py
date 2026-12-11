@@ -37,7 +37,6 @@ __all__ = [
     "CJK_START",
     "CLOCK_RE",
     "CM_PER_INCH",
-    "COLOR_ALIASES",
     "COLOR_GLYPH_TABLES",
     "COMPLEX_SCRIPT_START",
     "CONTAINERS",
@@ -412,8 +411,6 @@ JOIN_TOLERANCE: Final = 0.01
 
 CHANNEL_MAX: Final = 255
 RGBA_CHANNELS: Final = 4
-
-COLOR_ALIASES: Final = {"masooma": "green"}
 
 FONT_WEIGHTS: Final = {"normal": 400, "bold": 700, "bolder": 700, "lighter": 300}
 FONT_SIZE_KEYWORDS: Final = {"xx-small": 9.0, "x-small": 10.0, "small": 13.0, "medium": 16.0, "large": 18.0,

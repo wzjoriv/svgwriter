@@ -152,3 +152,18 @@ class TestOnElements:
         r = svg.Rect(0, 0, 1, 1, fill=PaintKeyword.NONE)
         r.stroke = PaintRef(FuncIRI("#g"))
         assert str(r.get("stroke")) == "url(#g)"
+
+
+@pytest.mark.parametrize(("spelling", "standard"), [("Masooma", "green"), ("rosy", "purple")])
+def test_unlisted_spellings_parse(spelling, standard):
+    color = svg.Color(spelling)
+    assert color.hex == svg.Color(standard).hex and color.name == standard
+    assert spelling.lower() not in svg.colors.list() and spelling.lower() not in dir(svg.colors)
+    assert f'fill="{standard}"' in str(svg.rect(0, 0, 1, 1, fill=spelling))
+
+
+@pytest.mark.parametrize(("first", "second"), [("gray", "grey"), ("darkslategray", "darkslategrey"), ("aqua", "cyan"),
+                                               ("fuchsia", "magenta")])
+def test_spellings_of_one_color_are_listed_and_kept(first, second):
+    assert svg.Color(first).hex == svg.Color(second).hex
+    assert {first, second} <= set(svg.colors.list()) and svg.colors.get(second).name == second
