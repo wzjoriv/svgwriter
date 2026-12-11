@@ -288,10 +288,10 @@
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="host.html">Other apps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="errors.html">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="types.html">Types</a></li>
 </ul>
@@ -2858,7 +2858,8 @@ and an unfilled copy for the stroke.</p>
 <p>_base    <code class="docutils literal notranslate"><span class="pre">Shape</span></code> and length helpers
 _basic   rect, circle, ellipse, line
 _poly    polyline, polygon
-_path    path</p>
+_path    path
+_connector  connector (a path joining two objects)</p>
 </section>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Circle">
@@ -3053,6 +3054,167 @@ length are returned unchanged.</p>
 <span class="go">'M0 0 H4 V3 H0 Z'</span>
 </pre></div>
 </div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Connector">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Connector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'straight'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'elbow'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'straight'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_connector.html#Connector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Connector" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes._path.Path"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a></p>
+<p>A line that joins two objects and stays attached to them in editors.</p>
+<p>The path is drawn from the edge of <cite>start</cite>’s box to the edge of <cite>end</cite>’s box,
+either straight or as an elbow of horizontal and vertical runs. SVG files keep
+the link (Inkscape reroutes the line when either object moves) and PowerPoint
+files get a native connector glued to both shapes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em>, </em><em>optional</em>) – The objects to join; each receives an id if it has none. Defaults to None (a loose end).</p></li>
+<li><p><strong>end</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em>, </em><em>optional</em>) – The objects to join; each receives an id if it has none. Defaults to None (a loose end).</p></li>
+<li><p><strong>kind</strong> (<em>{&quot;straight&quot;</em><em>, </em><em>&quot;elbow&quot;}</em><em>, </em><em>optional</em>) – A direct line, or horizontal and vertical runs with right-angle turns. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;straight&quot;</span></code>.</p></li>
+<li><p><strong>**kwargs</strong> – Any attribute a <a class="reference internal" href="#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> takes (<code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">marker_end</span></code>, …).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <cite>kind</cite> is unknown.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Path</span></code></a></dt><dd><p>The plain path.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The outline is computed when the connector is built, when an end or the kind
+changes and on <a class="reference internal" href="#svgwriter.model.elements.shapes.Connector.redraw" title="svgwriter.model.elements.shapes.Connector.redraw"><code class="xref py py-meth docutils literal notranslate"><span class="pre">redraw()</span></code></a>; moving an object afterwards does not move the
+line until <a class="reference internal" href="#svgwriter.model.elements.shapes.Connector.redraw" title="svgwriter.model.elements.shapes.Connector.redraw"><code class="xref py py-meth docutils literal notranslate"><span class="pre">redraw()</span></code></a> is called.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">connector</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">wire</span><span class="o">.</span><span class="n">d</span><span class="p">),</span> <span class="n">wire</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="n">a</span><span class="p">,</span> <span class="n">wire</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="n">b</span>
+<span class="go">('M20 20 L80 20', True, True)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-elements-87-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-87-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Connector.start">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">start</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements.shapes.Connector.start" title="Link to this definition">¶</a></dt>
+<dd><p>The object at the start, found by id in the connector’s tree; None when loose or not found.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">connector</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">b</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="n">b</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-elements-88-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-88-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Connector.end">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">end</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements.shapes.Connector.end" title="Link to this definition">¶</a></dt>
+<dd><p>The object at the end, found by id in the connector’s tree; None when loose or not found.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">connector</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="n">b</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-elements-89-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-89-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Connector.kind">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'straight'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'elbow'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.model.elements.shapes.Connector.kind" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;straight&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;elbow&quot;</span></code>; assigning redraws the line.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">connector</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"elbow"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">wire</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+<span class="go">('elbow', 'M20 10 H50 V90 H80')</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-elements-90-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-90-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Connector.redraw">
+<span class="sig-name descname"><span class="pre">redraw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_connector.html#Connector.redraw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Connector.redraw" title="Link to this definition">¶</a></dt>
+<dd><p>Redraw the line between the ends’ current boxes; nothing happens while an end is unknown.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em>, </em><em>optional</em>) – The ends, when the connector is not yet in their tree. Defaults to None,
+which looks them up by id.</p></li>
+<li><p><strong>end</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em>, </em><em>optional</em>) – The ends, when the connector is not yet in their tree. Defaults to None,
+which looks them up by id.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">connector</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">wire</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+<span class="go">'M20 21.25 L80 28.75'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-elements-91-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-91-0-0.svg" style="width: 160px;" />
+</a>
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Connector.detach">
+<span class="sig-name descname"><span class="pre">detach</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes._path.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/shapes/_connector.html#Connector.detach"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.shapes.Connector.detach" title="Link to this definition">¶</a></dt>
+<dd><p>A plain <a class="reference internal" href="#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> with this outline and attributes, without the link.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Path</em> – A new, unattached path.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">connector</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plain</span> <span class="o">=</span> <span class="n">wire</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">plain</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"inkscape:connector-type"</span> <span class="ow">in</span> <span class="n">plain</span><span class="o">.</span><span class="n">attributes</span><span class="p">,</span> <span class="n">plain</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span>
+<span class="go">('Path', False, 'red')</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-92-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-92-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -3495,7 +3657,7 @@ item. Typed methods come first; any other shape registered with
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-100-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-106-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Path.geometry_attributes">
@@ -3534,29 +3696,6 @@ item. Typed methods come first; any other shape registered with
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Path.connects">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">connects</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="inkscape.html#svgwriter.formats.inkscape.Connection" title="svgwriter.formats.inkscape.Connection"><span class="pre">Connection</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements.shapes.Path.connects" title="Link to this definition">¶</a></dt>
-<dd><p>The objects this path joins as an Inkscape connector, or None for a plain path.</p>
-<p>Assign <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> to attach the path to two elements
-(<code class="docutils literal notranslate"><span class="pre">inkscape:connection-start</span></code> and <code class="docutils literal notranslate"><span class="pre">-end</span></code>; it is redrawn as a straight
-line between their centres), or None to detach it.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span><span class="o">.</span><span class="n">connects</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span><span class="o">.</span><span class="n">connects</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="n">a</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">wire</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
-<span class="go">(True, 'M10 20 L90 20')</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-102-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-102-0-0.svg" style="width: 160px;" />
-</a>
-</figure>
-</dd></dl>
-
-<dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Path.d">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">d</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span><a class="headerlink" href="#svgwriter.model.elements.shapes.Path.d" title="Link to this definition">¶</a></dt>
 <dd><p>The path data; assign a string, <code class="xref py py-class docutils literal notranslate"><span class="pre">PathData</span></code> or commands.</p>
@@ -3569,7 +3708,7 @@ line between their centres), or None to detach it.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-103-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-108-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3588,7 +3727,7 @@ numpy: <code class="docutils literal notranslate"><span class="pre">p.nodes</spa
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-104-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-109-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3768,7 +3907,7 @@ numpy: <code class="docutils literal notranslate"><span class="pre">p.nodes</spa
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-111-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-116-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4356,8 +4495,9 @@ still moves, and <code class="docutils literal notranslate"><span class="pre">sh
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Layer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">children</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Child" title="svgwriter.types.Child"><span class="pre">Child</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visible</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">locked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_containers.html#Layer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.Layer" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#svgwriter.model.elements.structure.Group" title="svgwriter.model.elements.structure._containers.Group"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group</span></code></a></p>
-<p>An Inkscape layer: a <a class="reference internal" href="#svgwriter.model.elements.structure.Group" title="svgwriter.model.elements.structure.Group"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group</span></code></a> with a name, visibility and a lock.</p>
-<p>Everything a group does works on a layer. Layers are normally top-level
+<p>A layer: a <a class="reference internal" href="#svgwriter.model.elements.structure.Group" title="svgwriter.model.elements.structure.Group"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group</span></code></a> with a name, visibility and a lock.</p>
+<p>Everything a group does works on a layer. SVG files store it as an Inkscape
+layer, DXF files as a DXF layer, and plotter exports draw one pass per layer. Layers are normally top-level
 (children of the root); Inkscape also accepts layers inside layers, and a
 layer inside a plain group is allowed.</p>
 <dl class="field-list simple">
@@ -4388,7 +4528,7 @@ layer inside a plain group is allowed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-131-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-136-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Layer.name">
@@ -4492,7 +4632,7 @@ stays its original size; any edit switches it back to PNG.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-135-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-140-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.point_attributes">
@@ -4574,7 +4714,7 @@ one. Raw numbers come from <code class="docutils literal notranslate"><span clas
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-138-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-143-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4595,7 +4735,7 @@ a trailing axis. Assign a scalar, an array broadcastable to
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-139-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-144-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4682,9 +4822,9 @@ an ink name for an nCLR <cite>profile</cite>. Defaults to None, all channels.</p
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-142-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-142-0-0.svg" style="width: 28px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-147-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-147-0-0.svg" style="width: 28px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-142-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-142-0-1.svg" style="width: 28px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-147-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-147-0-1.svg" style="width: 28px;" />
 </a>
 </figcaption>
 </figure>
@@ -4712,9 +4852,9 @@ an ink name for an nCLR <cite>profile</cite>. Defaults to None, all channels.</p
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-143-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-143-0-0.svg" style="width: 14px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-148-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-148-0-0.svg" style="width: 14px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-143-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-143-0-1.svg" style="width: 14px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-148-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-148-0-1.svg" style="width: 14px;" />
 </a>
 </figcaption>
 </figure>
@@ -5364,7 +5504,7 @@ painted bounds (strokes and effects included) and <code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-165-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-165-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-170-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-170-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5403,7 +5543,7 @@ applies to the content).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-166-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-166-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-171-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-171-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5428,7 +5568,7 @@ applies to the content).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-167-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-172-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5597,7 +5737,7 @@ an id if it has none. Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-172-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-177-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Use.geometry_attributes">
@@ -5805,7 +5945,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-177-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-182-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.Character.index">
@@ -5856,7 +5996,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-181-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-186-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5886,7 +6026,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-182-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-187-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5912,7 +6052,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-183-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-188-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.fill">
@@ -6010,7 +6150,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-184-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-189-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6038,7 +6178,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-185-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-190-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6097,7 +6237,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-187-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-192-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6963,7 +7103,7 @@ alpha becomes <code class="docutils literal notranslate"><span class="pre">stop-
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-208-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-213-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.Gradient.transform_attribute">
@@ -8535,7 +8675,7 @@ merge come along in dependency order.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-257-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-262-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -8577,7 +8717,7 @@ elements. A remote URL is left to the viewer; PNG/PDF export draws it transparen
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-258-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-263-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -9549,7 +9689,7 @@ animations (<code class="docutils literal notranslate"><span class="pre">&#64;sv
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-288-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-293-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.Motion.element">
@@ -9628,7 +9768,7 @@ function need not be registered; <code class="xref py py-data docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-290-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-295-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -9735,7 +9875,7 @@ plays. Equal gradients are written once.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-291-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-296-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -9780,7 +9920,7 @@ to draw a path piece by piece, use <code class="docutils literal notranslate"><s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-292-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-297-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -9908,11 +10048,11 @@ starts.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-294-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-294-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-299-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-299-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-294-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-294-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-299-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-299-0-1.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-294-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-294-0-2.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-299-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-299-0-2.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -10112,6 +10252,14 @@ starts.</p></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Circle.local_outline"><code class="docutils literal notranslate"><span class="pre">Circle.local_outline()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Connector"><code class="docutils literal notranslate"><span class="pre">Connector</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Connector.start"><code class="docutils literal notranslate"><span class="pre">Connector.start</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Connector.end"><code class="docutils literal notranslate"><span class="pre">Connector.end</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Connector.kind"><code class="docutils literal notranslate"><span class="pre">Connector.kind</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Connector.redraw"><code class="docutils literal notranslate"><span class="pre">Connector.redraw()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Connector.detach"><code class="docutils literal notranslate"><span class="pre">Connector.detach()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse"><code class="docutils literal notranslate"><span class="pre">Ellipse</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse.geometry_attributes"><code class="docutils literal notranslate"><span class="pre">Ellipse.geometry_attributes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Ellipse.point_attributes"><code class="docutils literal notranslate"><span class="pre">Ellipse.point_attributes</span></code></a></li>
@@ -10138,7 +10286,6 @@ starts.</p></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path"><code class="docutils literal notranslate"><span class="pre">Path</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.geometry_attributes"><code class="docutils literal notranslate"><span class="pre">Path.geometry_attributes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.path_length"><code class="docutils literal notranslate"><span class="pre">Path.path_length</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.connects"><code class="docutils literal notranslate"><span class="pre">Path.connects</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.d"><code class="docutils literal notranslate"><span class="pre">Path.d</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.nodes"><code class="docutils literal notranslate"><span class="pre">Path.nodes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.shapes.Path.from_points"><code class="docutils literal notranslate"><span class="pre">Path.from_points()</span></code></a></li>

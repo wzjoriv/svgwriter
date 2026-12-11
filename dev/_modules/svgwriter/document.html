@@ -287,10 +287,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../reference/presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/host.html">Other apps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/errors.html">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../reference/types.html">Types</a></li>
 </ul>
@@ -348,8 +348,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.access</span><span class="w"> </span><span class="kn">import</span> <span class="n">Access</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._document.aids</span><span class="w"> </span><span class="kn">import</span> <span class="n">DrawingAids</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.building</span><span class="w"> </span><span class="kn">import</span> <span class="n">Building</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._document.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">InkscapeData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">Output</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">resolve_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._document.sizing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sizing</span>
@@ -375,7 +375,7 @@
 
 <div class="viewcode-block" id="Document">
 <a class="viewcode-back" href="../../reference/document.html#svgwriter.Document">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Document</span><span class="p">(</span><span class="n">Building</span><span class="p">,</span> <span class="n">Sizing</span><span class="p">,</span> <span class="n">Theming</span><span class="p">,</span> <span class="n">Typography</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">Access</span><span class="p">,</span> <span class="n">InkscapeData</span><span class="p">,</span> <span class="n">ElementFactory</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Document</span><span class="p">(</span><span class="n">Building</span><span class="p">,</span> <span class="n">Sizing</span><span class="p">,</span> <span class="n">Theming</span><span class="p">,</span> <span class="n">Typography</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">Access</span><span class="p">,</span> <span class="n">DrawingAids</span><span class="p">,</span> <span class="n">ElementFactory</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""An SVG document under construction.</span>
 
 <span class="sd">    Shortcut methods (``doc.circle(...)``, ``doc.linear_gradient(...)``)</span>

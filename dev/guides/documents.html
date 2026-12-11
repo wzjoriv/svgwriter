@@ -288,10 +288,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
 </ul>
@@ -713,7 +713,8 @@ writes each top-level element as a Feature.</p>
 </section>
 <section id="layers">
 <h2>Layers<a class="headerlink" href="#layers" title="Link to this heading">¶</a></h2>
-<p>Layers are what Inkscape’s Layers panel shows, and they work in any document (<a class="reference internal" href="inkscape.html"><span class="std std-doc">Working with Inkscape files</span></a> covers the rest of what Inkscape stores).</p>
+<p>Layers split a drawing into named, stackable parts that editors list in their Layers panel. SVG files store
+them as Inkscape layers, DXF files as DXF layers, and plotter exports draw one pass per layer.</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.layer(label)</span></code> returns the layer with that name at the insertion point, adding it when it is missing.
 Use it with <code class="docutils literal notranslate"><span class="pre">with</span></code> to draw into it; inside a layer it finds or adds a sublayer. <code class="docutils literal notranslate"><span class="pre">doc.layers</span></code> lists every
 layer and sublayer by label, including those read from a file.</p>
@@ -727,7 +728,7 @@ layer and sublayer by label, including those read from a file.</p>
     <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Labels"</span><span class="p">):</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">46</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">55</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">))</span>                 <span class="c1"># ['Background', 'Shapes', 'Labels']</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">is_layer</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Shapes"</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Shapes"</span><span class="p">],</span> <span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">))</span>   <span class="c1"># True</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -754,6 +755,54 @@ layer and sublayer by label, including those read from a file.</p>
 <p>Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
 plain group is allowed, but only top-level layers and sublayers appear in its Layers panel as a stack.</p>
 </section>
+<section id="guides">
+<h2>Guides<a class="headerlink" href="#guides" title="Link to this heading">¶</a></h2>
+<p>Guides are lines for lining things up in an editor; they are never drawn. <code class="docutils literal notranslate"><span class="pre">doc.guides</span></code> lists them as
+<a class="reference internal" href="../reference/document.html#svgwriter.Guide" title="svgwriter.Guide"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guide</span></code></a> values in the drawing’s own coordinates (y down), and assigning a list replaces them.
+<code class="docutils literal notranslate"><span class="pre">doc.guide(x=...)</span></code> adds a vertical guide, <code class="docutils literal notranslate"><span class="pre">doc.guide(y=...)</span></code> a horizontal one, and
+<code class="docutils literal notranslate"><span class="pre">doc.guide(x,</span> <span class="pre">y,</span> <span class="pre">angle=...)</span></code> a slanted one. SVG files store them where Inkscape shows them; other formats
+leave them out.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"lightsteelblue"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">guide</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"margin"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">guide</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">guide</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#ff0000"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([(</span><span class="n">g</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">guides</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">100</span><span class="p">)]:</span>     <span class="c1"># guides are for the editor:</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="s2">"4 2"</span><span class="p">)</span>   <span class="c1"># sketched here as dashed lines</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" />
+</figure>
+</section>
+<section id="connectors">
+<h2>Connectors<a class="headerlink" href="#connectors" title="Link to this heading">¶</a></h2>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">Connector</span></code> is a line that joins two objects and stays attached to them in editors.
+<code class="docutils literal notranslate"><span class="pre">doc.connector(a,</span> <span class="pre">b)</span></code> draws it from the edge of one object’s box to the edge of the other’s, straight or,
+with <code class="docutils literal notranslate"><span class="pre">kind=&quot;elbow&quot;</span></code>, as horizontal and vertical runs; it takes every <code class="docutils literal notranslate"><span class="pre">Path</span></code> attribute (<code class="docutils literal notranslate"><span class="pre">stroke</span></code>,
+<code class="docutils literal notranslate"><span class="pre">marker_end</span></code>, …). <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">kind</span></code> can be reassigned, and <code class="docutils literal notranslate"><span class="pre">redraw()</span></code> follows objects that moved.</p>
+<p>SVG files keep the link, so Inkscape reroutes the line when either object moves there, and files read back
+with their connectors as <code class="docutils literal notranslate"><span class="pre">Connector</span></code> objects. PowerPoint files get a native connector glued to both shapes
+(a connector with markers is drawn as a plain shape, as PowerPoint’s own arrowheads differ).
+<code class="docutils literal notranslate"><span class="pre">wire.detach()</span></code> returns a plain <code class="docutils literal notranslate"><span class="pre">Path</span></code> with the same outline.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+<span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">connector</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"elbow"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">wire</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="n">a</span><span class="p">,</span> <span class="n">wire</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">wire</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+<span class="n">b</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">wire</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>                            <span class="c1"># follow the moved circle</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-19-0.svg" />
+</figure>
+</section>
 <section id="attributes">
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
 <p>Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;
@@ -764,7 +813,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-20-0.svg" />
 </figure>
 <p>Presentation attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, …) can live as attributes or inside the <code class="docutils literal notranslate"><span class="pre">style</span></code>
 attribute. <code class="docutils literal notranslate"><span class="pre">el.inline_style()</span></code> moves them into <code class="docutils literal notranslate"><span class="pre">style</span></code>, and <code class="docutils literal notranslate"><span class="pre">el.expand_style()</span></code> moves them back out into
@@ -785,8 +834,7 @@ make a file’s styling uniform before saving.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-documents-20-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-20-0.svg" style="width: 160px;" />
-</a>
+<img alt="What the code above draws" src="../_images/guides-documents-22-0.svg" />
 </figure>
 </section>
 <section id="documents-inside-documents">
@@ -801,8 +849,8 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-21-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-21-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-23-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-23-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
@@ -864,7 +912,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-22-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-24-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
@@ -873,7 +921,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-23-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-25-0.svg" />
 </figure>
 <p>The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
 viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
@@ -897,8 +945,8 @@ outline. The original is not changed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-24-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-24-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-26-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-26-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -980,6 +1028,8 @@ outline. The original is not changed.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#layers">Layers</a></li>
+<li><a class="reference internal" href="#guides">Guides</a></li>
+<li><a class="reference internal" href="#connectors">Connectors</a></li>
 <li><a class="reference internal" href="#attributes">Attributes</a></li>
 <li><a class="reference internal" href="#parsing-and-writing">Parsing and writing</a></li>
 <li><a class="reference internal" href="#documents-inside-documents">Documents inside documents</a></li>

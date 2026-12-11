@@ -287,10 +287,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/host.html">Other apps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/errors.html">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/types.html">Types</a></li>
 </ul>
@@ -351,6 +351,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVGParseError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">ContentModel</span><span class="p">,</span> <span class="n">Element</span><span class="p">,</span> <span class="n">UnknownElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Connector</span><span class="p">,</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Layer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_component_uri</span><span class="p">,</span> <span class="n">restore</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_transform_centers</span>
@@ -464,6 +465,8 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="k">if</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">Group</span> <span class="ow">and</span> <span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"inkscape:groupmode"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"layer"</span><span class="p">:</span>
             <span class="bp">cls</span> <span class="o">=</span> <span class="n">Layer</span>
+        <span class="k">elif</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="n">Path</span> <span class="ow">and</span> <span class="s2">"inkscape:connector-type"</span> <span class="ow">in</span> <span class="n">attributes</span><span class="p">:</span>
+            <span class="bp">cls</span> <span class="o">=</span> <span class="n">Connector</span>
         <span class="n">element</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_attributes</span><span class="p">(</span><span class="n">attributes</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">components</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="p">):</span>
         <span class="n">components</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">element</span><span class="p">,</span> <span class="n">node</span><span class="p">))</span>

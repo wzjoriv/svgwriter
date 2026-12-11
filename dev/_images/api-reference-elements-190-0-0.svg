@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" version="1.1">
-  <rect x="10" y="20" width="30" height="40"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
+  <text x="0" y="30"><tspan visibility="hidden">H</tspan>ello <tspan visibility="hidden">w</tspan>orld</text>
+  <text x="0" y="30"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
+  <text x="0" y="30">H<tspan visibility="hidden">ello world</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
 </svg>

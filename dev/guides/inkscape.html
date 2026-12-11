@@ -288,10 +288,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
 </ul>
@@ -350,7 +350,9 @@
 <h1>Working with Inkscape files<a class="headerlink" href="#working-with-inkscape-files" title="Link to this heading">¶</a></h1>
 <p>Drawings saved by Inkscape open as ordinary documents and save back with everything Inkscape stores
 alongside the SVG: layers, object names, editable stars and arcs, connectors, guides, path effects and
-export settings. Layers also work in plain documents; see <a class="reference internal" href="documents.html#layers"><span class="std std-ref">Layers</span></a>. Their <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> attributes keep their prefixes, declared once on the
+export settings. Layers, guides, connectors and names are general svgwriter features that every document
+has (<a class="reference internal" href="documents.html#layers"><span class="std std-ref">Layers</span></a>, <a class="reference internal" href="documents.html#guides"><span class="std std-ref">Guides</span></a>, <a class="reference internal" href="documents.html#connectors"><span class="std std-ref">Connectors</span></a>);
+SVG files store them the way Inkscape does. The <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> attributes keep their prefixes, declared once on the
 root, so the file reads the same in Inkscape after svgwriter has edited it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -440,76 +442,58 @@ file they are plain paths, <code class="docutils literal notranslate"><span clas
 <img alt="What the code above draws" src="../_images/guides-inkscape-3-0.svg" />
 </figure>
 </section>
-<section id="connectors">
-<h2>Connectors<a class="headerlink" href="#connectors" title="Link to this heading">¶</a></h2>
-<p>A connector is a path attached to two objects (<code class="docutils literal notranslate"><span class="pre">inkscape:connection-start</span></code> and <code class="docutils literal notranslate"><span class="pre">-end</span></code>); Inkscape reroutes
-it when either object moves. <code class="docutils literal notranslate"><span class="pre">path.connects</span></code> gives the two elements, and assigning a pair attaches a path
-(it is drawn as a straight line between their centres until Inkscape reroutes it).</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
-<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
-<span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
-<span class="n">wire</span><span class="o">.</span><span class="n">connects</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">wire</span><span class="o">.</span><span class="n">connects</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="n">a</span><span class="p">,</span> <span class="n">wire</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
-<span class="n">wire</span><span class="o">.</span><span class="n">connects</span> <span class="o">=</span> <span class="kc">None</span>                     <span class="c1"># a plain path again</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-inkscape-4-0.svg" />
-</figure>
-</section>
-<section id="guides">
-<h2>Guides<a class="headerlink" href="#guides" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">doc.guides</span></code> lists Inkscape’s guide lines as <a class="reference internal" href="../reference/inkscape.html#svgwriter.formats.inkscape.Guide" title="svgwriter.formats.inkscape.Guide"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guide</span></code></a> values in the drawing’s
-own coordinates (y down), and assigning a list replaces them. <code class="docutils literal notranslate"><span class="pre">doc.guide(x=...)</span></code> adds a vertical guide,
-<code class="docutils literal notranslate"><span class="pre">doc.guide(y=...)</span></code> a horizontal one, and <code class="docutils literal notranslate"><span class="pre">doc.guide(x,</span> <span class="pre">y,</span> <span class="pre">angle=...)</span></code> a slanted one.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"lightsteelblue"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">guide</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"margin"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">guide</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">guide</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#ff0000"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">([(</span><span class="n">g</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">g</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">guides</span><span class="p">])</span>
-<span class="k">for</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">100</span><span class="p">)]:</span>     <span class="c1"># guides are for the editor:</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="s2">"4 2"</span><span class="p">)</span>   <span class="c1"># sketched here as dashed lines</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-inkscape-5-0.svg" />
-</figure>
-</section>
 <section id="export-hints">
 <h2>Export hints<a class="headerlink" href="#export-hints" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">doc.export_hints</span></code> holds what Inkscape remembers about exporting: the bitmap resolution
-(<code class="docutils literal notranslate"><span class="pre">inkscape:export-xdpi</span></code>), the last export file name and the document units. Raster exports
+<p>Export hints are what Inkscape alone remembers about exporting: the bitmap resolution
+(<code class="docutils literal notranslate"><span class="pre">inkscape:export-xdpi</span></code>), the last export file name and the document units. They live in
+<code class="docutils literal notranslate"><span class="pre">svg.formats.inkscape</span></code>, with the other Inkscape-only settings. Raster exports
 (<code class="docutils literal notranslate"><span class="pre">doc.save(&quot;a.png&quot;)</span></code>, JPEG, WebP, BMP) use the stored resolution when no <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi</span></code> or <code class="docutils literal notranslate"><span class="pre">size</span></code> is
 given.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportHints</span><span class="p">,</span> <span class="n">export_hints</span><span class="p">,</span> <span class="n">set_export_hints</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"seagreen"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"200 x 100 px"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">export_hints</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">inkscape</span><span class="o">.</span><span class="n">ExportHints</span><span class="p">(</span><span class="n">dpi</span><span class="o">=</span><span class="mi">192</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">)</span>
+<span class="n">set_export_hints</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">ExportHints</span><span class="p">(</span><span class="n">dpi</span><span class="o">=</span><span class="mi">192</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"preview.png"</span><span class="p">)</span>                  <span class="c1"># 200 x 100 pixels</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">export_hints</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">export_hints</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-inkscape-6-0.svg"><img alt="What the code above draws" src="../_images/guides-inkscape-6-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-inkscape-4-0.svg"><img alt="What the code above draws" src="../_images/guides-inkscape-4-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
 <section id="kept-as-they-are">
 <h2>Kept as they are<a class="headerlink" href="#kept-as-they-are" title="Link to this heading">¶</a></h2>
 <p>Path effects (<code class="docutils literal notranslate"><span class="pre">inkscape:path-effect</span></code>, <code class="docutils literal notranslate"><span class="pre">inkscape:original-d</span></code> and the <code class="docutils literal notranslate"><span class="pre">&lt;inkscape:path-effect&gt;</span></code> definitions),
-<code class="docutils literal notranslate"><span class="pre">sodipodi:namedview</span></code> settings, metadata (<code class="docutils literal notranslate"><span class="pre">rdf:</span></code>, <code class="docutils literal notranslate"><span class="pre">cc:</span></code>, <code class="docutils literal notranslate"><span class="pre">dc:</span></code>) and attributes of any other namespace are
+<code class="docutils literal notranslate"><span class="pre">sodipodi:namedview</span></code> settings (<code class="docutils literal notranslate"><span class="pre">svg.formats.inkscape.namedview(doc.root)</span></code> returns the element), metadata (<code class="docutils literal notranslate"><span class="pre">rdf:</span></code>, <code class="docutils literal notranslate"><span class="pre">cc:</span></code>, <code class="docutils literal notranslate"><span class="pre">dc:</span></code>) and attributes of any other namespace are
 kept untouched, with the prefixes the file declared. svgwriter draws a path effect’s result (<code class="docutils literal notranslate"><span class="pre">d</span></code>), which is
 what Inkscape saved.</p>
 </section>
-<section id="the-inkscape-extension">
-<h2>The Inkscape extension<a class="headerlink" href="#the-inkscape-extension" title="Link to this heading">¶</a></h2>
+<section id="svgwriter-inside-other-apps">
+<h2>svgwriter inside other apps<a class="headerlink" href="#svgwriter-inside-other-apps" title="Link to this heading">¶</a></h2>
+<p>svgwriter also runs inside drawing applications, so code, themes and exporters are a menu item away. Each
+app gets a thin adapter that speaks its extension protocol; the actions themselves live in
+<a class="reference internal" href="../reference/host.html#module-svgwriter.tools.host" title="svgwriter.tools.host"><code class="xref py py-mod docutils literal notranslate"><span class="pre">svgwriter.tools.host</span></code></a>, the same for every app: load the drawing the app hands over, run code on it,
+save it through svgwriter, apply a theme, and give the drawing back, with errors worded for the app’s
+error dialog (<a class="reference internal" href="../reference/errors.html#svgwriter.errors.HostError" title="svgwriter.errors.HostError"><code class="xref py py-class docutils literal notranslate"><span class="pre">HostError</span></code></a>). Inkscape is the first app; others can follow with
+an adapter of their own.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">host</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="sa">b</span><span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"&gt;&lt;rect id="box" width="40" height="20"/&gt;&lt;/svg&gt;'</span><span class="p">)</span>
+<span class="n">host</span><span class="o">.</span><span class="n">run_code</span><span class="p">(</span><span class="s1">'doc["box"].rotate(10)</span><span class="se">\n</span><span class="s1">doc.circle(70, 25, 10, fill="gold")'</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">host</span><span class="o">.</span><span class="n">selected</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">]))</span>
+<span class="n">host</span><span class="o">.</span><span class="n">apply_theme</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"accent"</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="n">host</span><span class="o">.</span><span class="n">selected</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">]))</span>
+<span class="n">host</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"from-host.png"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"dpi=192"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-inkscape-5-0.svg"><img alt="What the code above draws" src="../_images/guides-inkscape-5-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<section id="inkscape">
+<h3>Inkscape<a class="headerlink" href="#inkscape" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">plugins/inkscape</span></code> folder of the repository (also attached to each release as
 <code class="docutils literal notranslate"><span class="pre">svgwriter-inkscape.zip</span></code>) adds three effects under <strong>Extensions &gt; svgwriter</strong>:</p>
 <ul class="simple">
@@ -530,8 +514,10 @@ installed on Windows, macOS or Linux, and a missing family falls back with a war
 <p>To install, copy the folder’s <code class="docutils literal notranslate"><span class="pre">.inx</span></code> and <code class="docutils literal notranslate"><span class="pre">.py</span></code> files into a folder inside Inkscape’s user extensions
 folder (shown under <strong>Edit &gt; Preferences &gt; System</strong>) and restart Inkscape. The extensions need a Python
 with svgwriter: either set Inkscape’s <code class="docutils literal notranslate"><span class="pre">python-interpreter</span></code> preference to one, or set the
-<code class="docutils literal notranslate"><span class="pre">SVGWRITER_PYTHON</span></code> environment variable so only the svgwriter extensions use it. The folder’s
-<code class="docutils literal notranslate"><span class="pre">README.md</span></code> has the details for each system.</p>
+<code class="docutils literal notranslate"><span class="pre">SVGWRITER_PYTHON</span></code> environment variable so only the svgwriter extensions use it
+(<code class="docutils literal notranslate"><span class="pre">host.interpreter()</span></code> prints the Python svgwriter runs in). The folder’s <code class="docutils literal notranslate"><span class="pre">README.md</span></code> has the details for
+each system.</p>
+</section>
 </section>
 </section>
 
@@ -594,11 +580,12 @@ with svgwriter: either set Inkscape’s <code class="docutils literal notranslat
 <li><a class="reference internal" href="#labels-as-names">Labels as names</a></li>
 <li><a class="reference internal" href="#rotation-centres">Rotation centres</a></li>
 <li><a class="reference internal" href="#stars-polygons-and-arcs">Stars, polygons and arcs</a></li>
-<li><a class="reference internal" href="#connectors">Connectors</a></li>
-<li><a class="reference internal" href="#guides">Guides</a></li>
 <li><a class="reference internal" href="#export-hints">Export hints</a></li>
 <li><a class="reference internal" href="#kept-as-they-are">Kept as they are</a></li>
-<li><a class="reference internal" href="#the-inkscape-extension">The Inkscape extension</a></li>
+<li><a class="reference internal" href="#svgwriter-inside-other-apps">svgwriter inside other apps</a><ul>
+<li><a class="reference internal" href="#inkscape">Inkscape</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

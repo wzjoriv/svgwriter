@@ -1,11 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="200" height="100" viewBox="0 0 200 100" version="1.1">
-  <sodipodi:namedview>
-    <sodipodi:guide position="20,100" orientation="1,0" inkscape:locked="false" inkscape:label="margin"/>
-    <sodipodi:guide position="0,50" orientation="0,1" inkscape:locked="false"/>
-    <sodipodi:guide position="100,50" orientation="0.707106781,0.707106781" inkscape:locked="false" inkscape:color="#ff0000"/>
-  </sodipodi:namedview>
-  <rect x="20" y="20" width="160" height="60" fill="lightsteelblue"/>
-  <line x1="20" y1="0" x2="20" y2="100" stroke="red" stroke-width="0.5" stroke-dasharray="4 2"/>
-  <line x1="0" y1="50" x2="200" y2="50" stroke="red" stroke-width="0.5" stroke-dasharray="4 2"/>
-  <line x1="50" y1="0" x2="150" y2="100" stroke="red" stroke-width="0.5" stroke-dasharray="4 2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50">
+  <style type="text/css">.s61adca_filtered-1{filter:url(#s61adca_filter1)}</style>
+  <style id="s61adca_svgwriter-theme" type="text/css">.s61adca_role-accent { fill:#b45309;stroke:none }</style>
+  <defs>
+    <filter id="s61adca_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s61adca_feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
+      <feFlood id="s61adca_feFlood1" flood-color="#b45309" flood-opacity="0.45" result="feFlood1-out"/>
+      <feComposite id="s61adca_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect id="s61adca_box" width="40" height="20" transform="rotate(10 20 10)" class="s61adca_role-accent s61adca_filtered-1" fill="#b45309" stroke="none"/>
+  <circle cx="70" cy="25" r="10" fill="gold"/>
 </svg>

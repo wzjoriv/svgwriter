@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Types" href="types.html"><link rel="prev" title="Project" href="project.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Types" href="types.html"><link rel="prev" title="Other apps" href="host.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -288,10 +288,10 @@
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="host.html">Other apps</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="types.html">Types</a></li>
 </ul>
@@ -436,6 +436,23 @@ it was and what brings it back (usually importing the module that defines it).</
 </dd></dl>
 
 <dl class="py exception">
+<dt class="sig sig-object py" id="svgwriter.errors.HostError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">HostError</span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_errors.html#HostError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.errors.HostError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
+<p>An action run from another application (an Inkscape extension, …) that failed; the message is for its user.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">host</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">host</span><span class="o">.</span><span class="n">parse_options</span><span class="p">(</span><span class="s2">"dpi"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">HostError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<span class="go">option 'dpi' needs the form name=value</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py exception">
 <dt class="sig sig-object py" id="svgwriter.errors.OfficeExtraError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OfficeExtraError</span></span><a class="headerlink" href="#svgwriter.errors.OfficeExtraError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImportError</span></code></a></p>
@@ -461,9 +478,9 @@ drawn element lives in one place.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-errors-3-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-3-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-errors-4-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-4-0-0.svg" style="width: 60px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-errors-3-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-3-0-1.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-errors-4-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-4-0-1.svg" style="width: 60px;" />
 </a>
 </figcaption>
 </figure>
@@ -658,14 +675,14 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="project.html">
+          <a class="prev-page" href="host.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Project</div>
+                <div class="title">Other apps</div>
                 
               </div>
             </a>
@@ -705,6 +722,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 <li><a class="reference internal" href="#svgwriter.errors.ExportLossWarning"><code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.FFmpegError"><code class="docutils literal notranslate"><span class="pre">FFmpegError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.FFmpegNotFoundError"><code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.HostError"><code class="docutils literal notranslate"><span class="pre">HostError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.OfficeExtraError"><code class="docutils literal notranslate"><span class="pre">OfficeExtraError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.OtherDocumentError"><code class="docutils literal notranslate"><span class="pre">OtherDocumentError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.PathSyntaxError"><code class="docutils literal notranslate"><span class="pre">PathSyntaxError</span></code></a></li>

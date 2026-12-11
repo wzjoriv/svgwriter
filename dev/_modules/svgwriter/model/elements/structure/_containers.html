@@ -287,10 +287,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../reference/host.html">Other apps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/errors.html">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/types.html">Types</a></li>
 </ul>
@@ -545,9 +545,10 @@
 <div class="viewcode-block" id="Layer">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Layer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Layer</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""An Inkscape layer: a :class:`Group` with a name, visibility and a lock.</span>
+<span class="w">    </span><span class="sd">"""A layer: a :class:`Group` with a name, visibility and a lock.</span>
 
-<span class="sd">    Everything a group does works on a layer. Layers are normally top-level</span>
+<span class="sd">    Everything a group does works on a layer. SVG files store it as an Inkscape</span>
+<span class="sd">    layer, DXF files as a DXF layer, and plotter exports draw one pass per layer. Layers are normally top-level</span>
 <span class="sd">    (children of the root); Inkscape also accepts layers inside layers, and a</span>
 <span class="sd">    layer inside a plain group is allowed.</span>
 

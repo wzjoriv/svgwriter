@@ -287,10 +287,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/theme.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../../reference/inkscape.html">Inkscape</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../reference/host.html">Other apps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/errors.html">Errors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/types.html">Types</a></li>
 </ul>
@@ -358,7 +358,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._path_shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathShapes</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....formats.inkscape.connectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Connection</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">PathDataLike</span><span class="p">,</span> <span class="n">Pivot</span><span class="p">,</span> <span class="n">StyleLike</span><span class="p">,</span> <span class="n">TransformLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
@@ -556,35 +555,6 @@
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">d</span>  <span class="c1"># type: ignore[assignment]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_assign</span><span class="p">(</span><span class="n">path_length</span><span class="o">=</span><span class="n">path_length</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">connects</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Connection</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The objects this path joins as an Inkscape connector, or None for a plain path.</span>
-
-<span class="sd">        Assign ``(start, end)`` to attach the path to two elements</span>
-<span class="sd">        (``inkscape:connection-start`` and ``-end``; it is redrawn as a straight</span>
-<span class="sd">        line between their centres), or None to detach it.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; doc = svg.Document(100, 40)</span>
-<span class="sd">        &gt;&gt;&gt; a, b = doc.circle(10, 20, 5), doc.circle(90, 20, 5)</span>
-<span class="sd">        &gt;&gt;&gt; wire = doc.path(stroke="black")</span>
-<span class="sd">        &gt;&gt;&gt; wire.connects = (a, b)</span>
-<span class="sd">        &gt;&gt;&gt; wire.connects.start is a, str(wire.d)</span>
-<span class="sd">        (True, 'M10 20 L90 20')</span>
-<span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">....formats.inkscape.connectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">connection</span>
-
-        <span class="k">return</span> <span class="n">connection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-
-    <span class="nd">@connects</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">connects</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">....formats.inkscape.connectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">connect</span>
-
-        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">value</span>
-        <span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">d</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
