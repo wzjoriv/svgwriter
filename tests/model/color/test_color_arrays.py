@@ -40,7 +40,7 @@ class TestShapes:
         assert np.asarray(grid).shape == (2, 3, 4) and len(list(grid)) == 2
 
     def test_wrong_channels_name_the_space(self):
-        with pytest.raises(ValueError, match=r"oklab.*3 channels.*4.*\(2, 5\)"):
+        with pytest.raises(ValueError, match=r"oklab needs 3 channels \(4 with alpha\), got 5"):
             svg.Color(np.zeros((2, 5)), "oklab")
 
     def test_scalar_alpha_stays_scalar(self):

@@ -4,8 +4,9 @@ RGBA colors with channels in ``0..1`` and the SVG/CSS color syntaxes.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from functools import lru_cache
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 
@@ -18,6 +19,7 @@ from ._constants import (
     FUNCTION_RE,
     HEX_LONG,
     HEX_SHORT,
+    ICC_FUNCTION,
     ICC_RE,
 )
 from ._construct import ColorConstructors
@@ -25,14 +27,14 @@ from ._css import ColorText
 from ._difference import ColorDifference
 from ._maths import ColorMaths
 from ._named import NAMED_COLORS, standard_name
-from ._parsing import color_function
-from ._space import SRGB, ColorSpace
+from ._parsing import color_function, icc_parts, profiled_color
+from ._space import SRGB, ColorSpace, space_of
 from ._tones import ColorTones
 from ._vector import ColorArrays, equal, install
 from ._vector_shapes import VectorShapes
 
 if TYPE_CHECKING:
-    from ...types import AlphaLike, ArrayLike, ColorLike, ColorSpaceName
+    from ...types import AlphaLike, ArrayLike, ColorLike, ColorSpaceName, ProfileLike
 
 __all__ = ["Color", "as_color", "clamp", "parse_color"]
 
@@ -68,10 +70,11 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     """A colour, or many at once: channels in one colour space with straight alpha kept apart.
 
     ``Color(r, g, b, a=1.0)`` is one sRGB colour, every channel in ``0..1``. ``Color(values, space="srgb", *,
-    alpha=None)`` (a single argument, or values and a space name) takes the general form: `values` is colour
-    text, a ``Color``, a list of colours, or channels of shape ``(..., 3)`` in `space` (``(..., 4)`` with alpha
-    last) in the CSS units of :func:`~svgwriter.color.convert_array`; `alpha` is one float or an array that
-    broadcasts against the leading shape. Leading shape ``()`` is one colour.
+    profile=None, profiles=None, alpha=None)`` (a single argument, or values and a space name) takes the general
+    form: `values` is colour text, a ``Color``, a list of colours, a dict of channels by name (missing ones 0),
+    or channels of shape ``(..., C)`` in `space` (``(..., C + 1)`` with alpha last): ``C`` is 3 for the CSS
+    spaces, in the units of :func:`~svgwriter.color.convert_array`, 4 ink amounts ``0..1`` for ``"cmyk"``, and
+    one per channel of `profile`. Leading shape ``()`` is one colour. Four positional numbers are always RGBA.
 
     Parameters
     ----------
@@ -80,7 +83,14 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     a : float, optional
         Alpha (opacity) in ``0..1``; 1 is opaque. Defaults to 1.0.
     space : str, optional
-        The colour space of `values` in the general form. Defaults to ``"srgb"``.
+        The colour space of `values` in the general form: a CSS space or ``"cmyk"`` (ink amounts previewed
+        through the built-in Coated CMYK press). Defaults to None, sRGB or the space of `profile`.
+    profile : bytes or path or lcms2.Profile, optional
+        An ICC profile whose device values `values` are, named by its inks; with `space` too, the two must agree.
+        Defaults to None.
+    profiles : mapping of str to profile, optional
+        Profiles by name, so colour text ending in ``icc-color(name, ...)`` gives that profile's channels.
+        Defaults to None.
     alpha : float or array-like, optional
         Opacity in the general form. Defaults to None (opaque).
 
@@ -132,6 +142,8 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     ('#ff00ff', '#800080')
     >>> Color([0.7, 0.1, 30], "oklch")
     Color([0.7, 0.1, 30.0], space="oklch")
+    >>> Color("device-cmyk(0% 80% 100% 0%)")["m"]
+    0.8
     >>> import numpy as np
     >>> ramp = Color(["red"] * 3).mix("blue", np.linspace(0, 1, 3), space="oklch")
     >>> ramp.shape, ramp.hex.tolist(), ramp[1].hex
@@ -144,12 +156,14 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     __array_ufunc__ = None
 
     def __init__(self, r: float | ArrayLike | ColorLike, g: float | ColorSpaceName | None = None,
-                 b: float | None = None, a: float = 1.0, *, space: ColorSpaceName = "srgb",
+                 b: float | None = None, a: float = 1.0, *, space: ColorSpaceName | Literal["cmyk"] | None = None,
+                 profile: ProfileLike | None = None, profiles: Mapping[str, ProfileLike] | None = None,
                  alpha: AlphaLike | None = None) -> None:
         if g is None or isinstance(g, str):
             from ._vector import colors_of
 
-            made = colors_of(r, g if isinstance(g, str) else space, alpha=alpha)
+            given = profiled_color(r, profiles) if profiles and isinstance(r, str) else r
+            made = colors_of(given, space_of(g if isinstance(g, str) else space, profile), alpha=alpha)
             for slot in Color.__slots__:
                 setattr(self, slot, getattr(made, slot))
             return
@@ -249,17 +263,6 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
             raise TypeError(f"unhashable: a colour array of shape {self.shape}")
         return hash(self._key())
 
-    def __repr__(self) -> str:
-        if self._channels.ndim != 1:
-            return f"Color(shape={self.shape}, space={str(self._space)!r}, alpha={self.has_alpha})"
-        if self._space is SRGB and self._alpha is None and (self._name or parse_color(self.hex) == self):
-            return f"Color({self._name or self.hex!r})"
-        values = self._channels.tolist()
-        if self._space is SRGB and all(0.0 <= v <= 1.0 for v in values):
-            return f"Color({', '.join(map(repr, [*values, *([] if self._alpha is None else [self._alpha])]))})"
-        alpha = "" if self._alpha is None else f", alpha={self._alpha!r}"
-        return f"Color({values!r}, space={str(self._space)!r}{alpha})".replace("'", '"')
-
     def __str__(self) -> str:
         return self.svg_value() if self._channels.ndim == 1 else repr(self)
 
@@ -339,8 +342,9 @@ def parse_color(text: str) -> Color:
     ``xyz``/``xyz-d65`` or ``xyz-d50``, and ``device-cmyk()``. Both the comma syntax and the modern
     space-separated syntax with ``/ alpha`` work; ``none`` stands for a zero channel; hues take
     ``deg``, ``rad``, ``grad`` or ``turn``. Colors outside the sRGB gamut are clipped to it.
-    ``device-cmyk()`` is the naive formula with no profile. A trailing ``icc-color(...)`` is kept as text and
-    written back by :meth:`Color.svg_value`. Results are cached.
+    ``device-cmyk()`` keeps its ink amounts in the ``"cmyk"`` space. A trailing ``icc-color(...)`` is kept as
+    text and written back by :meth:`Color.svg_value`; ``Color(text, profiles=)`` reads it as profile channels
+    instead. Results are cached.
 
     Parameters
     ----------
@@ -370,6 +374,10 @@ def parse_color(text: str) -> Color:
     '#00ff00'
     """
     source = text.strip()
+    if source.lower().startswith(ICC_FUNCTION):
+        name = icc_parts(source)[0]
+        raise ValueError(f"icc-color names profile {name!r}, which is not loaded; pass profiles={{{name!r}: ...}} "
+                         "or give an sRGB fallback before it")
     icc = None
     match = ICC_RE.search(source)
     if match:

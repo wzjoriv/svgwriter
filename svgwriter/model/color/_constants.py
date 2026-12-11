@@ -14,6 +14,7 @@ __all__ = [
     "BRADFORD_D65_TO_D50",
     "CHANNEL_MAX",
     "COLOR_CHANNELS",
+    "CMYK_CHANNELS",
     "COMPACT_LIMIT",
     "EQUAL_DECIMALS",
     "FLOAT32_TOLERANCE",
@@ -43,6 +44,7 @@ __all__ = [
     "HEX_LONG",
     "HEX_SHORT",
     "IDENTITY",
+    "ICC_FUNCTION",
     "ICC_RE",
     "LAB_EPSILON",
     "LAB_KAPPA",
@@ -223,6 +225,8 @@ PARSE_ONLY_NAMES: Final = {"masooma": "green", "rosy": "purple"}
 
 CHANNEL_MAX: Final = 255
 COLOR_CHANNELS: Final = 3
+CMYK_CHANNELS: Final = ("c", "m", "y", "k")
+"""The channels of ``"cmyk"`` colours: cyan, magenta, yellow and black ink."""
 COMPACT_LIMIT: Final = 4096
 """Largest 1-D alpha array checked for being uniform (and then kept as one float) when a colour array is made."""
 EQUAL_DECIMALS: Final = 9
@@ -247,6 +251,8 @@ SRGB_GAMMA: Final = 2.4
 LUMA_WEIGHTS: Final = (0.2126, 0.7152, 0.0722)
 FUNCTION_RE: Final = re.compile(r"^(rgba?|hsla?|hsva?|hwb|lab|lch|oklab|oklch|color|device-cmyk)\(\s*(.*?)\s*\)$")
 ICC_RE: Final = re.compile(r"\s+(icc-color\([^)]*\))\s*$")
+ICC_FUNCTION: Final = "icc-color("
+"""How colour text that is only an ICC colour starts."""
 
 SRGB_DECODE_THRESHOLD: Final = 0.04045
 SRGB_ENCODE_THRESHOLD: Final = 0.0031308

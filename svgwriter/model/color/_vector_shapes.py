@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
-from ._constants import COLOR_CHANNELS, DEGREES
+from ._constants import DEGREES
 from ._space_info import SPACE_INFO
 
 if TYPE_CHECKING:
@@ -34,7 +34,7 @@ def _same_form(alpha: Any, ndim: int, op: Plane) -> Any:
 
 
 def _per_plane(colors: Color, op: Plane, *, keeps_form: bool = False) -> Color:
-    channels = np.stack([op(colors._channels[..., index]) for index in range(COLOR_CHANNELS)], axis=-1)
+    channels = np.stack([op(colors._channels[..., index]) for index in range(colors._space.size)], axis=-1)
     alpha = colors._alpha
     if isinstance(alpha, np.ndarray):
         alpha = _same_form(alpha, len(colors.shape), op) if keeps_form else op(np.array(colors._opacity()))
@@ -46,7 +46,7 @@ def _joined(colors: Sequence[Any], join: Callable[[list[np.ndarray]], np.ndarray
     parts = [module.as_vector(item) for item in colors]
     space = parts[0].space
     channels = np.stack([join([part._in(space)[..., index] for part in parts])
-                         for index in range(COLOR_CHANNELS)], axis=-1)
+                         for index in range(space.size)], axis=-1)
     alphas = [part._alpha for part in parts]
     if all(alpha is None for alpha in alphas):
         alpha = None
@@ -155,7 +155,7 @@ class VectorShapes:
         safe = np.where(total > 0, total, 1.0)
         planes = []
         hue = SPACE_INFO[colors._space].hue
-        for index in range(COLOR_CHANNELS):
+        for index in range(colors._space.size):
             plane = colors._channels[..., index]
             if index == hue:
                 turn = np.radians(plane)
@@ -172,10 +172,11 @@ class VectorShapes:
     def unique(self) -> Color:
         """The distinct colours, as a 1-D array sorted by channel."""
         colors = cast("Color", self)
-        rows = np.concatenate([colors._channels, colors._opacity()[..., None]], axis=-1).reshape(-1, COLOR_CHANNELS + 1)
+        size = colors._space.size
+        rows = np.concatenate([colors._channels, colors._opacity()[..., None]], axis=-1).reshape(-1, size + 1)
         found = np.unique(rows, axis=0)
-        alpha = found[:, COLOR_CHANNELS] if colors.has_alpha else None
-        return _vector_module().vector(found[:, :COLOR_CHANNELS], alpha, colors._space)
+        alpha = found[:, size] if colors.has_alpha else None
+        return _vector_module().vector(found[:, :size], alpha, colors._space)
 
     def __array_function__(self, func: Any, types: Any, args: Any, kwargs: Any) -> Any:
         if func in SINGLE and args and args[0] is self:
