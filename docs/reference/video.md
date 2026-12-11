@@ -1,6 +1,7 @@
 # Animation export
 
-Scenes, frame rendering and ffmpeg encoding. `svg.Scene` is exported at the top level as well.
+Scenes, frame rendering, ffmpeg encoding and footage. `svg.Scene`, `svg.Footage` and `svg.Video` are
+exported at the top level as well.
 
 ```{eval-rst}
 .. autosummary::
@@ -8,6 +9,12 @@ Scenes, frame rendering and ffmpeg encoding. `svg.Scene` is exported at the top 
    svgwriter.motion.video.Scene
    svgwriter.motion.video.Scene.attach
    svgwriter.motion.video.Scene.bake
+   svgwriter.motion.video.Scene.to_video
+   svgwriter.motion.video.Footage
+   svgwriter.motion.video.Footage.span
+   svgwriter.motion.video.Footage.from_array
+   svgwriter.motion.video.Video
+   svgwriter.motion.video.clear_cache
    svgwriter.motion.video.load_scenes
 ```
 

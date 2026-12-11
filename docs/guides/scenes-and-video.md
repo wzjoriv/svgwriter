@@ -6,7 +6,7 @@ itself (presets, easing, tweening) is in the [Animation guide](animation.md).
 
 ## Python updates and SMIL together
 
-A scene or `render_animation` can drive the same drawing from Python (`update`) and from SMIL. For each
+A scene can drive the same drawing from Python (`update`) and from SMIL. For each
 frame at time `t`:
 
 1. `update(t)` runs first and changes the document;
@@ -39,24 +39,28 @@ frame = Drift().at(1.0)                   # cx 60 from Python, r 20 from SMIL, f
 
 ## Video through ffmpeg
 
-`render_animation` draws frames and pipes them to ffmpeg (mp4, gif, webm, mov, apng; a `.png` path
-writes numbered frames). The `update` callback changes the document for each frame:
+`to_video()` draws every frame and pipes it to ffmpeg, returning the video as `svg.Footage`;
+`footage.save(path)` copies it out. A document plays its SMIL; a scene runs its Python too:
 
 ```python
-import math
-
 doc = svg.Document(100, 100)
-ball = doc.circle(50, 50, 6, fill="tomato")
+doc.circle(50, 50, 20, fill="tomato").animate.fade_in(dur=1)
 
-def update(document, seconds):
-    ball.place(50 + 30 * math.cos(math.pi * seconds), 50 + 30 * math.sin(math.pi * seconds))
-
-# doc.render_animation("orbit.mp4", fps=30, duration=2, renderer="skia", update=update)
+# doc.to_video(fps=30).save("fade.mp4")
+# doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v
+# Pulse().to_video(format="gif")         # a scene (below); also "webm", "mov", "m4v", "apng"
 ```
 
+Videos are kept in a cache by content: rendering the same drawing with the same settings again returns
+the cached file at once, and any change to the drawing at any frame renders anew. The cache holds the 64
+most recently used videos, up to 1 GB, and `svg.video.clear_cache()` empties it (`SVGWRITER_VIDEO_CACHE`
+moves it); `to_video(cache=False)` skips it.
+
 The built-in `"skia"` renderer returns raw RGBA frames. Any callable `renderer(document, seconds)` that
-returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name. Missing ffmpeg
-raises `FFmpegNotFoundError` before any rendering.
+returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name; a custom
+renderer is known to the cache only by its name, so pass `cache=False` while changing one. Missing
+ffmpeg raises `FFmpegNotFoundError` before any rendering, except for GIF, which has a built-in encoder.
+A stalled ffmpeg is stopped, with every process it started, after two minutes without progress.
 
 ## Scenes
 
@@ -81,6 +85,7 @@ pulse = Pulse()
 still = pulse.render_png(1.0)        # PNG bytes of the frame at 1 s
 pulse.at(1.0)                    # the same frame as a Document
 frames = list(pulse.frames())    # 48 frames, not encoded
+# pulse.to_video()               # the video as svg.Footage, cached
 # pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames
 ```
 
@@ -194,15 +199,25 @@ last moment.
 
 ## Video in
 
-`svgwriter.motion.video.Video(path)` reads a video lazily through ffmpeg: `video[i]` is frame `i` as an
-`<image>`, `video.at(seconds)` the frame shown at that time, and iterating streams every frame as a
-numpy array. Mix footage with vector animation in `update`:
+`svg.Footage(path)` reads a video lazily through ffmpeg: `footage[i]` is frame `i` as an `svg.Image`,
+`footage.at(seconds)` the frame shown at that time, and iterating streams every frame. Slices and
+`footage.span(start, end)` (in seconds) are views of the same frames, so cutting costs nothing until a
+frame is used; `footage.save(path)` writes a view as a new file. `svg.Footage.from_array(frames, fps=)`
+makes footage from a `(count, height, width[, channels])` array or a list of images. `doc.add(footage)`
+places an `svg.Video`, an image showing the first frame (`svg.Video(footage, x, y, time=2.0)` picks
+another; assigning `video.time` shows another frame). Mix footage with vector animation in a scene's `update`:
 
 ```python
-from svgwriter.motion.video import Video
+class Overlay(svg.Scene):
+    width, height, duration = 320, 180, 3.0
 
-# clip = Video("footage.mp4")
-# backdrop = doc.add(clip[0])
-# def update(document, seconds):
-#     backdrop.color = clip.at(seconds).color
+    def build(self, doc):
+        self.clip = svg.Footage("footage.mp4").span(5, 8)
+        self.backdrop = doc.add(self.clip)
+        doc.text("Live", 16, 32, fill="white")
+
+    def update(self, seconds):
+        self.backdrop.time = seconds
+
+# Overlay().to_video().save("overlay.mp4")
 ```
