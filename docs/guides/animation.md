@@ -35,7 +35,7 @@ stage.at(0.8)       # faded in and part-way through the first spin
 
 | Group | Presets |
 |---|---|
-| Appear / disappear | `show(at=)`, `hide(at=)` (at once), `fade_in`, `fade_out`, `draw` (stroke draws on), `wipe(side, soft=, out=)` (a hard or feathered edge, or a circle from the `"center"`), `typewriter` (text) |
+| Appear / disappear | `show(at=)`, `hide(at=)` (at once), `fade_in`, `fade_out` (from 0 to the element's own opacity and back), `draw` (stroke draws on), `wipe(side, soft=, out=)` (a hard or feathered edge, or a circle from the `"center"`), `typewriter` (text) |
 | Create | `create` (outline draws on, then the fill fades in), `uncreate` (the reverse), `write` (text character by character, a group child by child) |
 | Motion | `move_by(dx, dy)`, `move_to(x, y)`, `slide_in(side)`, `follow(path)`, `bounce`, `shake`, `press(depth=)` (dip and spring back, like a key) |
 | Turn, scale and skew | `rotate(angle)`, `scale(factor)` (or `(sx, sy)`), `skew(x=, y=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
@@ -142,7 +142,7 @@ A batch spreads its presets the same way with `stagger=`: `batch.animate.fade_in
 ## Started by a click or hover
 
 `element.animate.on(event)` gives the same presets, started by an event instead of the clock;
-`begin` becomes a delay after the event. Events are `"click"`, `"hover"`, `"leave"`, `"press"`,
+`begin` becomes a delay after the event. Events are `"click"`, `"hover"`, `"enter"`, `"leave"`, `"press"`,
 `"release"`, `"focus"` and `"blur"`, any SVG 1.1 event name, or one you register; a second argument names
 another element to watch:
 
@@ -151,17 +151,32 @@ doc = svg.Document(width=200, height=60)
 key = doc.rect(10, 10, 40, 40, rx=6, fill="teal")
 key.animate.on("click").pulse(0.3, repeat=1)            # the key bounces when clicked
 lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
-lamp.animate.on("hover", key).fade_in(0.4)              # the lamp lights up when the pointer reaches the key
+lamp.animate.on("click", key).tween("opacity", 0.3, 1, 0.4)  # the lamp lights up when the key is clicked
 ```
+
+A `"hover"` effect undoes itself: it plays while the pointer is over the element and plays back, from
+wherever it got to, when the pointer leaves. `"enter"` plays once when the pointer arrives and stays:
+
+```python
+doc = svg.Document(width=120, height=60)
+card = doc.rect(10, 10, 100, 40, rx=6, fill="teal", opacity=0.6, id="card")
+card.animate.on("hover").tween("opacity", 0.6, 1, 0.2)  # brightens on hover, dims again on leave
+card.animate.on("enter").pulse(0.3, repeat=1)           # bounces each time the pointer arrives
+```
+
+In SVG the hover is `begin="card.mouseover"` plus a second animation with `begin="card.mouseout"` that
+goes back to the start value; a `set`, a repeating animation or an additive one (`move_by`) stops on
+mouseout instead, the additive one playing its keyframes back from the end.
 
 No script is involved: the file stays plain SVG 1.1 and plays in browsers and SVG viewers. PowerPoint
 plays click, press and release starts as triggers on the clicked shape (and reading the deck back gives
-click starts again); it has no hover trigger. Still images, PDF, video and other formats without events
-show the resting state.
+click starts again); it has no hover or enter trigger. Still images, PDF, video and other formats without
+events show the resting state.
 
 Events live in `svg.registry.event`. Register one of your own with the SVG 1.1 event it starts on in SVG
-and HTML; formats map the events they support, and one a format can't express (an event registered
-without `svg=`, a hover in PowerPoint) keeps the resting state and is listed in the export's loss warning:
+and HTML, and with `back=` the event that plays it back (`"hover"` has `back="mouseout"`). Formats map
+the events they support, and one a format can't express (an event registered without `svg=`, a hover in
+PowerPoint) keeps the resting state and is listed in the export's loss warning:
 
 ```python
 svg.registry.event("longpress", svg="mousedown")      # SVG and HTML start it on mousedown

@@ -41,18 +41,19 @@ def _losses(caught) -> list[str]:
 
 def test_built_in_events_and_their_svg_tokens():
     names = EVENTS.list()
-    assert names[:7] == ["click", "hover", "leave", "press", "release", "focus", "blur"]
+    assert names[:8] == ["click", "hover", "enter", "leave", "press", "release", "focus", "blur"]
     assert {"mousemove", "activate", "DOMActivate", "load", "SVGLoad"} <= set(names)
-    assert EVENTS.get("hover") == Event("hover", "mouseover")
+    assert EVENTS.get("hover") == Event("hover", "mouseover", "mouseout")
+    assert EVENTS.get("enter") == Event("enter", "mouseover")
     assert EVENTS.get("blur").svg == "focusout" and EVENTS.get("mousemove").svg == "mousemove"
     assert EVENTS.kind == "event" and EVENTS.group == "svgwriter.event"
     assert svg.registry.event is EVENTS
 
 
 def test_the_begin_keeps_the_event_name_and_writes_the_token():
-    doc, key = _keyed("hover")
+    doc, key = _keyed("enter")
     begin = key.children[-1].get("begin")
-    assert isinstance(begin, svg.EventStart) and begin.event == "hover" and begin.svg_event == "mouseover"
+    assert isinstance(begin, svg.EventStart) and begin.event == "enter" and begin.svg_event == "mouseover"
     assert 'begin="key.mouseover+0.25s"' in str(doc)
 
 

@@ -249,7 +249,7 @@ Update: TypeAlias = "Callable[[Document, float], object]"
 AttributeType: TypeAlias = _AttributeType
 """Where an animated attribute lives (``attribute_type=``): a CSS property, an XML attribute, or ``"auto"``."""
 EventName: TypeAlias = Literal[
-    "click", "hover", "leave", "press", "release", "focus", "blur", "mousedown", "mouseup", "mouseover",
+    "click", "hover", "enter", "leave", "press", "release", "focus", "blur", "mousedown", "mouseup", "mouseover",
     "mousemove", "mouseout", "focusin", "focusout", "activate", "DOMActivate", "DOMFocusIn", "DOMFocusOut", "load",
     "SVGLoad",
 ]

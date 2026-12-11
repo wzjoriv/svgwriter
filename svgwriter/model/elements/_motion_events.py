@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from ._motion import Motion
     from .core import Element
 
-__all__ = ["EventStart", "Triggered"]
+__all__ = ["EventStart", "Triggered", "play_back"]
 
 
 @dataclass(frozen=True)
@@ -35,6 +35,9 @@ class EventStart:
         The registered event name (``"click"``, ``"hover"``, ``"longpress"``, ...).
     offset : float, optional
         Seconds after the event. Defaults to 0.
+    back : bool, optional
+        Start on the event that plays the animation back (``mouseout`` for ``"hover"``) instead. Defaults
+        to False.
 
     Examples
     --------
@@ -43,11 +46,14 @@ class EventStart:
     'key.click+0.25s'
     >>> str(svg.EventStart(svg.rect(0, 0, 1, 1, id="key"), "hover"))
     'key.mouseover'
+    >>> str(svg.EventStart(svg.rect(0, 0, 1, 1, id="key"), "hover", back=True))
+    'key.mouseout'
     """
 
     source: Element
     event: str
     offset: float = 0.0
+    back: bool = False
 
     @property
     def svg_event(self) -> str | None:
@@ -55,7 +61,9 @@ class EventStart:
         from ..._internal._presets import EVENTS
 
         found = EVENTS.find(self.event)
-        return None if found is None else found.svg
+        if found is None:
+            return None
+        return found.back if self.back else found.svg
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
         """The ``begin`` text, such as ``key.click`` or ``key.mouseover+1s``; ``indefinite`` (resting state) when
@@ -74,7 +82,9 @@ class Triggered:
     """``element.animate.on(event)``: the same presets, started by *event* instead of the clock.
 
     Each preset's ``begin`` becomes a delay after the event. Browsers and SVG viewers play the animation
-    when the event happens; still images, PDF and video show the resting state.
+    when the event happens; still images, PDF and video show the resting state. An event registered with
+    ``back=`` (``"hover"``) also plays each animation back, from wherever it got to, when that event
+    happens, so a hover effect undoes itself when the pointer leaves.
 
     Parameters
     ----------
@@ -100,15 +110,19 @@ class Triggered:
     >>> _ = key.animate.on("click").pulse(0.3)
     >>> key.children[-1].get("begin").svg_value()
     'key.click'
+    >>> _ = key.animate.on("hover").tween("opacity", 1, 0.5, 0.2)
+    >>> [str(node.get("begin")) for node in key.children[-2:]]
+    ['key.mouseover', 'key.mouseout']
     """
 
-    __slots__ = ("event", "motion", "source")
+    __slots__ = ("back", "event", "motion", "source")
 
     def __init__(self, motion: Motion, event: EventLike, source: Element | None = None) -> None:
         from ..._internal._presets import EVENTS, Event
 
         self.motion = motion
         self.event = EVENTS.get(event.name if isinstance(event, Event) else event).name
+        self.back = EVENTS.get(self.event).back is not None
         self.source = motion.element if source is None else source
         self.source.ensure_id()
 
@@ -120,15 +134,89 @@ class Triggered:
         def started(*args: Any, **options: Any) -> Triggered:
             before = {id(node) for node in _animations(self.motion.element)}
             preset(*args, **options)
-            for node in _animations(self.motion.element):
-                if id(node) not in before:
-                    node.attributes["begin"] = EventStart(self.source, self.event, _seconds(node.get("begin")))
+            for node in [node for node in _animations(self.motion.element) if id(node) not in before]:
+                node.attributes["begin"] = EventStart(self.source, self.event, _seconds(node.get("begin")))
+                if self.back:
+                    play_back(node, EventStart(self.source, self.event, back=True))
             return self
 
         return started
 
     def __dir__(self) -> list[str]:
         return dir(self.motion)
+
+
+def play_back(animation: Element, begin: EventStart) -> None:
+    """Undo *animation* when *begin* happens, by ending it there or adding a sibling that plays it back.
+
+    A ``<set>`` and a repeating animation stop there. A plain animation is played back as a to-animation of
+    its first value, so it leaves from wherever the forward one got to. An additive or motion-path one
+    stops and plays its keyframes in reverse from the end.
+
+    Parameters
+    ----------
+    animation : Element
+        A SMIL animation started by an event, already in its parent.
+    begin : EventStart
+        The event that plays it back.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> dot = svg.Document(20, 20).circle(10, 10, 5, id="dot")
+    >>> _ = dot.animate.on("hover").fade_out(0.4)
+    >>> back = dot.children[-1]
+    >>> str(back.get("begin")), back.get("to"), back.get("from")
+    ('dot.mouseout', 1.0, None)
+    """
+    parent = animation.parent
+    keyframes = _keyframes(animation)
+    additive = str(animation.get("additive", "replace")) == "sum" or animation.get("by") is not None
+    repeats = str(animation.get("repeatCount", "1")) not in ("1", "1.0") or animation.get("repeatDur") is not None
+    if parent is None or animation.tag == "set" or repeats:
+        animation.update(end=begin, fill="remove")
+        return
+    if additive or animation.tag == "animateMotion":
+        animation.update(end=begin, fill="remove")
+    changes: dict[str, Any] = {"begin": begin, "fill": "freeze", "repeatCount": None, "repeatDur": None,
+                               "end": None}
+    if animation.tag == "animateMotion" and keyframes is None:
+        changes.update(keyPoints="1;0", keyTimes="0;1", calcMode="linear", keySplines=None)
+    elif keyframes is None:
+        return
+    elif additive or animation.tag == "animateMotion":
+        times, splines = animation.get("keyTimes"), animation.get("keySplines")
+        changes.update(values=";".join(reversed(keyframes)), to=None, by=None, keyTimes=None if times is None else
+                       ";".join(format_number(1 - float(t)) for t in reversed(str(times).split(";"))),
+                       keySplines=None if splines is None else
+                       ";".join(_mirror(spline) for spline in reversed(str(splines).split(";"))))
+        changes["from"] = None
+    else:
+        splines = str(animation.get("keySplines") or "").split(";")
+        single = animation.get("keySplines") is not None and len(splines) == 1
+        first = keyframes[0] if animation.get("values") is not None else animation.get("from")
+        changes.update(values=None, by=None, to=first, keyTimes="0;1" if single else None, keySplines=_mirror(splines[0]) if single
+                       else None, calcMode="spline" if single else None)
+        changes["from"] = None
+    reverse = animation.clone()
+    for name, value in changes.items():
+        reverse.set(name, value)
+    parent.insert(parent.children.index(animation) + 1, reverse)
+
+
+def _keyframes(animation: Element) -> list[str] | None:
+    """The values *animation* passes through, first to last, or None when it names no start."""
+    values = animation.get("values")
+    if values is not None:
+        return [part.strip() for part in str(values).split(";") if part.strip()]
+    start, stop = animation.get("from"), animation.get("to")
+    return None if start is None or stop is None else [str(start), str(stop)]
+
+
+def _mirror(spline: str) -> str:
+    """The ``keySplines`` entry easing the same way played backwards."""
+    x1, y1, x2, y2 = (float(n) for n in spline.replace(",", " ").split())
+    return " ".join(format_number(n) for n in (1 - x2, 1 - y2, 1 - x1, 1 - y1))
 
 
 def _animations(element: Element) -> list[Element]:
