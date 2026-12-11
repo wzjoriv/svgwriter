@@ -15,6 +15,7 @@ from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
 from ...model.elements.shapes import Connector, Path
 from ...model.elements.structure import Group, Layer
+from ._color_profiles import reopen_colors
 from ._component import is_component_uri, restore
 from ._inkscape import read_transform_centers
 
@@ -209,6 +210,7 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
                 if uri not in _IMPLIED and not is_component_uri(uri)}
     element.attributes = {**element.attributes, **declared}
     read_transform_centers(element)
+    reopen_colors(element)
     if found:
         element = restore(element, found, component_prefixes, plain=plain)
     return element

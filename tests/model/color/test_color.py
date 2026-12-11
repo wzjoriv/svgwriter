@@ -83,7 +83,8 @@ def test_names_and_output() -> None:
     assert str(parse_color("tomato")) == "tomato"
     assert str(Color.from_uint8(255, 99, 71)) == "#ff6347"
     assert parse_color("tomato") == Color.from_uint8(255, 99, 71)
-    assert str(parse_color("tomato").with_alpha(0.5)) == "#ff6347"
+    assert str(parse_color("tomato").with_alpha(0.5)) == "rgba(255, 99, 71, 0.5)"
+    assert parse_color("tomato").with_alpha(0.5).svg_value() == "#ff6347"
     assert parse_color("red").with_alpha(0.5).to_css() == "rgba(255, 0, 0, 0.5)"
     assert parse_color("red").to_css() == "red"
 
@@ -91,7 +92,8 @@ def test_names_and_output() -> None:
 def test_icc_color() -> None:
     color = parse_color("#cd853f icc-color(acmecmyk, 0.11, 0.48, 0.83, 0.00)")
     assert color.uint8[:3] == (205, 133, 63)
-    assert str(color) == "#cd853f icc-color(acmecmyk, 0.11, 0.48, 0.83, 0.00)"
+    assert color.svg_value() == "#cd853f icc-color(acmecmyk, 0.11, 0.48, 0.83, 0.00)"
+    assert str(color) == "#cd853f"
     assert color == parse_color("#cd853f")
 
 

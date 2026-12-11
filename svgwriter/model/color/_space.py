@@ -34,7 +34,7 @@ class ColorSpace(str):
     profile: Any
     """The ``lcms2.Profile`` the channels are device values of, or None for a CSS space."""
     key: bytes
-    """The identity: the CSS name, or the profile's MD5 (its header ID, computed when blank)."""
+    """The identity: the CSS name, or the MD5 of the profile's bytes."""
     device: bool
     """Whether the channels are device values LittleCMS converts (``"cmyk"`` and profile spaces), not CSS maths."""
 

@@ -54,3 +54,14 @@ def test_profile_spaces_compare_by_profile():
     assert profile_space(coated_cmyk()).channels == ("c", "m", "y", "k")
     assert isinstance(pickle.loads(pickle.dumps(first)), ColorSpace)
     assert pickle.loads(pickle.dumps(first)) == first
+
+
+def test_profiles_sharing_a_header_id_get_their_own_key():
+    data = bytearray(coated_cmyk().to_bytes())
+    assert bytes(data[84:100]).strip(b"\x00")
+    edited = bytearray(data)
+    edited[-1] ^= 0xFF
+    first, second = load_profile(bytes(data)), load_profile(bytes(edited))
+    assert second is not None and bytes(first.profile_id) == bytes(second.profile_id)
+    assert profile_key(first) != profile_key(second)
+    assert profile_space(first) is not profile_space(second)

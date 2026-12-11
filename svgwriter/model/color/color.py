@@ -15,6 +15,7 @@ from ..._internal._typing import N
 from ._adjust import ColorAdjustments
 from ._blending import ColorBlending
 from ._constants import (
+    DEVICE_CMYK,
     EQUAL_DECIMALS,
     FUNCTION_RE,
     HEX_LONG,
@@ -264,7 +265,7 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
         return hash(self._key())
 
     def __str__(self) -> str:
-        return self.svg_value() if self._channels.ndim == 1 else repr(self)
+        return self.to_css() if self._channels.ndim == 1 else repr(self)
 
     def __reduce__(self) -> Any:
         return _restore, (np.array(self._channels), self._alpha, self._space, self._name, self._icc)
@@ -342,7 +343,8 @@ def parse_color(text: str) -> Color:
     ``xyz``/``xyz-d65`` or ``xyz-d50``, and ``device-cmyk()``. Both the comma syntax and the modern
     space-separated syntax with ``/ alpha`` work; ``none`` stands for a zero channel; hues take
     ``deg``, ``rad``, ``grad`` or ``turn``. Colors outside the sRGB gamut are clipped to it.
-    ``device-cmyk()`` keeps its ink amounts in the ``"cmyk"`` space. A trailing ``icc-color(...)`` is kept as
+    ``device-cmyk()`` keeps its ink amounts in the ``"cmyk"`` space, also after an sRGB fallback
+    (``"#e57e22 device-cmyk(0 0.6 0.9 0)"``, as :meth:`Color.svg_value` writes). A trailing ``icc-color(...)`` is kept as
     text and written back by :meth:`Color.svg_value`; ``Color(text, profiles=)`` reads it as profile channels
     instead. Results are cached.
 
@@ -384,6 +386,10 @@ def parse_color(text: str) -> Color:
         icc = match.group(1)
         source = source[: match.start()]
     lowered = standard_name(source).lower()
+    fallback, _, device = lowered.rpartition(" " + DEVICE_CMYK)
+    if fallback and device:
+        parse_color(fallback)
+        return parse_color(DEVICE_CMYK + device)
     if lowered in NAMED_COLORS:
         r, g, b = NAMED_COLORS[lowered]
         return _tagged(Color.from_uint8(r, g, b), icc, lowered)
