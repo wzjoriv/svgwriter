@@ -65,14 +65,16 @@ def sample_stops(stops: Sequence[Stop], t: ArrayLike, interpolation: str | None)
 
     Offsets are clamped into ``0..1`` and made non-decreasing as SVG specifies; channels and opacity are
     blended straight (not premultiplied) in sRGB, or in linear light when *interpolation* is ``linearRGB``.
+    Stops all in one ink or profile space blend their inks linearly, as a press shading does, and stay there.
     """
     from ...color import Color, as_color
 
     if len(stops) < 1:
         raise ValueError("the gradient has no stops to sample")
-    space = "srgb-linear" if interpolation == LINEAR_RGB else "srgb"
-    offsets = np.maximum.accumulate(np.clip([float(stop.get("offset", 0)) for stop in stops], 0.0, 1.0))
     colors = [as_color(stop.get("stop-color", "black")) for stop in stops]
+    device = colors[0].space if colors[0].space.device and all(c.space == colors[0].space for c in colors) else None
+    space: Any = device or ("srgb-linear" if interpolation == LINEAR_RGB else "srgb")
+    offsets = np.maximum.accumulate(np.clip([float(stop.get("offset", 0)) for stop in stops], 0.0, 1.0))
     opacity = np.array([color.a * float(stop.get("stop-opacity", 1.0)) for color, stop in zip(colors, stops,
                                                                                                 strict=True)])
     channels = np.array([color.to(space).channels for color in colors])
@@ -85,6 +87,5 @@ def sample_stops(stops: Sequence[Stop], t: ArrayLike, interpolation: str | None)
     weight = np.clip(weight, 0.0, 1.0)
     mixed = channels[index] + (channels[following] - channels[index]) * weight[..., None]
     alpha = opacity[index] + (opacity[following] - opacity[index]) * weight
-    if np.ndim(where) == 0:
-        return Color(mixed, space, alpha=float(alpha)).to("srgb")
-    return Color(mixed, space, alpha=alpha if (alpha != 1).any() else None).to("srgb")
+    found = Color(mixed, space, alpha=float(alpha) if np.ndim(where) == 0 else alpha if (alpha != 1).any() else None)
+    return found if device else found.to("srgb")

@@ -7,17 +7,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
 from ...._internal._boxes import cached_box
-from ...._internal._frames import convert, convert_edge, space_of, spaced, spaced_box, spaced_edge
+from ...._internal._frames import convert, convert_edge, space_of, spaced, spaced_box
 from ...._internal._page import split_length
 from ...._internal._points import is_point
 from ...._internal._tree import settle_parent
 from ...pathdata.data import BBox
 from ...transform.matrix import Point
-from ._constants import BASELINE, ORIGIN
+from ._constants import BASELINE, BASELINE_POINTS, ORIGIN
+from ._points import Points
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
-    from ....types import LengthLike, Pivot, PointLike
+    from ....types import Pivot, PointLike
     from ...transform.matrix import Matrix
     from ..core import Element
 
@@ -26,11 +27,9 @@ __all__ = ["Placement"]
 
 def _target_point(target: Any, name: str) -> Point:
     """The named point of an element's bounds or a box, or a plain point as given."""
-    from ._transformable import Transformable
-
     if isinstance(target, BBox):
         return target.point(name)
-    if isinstance(target, Transformable):
+    if isinstance(target, Points):
         return target._named_point(name)
     try:
         x, y = target
@@ -45,7 +44,7 @@ else:
     _Host = object
 
 
-class Placement(_Host):
+class Placement(Points, _Host):
     """Anchors, placing and aligning; mixed into :class:`~svgwriter.model.elements.Transformable`."""
 
     __slots__ = ()
@@ -105,7 +104,10 @@ class Placement(_Host):
 
     def _point_names(self) -> tuple[str, ...]:
         names = (*BBox.point_names(), ORIGIN)
-        return (*names, BASELINE) if type(self)._baseline_point is not Placement._baseline_point else names
+        return (*names, BASELINE, *BASELINE_POINTS) if self._has_baseline() else names
+
+    def _has_baseline(self) -> bool:
+        return type(self)._baseline_point is not Placement._baseline_point
 
     def _check_point_name(self, name: str) -> None:
         if name not in self._point_names():
@@ -128,6 +130,8 @@ class Placement(_Host):
             from ._viewport import unsized_error
 
             raise unsized_error(self, f", so it has no {name!r} point")  # type: ignore[arg-type]
+        if name in BASELINE_POINTS:
+            return Point(box.x + BASELINE_POINTS[name] * box.width, self._baseline_point().y)  # type: ignore[union-attr]
         return box.point(name)
 
     @property
@@ -252,9 +256,9 @@ class Placement(_Host):
         >>> label.bbox
         BBox(x=15.0, y=12.0, width=10.0, height=4.0)
         """
-        if isinstance(target, (BBox, Placement)):
+        if isinstance(target, (BBox, Points)):
             goal = _target_point(target, to or at)
-            if isinstance(target, Placement) and target.parent is not self.parent:
+            if isinstance(target, Points) and target.parent is not self.parent:
                 goal = convert(spaced(goal, target.parent), self.parent)
             gx, gy = target._page_shift() if isinstance(target, Placement) else (0.0, 0.0)  # type: ignore[attr-defined]
         else:
@@ -304,123 +308,6 @@ class Placement(_Host):
         mx, my = self._page_shift()  # type: ignore[attr-defined]
         shift = (now - self._edge(side), late - (mx if side in ("left", "right") else my))
         self._shift_split(shift, (0.0, 0.0)) if side in ("left", "right") else self._shift_split((0.0, 0.0), shift)  # type: ignore[attr-defined]
-
-    @property
-    def left(self) -> float:
-        """Smallest x of :attr:`bbox`; assign to move the element so its left edge is there."""
-        return spaced_edge(self._edge("left"), self.parent, 0)
-
-    @left.setter
-    def left(self, value: LengthLike) -> None:
-        self._move_edge("left", value)
-
-    @property
-    def right(self) -> float:
-        """Largest x of :attr:`bbox`; assign to move the right edge there."""
-        return spaced_edge(self._edge("right"), self.parent, 0)
-
-    @right.setter
-    def right(self, value: LengthLike) -> None:
-        self._move_edge("right", value)
-
-    @property
-    def top(self) -> float:
-        """Smallest y of :attr:`bbox`; assign to move the top edge there."""
-        return spaced_edge(self._edge("top"), self.parent, 1)
-
-    @top.setter
-    def top(self, value: LengthLike) -> None:
-        self._move_edge("top", value)
-
-    @property
-    def bottom(self) -> float:
-        """Largest y of :attr:`bbox`; assign to move the bottom edge there."""
-        return spaced_edge(self._edge("bottom"), self.parent, 1)
-
-    @bottom.setter
-    def bottom(self, value: LengthLike) -> None:
-        self._move_edge("bottom", value)
-
-    @property
-    def center(self) -> Point:
-        """Centre of :attr:`bbox`; assign a point (``a.center = b.center``) to move it there."""
-        return self._read_point("center")
-
-    @center.setter
-    def center(self, value: PointLike) -> None:
-        self._move_point("center", value)
-
-    @property
-    def top_left(self) -> Point:
-        """Top-left corner of :attr:`bbox`; assign to move it there."""
-        return self._read_point("top_left")
-
-    @top_left.setter
-    def top_left(self, value: PointLike) -> None:
-        self._move_point("top_left", value)
-
-    @property
-    def top_center(self) -> Point:
-        """Middle of the top edge of :attr:`bbox`; assign to move it there."""
-        return self._read_point("top_center")
-
-    @top_center.setter
-    def top_center(self, value: PointLike) -> None:
-        self._move_point("top_center", value)
-
-    @property
-    def top_right(self) -> Point:
-        """Top-right corner of :attr:`bbox`; assign to move it there."""
-        return self._read_point("top_right")
-
-    @top_right.setter
-    def top_right(self, value: PointLike) -> None:
-        self._move_point("top_right", value)
-
-    @property
-    def center_left(self) -> Point:
-        """Middle of the left edge of :attr:`bbox`; assign to move it there."""
-        return self._read_point("center_left")
-
-    @center_left.setter
-    def center_left(self, value: PointLike) -> None:
-        self._move_point("center_left", value)
-
-    @property
-    def center_right(self) -> Point:
-        """Middle of the right edge of :attr:`bbox`; assign to move it there."""
-        return self._read_point("center_right")
-
-    @center_right.setter
-    def center_right(self, value: PointLike) -> None:
-        self._move_point("center_right", value)
-
-    @property
-    def bottom_left(self) -> Point:
-        """Bottom-left corner of :attr:`bbox`; assign to move it there."""
-        return self._read_point("bottom_left")
-
-    @bottom_left.setter
-    def bottom_left(self, value: PointLike) -> None:
-        self._move_point("bottom_left", value)
-
-    @property
-    def bottom_center(self) -> Point:
-        """Middle of the bottom edge of :attr:`bbox`; assign to move it there."""
-        return self._read_point("bottom_center")
-
-    @bottom_center.setter
-    def bottom_center(self, value: PointLike) -> None:
-        self._move_point("bottom_center", value)
-
-    @property
-    def bottom_right(self) -> Point:
-        """Bottom-right corner of :attr:`bbox`; assign to move it there."""
-        return self._read_point("bottom_right")
-
-    @bottom_right.setter
-    def bottom_right(self, value: PointLike) -> None:
-        self._move_point("bottom_right", value)
 
     @property
     def page_matrix(self) -> Matrix:
@@ -539,7 +426,16 @@ class Placement(_Host):
             from ._viewport import unsized_error
 
             raise unsized_error(self, f", so it has no {name!r} point")  # type: ignore[arg-type]
+        if name in BASELINE_POINTS:
+            return self._baseline_on(box, name)
         return box.point(name)  # type: ignore[no-any-return]
+
+    def _baseline_on(self, box: BBox, name: str) -> Point:
+        """The baseline point *name* in parent coordinates, across *box* (the element's :attr:`bbox`)."""
+        if not self._has_baseline():
+            raise ValueError(f"<{self.tag}> has no text, so it has no {name!r} point")  # type: ignore[attr-defined]
+        y = self.matrix.map(*self._baseline_point()).y  # type: ignore[misc]
+        return Point(box.x + BASELINE_POINTS[name] * box.width, y)
 
     @property
     def bbox(self) -> BBox | None:

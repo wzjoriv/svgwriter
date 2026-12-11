@@ -81,7 +81,9 @@ def apply(source: Any, target: Any, values: np.ndarray, *, intent: str = "relati
 
 
 def profile_key(profile: Any) -> bytes:
-    """A profile's identity: its header ID, or the MD5 of its bytes when the header leaves it blank.
+    """A profile's identity: the MD5 of its bytes, worked out once per profile object.
+
+    The header's profile ID is not trusted: a profile edited after it was made keeps a stale one.
 
     Examples
     --------
@@ -90,7 +92,13 @@ def profile_key(profile: Any) -> bytes:
     >>> profile_key(Profile.srgb()) == profile_key(Profile.srgb())
     True
     """
-    found = bytes(profile.profile_id or b"")
-    if found.strip(b"\x00"):
-        return found
-    return hashlib.md5(profile.to_bytes(), usedforsecurity=False).digest()
+    held = _KEYS.get(id(profile))
+    if held is not None and held[0] is profile:
+        return held[1]
+    key = hashlib.md5(profile.to_bytes(), usedforsecurity=False).digest()
+    _KEYS[id(profile)] = (profile, key)
+    return key
+
+
+_KEYS: dict[int, tuple[Any, bytes]] = {}
+"""Each profile object seen and its key, kept with the object so its id cannot be reused."""

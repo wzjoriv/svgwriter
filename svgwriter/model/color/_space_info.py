@@ -13,6 +13,7 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from typing import Final
 
+from ._space import ColorSpace
 from ._spaces import color_space
 
 __all__ = ["SPACE_INFO", "SpaceInfo", "space_channel", "space_channel_names", "space_info"]
@@ -28,8 +29,8 @@ class SpaceInfo:
     """
 
     name: str
-    names: tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]
-    ranges: tuple[Range, Range, Range]
+    names: tuple[tuple[str, ...], ...]
+    ranges: tuple[Range, ...]
     hue: int | None = None
 
     def channel(self, name: str) -> int:
@@ -38,7 +39,7 @@ class SpaceInfo:
         for index, names in enumerate(self.names):
             if key in names:
                 return index
-        known = sorted(spelling for names in self.names for spelling in names)
+        known = ", ".join(names[0] + (f" ({'/'.join(names[1:])})" if len(names) > 1 else "") for names in self.names)
         raise KeyError(f"{self.name} has no channel {name!r}; it has {known} (and 'alpha')")
 
 
@@ -101,6 +102,12 @@ def _build(name: str) -> SpaceInfo:
     return SpaceInfo(name, names, ranges, hue)  # type: ignore[arg-type]
 
 
+def _device(space: ColorSpace) -> SpaceInfo:
+    """Device values: one ``0..1`` channel per ink or device channel, named as the profile spells it."""
+    names = tuple((channel.lower(),) for channel in space.channels)
+    return SpaceInfo(str(space), names, ((0.0, 1.0),) * len(names))
+
+
 class _Table(Mapping[str, SpaceInfo]):
     """The spaces by canonical name; each :class:`SpaceInfo` is built from lcms2 on first lookup and kept."""
 
@@ -111,6 +118,8 @@ class _Table(Mapping[str, SpaceInfo]):
         try:
             return self._built[name]
         except KeyError:
+            if isinstance(name, ColorSpace) and name.device:
+                return self._built.setdefault(name, _device(name))
             if name not in _ROWS:
                 raise
             return self._built.setdefault(name, _build(name))

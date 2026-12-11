@@ -5,8 +5,8 @@ CSS Color 4 functional notations behind ``parse_color``: channels, angles, ``non
 from __future__ import annotations
 
 import colorsys
-from collections.abc import Callable
-from typing import TYPE_CHECKING
+from collections.abc import Callable, Mapping
+from typing import TYPE_CHECKING, Any
 
 from ._constants import (
     CHANNEL_MAX,
@@ -14,15 +14,16 @@ from ._constants import (
     CSS_FUNCTIONS,
     CSS_SPACE_NAMES,
     DEGREES,
+    ICC_FUNCTION,
+    ICC_RE,
     PERCENT_MAX,
     PERCENT_REFERENCE,
     POLAR_SPACES,
 )
-from ._space import css_space
+from ._space import CMYK, css_space, space_of
 from ._spaces import (
     RGB_SPACES,
     Triple,
-    cmyk_to_srgb,
     hsv_to_srgb,
     hwb_to_srgb,
     lab_to_srgb,
@@ -33,7 +34,7 @@ from ._spaces import (
 if TYPE_CHECKING:
     from .color import Color
 
-__all__ = ["color_function"]
+__all__ = ["color_function", "icc_parts", "profiled_color"]
 
 NONE = "none"
 LEGACY_UNIFORM = frozenset({"rgb", "rgba"})
@@ -117,7 +118,6 @@ FUNCTIONS: dict[str, tuple[int, Callable[[list[str], str], Triple]]] = {
     "hwb": (3, _cylinder(hwb_to_srgb)),
     "lab": (3, _lab_like("lab", lab_to_srgb)), "lch": (3, _lab_like("lch", lab_to_srgb)),
     "oklab": (3, _lab_like("oklab", oklab_to_srgb)), "oklch": (3, _lab_like("oklch", oklab_to_srgb)),
-    "device-cmyk": (4, lambda t, text: cmyk_to_srgb(*(_number(c, 1.0, text) for c in t))),
 }
 
 
@@ -138,7 +138,7 @@ def color_function(kind: str, body: str, text: str) -> Color:
     -------
     Color
         The color in sRGB, channels outside the gamut clipped to ``0..1``; lab-like functions and
-        ``color()`` instead keep their own space and exact channels.
+        ``color()`` instead keep their own space and exact channels, and ``device-cmyk()`` its ink amounts.
 
     Raises
     ------
@@ -147,6 +147,9 @@ def color_function(kind: str, body: str, text: str) -> Color:
     """
     from .color import Color
 
+    if kind == "device-cmyk":
+        tokens, alpha = _split(body, text, len(CMYK.channels))
+        return Color._single([_number(token, 1.0, text) for token in tokens], _alpha(alpha, text), CMYK)
     if kind == "color":
         space, _, rest = body.strip().partition(" ")
         if space not in COLOR_SPACES:
@@ -166,3 +169,31 @@ def color_function(kind: str, body: str, text: str) -> Color:
         return Color._single(source[1], _alpha(alpha, text), css_space(source[0]))
     r, g, b = (min(max(c, 0.0), 1.0) for c in rgb)
     return Color(r, g, b, _alpha(alpha, text))
+
+
+def icc_parts(spec: str) -> tuple[str, list[float]]:
+    """The profile name and values of ``icc-color(name, v1, v2, ...)``."""
+    inner = spec[spec.index("(") + 1:spec.rindex(")")]
+    name, *values = inner.replace(",", " ").split()
+    try:
+        return name, [float(value) for value in values]
+    except ValueError:
+        raise ValueError(f"invalid icc-color values in {spec!r}") from None
+
+
+def profiled_color(text: str, profiles: Mapping[str, Any]) -> Color:
+    """*text* as a colour, its ``icc-color(name, ...)`` read as device values of ``profiles[name]`` when given."""
+    from .color import Color, parse_color
+
+    source = text.strip()
+    match = ICC_RE.search(source)
+    spec = match.group(1) if match else source if source.lower().startswith(ICC_FUNCTION) else None
+    if spec is not None:
+        name, values = icc_parts(spec)
+        if name in profiles:
+            space = space_of(None, profiles[name])
+            if len(values) != space.size:
+                raise ValueError(f"profile {str(space)!r} has {space.size} channels ({', '.join(space.channels)}), "
+                                 f"got {len(values)}")
+            return Color._single(values, None, space)
+    return parse_color(text)

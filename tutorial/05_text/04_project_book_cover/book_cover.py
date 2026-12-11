@@ -69,7 +69,7 @@ cover
 
 # %%
 tagline = cover.text("a novel of high water", font_size=18, font_family=SERIF, font_style="italic", fill=PAPER)
-tagline.top_center = river.bottom_center + (0, 24)
+tagline.below(river, gap=24)
 for index, letter in enumerate(tagline):
     letter.translate(0, 4 * math.sin(index / 1.5))
 cover
@@ -81,7 +81,7 @@ cover
 # %%
 blurb = svg.TextBlock(BLURB, width=WIDTH - 80, max_lines=3, align="center", font_size=12, line_height=1.4,
                       font_family=SERIF, text_fill="#a7f3d0")
-cover.add(blurb).top_center = tagline.bottom_center + (0, 16)
+cover.add(blurb).below(tagline, gap=16)
 cover
 
 # %% [markdown]

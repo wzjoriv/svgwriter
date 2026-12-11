@@ -18,6 +18,7 @@ from ..._internal._constants import (
     INKSCAPE_NS,
     KNOWN_NAMESPACES,
     SVG_NS,
+    XLINK_NS,
 )
 from ..._internal._escape import escape_attribute, escape_text
 from ..._internal._sentinels import MISSING, MissingType
@@ -25,9 +26,11 @@ from ...model.attributes.protocols import TextSink
 from ...model.attributes.rules import frozen_rules
 from ...model.attributes.values import format_value
 from ...model.batch import Batch
+from ...model.color import Color
 from ...model.elements.core import Element, UnknownElement
 from ...model.pathdata.data import PathData
 from ...model.transform.matrix import Matrix
+from ._color_profiles import profile_plan
 from ._component import save_data
 from ._constants import DEFAULT_ENCODING, FOREIGN_PREFIX, NAMESPACE_DECLARATION
 from ._inkscape import transform_center
@@ -143,10 +146,14 @@ class Writer:
     def __init__(self, options: SerializeOptions | None = None, **kwargs: Any) -> None:
         self.options = options if options is not None else SerializeOptions(**kwargs)
         self._components: dict[int, list[tuple[str, str]]] = {}
+        self._profiles: dict[bytes, str] = {}
+        self._lead: list[str] = []
 
     def _value(self, name: str, value: Any) -> str:
         if self.options.compact_paths and isinstance(value, PathData):
             return value.svg_value(self.options.precision, compact=True)
+        if isinstance(value, Color) and not value.shape:
+            return value.svg_value(self.options.precision, plain=self.options.plain, profiles=self._profiles)
         return format_value(value, self.options.precision)
 
     def _transform(self, element: Element, value: Any) -> str:
@@ -225,12 +232,15 @@ class Writer:
         tag = f"{names[namespace]}:{element.tag}" if namespace in names else element.tag
         yield pad + self._open_tag(element, extra, names, tag)
         items = element.item_markup(opts.precision) if isinstance(element, Batch) else []
-        if not element.children and not items:
+        lead, self._lead = (self._lead, []) if depth == 0 else ([], self._lead)
+        if not element.children and not items and not lead:
             yield "/>"
             return
         yield ">"
         inner_inline = inline or inline_content(element)
         default = None if namespace in names else namespace
+        for markup in lead:
+            yield ("" if inner_inline else opts.newline + opts.indent * (depth + 1)) + markup
         for child in element.children:
             if isinstance(child, str):
                 yield escape_text(child)
@@ -285,6 +295,10 @@ class Writer:
         if opts.doctype:
             yield DOCTYPE + (opts.newline or "\n")
         declared, names = self._namespaces(element)
+        self._profiles, self._lead = ({}, []) if opts.plain else profile_plan(element)
+        if self._lead and XLINK_NS not in names:
+            declared["xmlns:xlink"] = XLINK_NS
+            names[XLINK_NS] = "xlink"
         yield from self._element(element, 0, declared, False, names)
         if opts.newline:
             yield opts.newline
