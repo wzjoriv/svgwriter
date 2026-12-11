@@ -140,4 +140,4 @@ does. Use a glibc-based image (`debian:stable-slim`, `python:3.13-slim`).
 skia-python has no Pyodide build yet, so svgwriter does not run in the browser; external programs are
 never available there.
 
-For a development install, see {doc}`../contributing`.
+For a development install, see {doc}`../development/contributing`.

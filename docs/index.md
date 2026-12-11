@@ -16,7 +16,7 @@ doc += svg.paths.star(0, 0, 10, fill="navy").place(30, 30).rotate(15)
 doc.save("badge.png", scale=3)
 ```
 
-New here? Start with {doc}`start/installation` and {doc}`start/quickstart`, then the {doc}`start/tutorial`.
+New here? Start with {doc}`start/installation` and {doc}`start/quickstart`, then the {doc}`start/tutorial`; {doc}`start/key-ideas` explains the ideas the API is built on.
 Looking for something specific:
 
 - reusable drawings that save and reopen as themselves: {doc}`guides/components` (`@svg.component`)
@@ -32,6 +32,7 @@ Looking for something specific:
 start/installation
 start/quickstart
 start/tutorial
+start/key-ideas
 demos
 ```
 
@@ -46,13 +47,6 @@ sections/extending
 ```
 
 ```{toctree}
-:caption: Explanation
-:maxdepth: 2
-
-sections/explanation
-```
-
-```{toctree}
 :caption: Reference
 :maxdepth: 1
 
@@ -61,8 +55,8 @@ Command line <reference/cli>
 ```
 
 ```{toctree}
-:caption: Contributing
+:caption: Development
 :maxdepth: 2
 
-sections/contributing
+sections/development
 ```

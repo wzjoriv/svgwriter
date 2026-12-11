@@ -120,4 +120,4 @@ What each format keeps and its options are in the [Export and import guide](http
 
 ## Learn more
 
-[Documentation](https://wzjoriv.github.io/svgwriter) · [Guides](https://wzjoriv.github.io/svgwriter/guides/documents.html) · [Contributing](https://wzjoriv.github.io/svgwriter/dev/contributing.html) · [MIT licence](https://github.com/wzjoriv/svgwriter/blob/main/LICENSE)
+[Documentation](https://wzjoriv.github.io/svgwriter) · [Guides](https://wzjoriv.github.io/svgwriter/guides/documents.html) · [Contributing](https://wzjoriv.github.io/svgwriter/dev/development/contributing.html) · [MIT licence](https://github.com/wzjoriv/svgwriter/blob/main/LICENSE)

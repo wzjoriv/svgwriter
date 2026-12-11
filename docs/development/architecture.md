@@ -84,4 +84,4 @@ workflow builds the shipped ones). Pyright runs in basic mode as two gates: `typ
 holding only the `.py` files, which may not add errors over a committed baseline, and `typing stubs` on a
 copy holding only the `.pyi` files, which may have none. Element constructors are generated from their
 attribute groups between `# region generated` markers and kept current by `signatures check`. See
-{doc}`../development/tools`.
+{doc}`tools`.

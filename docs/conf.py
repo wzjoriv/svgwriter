@@ -69,6 +69,7 @@ html_logo = "_static/logo/logo.svg"
 html_favicon = "_static/logo/favicon.ico"
 html_extra_path = ["_gallery"]
 html_css_files = ["custom.css"]
+html_js_files = ["sidebar.js"]
 templates_path = ["_templates"]
 html_context = {
     "docs_channel": DOCS_CHANNEL,

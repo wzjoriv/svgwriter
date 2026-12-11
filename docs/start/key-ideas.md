@@ -1,4 +1,4 @@
-# Design
+# Key ideas
 
 The main ideas behind the API:
 
