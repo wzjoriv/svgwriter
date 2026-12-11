@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
   <rect x="0" y="0" width="480" height="270" fill="#f5f4f0"/>
   <text x="36" y="64" letter-spacing="2" fill="#e04e12" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="bold">THE ROUTE</text>
-  <text x="36" y="106" letter-spacing="-0.5" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">Where</text>
-  <text x="36" y="136" letter-spacing="-0.5" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold">we went</text>
-  <text x="36" y="160" fill="#6b7280" font-family="Helvetica, Arial, sans-serif" font-size="12">Three days, three towns.</text>
-  <g transform="translate(238.1426 197)">
+  <text letter-spacing="-0.5" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" transform="translate(35.7129 95.772)">Where</text>
+  <text letter-spacing="-0.5" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" transform="translate(35.9399 120.5874)">we went</text>
+  <text fill="#6b7280" font-family="Helvetica, Arial, sans-serif" font-size="12" transform="translate(35.9517 143.7661)">Three days, three towns.</text>
+  <g transform="translate(238.5112 197)">
     <path d="M0 0 L90 12 L165 -18 L180 -78 L132 -126 L48 -114 L-9 -66 L0 0 Z" fill="#e2e0d8" fill-rule="evenodd" stroke="none" stroke-width="1"/>
     <circle cx="60" cy="-105" r="4" fill="#e04e12" data-geo="point"/>
-    <text x="68" y="-101" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold">Northport</text>
+    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(67.2627 -102.4487)">Northport</text>
     <circle cx="147" cy="-27" r="4" fill="#e04e12" data-geo="point"/>
-    <text x="155" y="-23" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold">Mill End</text>
+    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(154.2627 -23.4624)">Mill End</text>
     <circle cx="30" cy="-18" r="4" fill="#e04e12" data-geo="point"/>
-    <text x="38" y="-14" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold">Saltby</text>
+    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(37.5898 -15.373)">Saltby</text>
   </g>
 </svg>

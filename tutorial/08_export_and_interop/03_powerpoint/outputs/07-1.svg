@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
-  <style id="s1691d1-svgwriter-theme" type="text/css">.s1691d1-role-background { fill:#f5f4f0;stroke:none }
-.s1691d1-role-box { fill:#ffffff;stroke:#d6d3cb;stroke-width:1px }
-.s1691d1-role-arrow-line { fill:none;stroke:#0b0f19;stroke-width:2px }
-.s1691d1-role-text { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:13px;font-weight:400 }
-.s1691d1-role-title { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:30px;font-weight:700 }
-.s1691d1-role-subtitle { fill:#46484f;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }</style>
-  <rect x="0" y="0" width="480" height="270" class="s1691d1-role-background" fill="#f5f4f0" stroke="none"/>
-  <text x="36" y="64" style="font-size:30" class="s1691d1-role-title" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700">How Halo listens</text>
-  <text x="36" y="86" class="s1691d1-role-subtitle" fill="#46484f" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="12px" font-weight="400">Each step is a native shape</text>
-  <rect x="36" y="130" width="112" height="80" rx="10" class="s1691d1-role-box" fill="#ffffff" stroke="#d6d3cb" stroke-width="1px"/>
-  <text x="50" y="158" class="s1691d1-role-title" style="fill:#e04e12;font-size:20" fill="#e04e12" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">01</text>
-  <text x="50" y="192" class="s1691d1-role-text" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">hear</text>
-  <rect x="184" y="130" width="112" height="80" rx="10" class="s1691d1-role-box" fill="#ffffff" stroke="#d6d3cb" stroke-width="1px"/>
-  <text x="198" y="158" class="s1691d1-role-title" style="fill:#e04e12;font-size:20" fill="#e04e12" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">02</text>
-  <text x="198" y="192" class="s1691d1-role-text" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">think</text>
-  <path d="M156 170 L176 170 M170.8038 173 L176 170 M170.8038 167 L176 170" fill="none" class="s1691d1-role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
-  <rect x="332" y="130" width="112" height="80" rx="10" class="s1691d1-role-box" fill="#ffffff" stroke="#d6d3cb" stroke-width="1px"/>
-  <text x="346" y="158" class="s1691d1-role-title" style="fill:#e04e12;font-size:20" fill="#e04e12" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">03</text>
-  <text x="346" y="192" class="s1691d1-role-text" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">answer</text>
-  <path d="M304 170 L324 170 M318.8038 173 L324 170 M318.8038 167 L324 170" fill="none" class="s1691d1-role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
+  <style id="s005611_svgwriter-theme" type="text/css">.s005611_role-background { fill:#f5f4f0;stroke:none }
+.s005611_role-box { fill:#ffffff;stroke:#d6d3cb;stroke-width:1px }
+.s005611_role-arrow-line { fill:none;stroke:#0b0f19;stroke-width:2px }
+.s005611_role-text { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:13px;font-weight:400 }
+.s005611_role-title { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:30px;font-weight:700 }
+.s005611_role-subtitle { fill:#46484f;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }</style>
+  <rect x="0" y="0" width="480" height="270" class="s005611_role-background" fill="#f5f4f0" stroke="none"/>
+  <text x="36" y="64" style="font-size:30" class="s005611_role-title" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700">How Halo listens</text>
+  <text class="s005611_role-subtitle" transform="translate(37.2305 81.1787)" fill="#46484f" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="12px" font-weight="400">Each step is a native shape</text>
+  <rect x="36" y="130" width="112" height="80" rx="10" class="s005611_role-box" fill="#ffffff" stroke="#d6d3cb" stroke-width="1px"/>
+  <text class="s005611_role-title" style="fill:#e04e12;font-size:20" transform="translate(49.375 158.2578)" fill="#e04e12" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">01</text>
+  <text class="s005611_role-text" transform="translate(49.1621 195.7588)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">hear</text>
+  <rect x="184" y="130" width="112" height="80" rx="10" class="s005611_role-box" fill="#ffffff" stroke="#d6d3cb" stroke-width="1px"/>
+  <text class="s005611_role-title" style="fill:#e04e12;font-size:20" transform="translate(197.375 158.2578)" fill="#e04e12" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">02</text>
+  <text class="s005611_role-text" transform="translate(197.854 195.8921)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">think</text>
+  <path d="M156 170 L176 170 M170.8038 173 L176 170 M170.8038 167 L176 170" fill="none" class="s005611_role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
+  <rect x="332" y="130" width="112" height="80" rx="10" class="s005611_role-box" fill="#ffffff" stroke="#d6d3cb" stroke-width="1px"/>
+  <text class="s005611_role-title" style="fill:#e04e12;font-size:20" transform="translate(345.375 158.2578)" fill="#e04e12" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">03</text>
+  <text class="s005611_role-text" transform="translate(345.4795 195.7397)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">answer</text>
+  <path d="M304 170 L324 170 M318.8038 173 L324 170 M318.8038 167 L324 170" fill="none" class="s005611_role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
 </svg>

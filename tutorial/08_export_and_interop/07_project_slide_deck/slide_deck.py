@@ -33,13 +33,20 @@ def slide(background: str = PAPER) -> svg.Document:
     return doc
 
 
-def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: str = INK, size: float = 30) -> None:
-    """A small accent label in capitals, then one bold line of headline per string."""
-    doc.text(label.upper(), x=MARGIN, y=y, font_family=FONT, font_size=9, font_weight="bold", letter_spacing=2,
-             fill=ACCENT)
-    for index, line in enumerate(lines):
-        doc.text(line, x=MARGIN, y=y + 12 + (index + 1) * size, font_family=FONT, font_size=size,
-                 font_weight="bold", letter_spacing=-0.5, fill=color)
+def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: str = INK,
+             size: float = 30) -> svg.Text:
+    """A small accent label in capitals, then one bold line of headline per string, each under the one before.
+
+    Returns the last line, so more text can go under it.
+    """
+    above = doc.text(label.upper(), x=MARGIN, y=y, font_family=FONT, font_size=9, font_weight="bold",
+                     letter_spacing=2, fill=ACCENT)
+    gap = 10
+    for line in lines:
+        below = doc.text(line, font_family=FONT, font_size=size, font_weight="bold", letter_spacing=-0.5, fill=color)
+        below.top_left = above.bottom_left + (0, gap)
+        above, gap = below, 4
+    return above
 
 
 def photo(path: str, width: float, height: float, *, x: float = 0, focus: float = 0.5) -> svg.Image:
@@ -73,15 +80,16 @@ ISLAND = [[0, 0], [3, -0.4], [5.5, 0.6], [6, 2.6], [4.4, 4.2], [1.6, 3.8], [-0.3
 TOWNS = (("Northport", [2.0, 3.5]), ("Mill End", [4.9, 0.9]), ("Saltby", [1.0, 0.6]))
 SCALE = 30
 where = slide()
-headline(where, "The route", "Where", "we went")
-where.text("Three days, three towns.", x=MARGIN, y=160, font_family=FONT, font_size=12, fill=MUTED)
+title = headline(where, "The route", "Where", "we went")
+where.text("Three days, three towns.", font_family=FONT, font_size=12,
+           fill=MUTED).top_left = title.bottom_left + (0, 14)
 island = svg.group(svg.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=SCALE).update(
     fill="#e2e0d8", stroke="none"))
 for name, spot in TOWNS:
     town = island.add(svg.geo.draw({"type": "Point", "coordinates": spot}, scale=SCALE, radius=4))
     town.update(fill=ACCENT)
-    island.add(svg.text(name, x=town.center.x + 8, y=town.center.y + 4, font_family=FONT, font_size=10,
-                        font_weight="bold", fill=INK))
+    label = island.add(svg.text(name, font_family=FONT, font_size=10, font_weight="bold", fill=INK))
+    label.center_left = town.center_right + (4, 0)
 where.add(island).place(330, 140)
 where
 
@@ -140,22 +148,24 @@ try:
     speed.add(svg.latex(r"v = \frac{\Delta h}{\Delta t} = \frac{1400\,\mathrm{m}}{7\,\mathrm{h}} = 200\,"
                         r"\mathrm{m/h}", display=True).scale(1.5).place(330, 140))
 except Exception:  # noqa: BLE001 - no LaTeX on this computer
-    speed.text("v = 1400 m / 7 h = 200 m/h", x=330, y=145, text_anchor="middle", font_family=FONT,
-               font_size=18, fill=INK)
+    speed.text("v = 1400 m / 7 h = 200 m/h", font_family=FONT, font_size=18, fill=INK).center = (330, 140)
 speed
 
 # %% [markdown]
-# A quote slide: a photo fills the left half, the quote sits on the dark right half.
+# A quote slide: a photo fills the left half, the quote sits on the dark right half, 28 units from the photo,
+# each line under the one before.
 
 # %%
 said = slide(INK)
-said += photo("assets/tokyo.jpg", WIDTH / 2, HEIGHT)
-said.text("“", x=WIDTH / 2 + 28, y=122, font_family="Georgia, serif", font_size=64, fill=ACCENT)
-for index, line in enumerate(("The city lights", "looked like stars", "turned upside down.")):
-    said.text(line, x=WIDTH / 2 + 28, y=138 + index * 24, font_family="Georgia, serif", font_size=19,
-              fill="white")
-said.text("MIA, AGE 9  ·  OUR LAST NIGHT", x=WIDTH / 2 + 28, y=224, font_family=FONT, font_size=8,
-          font_weight="bold", letter_spacing=2, fill="#9ca3af")
+picture = said.add(photo("assets/tokyo.jpg", WIDTH / 2, HEIGHT))
+above = said.text("“", font_family="Georgia, serif", font_size=64, fill=ACCENT)
+above.top_left = picture.top_right + (28, 76)
+for line in ("The city lights", "looked like stars", "turned upside down."):
+    below = said.text(line, font_family="Georgia, serif", font_size=19, fill="white")
+    below.top_left = above.bottom_left + (0, 4)
+    above = below
+said.text("MIA, AGE 9  ·  OUR LAST NIGHT", font_family=FONT, font_size=8, font_weight="bold", letter_spacing=2,
+          fill="#9ca3af").top_left = above.bottom_left + (0, 22)
 said
 
 # %% [markdown]

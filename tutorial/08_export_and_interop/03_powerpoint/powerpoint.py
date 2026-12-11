@@ -25,8 +25,8 @@ def slide(title: str, subtitle: str, *, y: float = 64, size: float = 30) -> svg.
     """An empty slide with a bold title, *size* units tall, and a quiet subtitle under it."""
     doc = svg.Document(WIDTH, HEIGHT, theme=THEME)
     doc.rect(0, 0, WIDTH, HEIGHT).as_role("background")
-    doc.text(title, x=MARGIN, y=y, font_size=size).as_role("title")
-    doc.text(subtitle, x=MARGIN, y=y + 10 + size * 0.4).as_role("subtitle")
+    heading = doc.text(title, x=MARGIN, y=y, font_size=size).as_role("title")
+    doc.text(subtitle).as_role("subtitle").top_left = heading.bottom_left + (0, 8)
     return doc
 
 
@@ -46,17 +46,20 @@ cover.text("Sound you can see.", x=MARGIN, y=HEIGHT - 32).as_role("text")
 cover
 
 # %% [markdown]
-# A diagram slide: cards, labels and arrows from the theme roles.
+# A diagram slide: cards, labels and arrows from the theme roles. The labels sit 14 units inside each card's
+# corners and each arrow joins one card's right side to the next card's left side.
 
 # %%
 flow = slide("How Halo listens", "Each step is a native shape")
+previous = None
 for index, label in enumerate(("hear", "think", "answer")):
-    x = MARGIN + index * 148
-    flow.rect(x, 130, 112, 80, rx=10).as_role("box")
-    flow.text(f"0{index + 1}", x=x + 14, y=158).as_role("title").update(fill="#e04e12", font_size=20)
-    flow.text(label, x=x + 14, y=192).as_role("text")
-    if index:
-        flow += svg.paths.arrow(x - 28, 170, x - 8, 170, head=6)
+    card = flow.rect(MARGIN + index * 148, 130, 112, 80, rx=10).as_role("box")
+    number = flow.text(f"0{index + 1}").as_role("title").update(fill="#e04e12", font_size=20)
+    number.top_left = card.top_left + (14, 14)
+    flow.text(label).as_role("text").bottom_left = card.bottom_left + (14, -14)
+    if previous is not None:
+        flow += svg.paths.arrow(previous.center_right + (8, 0), card.center_left - (8, 0), head=6)
+    previous = card
 flow
 
 # %% [markdown]
