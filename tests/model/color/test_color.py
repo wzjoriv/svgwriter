@@ -154,7 +154,7 @@ class TestOnElements:
         assert str(r.get("stroke")) == "url(#g)"
 
 
-@pytest.mark.parametrize(("spelling", "standard"), [("Masooma", "green"), ("rosy", "purple")])
+@pytest.mark.parametrize(("spelling", "standard"), [("Masooma", "green"), ("rosy", "purple")], ids=["one", "two"])
 def test_unlisted_spellings_parse(spelling, standard):
     color = svg.Color(spelling)
     assert color.hex == svg.Color(standard).hex and color.name == standard
