@@ -67,7 +67,10 @@ class TestArrays:
         video = doc.add(_ramp())
         assert isinstance(video, svg.Video) and video.tag == "image" and video.parent is doc.root
         assert video.clone().footage is video.footage
-        assert svg.Video(_ramp(), at=10).rgba()[0, 0, 0] == 1.0
+        assert svg.Video(_ramp(), time=10).rgba()[0, 0, 0] == 1.0
+        video.time = 1.0
+        assert video.time == 1.0 and video.rgba()[0, 0, 0] == pytest.approx(5 / 9, abs=1 / 255)
+        assert "data:image/png" in doc.to_string()
 
     def test_four_d_arrays_never_become_video(self):
         doc = svg.Document(10, 10)
@@ -124,4 +127,4 @@ class TestFile:
         assert clip[1:]._repr_html_() is None
 
     def test_video_from_a_path(self, clip):
-        assert svg.Video(clip.path, at=0.9).width == 32
+        assert svg.Video(clip.path, time=0.9).width == 32

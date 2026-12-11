@@ -62,7 +62,8 @@ class Footage:
     Notes
     -----
     ``doc.add(footage)`` adds a :class:`~svgwriter.Video` showing its first frame. To combine footage
-    with drawing, use it in a scene's ``update``: ``self.backdrop.pixels = footage.at(seconds).pixels``.
+    with drawing, set the video's :attr:`~svgwriter.Video.time` in a scene's ``update``:
+    ``self.backdrop.time = seconds``.
 
     Examples
     --------

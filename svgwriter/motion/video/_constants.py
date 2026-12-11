@@ -44,6 +44,7 @@ __all__ = [
     "FRAME_PATTERN",
     "FRAME_SUFFIX",
     "GIF_FILTER",
+    "IMAGE_HREF",
     "LOOP_SLACK",
     "OUTPUTS",
     "PNG_SIGNATURE",
@@ -129,6 +130,8 @@ SCENE_RUN_NAME: Final = "__scene__"
 SCENE_SCRIPT: Final = ".py"
 SCENE_SVG: Final = ".svg"
 FRAME_SUFFIX: Final = ".png"
+IMAGE_HREF: Final = "xlink:href"
+"""The attribute key under which an ``<image>`` holds its embedded pixels."""
 VIDEO_FORMATS: Final = (".mp4", ".m4v", ".mov", ".webm", ".gif", ".apng")
 """Containers ``to_video()`` writes."""
 GIF_SUFFIX: Final = ".gif"
