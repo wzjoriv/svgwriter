@@ -27,7 +27,7 @@ def test_every_space_round_trips(space):
     assert values.dtype == np.float32 and values.shape == (4, 5, 4 if space == "cmyk" else 3)
     source = PHOTO * 0.4 + 0.3 if space == "cmyk" else PHOTO
     values = svg.Image(source).to_array(space)
-    assert svg.Image(values, space=space).to_array() == pytest.approx(source, abs=1e-4 if space != "cmyk" else 0.01)
+    assert svg.Image(values, space=space).to_array("srgb") == pytest.approx(source, abs=1e-4 if space != "cmyk" else 0.01)
 
 
 def test_known_values_in_each_direction():
@@ -36,20 +36,28 @@ def test_known_values_in_each_direction():
     assert red.to_array("cmyk")[0, 0] == pytest.approx([0.0, 0.99, 1.0, 0.0], abs=0.02)
     black = svg.Image(np.zeros((1, 1, 3)))
     assert black.to_array("cmyk")[0, 0].tolist() == [0.0, 0.0, 0.0, 1.0]
-    assert svg.Image([[[50.0, 0.0, 0.0]]], space="lab").to_array()[0, 0] == pytest.approx([0.4663] * 3, abs=1e-3)
-    assert svg.Image([[[0.0, 0.0, 0.0, 1.0]]], space="cmyk").to_array()[0, 0] == pytest.approx([0.17] * 3, abs=0.02)
+    assert svg.Image([[[50.0, 0.0, 0.0]]], space="lab").to_array("srgb")[0, 0] == pytest.approx([0.4663] * 3, abs=1e-3)
+    assert svg.Image([[[0.0, 0.0, 0.0, 1.0]]], space="cmyk").to_array("srgb")[0, 0] == pytest.approx([0.17] * 3, abs=0.02)
 
 
 def test_uint8_is_read_as_0_to_255_only_in_unit_spaces():
     img = svg.Image(np.array([[[0, 255, 255, 0]]], np.uint8), space="cmyk")
-    assert img.to_array()[0, 0] == pytest.approx([0.89, 0.12, 0.15], abs=0.02)
+    assert img.to_array("srgb")[0, 0] == pytest.approx([0.89, 0.12, 0.15], abs=0.02)
     with pytest.raises(ValueError, match="pass floats"):
         svg.Image(np.zeros((1, 1, 3), np.uint8), space="lab")
 
 
+def test_pixels_keep_their_own_space():
+    ink = svg.Image(np.array([[[0.0, 0.6, 0.9, 1.0]]]), space="cmyk")
+    assert ink.to_array().tolist() == [[[0.0, 0.6000000238418579, 0.8999999761581421, 1.0]]]
+    assert ink.color.space == "cmyk" and ink.to_array(channel="k").tolist() == [[1.0]]
+    lab = svg.Image([[[50.0, 10.0, -5.0]]], space="lab")
+    assert lab.to_array()[0, 0].tolist() == [50.0, 10.0, -5.0]
+
+
 def test_alpha_rides_last_or_separately():
     img = svg.Image(np.array([[[0.0, 0.0, 0.0, 0.0, 0.25]]]), space="cmyk")
-    assert img.alpha == 0.25 and img.to_array()[0, 0] == pytest.approx([1.0, 1.0, 1.0], abs=1e-4)
+    assert img.alpha == 0.25 and img.to_array("srgb")[0, 0] == pytest.approx([1.0, 1.0, 1.0], abs=1e-4)
     lab = svg.Image(np.zeros((2, 2, 3)), space="lab", alpha=np.linspace(0, 1, 2))
     assert lab.alpha.shape == (1, 2, 1)
     with pytest.raises(ValueError, match="twice"):
@@ -78,17 +86,17 @@ def test_shape_and_space_errors():
         svg.Image(np.zeros((1, 1, 3)), space="rgb")
     with pytest.raises(ValueError, match="unknown colour space"):
         svg.Image(np.zeros((1, 1, 3))).to_array("nope")
-    with pytest.raises(ValueError, match="already sRGB"):
+    with pytest.raises(ValueError, match="already have a colour space"):
         Pixels.from_array(Pixels.from_array(np.zeros((1, 1, 3))), space="lab")
 
 
 def test_cmyk_profile_goes_through_littlecms(cmyk_profile):
     img = svg.Image(np.array([[[0.0, 1.0, 1.0, 0.0]]]), space="cmyk", profile=cmyk_profile)
-    assert img.to_array()[0, 0] == pytest.approx([1.0, 0.0, 0.0], abs=0.06)
+    assert img.to_array("srgb")[0, 0] == pytest.approx([1.0, 0.0, 0.0], abs=0.06)
     muted = svg.Image(PHOTO * 0.6 + 0.2)
     ink = muted.to_array(profile=cmyk_profile)
     assert ink.shape == (4, 5, 4) and 0 <= ink.min() and ink.max() <= 1
-    assert svg.Image(ink, profile=cmyk_profile).to_array() == pytest.approx(muted.to_array(), abs=0.02)
+    assert svg.Image(ink, profile=cmyk_profile).to_array("srgb") == pytest.approx(muted.to_array("srgb"), abs=0.02)
     with pytest.raises(ValueError, match=r"the profile takes \(H, W, 4\)"):
         svg.Image(np.zeros((1, 1, 3)), profile=cmyk_profile)
     with pytest.raises(ValueError, match="not a readable ICC profile"):
@@ -105,10 +113,10 @@ def test_rgb_profile_matches_the_css_space_in_gamut():
 class TestUnboundedCore:
     def test_wide_gamut_values_survive_until_encoding(self):
         img = svg.Image([[[1.0, 0.0, 0.0]]], space="display-p3")
-        assert img.to_array()[0, 0, 0] > 1 and img.to_array()[0, 0, 1] < 0
+        assert img.to_array("srgb")[0, 0, 0] > 1 and img.to_array("srgb")[0, 0, 1] < 0
         assert img.to_array("display-p3")[0, 0] == pytest.approx([1.0, 0.0, 0.0], abs=1e-5)
         img.alpha = 0.5
-        assert img.to_array()[0, 0, 0] > 1
+        assert img.to_array("srgb")[0, 0, 0] > 1
         decoded = Pixels.decode(img.encode())
         assert decoded.to_array().max() <= 1.0 and decoded.to_array().min() >= 0.0
 
@@ -120,7 +128,7 @@ class TestUnboundedCore:
     def test_compositing_keeps_out_of_gamut_color(self):
         vivid = svg.Image([[[1.2, -0.1, 0.0]]])
         result = vivid.pixels | np.array([[[0.0, 0.0, 0.0, 1.0]]])
-        assert result.to_array()[0, 0] == pytest.approx([1.2, -0.1, 0.0])
+        assert result.to_array("srgb")[0, 0] == pytest.approx([1.2, -0.1, 0.0])
 
     def test_profiled_decoding_keeps_colours_outside_srgb(self):
         from svgwriter._internal._color._icc_embedded import embed_profile
@@ -210,3 +218,32 @@ def test_profile_ink_names_from_the_colorant_table():
 def test_wrong_channel_count_names_the_channels():
     with pytest.raises(ValueError, match=r"c, m, y, k"):
         svg.Pixels.from_array(np.zeros((1, 1, 6)), space="cmyk")
+
+
+def test_bound_colour_edits_plates_in_place():
+    img = svg.Image(np.full((2, 2, 4), [0.1, 0.2, 0.3, 0.4]), space="cmyk")
+    img.color["k"] *= 0.5
+    assert img.to_array()[0, 0] == pytest.approx([0.1, 0.2, 0.3, 0.2])
+    img.color[0, 0] = svg.Color("red")
+    assert img.color.space == "cmyk" and img.to_array()[0, 0, 3] == pytest.approx(0.0, abs=1e-3)
+    assert img.color.lighten(0.1).space == "cmyk"
+
+
+def test_cmyk_tiff_keeps_plates_through_an_edit(cmyk_profile):
+    values = np.random.default_rng(5).integers(0, 256, (3, 4, 4)).astype(np.uint8)
+    pixels = Pixels.from_array(values, profile=cmyk_profile)
+    tiff = pixels.encode("tiff")
+    opened = Pixels.decode(tiff)
+    assert opened.color.space.profile is not None
+    assert (np.rint(opened.to_array() * 255).astype(np.uint8) == values).all()
+    opened.color["k"] *= 0.5
+    again = Pixels.decode(opened.encode("tiff"))
+    stored = np.rint(again.to_array() * 255).astype(np.uint8)
+    assert (stored[..., :3] == values[..., :3]).all()
+    assert (stored[..., 3] == np.rint(values[..., 3] / 2)).mean() > 0.9
+
+
+def test_plain_cmyk_tiff_reopens_as_cmyk():
+    pixels = Pixels.from_array(np.full((1, 2, 4), 0.5), space="cmyk", alpha=0.5)
+    opened = Pixels.decode(pixels.encode("tiff"))
+    assert opened.color.space == "cmyk" and opened.alpha == pytest.approx(0.5, abs=0.01)

@@ -80,6 +80,39 @@ def apply(source: Any, target: Any, values: np.ndarray, *, intent: str = "relati
     return np.asarray(out, dtype=dtype).reshape(data.shape[:-1] + (-1,))
 
 
+def remember_profile(profile: Any, data: bytes) -> Any:
+    """Record *data* as the bytes *profile* was read from, and return *profile*.
+
+    LittleCMS may write a profile differently once it has been used, so the bytes it was read from are what
+    identify and embed it. This can go once python-lcms2 0.7.1, which writes the same bytes, is required.
+    """
+    _KEYS[id(profile)] = (profile, hashlib.md5(data, usedforsecurity=False).digest(), bytes(data))
+    return profile
+
+
+def profile_bytes(profile: Any) -> bytes:
+    """The bytes of *profile*: those it was read from, or its own the first time it is seen.
+
+    Examples
+    --------
+    >>> from lcms2 import Profile
+    >>> from svgwriter._internal._color._transforms import profile_bytes
+    >>> profile = Profile.srgb()
+    >>> profile_bytes(profile) is profile_bytes(profile)
+    True
+    """
+    return _held(profile)[2]
+
+
+def _held(profile: Any) -> tuple[Any, bytes, bytes]:
+    held = _KEYS.get(id(profile))
+    if held is not None and held[0] is profile:
+        return held
+    data = profile.to_bytes()
+    remember_profile(profile, data)
+    return _KEYS[id(profile)]
+
+
 def profile_key(profile: Any) -> bytes:
     """A profile's identity: the MD5 of its bytes, worked out once per profile object.
 
@@ -92,13 +125,8 @@ def profile_key(profile: Any) -> bytes:
     >>> profile_key(Profile.srgb()) == profile_key(Profile.srgb())
     True
     """
-    held = _KEYS.get(id(profile))
-    if held is not None and held[0] is profile:
-        return held[1]
-    key = hashlib.md5(profile.to_bytes(), usedforsecurity=False).digest()
-    _KEYS[id(profile)] = (profile, key)
-    return key
+    return _held(profile)[1]
 
 
-_KEYS: dict[int, tuple[Any, bytes]] = {}
-"""Each profile object seen and its key, kept with the object so its id cannot be reused."""
+_KEYS: dict[int, tuple[Any, bytes, bytes]] = {}
+"""Each profile object seen with its key and bytes, kept with the object so its id cannot be reused."""

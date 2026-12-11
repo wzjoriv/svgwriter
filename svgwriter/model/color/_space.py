@@ -90,7 +90,9 @@ class ColorSpace(str):
     def __reduce__(self) -> Any:
         if self.profile is None:
             return css_space, (str(self),)
-        return _from_bytes, (self.profile.to_bytes(),)
+        from ..._internal._color._transforms import profile_bytes
+
+        return _from_bytes, (profile_bytes(self.profile),)
 
 
 _INTERNED: dict[Any, ColorSpace] = {}

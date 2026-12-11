@@ -107,8 +107,8 @@ class ColorText(ColorChannels):
 
         The name or ``#rrggbb`` of the sRGB view is written; alpha is not part of the text and is emitted
         separately as an opacity attribute. An ink colour follows it with ``device-cmyk(c m y k)`` and a profile
-        colour with ``icc-color(name, ...)``, so reopening the file gives the same colour back; a document saved
-        with ``plain=True`` keeps the sRGB fallback alone.
+        colour with ``icc-color(name, ...)``. A saved document writes the fallback in the paint and this text in
+        ``svgwriter:<paint>-ink``, since browsers paint the combined text black.
 
         Parameters
         ----------

@@ -159,7 +159,7 @@ class TestPixels:
         colors = pixels.color.to("oklch")
         assert colors.shape == (4, 5) and colors.space == "oklch" and colors.alpha.shape == (4, 5)
         back = svg.Image(colors)
-        np.testing.assert_allclose(back.to_array(), photo.to_array(), atol=1e-5)
+        np.testing.assert_allclose(back.to_array("srgb"), photo.to_array(), atol=1e-5)
         np.testing.assert_allclose(np.broadcast_to(back.alpha, (4, 5, 1)), np.broadcast_to(photo.alpha, (4, 5, 1)))
 
     def test_setter_keeps_or_replaces_alpha(self):

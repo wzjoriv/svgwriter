@@ -109,7 +109,7 @@ def _resolve_operator(operator: Operator) -> CompositeOperator | BlendMode:
 def _rgba(value: object) -> np.ndarray:
     """Straight RGBA of an array, :class:`Pixels` or colour array (alpha 1 where none is given)."""
     if isinstance(value, Pixels):
-        return value.to_array(alpha=True)
+        return value.rgba()
     if isinstance(value, Color):
         rgb = np.asarray(value.to("srgb").channels, dtype=np.float32)
         alpha = np.broadcast_to(np.asarray(1.0 if value.alpha is None else value.alpha, np.float32), rgb.shape[:-1])

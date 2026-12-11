@@ -73,3 +73,12 @@ def test_gradient_of_inks_interpolates_ink():
     middle = ramp.at(0.5)
     assert middle.space == "cmyk"
     assert middle.channels.tolist() == pytest.approx([0, 0, 0, 0.5])
+
+
+def test_cmyk_profile_to_cmyk_keeps_black_ink_alone():
+    from lcms2 import Profile
+
+    press = Profile("Coated CMYK")
+    tint = svg.Color([0, 0, 0, 0.4], profile=press).to("cmyk")
+    assert tint.space == "cmyk" and tint.channels.tolist() == [0.0, 0.0, 0.0, 0.4]
+    assert svg.Color([0.1, 0.5, 0.9, 0], profile=press).to("cmyk").channels[2] > 0.5

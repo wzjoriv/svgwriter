@@ -11,6 +11,7 @@ import numpy as np
 
 from ..._internal._color._icc_constants import DEFAULT_INTENT
 from ..._internal._color._transforms import apply
+from ._constants import INK_TOLERANCE
 from ._space import SRGB, ColorSpace
 from ._space_arrays import convert_array
 
@@ -33,7 +34,7 @@ def convert_channels(values: np.ndarray, source: ColorSpace, target: ColorSpace)
 
     A device end (``"cmyk"`` or a profile) converts through LittleCMS with a perceptual intent: device values
     to sRGB keep colours outside sRGB, and sRGB to device values is clipped first. Into a CMYK target pure black
-    stays black ink only.
+    stays black ink only; from another CMYK space, black ink alone keeps its amount.
 
     Examples
     --------
@@ -51,7 +52,13 @@ def convert_channels(values: np.ndarray, source: ColorSpace, target: ColorSpace)
 
     black = target.device and _is_cmyk(target)
     if source.device and target.device:
-        return apply(source.lcms2, target.lcms2, values, intent=DEFAULT_INTENT, black=black)
+        if not (black and _is_cmyk(source)):
+            return apply(source.lcms2, target.lcms2, values, intent=DEFAULT_INTENT, black=black)
+        converted = np.array(apply(source.lcms2, target.lcms2, values, intent=DEFAULT_INTENT))
+        alone = (np.abs(values[..., :3]) <= INK_TOLERANCE).all(axis=-1)
+        converted[alone] = 0.0
+        converted[..., 3] = np.where(alone, values[..., 3], converted[..., 3])
+        return converted
     if source.device:
         rgb = apply(source.lcms2, spaces.srgb, values, intent=DEFAULT_INTENT)
         return rgb if target is SRGB else convert_array(rgb, SRGB, target)
