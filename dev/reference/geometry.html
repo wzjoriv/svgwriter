@@ -282,6 +282,7 @@
 <li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="host.html">Other apps</a></li>
@@ -1684,6 +1685,29 @@ applied first) and also accepts single operations and matrices.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.transform.Transform.show">
+<span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">viewer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.model.transform.Transform.show" title="Link to this definition">¶</a></dt>
+<dd><p>Show the picture now: inline in a notebook, else in the script’s live browser tab.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seconds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Show this moment of the animation as a still. Defaults to None.</p></li>
+<li><p><strong>window</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open a desktop window with the picture as PNG instead (needs Tk). Defaults to False.</p></li>
+<li><p><strong>viewer</strong> (<em>callable</em><em>, </em><em>optional</em>) – Takes the document to show instead. Defaults to None.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">shown</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">viewer</span><span class="o">=</span><span class="n">shown</span><span class="o">.</span><span class="n">append</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.transform.Transform.skew_x">
 <span class="sig-name descname"><span class="pre">skew_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.model.transform.Transform.skew_x" title="Link to this definition">¶</a></dt>
 <dd><p>Append a horizontal skew.</p>
@@ -3022,6 +3046,29 @@ when relative).</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.pathdata.PathCommand.show">
+<span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">viewer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.model.pathdata.PathCommand.show" title="Link to this definition">¶</a></dt>
+<dd><p>Show the picture now: inline in a notebook, else in the script’s live browser tab.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seconds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Show this moment of the animation as a still. Defaults to None.</p></li>
+<li><p><strong>window</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Open a desktop window with the picture as PNG instead (needs Tk). Defaults to False.</p></li>
+<li><p><strong>viewer</strong> (<em>callable</em><em>, </em><em>optional</em>) – Takes the document to show instead. Defaults to None.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">shown</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">viewer</span><span class="o">=</span><span class="n">shown</span><span class="o">.</span><span class="n">append</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathCommand.svg_value">
 <span class="sig-name descname"><span class="pre">svg_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#svgwriter.model.pathdata.PathCommand.svg_value" title="Link to this definition">¶</a></dt>
 <dd><p>Serialize the command as path data text.</p>
@@ -3499,6 +3546,7 @@ node has both coordinates.</p>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.matrix"><code class="docutils literal notranslate"><span class="pre">Transform.matrix()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.rotate"><code class="docutils literal notranslate"><span class="pre">Transform.rotate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.scale"><code class="docutils literal notranslate"><span class="pre">Transform.scale()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.transform.Transform.show"><code class="docutils literal notranslate"><span class="pre">Transform.show()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.skew_x"><code class="docutils literal notranslate"><span class="pre">Transform.skew_x()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.skew_y"><code class="docutils literal notranslate"><span class="pre">Transform.skew_y()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.translate"><code class="docutils literal notranslate"><span class="pre">Transform.translate()</span></code></a></li>
@@ -3646,6 +3694,7 @@ node has both coordinates.</p>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathCommand.arguments"><code class="docutils literal notranslate"><span class="pre">PathCommand.arguments</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathCommand.end_point"><code class="docutils literal notranslate"><span class="pre">PathCommand.end_point()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathCommand.letter"><code class="docutils literal notranslate"><span class="pre">PathCommand.letter</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.pathdata.PathCommand.show"><code class="docutils literal notranslate"><span class="pre">PathCommand.show()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathCommand.svg_value"><code class="docutils literal notranslate"><span class="pre">PathCommand.svg_value()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathCommand.to_absolute"><code class="docutils literal notranslate"><span class="pre">PathCommand.to_absolute()</span></code></a></li>
 </ul>

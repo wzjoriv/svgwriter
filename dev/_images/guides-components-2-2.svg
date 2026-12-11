@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="75" viewBox="73 3 64 24" version="1.1">
+  <g transform="translate(75 5)" svgwriter:component="brand.badge" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;color&quot;:&quot;crimson&quot;}" svgwriter:hash="912a743473bd31d7">
+    <rect x="0" y="0" width="60" height="20" rx="10" fill="crimson"/>
+    <text fill="white" transform="translate(13.543 15.7188)">Sale</text>
+  </g>
+</svg>

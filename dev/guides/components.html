@@ -282,6 +282,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
@@ -370,6 +371,36 @@ import path (<code class="docutils literal notranslate"><span class="pre">&quot;
 have a short saved name and a category, and a class draws itself from typed parameters
 (<a class="reference internal" href="#draw-from-typed-parameters">below</a>). Functions that return an element become components the same way.</p></li>
 </ul>
+<section id="a-shape-with-a-property">
+<h2>A shape with a property<a class="headerlink" href="#a-shape-with-a-property" title="Link to this heading">¶</a></h2>
+<p>A subclass may add plain Python properties. A square is a rectangle whose <code class="docutils literal notranslate"><span class="pre">size</span></code> keeps its sides equal:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="o">**</span><span class="n">attributes</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="o">**</span><span class="n">attributes</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span>
+
+    <span class="nd">@size</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="n">value</span>
+
+
+<span class="n">tile</span> <span class="o">=</span> <span class="n">Square</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="n">tile</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">60</span>            <span class="c1"># width and height are both 60</span>
+<span class="n">tile</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">200</span><span class="p">))</span>   <span class="c1"># a slider that edits the square through its property</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-1-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">element.explore()</span></code> gives controls for the attributes the element holds and edits the element as they move;
+a keyword naming a property, as <code class="docutils literal notranslate"><span class="pre">size=</span></code> here, edits through the property. See <a class="reference internal" href="widgets.html"><span class="doc">Widgets</span></a>.</p>
+</section>
 <section id="function-components">
 <h2>Function components<a class="headerlink" href="#function-components" title="Link to this heading">¶</a></h2>
 <p>A function that returns an element becomes a component with <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>. Calling it returns the
@@ -391,9 +422,9 @@ element; the call is recorded, so saving and opening the file calls the function
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-1-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-1-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-1-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-2-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-2-2.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> without a name saves the function’s module path (<code class="docutils literal notranslate"><span class="pre">&quot;mypkg.labels.badge&quot;</span></code>);
@@ -415,7 +446,7 @@ edits to them are saved with the call (see <a class="reference internal" href="#
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-3-0.svg" />
 </figure>
 <p>The same goes for svgwriter’s own classes: layouts (<code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Box</span></code>, <code class="docutils literal notranslate"><span class="pre">Cascade</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Spacer</span></code>, <code class="docutils literal notranslate"><span class="pre">Callout</span></code>) come back as live layouts, and the shape classes in <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> (<code class="docutils literal notranslate"><span class="pre">Star</span></code>, <code class="docutils literal notranslate"><span class="pre">Arc</span></code>, <code class="docutils literal notranslate"><span class="pre">RegularPolygon</span></code>,
@@ -432,8 +463,8 @@ edit:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-3-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-4-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -493,7 +524,7 @@ the new value:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-components-4-0.svg"><img alt="What the code above draws" src="../_images/guides-components-4-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-components-5-0.svg"><img alt="What the code above draws" src="../_images/guides-components-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>A class without its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> gets a constructor taking the parameters in order or by name, plus the
@@ -514,7 +545,7 @@ constructor’s. <code class="docutils literal notranslate"><span class="pre">dr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-6-0.svg" />
 </figure>
 <p>On a layout, <code class="docutils literal notranslate"><span class="pre">draw()</span></code> fills it while its box stays. Give the class a constructor that takes its
 parameters and passes the rest on, so the layout’s own options (<code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code>…) go through
@@ -536,7 +567,7 @@ and type checkers see both:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-7-0.svg" />
 </figure>
 <p>A component with its own constructor draws once that constructor returns, and saves its current
 parameters. Without one, the generated constructor also accepts the layout’s options at run time, but type
@@ -580,8 +611,8 @@ the next redraw, and the component saves as plain SVG. For free edits, take a pl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-7-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-7-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-8-1.svg" />
 </figcaption>
 </figure>
 <p>A class with its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> works too: its arguments are recorded when the object is made and passed
@@ -611,7 +642,7 @@ preview for the sheet:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-9-0.svg" />
 </figure>
 <p>The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (<code class="docutils literal notranslate"><span class="pre">preview={&quot;text&quot;:</span> <span class="pre">&quot;Draft&quot;}</span></code>) or a tuple of positional ones. Without one the sheet calls the
@@ -721,6 +752,7 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Components</a><ul>
+<li><a class="reference internal" href="#a-shape-with-a-property">A shape with a property</a></li>
 <li><a class="reference internal" href="#function-components">Function components</a></li>
 <li><a class="reference internal" href="#what-gets-saved">What gets saved</a></li>
 <li><a class="reference internal" href="#opening-a-file">Opening a file</a></li>

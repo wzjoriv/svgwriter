@@ -282,6 +282,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
@@ -849,6 +850,47 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
 </section>
+<section id="showing-a-drawing">
+<h2>Showing a drawing<a class="headerlink" href="#showing-a-drawing" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">doc.show()</span></code> shows a document now, and <code class="docutils literal notranslate"><span class="pre">element.show()</span></code> any element, component, chart or preset alone in a
+page fitted to it. <code class="docutils literal notranslate"><span class="pre">svg.show(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> puts several side by side.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>                                   <span class="c1"># a notebook cell's output, or the live tab of a script</span>
+
+<span class="k">for</span> <span class="n">radius</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">):</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>   <span class="c1"># one picture per loop step</span>
+
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>     <span class="c1"># side by side</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-documents-25-0.svg" />
+</figure>
+<p>Where the picture goes depends on where the code runs:</p>
+<ul class="simple">
+<li><p><strong>in a notebook</strong> (Jupyter, VS Code, Colab) it appears in the cell’s output, also from the middle of a
+cell or inside a loop;</p></li>
+<li><p><strong>in a script</strong> the first call opens one browser tab served from <code class="docutils literal notranslate"><span class="pre">127.0.0.1:8765</span></code>, and later calls
+update that tab in place. Earlier pictures stay in a strip above the drawing to step back through. Run the
+script again and the open tab picks up the new run instead of a second tab opening; when the script ends
+the tab keeps its last picture. Two scripts running at once take the next free port and get a tab each;</p></li>
+<li><p><strong>without a browser or display</strong> (a server, a container) the address is printed, or the picture is saved
+to a temporary file and its path printed. <code class="docutils literal notranslate"><span class="pre">show()</span></code> never stops a script for want of a screen.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">seconds=</span></code> shows one moment of an animation as a still (<code class="docutils literal notranslate"><span class="pre">doc.show(seconds=1.5)</span></code>), the frame
+<code class="docutils literal notranslate"><span class="pre">doc.at(1.5)</span></code> draws. <code class="docutils literal notranslate"><span class="pre">window=True</span></code> opens a desktop window with the picture as PNG instead of the browser;
+it needs Tk (<code class="docutils literal notranslate"><span class="pre">python3-tk</span></code> on Debian and Ubuntu, <code class="docutils literal notranslate"><span class="pre">python-tk</span></code> on Homebrew) and blocks until the window is
+closed. <code class="docutils literal notranslate"><span class="pre">viewer=</span></code> takes any function to hand the shown document to, as tests do:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">shown</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">viewer</span><span class="o">=</span><span class="n">shown</span><span class="o">.</span><span class="n">append</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">show()</span></code> shows a drawing; <code class="docutils literal notranslate"><span class="pre">element.animate.show(at=2)</span></code> is different: it makes an element appear two
+seconds into its animation. For controls beside the picture, see <a class="reference internal" href="widgets.html"><span class="doc">Widgets</span></a>.</p>
+</section>
 <section id="seeing-objects-in-notebooks">
 <h2>Seeing objects in notebooks<a class="headerlink" href="#seeing-objects-in-notebooks" title="Link to this heading">¶</a></h2>
 <p>In Jupyter, documents display as SVG (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>) and PNG (<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>). Every svgwriter object shows a picture when it is the last line of a notebook cell, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>
@@ -906,7 +948,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-25-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-27-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
@@ -915,7 +957,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-26-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-28-0.svg" />
 </figure>
 <p>The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
 viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
@@ -939,8 +981,8 @@ outline. The original is not changed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-27-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-27-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-29-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-29-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -1027,6 +1069,7 @@ outline. The original is not changed.</p>
 <li><a class="reference internal" href="#attributes">Attributes</a></li>
 <li><a class="reference internal" href="#parsing-and-writing">Parsing and writing</a></li>
 <li><a class="reference internal" href="#documents-inside-documents">Documents inside documents</a></li>
+<li><a class="reference internal" href="#showing-a-drawing">Showing a drawing</a></li>
 <li><a class="reference internal" href="#seeing-objects-in-notebooks">Seeing objects in notebooks</a></li>
 <li><a class="reference internal" href="#graphs">Graphs</a></li>
 <li><a class="reference internal" href="#seeing-the-geometry">Seeing the geometry</a></li>

@@ -282,6 +282,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
@@ -420,9 +421,10 @@ the command line build it:</p>
 </section>
 <section id="seeing-your-drawing">
 <h2>Seeing your drawing<a class="headerlink" href="#seeing-your-drawing" title="Link to this heading">¶</a></h2>
-<p>In a Jupyter notebook, a document on the last line of a cell shows as a picture, and <code class="docutils literal notranslate"><span class="pre">svg.explore(fn)</span></code> adds
-sliders and pickers. In a plain script, <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;hello.svg&quot;)</span></code> (or <code class="docutils literal notranslate"><span class="pre">.png</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdf</span></code>) writes the file next to
-the script; open it in a browser or image viewer. In a project, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> shows it live.</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.show()</span></code> shows the drawing now: in a Jupyter notebook as the cell’s output, and from a plain script in
+a browser tab that later calls update in place. <code class="docutils literal notranslate"><span class="pre">svg.explore(fn)</span></code> adds sliders and pickers beside it.
+<code class="docutils literal notranslate"><span class="pre">doc.save(&quot;hello.svg&quot;)</span></code> (or <code class="docutils literal notranslate"><span class="pre">.png</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdf</span></code>) writes the file next to the script. In a project,
+<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> shows it live.</p>
 </section>
 <section id="next-steps">
 <h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">¶</a></h2>

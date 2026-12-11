@@ -281,6 +281,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/widgets.html">Widgets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/project.html">Project</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/host.html">Other apps</a></li>
@@ -332,6 +333,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Real</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span>
@@ -339,7 +341,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorPicker</span><span class="p">,</span> <span class="n">Dropdown</span><span class="p">,</span> <span class="n">Segmented</span><span class="p">,</span> <span class="n">Swatches</span><span class="p">,</span> <span class="n">Text</span><span class="p">,</span> <span class="n">Toggle</span><span class="p">,</span> <span class="n">hex_color</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONTROLS_ATTRIBUTE</span><span class="p">,</span> <span class="n">SEGMENTED_MAX</span><span class="p">,</span> <span class="n">SLIDER_SPAN</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CONTROLS_ATTRIBUTE</span><span class="p">,</span>
+    <span class="n">NUMBER_TYPES</span><span class="p">,</span>
+    <span class="n">REQUIRED_START</span><span class="p">,</span>
+    <span class="n">SEGMENTED_MAX</span><span class="p">,</span>
+    <span class="n">SLIDER_SPAN</span><span class="p">,</span>
+    <span class="n">ZERO_SPAN</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._control</span><span class="w"> </span><span class="kn">import</span> <span class="n">Control</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntSlider</span><span class="p">,</span> <span class="n">Slider</span>
 
@@ -385,7 +394,7 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Length</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">Slider</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">number</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">value</span><span class="o">.</span><span class="n">unit</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">IntSlider</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">low</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">high</span><span class="p">),</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">IntSlider</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">low</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">high</span><span class="p">)</span> <span class="k">if</span> <span class="n">number</span> <span class="k">else</span> <span class="n">ZERO_SPAN</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">Slider</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">low</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">high</span><span class="p">),</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
 
 
@@ -401,7 +410,7 @@
 <span class="sd">    ``True`` / ``False``                         :class:`Toggle`</span>
 <span class="sd">    ``(0, 10)``, ``(0, 1, 0.1)``                 :class:`Slider` (:class:`IntSlider` for ints)</span>
 <span class="sd">    ``(svg.mm(0), svg.mm(20))``                  :class:`Slider` in millimetres</span>
-<span class="sd">    ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value</span>
+<span class="sd">    ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value (``0``: 0 to 100)</span>
 <span class="sd">    ``"#ff6347"``, a :class:`~svgwriter.Color`   :class:`ColorPicker`</span>
 <span class="sd">    any other str                                :class:`Text`</span>
 <span class="sd">    ``["a", "b"]``, ``{"label": value}``         :class:`Segmented` up to 4 options, else :class:`Dropdown`</span>
@@ -554,21 +563,47 @@
                              <span class="s2">"the starting value"</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_numeric</span><span class="p">(</span><span class="n">parameter</span><span class="p">:</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">parameter</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_OR_KEYWORD</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">annotation</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">annotation</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">annotation</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="s2">"__name__"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">annotation</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">NUMBER_TYPES</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\w+"</span><span class="p">,</span> <span class="n">text</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inferred</span><span class="p">(</span><span class="n">parameters</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Control</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Controls from keyword defaults where a shorthand matches; numeric parameters without one start midway."""</span>
+    <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Control</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">default</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">default</span>
+        <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">default</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">_numeric</span><span class="p">(</span><span class="n">parameter</span><span class="p">):</span>
+                <span class="n">found</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">IntSlider</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">SLIDER_SPAN</span> <span class="o">*</span> <span class="n">REQUIRED_START</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">REQUIRED_START</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">found</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">control</span><span class="p">(</span><span class="n">default</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+            <span class="k">continue</span>
+    <span class="k">return</span> <span class="n">found</span>
+
+
 <div class="viewcode-block" id="controls_of">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.controls_of">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">controls_of</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">infer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">specs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Control</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The controls of *function*: those declared with :func:`controls`, then *specs*, labelled by name.</span>
 
-<span class="sd">    With neither, controls are inferred from the function's keyword defaults where a shorthand matches</span>
-<span class="sd">    (``size=40`` gives a slider, ``glow=False`` a toggle). A control without a starting value starts at</span>
-<span class="sd">    the function's default for that parameter.</span>
+<span class="sd">    With *infer*, controls are also inferred from the function's keyword defaults where a shorthand matches</span>
+<span class="sd">    (``size=40`` gives a slider, ``glow=False`` a toggle); declared and given controls win over inferred ones</span>
+<span class="sd">    of the same name. A numeric parameter without a default (``width: float``, or ``width=None`` when its</span>
+<span class="sd">    annotation is a number or length) gets a slider starting at 50. A control without a starting value</span>
+<span class="sd">    starts at the function's default for that parameter.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    function : callable</span>
 <span class="sd">        The drawing function.</span>
 <span class="sd">    infer : bool, optional</span>
-<span class="sd">        Infer controls from keyword defaults when none are declared or given. Defaults to True.</span>
+<span class="sd">        Infer controls from the parameters as well. Defaults to True.</span>
 <span class="sd">    **specs : object</span>
 <span class="sd">        Further controls or shorthands, overriding declared ones of the same name.</span>
 
@@ -589,17 +624,14 @@
 <span class="sd">    ...     return svg.circle(0, 0, size)</span>
 <span class="sd">    &gt;&gt;&gt; {name: type(c).__name__ for name, c in svg.widgets.controls_of(ring).items()}</span>
 <span class="sd">    {'size': 'IntSlider', 'glow': 'Toggle', 'label': 'Text'}</span>
+<span class="sd">    &gt;&gt;&gt; {name: c.initial for name, c in svg.widgets.controls_of(svg.rect).items()}</span>
+<span class="sd">    {'x': 0, 'y': 0, 'width': 50, 'height': 50}</span>
 <span class="sd">    """</span>
     <span class="n">accepts</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">specs</span><span class="p">))</span>
     <span class="n">parameters</span> <span class="o">=</span> <span class="n">_parameters</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
-    <span class="n">chosen</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="nb">getattr</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">CONTROLS_ATTRIBUTE</span><span class="p">,</span> <span class="p">{}),</span> <span class="o">**</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">control</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">specs</span><span class="o">.</span><span class="n">items</span><span class="p">()}}</span>
-    <span class="k">if</span> <span class="n">infer</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">chosen</span><span class="p">:</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">parameter</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span> <span class="ow">and</span> <span class="n">parameter</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">try</span><span class="p">:</span>
-                    <span class="n">chosen</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">control</span><span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">default</span><span class="p">)</span>
-                <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
-                    <span class="k">continue</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="n">_inferred</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span> <span class="k">if</span> <span class="n">infer</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="n">chosen</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">CONTROLS_ATTRIBUTE</span><span class="p">,</span> <span class="p">{}))</span>
+    <span class="n">chosen</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">control</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">specs</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
     <span class="n">resolved</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">chosen</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">item</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">titled</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>

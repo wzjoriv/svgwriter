@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="46.4" height="22.4" viewBox="-3.2 -3.2 46.4 22.4" version="1.1">
-  <rect x="0" y="0" width="10" height="4" transform="translate(15 12)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2.32" height="2.32" viewBox="-1.16 -1.16 2.32 2.32" version="1.1">
+  <g>
+    <circle cx="0" cy="0" r="1"/>
+  </g>
 </svg>

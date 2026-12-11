@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-2 -2 68 68" version="1.1">
-  <image width="64" height="64" xlink:href="logo.png" svgwriter:component="brand.thumb" svgwriter:params="{&quot;size&quot;:64}" svgwriter:hash="e6df8cf791eec9a8"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="100" height="20" viewBox="0 0 100 20" version="1.1">
+  <g svgwriter:component="brand.gauge" svgwriter:params="{&quot;value&quot;:70,&quot;width&quot;:80}" svgwriter:hash="0667e5e37c4e79b7">
+    <rect x="0" y="0" width="80" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="0" y="0" width="56" height="8" rx="4" fill="teal"/>
+  </g>
 </svg>

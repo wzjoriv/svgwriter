@@ -1,3 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 5 5" version="1.1">
-  <rect x="0" y="0" width="1" height="1" fill="red"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-3 -3 6 6" version="1.1">
+  <style id="sb2babf_svgwriter-theme" type="text/css">.sb2babf_role-ink { stroke:#1f2933 }</style>
+  <g>
+    <line x1="0" y1="0" x2="1" y2="1" class="sb2babf_role-ink" stroke="#1f2933"/>
+    <rect x="0" y="0" width="1" height="1"/>
+    <circle cx="0" cy="0" r="1"/>
+  </g>
 </svg>
