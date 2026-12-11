@@ -384,8 +384,10 @@ When the numbers are meant as points (one unit, one point, as in many plotting t
 </section>
 <section id="colour-profiles">
 <h2>Colour profiles<a class="headerlink" href="#colour-profiles" title="Link to this heading">¶</a></h2>
-<p>This section is about the files you write; for ICC colours inside a drawing, see
-<a class="reference internal" href="colors-and-images.html#colour-profiles"><span class="std std-ref">Colors and images</span></a>. Every export draws in sRGB. <code class="docutils literal notranslate"><span class="pre">icc=</span></code>
+<p>This section is about the files you write; for ink and ICC colours inside a drawing, see
+<a class="reference internal" href="colors-and-images.html#ink-and-profile-colours"><span class="std std-ref">Colors and images</span></a>. Exports draw in sRGB, except that ink
+and profile colours keep their values where the format can hold them (see
+<a class="reference internal" href="#ink-colours-in-exports">Ink colours in exports</a>). <code class="docutils literal notranslate"><span class="pre">icc=</span></code>
 attaches an ICC profile, converting the pixels when it is not sRGB (LittleCMS does it in one pass and
 profiles are parsed once):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">swatch</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
@@ -500,9 +502,59 @@ unedited goes into the PDF as the original file: its ink values reach the press 
 own profile attached when it came from another press. An unedited JPEG with its own RGB profile
 (Adobe RGB, Display P3) is converted from that profile directly, so none of its colours are
 squeezed through sRGB on the way. Editing the pixels turns the image into ordinary pixels again.</p>
+<section id="ink-colours-in-exports">
+<h3>Ink colours in exports<a class="headerlink" href="#ink-colours-in-exports" title="Link to this heading">¶</a></h3>
+<p>Colours you choose as ink (<code class="docutils literal notranslate"><span class="pre">space=&quot;cmyk&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">profile=</span></code>) reach the press unchanged. Pure ink stays on its
+plates: <code class="docutils literal notranslate"><span class="pre">svg.Color([0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">1],</span> <span class="pre">space=&quot;cmyk&quot;)</span></code> is black ink only, at every tint.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plates</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">plates</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">))</span>
+<span class="n">plates</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">))</span>   <span class="c1"># a 40% black tint</span>
+<span class="n">plates</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"plates.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">)</span>                   <span class="c1"># written as 0 0.6 0.9 0 k and 0 0 0 0.4 k</span>
+<span class="n">plates</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"plates-screen.pdf"</span><span class="p">)</span>                       <span class="c1"># DeviceCMYK on screen too</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-print-and-colour-4-0.svg"><img alt="What the code above draws" src="../_images/guides-print-and-colour-4-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Output</p></th>
+<th class="head"><p>Ink and profile colours</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PDF with a CMYK <code class="docutils literal notranslate"><span class="pre">icc=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> colours and colours in that press profile are written as ink directly; other profiles are converted to the press keeping black on its plate; spot inks get a <code class="docutils literal notranslate"><span class="pre">DeviceN</span></code> (or <code class="docutils literal notranslate"><span class="pre">Separation</span></code>) space with their profile as the alternate; CMYK images keep their ink</p></td>
+</tr>
+<tr class="row-odd"><td><p>PDF without <code class="docutils literal notranslate"><span class="pre">icc=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> as <code class="docutils literal notranslate"><span class="pre">DeviceCMYK</span></code>, profile colours in an <code class="docutils literal notranslate"><span class="pre">ICCBased</span></code> space holding their profile, spot inks as <code class="docutils literal notranslate"><span class="pre">DeviceN</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>TIFF with a CMYK <code class="docutils literal notranslate"><span class="pre">icc=</span></code></p></td>
+<td><p>wherever an ink colour alone covers a pixel, the pixel holds that ink; edges and blends are separated</p></td>
+</tr>
+<tr class="row-odd"><td><p>EPS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setcmykcolor</span></code> for ink colours, including gradients whose stops are all ink</p></td>
+</tr>
+<tr class="row-even"><td><p>TikZ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\definecolor{...}{cmyk}{...}</span></code> for ink colours</p></td>
+</tr>
+<tr class="row-odd"><td><p>SVG</p></td>
+<td><p>the sRGB fallback in the paint, and <code class="docutils literal notranslate"><span class="pre">device-cmyk(...)</span></code> or <code class="docutils literal notranslate"><span class="pre">icc-color(...)</span></code> in <code class="docutils literal notranslate"><span class="pre">svgwriter:&lt;paint&gt;-ink</span></code>; <code class="docutils literal notranslate"><span class="pre">plain=True</span></code> keeps the fallback</p></td>
+</tr>
+<tr class="row-even"><td><p>PNG, JPEG, WebP, GIF, PPTX, DOCX, DXF, HPGL, G-code, HTML</p></td>
+<td><p>the sRGB preview: these formats have no ink</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Gradients blend ink when all their stops are in one ink space; a gradient that mixes ink with other
+colours, and anything under a filter or mask (which is composited as pixels), uses the sRGB preview.</p>
 <p>A few things stay sRGB in a CMYK PDF and are tagged with the sRGB profile for the RIP to convert:
 gradients with <code class="docutils literal notranslate"><span class="pre">spreadMethod=&quot;reflect&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;repeat&quot;</span></code>, which are written as small programs. Soft
 masks are left as they are, since they hold coverage, not ink.</p>
+</section>
 </section>
 </section>
 
@@ -565,7 +617,10 @@ masks are left as they are, since they hold coverage, not ink.</p>
 <li><a class="reference internal" href="#physical-size">Physical size</a></li>
 <li><a class="reference internal" href="#colour-profiles">Colour profiles</a></li>
 <li><a class="reference internal" href="#channel-names">Channel names</a></li>
-<li><a class="reference internal" href="#printing">Printing</a></li>
+<li><a class="reference internal" href="#printing">Printing</a><ul>
+<li><a class="reference internal" href="#ink-colours-in-exports">Ink colours in exports</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

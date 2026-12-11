@@ -1680,8 +1680,8 @@ channels.</p>
 <dd><p>Return SVG 1.1 color text.</p>
 <p>The name or <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code> of the sRGB view is written; alpha is not part of the text and is emitted
 separately as an opacity attribute. An ink colour follows it with <code class="docutils literal notranslate"><span class="pre">device-cmyk(c</span> <span class="pre">m</span> <span class="pre">y</span> <span class="pre">k)</span></code> and a profile
-colour with <code class="docutils literal notranslate"><span class="pre">icc-color(name,</span> <span class="pre">...)</span></code>, so reopening the file gives the same colour back; a document saved
-with <code class="docutils literal notranslate"><span class="pre">plain=True</span></code> keeps the sRGB fallback alone.</p>
+colour with <code class="docutils literal notranslate"><span class="pre">icc-color(name,</span> <span class="pre">...)</span></code>. A saved document writes the fallback in the paint and this text in
+<code class="docutils literal notranslate"><span class="pre">svgwriter:&lt;paint&gt;-ink</span></code>, since browsers paint the combined text black.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
