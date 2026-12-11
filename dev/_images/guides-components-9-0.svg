@@ -1,49 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="505.5547" height="1135.3711" viewBox="0 0 505.5547 1135.3711" version="1.1">
-  <style id="s6b0a31_svgwriter-theme" type="text/css">.s6b0a31_role-surface { fill:#f4f6f8;stroke:none }
-.s6b0a31_role-outline { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s6b0a31_role-line { fill:none;stroke:#0f766e;stroke-width:2px }
-.s6b0a31_role-dot { fill:#fbbf24;stroke:#0f766e;stroke-width:1px }
-.s6b0a31_role-ink { stroke:#1f2933 }
-.s6b0a31_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
-.s6b0a31_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s6b0a31_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.s6b0a31_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.s6b0a31_role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:700 }
-.s6b0a31_role-chart-subtitle { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.s6b0a31_role-chart-series-1 { fill:#0f766e;stroke:none }
-.s6b0a31_role-chart-series-2 { fill:#4f46e5;stroke:none }
-.s6b0a31_role-chart-series-3 { fill:#fbbf24;stroke:none }
-.s6b0a31_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
-.s6b0a31_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
-.s6b0a31_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
+  <style id="s99b4cb_svgwriter-theme" type="text/css">.s99b4cb_role-surface { fill:#f4f6f8;stroke:none }
+.s99b4cb_role-outline { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s99b4cb_role-line { fill:none;stroke:#0f766e;stroke-width:2px }
+.s99b4cb_role-dot { fill:#fbbf24;stroke:#0f766e;stroke-width:1px }
+.s99b4cb_role-ink { stroke:#1f2933 }
+.s99b4cb_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s99b4cb_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s99b4cb_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s99b4cb_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s99b4cb_role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:700 }
+.s99b4cb_role-chart-subtitle { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s99b4cb_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s99b4cb_role-chart-series-2 { fill:#4f46e5;stroke:none }
+.s99b4cb_role-chart-series-3 { fill:#fbbf24;stroke:none }
+.s99b4cb_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.s99b4cb_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.s99b4cb_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
   <g transform="translate(7.3203 19.5938)">
     <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">charts (10)</text>
     <g>
       <g transform="translate(13.7762 24.7604) scale(0.2671)">
         <g svgwriter:component="charts.area" svgwriter:bases="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;web&quot;:[3,5,4,7,6,8],&quot;app&quot;:[2,3,5,4,6,7]},&quot;x&quot;:null,&quot;labels&quot;:[&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;,&quot;Apr&quot;,&quot;May&quot;,&quot;Jun&quot;],&quot;width&quot;:220,&quot;height&quot;:140,&quot;markers&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null,&quot;stacked&quot;:true}" svgwriter:hash="6613b454f13f67af">
           <g transform="translate(18 123)">
-            <text x="16" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Jan</text>
-            <text x="48" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Feb</text>
-            <text x="80" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Mar</text>
-            <text x="112" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Apr</text>
-            <text x="144" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">May</text>
-            <text x="176" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Jun</text>
+            <text x="16" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Jan</text>
+            <text x="48" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Feb</text>
+            <text x="80" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Mar</text>
+            <text x="112" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Apr</text>
+            <text x="144" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">May</text>
+            <text x="176" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Jun</text>
           </g>
           <g transform="translate(18 7.7)">
-            <line x1="0" y1="115.3" x2="192" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="76.8667" x2="192" y2="76.8667" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="38.4333" x2="192" y2="38.4333" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="0" x2="192" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">0</text>
-            <text x="-6" y="80.7167" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">5</text>
-            <text x="-6" y="42.2833" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">10</text>
-            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">15</text>
+            <line x1="0" y1="115.3" x2="192" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="76.8667" x2="192" y2="76.8667" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="38.4333" x2="192" y2="38.4333" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="0" x2="192" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">0</text>
+            <text x="-6" y="80.7167" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">5</text>
+            <text x="-6" y="42.2833" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">10</text>
+            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">15</text>
           </g>
           <g>
-            <polygon points="34,99.94 66,84.5667 98,92.2533 130,69.1933 162,76.88 194,61.5067 194,123 162,123 130,123 98,123 66,123 34,123" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1" style="fill-opacity:0.85" fill-opacity="0.85"/>
-            <polygon points="34,84.5667 66,61.5067 98,53.82 130,38.4467 162,30.76 194,7.7 194,61.5067 162,76.88 130,69.1933 98,92.2533 66,84.5667 34,99.94" fill="#4f46e5" stroke="none" class="s6b0a31_role-chart-series-2" style="fill-opacity:0.85" fill-opacity="0.85"/>
-            <path d="M34 99.94 L66 84.57 L98 92.25 L130 69.19 L162 76.88 L194 61.51" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s6b0a31_role-chart-line-1"/>
-            <path d="M34 84.57 L66 61.51 L98 53.82 L130 38.45 L162 30.76 L194 7.7" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s6b0a31_role-chart-line-2"/>
+            <polygon points="34,99.94 66,84.5667 98,92.2533 130,69.1933 162,76.88 194,61.5067 194,123 162,123 130,123 98,123 66,123 34,123" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1" style="fill-opacity:0.85" fill-opacity="0.85"/>
+            <polygon points="34,84.5667 66,61.5067 98,53.82 130,38.4467 162,30.76 194,7.7 194,61.5067 162,76.88 130,69.1933 98,92.2533 66,84.5667 34,99.94" fill="#4f46e5" stroke="none" class="s99b4cb_role-chart-series-2" style="fill-opacity:0.85" fill-opacity="0.85"/>
+            <path d="M34 99.94 L66 84.57 L98 92.25 L130 69.19 L162 76.88 L194 61.51" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s99b4cb_role-chart-line-1"/>
+            <path d="M34 84.57 L66 61.51 L98 53.82 L130 38.45 L162 30.76 L194 7.7" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s99b4cb_role-chart-line-2"/>
           </g>
         </g>
       </g>
@@ -52,13 +52,13 @@
     <g>
       <g transform="translate(98.6813 42.0905) scale(0.2651)">
         <g svgwriter:component="charts.axis" svgwriter:params="{&quot;domain&quot;:{&quot;$tuple&quot;:[0,100]},&quot;size&quot;:200,&quot;side&quot;:&quot;bottom&quot;,&quot;log&quot;:false,&quot;ticks&quot;:5,&quot;grid&quot;:0.0,&quot;label&quot;:null,&quot;format&quot;:null,&quot;baseline&quot;:true,&quot;nice&quot;:true}" svgwriter:hash="09d09e048f0d120f">
-          <line x1="0" y1="0" x2="200" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s6b0a31_role-chart-axis"/>
-          <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">0</text>
-          <text x="40" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">20</text>
-          <text x="80" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">40</text>
-          <text x="120" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">60</text>
-          <text x="160" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">80</text>
-          <text x="200" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">100</text>
+          <line x1="0" y1="0" x2="200" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s99b4cb_role-chart-axis"/>
+          <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">0</text>
+          <text x="40" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">20</text>
+          <text x="80" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">40</text>
+          <text x="120" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">60</text>
+          <text x="160" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">80</text>
+          <text x="200" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">100</text>
         </g>
       </g>
       <text x="126" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">charts.axis</text>
@@ -67,30 +67,30 @@
       <g transform="translate(181.9328 24.8562) scale(0.2664)">
         <g svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;North&quot;:[4,7,5],&quot;South&quot;:[6,3,8]},&quot;labels&quot;:[&quot;Q1&quot;,&quot;Q2&quot;,&quot;Q3&quot;],&quot;width&quot;:220,&quot;height&quot;:140,&quot;horizontal&quot;:false,&quot;stacked&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="5f5a200b09ca9845">
           <g transform="translate(12 123)">
-            <text x="33" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Q1</text>
-            <text x="99" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Q2</text>
-            <text x="165" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Q3</text>
+            <text x="33" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Q1</text>
+            <text x="99" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Q2</text>
+            <text x="165" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Q3</text>
           </g>
           <g transform="translate(12 7.7)">
-            <line x1="0" y1="115.3" x2="198" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="86.475" x2="198" y2="86.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="57.65" x2="198" y2="57.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="28.825" x2="198" y2="28.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">0</text>
-            <text x="-6" y="90.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">2</text>
-            <text x="-6" y="61.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">4</text>
-            <text x="-6" y="32.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">6</text>
-            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">8</text>
+            <line x1="0" y1="115.3" x2="198" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="86.475" x2="198" y2="86.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="57.65" x2="198" y2="57.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="28.825" x2="198" y2="28.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">0</text>
+            <text x="-6" y="90.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">2</text>
+            <text x="-6" y="61.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">4</text>
+            <text x="-6" y="32.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">6</text>
+            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">8</text>
           </g>
           <g>
-            <rect x="20.9925" y="65.35" width="23.265" height="57.65" rx="2" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="86.9925" y="22.1125" width="23.265" height="100.8875" rx="2" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="152.9925" y="50.9375" width="23.265" height="72.0625" rx="2" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="45.7425" y="36.525" width="23.265" height="86.475" rx="2" fill="#4f46e5" stroke="none" class="s6b0a31_role-chart-series-2"/>
-            <rect x="111.7425" y="79.7625" width="23.265" height="43.2375" rx="2" fill="#4f46e5" stroke="none" class="s6b0a31_role-chart-series-2"/>
-            <rect x="177.7425" y="7.7" width="23.265" height="115.3" rx="2" fill="#4f46e5" stroke="none" class="s6b0a31_role-chart-series-2"/>
-            <line x1="12" y1="123" x2="210" y2="123" fill="none" stroke="#575e66" stroke-width="1px" class="s6b0a31_role-chart-axis"/>
+            <rect x="20.9925" y="65.35" width="23.265" height="57.65" rx="2" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="86.9925" y="22.1125" width="23.265" height="100.8875" rx="2" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="152.9925" y="50.9375" width="23.265" height="72.0625" rx="2" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="45.7425" y="36.525" width="23.265" height="86.475" rx="2" fill="#4f46e5" stroke="none" class="s99b4cb_role-chart-series-2"/>
+            <rect x="111.7425" y="79.7625" width="23.265" height="43.2375" rx="2" fill="#4f46e5" stroke="none" class="s99b4cb_role-chart-series-2"/>
+            <rect x="177.7425" y="7.7" width="23.265" height="115.3" rx="2" fill="#4f46e5" stroke="none" class="s99b4cb_role-chart-series-2"/>
+            <line x1="12" y1="123" x2="210" y2="123" fill="none" stroke="#575e66" stroke-width="1px" class="s99b4cb_role-chart-axis"/>
           </g>
         </g>
       </g>
@@ -100,11 +100,11 @@
       <g transform="translate(251.4867 16.8429) scale(0.388)">
         <g svgwriter:component="charts.donut" svgwriter:bases="charts.pie" svgwriter:params="{&quot;data&quot;:{&quot;Done&quot;:7,&quot;Open&quot;:3},&quot;labels&quot;:null,&quot;width&quot;:220,&quot;height&quot;:140,&quot;hole&quot;:0.6,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;names&quot;:true,&quot;start&quot;:0.0,&quot;format&quot;:null,&quot;caption&quot;:&quot;70%&quot;,&quot;colors&quot;:null}" svgwriter:hash="3c7ddea6aa3a6c6b">
           <g>
-            <path d="M110 23 A47 47 0 1 1 65.3 84.52 L83.18 78.71 A28.2 28.2 0 1 0 110 41.8 Z" fill="#0f766e" stroke="#ffffff" class="s6b0a31_role-chart-series-1 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <path d="M65.3 84.52 A47 47 0 0 1 110 23 L110 41.8 A28.2 28.2 0 0 0 83.18 78.71 Z" fill="#4f46e5" stroke="#ffffff" class="s6b0a31_role-chart-series-2 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <text x="156.114" y="105.0908" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Done</text>
-            <text x="63.886" y="38.0833" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Open</text>
-            <text x="110" y="76.3" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" class="s6b0a31_role-chart-title">70%</text>
+            <path d="M110 23 A47 47 0 1 1 65.3 84.52 L83.18 78.71 A28.2 28.2 0 1 0 110 41.8 Z" fill="#0f766e" stroke="#ffffff" class="s99b4cb_role-chart-series-1 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <path d="M65.3 84.52 A47 47 0 0 1 110 23 L110 41.8 A28.2 28.2 0 0 0 83.18 78.71 Z" fill="#4f46e5" stroke="#ffffff" class="s99b4cb_role-chart-series-2 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <text x="156.114" y="105.0908" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Done</text>
+            <text x="63.886" y="38.0833" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Open</text>
+            <text x="110" y="76.3" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" class="s99b4cb_role-chart-title">70%</text>
           </g>
         </g>
       </g>
@@ -114,32 +114,32 @@
       <g transform="translate(349.9328 25.1037) scale(0.2664)">
         <g svgwriter:component="charts.histogram" svgwriter:params="{&quot;data&quot;:[1,2,2,3,3,3,4,4,4,4,5,5,5,6,6,7],&quot;bins&quot;:7,&quot;width&quot;:220,&quot;height&quot;:140,&quot;density&quot;:false,&quot;values&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="84e4a07de2634aab">
           <g transform="translate(12 123)">
-            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s6b0a31_role-chart-axis"/>
-            <text x="33" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">2</text>
-            <text x="99" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">4</text>
-            <text x="165" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">6</text>
+            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s99b4cb_role-chart-axis"/>
+            <text x="33" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">2</text>
+            <text x="99" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">4</text>
+            <text x="165" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">6</text>
           </g>
           <g transform="translate(12 7.7)">
-            <line x1="0" y1="115.3" x2="198" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="86.475" x2="198" y2="86.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="57.65" x2="198" y2="57.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="28.825" x2="198" y2="28.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">0</text>
-            <text x="-6" y="90.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">1</text>
-            <text x="-6" y="61.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">2</text>
-            <text x="-6" y="32.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">3</text>
-            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">4</text>
+            <line x1="0" y1="115.3" x2="198" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="86.475" x2="198" y2="86.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="57.65" x2="198" y2="57.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="28.825" x2="198" y2="28.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">0</text>
+            <text x="-6" y="90.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">1</text>
+            <text x="-6" y="61.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">2</text>
+            <text x="-6" y="32.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">3</text>
+            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">4</text>
           </g>
           <g>
-            <rect x="12.5" y="94.175" width="27.2857" height="28.825" rx="0" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="40.7857" y="65.35" width="27.2857" height="57.65" rx="0" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="69.0714" y="36.525" width="27.2857" height="86.475" rx="0" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="97.3571" y="7.7" width="27.2857" height="115.3" rx="0" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="125.6429" y="36.525" width="27.2857" height="86.475" rx="0" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="153.9286" y="65.35" width="27.2857" height="57.65" rx="0" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <rect x="182.2143" y="94.175" width="27.2857" height="28.825" rx="0" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-            <line x1="12" y1="123" x2="210" y2="123" fill="none" stroke="#575e66" stroke-width="1px" class="s6b0a31_role-chart-axis"/>
+            <rect x="12.5" y="94.175" width="27.2857" height="28.825" rx="0" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="40.7857" y="65.35" width="27.2857" height="57.65" rx="0" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="69.0714" y="36.525" width="27.2857" height="86.475" rx="0" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="97.3571" y="7.7" width="27.2857" height="115.3" rx="0" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="125.6429" y="36.525" width="27.2857" height="86.475" rx="0" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="153.9286" y="65.35" width="27.2857" height="57.65" rx="0" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <rect x="182.2143" y="94.175" width="27.2857" height="28.825" rx="0" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+            <line x1="12" y1="123" x2="210" y2="123" fill="none" stroke="#575e66" stroke-width="1px" class="s99b4cb_role-chart-axis"/>
           </g>
         </g>
       </g>
@@ -148,12 +148,12 @@
     <g>
       <g transform="translate(436.3609 16) scale(1.1814)">
         <g svgwriter:component="charts.legend" svgwriter:params="{&quot;names&quot;:[&quot;North&quot;,&quot;South&quot;,&quot;East&quot;],&quot;swatch&quot;:&quot;square&quot;,&quot;direction&quot;:&quot;vertical&quot;,&quot;highlight&quot;:null}" svgwriter:hash="211f30f994c18162">
-          <rect x="0" y="0" width="10" height="10" rx="2" fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1"/>
-          <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-legend">North</text>
-          <rect x="0" y="18.7" width="10" height="10" rx="2" fill="#4f46e5" stroke="none" class="s6b0a31_role-chart-series-2"/>
-          <text x="16" y="27.55" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-legend">South</text>
-          <rect x="0" y="37.4" width="10" height="10" rx="2" fill="#fbbf24" stroke="none" class="s6b0a31_role-chart-series-3"/>
-          <text x="16" y="46.25" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-legend">East</text>
+          <rect x="0" y="0" width="10" height="10" rx="2" fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1"/>
+          <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-legend">North</text>
+          <rect x="0" y="18.7" width="10" height="10" rx="2" fill="#4f46e5" stroke="none" class="s99b4cb_role-chart-series-2"/>
+          <text x="16" y="27.55" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-legend">South</text>
+          <rect x="0" y="37.4" width="10" height="10" rx="2" fill="#fbbf24" stroke="none" class="s99b4cb_role-chart-series-3"/>
+          <text x="16" y="46.25" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-legend">East</text>
         </g>
       </g>
       <text x="462" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">charts.legend</text>
@@ -162,38 +162,38 @@
       <g transform="translate(13.9328 108.829) scale(0.2664)">
         <g svgwriter:component="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;web&quot;:[3,5,4,7,6,8],&quot;app&quot;:[2,3,5,4,6,7]},&quot;x&quot;:null,&quot;labels&quot;:[&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;,&quot;Apr&quot;,&quot;May&quot;,&quot;Jun&quot;],&quot;width&quot;:220,&quot;height&quot;:140,&quot;markers&quot;:true,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="6f3a14a23d9f88e7">
           <g transform="translate(12 123)">
-            <text x="16.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Jan</text>
-            <text x="49.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Feb</text>
-            <text x="82.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Mar</text>
-            <text x="115.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Apr</text>
-            <text x="148.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">May</text>
-            <text x="181.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Jun</text>
+            <text x="16.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Jan</text>
+            <text x="49.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Feb</text>
+            <text x="82.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Mar</text>
+            <text x="115.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Apr</text>
+            <text x="148.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">May</text>
+            <text x="181.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Jun</text>
           </g>
           <g transform="translate(12 7.7)">
-            <line x1="0" y1="115.3" x2="198" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="76.8667" x2="198" y2="76.8667" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="38.4333" x2="198" y2="38.4333" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">2</text>
-            <text x="-6" y="80.7167" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">4</text>
-            <text x="-6" y="42.2833" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">6</text>
-            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">8</text>
+            <line x1="0" y1="115.3" x2="198" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="76.8667" x2="198" y2="76.8667" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="38.4333" x2="198" y2="38.4333" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">2</text>
+            <text x="-6" y="80.7167" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">4</text>
+            <text x="-6" y="42.2833" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">6</text>
+            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">8</text>
           </g>
           <g>
-            <path d="M28.5 103.78 L61.5 65.35 L94.5 84.57 L127.5 26.92 L160.5 46.13 L193.5 7.7" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s6b0a31_role-chart-line-1"/>
-            <path d="M28.5 123 L61.5 103.78 L94.5 65.35 L127.5 84.57 L160.5 46.13 L193.5 26.92" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s6b0a31_role-chart-line-2"/>
-            <circle cx="28.5" cy="103.7833" r="3.5" fill="#0f766e" stroke="#ffffff" class="s6b0a31_role-chart-series-1 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="61.5" cy="65.35" r="3.5" fill="#0f766e" stroke="#ffffff" class="s6b0a31_role-chart-series-1 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="94.5" cy="84.5667" r="3.5" fill="#0f766e" stroke="#ffffff" class="s6b0a31_role-chart-series-1 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="127.5" cy="26.9167" r="3.5" fill="#0f766e" stroke="#ffffff" class="s6b0a31_role-chart-series-1 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="160.5" cy="46.1333" r="3.5" fill="#0f766e" stroke="#ffffff" class="s6b0a31_role-chart-series-1 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="193.5" cy="7.7" r="3.5" fill="#0f766e" stroke="#ffffff" class="s6b0a31_role-chart-series-1 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="28.5" cy="123" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s6b0a31_role-chart-series-2 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="61.5" cy="103.7833" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s6b0a31_role-chart-series-2 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="94.5" cy="65.35" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s6b0a31_role-chart-series-2 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="127.5" cy="84.5667" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s6b0a31_role-chart-series-2 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="160.5" cy="46.1333" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s6b0a31_role-chart-series-2 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <circle cx="193.5" cy="26.9167" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s6b0a31_role-chart-series-2 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
+            <path d="M28.5 103.78 L61.5 65.35 L94.5 84.57 L127.5 26.92 L160.5 46.13 L193.5 7.7" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s99b4cb_role-chart-line-1"/>
+            <path d="M28.5 123 L61.5 103.78 L94.5 65.35 L127.5 84.57 L160.5 46.13 L193.5 26.92" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s99b4cb_role-chart-line-2"/>
+            <circle cx="28.5" cy="103.7833" r="3.5" fill="#0f766e" stroke="#ffffff" class="s99b4cb_role-chart-series-1 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="61.5" cy="65.35" r="3.5" fill="#0f766e" stroke="#ffffff" class="s99b4cb_role-chart-series-1 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="94.5" cy="84.5667" r="3.5" fill="#0f766e" stroke="#ffffff" class="s99b4cb_role-chart-series-1 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="127.5" cy="26.9167" r="3.5" fill="#0f766e" stroke="#ffffff" class="s99b4cb_role-chart-series-1 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="160.5" cy="46.1333" r="3.5" fill="#0f766e" stroke="#ffffff" class="s99b4cb_role-chart-series-1 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="193.5" cy="7.7" r="3.5" fill="#0f766e" stroke="#ffffff" class="s99b4cb_role-chart-series-1 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="28.5" cy="123" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s99b4cb_role-chart-series-2 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="61.5" cy="103.7833" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s99b4cb_role-chart-series-2 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="94.5" cy="65.35" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s99b4cb_role-chart-series-2 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="127.5" cy="84.5667" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s99b4cb_role-chart-series-2 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="160.5" cy="46.1333" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s99b4cb_role-chart-series-2 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <circle cx="193.5" cy="26.9167" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s99b4cb_role-chart-series-2 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
           </g>
         </g>
       </g>
@@ -203,12 +203,12 @@
       <g transform="translate(87.4796 105.1452) scale(0.3554)">
         <g svgwriter:component="charts.pie" svgwriter:params="{&quot;data&quot;:{&quot;Rent&quot;:12,&quot;Food&quot;:5,&quot;Travel&quot;:3},&quot;labels&quot;:null,&quot;width&quot;:220,&quot;height&quot;:140,&quot;hole&quot;:0.0,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;names&quot;:true,&quot;start&quot;:0.0,&quot;format&quot;:null,&quot;caption&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="2f4e5b474279c92c">
           <g>
-            <path d="M110 23 A47 47 0 1 1 82.37 108.02 L110 70 Z" fill="#0f766e" stroke="#ffffff" class="s6b0a31_role-chart-series-1 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <path d="M82.37 108.02 A47 47 0 0 1 71.98 42.37 L110 70 Z" fill="#4f46e5" stroke="#ffffff" class="s6b0a31_role-chart-series-2 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <path d="M71.98 42.37 A47 47 0 0 1 110 23 L110 70 Z" fill="#fbbf24" stroke="#ffffff" class="s6b0a31_role-chart-series-3 s6b0a31_role-chart-edge" stroke-width="1.5px"/>
-            <text x="164.2102" y="90.2743" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Rent</text>
-            <text x="53.7018" y="82.1645" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Food</text>
-            <text x="84.1225" y="19.6323" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">Travel</text>
+            <path d="M110 23 A47 47 0 1 1 82.37 108.02 L110 70 Z" fill="#0f766e" stroke="#ffffff" class="s99b4cb_role-chart-series-1 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <path d="M82.37 108.02 A47 47 0 0 1 71.98 42.37 L110 70 Z" fill="#4f46e5" stroke="#ffffff" class="s99b4cb_role-chart-series-2 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <path d="M71.98 42.37 A47 47 0 0 1 110 23 L110 70 Z" fill="#fbbf24" stroke="#ffffff" class="s99b4cb_role-chart-series-3 s99b4cb_role-chart-edge" stroke-width="1.5px"/>
+            <text x="164.2102" y="90.2743" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Rent</text>
+            <text x="53.7018" y="82.1645" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Food</text>
+            <text x="84.1225" y="19.6323" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">Travel</text>
           </g>
         </g>
       </g>
@@ -218,30 +218,30 @@
       <g transform="translate(181.9334 110.2541) scale(0.2637)">
         <g svgwriter:component="charts.scatter" svgwriter:params="{&quot;x&quot;:[1,2,3,4,5,6,7],&quot;y&quot;:[2,4,3,6,5,8,7],&quot;size&quot;:[1,4,2,6,3,8,5],&quot;color&quot;:null,&quot;width&quot;:220,&quot;height&quot;:140,&quot;colormap&quot;:&quot;viridis&quot;,&quot;log_x&quot;:false,&quot;log_y&quot;:false,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;ticks&quot;:5,&quot;name&quot;:null}" svgwriter:hash="c0b3b6fb35b6e5e2">
           <g transform="translate(12 123)">
-            <line x1="0" y1="0" x2="0" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="49.5" y1="0" x2="49.5" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="99" y1="0" x2="99" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="148.5" y1="0" x2="148.5" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="198" y1="0" x2="198" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s6b0a31_role-chart-axis"/>
-            <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">0</text>
-            <text x="49.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">2</text>
-            <text x="99" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">4</text>
-            <text x="148.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">6</text>
-            <text x="198" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">8</text>
+            <line x1="0" y1="0" x2="0" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="49.5" y1="0" x2="49.5" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="99" y1="0" x2="99" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="148.5" y1="0" x2="148.5" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="198" y1="0" x2="198" y2="-115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s99b4cb_role-chart-axis"/>
+            <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">0</text>
+            <text x="49.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">2</text>
+            <text x="99" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">4</text>
+            <text x="148.5" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">6</text>
+            <text x="198" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">8</text>
           </g>
           <g transform="translate(12 7.7)">
-            <line x1="0" y1="115.3" x2="198" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="76.8667" x2="198" y2="76.8667" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="38.4333" x2="198" y2="38.4333" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s6b0a31_role-chart-grid"/>
-            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">2</text>
-            <text x="-6" y="80.7167" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">4</text>
-            <text x="-6" y="42.2833" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">6</text>
-            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-tick">8</text>
+            <line x1="0" y1="115.3" x2="198" y2="115.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="76.8667" x2="198" y2="76.8667" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="38.4333" x2="198" y2="38.4333" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <line x1="0" y1="0" x2="198" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s99b4cb_role-chart-grid"/>
+            <text x="-6" y="119.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">2</text>
+            <text x="-6" y="80.7167" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">4</text>
+            <text x="-6" y="42.2833" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">6</text>
+            <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-tick">8</text>
           </g>
           <g>
-            <g fill="#0f766e" stroke="none" class="s6b0a31_role-chart-series-1">
+            <g fill="#0f766e" stroke="none" class="s99b4cb_role-chart-series-1">
               <circle cx="36.75" cy="123" r="2" opacity="0.75"/>
               <circle cx="61.5" cy="84.5667" r="6.9223" opacity="0.75"/>
               <circle cx="86.25" cy="103.7833" r="4.0389" opacity="0.75"/>
@@ -258,8 +258,8 @@
     <g>
       <g transform="translate(265.6075 115.2291) scale(0.7095)">
         <g svgwriter:component="charts.title" svgwriter:params="{&quot;title&quot;:&quot;Revenue&quot;,&quot;subtitle&quot;:&quot;2026, by quarter&quot;,&quot;width&quot;:null,&quot;text_align&quot;:&quot;start&quot;}" svgwriter:hash="92a17411199a065f">
-          <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" class="s6b0a31_role-chart-title">Revenue</text>
-          <text x="0" y="30.8" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s6b0a31_role-chart-subtitle">2026, by quarter</text>
+          <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" class="s99b4cb_role-chart-title">Revenue</text>
+          <text x="0" y="30.8" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s99b4cb_role-chart-subtitle">2026, by quarter</text>
         </g>
       </g>
       <text x="294" y="169" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">charts.title</text>
@@ -292,7 +292,7 @@
     <g>
       <g transform="translate(98.4746 20.6508) scale(0.9492)">
         <g>
-          <path d="M0 8 A8 8 0 0 1 8 0 L50 0 A8 8 0 0 1 58 8 L58 27.2 A8 8 0 0 1 50 35.2 L21.28 35.2 L16 49.2 L10.72 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s6b0a31_role-surface" style="stroke:#64748b" fill="#f4f6f8" stroke="#64748b"/>
+          <path d="M0 8 A8 8 0 0 1 8 0 L50 0 A8 8 0 0 1 58 8 L58 27.2 A8 8 0 0 1 50 35.2 L21.28 35.2 L16 49.2 L10.72 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s99b4cb_role-surface" style="stroke:#64748b" fill="#f4f6f8" stroke="#64748b"/>
           <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hello!&quot;}" svgwriter:hash="a86dedace413cddf">
             <text><tspan x="0" y="15.1469">Hello!</tspan></text>
           </g>
@@ -397,7 +397,7 @@
     </g>
     <g>
       <g transform="translate(104.137 16) scale(0.7671)">
-        <g svgwriter:component="brand.deck" svgwriter:bases="cascade" svgwriter:params="{&quot;seed&quot;:1437056734,&quot;count&quot;:3}" svgwriter:hash="241edc7dc6088c75">
+        <g svgwriter:component="brand.deck" svgwriter:bases="cascade" svgwriter:params="{&quot;seed&quot;:2006624914,&quot;count&quot;:3}" svgwriter:hash="241edc7dc6088c75">
           <rect x="0" y="0" width="40" height="56" rx="4" fill="white" stroke="#94a3b8" transform="translate(0.5 0.5)"/>
           <rect x="0" y="0" width="40" height="56" rx="4" fill="white" stroke="#94a3b8" transform="translate(8.5 8.5)"/>
           <rect x="0" y="0" width="40" height="56" rx="4" fill="white" stroke="#94a3b8" transform="translate(16.5 16.5)"/>
@@ -440,7 +440,7 @@
     </g>
     <g>
       <g transform="matrix(1.4 0 0 1.4 98 44)">
-        <path d="M0 0 L40 0 M31.3397 5 L40 0 M31.3397 -5 L40 0" class="s6b0a31_role-ink" stroke="#1f2933" svgwriter:component="arrow" svgwriter:params="{&quot;x1&quot;:0,&quot;y1&quot;:0,&quot;x2&quot;:40,&quot;y2&quot;:0,&quot;head&quot;:10.0}" svgwriter:hash="3bbd0cab82e4f2dd"/>
+        <path d="M0 0 L40 0 M31.3397 5 L40 0 M31.3397 -5 L40 0" class="s99b4cb_role-ink" stroke="#1f2933" svgwriter:component="arrow" svgwriter:params="{&quot;x1&quot;:0,&quot;y1&quot;:0,&quot;x2&quot;:40,&quot;y2&quot;:0,&quot;head&quot;:10.0}" svgwriter:hash="3bbd0cab82e4f2dd"/>
       </g>
       <text x="126" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">arrow</text>
     </g>
@@ -452,13 +452,13 @@
     </g>
     <g>
       <g transform="translate(266.459 34.8197) scale(0.918)">
-        <line x1="0" y1="0" x2="60" y2="20" stroke="#0f766e" class="s6b0a31_role-line" stroke-dasharray="4 2" fill="none" stroke-width="2px" svgwriter:component="dashed_line" svgwriter:params="{&quot;x1&quot;:0,&quot;y1&quot;:0,&quot;x2&quot;:60,&quot;y2&quot;:20}" svgwriter:hash="ad8163e61dc36d5e"/>
+        <line x1="0" y1="0" x2="60" y2="20" stroke="#0f766e" class="s99b4cb_role-line" stroke-dasharray="4 2" fill="none" stroke-width="2px" svgwriter:component="dashed_line" svgwriter:params="{&quot;x1&quot;:0,&quot;y1&quot;:0,&quot;x2&quot;:60,&quot;y2&quot;:20}" svgwriter:hash="ad8163e61dc36d5e"/>
       </g>
       <text x="294" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">dashed_line</text>
     </g>
     <g>
       <g transform="translate(378 44) scale(4.6667)">
-        <circle cx="0" cy="0" r="6" class="s6b0a31_role-dot" fill="#fbbf24" stroke="#0f766e" stroke-width="1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:6}" svgwriter:hash="3fe78ca75db4c5fb"/>
+        <circle cx="0" cy="0" r="6" class="s99b4cb_role-dot" fill="#fbbf24" stroke="#0f766e" stroke-width="1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:6}" svgwriter:hash="3fe78ca75db4c5fb"/>
       </g>
       <text x="378" y="85" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">dot</text>
     </g>
@@ -476,7 +476,7 @@
     </g>
     <g>
       <g transform="translate(98.6829 111.6098) scale(1.3659)">
-        <rect x="0" y="0" width="40" height="24" fill="none" stroke="#bcbfc2" class="s6b0a31_role-outline" stroke-width="1px" svgwriter:component="outline" svgwriter:params="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:40,&quot;height&quot;:24}" svgwriter:hash="47d92928a81efae1"/>
+        <rect x="0" y="0" width="40" height="24" fill="none" stroke="#bcbfc2" class="s99b4cb_role-outline" stroke-width="1px" svgwriter:component="outline" svgwriter:params="{&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:40,&quot;height&quot;:24}" svgwriter:hash="47d92928a81efae1"/>
       </g>
       <text x="126" y="169" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">outline</text>
     </g>

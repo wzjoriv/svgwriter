@@ -333,6 +333,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">atexit</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -369,7 +370,7 @@
 <span class="sd">    The server starts on the first :meth:`show`, on *port* or the next free one, in a daemon thread. A tab</span>
 <span class="sd">    left open on that port by an earlier run reconnects within a second; otherwise the default browser</span>
 <span class="sd">    opens one. When the program ends the tab keeps its last picture; a program with controls up keeps</span>
-<span class="sd">    serving them until Ctrl+C.</span>
+<span class="sd">    serving them until Ctrl+C when run from a terminal.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -382,7 +383,7 @@
 <span class="sd">    reconnect : float, optional</span>
 <span class="sd">        Seconds to wait for a tab of an earlier run before opening one. Defaults to 1.</span>
 <span class="sd">    at_exit : bool, optional</span>
-<span class="sd">        Wait at exit for the tab to fetch the last picture (and serve controls until Ctrl+C). Defaults to True.</span>
+<span class="sd">        Wait at exit for the tab to fetch the last picture (and, from a terminal, serve controls until Ctrl+C). Defaults to True.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -475,7 +476,7 @@
         <span class="n">server</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">server</span>
         <span class="k">if</span> <span class="n">server</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">opened</span><span class="p">:</span>
             <span class="k">return</span>
-        <span class="k">if</span> <span class="n">server</span><span class="o">.</span><span class="n">controls</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">server</span><span class="o">.</span><span class="n">controls</span> <span class="ow">and</span> <span class="n">_interactive</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">announce</span><span class="p">(</span><span class="sa">f</span><span class="s2">"svgwriter: controls at </span><span class="si">{</span><span class="n">server</span><span class="o">.</span><span class="n">url</span><span class="si">}</span><span class="s2">; press Ctrl+C to stop"</span><span class="p">)</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
@@ -486,6 +487,12 @@
         <span class="k">while</span> <span class="n">server</span><span class="o">.</span><span class="n">fetched</span> <span class="o">&lt;</span> <span class="n">server</span><span class="o">.</span><span class="n">version</span> <span class="ow">and</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">deadline</span><span class="p">:</span>
             <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">WAIT_STEP</span><span class="p">)</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_interactive</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether someone can press Ctrl+C: stdin is a terminal (not a test, a build or a pipe)."""</span>
+    <span class="n">stream</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span>
+    <span class="k">return</span> <span class="n">stream</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stream</span><span class="o">.</span><span class="n">isatty</span><span class="p">()</span>
 
 
 <div class="viewcode-block" id="BrowserBackend">
