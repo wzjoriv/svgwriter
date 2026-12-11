@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" version="1.1">
   <rect x="0" y="0" width="320" height="180" fill="#f8fafc"/>
   <text x="160" y="90" fill="#1f2937" font-size="40" text-anchor="middle">svgwriter<animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
-  <line x1="60" y1="110" x2="260" y2="110" stroke="#0ea5e9" stroke-width="4" stroke-dasharray="200 200" stroke-dashoffset="200">
+  <line x1="0" y1="0" x2="200" y2="0" stroke="#0ea5e9" stroke-width="4" transform="translate(60.8887 112.418)" stroke-dasharray="200 200" stroke-dashoffset="200">
     <animate attributeName="stroke-dashoffset" begin="0s" dur="1.5s" fill="freeze" values="200;0"/>
   </line>
 </svg>
