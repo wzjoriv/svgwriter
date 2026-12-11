@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from ._constants import TIMEOUT_SECONDS
 from ._errors import DiagramToolError
-from ._platform import capability_of, find_executable, missing
+from ._platform import capability_of, find_executable, missing, run_tree
 
 if TYPE_CHECKING:
     from ..document import Document
@@ -29,7 +29,7 @@ def find_tool(name: str) -> str:
 def run_tool(command: list[str], data: bytes | None = None) -> bytes:
     """Run a tool, returning its standard output or raising with its error text."""
     try:
-        done = subprocess.run(command, input=data, capture_output=True, timeout=TIMEOUT_SECONDS, check=False)
+        done = run_tree(command, timeout=TIMEOUT_SECONDS, input=data)
     except (OSError, subprocess.TimeoutExpired) as error:
         raise DiagramToolError(f"{Path(command[0]).name} failed: {error}") from error
     if done.returncode != 0:

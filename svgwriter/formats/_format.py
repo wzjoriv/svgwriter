@@ -55,6 +55,9 @@ class Format:
     animated : bool, optional
         Whether written files keep SMIL animation (SVG, HTML, PowerPoint, GIF). Defaults to False: an
         export of an animated document reports its animations dropped.
+    timed : bool, optional
+        Whether the format holds only time-based media (video), so a still document cannot be written
+        unless the export is given a ``duration``. Defaults to False.
     links : bool, optional
         Whether written files keep hyperlinks (SVG, HTML, PDF, PowerPoint, Excalidraw). Defaults to False:
         an export of a document with links reports them dropped.
@@ -113,13 +116,14 @@ class Format:
     page_option: ClassVar[str | None] = None
     interactive: ClassVar[bool] = False
     animated: ClassVar[bool] = False
+    timed: ClassVar[bool] = False
     links: ClassVar[bool] = False
     extension_options: ClassVar[dict[str, dict[str, Any]]] = {}
     priority: ClassVar[int] = DEFAULT_PRIORITY
 
     def __init_subclass__(cls, *, name: str | None = None, extensions: tuple[str, ...] = (),
                           read_extensions: tuple[str, ...] = (), binary: bool = True, multipage: bool = False,
-                          page_option: str = DEFAULT_PAGE_OPTION, interactive: bool = False, animated: bool = False,
+                          page_option: str = DEFAULT_PAGE_OPTION, interactive: bool = False, animated: bool = False, timed: bool = False,
                           links: bool = False, replace: bool = False, priority: int = DEFAULT_PRIORITY,
                           extension_options: dict[str, dict[str, Any]] | None = None, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
@@ -128,6 +132,7 @@ class Format:
         cls.name = name.lower()
         cls.interactive = interactive
         cls.animated = animated
+        cls.timed = timed
         cls.links = links
         cls.priority = priority
         if "write" in cls.__dict__:

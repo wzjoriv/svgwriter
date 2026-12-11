@@ -378,3 +378,14 @@ def test_other_formats_still_need_ffmpeg(tmp_path, monkeypatch) -> None:
         svg.Document(20, 10).to_video(fps=4, duration=0.5)
     with pytest.raises(ValueError, match="not one of"):
         svg.Document(20, 10).to_video(duration=0.5, format="mkv")
+
+
+def test_video_format_is_timed_and_needs_a_duration_for_a_still() -> None:
+    assert svg.formats.writer("x.mp4").timed and not svg.formats.writer("x.gif").timed
+    with pytest.raises(ValueError, match="duration"):
+        svg.export.export(_doc(), "mp4")
+
+
+@needs_ffmpeg
+def test_still_document_saves_as_video_with_a_duration(tmp_path: Path) -> None:
+    assert len(svg.Footage(_doc().save(tmp_path / "still.mp4", fps=4, duration=0.5))) == 2
