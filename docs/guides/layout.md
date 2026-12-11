@@ -2,8 +2,9 @@
 
 Stacks and grids place their children by size, so cards, panels, toolbars and keypads keep their spacing
 when the content or a parameter changes. `svg.VStack` lays children out top to bottom, `svg.HStack` left
-to right and `svg.Grid` in rows and columns. Each is a `<g>`: it moves its children with transforms (and
-resizes the ones it stretches), so the output is plain SVG that every exporter keeps.
+to right, `svg.Grid` in rows and columns, `svg.Box` on top of each other and `svg.Cascade` in a pile. Each
+is an `svg.Layout`, a `<g>`: it moves its children with transforms (and resizes the ones it stretches), so
+the output is plain SVG that every exporter keeps.
 
 ```python
 import svgwriter as svg
@@ -98,36 +99,11 @@ print(round(q.bbox.x, 2), round(enter.bbox.x, 2))  # 39.0 and 71.5: on the key-u
 
 ## Sizing children
 
-Each child fits its content unless told otherwise. `svg.layout.item(child, ...)` sets how layouts size and
-place one child and returns it, so it works inline. The options stay with the child, before or after it
-joins a layout; each call replaces the earlier options.
-
-| Option | Meaning |
-| --- | --- |
-| `grow` | share of a stack's free space along its axis, shared with spacers by weight |
-| `width`, `height` | the size the layout gives the child; `"50%"` is half the parent's inner box |
-| `min_width`, `max_width`, `min_height`, `max_height` | limits when the child grows, stretches or starts outside them |
-| `align` | the child's own alignment, in place of the parent's (`justify` too, in a grid) |
-| `pin`, `offset` | float the child over its parent; see [Boxes and pins](#boxes-and-pins) |
-
-```python
-import svgwriter as svg
-
-item = svg.layout.item
-search = item(svg.rect(0, 0, 10, 24, rx=4).as_role("box"), grow=1, max_width=240)
-bar = svg.HStack(svg.text("Find", font_size=14), search, item(svg.circle(0, 0, 6), align="center"),
-                 width=320, gap=8, padding=8)
-print(search.bbox.width)                      # the field takes the free width, up to 240
-```
-
-Growing stretches rects, images, text blocks and nested layouts; a shape that cannot stretch keeps its size
-and the space goes to its slot. A growing child capped by its `max_width` hands the rest to the other
-growing children and spacers.
-
-Layout groups take the same limits as arguments: `min_width`, `max_width`, `min_height` and `max_height`
-bound the outer size, whether it fits the content, is fixed, grows or is stretched by the parent.
-`aspect_ratio` (width divided by height) gives a frame its other side from one known side, or grows the
-short side of a frame that fits its content.
+Each child fits its content; the layout sizes itself around them. Layout groups take limits as arguments:
+`min_width`, `max_width`, `min_height` and `max_height` bound the outer size, whether it fits the content,
+is fixed or is stretched by the parent. `aspect_ratio` (width divided by height) gives a layout its other
+side from one known side, or grows the short side of a layout that fits its content. To give a child a
+size of its own, wrap it in a layout with that size; `svg.Spacer` takes a stack's free space.
 
 A percentage (`width="50%"`, `max_width="25%"`) refers to the parent layout's inner box: its size minus
 padding. While the parent fits its content there is nothing to refer to, and the percentage is ignored.
@@ -166,8 +142,8 @@ print(caption.lines)                          # two lines, the second ending in 
 
 In a `VStack` with a width the block wraps to that width; in a `VStack` sized by its content it wraps to
 the widest other child, so a caption never widens its card. In an `HStack` that is too narrow, text blocks
-narrow down to their longest word before the row overflows, and `item(block, grow=1)` lets a block take
-the free width. Newlines always break; a word longer than the width stays whole on its own line.
+narrow down to their longest word before the row overflows; give a block a `width` (`"50%"` of the row,
+say) to set its share. Newlines always break; a word longer than the width stays whole on its own line.
 
 ## Boxes and pins
 
@@ -175,16 +151,17 @@ the free width. Newlines always break; a word longer than the width stays whole 
 within the box by a point name: `"top_left"`, `"top"`, `"top_right"`, `"left"`, `"center"` (the default),
 `"right"`, `"bottom_left"`, `"bottom"`, `"bottom_right"`. The box is as large as its largest child.
 
-A pinned child floats over its parent instead of being laid out, so it does not change the parent's size or
-take room from neighbours. `pin="top_right"` puts the child's top-right corner on the parent's; a pair names
-the child's point and the parent's point, so `pin=("center", "top_right")` centres a badge on the corner.
-`offset` shifts it. Pins work in every layout group.
+`layout.pin(child, point)` floats a child over its layout instead of laying it out, so it does not change
+the layout's size or take room from neighbours. `layout.pin(badge, "top-right")` puts the child's top-right
+corner on the layout's; a pair names the child's point and the layout's point, so
+`layout.pin(badge, ("center", "top-right"))` centres a badge on the corner. `offset=(dx, dy)` shifts it and
+`layout.unpin(child)` puts it back in the flow. Pins work in every layout, and they are saved with it.
 
 `clip=True` on any layout group clips its content to its box, and the parent measures it by that box.
 
 A row of shelf price tags puts it together. Each tag is a `Box` around one column (so the box model draws
-the paper: `padding`, `fill`, `stroke`, `radius` and a `shadow`), and the ribbon is placed on the finished
-tag's top-left corner by its points, outside the layout. The hole and the name share a column 140 wide
+the paper: `padding`, `fill`, `stroke`, `radius` and a `shadow`), and the ribbon is pinned on the tag's
+top-left corner, so it floats over the paper without taking room. The hole and the name share a column 140 wide
 with a gap that clears the ribbon, and a `TextBlock` wraps a long name to two lines inside it:
 
 ```python
@@ -214,13 +191,12 @@ def tag(name, dollars, cents, unit, ribbon, paper, colour, seed):
         barcode(seed),
         gap=6, align="center",
     )
-    card = svg.Box(body, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
-                   radius=8, shadow="raised")
     label = svg.Box(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
                     padding=(3, 8), fill=colour, radius=3)
-    corner = card.top_left
-    label.place(corner.x + 8, corner.y + 8, at="top_left")
-    return svg.group(card, label)
+    card = svg.Box(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
+                   radius=8, shadow="raised")
+    card.pin(label, "top-left", offset=(8, 8))
+    return card
 
 
 shelf = svg.HStack(
@@ -233,9 +209,78 @@ doc = svg.Document(theme="light")
 doc += shelf
 ```
 
+## Cascades
+
+`svg.Cascade` piles its children like a fanned deck of cards or a stack of parcels: each child's centre sits
+`offset` further than the one before, later ones painted over earlier ones. `reverse=True` paints the first
+child on top. `rotate` turns every child by one angle, or each by its own angle picked in a `(min, max)`
+range; `seed` fixes those angles (without one the cascade picks a seed and keeps it, so the pile stays put
+and saves as it is).
+
+```python
+import svgwriter as svg
+
+suits = ["#dc2626", "#1c1917", "#dc2626", "#1c1917"]
+cards = [svg.rect(0, 0, 50, 70, rx=5, fill="white", stroke=suit, stroke_width=2) for suit in suits]
+hand = svg.Cascade(*cards, offset=(18, 2), rotate=(-6, 6), seed=7, padding=10, fill="#166534", radius=8)
+parcels = svg.Cascade(*(svg.rect(0, 0, 60 - 8 * i, 30, rx=2, fill="#d6a46b", stroke="#7c4a1e")
+                        for i in range(4)), offset=(0, -26), rotate=(-4, 4), seed=2)
+doc = svg.Document(theme="light")
+doc += svg.HStack(hand, parcels, gap=24, padding=12, align="end")
+```
+
+## Callouts
+
+`svg.Callout` is a speech bubble: its content in a padded box whose outline runs out to a tail, drawn as
+one path. A string becomes a `TextBlock`, which wraps when the callout has a `width` or `max_width`; any
+other elements are layered like a `Box`. The bubble fits the content and is drawn again when the content,
+the padding or the tail changes. `tail` names the point of the box the tip starts from (`"bottom-left"`,
+`"top"`, `"right"`...) and `tail_offset` moves the tip from there, right and down. For the bare outline at
+a fixed size, `svg.paths.callout()` draws the same shape.
+
+```python
+import svgwriter as svg
+
+ask = svg.Callout("Where does this go?", stroke="#334155", font_size=13)
+answer = svg.Callout("Into the layout: the bubble follows its text, however long it gets.",
+                     width=180, tail="right", tail_offset=(16, 0), fill="#dbeafe", shadow="card")
+answer.parts.bubble.stroke = "#1d4ed8"     # the bubble is a part: edits survive every redraw
+doc = svg.Document(theme="light")
+doc += svg.HStack(ask, answer, gap=36, padding=16, align="center")
+```
+
+![A cascade of notes and a speech bubble](../_static/tutorial/callouts.png)
+
+## Your own layout
+
+A layout of your own subclasses `svg.Layout` and defines `arrange(children, width, height)`: place the
+flowing children (pinned ones are left out) in the content box with `self.put(child, x, y)`, measure them
+with `self.box_of(child)`, and return the content's width and height. `width` and `height` are the content
+box's size when the layout's own size fixes it, else None. The padding, the box, size limits and pins come
+with `svg.Layout`, and the layout saves and reopens as itself; `@svg.component` also lists it. A subclass
+without `arrange()` raises a `TypeError` naming the class when it is made.
+
+```python
+import svgwriter as svg
+
+
+class Staircase(svg.Layout):
+    def arrange(self, children, width, height):
+        x = y = 0.0
+        for child in children:
+            box = self.box_of(child)
+            self.put(child, x, y)
+            x, y = x + box.width, y + box.height
+        return x, y
+
+
+steps = Staircase(*(svg.rect(0, 0, 20, 10, fill="teal") for _ in range(4)), padding=4, fill="surface")
+print(steps.bbox)
+```
+
 ## The box: fill, stroke, radius and shadow
 
-Every layout (`VStack`, `HStack`, `Grid`, `Box`, `TextBlock`) has one box model: `padding` inside the
+Every layout (`VStack`, `HStack`, `Grid`, `Box`, `Cascade`, `Callout`, `TextBlock` and your own) has one box model: `padding` inside the
 edges, and a rect behind the children sized to the layout, drawn from these parameters.
 
 | Parameter | Values | Meaning |
@@ -266,7 +311,8 @@ children themselves, and give a `TextBlock` its text colour with `text_fill=`.
 The named parameters cover the common case; for anything else use `.box`, the rect itself. It is `None`
 until `fill`, `stroke` or `shadow` makes one, it is never a layout slot and is always drawn first, and
 it is a plain `Rect`: what you set on it stays, because arranging only sets its `x`, `y`, `width`,
-`height` and `rx`.
+`height` and `rx`. It is also the layout's one part, `layout.parts.box`, so those edits save and reopen
+with the layout.
 
 ```python
 import svgwriter as svg
@@ -396,7 +442,7 @@ print(svg.HStack(cap(width=20), cap(width=20), gap=2).bbox.width)   # 42: the gl
 
 ## Layout order and drawing order
 
-A frame keeps the layout order of its children (its `slots`) apart from their drawing order.
+A layout keeps the layout order of its children (its `slots`) apart from their drawing order.
 `to_front()`, `to_back()`, `bring_forward()`, `send_backward()`, `swap()` and `sort()` change only which
 child paints over which; nothing moves. `move(child, index)` changes the place in the layout and leaves
 the drawing order alone. It works for stacks and grids.
@@ -438,5 +484,5 @@ A layout writes `<g transform="...">` groups and sized rects: no CSS layout and 
 back with `svg.parse` or `Document.open`, the groups are plain groups. PDF, PowerPoint, PNG and every
 other format draw the same positions as the SVG.
 
-`group.arrange()` places the children at once, for code that reads a child's `matrix` directly. A clone of a
+`layout.settle()` places the children at once, for code that reads a child's `matrix` directly. A clone of a
 layout is a live layout too: changing its gap re-lays out the copy only.

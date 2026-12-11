@@ -397,8 +397,10 @@ def registry_picture(registry: Any, *, names: list[str] | None = None, title: st
             sample = _registry_sample(registry, name)
         except Exception:  # noqa: BLE001 - a preset that needs arguments still gets its name on the sheet
             sample = None
-        if sample is not None:
-            box = getattr(sample, "visual_bbox", None)
+        box = getattr(sample, "visual_bbox", None) if sample is not None else None
+        if registry.kind == "component" and (box is None or box.width <= 0 or box.height <= 0):
+            _placeholder(cell, x, y)
+        elif sample is not None:
             if box is not None and box.width > 0 and box.height > 0:
                 scale = min(SHEET_SAMPLE / box.width, SHEET_SAMPLE / box.height)
                 holder = cell.group()
@@ -412,6 +414,16 @@ def registry_picture(registry: Any, *, names: list[str] | None = None, title: st
         _label(group, f"... and {len(names) - SHEET_LIMIT} more", 0, HEADING_SIZE + rows * SHEET_CELL + LABEL_SIZE,
                fill=GHOST)
     return group
+
+
+def _placeholder(cell: Any, x: float, y: float) -> None:
+    """The tile of a component without a working example: a dashed frame saying how to add one."""
+    inset = SHEET_SAMPLE * 0.1
+    cell.rect(x + (SHEET_CELL - SHEET_SAMPLE) / 2 + inset, y + inset, SHEET_SAMPLE - 2 * inset, SHEET_SAMPLE - 2 * inset,
+              fill="none", stroke=GHOST, stroke_width=STROKE, stroke_dasharray="3 2")
+    for row, words in enumerate(("no example:", "add example=")):
+        _label(cell, words, x + SHEET_CELL / 2, y + SHEET_SAMPLE / 2 + (row - 0.3) * LABEL_SIZE, size=LABEL_SIZE * 0.8,
+               text_anchor="middle", fill=GHOST)
 
 
 def _registry_sample(registry: Any, name: str) -> Any:

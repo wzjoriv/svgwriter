@@ -36,12 +36,12 @@ def face(mood: str = "happy", color: str = "#fcd34d") -> svg.Group:
                      svg.path(smile, fill="none", stroke="black", stroke_width=2))
 
 
-@svg.component("avatar.badge", category="avatar")
-class Badge(svg.Component):
+@svg.component("avatar.badge", category="avatar", example={"name": "Ada"})
+class Badge(svg.Group):
     name: str = "Ada"
 
     def draw(self):
-        return [face(), svg.text(self.name, x=0, y=34, text_anchor="middle")]
+        return svg.VStack(face(), svg.TextBlock(self.name), gap=4)
 ```
 
 ```python

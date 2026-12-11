@@ -6,7 +6,7 @@ import svgwriter as svg
 import svgwriter.ops.measure as measure
 from svgwriter.model.elements.shapes._circle import Circle
 from svgwriter.model.elements.shapes._rect import Rect
-from svgwriter.model.layout._frame import Frame
+from svgwriter.model.layout._layout import Layout
 from tests.model.layout.test_layout_cache import (
     edit_add_child,
     edit_attribute_dict,
@@ -97,8 +97,8 @@ def test_every_layout_change_measures_again(edit):
 
 def test_a_layout_box_is_kept_once_arranged(monkeypatch):
     calls = []
-    original = Frame._arrange_now
-    monkeypatch.setattr(Frame, "_arrange_now", lambda self: calls.append(self) or original(self))
+    original = Layout._arrange_now
+    monkeypatch.setattr(Layout, "_arrange_now", lambda self: calls.append(self) or original(self))
     stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=5)
     assert stack.bbox == svg.BBox(0, 0, 10, 25)
     rects = []

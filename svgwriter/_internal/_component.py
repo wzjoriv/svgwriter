@@ -1,8 +1,10 @@
 """
 Components: element subclasses saved with their parameters and rebuilt when a file is opened.
 
-This module holds the registry (``svg.registry.component``), the class declaration run by
-``Element.__init_subclass__`` and the constructor recording. Writing and reading the data is in
+Two levels: every element subclass defined outside svgwriter is saved under its import path and reopens as
+itself while its module is loaded, unlisted; ``@svg.component`` classes and functions also join the registry
+(``svg.registry.component``), which lists and browses them. This module holds the registry, the class index
+filled by ``Element.__init_subclass__`` and the constructor recording. Writing and reading the data is in
 ``svgwriter.formats.io``.
 """
 
@@ -13,18 +15,27 @@ import functools
 import importlib
 import inspect
 import warnings
+import weakref
 from collections.abc import Callable, Mapping, Sequence
-from typing import TYPE_CHECKING, Any, Generic, Protocol, TypeAlias, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Generic, Protocol, TypeAlias, TypeVar, cast, overload
 
+from ._component_behavior import give_parameters, has_parameters, mark_inherited, unwrapped
 from ._drawable import Drawable
-from ._registry import Registry
+from ._registry import Registry, importing_library
 from ._typing import P
 
 if TYPE_CHECKING:
-    from ..model.elements.core import Element
+    from typing_extensions import dataclass_transform
 
-__all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "ComponentRegistry", "Example", "FunctionComponent", "component",
-           "component_class", "declare", "keeps_constructor", "maker_of", "record_calls", "to_plain"]
+    from ..model.elements.core import Element
+else:
+
+    def dataclass_transform(**_: Any) -> Any:
+        return lambda function: function
+
+__all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "ComponentRegistry", "Example", "FunctionComponent", "component", "listed",
+           "component_class", "declare", "find_maker", "keeps_constructor", "maker_of", "record_calls", "saved_name",
+           "to_plain"]
 
 R = TypeVar("R", bound="Element")
 C = TypeVar("C", bound=type)
@@ -36,7 +47,6 @@ MADE_BY = "_component_made_by"
 _NAME = "_component_name"
 _CATEGORY = "_component_category"
 _EXAMPLE = "_component_example"
-_OFF = "_component_off"
 _RECORDS = "_component_records"
 _BUILTIN_MODULES = ("svgwriter.library.paths", "svgwriter.library.charts", "svgwriter.model.layout", "svgwriter.formats.export._office._pptx_text")
 CHILD_STATES: dict[str, tuple[Callable[[Any], Any], Callable[[Any, Any], None]]] = {}
@@ -44,6 +54,8 @@ CHILD_STATES: dict[str, tuple[Callable[[Any], Any], Callable[[Any, Any], None]]]
 the state (or None when there is none) and a writer applying it. Layout item options register here."""
 _CLASSES: dict[type, type | None] = {}
 """Each element class's component class (itself, a component ancestor, or None), filled on demand."""
+_SAVED: weakref.WeakValueDictionary[str, type] = weakref.WeakValueDictionary()
+"""Every element subclass defined outside svgwriter, by import path: saved and reopened as itself, unlisted."""
 
 
 def _internal(cls: type) -> bool:
@@ -64,7 +76,8 @@ class FunctionComponent(Generic[P, R], Drawable):
     Parameters
     ----------
     function : callable
-        The function; it returns an element.
+        The function; it returns an element, or a mapping of part names to elements, which come back as one
+        group whose ``parts`` are those names (edits to them are saved with the call).
     name : str
         The name saved in files.
 
@@ -94,10 +107,14 @@ class FunctionComponent(Generic[P, R], Drawable):
         from ..model.elements.core import Element
 
         made = self.function(*args, **kwargs)
+        if isinstance(made, Mapping):
+            from ._parts import assembled
+
+            made = assembled(made)
         if not isinstance(made, Element):
             raise TypeError(f"component {self.name!r} returned {type(made).__name__}, not an element")
         made.__dict__[MADE_BY] = (self, args, dict(kwargs))
-        return made
+        return cast("R", made)
 
     def __svgwriter__(self) -> Any:
         """Its swatch: the name over its example (``doc.add(badge)``, notebook display)."""
@@ -124,15 +141,14 @@ def _top(name: str) -> str:
 
 
 class ComponentRegistry(Registry[Maker]):
-    """The registry of component classes (``svg.registry.component``), by the name saved in files.
+    """The registry of components (``svg.registry.component``), by the name saved in files.
 
-    Every subclass of an SVG element class joins it when the class is defined, under its module path
-    (``"mypkg.widgets.Badge"``) or the name it sets with ``component="badge"`` on the class line or
-    ``@svg.component("badge")``; ``component=False`` keeps a class out. Functions join with
-    ``@svg.component``. Packages add an entry point in the ``svgwriter.component`` group; every name an
-    entry point brings in starts with the package's import name and a dot (``"avatar.face"``), so two
-    packages never clash. Opening a file only ever looks names up here: it never imports a module named in
-    the file.
+    Classes and functions join with ``@svg.component`` (under their module path, or the name it is given)
+    or the call form ``svg.registry.component(cls, name=...)``; the registry lists and browses them
+    (``svg.components``). Element subclasses outside it still save and reopen as themselves, under their
+    import path, while their module is loaded. Packages add an entry point in the ``svgwriter.component``
+    group; every name an entry point brings in starts with the package's import name and a dot
+    (``"avatar.face"``), so two packages never clash. Opening a file never imports a module named in it.
 
     Examples
     --------
@@ -171,8 +187,6 @@ class ComponentRegistry(Registry[Maker]):
             raise TypeError(f"a component is a subclass of an SVG element class, got {item!r}")
         if not isinstance(item.__dict__.get(_NAME), str):
             type.__setattr__(item, _NAME, name)
-        if _OFF in item.__dict__:
-            type.__delattr__(item, _OFF)
         record_calls(item)
         _CLASSES.clear()
         return item
@@ -193,7 +207,8 @@ class ComponentRegistry(Registry[Maker]):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Tag(svg.Group, component="doc-tag"):
+        >>> @svg.component("doc-tag")
+        ... class Tag(svg.Group):
         ...     pass
         >>> svg.registry.component.unregister("doc-tag") is Tag
         True
@@ -208,7 +223,7 @@ class ComponentRegistry(Registry[Maker]):
         """Register *item* as it is defined; defining the same class or function again (a re-run cell) replaces it."""
         if isinstance(item, type):
             type.__setattr__(item, _NAME, name)
-            if _internal(item) and self._load_builtins is not None:
+            if importing_library(item) and self._load_builtins is not None:
                 self.user[name] = self.prepare(name, item)  # a library class, sealed as built in with its package
                 return item
         current = self.find(name, plugins=False)
@@ -311,7 +326,7 @@ class ComponentRegistry(Registry[Maker]):
         return made if isinstance(made, Element) else None
 
     def lineage(self, cls: Maker) -> builtins.list[str]:
-        """The saved names of *cls* and its component ancestors, nearest first.
+        """The saved names of *cls* and its saved ancestors, nearest first (registered or by import path).
 
         Parameters
         ----------
@@ -321,27 +336,21 @@ class ComponentRegistry(Registry[Maker]):
         Returns
         -------
         list of str
-            The names; empty for one that is not a component.
+            The names; empty for one that is not saved as itself.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Column(svg.VStack, component="doc-column"):
+        >>> @svg.component("doc-column")
+        ... class Column(svg.VStack):
         ...     pass
         >>> svg.registry.component.lineage(Column)
         ['doc-column', 'vstack']
         >>> _ = svg.registry.component.unregister("doc-column")
         """
-        names: builtins.list[str] = []
         if isinstance(cls, FunctionComponent):
             return [cls.name] if self.find(cls.name, plugins=False) is cls else []
-        for klass in cls.__mro__:
-            if _OFF in klass.__dict__:
-                break
-            name = klass.__dict__.get(_NAME)
-            if isinstance(name, str) and self.find(name, plugins=False) is klass:
-                names.append(name)
-        return names
+        return [name for klass in cls.__mro__ if (name := saved_name(klass)) is not None]
 
     def native(self, cls: type, format: str, writer: Callable[..., Any] | None = None) -> Any:  # noqa: A002
         """Attach a native writer for one output format to a component class (or return a decorator that does).
@@ -367,7 +376,8 @@ class ComponentRegistry(Registry[Maker]):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Chip(svg.Group, component="doc-chip"):
+        >>> @svg.component("doc-chip")
+        ... class Chip(svg.Group):
         ...     pass
         >>> @svg.registry.component.native(Chip, "pptx")
         ... def chip_shape(element, context):
@@ -472,14 +482,24 @@ def component(target: Callable[P, R], /) -> FunctionComponent[P, R]: ...
 @overload
 def component(name: str | None = None, /, *, category: str | None = None,
               example: Example = None) -> _Decorator: ...
+@dataclass_transform()
 def component(target: type | Callable[..., Any] | str | None = None, /, *, category: str | None = None,
               example: Example = None) -> Any:
-    """Make a function or an element class a component: saved files keep its arguments and open as it again.
+    """Make an element class or a function a component: listed, browsable, and drawn from typed parameters.
+
+    On a class (any element class: a :class:`~svgwriter.Group`, an :class:`~svgwriter.Image`, a layout...)
+    the annotated attributes become its parameters, a default making one optional. A class without its own
+    ``__init__`` gets a constructor taking them in order or by name, plus the element's attributes by name;
+    it fills itself from ``draw()``, and setting a parameter (``gauge.value = 70``) calls ``redraw()``.
+    ``draw()`` returns the content of a container (an element, several, or None after ``self.add``); other
+    elements set their own attributes in it. Saved files keep the parameters and open as the class again.
 
     On a function that returns an element, calling it returns the element and records the call; saving and
-    opening the file calls the function again with the same arguments. On a class it does what
-    ``component="name"`` on the class line does, plus the category and example. Used bare
-    (``@svg.component``) the saved name is the module path; ``@svg.component("brand.badge")`` sets one.
+    opening the file calls the function again with the same arguments.
+
+    Every element subclass already saves and reopens as itself; the decorator also registers it, so
+    ``svg.components.list()``, ``get`` and ``swatches`` show it. Used bare (``@svg.component``) the saved
+    name is the module path; ``@svg.component("brand.badge")`` sets one.
 
     Parameters
     ----------
@@ -501,10 +521,31 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
     ------
     ValueError
         If the name is taken by another component; the message names its owner.
+    TypeError
+        If the target is neither an element class nor a function, or a parameter without a default follows
+        one with a default.
 
     Examples
     --------
+    A class drawn from its parameters:
+
     >>> import svgwriter as svg
+    >>> @svg.component("doc.gauge", category="meters")
+    ... class Gauge(svg.Group):
+    ...     value: float = 50
+    ...     width: float = 80
+    ...
+    ...     def draw(self):
+    ...         return [svg.rect(0, 0, self.width, 8, fill="#ddd"),
+    ...                 svg.rect(0, 0, self.width * self.value / 100, 8, fill="teal")]
+    >>> gauge = Gauge(30)
+    >>> gauge.value = 70
+    >>> gauge[1].width, gauge.to_params()
+    (56.0, {'value': 70, 'width': 80})
+    >>> _ = svg.registry.component.unregister("doc.gauge")
+
+    A function:
+
     >>> @svg.component("doc.badge", category="labels", example={"text": "New"})
     ... def badge(text: str, color: str = "teal") -> svg.Group:
     ...     return svg.group(svg.rect(0, 0, 40, 16, rx=8, fill=color), svg.text(text, x=20, y=12))
@@ -517,13 +558,19 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
 
     Notes
     -----
-    The function's arguments are saved as data, like a class's constructor arguments (see the Components
-    guide). Inside a package, name components ``<package>.<name>`` so they load through entry points.
+    Edit a drawn component through its parameters: children added by hand are replaced at the next redraw.
+    The arguments are saved as data (see the Components guide). Inside a package, name components
+    ``<package>.<name>`` so they load through entry points.
     """
     name = target if isinstance(target, str) else None
 
     def apply(item: Any) -> Any:
+        from ..model.elements.core import Element
+
         if isinstance(item, type):
+            if not issubclass(item, Element):
+                raise TypeError(f"@svg.component decorates a function or an element class, got {item!r}")
+            give_parameters(item)
             label = name or COMPONENTS.name_of(item)
             old = item.__dict__.get(_NAME)
             if isinstance(old, str) and old != label and COMPONENTS.find(old, plugins=False) is item:
@@ -543,6 +590,7 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
 
 def record_calls(cls: type) -> None:
     """Make *cls* remember the arguments each instance was constructed with (the outermost call)."""
+    own = "__init__" in cls.__dict__
     init = cls.__dict__.get("__init__") or cls.__init__
     if getattr(init, _RECORDS, False):
         return
@@ -555,31 +603,40 @@ def record_calls(cls: type) -> None:
         init(self, *args, **kwargs)
 
     setattr(__init__, _RECORDS, True)
-    type.__setattr__(cls, "__init__", __init__)
+    type.__setattr__(cls, "__init__", __init__ if own else mark_inherited(__init__))
 
 
-def declare(cls: type, component: str | bool | None, native: Mapping[str, Callable[..., Any]] | None, *,
-            tag: str | None) -> None:
-    """Run for every element subclass: register it as a component unless it is a core or opted-out class.
+def declare(cls: type, native: Mapping[str, Callable[..., Any]] | None, *, tag: str | None) -> None:
+    """Run for every element subclass: index one defined outside svgwriter under its import path.
 
-    Classes defined outside svgwriter join under their module path unless they define an SVG tag or pass
-    ``component=False``; classes inside svgwriter join only with an explicit ``component="name"``.
+    Such a class saves and reopens as itself (unlisted; ``@svg.component`` lists it). A subclass of a class
+    with component parameters takes its own annotations as more parameters. A class defining an SVG `tag`
+    is an element type, not a component.
     """
     _CLASSES.clear()
-    if component is False:
-        type.__setattr__(cls, _OFF, True)
-        return
-    if isinstance(component, str):
-        if not component:
-            raise ValueError("component= is a non-empty name, or False to keep the class out")
-        COMPONENTS.claim(cls, component)
-    elif component is None and tag is None and not _internal(cls):
-        COMPONENTS.claim(cls, f"{cls.__module__}.{cls.__qualname__}")
-    elif component is not None:
-        raise TypeError(f"component= is a name or False, got {component!r}")
+    if has_parameters(cls):
+        give_parameters(cls)
+    if tag is None and not _internal(cls):
+        _SAVED[_qualified(cls)] = cls
+        record_calls(cls)
     if native:
         for format, writer in native.items():  # noqa: A001
             COMPONENTS.native(cls, format, writer)
+
+
+def saved_name(cls: type) -> str | None:
+    """The name *cls* itself is saved under: its registered name, else its import path when indexed, else None."""
+    name = cls.__dict__.get(_NAME)
+    if isinstance(name, str) and COMPONENTS.find(name, plugins=False) is cls:
+        return name
+    path = _qualified(cls)
+    return path if _SAVED.get(path) is cls else None
+
+
+def find_maker(name: str) -> Maker | None:
+    """What a saved name stands for: a registered component (entry points included), else an indexed class."""
+    found = COMPONENTS.find(name)
+    return found if found is not None else _SAVED.get(name)
 
 
 def maker_of(element: Any) -> Maker | None:
@@ -590,34 +647,35 @@ def maker_of(element: Any) -> Maker | None:
     return component_class(type(element))
 
 
+def listed(name: str) -> Callable[[C], C]:
+    """:func:`component` for a built-in class that keeps an inherited constructor, without the typed-parameter view.
+
+    Type checkers read ``@component`` as making a constructor from the class's annotations; a class with no
+    parameters of its own that inherits its constructor (``VStack``) registers through this instead.
+    """
+    return cast("Callable[[C], C]", component(name))
+
+
 def component_class(cls: type) -> type | None:
-    """The component class instances of *cls* are saved as: itself or its nearest registered ancestor, else None."""
+    """The class instances of *cls* are saved as: itself or its nearest saved ancestor, else None."""
     try:
         return _CLASSES[cls]
     except KeyError:
         pass
-    found: type | None = None
-    for klass in cls.__mro__:
-        if _OFF in klass.__dict__:
-            break
-        name = klass.__dict__.get(_NAME)
-        if isinstance(name, str):
-            if COMPONENTS.find(name, plugins=False) is klass:
-                found = klass
-            break
+    found = next((klass for klass in cls.__mro__ if saved_name(klass) is not None), None)
     _CLASSES[cls] = found
     return found
 
 
 def keeps_constructor(element: object) -> bool:
-    """Whether *element*'s class still uses the constructor of its nearest component class defined in svgwriter.
+    """Whether *element*'s class still uses the constructor of its nearest class defined in svgwriter.
 
     A library ``to_params()`` describes that constructor; a subclass with its own ``__init__`` is saved by
     its own constructor arguments instead (``to_params()`` returns None for it).
     """
     for klass in type(element).__mro__:
-        if _internal(klass) and isinstance(klass.__dict__.get(_NAME), str):
-            return type(element).__init__ is klass.__init__  # type: ignore[misc]
+        if _internal(klass):
+            return unwrapped(type(element).__init__) is unwrapped(klass.__init__)  # type: ignore[misc]
     return False
 
 
@@ -633,13 +691,15 @@ def _core(cls: type) -> type:
 
 
 def to_plain(element: Any) -> Any:
-    """A copy of *element* made of SVG element classes only, layouts arranged first."""
+    """A copy of *element* made of SVG element classes only, layouts arranged and batches expanded first."""
     from ..model.layout import settled
 
     with settled(element):
         copy = element.clone()
     for node in list(copy.iter()):
         node.__dict__.pop(MADE_BY, None)
+        if getattr(node, "compact", False) is True and callable(getattr(node, "expand", None)):
+            node.expand()
         core = _core(type(node))
         if core is type(node):
             continue

@@ -451,7 +451,7 @@ def read_text_body(body: Any, left: float, top: float, width: float, height: flo
     block = PptxText(paragraphs, settings, width=None if grows and not settings.wrap else width,
                      height=None if grows else height)
     block.translate(left, top)
-    block.arrange()
+    block.settle()
     return block
 
 

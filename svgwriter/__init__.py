@@ -82,7 +82,7 @@ from .library import (
 from .library import geo as geo
 from .library import graphs as graphs
 from .library import paths as paths
-from .library.components import Component, component
+from .library.components import component
 from .library.fonts import FontBuilder
 from .library.paths import drawing
 from .model import attributes as attributes
@@ -106,7 +106,7 @@ from .model.attributes import (
 from .model.color import Color, PaintKeyword, parse_color, parse_paint
 from .model.elements import *  # noqa: F403
 from .model.elements import __all__ as _elements_all
-from .model.layout import Box, Grid, HStack, Spacer, TextBlock, VStack
+from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
 from .model.pathdata import BBox, PathData
 from .model.theme import Theme
 from .model.theme.theme import themes
@@ -238,7 +238,6 @@ __all__ = [
     "export",
     "colors",
     "component",
-    "Component",
     "charts",
     "components",
     "effects",
@@ -253,6 +252,9 @@ __all__ = [
     "Grid",
     "HStack",
     "Box",
+    "Callout",
+    "Cascade",
+    "Layout",
     "Spacer",
     "TextBlock",
     "VStack",

@@ -1,0 +1,209 @@
+"""
+Named parts of a component: pieces ``draw()`` names, whose edits and hiding survive every redraw.
+
+``draw()`` returns a mapping of part name to element (or a plain list, whose pieces stay unnamed). Each
+redraw first records how every named part differs from what was drawn (attributes, styles, transforms), then
+draws again and applies those differences to the new parts. The differences are saved with the component's parameters (``parts=``).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Iterator, Mapping
+from typing import Any, cast
+
+__all__ = ["EDITS", "PARTS", "Parts", "apply_edits", "assembled", "capture", "fill", "part_map", "saved_edits"]
+
+PARTS = "_component_parts"
+"""Instance field: the named parts drawn last, by name."""
+EDITS = "_component_part_edits"
+"""Instance field: each edited part's changed attributes (a removed one maps to None)."""
+_BASE = "_component_part_base"
+"""Instance field: each named part's attributes as drawn, to tell the edits apart."""
+
+
+def part_map(element: Any) -> dict[str, Any]:
+    """The named parts of *element*: its drawn parts, and a layout's ``box``."""
+    found = {name: part for name, part in element.__dict__.get(PARTS, {}).items() if part.parent is element}
+    own = getattr(element, "_layout_parts", None)
+    if callable(own):
+        for name, part in cast("dict[str, Any]", own()).items():
+            found.setdefault(name, part)
+    return found
+
+
+def capture(element: Any) -> None:
+    """Record how each named part differs from how it was drawn."""
+    edits: dict[str, Any] = element.__dict__.setdefault(EDITS, {})
+    base: dict[str, dict[str, Any]] = element.__dict__.get(_BASE, {})
+    for name, part in element.__dict__.get(PARTS, {}).items():
+        if name not in base:
+            continue
+        drawn = base[name]
+        now = part.attributes
+        diff: dict[str, Any] = {key: value for key, value in now.items() if drawn.get(key, _MISSING) != value}
+        diff.update({key: None for key in drawn if key not in now})
+        if diff:
+            edits[name] = diff
+        else:
+            edits.pop(name, None)
+
+
+_MISSING = object()
+
+
+def fill(element: Any, drawn: Any) -> None:
+    """Add what ``draw()`` returned to *element*, naming the parts of a mapping and applying their edits."""
+    from ..model.elements.core import Element
+
+    named: dict[str, Any] = {}
+    if isinstance(drawn, Mapping):
+        named = dict(drawn)
+        pieces: Iterable[Any] = named.values()
+    elif isinstance(drawn, Element) or not isinstance(drawn, Iterable):
+        pieces = [drawn]
+    else:
+        pieces = drawn
+    edits: dict[str, Any] = element.__dict__.setdefault(EDITS, {})
+    for piece in pieces:
+        element.add(piece)
+    element.__dict__[PARTS] = named
+    element.__dict__[_BASE] = {name: dict(part.attributes) for name, part in named.items()}
+    for name, change in edits.items():
+        part = named.get(name)
+        if part is None:
+            continue
+        for key, value in change.items():
+            if value is None:
+                part.attributes.pop(key, None)
+            else:
+                part.set(key, value)
+
+
+def apply_edits(element: Any, edits: Mapping[str, Mapping[str, Any]]) -> None:
+    """Apply saved part edits to *element*'s named parts, keeping them as its edits."""
+    element.__dict__[EDITS] = {name: dict(change) for name, change in edits.items()}
+    named = element.__dict__.get(PARTS, {})
+    for name, change in edits.items():
+        part = named.get(name)
+        if part is None:
+            continue
+        for key, value in change.items():
+            if value is None:
+                part.attributes.pop(key, None)
+            else:
+                part.set(key, value)
+
+
+def assembled(drawn: Mapping[str, Any]) -> Any:
+    """A group holding the named parts a function component returned, with ``parts`` to edit them."""
+    holder = _assembly()()
+    fill(holder, drawn)
+    return holder
+
+
+def _assembly() -> type:
+    global _ASSEMBLY
+    if _ASSEMBLY is None:
+        from ..model.elements import Group
+
+        class Assembly(Group):
+            """A function component's group of named parts."""
+
+            parts = property(lambda self: Parts(self), doc="The named parts the function returned.")
+
+        _ASSEMBLY = Assembly
+    return _ASSEMBLY
+
+
+_ASSEMBLY: type | None = None
+
+
+def saved_edits(element: Any) -> dict[str, Any]:
+    """The part edits as data (attribute values written as SVG text), for saving."""
+    capture(element)
+    out: dict[str, Any] = {}
+    for name, change in element.__dict__.get(EDITS, {}).items():
+        out[name] = {
+            key: value if value is None or isinstance(value, (str, int, float)) else str(value)
+            for key, value in change.items()}
+    return out
+
+
+class Parts:
+    """The named parts of a component (``chart.parts.legend``): edits to them last across redraws.
+
+    Read a part as an attribute; edit it like any element (``chart.parts.y_axis.opacity = 0.5``,
+    ``chart.parts.legend.scale(2)``) and the change is re-applied after every redraw and saved with the
+    component; :meth:`reset` brings parts back as drawn. To leave a part out, use the component's own
+    parameters where it has them. Editing a child by position (``chart[0]``) does not survive a redraw.
+
+    Parameters
+    ----------
+    owner : Element
+        The component.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> chart = svg.charts.Bar([3, 1, 2])
+    >>> chart.parts.y_axis.opacity = 0.4
+    >>> chart.data = [1, 2, 3]
+    >>> chart.parts.y_axis.opacity
+    0.4
+    """
+
+    __slots__ = ("_owner",)
+
+    def __init__(self, owner: Any) -> None:
+        object.__setattr__(self, "_owner", owner)
+
+    def __getattr__(self, name: str) -> Any:
+        found = part_map(self._owner).get(name)
+        if found is None:
+            names = ", ".join(self) or "none"
+            raise AttributeError(f"{type(self._owner).__name__} has no part {name!r} (parts: {names})")
+        return found
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        raise AttributeError("parts are drawn by the component; edit one (parts.name.fill = ...) or hide it with del")
+
+    def __delattr__(self, name: str) -> None:
+        raise AttributeError("parts can't be deleted; leave a part out through the component's parameters")
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(part_map(self._owner))
+
+    def __contains__(self, name: object) -> bool:
+        return name in part_map(self._owner)
+
+    def __dir__(self) -> list[str]:
+        return sorted(part_map(self._owner))
+
+    def __repr__(self) -> str:
+        return f"<parts of {type(self._owner).__name__}: {', '.join(self)}>"
+
+    def reset(self, name: str | None = None) -> None:
+        """Undo the edits of one part, or of all, and draw again.
+
+        Parameters
+        ----------
+        name : str, optional
+            The part. Defaults to None, every part.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> chart = svg.charts.Bar([3, 1, 2])
+        >>> chart.parts.x_axis.opacity = 0.2
+        >>> chart.parts.reset()
+        >>> chart.parts.x_axis.opacity is None
+        True
+        """
+        owner = self._owner
+        edits = owner.__dict__.setdefault(EDITS, {})
+        owner.__dict__[_BASE] = {}
+        if name is None:
+            edits.clear()
+        else:
+            edits.pop(name, None)
+        owner.redraw()

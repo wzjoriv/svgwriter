@@ -1,4 +1,4 @@
-"""Function components, ``@svg.component`` on classes, package names, browsing and ``svg.Component`` redraws."""
+"""Function components, ``@svg.component`` on element classes (typed parameters, redraws), packages and browsing."""
 
 from __future__ import annotations
 
@@ -107,12 +107,16 @@ class TestClassDecorator:
         example = COMPONENTS.example("test.chip")
         assert isinstance(example, Chip) and example[0].children == ["a"]
 
-    def test_opted_out_class_joins(self) -> None:
-        @svg.component("test.off")
-        class Off(svg.Group, component=False):
+    def test_bare_decorator_on_a_class_lists_it_by_module_path(self) -> None:
+        @svg.component
+        class Tile(svg.Group):
             pass
 
-        assert COMPONENTS.get("test.off") is Off
+        assert COMPONENTS.get(f"{Tile.__module__}.{Tile.__qualname__}") is Tile
+
+    def test_only_element_classes(self) -> None:
+        with pytest.raises(TypeError, match="element class"):
+            svg.component(int)
 
 
 class TestPackages:
@@ -178,13 +182,15 @@ class TestPackages:
 
 class TestBrowsing:
     def test_list_get_categories(self) -> None:
+        labels = set(svg.components.list("labels"))
+
         @svg.component("test.tag", category="labels")
         def tag() -> svg.Group:
             return svg.group(svg.rect(0, 0, 10, 4))
 
         names = svg.components.list()
         assert names == sorted(names) and {"star", "vstack", "test.tag"} <= set(names)
-        assert svg.components.list("labels") == ["test.tag"]
+        assert set(svg.components.list("labels")) - labels == {"test.tag"}
         assert "star" in svg.components.list("shapes") and "vstack" in svg.components.list("layout")
         assert {"labels", "layout", "shapes"} <= set(svg.components.categories())
         assert svg.components.get("test.tag") is tag
@@ -192,18 +198,21 @@ class TestBrowsing:
             svg.components.get("test.nope")
 
     def test_swatches_draw_examples(self) -> None:
+        labels = len(svg.components.list("labels"))
+
         @svg.component("test.swatch", category="labels", example=lambda: swatch(3))
         def swatch(r: float) -> svg.Circle:
             return svg.circle(0, 0, r, fill="red")
 
         sheet = svg.components.swatches()
         text = sheet.to_string()
-        assert sheet.width > 0 and "labels (1)" in text and "shapes (" in text and "test.swatch" in text
+        assert sheet.width > 0 and f"labels ({labels + 1})" in text and "shapes (" in text and "test.swatch" in text
         assert isinstance(COMPONENTS.example("star"), svg.paths.Star)
         assert isinstance(COMPONENTS.example("vstack"), svg.VStack)
 
 
-class Gauge(svg.Component):
+@svg.component("test.gauge")
+class Gauge(svg.Group):
     value: float = 50
     width: float = 80
 
@@ -211,7 +220,8 @@ class Gauge(svg.Component):
         return [svg.rect(0, 0, self.width, 8, fill="#ddd"), svg.rect(0, 0, self.width * self.value / 100, 8)]
 
 
-class Label(svg.Component):
+@svg.component("test.label")
+class Label(svg.Group):
     text: str
 
     def draw(self) -> svg.Text:
@@ -246,9 +256,51 @@ class TestRedraw:
 
     def test_default_after_required_is_an_error(self) -> None:
         with pytest.raises(TypeError, match="without a default"):
-            class Bad(svg.Component):
+            @svg.component
+            class Bad(svg.Group):
                 a: int = 1
                 b: int  # pyright: ignore[reportGeneralTypeIssues]
+
+
+@svg.component("test.thumb")
+class Thumb(svg.Image):
+    size: float = 16
+
+    def draw(self) -> None:
+        self.width = self.height = self.size
+
+
+@svg.component("test.pile")
+class Pile(svg.Cascade):
+    count: int = 3
+
+    def draw(self) -> list[svg.Element]:
+        return [svg.rect(0, 0, 10, 14) for _ in range(self.count)]
+
+
+class TestOtherElementClasses:
+    def test_an_image_draws_its_own_attributes(self) -> None:
+        thumb = Thumb(8, href="data:image/png;base64,AA==")
+        assert thumb.width == 8
+        thumb.size = 20
+        assert thumb.width == 20 and thumb.to_params() == {"size": 20}
+
+    def test_drawing_children_into_an_image_is_an_error(self) -> None:
+        @svg.component("test.bad_image")
+        class Broken(svg.Image):
+            def draw(self) -> svg.Element:
+                return svg.circle(0, 0, 1)
+
+        with pytest.raises(TypeError, match="holds no children"):
+            Broken()
+
+    def test_a_layout_redraws_inside_its_box(self) -> None:
+        pile = Pile(fill="#eee", padding=2, offset=(4, 0))
+        assert len(pile) == 3 and pile.box is not None
+        pile.count = 5
+        assert len(pile) == 5 and pile.box is not None and pile.bbox.width == pytest.approx(30)
+        opened, notes = reopen(one(pile))
+        assert not notes and type(opened[0]) is Pile and opened[0].count == 5
 
 
 class NotebookBadge(svg.Group):
@@ -269,3 +321,89 @@ def test_a_component_shown_in_a_notebook_reopens_as_itself(theme: str) -> None:
             warnings.simplefilter("error")
             again = svg.Document.from_string(shown)[-1]
         assert type(again) is NotebookBadge
+
+
+def _builtin_names() -> list[str]:
+    return [name for name in COMPONENTS.list() if name in COMPONENTS.builtins]
+
+
+@pytest.mark.parametrize("name", _builtin_names())
+def test_every_builtin_example_paints(name: str) -> None:
+    example = COMPONENTS.example(name)
+    assert example is not None, f"{name} has no working example"
+    box = example.visual_bbox
+    assert box is not None and box.width > 0 and box.height > 0
+    def paints(node: svg.Element) -> bool:
+        fill, stroke = node.computed("fill"), node.computed("stroke")
+        return fill is None or str(fill) != "none" or (stroke is not None and str(stroke) != "none")
+
+    painted = [node for node in example.iter() if node.tag not in ("g", "svg", "tspan") and paints(node)]
+    assert painted, f"{name}'s example paints nothing"
+
+
+def test_swatches_show_a_placeholder_for_components_without_an_example() -> None:
+    @svg.component("test.needs_args")
+    def needs(size: float) -> svg.Rect:
+        return svg.rect(0, 0, size, size)
+
+    assert "add example=" in svg.components.swatches().to_string()
+
+
+@pytest.mark.parametrize("name", _builtin_names())
+def test_every_builtin_follows_the_editing_model(name: str) -> None:
+    item = COMPONENTS.example(name)
+    assert item is not None
+    names = list(getattr(item, "parts", ()))
+    if names:
+        getattr(item.parts, names[0]).opacity = 0.5
+    redraw = getattr(item, "redraw", None)
+    if callable(redraw):
+        redraw()
+    if names:
+        assert str(getattr(item.parts, names[0]).opacity) == "0.5", f"{name}: part edit lost on redraw"
+    doc = svg.Document(400, 400)
+    doc.add(item)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        opened = svg.Document.from_string(doc.to_string())[0]
+    assert not [w for w in caught if issubclass(w.category, svg.errors.ComponentWarning)], name
+    assert type(opened) is type(item), f"{name} reopened as {type(opened).__name__}"
+    if names:
+        assert str(getattr(opened.parts, names[0]).opacity) == "0.5", f"{name}: part edit lost on reopen"
+    flat = item.plain()
+    holder = svg.Document(400, 400)
+    holder.add(flat)
+    plain_text = holder.to_string()
+    assert "svgwriter:" not in plain_text
+    assert plain_text == svg.Document.from_string(doc.to_string(), plain=True).to_string(), \
+        f"{name}: plain copy draws differently"
+
+
+def test_function_component_names_parts_by_returning_a_mapping() -> None:
+    @svg.component("test.tagged")
+    def tagged(text: str = "New") -> Any:
+        plate = svg.rect(0, 0, 60, 20, rx=10, fill="teal")
+        label = svg.text(text, fill="white")
+        label.center = plate.center
+        return {"plate": plate, "label": label}
+
+    made = tagged("Sale")
+    assert list(made.parts) == ["plate", "label"] and len(made) == 2
+    made.parts.plate.fill = "tomato"
+    doc = svg.Document(80, 30)
+    doc.add(made)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        opened = svg.Document.from_string(doc.to_string())[0]
+    assert str(opened.parts.plate.fill) == "tomato" and opened.parts.label.text_content == "Sale"
+    assert "svgwriter:" not in svg.Document(80, 30).add(made.plain()).to_string()
+
+
+def test_parts_cannot_be_deleted_or_replaced() -> None:
+    chart = svg.charts.Bar([1, 2])
+    with pytest.raises(AttributeError, match="can't be deleted"):
+        del chart.parts.x_axis
+    with pytest.raises(AttributeError):
+        chart.parts.x_axis = svg.group()
+    with pytest.raises(AttributeError, match="no part 'legend'"):
+        _ = chart.parts.legend

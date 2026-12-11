@@ -160,7 +160,7 @@ def test_charts_take_their_plain_size_in_layouts() -> None:
 def test_many_points_are_one_batch() -> None:
     rng = np.random.default_rng(0)
     chart = svg.charts.Scatter(rng.normal(size=10_000), rng.normal(size=10_000))
-    assert sum(isinstance(child, svg.batch.Batch) for child in chart) == 1
+    assert sum(isinstance(child, svg.batch.Batch) for child in chart.parts.series) == 1
 
 
 EXPORTERS = tuple(svg.formats.writers())

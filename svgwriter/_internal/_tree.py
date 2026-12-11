@@ -241,7 +241,7 @@ def settle_parent(element: Element) -> None:
     """
     parent = element.parent
     if parent is not None and parent.arranges_children:
-        parent.arrange()  # type: ignore[attr-defined]
+        parent.settle()  # type: ignore[attr-defined]
 
 
 def ancestors(element: Element) -> list[Element]:

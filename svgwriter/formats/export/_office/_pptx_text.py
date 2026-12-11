@@ -8,7 +8,7 @@ import re
 from dataclasses import asdict, dataclass, field, fields, replace
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._component import describe_component, keeps_constructor
+from ...._internal._component import component, describe_component, keeps_constructor
 from ....model.elements import TSpan
 from ....model.layout import TextBlock
 from ._constants import ASCENT, LINE_HEIGHT
@@ -229,7 +229,8 @@ def plain_paragraphs(text: str, size: float, *, family: str | None = None, bold:
                                size=size) for line in text.split("\n"))
 
 
-class PptxText(TextBlock, component="pptx_text"):
+@component("pptx_text")
+class PptxText(TextBlock):
     """A PowerPoint text box: styled paragraphs wrapped inside the box, with its PowerPoint settings.
 
     The block is the box itself (its `width` and `height`, `padding` from the insets); the
@@ -361,13 +362,13 @@ class PptxText(TextBlock, component="pptx_text"):
         >>> PptxText(plain_paragraphs("a", 16), BoxSettings(autofit="normal", font_scale=0.5)).fitted
         (0.5, 0.0)
         """
-        self.arrange()
+        self.settle()
         return self._fitted
 
     @property
     def lines(self) -> list[str]:
         """The lines as laid out now, bullets included (a new list)."""
-        self.arrange()
+        self.settle()
         text = self._text()
         if text is None:
             return []
@@ -475,8 +476,9 @@ class PptxText(TextBlock, component="pptx_text"):
                 total += paragraph.space_after
         return total
 
-    def _position_items(self, items: list[Any], width: float | None, height: float | None, pad: Any,
-                        scale: float) -> tuple[float, float]:
+    def arrange(self, children: list[Any], width: float | None, height: float | None) -> tuple[float, float]:
+        """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""
+        pad = self._pad
         text = self._text()
         if text is None:
             return 0.0, 0.0
@@ -570,4 +572,5 @@ def scaled(paragraph: TextParagraph, factor: float) -> TextParagraph:
                    margin=paragraph.margin * factor, indent=paragraph.indent * factor, size=paragraph.size * factor)
 
 
-describe_component(PptxText, category="office", example=None)
+describe_component(PptxText, category="office",
+                   example=lambda: PptxText(plain_paragraphs("Text box", 14), width=90))

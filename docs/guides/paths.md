@@ -86,9 +86,9 @@ print(moved.tag)
 
 `svg.paths` builds common outlines, each returning an ordinary element to style, move and combine:
 `star` and `regular_polygon` (optionally with rounded corners), `gear`, `heart`, `spiral`, `wave`
-(sine, triangle, square), `callout` (a speech bubble), `arrow`, `cross`, `grid` (graph paper), plus the
+(sine, triangle, square), `callout` (a speech bubble outline; [`svg.Callout`](layout.md#callouts) is the bubble that fits its text), `arrow`, `cross`, `grid` (graph paper), plus the
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
-`Heart`, `Spiral`, `Wave`, `Callout`, `Arrow`, `Cross`, and `Arc` for ellipses, arcs and pie slices) keep
+`Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, and `Arc` for ellipses, arcs and pie slices) keep
 their parameters: assign one (`star.sides = 7`) and the shape redraws, and a saved file opens as the class
 again ([components](components.md)). Add shapes of your own with `@svg.registry.shape`.
 

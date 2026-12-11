@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="1 1 98 98" version="1.1">
-  <g svgwriter:component="__main__.Dial" svgwriter:params="{&quot;value&quot;:0.72}" svgwriter:hash="68fedac75990718f">
+  <g svgwriter:component="tutorial.dial" svgwriter:params="{&quot;value&quot;:0.72,&quot;color&quot;:&quot;#0ea5e9&quot;}" svgwriter:hash="1c72945ae019e3da">
     <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10"/>
     <circle cx="50" cy="50" r="42" fill="none" stroke="#0ea5e9" stroke-width="10" stroke-dasharray="190.0035 263.8938" transform="rotate(-90 50 50)"/>
-    <text x="50" y="58" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle">72%</text>
+    <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" transform="translate(28.1396 57.7183)">72%</text>
   </g>
 </svg>

@@ -1,92 +1,33 @@
-"""Sizing in layouts: grow, limits, percentages, aspect ratio, own alignment, overlays, pins, clips, text blocks."""
+"""Sizing in layouts: spacers, limits, percentages, aspect ratio, boxes, pins, clips, text blocks."""
 
 import pytest
 
 import svgwriter as svg
-
-item = svg.layout.item
 
 
 def square(size: float = 10) -> svg.Rect:
     return svg.rect(0, 0, size, size)
 
 
-class TestGrow:
-    def test_growing_child_takes_free_space(self):
-        field = item(square(), grow=1)
-        svg.HStack(square(20), field, width=100, gap=4)
-        assert field.bbox.width == pytest.approx(76)
-
-    def test_shares_split_by_weight_and_with_spacers(self):
-        a, b = item(square(), grow=1), item(square(), grow=2)
+class TestSpacers:
+    def test_spacers_share_the_free_space_by_weight(self):
         end = square()
-        svg.HStack(a, b, svg.Spacer(), end, width=100)
-        # 70 free: a 17.5, b 35, spacer 17.5
-        assert a.bbox.width == pytest.approx(27.5)
-        assert b.bbox.width == pytest.approx(45)
+        svg.HStack(square(), svg.Spacer(), svg.Spacer(3), end, width=100)
         assert end.bbox.x == pytest.approx(90)
 
-    def test_max_caps_growth_and_rest_goes_to_others(self):
-        capped, free = item(square(), grow=1, max_width=30), item(square(), grow=1)
-        svg.HStack(square(), capped, free, width=100)
-        assert capped.bbox.width == pytest.approx(30)
-        assert free.bbox.width == pytest.approx(60)
-
-    def test_vertical_grow(self):
-        body = item(square(), grow=1)
-        svg.VStack(square(), body, square(), height=100)
-        assert body.bbox.height == pytest.approx(80)
-
-    def test_shape_that_cannot_stretch_gets_a_wider_slot(self):
-        dot, last = item(svg.circle(5, 5, 5), grow=1), square()
-        svg.HStack(dot, last, width=50)
-        assert dot.bbox.width == pytest.approx(10)
-        assert last.bbox.x == pytest.approx(40)
-
-    def test_nested_stack_grows(self):
-        inner = item(svg.VStack(square(), fill="box"), grow=1)
-        svg.HStack(square(), inner, width=60)
-        assert inner.bbox.width == pytest.approx(50)
-        assert inner.box.bbox.width == pytest.approx(50)
-
-    def test_no_growth_without_a_size(self):
-        field = item(square(), grow=1)
-        row = svg.HStack(square(), field)
-        assert row.bbox.width == 20
-
     def test_relayout_is_stable(self):
-        field = item(square(), grow=1)
-        row = svg.HStack(square(20), field, width=100)
+        end = square()
+        row = svg.HStack(square(20), svg.Spacer(), end, width=100)
         first = svg.Document()
         first += row
         text = first.to_string()
         assert first.to_string() == text
-        assert field.bbox.width == pytest.approx(80)
-
-    def test_item_clears_and_validates(self):
-        r = item(square(), grow=1)
-        assert svg.model.layout._items.Item(grow=1) == svg.model.layout._items.options(r)
-        item(r)
-        assert svg.model.layout._items.options(r).grow == 0
-        with pytest.raises(ValueError):
-            item(square(), grow=-1)
-        with pytest.raises(ValueError):
-            item(square(), align="middle")
-        with pytest.raises(ValueError):
-            item(square(), pin="upper_left")
-        with pytest.raises(ValueError):
-            item(square(), min_width=20, max_width=10)
+        assert end.bbox.x == pytest.approx(90)
 
 
 class TestLimits:
-    def test_child_min_and_max(self):
-        small, big = item(square(4), min_width=10), item(square(40), max_height=20)
-        svg.HStack(small, big)
-        assert small.bbox.width == 10
-        assert big.bbox.height == 20
-
-    def test_stretch_respects_max(self):
-        bar = item(square(), max_width=30)
+    def test_stretch_respects_a_child_layouts_max(self):
+        bar = svg.VStack(square(), max_width=30)
         svg.VStack(bar, square(80), align="stretch")
         assert bar.bbox.width == 30
 
@@ -117,21 +58,16 @@ class TestPercent:
         svg.HStack(half, width=220, padding=10)
         assert half.bbox.width == 100
 
-    def test_item_percent(self):
-        r = item(square(), width="25%", height="100%")
-        svg.HStack(r, width=80, height=40)
-        assert (r.bbox.width, r.bbox.height) == (20, 40)
+    def test_percent_on_both_sides(self):
+        inner = svg.VStack(square(), width="25%", height="100%")
+        svg.HStack(inner, width=80, height=40)
+        assert (inner.bbox.width, inner.bbox.height) == (20, 40)
 
     def test_percent_ignored_while_parent_fits_content(self):
         half = svg.VStack(square(), width="50%")
         svg.HStack(half)
         assert half.bbox.width == 10
         assert svg.VStack(square(), width="50%").bbox.width == 10
-
-    def test_percent_limits(self):
-        r = item(square(100), max_width="50%")
-        svg.HStack(r, width=60)
-        assert r.bbox.width == 30
 
     def test_percent_gap_still_raises(self):
         with pytest.raises(ValueError):
@@ -150,29 +86,6 @@ class TestAspectRatio:
         assert (box.width, box.height) == (60, 30)
 
 
-class TestOwnAlignment:
-    def test_stack_child_overrides_align(self):
-        a, b = square(), item(square(), align="end")
-        svg.VStack(a, b, square(40))
-        assert a.bbox.x == 0
-        assert b.bbox.x == 30
-
-    def test_stack_child_stretches_alone(self):
-        a, b = square(), item(square(), align="stretch")
-        svg.VStack(a, b, square(40))
-        assert (a.bbox.width, b.bbox.width) == (10, 40)
-
-    def test_grid_child_align_and_justify(self):
-        r = item(square(), align="end", justify="center")
-        svg.Grid(r, columns=[30], rows=[30])
-        assert (r.bbox.x, r.bbox.y, r.bbox.width) == (10, 20, 10)
-
-    def test_overlay_align_point_rejected_in_stack(self):
-        r = item(square(), align="top_right")
-        with pytest.raises(ValueError):
-            svg.VStack(r).bbox  # noqa: B018
-
-
 class TestOverlay:
     def test_children_stack_and_centre(self):
         dot = square()
@@ -180,14 +93,13 @@ class TestOverlay:
         assert box.bbox.width == 40
         assert dot.bbox.center.x == 20 and dot.bbox.center.y == 20
 
-    def test_align_and_child_override(self):
-        a, b = square(), item(square(), align="top_left")
-        svg.Box(svg.rect(0, 0, 40, 20), a, b, align="bottom_right", padding=5)
+    def test_align(self):
+        a = square()
+        svg.Box(svg.rect(0, 0, 40, 20), a, align="bottom-right", padding=5)
         assert (a.bbox.x, a.bbox.y) == (35, 15)
-        assert (b.bbox.x, b.bbox.y) == (5, 5)
 
     def test_fill_with_percent(self):
-        fill = item(square(), width="100%", height="100%")
+        fill = svg.VStack(width="100%", height="100%", fill="box")
         svg.Box(fill, svg.rect(0, 0, 50, 30))
         assert (fill.bbox.width, fill.bbox.height) == (50, 30)
 
@@ -198,23 +110,50 @@ class TestOverlay:
 
 class TestPin:
     def test_pin_ignores_size_and_lands_on_corner(self):
-        badge = item(svg.circle(0, 0, 5), pin=("center", "top_right"))
+        badge = svg.circle(0, 0, 5)
         card = svg.VStack(svg.rect(0, 0, 40, 20), badge, padding=2)
+        assert card.pin(badge, ("center", "top-right")) is badge
         assert card.bbox.width == 44
         assert card.visual_bbox.width == 44
         assert badge.bbox.center.x == 44 and badge.bbox.center.y == 0
 
     def test_pin_inside_corner_with_offset(self):
-        tag = item(square(), pin="bottom_left", offset=(3, -3))
-        svg.Box(square(50), tag)
+        tag = square()
+        box = svg.Box(square(50), tag)
+        box.pin(tag, "bottom_left", offset=(3, -3))
         assert (tag.bbox.x, tag.bbox.y) == (3, 37)
 
     def test_pinned_child_not_counted_by_parent(self):
-        badge = item(svg.circle(0, 0, 10), pin=("center", "top_left"))
+        badge = svg.circle(0, 0, 10)
         card = svg.VStack(square(20), badge)
+        card.pin(badge, ("center", "top-left"))
         right = square()
         svg.HStack(card, right)
         assert right.bbox.x == 20
+
+    def test_unpin_puts_the_child_back_in_the_flow(self):
+        a, b = square(), square()
+        row = svg.HStack(a, b)
+        row.pin(b, "top-right", offset=(5, 5))
+        assert row.bbox.width == 10
+        row.unpin(b)
+        assert row.bbox.width == 20 and b.bbox.x == 10
+
+    def test_pins_check_the_child_and_the_points(self):
+        row = svg.HStack(square())
+        with pytest.raises(ValueError, match="not a child"):
+            row.pin(square(), "top")
+        with pytest.raises(ValueError, match="unknown point"):
+            row.pin(row[0], "upper_left")
+        with pytest.raises(ValueError, match="pair"):
+            row.pin(row[0], ("top", "left", "right"))
+
+    def test_pins_work_in_every_layout(self):
+        for make in (svg.VStack, svg.HStack, svg.Box, svg.Cascade, lambda *c: svg.Grid(*c, columns=1)):
+            dot = svg.circle(0, 0, 2)
+            layout = make(square(30), dot)
+            layout.pin(dot, ("center", "bottom-right"))
+            assert dot.bbox.center == svg.Point(30, 30)
 
 
 class TestClip:
@@ -293,11 +232,6 @@ class TestTextBlock:
         longest = max(word.bbox.width for word in words)
         assert block.bbox.width == pytest.approx(max(40, longest), abs=0.5)
         assert len(block.lines) > 1
-
-    def test_growing_text_block(self):
-        block = item(svg.TextBlock("hi", font_size=12), grow=1)
-        svg.HStack(square(), block, width=100)
-        assert block.bbox.width == pytest.approx(90)
 
     def test_align_center_and_end(self):
         block = svg.TextBlock("a\nbb", width=100, align="end")

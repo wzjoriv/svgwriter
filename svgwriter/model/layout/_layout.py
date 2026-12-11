@@ -1,31 +1,40 @@
 """
-``Frame``: the base of layout groups (padding, size, the box behind them, lazy arranging) and ``settle``.
+``Layout``: the base of layout groups (padding, size, the box behind them, pins, lazy arranging).
 """
 
 from __future__ import annotations
 
-from collections.abc import Generator, Iterator
+from abc import abstractmethod
+from collections.abc import Generator, Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from contextvars import ContextVar
-from typing import TYPE_CHECKING, Any, ClassVar, TypeVar, cast
+from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
 from ..._internal._component import keeps_constructor
+from ..._internal._component_behavior import parts as _parts
 from ..._internal._constants import ELEVATION_ROLES
-from ..._internal._generation import LAYOUT_PASS, generation
+from ..._internal._generation import bump, generation
 from ..._internal._typing import Self
-from ..attributes.rules import frozen_rules
 from ..elements import Group, Rect
 from ..elements.core import Element
 from ..pathdata.data import BBox, PathData
 from ._constants import GEOMETRY, MEASURES, TOLERANCE, VISUAL
-from ._items import clamp, constrain, options, pin_point, prepare
 from ._lengths import Edges, edges, relative, resolve, user_scale
-from ._measure import _child_bbox, measuring, move, resize
+from ._measure import _child_bbox, move, resize
+from ._pass import MADE, current, layout_pass, open_pass
+from ._pins import PIN, pin_points, set_pin
+from ._sizing import clamp, constrain, prepare
 
 if TYPE_CHECKING:
     from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike, PaintLike
 
-__all__ = ["Frame", "settle", "settled"]
+__all__ = ["Layout"]
+
+PART_GEOMETRY = frozenset({"x", "y", "width", "height", "rx", "ry", "d", "transform"})
+"""Attributes the layout sets on its parts when it arranges, so they are never recorded as edits."""
+_UNSET = object()
+
+_ABSTRACT: dict[type, tuple[str, ...]] = {}
+"""Each layout class's methods still abstract, filled on first instantiation."""
 
 
 def _limit(value: LayoutLength | None) -> LayoutLength | None:
@@ -35,140 +44,31 @@ def _limit(value: LayoutLength | None) -> LayoutLength | None:
 
 C = TypeVar("C", bound="Child")
 
-class _Pass(dict[int, Element]):
-    """The groups arranged in one pass, by id (holding them keeps their ids from being reused).
 
-    It also watches the generation: the pass is clean while the generation moves only inside
-    arranging, so once it ends with nothing else changed, its groups are stamped as current.
-    """
-
-    __slots__ = ("clean", "depth", "last")
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.clean = True
-        self.depth = 0
-        self.last = generation()
-
-
-_DONE = cast("ContextVar[_Pass | None]", LAYOUT_PASS)
-"""The open pass."""
-
-
-def _environment() -> tuple[object, ...]:
-    """The context outside the tree that layout reads: the active theme and the static-fonts switch."""
-    from ..._internal._typography._font_match import STATIC_FONTS
-    from ..theme.theme import active_theme
-
-    return active_theme(), STATIC_FONTS.get()
-
-
-def _current(stamp: tuple[object, tuple[object, ...]] | None) -> bool:
-    """Whether an arrangement stamped *stamp* still holds: nothing changed and the context is the same."""
-    if stamp is None or stamp[0] is not generation():
-        return False
-    return all(old is new for old, new in zip(stamp[1], _environment(), strict=True))
-
-
-@contextmanager
-def _layout_pass() -> Generator[_Pass, None, None]:
-    """One pass in which each layout group arranges at most once (joins an open pass).
-
-    When the outermost pass ends and nothing but arranging changed the tree during it, every group
-    it arranged is stamped with the generation, so later reads reuse the arrangement until the
-    next change.
-    """
-    done = _DONE.get()
-    if done is not None:
-        yield done
-        return
-    done = _Pass()
-    token = _DONE.set(done)
+def _abstract(cls: type) -> tuple[str, ...]:
     try:
-        with frozen_rules(), measuring():
-            yield done
-    finally:
-        _DONE.reset(token)
-    if done.clean and done.last is generation():
-        stamp = (done.last, _environment())
-        for group in done.values():
-            object.__setattr__(group, "_stamp", stamp)
+        return _ABSTRACT[cls]
+    except KeyError:
+        pass
+    names = {name for klass in cls.__mro__ for name, value in vars(klass).items()
+             if getattr(value, "__isabstractmethod__", False)}
+    found = tuple(sorted(name for name in names if getattr(getattr(cls, name, None), "__isabstractmethod__", False)))
+    _ABSTRACT[cls] = found
+    return found
 
 
-def settle(root: Element) -> None:
-    """Arrange every layout group under *root* (included) now.
+class Layout(Group):
+    """A ``<g>`` that places its children itself: the base of every layout (:class:`VStack`, :class:`Grid`, ...).
 
-    Output (strings, files, rendering and every exporter) calls this, and a group arranges itself
-    whenever it or one of its children is measured, so calling it is only needed to read
-    children's transforms (``child.matrix``) directly.
-
-    Parameters
-    ----------
-    root : Element
-        The tree to arrange.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)
-    >>> stack = svg.VStack(a, b, gap=5)
-    >>> svg.layout.settle(stack)
-    >>> b.matrix.map(0, 0)
-    Point(x=0.0, y=15.0)
-    """
-    if not Frame.made:
-        return
-    with _layout_pass():
-        for element in root.iter():
-            if isinstance(element, Frame):
-                element.arrange()
-
-
-@contextmanager
-def settled(root: Element) -> Generator[None, None, None]:
-    """Arrange every layout group under *root* and keep that arrangement for the block.
-
-    Measuring inside the block (output asks each group for its box while writing) reuses the
-    arrangement instead of laying the tree out again, groups that were already arranged included, so
-    changes inside the block (output's role effects) do not move anything.
-    Joins an enclosing block.
-
-    Parameters
-    ----------
-    root : Element
-        The tree to arrange.
-
-    Yields
-    ------
-    None
-
-    See Also
-    --------
-    settle : Arrange once, without holding the arrangement.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=5)
-    >>> with svg.layout.settled(stack):
-    ...     stack.bbox.height
-    25.0
-    """
-    with _layout_pass() as done:
-        settle(root)
-        for element in root.iter():
-            if isinstance(element, Frame):
-                done.setdefault(id(element), element)
-        yield
-
-
-class Frame(Group):
-    """A ``<g>`` that places its children itself; the base of :class:`VStack`, :class:`HStack` and :class:`Grid`.
-
-    The frame's box starts at its local origin and is sized by its content plus padding, unless
+    The layout's box starts at its local origin and is sized by its content plus padding, unless
     `width` or `height` fix it. Children are moved with transforms (and stretched children
-    resized), so the output is plain SVG. Arranging is lazy: it runs when the frame or a child is
+    resized), so the output is plain SVG. Arranging is lazy: it runs when the layout or a child is
     measured and before any output, and never on attribute writes.
+
+    A new layout subclasses it and defines :meth:`arrange`, which places the flowing children in the
+    content box and returns its size; the layout adds the padding, the box (`fill`, `stroke`, `radius`,
+    `shadow`), size limits and pinned children (:meth:`pin`). Every subclass saves and reopens as
+    itself; ``@svg.component`` also lists it.
 
     Parameters
     ----------
@@ -178,20 +78,20 @@ class Frame(Group):
         Space inside the edges, like CSS: one length, ``(vertical, horizontal)`` or
         ``(top, right, bottom, left)``. Defaults to 0.
     width, height : length, optional
-        Fixed outer size; None sizes the frame to its content. A percentage (``"50%"``) is a
+        Fixed outer size; None sizes the layout to its content. A percentage (``"50%"``) is a
         share of the parent layout's inner box, and fits the content while the parent itself
         sizes to its content. Defaults to None.
     min_width, max_width, min_height, max_height : length, optional
         Limits on the outer size, whether it fits the content, is fixed, grows or is stretched
         by the parent; percentages as for `width`. Defaults to None.
     aspect_ratio : float, optional
-        Width divided by height: a frame given one side takes the other from it, and a frame
+        Width divided by height: a layout given one side takes the other from it, and a layout
         fitting its content grows the short side to the ratio. Defaults to None.
     clip : bool, optional
-        Clip the content to the frame's box, so nothing paints outside it and the parent
-        measures the frame by its box alone. Defaults to False.
+        Clip the content to the layout's box, so nothing paints outside it and the parent
+        measures the layout by its box alone. Defaults to False.
     fill : str, Color or paint, optional
-        Fill of the frame's :attr:`box`, the rect sized to the frame behind the children: a theme
+        Fill of the layout's :attr:`box`, the rect sized to the layout behind the children: a theme
         role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)
         or a gradient or pattern. A string that parses as a colour is a colour; any other string is
         a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.
@@ -226,7 +126,22 @@ class Frame(Group):
 
     Examples
     --------
+    A layout of its own: children along a diagonal.
+
     >>> import svgwriter as svg
+    >>> class Diagonal(svg.Layout):
+    ...     def arrange(self, children, width, height):
+    ...         x = y = 0.0
+    ...         for child in children:
+    ...             box = self.box_of(child)
+    ...             self.put(child, x, y)
+    ...             x, y = x + box.width, y + box.height
+    ...         return x, y
+    >>> Diagonal(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), padding=2).bbox
+    BBox(x=0.0, y=0.0, width=24.0, height=24.0)
+
+    The box model on a built-in layout:
+
     >>> card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), fill="surface", shadow="card")
     >>> card.bbox
     BBox(x=0.0, y=0.0, width=56.0, height=18.0)
@@ -241,7 +156,10 @@ class Frame(Group):
 
     arranges_children: ClassVar[bool] = True
     _line_boxes: ClassVar[bool] = False
-    made: ClassVar[bool] = False
+    _pad: Edges = Edges(0.0, 0.0, 0.0, 0.0)
+    """The padding in user units during an arrangement."""
+    _scale: float = 1.0
+    """User units per CSS pixel during an arrangement."""
     _size: tuple[float, float] = (0.0, 0.0)
     _arranging: bool = False
     _stamp: tuple[object, tuple[object, ...]] | None = None
@@ -286,9 +204,10 @@ class Frame(Group):
         radius: LayoutLength | None = None,
         shadow: str | None = None,
         measure: LayoutMeasure = VISUAL,
+        parts: Mapping[str, Mapping[str, Any]] | None = None,
         **kwargs: Any,
     ) -> None:
-        Frame.made = True
+        MADE[0] = True
         self.measure = measure
         box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width, "radius": radius,
                                "shadow": _check_shadow(shadow)}
@@ -311,11 +230,44 @@ class Frame(Group):
             self.clipped = True
         self._box_options = {name: value for name, value in box.items() if value is not None}  # type: ignore[misc]
         self._build_box()
+        for name, change in (parts or {}).items():
+            part = self._layout_parts().get(name)
+            if part is None:
+                continue
+            for key, value in change.items():
+                if value is None:
+                    part.attributes.pop(key, None)
+                else:
+                    part.set(key, value)
+
+    def _layout_parts(self) -> dict[str, Element]:
+        """The layout's own named parts (see :attr:`parts`): its :attr:`box`."""
+        box = self.box
+        return {} if box is None else {"box": box}
+
+    def _part_baseline(self, name: str) -> dict[str, Any]:
+        """The attributes a part of the layout has as the layout styles it, before any edit."""
+        fresh = Rect(0, 0, 1, 1)
+        _style_box(fresh, self._box_options)
+        return dict(fresh.attributes)
+
+    def _part_edits(self) -> dict[str, dict[str, Any]]:
+        """How the layout's parts differ from how it styles them (sizes and positions left out), as data."""
+        edits: dict[str, dict[str, Any]] = {}
+        for name, part in self._layout_parts().items():
+            drawn = self._part_baseline(name)
+            change = {key: value if value is None or isinstance(value, (str, int, float)) else str(value)
+                      for key, value in part.attributes.items()
+                      if key not in PART_GEOMETRY and drawn.get(key, _UNSET) != value}
+            change.update({key: None for key in drawn if key not in part.attributes and key not in PART_GEOMETRY})
+            if change:
+                edits[name] = change
+        return edits
 
     def to_params(self) -> dict[str, Any] | None:
         """The current options and children in layout order, as the constructor takes them (saved in files).
 
-        Item options (:func:`~svgwriter.layout.item`) travel with the children.
+        Pins (:meth:`pin`) travel with the children.
 
         Returns
         -------
@@ -335,6 +287,12 @@ class Frame(Group):
         if not keeps_constructor(self):
             return None
         params: dict[str, Any] = {"children": self.slots} if self._takes_children else {}
+        params.update(self._component_options())
+        return params
+
+    def _component_options(self) -> dict[str, Any]:
+        """The layout options that differ from their defaults, by constructor argument (children left out)."""
+        params: dict[str, Any] = {}
         for klass in reversed(type(self).__mro__):
             for name, (attribute, default) in klass.__dict__.get("_parameters", {}).items():
                 value = getattr(self, attribute)
@@ -342,6 +300,9 @@ class Frame(Group):
                     params.pop(name, None)
                 else:
                     params[name] = value
+        edits = self._part_edits()
+        if edits:
+            params["parts"] = edits
         return params
 
     @property
@@ -485,7 +446,7 @@ class Frame(Group):
 
     @property
     def clipped(self) -> bool:
-        """Whether the content is clipped to the frame's box (the `clip` argument).
+        """Whether the content is clipped to the layout's box (the `clip` argument).
 
         Examples
         --------
@@ -518,7 +479,7 @@ class Frame(Group):
     def _reference(self, value: tuple[float | None, float | None]) -> None:
         if value != self._referred:
             self._referred = value
-            done = _DONE.get()
+            done = open_pass.get()
             if done is not None:
                 done.pop(id(self), None)
 
@@ -527,7 +488,7 @@ class Frame(Group):
         """The box children take up: ``"visual"`` (stroke and effects included) or ``"geometry"``.
 
         With ``"visual"`` (the default) an effect on a child, such as a glow on a label, grows
-        this frame by the effect's reach; ``"geometry"`` keeps the frame at its children's
+        this layout by the effect's reach; ``"geometry"`` keeps the layout at its children's
         geometric size and lets the effect paint over the padding.
 
         Examples
@@ -612,9 +573,9 @@ class Frame(Group):
         return child
 
     def __iter__(self) -> Iterator[Element]:
-        """The child elements, without the :attr:`box` (``frame[0]`` is the first child).
+        """The child elements, without the :attr:`box` (``layout[0]`` is the first child).
 
-        ``frame.children`` still lists every node, the box included, in drawing order.
+        ``layout.children`` still lists every node, the box included, in drawing order.
 
         Examples
         --------
@@ -638,7 +599,7 @@ class Frame(Group):
         """The laid-out children in layout order (a new list); :meth:`move` changes it.
 
         Drawing order (the children's order, changed by ``to_front``, ``swap``, ``sort``, ...)
-        does not change the layout order. A child put in place of another (``frame[i] = el``,
+        does not change the layout order. A child put in place of another (``layout[i] = el``,
         a swap with another group) takes over its slot.
 
         Examples
@@ -667,26 +628,26 @@ class Frame(Group):
         return list(kept)
 
     def move(self, item: Element, index: int) -> Self:
-        """Put *item* in layout slot *index* (negative counts from the end) and return this frame.
+        """Put *item* in layout slot *index* (negative counts from the end) and return this layout.
 
         Only the position in the layout changes; the drawing order stays as it is.
 
         Parameters
         ----------
         item : Element
-            A child of this frame.
+            A child of this layout.
         index : int
             The new slot among :attr:`slots`; ``-1`` is the last.
 
         Returns
         -------
-        Frame
-            This frame.
+        Layout
+            This layout.
 
         Raises
         ------
         ValueError
-            If *item* is not laid out by this frame.
+            If *item* is not laid out by this layout.
 
         See Also
         --------
@@ -710,14 +671,14 @@ class Frame(Group):
             index = max(len(order) + 1 + index, 0)
         order.insert(index, item)
         self._slot_list()[:] = order
-        done = _DONE.get()
+        done = open_pass.get()
         if done is not None:
             done.pop(id(self), None)
         return self
 
     @property
     def box(self) -> Rect | None:
-        """The rect behind the children, sized to the frame and drawn first; None until a box parameter makes one.
+        """The rect behind the children, sized to the layout and drawn first; None until a box parameter makes one.
 
         `fill`, `stroke` or `shadow` make it (`stroke_width` and `radius` only style it). It is a plain
         :class:`~svgwriter.Rect` and never a layout slot: set anything the box parameters do not cover
@@ -773,7 +734,7 @@ class Frame(Group):
 
     @property
     def fill(self) -> Any:  # type: ignore[override]
-        """Fill of the frame's :attr:`box`: a role name, colour or paint, or None.
+        """Fill of the layout's :attr:`box`: a role name, colour or paint, or None.
 
         A :class:`~svgwriter.TextBlock`'s text colour is its ``text_fill``.
 
@@ -793,7 +754,7 @@ class Frame(Group):
 
     @property
     def stroke(self) -> Any:  # type: ignore[override]
-        """Outline of the frame's :attr:`box`, or None.
+        """Outline of the layout's :attr:`box`, or None.
 
         Examples
         --------
@@ -810,7 +771,7 @@ class Frame(Group):
 
     @property
     def stroke_width(self) -> Any:  # type: ignore[override]
-        """Outline width of the frame's :attr:`box`, or None.
+        """Outline width of the layout's :attr:`box`, or None.
 
         Examples
         --------
@@ -826,7 +787,7 @@ class Frame(Group):
 
     @property
     def radius(self) -> LayoutLength | None:
-        """Corner radius of the frame's :attr:`box`, or None (square, or the radius of the `shadow` role).
+        """Corner radius of the layout's :attr:`box`, or None (square, or the radius of the `shadow` role).
 
         Examples
         --------
@@ -843,7 +804,7 @@ class Frame(Group):
 
     @property
     def shadow(self) -> str | None:
-        """Elevation of the frame's :attr:`box`: ``"card"``, ``"raised"``, ``"overlay"`` or None.
+        """Elevation of the layout's :attr:`box`: ``"card"``, ``"raised"``, ``"overlay"`` or None.
 
         The theme's role of that name gives the shadow, so a theme change restyles it.
 
@@ -868,37 +829,252 @@ class Frame(Group):
     def _stretch(self, value: tuple[float | None, float | None]) -> None:
         if value != self._stretched:
             self._stretched = value
-            done = _DONE.get()
+            done = open_pass.get()
             if done is not None:
                 done.pop(id(self), None)
 
-    def arrange(self) -> Frame:
-        """Place the children now (it also happens on its own before any measuring or output).
+    @abstractmethod
+    def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
+        """Place *children* in the content box and return the content's width and height.
+
+        Every layout defines it; the layout calls it whenever it arranges (lazily, before measuring or
+        output), then adds the padding, sizes the :attr:`box` and places pinned children. Measure a child
+        with :meth:`box_of` and move it with :meth:`put`.
+
+        Parameters
+        ----------
+        children : list of Element
+            The flowing children in layout order (:attr:`slots` without the pinned ones).
+        width, height : float or None
+            The content box's size when the layout's size fixes it (or a parent stretches it), else None:
+            the content decides.
 
         Returns
         -------
-        Frame
-            This frame.
+        (float, float)
+            The content's width and height (the given ones where fixed).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> class Row(svg.Layout):
+        ...     def arrange(self, children, width, height):
+        ...         x = 0.0
+        ...         for child in children:
+        ...             self.put(child, x, 0)
+        ...             x += self.box_of(child).width
+        ...         return x, max((self.box_of(child).height for child in children), default=0.0)
+        >>> Row(svg.rect(0, 0, 4, 2), svg.rect(0, 0, 6, 3)).bbox
+        BBox(x=0.0, y=0.0, width=10.0, height=3.0)
+        """
+
+    def __new__(cls, *args: Any, **kwargs: Any) -> Self:
+        missing = _abstract(cls)
+        if missing:
+            listed = ", ".join(f"{name}()" for name in missing)
+            raise TypeError(f"{cls.__name__} can't be made: it doesn't define {listed}. A layout defines "
+                            "arrange(self, children, width, height), which places the children and returns the "
+                            "content's width and height")
+        return super().__new__(cls)
+
+    def box_of(self, child: Element) -> BBox:
+        """The box *child* takes up in this layout (what :attr:`measure` counts), in the layout's coordinates.
+
+        Parameters
+        ----------
+        child : Element
+            A child of this layout.
+
+        Returns
+        -------
+        BBox
+            Its box; an empty one at the origin for a child that paints nothing.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dot = svg.circle(5, 5, 2)
+        >>> svg.VStack(dot).box_of(dot)
+        BBox(x=0.0, y=0.0, width=4.0, height=4.0)
+        """
+        box = _child_bbox(child, self.measure)
+        return BBox(0.0, 0.0, 0.0, 0.0) if box is None else box
+
+    def put(self, child: Element, x: float, y: float) -> None:
+        """Move *child* so the top-left corner of its box is at ``(x, y)`` in the content box.
+
+        The content box starts inside the padding, so ``put(child, 0, 0)`` is the top-left corner a
+        layout's content starts at.
+
+        Parameters
+        ----------
+        child : Element
+            A child of this layout.
+        x, y : float
+            The corner's place, right and down from the content box's corner.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> class Indent(svg.Layout):
+        ...     def arrange(self, children, width, height):
+        ...         for child in children:
+        ...             self.put(child, 10, 0)
+        ...         return 10 + max(self.box_of(c).width for c in children), max(self.box_of(c).height for c in children)
+        >>> dot = svg.circle(0, 0, 2)
+        >>> _ = Indent(dot, padding=3).settle()
+        >>> dot.bbox.x
+        13.0
+        """
+        box = _child_bbox(child, self.measure)
+        if box is None:
+            return
+        pad = self._pad if open_pass.get() is not None else edges(self._padding, user_scale(self))
+        move(child, box, pad.left + x, pad.top + y)
+
+    def pin(self, child: Element, point: str | Sequence[str], offset: Sequence[LayoutLength] = (0, 0)) -> Element:
+        """Float *child* on a point of this layout's box instead of laying it out, and return it.
+
+        A pinned child is left out of :meth:`arrange` and of the layout's size; after arranging, its
+        point is put on the layout's point (plus `offset`). Pinning again replaces the pin.
+
+        Parameters
+        ----------
+        child : Element
+            A child of this layout.
+        point : str or (str, str)
+            One point for both boxes (``"top-right"`` puts the child's top-right corner on the layout's),
+            or a ``(child point, layout point)`` pair (``("center", "top-right")`` puts the child's centre
+            on the layout's top-right corner). Points: ``"top-left"``, ``"top"``, ``"top-right"``,
+            ``"left"``, ``"center"``, ``"right"``, ``"bottom-left"``, ``"bottom"``, ``"bottom-right"``
+            (underscores work too).
+        offset : (length, length), optional
+            Shift right and down. Defaults to ``(0, 0)``.
+
+        Returns
+        -------
+        Element
+            `child`.
+
+        Raises
+        ------
+        ValueError
+            If `child` is not in this layout, or for an unknown point.
+
+        See Also
+        --------
+        unpin : Put the child back in the flow.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> badge = svg.circle(0, 0, 5)
+        >>> card = svg.VStack(svg.rect(0, 0, 40, 20), badge)
+        >>> _ = card.pin(badge, ("center", "top-right"))
+        >>> card.visual_bbox, badge.bbox.center
+        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), Point(x=40.0, y=0.0))
+        """
+        if child.parent is not self:
+            raise ValueError(f"<{child.tag}> is not a child of this {type(self).__name__}")
+        set_pin(child, point, offset)
+        bump()
+        return child
+
+    def unpin(self, child: Element) -> Element:
+        """Put a pinned *child* back in the layout's flow, and return it.
+
+        Parameters
+        ----------
+        child : Element
+            A child of this layout.
+
+        Returns
+        -------
+        Element
+            `child`.
+
+        Raises
+        ------
+        ValueError
+            If `child` is not in this layout.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)
+        >>> row = svg.HStack(a, b)
+        >>> _ = row.pin(b, "top-right")
+        >>> _ = row.unpin(b)
+        >>> b.bbox.x
+        10.0
+        """
+        if child.parent is not self:
+            raise ValueError(f"<{child.tag}> is not a child of this {type(self).__name__}")
+        set_pin(child, None)
+        bump()
+        return child
+
+    parts = property(_parts, doc="""The layout's named parts: its :attr:`box` (a :class:`Callout` also has ``bubble`` and ``content``).
+
+        Edits to a part are saved with the layout and kept when it arranges again.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.VStack(svg.rect(0, 0, 20, 10), padding=4, fill="surface")
+        >>> card.parts.box.opacity = 0.5
+        >>> list(card.parts), card.to_params()["parts"]
+        (['box'], {'box': {'style': 'opacity:0.5'}})
+        """)
+
+    def clear(self) -> None:
+        """Remove every child but the :attr:`box`.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2, fill="surface")
+        >>> card.clear()
+        >>> len(card), card.box is not None
+        (0, True)
+        """
+        box = self.box
+        super().clear()
+        if box is not None:
+            self.append(box)
+            self._box_child = box
+
+    def settle(self) -> Self:
+        """Arrange the children now (it also happens on its own before any measuring or output).
+
+        Returns
+        -------
+        Layout
+            This layout.
+
+        See Also
+        --------
+        svgwriter.layout.settle : Arrange every layout in a tree.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> a, b = svg.rect(0, 0, 10, 4), svg.rect(0, 0, 10, 4)
-        >>> _ = svg.HStack(a, b, gap=2).arrange()
+        >>> _ = svg.HStack(a, b, gap=2).settle()
         >>> b.matrix.map(0, 0)
         Point(x=12.0, y=0.0)
         """
-        if self._arranging or _current(self._stamp):
+        if self._arranging or current(self._stamp):
             return self
-        if _DONE.get() is None:
+        if open_pass.get() is None:
             top: Element = self
             while top.parent is not None and top.parent.arranges_children:
                 top = top.parent
             if top is not self:
-                with _layout_pass():
-                    top.arrange()  # type: ignore[attr-defined]
-                    return self.arrange()
-        with _layout_pass() as done:
+                with layout_pass():
+                    top.settle()  # type: ignore[attr-defined]
+                    return self.settle()
+        with layout_pass() as done:
             if done.get(id(self)) is self:
                 return self
             if done.depth == 0 and done.last is not generation():
@@ -928,7 +1104,7 @@ class Frame(Group):
             outer = self._constrain_outer(outer, bounds)
         box = self.box
         items = self.slots
-        flowing = [child for child in items if pin_point(child) is None]
+        flowing = [child for child in items if pin_points(child) is None]
         content = self._lay_out(flowing, outer, pad, scale)
         size = [outer[0] if outer[0] is not None else content[0] + pad.horizontal,
                 outer[1] if outer[1] is not None else content[1] + pad.vertical]
@@ -941,18 +1117,21 @@ class Frame(Group):
         if box is not None:
             self._fit_box(box)
         if len(flowing) != len(items):
-            self._place_pinned([child for child in items if pin_point(child) is not None], pad, scale)
+            self._place_pinned([child for child in items if pin_points(child) is not None], pad, scale)
         if self._clip:
             self._clip_to_box()
         for child in items:
-            if isinstance(child, Frame):
-                child.arrange()
+            if isinstance(child, Layout):
+                child.settle()
 
     def _lay_out(self, items: list[Element], outer: list[float | None], pad: Edges,
                  scale: float) -> tuple[float, float]:
         inner = [None if side is None else max(side - extra, 0.0)
                  for side, extra in zip(outer, (pad.horizontal, pad.vertical), strict=True)]
-        return self._position_items(items, inner[0], inner[1], pad, scale)
+        object.__setattr__(self, "_pad", pad)
+        object.__setattr__(self, "_scale", scale)
+        width, height = self.arrange(items, inner[0], inner[1])
+        return float(width), float(height)
 
     def _bounds(self, axis: int, reference: float | None, scale: float) -> tuple[float, float] | None:
         low, high = self._limits[axis]
@@ -998,11 +1177,11 @@ class Frame(Group):
             if box is None:
                 continue
             box = constrain(child, box, (inner[0], inner[1]), scale, measure)
-            points = pin_point(child)
+            points = pin_points(child)
             if points is None:
                 continue
             (cx, cy), (px, py) = points
-            shift = options(child).offset
+            shift = child.__dict__[PIN][2]
             dx, dy = resolve(shift[0], scale, width), resolve(shift[1], scale, height)
             move(child, box, px * width - cx * box.width + dx, py * height - cy * box.height + dy)
 
@@ -1023,8 +1202,8 @@ class Frame(Group):
     def visual_bbox(self) -> BBox | None:
         """Bounding box of what is painted, in parent coordinates, leaving out pinned children.
 
-        A frame that is :attr:`clipped` paints only inside its box. Pinned children float over
-        the frame without changing its size, so its parent leaves no room for them.
+        A layout that is :attr:`clipped` paints only inside its box. Pinned children float over
+        the layout without changing its size, so its parent leaves no room for them.
 
         Returns
         -------
@@ -1034,8 +1213,9 @@ class Frame(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> badge = svg.layout.item(svg.circle(0, 0, 5), pin=("center", "top_right"))
+        >>> badge = svg.circle(0, 0, 5)
         >>> card = svg.VStack(svg.rect(0, 0, 40, 20), badge)
+        >>> _ = card.pin(badge, ("center", "top-right"))
         >>> card.visual_bbox
         BBox(x=0.0, y=0.0, width=40.0, height=20.0)
         """
@@ -1046,13 +1226,13 @@ class Frame(Group):
             return self._painted_box((False, False))
 
     def _layout_box(self) -> BBox | None:
-        """The box a parent layout gives this frame: :attr:`visual_bbox`, held to the frame's own
+        """The box a parent layout gives this layout: :attr:`visual_bbox`, held to the layout's own
         box on the axes its box or fixed size bounds, so children's effects paint outside."""
         with self._held():
             return self._painted_box(self._held_axes())
 
     def _held_axes(self) -> tuple[bool, bool]:
-        """Axes on which the frame's own box (with its :attr:`box`'s painting) bounds it in a parent layout:
+        """Axes on which the layout's own box (with its :attr:`box`'s painting) bounds it in a parent layout:
         both with a box, else the fixed sides."""
         if self.box is not None:
             return True, True
@@ -1060,7 +1240,7 @@ class Frame(Group):
 
     def _painted_box(self, held: tuple[bool, bool]) -> BBox | None:
         if not any(held) and not self._clip and not self._line_boxes and not any(
-                isinstance(child, Element) and pin_point(child) is not None for child in self.children):
+                isinstance(child, Element) and pin_points(child) is not None for child in self.children):
             return super()._visual_bbox()
         from ..._internal._visual import filter_box
 
@@ -1068,7 +1248,7 @@ class Frame(Group):
         painted = geometry
         if not self._clip:
             for child in self.children:
-                if not isinstance(child, Element) or pin_point(child) is not None or (
+                if not isinstance(child, Element) or pin_points(child) is not None or (
                         self._line_boxes and child.tag == "text"):
                     continue
                 part = getattr(child, "visual_bbox", None)
@@ -1098,11 +1278,6 @@ class Frame(Group):
         """The padding in user units (for exporters that write it as their own insets)."""
         return edges(self._padding, user_scale(self))
 
-    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
-               scale: float) -> tuple[float, float]:
-        """Place *items* in the content box and return its size; subclasses implement the layout."""
-        raise NotImplementedError
-
     def _fit_box(self, rect: Rect) -> None:
         width, height = self._size
         box = _child_bbox(rect, GEOMETRY)
@@ -1111,7 +1286,7 @@ class Frame(Group):
             move(rect, BBox(box.x, box.y, width, height), 0.0, 0.0)
 
     def _local_bbox(self) -> BBox:
-        """The frame's box: its local origin to its outer size.
+        """The layout's box: its local origin to its outer size.
 
         Returns
         -------
@@ -1124,7 +1299,7 @@ class Frame(Group):
         >>> svg.HStack(svg.rect(0, 0, 10, 4), svg.rect(0, 0, 6, 8), padding=1).local_bbox
         BBox(x=0.0, y=0.0, width=18.0, height=10.0)
         """
-        self.arrange()
+        self.settle()
         return BBox(0.0, 0.0, *self._size)
 
     def local_outline(self) -> PathData:
@@ -1146,20 +1321,20 @@ class Frame(Group):
 
     @contextmanager
     def _held(self) -> Generator[None, None, None]:
-        """Arrange the whole layout tree this frame is in and keep it for the block.
+        """Arrange the whole layout tree this layout is in and keep it for the block.
 
         Measuring each child on its own would lay the tree out again per child (quadratic);
         inside the block every group arranges at most once.
         """
-        if _DONE.get() is not None:
-            self.arrange()
+        if open_pass.get() is not None:
+            self.settle()
             yield
             return
         top: Element = self
         while top.parent is not None and top.parent.arranges_children:
             top = top.parent
-        with _layout_pass():
-            top.arrange()  # type: ignore[attr-defined]
+        with layout_pass():
+            top.settle()  # type: ignore[attr-defined]
             yield
 
     def _duplicate(self) -> Element:
@@ -1175,10 +1350,10 @@ class Frame(Group):
         """
         duplicate = super()._duplicate()
         box = self.box
-        if isinstance(duplicate, Frame) and box is not None:
+        if isinstance(duplicate, Layout) and box is not None:
             index = next(i for i, child in enumerate(self.children) if child is box)
             duplicate._box_child = duplicate.children[index]  # type: ignore[assignment]
-        if isinstance(duplicate, Frame):
+        if isinstance(duplicate, Layout):
             positions = {id(child): i for i, child in enumerate(self.children)}
             duplicate._slot_list()[:] = [duplicate.children[positions[id(child)]]  # type: ignore[misc]
                                          for child in self.slots]
@@ -1189,7 +1364,7 @@ class Frame(Group):
 BOX_MAKERS = ("fill", "stroke", "shadow")
 ROLE_PREFIX = "role-"
 """The class prefix of theme roles, which the box's `fill` and `shadow` set on it."""
-"""The box parameters that make a :attr:`Frame.box` (`stroke_width` and `radius` only style one)."""
+"""The box parameters that make a :attr:`Layout.box` (`stroke_width` and `radius` only style one)."""
 
 
 def _is_color(value: str) -> bool:

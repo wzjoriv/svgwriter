@@ -129,11 +129,11 @@ def test_grid_cells_take_the_visual_box():
 
 @pytest.mark.parametrize("measure", ["visual_bbox", "local_outline"])
 def test_measuring_a_frame_arranges_each_group_once(monkeypatch, measure):
-    from svgwriter.model.layout._frame import Frame
+    from svgwriter.model.layout._layout import Layout
 
     calls = []
-    original = Frame._arrange_now
-    monkeypatch.setattr(Frame, "_arrange_now", lambda self: (calls.append(self), original(self))[1])
+    original = Layout._arrange_now
+    monkeypatch.setattr(Layout, "_arrange_now", lambda self: (calls.append(self), original(self))[1])
     keys = [svg.VStack(svg.rect(0, 0, 10, 10), padding=2, fill="box") for _ in range(40)]
     grid = svg.Grid(*keys, columns=8, gap=2)
     svg.VStack(grid, padding=4)

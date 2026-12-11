@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
-from ..._internal._component import keeps_constructor
+from ..._internal._component import component, keeps_constructor, listed
 from ..elements import Group
 from ..elements.core import Element
 from ..pathdata.data import BBox
@@ -25,10 +25,10 @@ from ._constants import (
     STRETCH,
     TOLERANCE,
 )
-from ._frame import Frame
-from ._items import clamp, constrain, limits, options, prepare, wraps
-from ._lengths import Edges, resolve
+from ._layout import Layout
+from ._lengths import resolve
 from ._measure import _child_bbox, move, resizable, resize
+from ._sizing import clamp, constrain, limits, prepare, wraps
 
 if TYPE_CHECKING:
     from ...types import Child, LayoutLength, LayoutMeasure
@@ -75,7 +75,8 @@ def check_choice(value: str, choices: tuple[C, ...], what: str) -> C:
     return choices[choices.index(spelled)]
 
 
-class Spacer(Group, component="spacer"):
+@component("spacer")
+class Spacer(Group):
     """Flexible empty space in a stack: spacers share the free space along the main axis.
 
     Parameters
@@ -153,10 +154,10 @@ def _distribution(justify: str, free: float, count: int) -> tuple[float, float]:
     return 0.0, 0.0
 
 
-class Stack(Frame):
+class Stack(Layout):
     """Children in a row or column, with a gap, alignment across and distribution along the axis.
 
-    Use :class:`VStack` or :class:`HStack`; see :class:`Frame` for `padding`, `width`, `height`
+    Use :class:`VStack` or :class:`HStack`; see :class:`Layout` for `padding`, `width`, `height`
     and the box parameters (`fill`, `stroke`, `radius`, `shadow`).
 
     Parameters
@@ -256,8 +257,9 @@ class Stack(Frame):
     def justify_content(self, value: str) -> None:
         self._justify = check_choice(value, DISTRIBUTIONS, "justify")
 
-    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
-               scale: float) -> tuple[float, float]:
+    def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
+        """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""
+        pad, scale = self._pad, self._scale
         main, cross = self.axis, 1 - self.axis
         gap = resolve(self._gap, scale)
         given = (width, height)
@@ -265,7 +267,7 @@ class Stack(Frame):
         fit: list[float | None] = [None, None]
         fit[cross] = given[cross]
         entries: list[list[Any]] = []
-        for child in items:
+        for child in children:
             child.__dict__.pop(SLOT_EXTRA, None)
             if isinstance(child, Spacer):
                 entries.append([child, None, child.grow])
@@ -274,7 +276,7 @@ class Stack(Frame):
             box = _child_bbox(child, measure)
             if box is not None:
                 box = constrain(child, box, given, scale, measure, (fit[0], fit[1]))
-                entries.append([child, box, options(child).grow])
+                entries.append([child, box, 0.0])
         given_along, given_across = given[main], given[cross]
         if main == 1 and given_across is None:
             self._wrap_to_siblings(entries, given, scale, measure)
@@ -284,7 +286,7 @@ class Stack(Frame):
         across = given_across if given_across is not None else max((size[cross] for size in sizes), default=0.0)
         for entry in entries:
             child, box = entry[0], entry[1]
-            if box is None or self._alignment(child) != STRETCH or not resizable(child):
+            if box is None or self._align != STRETCH or not resizable(child):
                 continue
             target = clamp(across, limits(child, cross, given_across, scale))
             sides: list[float | None] = [None, None]
@@ -306,7 +308,7 @@ class Stack(Frame):
                 cursor += max(free, 0.0) * grow / growth + gap + extra
                 continue
             length, thickness = size[main], size[cross]
-            share = ALIGN_SHARE[self._alignment(child)]
+            share = ALIGN_SHARE[self._align]
             offset = origin[cross] + (across - thickness) * share
             move(child, box, *((cursor, offset) if main == 0 else (offset, cursor)))
             cursor += length + gap + extra + child.__dict__.get(SLOT_EXTRA, 0.0)
@@ -315,8 +317,7 @@ class Stack(Frame):
     def _wrap_to_siblings(self, entries: list[list[Any]], given: tuple[float | None, float | None], scale: float,
                           measure: LayoutMeasure) -> None:
         """In a column sized by its content, wrap text blocks to the widest other child instead of widening it."""
-        wrapping = [entry for entry in entries if entry[1] is not None and wraps(entry[0])
-                    and options(entry[0]).width is None]
+        wrapping = [entry for entry in entries if entry[1] is not None and wraps(entry[0])]
         others = [entry[1].width for entry in entries if entry[1] is not None and not wraps(entry[0])]
         if not wrapping or not others:
             return
@@ -325,10 +326,6 @@ class Stack(Frame):
             if entry[1].width > room + TOLERANCE:
                 floor = entry[0]._narrowest(0)
                 entry[1] = constrain(entry[0], entry[1], given, scale, measure, (max(room, floor), None))
-
-    def _alignment(self, child: Element) -> str:
-        own = options(child).align
-        return self._align if own is None else check_choice(own, ALIGNMENTS, "align")
 
     def _content(self, entries: list[list[Any]], gap: float) -> float:
         main = self.axis
@@ -339,47 +336,24 @@ class Stack(Frame):
 
     def _flex(self, entries: list[list[Any]], free: float, given: tuple[float | None, float | None], scale: float,
               measure: LayoutMeasure) -> None:
-        """Grow children with a ``grow`` share into *free* space, or narrow text blocks when it is negative."""
+        """Narrow text blocks into the room when the content is longer than the stack (*free* negative)."""
         main = self.axis
         for child, _, _ in entries:
             child.__dict__.pop(SLOT_EXTRA, None)
-        if free > TOLERANCE:
-            growing = [entry for entry in entries if entry[1] is not None and entry[2] > 0]
-            if not growing:
-                return
-            spacers = sum(grow for child, box, grow in entries if box is None)
-            caps = {id(entry[0]): (limits(entry[0], main, given[main], scale)[1] - (entry[1].width, entry[1].height)[main]
-                                   if resizable(entry[0]) else float("inf")) for entry in growing}
-            added = {id(entry[0]): 0.0 for entry in growing}
-            remaining, active = free, list(growing)
-            while active and remaining > TOLERANCE:
-                total = spacers + sum(entry[2] for entry in active)
-                capped = [entry for entry in active
-                          if added[id(entry[0])] + remaining * entry[2] / total > caps[id(entry[0])] + TOLERANCE]
-                if not capped:
-                    for entry in active:
-                        added[id(entry[0])] += remaining * entry[2] / total
-                    break
-                for entry in capped:
-                    remaining -= caps[id(entry[0])] - added[id(entry[0])]
-                    added[id(entry[0])] = caps[id(entry[0])]
-                    active.remove(entry)
-            for entry in growing:
-                self._lengthen(entry, added[id(entry[0])], given, measure)
-        elif free < -TOLERANCE:
-            narrowing = [entry for entry in entries if entry[1] is not None and wraps(entry[0])
-                         and options(entry[0]).width is None]
-            room = {}
-            for entry in narrowing:
-                length = (entry[1].width, entry[1].height)[main]
-                floor = max(entry[0]._narrowest(main), limits(entry[0], main, given[main], scale)[0])
-                room[id(entry[0])] = max(length - floor, 0.0)
-            total = sum(room.values())
-            if total <= TOLERANCE:
-                return
-            take = min(-free, total)
-            for entry in narrowing:
-                self._lengthen(entry, -take * room[id(entry[0])] / total, given, measure)
+        if free >= -TOLERANCE:
+            return
+        narrowing = [entry for entry in entries if entry[1] is not None and wraps(entry[0])]
+        room = {}
+        for entry in narrowing:
+            length = (entry[1].width, entry[1].height)[main]
+            floor = max(entry[0]._narrowest(main), limits(entry[0], main, given[main], scale)[0])
+            room[id(entry[0])] = max(length - floor, 0.0)
+        total = sum(room.values())
+        if total <= TOLERANCE:
+            return
+        take = min(-free, total)
+        for entry in narrowing:
+            self._lengthen(entry, -take * room[id(entry[0])] / total, given, measure)
 
     def _lengthen(self, entry: list[Any], amount: float, given: tuple[float | None, float | None],
                   measure: LayoutMeasure) -> None:
@@ -399,7 +373,8 @@ class Stack(Frame):
             box.x, box.y, *((length, box.height) if main == 0 else (box.width, length)))
 
 
-class HStack(Stack, component="hstack"):
+@listed("hstack")
+class HStack(Stack):
     """Children left to right; see :class:`Stack` for the arguments.
 
     Examples
@@ -413,7 +388,8 @@ class HStack(Stack, component="hstack"):
     axis: ClassVar[int] = 0
 
 
-class VStack(Stack, component="vstack"):
+@listed("vstack")
+class VStack(Stack):
     """Children top to bottom; see :class:`Stack` for the arguments.
 
     Examples

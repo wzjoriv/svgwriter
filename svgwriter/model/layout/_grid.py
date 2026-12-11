@@ -10,14 +10,15 @@ from itertools import accumulate
 from math import lcm
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
+from ..._internal._component import CHILD_STATES, component
 from ..._internal._generation import bump
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH
-from ._frame import Frame
-from ._items import clamp, constrain, limits, options, prepare
-from ._lengths import Edges, pair
+from ._layout import Layout
+from ._lengths import pair
 from ._measure import _child_bbox, move, resizable, resize
+from ._sizing import clamp, constrain, limits, prepare
 from ._stack import Spacer, check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
@@ -57,10 +58,11 @@ def _offsets(sizes: Sequence[float], start: float, gap: float) -> list[float]:
     return [start + before + gap * index for index, before in enumerate(accumulate([0.0, *sizes[:-1]]))]
 
 
-class Grid(Frame, component="grid"):
+@component("grid")
+class Grid(Layout):
     """Children in rows and columns, filled row by row.
 
-    See :class:`Frame` for `padding`, `width`, `height` and the box (`fill`, `stroke`, `radius`, `shadow`).
+    See :class:`Layout` for `padding`, `width`, `height` and the box (`fill`, `stroke`, `radius`, `shadow`).
 
     Parameters
     ----------
@@ -275,12 +277,13 @@ class Grid(Frame, component="grid"):
         bump()
         return child
 
-    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
-               scale: float) -> tuple[float, float]:
+    def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
+        """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""
+        pad, scale = self._pad, self._scale
         gaps = pair(self._gap, scale)
         columns = parse_tracks(self._columns, scale)
         placed: list[tuple[Element, BBox | None, tuple[float, float]]] = []
-        for child in items:
+        for child in children:
             if not isinstance(child, Spacer):
                 prepare(child, (width, height))
                 box = _child_bbox(child, self.measure)
@@ -323,9 +326,7 @@ class Grid(Frame, component="grid"):
             if box is None:
                 continue
             corner, extent_ = [], []
-            own = options(child)
-            modes = (self._justify if own.justify is None else own.justify,
-                     self._align if own.align is None else check_choice(own.align, ALIGNMENTS, "align"))
+            modes = (self._justify, self._align)
             for axis, mode in enumerate(modes):
                 first, count = cell[axis], span[axis]
                 room = sum(sizes[axis][first:first + count]) + gaps[axis] * (count - 1)
@@ -341,3 +342,19 @@ class Grid(Frame, component="grid"):
             move(child, box, corner[0], corner[1])
         content = [sum(axis_sizes) + gap * max(len(axis_sizes) - 1, 0) for axis_sizes, gap in zip(sizes, gaps, strict=True)]
         return (width if width is not None else content[0], height if height is not None else content[1])
+
+
+def _span_state(child: Element) -> Any:
+    span = child.__dict__.get(SPAN)
+    return None if span is None else [*span, *child.__dict__.get(CELL, (None, None))]
+
+
+def _apply_span(child: Element, state: Any) -> None:
+    if not isinstance(state, list) or len(state) != 4:
+        raise TypeError("a saved grid span is [columns, rows, column, row]")
+    object.__setattr__(child, SPAN, (_number(state[0]), _number(state[1])))
+    object.__setattr__(child, CELL, (None if state[2] is None else _number(state[2]),
+                                     None if state[3] is None else _number(state[3])))
+
+
+CHILD_STATES["span"] = (_span_state, _apply_span)

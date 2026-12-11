@@ -9,6 +9,7 @@ from typing import Any, ClassVar
 
 import numpy as np
 
+from ..._internal._component import component
 from ...model import batch
 from ...model.elements.core import Element
 from ...model.elements.shapes import Circle, Path, Polygon, Rect
@@ -58,7 +59,8 @@ def _value_axes(log: bool, low: float, high: float, label: str | None, format: s
     return Axes("log" if log else "linear", (low, high), label, format=format, ticks=ticks, grid=grid)
 
 
-class Bar(Chart, component="charts.bar"):
+@component("charts.bar")
+class Bar(Chart):
     """A bar chart: vertical or horizontal bars, grouped or stacked, on a zero baseline.
 
     Parameters
@@ -246,7 +248,8 @@ class Bar(Chart, component="charts.bar"):
         return labels
 
 
-class Line(Chart, component="charts.line"):
+@component("charts.line")
+class Line(Chart):
     """A line chart: one line per series over categories or numbers, with optional point markers.
 
     Parameters
@@ -401,7 +404,8 @@ def _dots(xs: np.ndarray, ys: np.ndarray, index: int, highlight: set[int] | None
             for x, y in zip(xs, ys, strict=True)]
 
 
-class Area(Line, component="charts.area"):
+@component("charts.area")
+class Area(Line):
     """An area chart: lines with the space under them filled, overlapping or stacked.
 
     Parameters
@@ -439,7 +443,8 @@ class Area(Line, component="charts.area"):
         return bases, tops, (low, high)
 
 
-class Scatter(Chart, component="charts.scatter"):
+@component("charts.scatter")
+class Scatter(Chart):
     """A scatter chart of points, optionally sized and coloured by values; many points are one numpy batch.
 
     Parameters
@@ -472,7 +477,7 @@ class Scatter(Chart, component="charts.scatter"):
     >>> import svgwriter as svg
     >>> rng = np.random.default_rng(1)
     >>> chart = svg.charts.Scatter(rng.normal(size=500), rng.normal(size=500), color=rng.random(500))
-    >>> len(chart[-1])        # one batch of dots
+    >>> len(chart.parts.series[0])   # one batch of dots
     500
     """
 
@@ -559,7 +564,8 @@ class Scatter(Chart, component="charts.scatter"):
         return [*marks, dots]
 
 
-class Histogram(Chart, component="charts.histogram"):
+@component("charts.histogram")
+class Histogram(Chart):
     """A histogram: counts of values in equal bins, as touching bars on a numeric axis.
 
     Parameters
@@ -695,7 +701,8 @@ def _wedge(cx: float, cy: float, outer: float, inner: float, start: float, end: 
     return outline + f"L{cx:.2f} {cy:.2f} Z"
 
 
-class Pie(Chart, component="charts.pie"):
+@component("charts.pie")
+class Pie(Chart):
     """A pie chart of one series: slices clockwise from the top, named around the outside.
 
     Parameters
@@ -730,6 +737,8 @@ class Pie(Chart, component="charts.pie"):
     >>> [t.text_content for t in chart.find_all("text")]
     ['Rent', 'Food', 'Travel', '62%', '23%', '15%']
     """
+
+    plotted: ClassVar[bool] = False
 
     data: Any
     labels: Any = None
@@ -825,7 +834,8 @@ class Pie(Chart, component="charts.pie"):
         return slices + labels + inside
 
 
-class Donut(Pie, component="charts.donut"):
+@component("charts.donut")
+class Donut(Pie):
     """A pie chart with a hole, and room for a caption in the middle.
 
     Parameters

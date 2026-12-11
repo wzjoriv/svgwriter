@@ -1,7 +1,7 @@
 """
 Charts drawn as editable SVG: bar, line, area, scatter, histogram, pie and donut, with axes, legends and titles.
 
-Every chart is a component (:class:`svgwriter.Component`): setting a parameter (``chart.data = new``) draws it
+Every chart is a component (:func:`svgwriter.component`): setting a parameter (``chart.data = new``) draws it
 again, and a saved file opens as the chart. Colours, text and grid lines come from theme roles
 (``chart.series.1`` ... ``chart.series.8``, ``chart.axis``, ``chart.grid``, ``chart.tick``), so
 ``doc.theme = svg.themes.get("dark")`` restyles a chart. Charts take a plain ``width`` and ``height`` and

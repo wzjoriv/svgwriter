@@ -1,7 +1,8 @@
 """# Charts and graphs
 
-You will build: a small dashboard of native charts with a title and a legend, restyled with a dark theme, a
-network graph, and a matplotlib figure dropped into a drawing.
+You will build: a small dashboard of native charts with a title and a legend, restyled with a dark theme
+(edited through the charts' parameters and named parts), a network graph, and a matplotlib figure dropped
+into a drawing.
 
 Run it from this folder with ``python charts.py``, or open ``charts.ipynb``. The networkx and matplotlib
 cells are skipped when those packages are not installed.
@@ -31,6 +32,25 @@ bars.highlight = "Q4"
 bars
 
 # %% [markdown]
+# Its pieces are named parts: `x_axis`, `y_axis` and `series`. Edit one like any element and the edit stays
+# through every redraw, and in the saved file. Here the value axis fades back and new numbers arrive again.
+
+# %%
+bars.parts.y_axis.opacity = 0.45
+bars.data = {"Q1": 10, "Q2": 15, "Q3": 13, "Q4": 21}
+print(list(bars.parts), bars.parts.y_axis.opacity)
+bars
+
+# %% [markdown]
+# Anything else, like deleting a child, would be undone by the next redraw. For free edits take a plain
+# copy: ordinary shapes that no longer redraw.
+
+# %%
+flat = bars.plain()
+del flat[0]              # the axis labels along the bottom, gone for good
+flat
+
+# %% [markdown]
 # A dict of lists is several series. A line chart over months, with a legend that uses the same colours,
 # and a title, put together with the layouts.
 
@@ -46,9 +66,8 @@ board = svg.VStack(
     svg.HStack(bars, svg.HStack(line, line.legend(), gap=8, align="center"), spread, gap=24),
     gap=12,
 )
-doc = svg.Document(1080, 280)
-doc.rect(0, 0, 1080, 280).as_role("background")
-doc.add(board).translate(20, 16)
+doc = svg.Document()
+doc.add(svg.Box(board, padding=(16, 20), fill="background"))
 doc
 
 # %% [markdown]

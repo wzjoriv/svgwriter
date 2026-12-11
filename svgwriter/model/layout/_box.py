@@ -6,12 +6,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from ..._internal._component import component
 from ..elements.core import Element
 from ._constants import BOX_ALIGN, POINTS
-from ._frame import Frame
-from ._items import constrain, options, prepare
-from ._lengths import Edges, is_percent
+from ._layout import Layout
+from ._lengths import is_percent
 from ._measure import _child_bbox, move
+from ._sizing import constrain, prepare
 from ._stack import Spacer, check_choice
 
 if TYPE_CHECKING:
@@ -22,16 +23,17 @@ __all__ = ["Box"]
 
 def _relative(child: Element) -> tuple[bool, bool]:
     """Whether *child* is sized by a percentage of its parent, across and down."""
-    own = options(child)
-    frame = (getattr(child, "_width", None), getattr(child, "_height", None)) if isinstance(child, Frame) else (None, None)
-    return (is_percent(own.width) or is_percent(frame[0]), is_percent(own.height) or is_percent(frame[1]))
+    if not isinstance(child, Layout):
+        return False, False
+    return is_percent(child._width), is_percent(child._height)
 
 
-class Box(Frame, component="box"):
+@component("box")
+class Box(Layout):
     """Children on top of each other, later ones painted over earlier ones, aligned within the box.
 
     The box is as large as its largest child (plus padding) unless `width` or `height` fix
-    it; see :class:`Frame` for `padding`, the size options, `clip` and the box parameters.
+    it; see :class:`Layout` for `padding`, the size options, `clip` and the box parameters.
 
     Parameters
     ----------
@@ -40,22 +42,21 @@ class Box(Frame, component="box"):
     align : str, optional
         Where each child sits in the box: ``"top_left"``, ``"top"``, ``"top_right"``,
         ``"left"``, ``"center"``, ``"right"``, ``"bottom_left"``, ``"bottom"`` or
-        ``"bottom_right"``. A child's own ``svg.layout.item(child, align=...)`` wins.
-        Defaults to ``"center"``.
+        ``"bottom_right"`` (hyphens work too). Defaults to ``"center"``.
     **kwargs
         `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
 
     See Also
     --------
-    svgwriter.layout.item : Pin a child to a corner (``pin=``) or give it its own alignment.
+    Layout.pin : Float a child on a corner or edge of the box instead.
 
     Notes
     -----
     With one child a box is the card around it: ``svg.Box(logo, padding=6, fill="white", radius=4)``
-    fits its :attr:`~Frame.box` to the child plus padding, and fits it again when the child changes.
+    fits its :attr:`~Layout.box` to the child plus padding, and fits it again when the child changes.
 
-    ``svg.layout.item(child, width="100%", height="100%")`` makes a rect, image or layout group fill
-    the box; in a box sized by its content, percentages refer to the largest of the other children.
+    A child layout with ``width="100%"`` (or `height`) fills the box; in a box sized by its content,
+    percentages refer to the largest of the other children.
 
     Examples
     --------
@@ -91,11 +92,12 @@ class Box(Frame, component="box"):
     def align_items(self, value: str) -> None:
         self._align = check_choice(value, tuple(POINTS), "align")
 
-    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
-                        scale: float) -> tuple[float, float]:
+    def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
+        """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""
+        pad, scale = self._pad, self._scale
         measure = self.measure
         placed = []
-        for child in items:
+        for child in children:
             if isinstance(child, Spacer):
                 continue
             prepare(child, (width, height))
@@ -113,8 +115,7 @@ class Box(Frame, component="box"):
                 measured = _child_bbox(child, measure)
                 if measured is not None:
                     placed[index] = (child, constrain(child, measured, reference, scale, measure, reference))
+        fx, fy = POINTS[self._align]
         for child, box in placed:
-            own = options(child).align
-            fx, fy = POINTS[self._align if own is None else check_choice(own, tuple(POINTS), "align")]
             move(child, box, pad.left + (across - box.width) * fx, pad.top + (down - box.height) * fy)
         return across, down

@@ -108,11 +108,11 @@ def test_document_fit_includes_the_shadow():
 
 def test_measuring_nested_layouts_arranges_in_linear_time(monkeypatch: pytest.MonkeyPatch) -> None:
     """Each child's box settles its parent; one measure keeps one layout pass instead of one per child."""
-    from svgwriter.model.layout._frame import Frame
+    from svgwriter.model.layout._layout import Layout
 
     calls = []
-    original = Frame._arrange_now
-    monkeypatch.setattr(Frame, "_arrange_now", lambda self: (calls.append(self), original(self))[1])
+    original = Layout._arrange_now
+    monkeypatch.setattr(Layout, "_arrange_now", lambda self: (calls.append(self), original(self))[1])
     cells = [svg.VStack(svg.VStack(svg.rect(0, 0, 4, 4)), padding=1) for _ in range(24)]
     doc = svg.Document()
     doc += svg.VStack(svg.Grid(*cells, columns=3))

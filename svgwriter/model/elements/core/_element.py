@@ -109,16 +109,15 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         tag: str | None = None,
         category: Category | None = None,
         content: ContentModel | None = None,
-        component: str | bool | None = None,
         native: Mapping[str, Callable[..., Any]] | None = None,
         **kwargs: Any,
     ) -> None:
-        """Register a new element class: by its SVG `tag`, or else as a component.
+        """Register a new element class: by its SVG `tag`, or else as a class saved as itself.
 
-        A subclass defined outside svgwriter becomes a component: saved files record its constructor
-        arguments, and opening them builds the class again (see the Components guide). `component` sets the
-        name saved in files (default: the module path, ``"mypkg.widgets.Badge"``); ``component=False`` keeps the
-        class plain. `native` maps output formats to native writers (``{"pptx": write_badge}``).
+        A subclass defined outside svgwriter is saved with its constructor arguments under its import path
+        (``"mypkg.widgets.Badge"``), and opening the file builds it again while its module is loaded (see the
+        Components guide); ``@svg.component`` also lists it. `native` maps output formats to native writers
+        (``{"pptx": write_badge}``).
         """
         super().__init_subclass__(**kwargs)
         if category is not None:
@@ -128,7 +127,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         if tag is not None:
             cls.tag = tag
             Element._registry[tag] = cls
-        declare(cls, component, native, tag=tag)
+        declare(cls, native, tag=tag)
 
     def __init__(
         self,

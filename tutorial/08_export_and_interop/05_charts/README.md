@@ -1,7 +1,8 @@
 # Charts and graphs
 
-You will build: a small dashboard of native charts with a title and a legend, restyled with a dark theme, a
-network graph, and a matplotlib figure dropped into a drawing.
+You will build: a small dashboard of native charts with a title and a legend, restyled with a dark theme
+(edited through the charts' parameters and named parts), a network graph, and a matplotlib figure dropped
+into a drawing.
 
 Run it from this folder with ``python charts.py``, or open ``charts.ipynb``. The networkx and matplotlib
 cells are skipped when those packages are not installed.
@@ -35,6 +36,33 @@ bars
 
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="306"></p>
 
+Its pieces are named parts: `x_axis`, `y_axis` and `series`. Edit one like any element and the edit stays
+through every redraw, and in the saved file. Here the value axis fades back and new numbers arrive again.
+
+```python
+bars.parts.y_axis.opacity = 0.45
+bars.data = {"Q1": 10, "Q2": 15, "Q3": 13, "Q4": 21}
+print(list(bars.parts), bars.parts.y_axis.opacity)
+bars
+```
+
+```text
+['x_axis', 'y_axis', 'series'] 0.45
+```
+
+<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="306"></p>
+
+Anything else, like deleting a child, would be undone by the next redraw. For free edits take a plain
+copy: ordinary shapes that no longer redraw.
+
+```python
+flat = bars.plain()
+del flat[0]              # the axis labels along the bottom, gone for good
+flat
+```
+
+<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="306"></p>
+
 A dict of lists is several series. A line chart over months, with a legend that uses the same colours,
 and a title, put together with the layouts.
 
@@ -50,13 +78,12 @@ board = svg.VStack(
     svg.HStack(bars, svg.HStack(line, line.legend(), gap=8, align="center"), spread, gap=24),
     gap=12,
 )
-doc = svg.Document(1080, 280)
-doc.rect(0, 0, 1080, 280).as_role("background")
-doc.add(board).translate(20, 16)
+doc = svg.Document()
+doc.add(svg.Box(board, padding=(16, 20), fill="background"))
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
 
 Colours come from the document's theme, so one line switches the whole board to dark.
 
@@ -65,7 +92,7 @@ doc.theme = svg.themes.get("dark")
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>
 
 A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colours it.
 
@@ -81,7 +108,7 @@ if importlib.util.find_spec("networkx") is not None:
 graph_doc
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="260"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="260"></p>
 
 A matplotlib figure still goes straight into `add`, and becomes shapes and text like the rest of the
 drawing: handy for a plot type `svg.charts` does not draw.
@@ -102,7 +129,7 @@ if importlib.util.find_spec("matplotlib") is not None:
 figure_doc
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="300"></p>
+<p align="center"><img src="outputs/17-1.svg" alt="Output of cell 17" width="300"></p>
 
 Save them. Next: [8.6 Maps](../06_maps/) draws places from map data.
 

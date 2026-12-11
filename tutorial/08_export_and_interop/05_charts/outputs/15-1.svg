@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="190" viewBox="0 0 260 190" version="1.1">
+  <g class="graph" transform="translate(31.0719 11.0965) scale(0.4946)">
+    <g class="edges" fill="none" stroke="#555555" stroke-width="1.5">
+      <line x1="81.3374" y1="299.7804" x2="37.3698" y2="243.2815"/>
+      <line x1="94.579" y1="298.7853" x2="143.1328" y2="212.2464"/>
+      <line x1="41.5876" y1="230.6925" x2="137.4169" y2="204.8999"/>
+      <line x1="158.4779" y1="194.4153" x2="258.6582" y2="116.5224"/>
+      <line x1="277.6072" y1="101.7936" x2="360.5244" y2="37.363"/>
+    </g>
+    <g class="nodes" stroke="#1e1e1e">
+      <circle id="sc1771a-node-a" cx="88.7073" cy="309.2506" r="12" fill="#4c9be8"/>
+      <text x="88.7073" y="313.1006" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">a</text>
+      <circle id="sc1771a-node-b" cx="30" cy="233.8113" r="12" fill="#4c9be8"/>
+      <text x="30" y="237.6613" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">b</text>
+      <circle id="sc1771a-node-c" cx="149.0045" cy="201.7811" r="12" fill="#f59e0b"/>
+      <text x="149.0045" y="205.6311" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">c</text>
+      <circle id="sc1771a-node-d" cx="268.1316" cy="109.1566" r="12" fill="#4c9be8"/>
+      <text x="268.1316" y="113.0066" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">d</text>
+      <circle id="sc1771a-node-e" cx="370" cy="30" r="12" fill="#4c9be8"/>
+      <text x="370" y="33.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">e</text>
+    </g>
+  </g>
+</svg>

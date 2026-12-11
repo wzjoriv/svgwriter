@@ -12,6 +12,7 @@ import inspect
 import math
 from typing import TYPE_CHECKING, Any, overload
 
+from ..._internal._component import component
 from ..._internal._frames import take_points
 from ..._internal._numbers import format_number
 from ..._internal._points import center_call
@@ -44,7 +45,7 @@ def _angle(radians: float) -> str:
     return format_number(radians, PARAMETER_PRECISION)
 
 
-class _Shape(Path, component=False):
+class _Shape(Path):
     shape_type = ""
 
     def _parameter(self, name: str, default: float = 0.0) -> float:
@@ -83,7 +84,8 @@ class _Shape(Path, component=False):
         self._set_parameters({"sodipodi:cy": float(value)})
 
 
-class Star(_Shape, component="star"):
+@component("star")
+class Star(_Shape):
     """A star or regular polygon that keeps its parameters: assign one and the outline redraws.
 
     The parameters are stored with Inkscape's names, so the path is also an editable star in
@@ -320,7 +322,8 @@ class Star(_Shape, component="star"):
         self._set_parameters({STAR_ROUNDED: float(value)})
 
 
-class Arc(_Shape, component="arc"):
+@component("arc")
+class Arc(_Shape):
     """An ellipse, arc or pie slice that keeps its parameters: assign one and the outline redraws.
 
     The parameters are stored with Inkscape's names (``sodipodi:type="arc"``), so the path is also an

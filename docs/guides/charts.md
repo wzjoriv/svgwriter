@@ -113,6 +113,29 @@ doc.add(board).translate(16, 16)
 
 `legend(direction="horizontal")` puts the entries in a row; a pie's legend names its slices.
 
+## Editing a chart
+
+A chart stays live while you change it two ways. Its **parameters** (`chart.data`, `chart.y_label`,
+`chart.colors`...) draw it again. Its **parts**, `chart.parts.x_axis`, `chart.parts.y_axis` and
+`chart.parts.series` (a pie has only `series`), take any element edit, and the edit is re-applied after every
+redraw and saved with the file:
+
+```python
+chart = svg.charts.Bar([4, 7, 5], labels=["a", "b", "c"])
+chart.parts.y_axis.opacity = 0.4        # a quieter axis
+chart.parts.series.translate(0, -2)
+chart.data = [6, 3, 8]                  # redrawn; both edits stay
+chart.parts.reset()                     # back as drawn
+```
+
+Other changes (`del chart[0]`, adding a child, editing a child by position) are undone by the next redraw
+and save the chart as plain SVG. To edit freely, take a plain copy, which no longer redraws:
+
+```python
+flat = chart.plain()
+del flat[0]                             # gone for good: flat is ordinary elements
+```
+
 ## Colours, themes and highlight
 
 Marks and text take theme roles, so the document's theme decides how they look and changing it restyles
