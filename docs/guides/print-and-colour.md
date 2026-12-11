@@ -150,7 +150,7 @@ plates.save("plates-screen.pdf")                       # DeviceCMYK on screen to
 | TIFF with a CMYK `icc=` | wherever an ink colour alone covers a pixel, the pixel holds that ink; edges and blends are separated |
 | EPS | `setcmykcolor` for ink colours, including gradients whose stops are all ink |
 | TikZ | `\definecolor{...}{cmyk}{...}` for ink colours |
-| SVG | the sRGB fallback followed by `device-cmyk(...)` or `icc-color(...)`; `plain=True` keeps the fallback |
+| SVG | the sRGB fallback in the paint, and `device-cmyk(...)` or `icc-color(...)` in `svgwriter:<paint>-ink`; `plain=True` keeps the fallback |
 | PNG, JPEG, WebP, GIF, PPTX, DOCX, DXF, HPGL, G-code, HTML | the sRGB preview: these formats have no ink |
 
 Gradients blend ink when all their stops are in one ink space; a gradient that mixes ink with other

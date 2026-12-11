@@ -170,9 +170,10 @@ print(str(ink), ink.svg_value())
 - `hex`, `rgb` and the other sRGB properties are the preview: plain `"cmyk"` is shown through the
   built-in "Coated CMYK" press of LittleCMS, and a profile colour through its own profile.
 - `str(color)` and `to_css()` write the colour's own space, such as `device-cmyk(0 0.6 0.9 0)`.
-- In SVG a colour is written as an sRGB fallback followed by its ink: `#e57e22 device-cmyk(0 0.6 0.9 0)`,
-  or `icc-color(name, ...)` with the profile embedded once as a `<color-profile>`. Opening the file gives
-  the same colours back. `save(..., plain=True)` writes the fallback alone.
+- In SVG the paint holds the sRGB fallback, so every browser draws it, and the ink goes beside it:
+  `fill="#e57e22" svgwriter:fill-ink="device-cmyk(0 0.6 0.9 0)"`, or `icc-color(name, ...)` with the
+  profile embedded once as a `<color-profile>`. Opening the file gives the same colours back. A colour in a
+  `style` keeps the fallback alone. `save(..., plain=True)` writes the fallback alone.
 
 ### Many colours at once
 
@@ -268,7 +269,9 @@ ink = svg.Color.parse("#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)")
 doc.rect(10, 10, 80, 80, fill=ink)
 ```
 
-`icc-color` works in `fill`, `stroke`, `stop-color`, `flood-color` and `lighting-color`. The profile's
+`icc-color` works in `fill`, `stroke`, `stop-color`, `flood-color` and `lighting-color`. Browsers paint a
+paint value that has `icc-color` text in it black, so a saved document writes the fallback in the paint
+and the `icc-color` in `svgwriter:<paint>-ink`. The profile's
 `xlink:href` may be a path (relative to the document), a `file:` URL or a `data:` URI. Images use the
 `color-profile` property: `auto` (the default) applies the profile embedded in a PNG (`iCCP`) or JPEG
 (`APP2`), `sRGB` reads the stored values as sRGB, and a profile name or `url(#id)` assigns one:

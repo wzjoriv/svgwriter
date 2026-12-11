@@ -84,7 +84,7 @@ def remember_profile(profile: Any, data: bytes) -> Any:
     """Record *data* as the bytes *profile* was read from, and return *profile*.
 
     LittleCMS may write a profile differently once it has been used, so the bytes it was read from are what
-    identify and embed it.
+    identify and embed it. This can go once python-lcms2 0.7.1, which writes the same bytes, is required.
     """
     _KEYS[id(profile)] = (profile, hashlib.md5(data, usedforsecurity=False).digest(), bytes(data))
     return profile

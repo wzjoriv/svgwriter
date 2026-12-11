@@ -9,6 +9,7 @@ from collections.abc import Iterator
 from dataclasses import InitVar, dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._color._icc_constants import ICC_PAINTS
 from ..._internal._color._sentinels import DeviceTable, active_table, takes_sentinel
 from ..._internal._constants import (
     COMPONENT_NS,
@@ -31,9 +32,9 @@ from ...model.color import Color
 from ...model.elements.core import Element, UnknownElement
 from ...model.pathdata.data import PathData
 from ...model.transform.matrix import Matrix
-from ._color_profiles import profile_plan
+from ._color_profiles import paint_fallback, paint_ink, profile_plan, uses_ink
 from ._component import save_data
-from ._constants import DEFAULT_ENCODING, FOREIGN_PREFIX, NAMESPACE_DECLARATION
+from ._constants import DEFAULT_ENCODING, FOREIGN_PREFIX, INK_SUFFIX, NAMESPACE_DECLARATION
 from ._inkscape import transform_center
 from ._markup import (
     default_namespaces,
@@ -154,8 +155,6 @@ class Writer:
     def _value(self, name: str, value: Any) -> str:
         if self.options.compact_paths and isinstance(value, PathData):
             return value.svg_value(self.options.precision, compact=True)
-        if isinstance(value, Color) and not value.shape:
-            return value.svg_value(self.options.precision, plain=self.options.plain, profiles=self._profiles)
         return format_value(value, self.options.precision)
 
     def _transform(self, element: Element, value: Any) -> str:
@@ -179,7 +178,13 @@ class Writer:
                     and takes_sentinel(element, key):
                 attributes[key] = self._table.hex(value)
                 continue
-            attributes[key] = self._transform(element, value) if key == "transform" else self._value(key, value)
+            if key not in ICC_PAINTS:
+                attributes[key] = self._transform(element, value) if key == "transform" else self._value(key, value)
+                continue
+            attributes[key] = paint_fallback(value) if isinstance(value, str) else self._value(key, value)
+            ink = None if self.options.plain else paint_ink(value, self.options.precision, self._profiles)
+            if ink is not None:
+                attributes[f"{names[COMPONENT_NS]}:{key}{INK_SUFFIX}"] = ink
         if INKSCAPE_NS in names and not self.options.plain:
             attributes.update({key: self._value(key, value) for key, value in transform_center(element).items()})
         components = self._components.get(id(element))
@@ -306,6 +311,9 @@ class Writer:
         if self._lead and XLINK_NS not in names:
             declared["xmlns:xlink"] = XLINK_NS
             names[XLINK_NS] = "xlink"
+        if not opts.plain and COMPONENT_NS not in names and uses_ink(element):
+            declared[f"xmlns:{COMPONENT_PREFIX}"] = COMPONENT_NS
+            names[COMPONENT_NS] = COMPONENT_PREFIX
         yield from self._element(element, 0, declared, False, names)
         if opts.newline:
             yield opts.newline
