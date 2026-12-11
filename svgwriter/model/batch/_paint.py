@@ -96,7 +96,9 @@ def _is_numeric_color(value: Any) -> bool:
 
 
 def is_color_column(value: Any) -> bool:
-    """Whether *value* gives one colour per item (a list of colours or an ``(..., 3|4)`` array)."""
+    """Whether *value* gives one colour per item (a list of colours, a colour array or an ``(..., 3|4)`` array)."""
+    if isinstance(value, Color) and value.shape:
+        return True
     if isinstance(value, np.ndarray):
         if value.dtype.kind in "fiu":
             return value.ndim >= 2 and value.shape[-1] in (RGB, RGBA)
@@ -136,15 +138,17 @@ def hex_column(value: Sequence[Any] | np.ndarray) -> tuple[np.ndarray, np.ndarra
 
     Parameters
     ----------
-    value : sequence or numpy.ndarray
-        Colours (names, hex text or :class:`Color`) or an ``(..., 3|4)`` array, ``0..1`` floats or
-        ``0..255`` integers.
+    value : sequence, Color or numpy.ndarray
+        Colours (names, hex text or :class:`Color`), a :class:`Color` array in any space, or an
+        ``(..., 3|4)`` array, ``0..1`` floats or ``0..255`` integers.
 
     Returns
     -------
     (numpy.ndarray, numpy.ndarray or None)
         The item-shaped hex texts and alphas.
     """
+    if isinstance(value, Color) and value.shape:
+        value = np.asarray(value.to("srgb"))
     if isinstance(value, np.ndarray) and value.dtype.kind in "fiu":
         rgba = rgba_of(value)
         alpha = rgba[..., RGB] if value.shape[-1] == RGBA else None

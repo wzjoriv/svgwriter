@@ -235,11 +235,12 @@ class TestTransformOperators:
 
 
 class TestColorOperators:
-    def test_add_mixes(self) -> None:
+    def test_add_works_on_channels(self) -> None:
         red, blue = Color.parse("red"), Color.parse("blue")
-        assert (red + blue).hex == "#800080"
-        assert (red + "blue").hex == "#800080"
-        assert ("blue" + red).hex == "#800080"
+        assert (red + blue).hex == "#ff00ff"
+        assert (red + "blue").hex == "#ff00ff"
+        assert ("blue" + red).hex == "#ff00ff"
+        assert (red - red).hex == "#000000" and (red + 3).channels.tolist() == [4.0, 3.0, 3.0]
 
     def test_multiply_and_divide(self) -> None:
         white = Color.parse("white")
@@ -253,17 +254,13 @@ class TestColorOperators:
         c = Color.parse("white")
         c *= 0.5
         c += Color(0, 0, 0)
-        assert c.hex == "#404040"
+        assert c.hex == "#808080"
 
     def test_bad_operands(self) -> None:
+        with pytest.raises(ValueError):
+            _ = Color(0, 0, 0) * "x"
         with pytest.raises(TypeError):
-            _ = Color(0, 0, 0) + 3  # type: ignore[operator]
-        with pytest.raises(TypeError):
-            _ = Color(0, 0, 0) * "x"  # type: ignore[operator]
-        with pytest.raises(TypeError):
-            _ = Color(0, 0, 0) / "x"  # type: ignore[operator]
-        with pytest.raises(TypeError):
-            _ = [1] + Color(0, 0, 0)  # type: ignore[operator]
+            _ = Color(0, 0, 0) / object()  # type: ignore[operator]
 
     def test_channel_error_names_the_channel(self) -> None:
         with pytest.raises(ValueError, match="g=300"):

@@ -67,7 +67,7 @@ Turn the mountain grey and stretch it to the full range, then `composite` it wit
 tints the light parts coral and `"screen"` lifts the shadows to deep violet.
 
 ```python
-grey = mountain.color.mean(axis=2, keepdims=True)
+grey = mountain.to_array().mean(axis=2, keepdims=True)
 grey = (grey - grey.min()) / np.ptp(grey)
 coral = np.array([[[1.0, 0.55, 0.45, 1.0]]])
 violet = np.array([[[0.12, 0.1, 0.35, 1.0]]])

@@ -38,7 +38,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
     Parameters
     ----------
     *stops : Stop
-        Color stops.
+        Color stops, or one 1-D :class:`~svgwriter.Color` of two or more colors, evenly spaced.
     x1, y1, x2, y2 : length, optional
         The gradient vector.
     gradient_units : {"objectBoundingBox", "userSpaceOnUse"}, optional
@@ -210,7 +210,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
         Parameters
         ----------
         *colors : Color or str
-            The stop colors.
+            The stop colors, or one 1-D :class:`~svgwriter.Color`.
         **kwargs
             Further attributes of the gradient.
 
@@ -233,7 +233,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
         Parameters
         ----------
         *colors : Color or str
-            The stop colors.
+            The stop colors, or one 1-D :class:`~svgwriter.Color`.
         **kwargs
             Further attributes of the gradient.
 

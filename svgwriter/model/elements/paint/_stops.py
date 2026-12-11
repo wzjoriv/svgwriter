@@ -11,7 +11,8 @@ from ...._internal._typing import Opacity, Self
 from ...pathdata.data import BBox
 
 if TYPE_CHECKING:
-    from ....types import ColorLike, StopSpec
+    from ....types import ArrayLike, ColorLike, StopSpec
+    from ...color import Color
     from ._servers import Stop
 
 __all__ = ["GradientStops"]
@@ -66,14 +67,54 @@ class GradientStops(_Host):
 
         return self.add(Stop(offset, color, opacity, **kwargs))
 
-    @classmethod
-    def from_colors(cls, colors: Sequence[ColorLike], **kwargs: Any) -> Self:
-        """Create a gradient with evenly spaced stops.
+    def at(self, t: ArrayLike) -> Color:
+        """The gradient's color at fractions along it, such as to use the gradient as a color map.
 
         Parameters
         ----------
-        colors : sequence of Color or str
-            One color per stop, the first at offset 0 and the last at 1.
+        t : float or array-like
+            Positions from 0 (first stop) to 1 (last stop); values outside are padded with the end
+            colors, as ``spreadMethod="pad"`` does.
+
+        Returns
+        -------
+        Color
+            One color shaped like `t` (``()`` for a number), in sRGB. Stop offsets are clamped and
+            ordered as SVG specifies, ``stop-opacity`` becomes alpha, and colors blend straight
+            (not premultiplied) in sRGB, or in linear light when ``color-interpolation`` is
+            ``linearRGB``.
+
+        Raises
+        ------
+        ValueError
+            If the gradient has no stops.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> import svgwriter as svg
+        >>> heat = svg.LinearGradient.from_colors(svg.Color(["black", "red", "yellow"]))
+        >>> heat.at(0.25).hex, heat.at([0.0, 1.0]).hex.tolist()
+        ('#800000', ['#000000', '#ffff00'])
+        >>> svg.Image(heat.at(np.random.default_rng(0).random((4, 6)))).pixels.shape
+        (4, 6)
+        """
+        from ._stop_colors import sample_stops
+
+        return sample_stops(list(self), t, self.get("color-interpolation"))  # type: ignore[arg-type]
+
+    @classmethod
+    def from_colors(cls, colors: Sequence[ColorLike] | Color, offsets: ArrayLike | None = None,
+                    **kwargs: Any) -> Self:
+        """Create a gradient with one stop per color.
+
+        Parameters
+        ----------
+        colors : sequence of Color or str, or Color
+            One color per stop, or a 1-D :class:`~svgwriter.Color` of two or more colors whose
+            alpha becomes ``stop-opacity``.
+        offsets : array-like, optional
+            One offset per color, from 0 to 1. Defaults to None: evenly spaced from 0 to 1.
         **kwargs
             Attributes of the gradient.
 
@@ -88,11 +129,21 @@ class GradientStops(_Host):
         >>> g = LinearGradient.from_colors(["red", "blue"])
         >>> [s.get("offset") for s in g]
         [0.0, 1.0]
+        >>> import svgwriter as svg
+        >>> g = LinearGradient.from_colors(svg.Color(["red", "blue"], alpha=[1, 0.5]), offsets=[0.2, 0.8])
+        >>> [(s.get("offset"), s.get("stop-opacity")) for s in g]
+        [(0.2, 1.0), (0.8, 0.5)]
         """
+        from ...color import Color
+        from ._stop_colors import evenly, stops_from_colors
+
+        if isinstance(colors, tuple) and len(colors) == 1 and isinstance(colors[0], Color) and colors[0].shape:
+            colors = colors[0]
+        if isinstance(colors, Color):
+            return cls(*stops_from_colors(colors, offsets), **kwargs)
         gradient = cls(**kwargs)
-        last = max(len(colors) - 1, 1)
-        for index, color in enumerate(colors):
-            gradient.add_stop(index / last, color)
+        for place, color in zip(evenly(colors, offsets), colors, strict=True):
+            gradient.add_stop(place, color)
         return gradient
 
     @classmethod

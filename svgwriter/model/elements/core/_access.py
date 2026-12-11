@@ -402,6 +402,9 @@ class AttributeAccess(_Host):
                 value = _standard_name(value)
         elif key in COLOR_ATTRIBUTES and not isinstance(value, AttributeAccess) and not hasattr(value, "svg_value"):
             value = as_color(value)
+        if isinstance(value, Color) and value.shape:
+            raise ValueError(f"{key} takes one color, not a color array of shape {value.shape}; "
+                             "index one color, or use svg.batch for one color per item")
         if isinstance(value, Color) and value.a < 1.0 and key in COLOR_ATTRIBUTES:
             if key not in COLOR_OPACITY:
                 raise ValueError(f"{key} has no opacity in SVG 1.1; use an opaque color")
