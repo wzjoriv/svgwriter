@@ -53,24 +53,21 @@ short.add(caption).place(20, 14, at="top_left")
 short
 
 # %% [markdown]
-# A block has the same points as any shape (lesson 1.3), so it lines up with others: a small round photo
-# (lesson 4.2) cropped to a circle, with a two-line caption centred 8 units under it.
+# A block has the same points as any shape (lesson 1.3), so it lines up with others: a small photo
+# (lesson 4.2) and a two-line caption stacked in a card with slightly rounded corners.
 
 # %%
-frame = svg.circle(40)
-photo = svg.Image.open("assets/fuji.jpg").fit(frame, mode="cover")
-badge = svg.group(svg.group(photo).clip(frame), svg.circle(40, fill="none", stroke="white", stroke_width=3))
-note = svg.TextBlock("Snow on the far peaks feeds the river.", width=110, max_lines=2, align="center",
+photo = svg.Image.open("assets/fuji.jpg").fit(svg.rect(width=96, height=64), mode="cover")
+note = svg.TextBlock("Snow on the far peaks feeds the river.", width=96, max_lines=3, align="center",
                      font_size=11, font_family=FONT, text_fill="#57534e")
-note.top_center = frame.bottom_center + (0, 8)
-badge += note
+badge = svg.VStack(photo, note, gap=6, padding=6, fill="white", stroke="#d6d3d1", radius=3)
 preview = svg.Document(160, 150)
 card = preview.rect(width=160, height=150, fill="white")
 preview.add(badge.clone()).center = card.center
 preview
 
 # %% [markdown]
-# The whole page: the headline, the round photo in the top right corner, the story in two columns under the
+# The whole page: the headline, the photo card in the top right corner, the story in two columns under the
 # headline and the quote under a rule. Each piece is placed from the one before it, so changing a size or the
 # margin moves the rest along.
 
