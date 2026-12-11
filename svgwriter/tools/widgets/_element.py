@@ -122,17 +122,39 @@ def _current(element: Element, name: str) -> Any:
     return element.get(name.replace("_", "-"))
 
 
-def _editor(element: Element) -> Callable[..., Any]:
+def _editor(element: Element, controls: dict[str, Control], views: list[Interactive]) -> Callable[..., Any]:
+    """Apply the values that changed since the last call, then show every control the element's current value.
+
+    Only changed values are applied, so one edit that moves others (a square's ``size`` sets its width and
+    height) is not undone by their stale values; the panel then shows what the element holds.
+    """
     parameters = set(_parameters(element))
+    applied = {name: _current(element, name) for name in controls}
 
     def edit(**values: Any) -> Element:
         for name, value in values.items():
+            if applied.get(name) == value:
+                continue
             if _settable(element, name):
                 setattr(element, name, value)
             elif name == TEXT_CONTROL and not parameters:
                 element.text_content = value
             else:
                 element.set(name.replace("_", "-"), value)
+        moved = {}
+        for name, item in controls.items():
+            current = _current(element, name)
+            if isinstance(current, float) and current.is_integer():
+                current = int(current)
+            try:
+                now = item.check(current)
+            except (TypeError, ValueError):
+                now = values.get(name)
+            applied[name] = now
+            if name in values and now != values[name]:
+                moved[name] = now
+        if moved and views:
+            views[0].adopt(moved)
         return element.clone()
 
     edit.__name__ = type(element).__name__
@@ -179,6 +201,8 @@ def explore_element(element: Element, *, backend: Backend | None = None, delay: 
             made = made.starting_at(value)
         chosen[name] = made
     shown, delay = default_backend(backend, delay)
-    view = Interactive(_editor(element), chosen, shown, delay, cache=False)
+    views: list[Interactive] = []
+    view = Interactive(_editor(element, chosen, views), chosen, shown, delay, cache=False)
+    views.append(view)
     view.show()
     return view

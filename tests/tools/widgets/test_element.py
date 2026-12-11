@@ -89,7 +89,66 @@ def test_property_controls_edit_through_the_property() -> None:
             self.width = self.height = value
 
     tile = Square(0, 0, 40)
-    view = tile.explore(backend=Recorder(), size=(10, 200))
+    panel = Recorder()
+    view = tile.explore(backend=panel, size=(10, 200))
     assert view.values["size"] == 40
-    view.update(size=90)
-    assert tile.width == tile.height == 90
+    view.update(size=75)
+    assert tile.width == tile.height == 75
+    assert view.values["width"] == view.values["height"] == 75 and panel.inputs["width"] == 75
+    assert "width=75" in view.code()
+    view.update(width=70)
+    assert tile.width == 70 and tile.height == 75 and view.values["size"] == 70 and panel.inputs["size"] == 70
+
+
+def _square_class():
+    class Square(svg.Rect):
+        def __init__(self, x=0, y=0, size=10, **attributes):
+            super().__init__(x, y, size, size, **attributes)
+
+        @property
+        def size(self):
+            return self.width
+
+        @size.setter
+        def size(self, value):
+            self.width = self.height = value
+
+    return Square
+
+
+def test_other_inputs_follow_an_edit_in_the_notebook_panel() -> None:
+    import pytest
+
+    pytest.importorskip("ipywidgets")
+    from svgwriter.tools.widgets._ipywidgets import NotebookBackend
+
+    panel = NotebookBackend()
+    tile = _square_class()(0, 0, 40)
+    tile.explore(backend=panel, size=(10, 200))
+    rows = {row.children[0].value: row.children[1] for row in panel._box.children[1].children[0].children}
+    rows["size"].children[0].value = 75
+    view_width = rows["width"].children[0]
+    import time
+
+    deadline = time.monotonic() + 2
+    while view_width.value != 75 and time.monotonic() < deadline:
+        time.sleep(0.02)
+    assert view_width.value == 75 and rows["height"].children[0].value == 75
+
+
+def test_other_inputs_follow_an_edit_in_the_browser_tab() -> None:
+    import json
+    import urllib.request
+
+    from svgwriter.tools.show import LiveTab
+
+    live = LiveTab(port=0, opener=lambda url: True, reconnect=0, at_exit=False)
+    tile = _square_class()(0, 0, 40)
+    tile.explore(backend=live.backend(), size=(10, 200))
+    url = live.server.url
+    request = urllib.request.Request(url + "values", json.dumps({"size": 75}).encode(),
+                                     {"Content-Type": "application/json"})
+    urllib.request.urlopen(request, timeout=5).read()
+    state = json.loads(urllib.request.urlopen(url + "state", timeout=5).read())
+    assert state["readouts"]["width"] == "75" and 'value="75"' in state["form"].split('data-name="width"')[1]
+    live.close()

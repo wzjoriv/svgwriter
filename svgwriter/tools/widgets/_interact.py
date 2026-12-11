@@ -200,6 +200,31 @@ class Interactive:
         self.redraw()
         return self
 
+    def adopt(self, values: Mapping[str, Any]) -> None:
+        """Take *values* a drawing changed by itself (an edit that moved other controls) and show them on the inputs.
+
+        Nothing is drawn again; the values are checked by their controls.
+
+        Parameters
+        ----------
+        values : mapping of str to object
+            New values by control name.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> panel = svg.widgets.Recorder()
+        >>> view = svg.explore(lambda w=10, h=10: svg.rect(0, 0, w, h), backend=panel)
+        >>> view.adopt({"h": 12})
+        >>> view.values, panel.inputs["h"]
+        ({'w': 10, 'h': 12}, 12)
+        """
+        checked = {name: self.controls[name].check(value) for name, value in values.items()}
+        self._values.update(checked)
+        sync = getattr(self._backend, "sync", None)
+        if sync is not None:
+            sync(checked)
+
     def redraw(self) -> None:
         """Draw the current values (from the cache when they were drawn before) and show the result.
 
