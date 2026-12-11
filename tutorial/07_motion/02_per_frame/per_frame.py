@@ -3,7 +3,7 @@
 You will build: a workshop of turning gears, a wobbling sign and a counter, written once in Python and saved
 as an SVG that plays in any browser.
 
-Run it from this folder with ``python behaviors.py``, or open ``behaviors.ipynb``.
+Run it from this folder with ``python per_frame.py``, or open ``per_frame.ipynb``.
 """
 
 import svgwriter as svg

@@ -7,7 +7,7 @@ anchor, so it never drifts. Attach one by name (``element.animate.wiggle()``) or
 Example
 -------
 >>> import svgwriter as svg
->>> from svgwriter.motion.video.behaviors import wiggle
+>>> from svgwriter.motion.video.per_frame import wiggle
 >>> class Alarm(svg.Scene):
 ...     width, height, duration = 40, 40, 1.0
 ...     def build(self, doc):
@@ -21,17 +21,13 @@ b'\\x89PNG'
 from __future__ import annotations
 
 import math
+from typing import TYPE_CHECKING
 
 from ..._internal._presets import ANIMATIONS
-from ...model.elements import Transformable
-from ._constants import (
-    BOB_HEIGHT,
-    BOB_PERIOD,
-    BREATHE_AMOUNT,
-    BREATHE_PERIOD,
-    WIGGLE_ANGLE,
-    WIGGLE_PERIOD,
-)
+from ._constants import BOB_HEIGHT, BOB_PERIOD, BREATHE_AMOUNT, BREATHE_PERIOD, WIGGLE_ANGLE, WIGGLE_PERIOD
+
+if TYPE_CHECKING:
+    from ...model.elements import Transformable
 
 __all__ = ["bob", "breathe", "wiggle"]
 
@@ -133,6 +129,14 @@ def breathe(element: Transformable, seconds: float, *, amount: float = BREATHE_A
     element.scale(1.0 + amount * _wave(seconds, period))
 
 
-for _function in (wiggle, bob, breathe):
-    _function.per_frame = True  # type: ignore[attr-defined]
-    ANIMATIONS.add_builtin(_function.__name__, _function)
+def _register() -> None:
+    for function in (wiggle, bob, breathe):
+        function.per_frame = True  # type: ignore[attr-defined]
+        ANIMATIONS.add_builtin(function.__name__, function)
+
+
+_register()
+
+
+def __dir__() -> list[str]:
+    return sorted(__all__)
