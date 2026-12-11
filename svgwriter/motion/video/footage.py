@@ -73,8 +73,8 @@ class Footage:
     >>> len(ramp), ramp.duration, ramp[2].shape
     (10, 2.0, (4, 6))
     >>> later = ramp.span(1.0, 2.0)
-    >>> len(later), later[0].rgba()[0, 0, 0] == ramp[5].rgba()[0, 0, 0]
-    (5, np.True_)
+    >>> len(later), bool(later[0].rgba()[0, 0, 0] == ramp[5].rgba()[0, 0, 0])
+    (5, True)
     >>> len(ramp[::2])
     5
     >>> clip = svg.Footage("talk.mp4")  # doctest: +SKIP

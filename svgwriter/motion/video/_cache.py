@@ -26,9 +26,11 @@ def cache_folder() -> Path:
 
     Examples
     --------
+    >>> from unittest import mock
     >>> from svgwriter.motion.video._cache import cache_folder
-    >>> cache_folder().name
-    'video'
+    >>> with mock.patch.dict("os.environ", {"SVGWRITER_VIDEO_CACHE": "renders"}):
+    ...     cache_folder().name
+    'renders'
     """
     override = os.environ.get(CACHE_ENV)
     return Path(override) if override else cache_dir() / CACHE_FOLDER
@@ -69,13 +71,12 @@ def cached(key: str, suffix: str, make: Callable[[Path], Path]) -> Path:
 
     Examples
     --------
-    >>> import os, tempfile
+    >>> import tempfile
+    >>> from unittest import mock
     >>> from svgwriter.motion.video._cache import cached
-    >>> with tempfile.TemporaryDirectory() as folder:
-    ...     os.environ["SVGWRITER_VIDEO_CACHE"] = folder
+    >>> with tempfile.TemporaryDirectory() as folder, mock.patch.dict("os.environ", {"SVGWRITER_VIDEO_CACHE": folder}):
     ...     first = cached("abc", ".txt", lambda path: path.write_text("hi") and path)
     ...     again = cached("abc", ".txt", lambda path: 1 / 0)
-    ...     del os.environ["SVGWRITER_VIDEO_CACHE"]
     ...     first == again
     True
     """
@@ -114,13 +115,11 @@ def clear_cache() -> int:
     Examples
     --------
     >>> import os, tempfile
+    >>> from unittest import mock
     >>> import svgwriter as svg
-    >>> with tempfile.TemporaryDirectory() as folder:
-    ...     os.environ["SVGWRITER_VIDEO_CACHE"] = folder
+    >>> with tempfile.TemporaryDirectory() as folder, mock.patch.dict("os.environ", {"SVGWRITER_VIDEO_CACHE": folder}):
     ...     _ = open(os.path.join(folder, "old.mp4"), "wb").write(b"")
-    ...     removed = svg.video.clear_cache()
-    ...     del os.environ["SVGWRITER_VIDEO_CACHE"]
-    >>> removed
+    ...     svg.video.clear_cache()
     1
     """
     removed = 0
