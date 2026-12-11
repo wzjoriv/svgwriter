@@ -529,7 +529,7 @@ BUILTIN_EVENTS: Final = {
 """The built-in entries of ``svg.registry.event``: each name and the SVG 1.1 event (SMIL ``begin`` token) it starts on."""
 NOTEBOOK_SCOPE_RE: Final = re.compile(r"\As[0-9a-f]{6}_")
 """The prefix notebook outputs give ids and role classes (``s1a2b3c_role-title``) so drawings on one page stay apart; "_" because SMIL event timing (``begin="id.click"``) breaks on ids with "-" in browsers."""
-NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}-filtered-\d+\Z")
+NOTEBOOK_FILTER_CLASS_RE: Final = re.compile(r"\As[0-9a-f]{6}_filtered-\d+\Z")
 """The class a notebook output moves an element's ``filter`` reference into."""
 ROLE_CLASS_RE: Final = re.compile(r"([\s\".]|^)(role-[\w-]+)")
 """A theme role class (``role-title``) in a ``class`` attribute or a CSS selector; group 2 is the class."""
