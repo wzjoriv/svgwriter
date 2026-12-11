@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="51.8519" viewBox="-2 -2 54 14" version="1.1">
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;max_width&quot;:30}" svgwriter:hash="6683f9d0d87c9605">
-    <rect x="0" y="0" width="50" height="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="188.8889" height="200" viewBox="-2 -2 68 72" version="1.1">
+  <g svgwriter:component="cascade" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;offset&quot;:{&quot;$tuple&quot;:[12,4]},&quot;seed&quot;:2275712654}" svgwriter:hash="ec7750ac5a28b989">
+    <rect x="0" y="0" width="40" height="60" rx="4" fill="tomato"/>
+    <rect x="0" y="0" width="40" height="60" rx="4" fill="gold" transform="translate(12 4)"/>
+    <rect x="0" y="0" width="40" height="60" rx="4" fill="teal" transform="translate(24 8)"/>
   </g>
 </svg>

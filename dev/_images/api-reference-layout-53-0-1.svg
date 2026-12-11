@@ -1,6 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="116" height="36" viewBox="-8 -8 116 36" version="1.1">
-  <g svgwriter:component="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;item&quot;:{&quot;pin&quot;:{&quot;$tuple&quot;:[&quot;center&quot;,&quot;top_right&quot;]}}}}]}" svgwriter:hash="71668934c4224f59">
-    <rect x="0" y="0" width="40" height="20"/>
-    <circle cx="0" cy="0" r="4" transform="translate(40)"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="46.4" height="22.4" viewBox="-3.2 -3.2 46.4 22.4" version="1.1">
+  <rect x="0" y="0" width="10" height="4" transform="translate(15 12)"/>
 </svg>

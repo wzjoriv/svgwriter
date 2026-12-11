@@ -35,14 +35,15 @@ looked up identically. The plural catalogues (`svg.filters`, `svg.effects`, `svg
 
 ## Components
 
-Every subclass of an element class defined outside svgwriter joins `svg.registry.component` when the class is
-defined (`Element.__init_subclass__`), under its module path or the `component="name"` of its class line; library
-classes join only with an explicit name. Such classes record their constructor arguments
-(`_internal/_component.py`). The SVG writer (`formats/io/_component.py`) turns each one into plain SVG plus
+Every subclass of an element class defined outside svgwriter is indexed by its import path when the class is
+defined (`Element.__init_subclass__`) and records its constructor arguments, so it saves and reopens as itself,
+unlisted; `@svg.component` also registers it in `svg.registry.component` (listed, browsable) under its module
+path or a short name, and gives it typed parameters, `draw()` and a redraw on set
+(`_internal/_component.py`, `_internal/_component_behavior.py`). The SVG writer (`formats/io/_component.py`) turns each one into plain SVG plus
 `svgwriter:component`, `bases`, `params` and `hash` attributes, after rebuilding the object from the arguments
-and comparing the canonical form of both drawings; the parser rebuilds each one from the registry (never by
+and comparing the canonical form of both drawings; the parser rebuilds each one from the registry or the class index (never by
 importing a module named in the file), checks the fingerprint and the rebuilt drawing, and otherwise keeps
-the plain elements. Layout item options travel with the children through `CHILD_STATES`; format natives
+the plain elements. Layout pins, grid spans and cascade turns travel with the children through `CHILD_STATES`; format natives
 attach to a class through `svg.registry.component.native`, ready for exporters that write native objects.
 
 ## Formats and converters

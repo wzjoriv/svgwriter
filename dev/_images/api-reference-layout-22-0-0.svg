@@ -1,26 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="190.3537" height="200" viewBox="-2.5 -2.5 37 38.875" version="1.1">
-  <style id="sa3373b-svgwriter-theme" type="text/css">.sa3373b-role-raised { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
-.sa3373b-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <filter id="sa3373b-filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sa3373b-feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
-      <feOffset id="sa3373b-feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
-      <feColorMatrix id="sa3373b-feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
-      <feFlood id="sa3373b-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sa3373b-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="sa3373b-feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="sa3373b-feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
-      <feOffset id="sa3373b-feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
-      <feFlood id="sa3373b-feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="sa3373b-role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="sa3373b-feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="feComposite2-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:8,&quot;shadow&quot;:&quot;raised&quot;}" svgwriter:hash="f3f4faef6fe353b4">
-    <rect x="0" y="0" width="32" height="33.875" class="sa3373b-role-raised" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px"/>
-    <text transform="translate(8 22.4844)">Hi</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="26.9231" viewBox="-2 -2 104 14" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:100}" svgwriter:hash="bb538f64fdfcc204">
+    <rect x="0" y="0" width="10" height="10"/>
+    <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+    <rect x="0" y="0" width="10" height="10" transform="translate(90)"/>
   </g>
 </svg>

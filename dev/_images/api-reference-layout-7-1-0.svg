@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="116.5534" height="200" viewBox="-2 -2 36.4523 62.5504" version="1.1">
+  <g svgwriter:component="cascade" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[3],&quot;state&quot;:{&quot;turn&quot;:-4.192565966529738}},{&quot;$child&quot;:[2],&quot;state&quot;:{&quot;turn&quot;:0.7076676047352297}},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;turn&quot;:-2.080717335230732}},{&quot;$child&quot;:[0],&quot;state&quot;:{&quot;turn&quot;:1.6627206175391116}}],&quot;offset&quot;:{&quot;$tuple&quot;:[0,-12]},&quot;reverse&quot;:true,&quot;rotate&quot;:{&quot;$tuple&quot;:[-8.0,8.0]},&quot;seed&quot;:3}" svgwriter:hash="78a21361d95f005b">
+    <rect x="0" y="0" width="30" height="20" fill="peru" stroke="saddlebrown" transform="translate(1.2262 0.9453) rotate(1.6627 15 10)"/>
+    <rect x="0" y="0" width="30" height="20" fill="peru" stroke="saddlebrown" transform="translate(1.2262 12.9453) rotate(-2.0807 15 10)"/>
+    <rect x="0" y="0" width="30" height="20" fill="peru" stroke="saddlebrown" transform="translate(1.2262 24.9453) rotate(0.7077 15 10)"/>
+    <rect x="0" y="0" width="30" height="20" fill="peru" stroke="saddlebrown" transform="translate(1.2262 36.9453) rotate(-4.1926 15 10)"/>
+  </g>
+</svg>

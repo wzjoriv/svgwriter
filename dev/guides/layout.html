@@ -349,8 +349,9 @@
 <h1>Layout<a class="headerlink" href="#layout" title="Link to this heading">¶</a></h1>
 <p>Stacks and grids place their children by size, so cards, panels, toolbars and keypads keep their spacing
 when the content or a parameter changes. <code class="docutils literal notranslate"><span class="pre">svg.VStack</span></code> lays children out top to bottom, <code class="docutils literal notranslate"><span class="pre">svg.HStack</span></code> left
-to right and <code class="docutils literal notranslate"><span class="pre">svg.Grid</span></code> in rows and columns. Each is a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>: it moves its children with transforms (and
-resizes the ones it stretches), so the output is plain SVG that every exporter keeps.</p>
+to right, <code class="docutils literal notranslate"><span class="pre">svg.Grid</span></code> in rows and columns, <code class="docutils literal notranslate"><span class="pre">svg.Box</span></code> on top of each other and <code class="docutils literal notranslate"><span class="pre">svg.Cascade</span></code> in a pile. Each
+is an <code class="docutils literal notranslate"><span class="pre">svg.Layout</span></code>, a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>: it moves its children with transforms (and resizes the ones it stretches), so
+the output is plain SVG that every exporter keeps.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span>
@@ -475,54 +476,11 @@ may be fractions of a cell, for layouts in key units: a <code class="docutils li
 </section>
 <section id="sizing-children">
 <h2>Sizing children<a class="headerlink" href="#sizing-children" title="Link to this heading">¶</a></h2>
-<p>Each child fits its content unless told otherwise. <code class="docutils literal notranslate"><span class="pre">svg.layout.item(child,</span> <span class="pre">...)</span></code> sets how layouts size and
-place one child and returns it, so it works inline. The options stay with the child, before or after it
-joins a layout; each call replaces the earlier options.</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Option</p></th>
-<th class="head"><p>Meaning</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grow</span></code></p></td>
-<td><p>share of a stack’s free space along its axis, shared with spacers by weight</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
-<td><p>the size the layout gives the child; <code class="docutils literal notranslate"><span class="pre">&quot;50%&quot;</span></code> is half the parent’s inner box</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_width</span></code>, <code class="docutils literal notranslate"><span class="pre">max_width</span></code>, <code class="docutils literal notranslate"><span class="pre">min_height</span></code>, <code class="docutils literal notranslate"><span class="pre">max_height</span></code></p></td>
-<td><p>limits when the child grows, stretches or starts outside them</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">align</span></code></p></td>
-<td><p>the child’s own alignment, in place of the parent’s (<code class="docutils literal notranslate"><span class="pre">justify</span></code> too, in a grid)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pin</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code></p></td>
-<td><p>float the child over its parent; see <a class="reference internal" href="#boxes-and-pins">Boxes and pins</a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-
-<span class="n">item</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">item</span>
-<span class="n">search</span> <span class="o">=</span> <span class="n">item</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">),</span> <span class="n">grow</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_width</span><span class="o">=</span><span class="mi">240</span><span class="p">)</span>
-<span class="n">bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Find"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">),</span> <span class="n">search</span><span class="p">,</span> <span class="n">item</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">),</span>
-                 <span class="n">width</span><span class="o">=</span><span class="mi">320</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">search</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>                      <span class="c1"># the field takes the free width, up to 240</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-4-0.svg" />
-</figure>
-<p>Growing stretches rects, images, text blocks and nested layouts; a shape that cannot stretch keeps its size
-and the space goes to its slot. A growing child capped by its <code class="docutils literal notranslate"><span class="pre">max_width</span></code> hands the rest to the other
-growing children and spacers.</p>
-<p>Layout groups take the same limits as arguments: <code class="docutils literal notranslate"><span class="pre">min_width</span></code>, <code class="docutils literal notranslate"><span class="pre">max_width</span></code>, <code class="docutils literal notranslate"><span class="pre">min_height</span></code> and <code class="docutils literal notranslate"><span class="pre">max_height</span></code>
-bound the outer size, whether it fits the content, is fixed, grows or is stretched by the parent.
-<code class="docutils literal notranslate"><span class="pre">aspect_ratio</span></code> (width divided by height) gives a frame its other side from one known side, or grows the
-short side of a frame that fits its content.</p>
+<p>Each child fits its content; the layout sizes itself around them. Layout groups take limits as arguments:
+<code class="docutils literal notranslate"><span class="pre">min_width</span></code>, <code class="docutils literal notranslate"><span class="pre">max_width</span></code>, <code class="docutils literal notranslate"><span class="pre">min_height</span></code> and <code class="docutils literal notranslate"><span class="pre">max_height</span></code> bound the outer size, whether it fits the content,
+is fixed or is stretched by the parent. <code class="docutils literal notranslate"><span class="pre">aspect_ratio</span></code> (width divided by height) gives a layout its other
+side from one known side, or grows the short side of a layout that fits its content. To give a child a
+size of its own, wrap it in a layout with that size; <code class="docutils literal notranslate"><span class="pre">svg.Spacer</span></code> takes a stack’s free space.</p>
 <p>A percentage (<code class="docutils literal notranslate"><span class="pre">width=&quot;50%&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">max_width=&quot;25%&quot;</span></code>) refers to the parent layout’s inner box: its size minus
 padding. While the parent fits its content there is nothing to refer to, and the percentage is ignored.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -534,7 +492,7 @@ padding. While the parent fits its content there is nothing to refer to, and the
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-4-0.svg" />
 </figure>
 </section>
 <section id="wrapped-text">
@@ -552,7 +510,7 @@ the text inherits them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-5-0.svg" />
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -579,22 +537,23 @@ the text inherits them.</p>
 </div>
 <p>In a <code class="docutils literal notranslate"><span class="pre">VStack</span></code> with a width the block wraps to that width; in a <code class="docutils literal notranslate"><span class="pre">VStack</span></code> sized by its content it wraps to
 the widest other child, so a caption never widens its card. In an <code class="docutils literal notranslate"><span class="pre">HStack</span></code> that is too narrow, text blocks
-narrow down to their longest word before the row overflows, and <code class="docutils literal notranslate"><span class="pre">item(block,</span> <span class="pre">grow=1)</span></code> lets a block take
-the free width. Newlines always break; a word longer than the width stays whole on its own line.</p>
+narrow down to their longest word before the row overflows; give a block a <code class="docutils literal notranslate"><span class="pre">width</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;50%&quot;</span></code> of the row,
+say) to set its share. Newlines always break; a word longer than the width stays whole on its own line.</p>
 </section>
 <section id="boxes-and-pins">
 <h2>Boxes and pins<a class="headerlink" href="#boxes-and-pins" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.Box</span></code> puts its children on top of each other, later ones painted over earlier ones, each aligned
 within the box by a point name: <code class="docutils literal notranslate"><span class="pre">&quot;top_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code> (the default),
 <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom_right&quot;</span></code>. The box is as large as its largest child.</p>
-<p>A pinned child floats over its parent instead of being laid out, so it does not change the parent’s size or
-take room from neighbours. <code class="docutils literal notranslate"><span class="pre">pin=&quot;top_right&quot;</span></code> puts the child’s top-right corner on the parent’s; a pair names
-the child’s point and the parent’s point, so <code class="docutils literal notranslate"><span class="pre">pin=(&quot;center&quot;,</span> <span class="pre">&quot;top_right&quot;)</span></code> centres a badge on the corner.
-<code class="docutils literal notranslate"><span class="pre">offset</span></code> shifts it. Pins work in every layout group.</p>
+<p><code class="docutils literal notranslate"><span class="pre">layout.pin(child,</span> <span class="pre">point)</span></code> floats a child over its layout instead of laying it out, so it does not change
+the layout’s size or take room from neighbours. <code class="docutils literal notranslate"><span class="pre">layout.pin(badge,</span> <span class="pre">&quot;top-right&quot;)</span></code> puts the child’s top-right
+corner on the layout’s; a pair names the child’s point and the layout’s point, so
+<code class="docutils literal notranslate"><span class="pre">layout.pin(badge,</span> <span class="pre">(&quot;center&quot;,</span> <span class="pre">&quot;top-right&quot;))</span></code> centres a badge on the corner. <code class="docutils literal notranslate"><span class="pre">offset=(dx,</span> <span class="pre">dy)</span></code> shifts it and
+<code class="docutils literal notranslate"><span class="pre">layout.unpin(child)</span></code> puts it back in the flow. Pins work in every layout, and they are saved with it.</p>
 <p><code class="docutils literal notranslate"><span class="pre">clip=True</span></code> on any layout group clips its content to its box, and the parent measures it by that box.</p>
 <p>A row of shelf price tags puts it together. Each tag is a <code class="docutils literal notranslate"><span class="pre">Box</span></code> around one column (so the box model draws
-the paper: <code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code> and a <code class="docutils literal notranslate"><span class="pre">shadow</span></code>), and the ribbon is placed on the finished
-tag’s top-left corner by its points, outside the layout. The hole and the name share a column 140 wide
+the paper: <code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code> and a <code class="docutils literal notranslate"><span class="pre">shadow</span></code>), and the ribbon is pinned on the tag’s
+top-left corner, so it floats over the paper without taking room. The hole and the name share a column 140 wide
 with a gap that clears the ribbon, and a <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code> wraps a long name to two lines inside it:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -622,13 +581,12 @@ with a gap that clears the ribbon, and a <code class="docutils literal notransla
         <span class="n">barcode</span><span class="p">(</span><span class="n">seed</span><span class="p">),</span>
         <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">176</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">paper</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                   <span class="n">radius</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shadow</span><span class="o">=</span><span class="s2">"raised"</span><span class="p">)</span>
     <span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">ribbon</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"800"</span><span class="p">,</span> <span class="n">letter_spacing</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">),</span>
                     <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="n">colour</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-    <span class="n">corner</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">top_left</span>
-    <span class="n">label</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">corner</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="mi">8</span><span class="p">,</span> <span class="n">corner</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="mi">8</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="s2">"top_left"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+    <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">176</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">paper</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                   <span class="n">radius</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shadow</span><span class="o">=</span><span class="s2">"raised"</span><span class="p">)</span>
+    <span class="n">card</span><span class="o">.</span><span class="n">pin</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">"top-left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">card</span>
 
 
 <span class="n">shelf</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span>
@@ -642,12 +600,109 @@ with a gap that clears the ribbon, and a <code class="docutils literal notransla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-6-0.svg" />
+</figure>
+</section>
+<section id="cascades">
+<h2>Cascades<a class="headerlink" href="#cascades" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Cascade</span></code> piles its children like a fanned deck of cards or a stack of parcels: each child’s centre sits
+<code class="docutils literal notranslate"><span class="pre">offset</span></code> further than the one before, later ones painted over earlier ones. <code class="docutils literal notranslate"><span class="pre">reverse=True</span></code> paints the first
+child on top. <code class="docutils literal notranslate"><span class="pre">rotate</span></code> turns every child by one angle, or each by its own angle picked in a <code class="docutils literal notranslate"><span class="pre">(min,</span> <span class="pre">max)</span></code>
+range; <code class="docutils literal notranslate"><span class="pre">seed</span></code> fixes those angles (without one the cascade picks a seed and keeps it, so the pile stays put
+and saves as it is).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">suits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#dc2626"</span><span class="p">,</span> <span class="s2">"#1c1917"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">,</span> <span class="s2">"#1c1917"</span><span class="p">]</span>
+<span class="n">cards</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">suit</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">suit</span> <span class="ow">in</span> <span class="n">suits</span><span class="p">]</span>
+<span class="n">hand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Cascade</span><span class="p">(</span><span class="o">*</span><span class="n">cards</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">rotate</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#166534"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">parcels</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Cascade</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span> <span class="o">-</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#d6a46b"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#7c4a1e"</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">26</span><span class="p">),</span> <span class="n">rotate</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"light"</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">hand</span><span class="p">,</span> <span class="n">parcels</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"end"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-layout-7-0.svg" />
+</figure>
+</section>
+<section id="callouts">
+<h2>Callouts<a class="headerlink" href="#callouts" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Callout</span></code> is a speech bubble: its content in a padded box whose outline runs out to a tail, drawn as
+one path. A string becomes a <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>, which wraps when the callout has a <code class="docutils literal notranslate"><span class="pre">width</span></code> or <code class="docutils literal notranslate"><span class="pre">max_width</span></code>; any
+other elements are layered like a <code class="docutils literal notranslate"><span class="pre">Box</span></code>. The bubble fits the content and is drawn again when the content,
+the padding or the tail changes. <code class="docutils literal notranslate"><span class="pre">tail</span></code> names the point of the box the tip starts from (<code class="docutils literal notranslate"><span class="pre">&quot;bottom-left&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code>…) and <code class="docutils literal notranslate"><span class="pre">tail_offset</span></code> moves the tip from there, right and down. For the bare outline at
+a fixed size, <code class="docutils literal notranslate"><span class="pre">svg.paths.callout()</span></code> draws the same shape.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">ask</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"Where does this go?"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"Into the layout: the bubble follows its text, however long it gets."</span><span class="p">,</span>
+                     <span class="n">width</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">tail</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">tail_offset</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#dbeafe"</span><span class="p">,</span> <span class="n">shadow</span><span class="o">=</span><span class="s2">"card"</span><span class="p">)</span>
+<span class="n">answer</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bubble</span><span class="o">.</span><span class="n">stroke</span> <span class="o">=</span> <span class="s2">"#1d4ed8"</span>     <span class="c1"># the bubble is a part: edits survive every redraw</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"light"</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">answer</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-8-0.svg" />
+</figure>
+<p><img alt="A cascade of notes and a speech bubble" src="../_images/callouts.png" /></p>
+<p><code class="docutils literal notranslate"><span class="pre">shape=</span></code> picks the outline: <code class="docutils literal notranslate"><span class="pre">&quot;speech&quot;</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">&quot;rect&quot;</span></code> (square corners), <code class="docutils literal notranslate"><span class="pre">&quot;round&quot;</span></code> (a pill),
+<code class="docutils literal notranslate"><span class="pre">&quot;thought&quot;</span></code> (a cloud and a trail of circles) and <code class="docutils literal notranslate"><span class="pre">&quot;shout&quot;</span></code> (a jagged burst). The bubble is always one path
+and the <code class="docutils literal notranslate"><span class="pre">bubble</span></code> part. <code class="docutils literal notranslate"><span class="pre">svg.paths.callout(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">tail=...,</span> <span class="pre">shape=...)</span></code> draws the same outline
+at a fixed size, from the same geometry.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kinds</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">(),</span> <span class="n">shape</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#44403c"</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">callout</span><span class="o">.</span><span class="n">list</span><span class="p">()]</span>
+</pre></div>
+</div>
+<p><img alt="The five callout shapes" src="../_images/callout_shapes.png" /></p>
+<p>An outline is a function <code class="docutils literal notranslate"><span class="pre">outline(box,</span> <span class="pre">tail,</span> <span class="pre">radius)</span></code> (or <code class="docutils literal notranslate"><span class="pre">outline(box,</span> <span class="pre">tail)</span></code>) that returns a path, an
+element with an outline, or path data for the padded content <code class="docutils literal notranslate"><span class="pre">box</span></code> (a <code class="docutils literal notranslate"><span class="pre">BBox</span></code>) and the tip’s <code class="docutils literal notranslate"><span class="pre">tail</span></code> point.
+Pass one as <code class="docutils literal notranslate"><span class="pre">shape=</span></code>, or register it, and the name works in both <code class="docutils literal notranslate"><span class="pre">svg.Callout</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.paths.callout</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">callout</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"tag"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">tail</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">callout</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">tail</span><span class="o">=</span><span class="n">tail</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"Sale"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="s2">"tag"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fde68a"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-10-0.svg" />
+</figure>
+<p>Packages add outlines through the <code class="docutils literal notranslate"><span class="pre">svgwriter.callout</span></code> entry-point group.</p>
+</section>
+<section id="your-own-layout">
+<h2>Your own layout<a class="headerlink" href="#your-own-layout" title="Link to this heading">¶</a></h2>
+<p>A layout of your own subclasses <code class="docutils literal notranslate"><span class="pre">svg.Layout</span></code> and defines <code class="docutils literal notranslate"><span class="pre">arrange(children,</span> <span class="pre">width,</span> <span class="pre">height)</span></code>: place the
+flowing children (pinned ones are left out) in the content box with <code class="docutils literal notranslate"><span class="pre">self.put(child,</span> <span class="pre">x,</span> <span class="pre">y)</span></code>, measure them
+with <code class="docutils literal notranslate"><span class="pre">self.box_of(child)</span></code>, and return the content’s width and height. <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> are the content
+box’s size when the layout’s own size fixes it, else None. The padding, the box, size limits and pins come
+with <code class="docutils literal notranslate"><span class="pre">svg.Layout</span></code>, and the layout saves and reopens as itself; <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> also lists it. A subclass
+without <code class="docutils literal notranslate"><span class="pre">arrange()</span></code> raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> naming the class when it is made.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Staircase</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layout</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">arrange</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">children</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">y</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">children</span><span class="p">:</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box_of</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+            <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span>
+        <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
+
+
+<span class="n">steps</span> <span class="o">=</span> <span class="n">Staircase</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">steps</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-11-0.svg" />
 </figure>
 </section>
 <section id="the-box-fill-stroke-radius-and-shadow">
 <h2>The box: fill, stroke, radius and shadow<a class="headerlink" href="#the-box-fill-stroke-radius-and-shadow" title="Link to this heading">¶</a></h2>
-<p>Every layout (<code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Box</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>) has one box model: <code class="docutils literal notranslate"><span class="pre">padding</span></code> inside the
+<p>Every layout (<code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Box</span></code>, <code class="docutils literal notranslate"><span class="pre">Cascade</span></code>, <code class="docutils literal notranslate"><span class="pre">Callout</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code> and your own) has one box model: <code class="docutils literal notranslate"><span class="pre">padding</span></code> inside the
 edges, and a rect behind the children sized to the layout, drawn from these parameters.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -689,7 +744,7 @@ edges, and a rect behind the children sized to the layout, drawn from these para
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-12-0.svg" />
 </figure>
 <p>A <code class="docutils literal notranslate"><span class="pre">Box</span></code> with one child is the plain box around it: the rect fits the child plus <code class="docutils literal notranslate"><span class="pre">padding</span></code> and fits
 again whenever the child changes. The shadow tokens are the theme’s <code class="docutils literal notranslate"><span class="pre">card</span></code>, <code class="docutils literal notranslate"><span class="pre">raised</span></code> and <code class="docutils literal notranslate"><span class="pre">overlay</span></code>
@@ -699,7 +754,8 @@ children themselves, and give a <code class="docutils literal notranslate"><span
 <p>The named parameters cover the common case; for anything else use <code class="docutils literal notranslate"><span class="pre">.box</span></code>, the rect itself. It is <code class="docutils literal notranslate"><span class="pre">None</span></code>
 until <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code> or <code class="docutils literal notranslate"><span class="pre">shadow</span></code> makes one, it is never a layout slot and is always drawn first, and
 it is a plain <code class="docutils literal notranslate"><span class="pre">Rect</span></code>: what you set on it stays, because arranging only sets its <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>,
-<code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">rx</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">rx</span></code>. It is also the layout’s one part, <code class="docutils literal notranslate"><span class="pre">layout.parts.box</span></code>, so those edits save and reopen
+with the layout.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Draft"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#a1a1aa"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
@@ -709,7 +765,7 @@ it is a plain <code class="docutils literal notranslate"><span class="pre">Rect<
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-13-0.svg" />
 </figure>
 <p>Other keywords of a layout (<code class="docutils literal notranslate"><span class="pre">id=</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>, <code class="docutils literal notranslate"><span class="pre">transform=</span></code>, …) go to its <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>, never to the box.</p>
 </section>
@@ -727,8 +783,8 @@ objects with <code class="docutils literal notranslate"><span class="pre">_repr_
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-10-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-layout-10-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-14-1.svg" />
 </figcaption>
 </figure>
 <p>A nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> is placed by its <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (SVG 1.1 gives it no transform) and measured by its
@@ -744,7 +800,7 @@ box, <code class="docutils literal notranslate"><span class="pre">mode=&quot;fil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" />
 </figure>
 </section>
 <section id="changes-re-lay-the-group-out">
@@ -763,7 +819,7 @@ a new child) all show on the next read.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" />
 </figure>
 <p>Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.</p>
@@ -780,7 +836,7 @@ A group’s own <code class="docutils literal notranslate"><span class="pre">bbo
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" />
 </figure>
 </section>
 <section id="shadows-glows-and-strokes-take-room">
@@ -800,9 +856,9 @@ by the bare geometry instead, letting effects overlap neighbours.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-14-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-14-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-18-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-layout-14-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-14-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-18-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-18-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -841,7 +897,7 @@ the padding instead of pushing it out. Use it on the key itself to keep the glow
 </section>
 <section id="layout-order-and-drawing-order">
 <h2>Layout order and drawing order<a class="headerlink" href="#layout-order-and-drawing-order" title="Link to this heading">¶</a></h2>
-<p>A frame keeps the layout order of its children (its <code class="docutils literal notranslate"><span class="pre">slots</span></code>) apart from their drawing order.
+<p>A layout keeps the layout order of its children (its <code class="docutils literal notranslate"><span class="pre">slots</span></code>) apart from their drawing order.
 <code class="docutils literal notranslate"><span class="pre">to_front()</span></code>, <code class="docutils literal notranslate"><span class="pre">to_back()</span></code>, <code class="docutils literal notranslate"><span class="pre">bring_forward()</span></code>, <code class="docutils literal notranslate"><span class="pre">send_backward()</span></code>, <code class="docutils literal notranslate"><span class="pre">swap()</span></code> and <code class="docutils literal notranslate"><span class="pre">sort()</span></code> change only which
 child paints over which; nothing moves. <code class="docutils literal notranslate"><span class="pre">move(child,</span> <span class="pre">index)</span></code> changes the place in the layout and leaves
 the drawing order alone. It works for stacks and grids.</p>
@@ -855,9 +911,9 @@ the drawing order alone. It works for stacks and grids.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-16-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-20-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-20-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-layout-16-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-16-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-20-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-20-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -882,7 +938,7 @@ and path tools.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" />
 </figure>
 </section>
 <section id="output-and-export">
@@ -890,7 +946,7 @@ and path tools.</p>
 <p>A layout writes <code class="docutils literal notranslate"><span class="pre">&lt;g</span> <span class="pre">transform=&quot;...&quot;&gt;</span></code> groups and sized rects: no CSS layout and no <code class="docutils literal notranslate"><span class="pre">foreignObject</span></code>. Read
 back with <code class="docutils literal notranslate"><span class="pre">svg.parse</span></code> or <code class="docutils literal notranslate"><span class="pre">Document.open</span></code>, the groups are plain groups. PDF, PowerPoint, PNG and every
 other format draw the same positions as the SVG.</p>
-<p><code class="docutils literal notranslate"><span class="pre">group.arrange()</span></code> places the children at once, for code that reads a child’s <code class="docutils literal notranslate"><span class="pre">matrix</span></code> directly. A clone of a
+<p><code class="docutils literal notranslate"><span class="pre">layout.settle()</span></code> places the children at once, for code that reads a child’s <code class="docutils literal notranslate"><span class="pre">matrix</span></code> directly. A clone of a
 layout is a live layout too: changing its gap re-lays out the copy only.</p>
 </section>
 </section>
@@ -956,6 +1012,9 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
 <li><a class="reference internal" href="#sizing-children">Sizing children</a></li>
 <li><a class="reference internal" href="#wrapped-text">Wrapped text</a></li>
 <li><a class="reference internal" href="#boxes-and-pins">Boxes and pins</a></li>
+<li><a class="reference internal" href="#cascades">Cascades</a></li>
+<li><a class="reference internal" href="#callouts">Callouts</a></li>
+<li><a class="reference internal" href="#your-own-layout">Your own layout</a></li>
 <li><a class="reference internal" href="#the-box-fill-stroke-radius-and-shadow">The box: fill, stroke, radius and shadow</a></li>
 <li><a class="reference internal" href="#figures-graphs-pictures-and-documents">Figures, graphs, pictures and documents</a></li>
 <li><a class="reference internal" href="#changes-re-lay-the-group-out">Changes re-lay the group out</a></li>

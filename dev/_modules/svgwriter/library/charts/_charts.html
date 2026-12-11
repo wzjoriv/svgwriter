@@ -346,6 +346,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Polygon</span><span class="p">,</span> <span class="n">Rect</span>
@@ -397,7 +398,8 @@
 
 <div class="viewcode-block" id="Bar">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Bar">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Bar</span><span class="p">(</span><span class="n">Chart</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.bar"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.bar"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Bar</span><span class="p">(</span><span class="n">Chart</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A bar chart: vertical or horizontal bars, grouped or stacked, on a zero baseline.</span>
 
 <span class="sd">    Parameters</span>
@@ -594,7 +596,8 @@
 
 <div class="viewcode-block" id="Line">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Line">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Line</span><span class="p">(</span><span class="n">Chart</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.line"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.line"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Line</span><span class="p">(</span><span class="n">Chart</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A line chart: one line per series over categories or numbers, with optional point markers.</span>
 
 <span class="sd">    Parameters</span>
@@ -758,7 +761,8 @@
 
 <div class="viewcode-block" id="Area">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Area">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Area</span><span class="p">(</span><span class="n">Line</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.area"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.area"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Area</span><span class="p">(</span><span class="n">Line</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""An area chart: lines with the space under them filled, overlapping or stacked.</span>
 
 <span class="sd">    Parameters</span>
@@ -799,7 +803,8 @@
 
 <div class="viewcode-block" id="Scatter">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Scatter">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Scatter</span><span class="p">(</span><span class="n">Chart</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.scatter"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.scatter"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Scatter</span><span class="p">(</span><span class="n">Chart</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A scatter chart of points, optionally sized and coloured by values; many points are one numpy batch.</span>
 
 <span class="sd">    Parameters</span>
@@ -832,7 +837,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; rng = np.random.default_rng(1)</span>
 <span class="sd">    &gt;&gt;&gt; chart = svg.charts.Scatter(rng.normal(size=500), rng.normal(size=500), color=rng.random(500))</span>
-<span class="sd">    &gt;&gt;&gt; len(chart[-1])        # one batch of dots</span>
+<span class="sd">    &gt;&gt;&gt; len(chart.parts.series[0])   # one batch of dots</span>
 <span class="sd">    500</span>
 <span class="sd">    """</span>
 
@@ -928,7 +933,8 @@
 
 <div class="viewcode-block" id="Histogram">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Histogram">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Histogram</span><span class="p">(</span><span class="n">Chart</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.histogram"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.histogram"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Histogram</span><span class="p">(</span><span class="n">Chart</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A histogram: counts of values in equal bins, as touching bars on a numeric axis.</span>
 
 <span class="sd">    Parameters</span>
@@ -1073,7 +1079,8 @@
 
 <div class="viewcode-block" id="Pie">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Pie">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Pie</span><span class="p">(</span><span class="n">Chart</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.pie"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.pie"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Pie</span><span class="p">(</span><span class="n">Chart</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A pie chart of one series: slices clockwise from the top, named around the outside.</span>
 
 <span class="sd">    Parameters</span>
@@ -1108,6 +1115,8 @@
 <span class="sd">    &gt;&gt;&gt; [t.text_content for t in chart.find_all("text")]</span>
 <span class="sd">    ['Rent', 'Food', 'Travel', '62%', '23%', '15%']</span>
 <span class="sd">    """</span>
+
+    <span class="n">plotted</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="n">data</span><span class="p">:</span> <span class="n">Any</span>
     <span class="n">labels</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1212,7 +1221,8 @@
 
 <div class="viewcode-block" id="Donut">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Donut">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Donut</span><span class="p">(</span><span class="n">Pie</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.donut"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.donut"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Donut</span><span class="p">(</span><span class="n">Pie</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A pie chart with a hole, and room for a caption in the middle.</span>
 
 <span class="sd">    Parameters</span>

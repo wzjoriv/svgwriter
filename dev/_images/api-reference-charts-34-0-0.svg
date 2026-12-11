@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="238.0626" height="185.1689" viewBox="57.6096 14.5811 238.0626 185.1689" version="1.1">
+  <style id="sf36bdd-svgwriter-theme" type="text/css">.sf36bdd-role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sf36bdd-role-chart-inside { fill:#ffffff;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:700 }
+.sf36bdd-role-chart-series-1 { fill:#0f766e;stroke:none }
+.sf36bdd-role-chart-series-2 { fill:#4f46e5;stroke:none }
+.sf36bdd-role-chart-series-3 { fill:#fbbf24;stroke:none }
+.sf36bdd-role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
+  <g svgwriter:component="charts.pie" svgwriter:params="{&quot;data&quot;:{&quot;Rent&quot;:1200,&quot;Food&quot;:450,&quot;Travel&quot;:300},&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;hole&quot;:0.0,&quot;highlight&quot;:null,&quot;values&quot;:true,&quot;names&quot;:true,&quot;start&quot;:0.0,&quot;format&quot;:null,&quot;caption&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="591893f380b3b625">
+    <g>
+      <path d="M180 23 A87 87 0 1 1 122.31 175.12 L180 110 Z" fill="#0f766e" stroke="#ffffff" class="sf36bdd-role-chart-series-1 sf36bdd-role-chart-edge" stroke-width="1.5px"/>
+      <path d="M122.31 175.12 A87 87 0 0 1 108.4 60.58 L180 110 Z" fill="#4f46e5" stroke="#ffffff" class="sf36bdd-role-chart-series-2 sf36bdd-role-chart-edge" stroke-width="1.5px"/>
+      <path d="M108.4 60.58 A87 87 0 0 1 180 23 L180 110 Z" fill="#fbbf24" stroke="#ffffff" class="sf36bdd-role-chart-series-3 sf36bdd-role-chart-edge" stroke-width="1.5px"/>
+      <text x="270.6966" y="146.8814" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf36bdd-role-chart-tick">Rent</text>
+      <text x="83.7072" y="125.078" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf36bdd-role-chart-tick">Food</text>
+      <text x="134.9219" y="24.5518" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sf36bdd-role-chart-tick">Travel</text>
+      <text x="230.4348" y="132.9774" text-anchor="middle" fill="#ffffff" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="700" class="sf36bdd-role-chart-inside">62%</text>
+      <text x="126.4533" y="120.3517" text-anchor="middle" fill="#ffffff" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="700" class="sf36bdd-role-chart-inside">23%</text>
+      <text x="154.9328" y="66.0885" text-anchor="middle" fill="#ffffff" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="700" class="sf36bdd-role-chart-inside">15%</text>
+    </g>
+  </g>
+</svg>

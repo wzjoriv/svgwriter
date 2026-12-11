@@ -345,16 +345,17 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pathbuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathBuilder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Polygon</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">shape</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._callouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Outline</span><span class="p">,</span> <span class="n">outline_data</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">CALLOUT_RADIUS</span><span class="p">,</span>
-    <span class="n">CALLOUT_TAIL_RATIO</span><span class="p">,</span>
+    <span class="n">CALLOUT_SHAPE</span><span class="p">,</span>
     <span class="n">CROSS_THICKNESS_RATIO</span><span class="p">,</span>
     <span class="n">HEART_CURVES</span><span class="p">,</span>
     <span class="n">HEART_MIDLINE</span><span class="p">,</span>
     <span class="n">HEART_NOTCH</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._rounded</span><span class="w"> </span><span class="kn">import</span> <span class="n">rounded_outline</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">PointLike</span>
@@ -438,6 +439,7 @@
     <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">tail</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">shape</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Outline</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
@@ -449,6 +451,7 @@
     <span class="n">height</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">tail</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">shape</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Outline</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="n">corner_radius</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
@@ -462,6 +465,7 @@
     <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">tail</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">shape</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Outline</span> <span class="o">=</span> <span class="n">CALLOUT_SHAPE</span><span class="p">,</span>
     <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CALLOUT_RADIUS</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
@@ -475,8 +479,14 @@
 <span class="sd">        Size of the bubble body.</span>
 <span class="sd">    tail : (float, float)</span>
 <span class="sd">        The point the tail touches. The tail leaves the side nearest to it.</span>
+<span class="sd">    shape : str or callable, optional</span>
+<span class="sd">        The outline: ``"speech"`` (a rounded box and a pointed tail), ``"rect"`` (square corners),</span>
+<span class="sd">        ``"round"`` (a pill), ``"thought"`` (a cloud and a trail of circles, one compound path),</span>
+<span class="sd">        ``"shout"`` (a jagged burst), another name in ``svg.registry.callout``, or a function</span>
+<span class="sd">        ``outline(box, tail, radius)`` returning a path, an element with an outline or path data.</span>
+<span class="sd">        Defaults to ``"speech"``.</span>
 <span class="sd">    corner_radius : float, optional</span>
-<span class="sd">        Radius of the body's corners. Defaults to 8.0.</span>
+<span class="sd">        Radius of the body's corners, for the outlines that round them. Defaults to 8.0.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.</span>
 
@@ -500,29 +510,10 @@
 <span class="sd">    &gt;&gt;&gt; bubble = callout(0, 0, 100, 40, tail=(20, 70))</span>
 <span class="sd">    &gt;&gt;&gt; bubble.bbox.height</span>
 <span class="sd">    70.0</span>
+<span class="sd">    &gt;&gt;&gt; str(callout(0, 0, 100, 40, tail=(20, 70), shape="thought").d).count("Z")</span>
+<span class="sd">    4</span>
 <span class="sd">    """</span>
-    <span class="n">tx</span><span class="p">,</span> <span class="n">ty</span> <span class="o">=</span> <span class="n">tail</span>
-    <span class="n">radius</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">corner_radius</span><span class="p">,</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">reach</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"top"</span><span class="p">:</span> <span class="n">y</span> <span class="o">-</span> <span class="n">ty</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">:</span> <span class="n">ty</span> <span class="o">-</span> <span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="n">height</span><span class="p">),</span> <span class="s2">"left"</span><span class="p">:</span> <span class="n">x</span> <span class="o">-</span> <span class="n">tx</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">:</span> <span class="n">tx</span> <span class="o">-</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">width</span><span class="p">)}</span>
-    <span class="n">side</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">reach</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">name</span><span class="p">:</span> <span class="n">reach</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
-    <span class="n">base</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span> <span class="o">*</span> <span class="n">CALLOUT_TAIL_RATIO</span>
-    <span class="n">corners</span> <span class="o">=</span> <span class="p">[(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">width</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">width</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">height</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">height</span><span class="p">)]</span>
-    <span class="k">if</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">):</span>
-        <span class="n">span</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">radius</span><span class="p">)</span>
-        <span class="n">mid</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">+</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">x</span> <span class="o">+</span> <span class="n">width</span> <span class="o">-</span> <span class="n">radius</span> <span class="o">-</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="n">edge</span> <span class="o">=</span> <span class="n">y</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"top"</span> <span class="k">else</span> <span class="n">y</span> <span class="o">+</span> <span class="n">height</span>
-        <span class="n">wings</span> <span class="o">=</span> <span class="p">[(</span><span class="n">mid</span> <span class="o">-</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">edge</span><span class="p">),</span> <span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">ty</span><span class="p">),</span> <span class="p">(</span><span class="n">mid</span> <span class="o">+</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">edge</span><span class="p">)]</span>
-        <span class="n">wings</span> <span class="o">=</span> <span class="n">wings</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"top"</span> <span class="k">else</span> <span class="n">wings</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">span</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">height</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">radius</span><span class="p">)</span>
-        <span class="n">mid</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">ty</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">+</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">y</span> <span class="o">+</span> <span class="n">height</span> <span class="o">-</span> <span class="n">radius</span> <span class="o">-</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="n">edge</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">width</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"right"</span> <span class="k">else</span> <span class="n">x</span>
-        <span class="n">wings</span> <span class="o">=</span> <span class="p">[(</span><span class="n">edge</span><span class="p">,</span> <span class="n">mid</span> <span class="o">-</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">ty</span><span class="p">),</span> <span class="p">(</span><span class="n">edge</span><span class="p">,</span> <span class="n">mid</span> <span class="o">+</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)]</span>
-        <span class="n">wings</span> <span class="o">=</span> <span class="n">wings</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"right"</span> <span class="k">else</span> <span class="n">wings</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">slot</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"top"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}[</span><span class="n">side</span><span class="p">]</span>
-    <span class="n">points</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">corners</span><span class="p">[:</span><span class="n">slot</span><span class="p">],</span> <span class="o">*</span><span class="n">wings</span><span class="p">,</span> <span class="o">*</span><span class="n">corners</span><span class="p">[</span><span class="n">slot</span><span class="p">:]]</span>
-    <span class="n">radii</span> <span class="o">=</span> <span class="p">[</span><span class="n">radius</span><span class="p">]</span> <span class="o">*</span> <span class="n">slot</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">wings</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="n">radius</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">corners</span><span class="p">)</span> <span class="o">-</span> <span class="n">slot</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">rounded_outline</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">radii</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">outline_data</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">BBox</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="p">(</span><span class="n">tail</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">tail</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">corner_radius</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
 

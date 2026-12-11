@@ -338,497 +338,44 @@
 <span></span><span class="sd">"""</span>
 <span class="sd">Components: element subclasses saved with their parameters and rebuilt when a file is opened.</span>
 
-<span class="sd">This module holds the registry (``svg.registry.component``), the class declaration run by</span>
-<span class="sd">``Element.__init_subclass__`` and the constructor recording. Writing and reading the data is in</span>
-<span class="sd">``svgwriter.formats.io``.</span>
+<span class="sd">Two levels: every element subclass defined outside svgwriter is saved under its import path and reopens as</span>
+<span class="sd">itself while its module is loaded, unlisted; ``@svg.component`` classes and functions also join the registry</span>
+<span class="sd">(``svg.registry.component``), which lists and browses them. This module holds the decorator, the class index</span>
+<span class="sd">filled by ``Element.__init_subclass__`` and plain copies; the shared fields are in ``_component_state`` and the</span>
+<span class="sd">registry in ``_component_registry``. Writing and reading the data is in ``svgwriter.formats.io``.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">builtins</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
-
-<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CALL"</span><span class="p">,</span> <span class="s2">"CHILD_STATES"</span><span class="p">,</span> <span class="s2">"COMPONENTS"</span><span class="p">,</span> <span class="s2">"MADE_BY"</span><span class="p">,</span> <span class="s2">"ComponentRegistry"</span><span class="p">,</span> <span class="s2">"Example"</span><span class="p">,</span> <span class="s2">"FunctionComponent"</span><span class="p">,</span> <span class="s2">"component"</span><span class="p">,</span>
-           <span class="s2">"component_class"</span><span class="p">,</span> <span class="s2">"declare"</span><span class="p">,</span> <span class="s2">"keeps_constructor"</span><span class="p">,</span> <span class="s2">"maker_of"</span><span class="p">,</span> <span class="s2">"record_calls"</span><span class="p">,</span> <span class="s2">"to_plain"</span><span class="p">]</span>
-
-<span class="n">R</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"R"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Element"</span><span class="p">)</span>
-<span class="n">C</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="nb">type</span><span class="p">)</span>
-
-<span class="n">CALL</span> <span class="o">=</span> <span class="s2">"_component_call"</span>
-<span class="sd">"""The instance field holding the constructor call (positional and keyword arguments) of a component."""</span>
-<span class="n">MADE_BY</span> <span class="o">=</span> <span class="s2">"_component_made_by"</span>
-<span class="sd">"""The instance field of an element a function component returned: the component and its call."""</span>
-<span class="n">_NAME</span> <span class="o">=</span> <span class="s2">"_component_name"</span>
-<span class="n">_CATEGORY</span> <span class="o">=</span> <span class="s2">"_component_category"</span>
-<span class="n">_EXAMPLE</span> <span class="o">=</span> <span class="s2">"_component_example"</span>
-<span class="n">_OFF</span> <span class="o">=</span> <span class="s2">"_component_off"</span>
-<span class="n">_RECORDS</span> <span class="o">=</span> <span class="s2">"_component_records"</span>
-<span class="n">_BUILTIN_MODULES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"svgwriter.library.paths"</span><span class="p">,</span> <span class="s2">"svgwriter.library.charts"</span><span class="p">,</span> <span class="s2">"svgwriter.model.layout"</span><span class="p">,</span> <span class="s2">"svgwriter.formats.export._office._pptx_text"</span><span class="p">)</span>
-<span class="n">CHILD_STATES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">],</span> <span class="n">Any</span><span class="p">],</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="sd">"""Python-side state of an element that a component's parameters carry with it, by name: a reader returning</span>
-<span class="sd">the state (or None when there is none) and a writer applying it. Layout item options register here."""</span>
-<span class="n">_CLASSES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">,</span> <span class="nb">type</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="sd">"""Each element class's component class (itself, a component ancestor, or None), filled on demand."""</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_internal</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span> <span class="o">==</span> <span class="s2">"svgwriter"</span> <span class="ow">or</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"svgwriter."</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_load_builtins</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">_BUILTIN_MODULES</span><span class="p">:</span>
-        <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module</span><span class="p">)</span>
-
-
-<div class="viewcode-block" id="FunctionComponent">
-<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.registry.FunctionComponent">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">FunctionComponent</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">R</span><span class="p">],</span> <span class="n">Drawable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A function registered as a component: calling it returns its element and records the call.</span>
-
-<span class="sd">    Made by :func:`component` on a function. Saving the element writes the call's arguments; opening the</span>
-<span class="sd">    file calls the function again with them.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    function : callable</span>
-<span class="sd">        The function; it returns an element.</span>
-<span class="sd">    name : str</span>
-<span class="sd">        The name saved in files.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.component("doc.dot")</span>
-<span class="sd">    ... def dot(r: float = 4) -&gt; svg.Circle:</span>
-<span class="sd">    ...     return svg.circle(0, 0, r)</span>
-<span class="sd">    &gt;&gt;&gt; dot(6).r, dot.name</span>
-<span class="sd">    (6.0, 'doc.dot')</span>
-<span class="sd">    &gt;&gt;&gt; _ = svg.registry.component.unregister("doc.dot")</span>
-<span class="sd">    """</span>
-
-    <span class="vm">__name__</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="vm">__qualname__</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">__wrapped__</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">R</span><span class="p">]</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">R</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">functools</span><span class="o">.</span><span class="n">update_wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">function</span> <span class="o">=</span> <span class="n">function</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">category</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">example</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">R</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-
-        <span class="n">made</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="n">Element</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"component </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> returned </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">made</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, not an element"</span><span class="p">)</span>
-        <span class="n">made</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">MADE_BY</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">made</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Its swatch: the name over its example (``doc.add(badge)``, notebook display)."""</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry_picture</span>
-
-        <span class="k">return</span> <span class="n">registry_picture</span><span class="p">(</span><span class="n">COMPONENTS</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">],</span> <span class="n">title</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;component </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__module__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__qualname__</span><span class="si">}</span><span class="s2">&gt;"</span></div>
-
-
-
-<span class="n">Maker</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"type | FunctionComponent[..., Any]"</span>
-<span class="sd">"""What a component name stands for: an element class or a function component."""</span>
-<span class="n">Example</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Callable[[], Any] | Mapping[str, Any] | Sequence[Any] | None"</span>
-<span class="sd">"""A component's example for the swatch sheet: a function returning it, or keyword or positional arguments."""</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_qualified</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="vm">__module__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="vm">__qualname__</span><span class="si">}</span><span class="s2">"</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_top</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-
-
-<div class="viewcode-block" id="ComponentRegistry">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ComponentRegistry</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Maker</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">"""The registry of component classes (``svg.registry.component``), by the name saved in files.</span>
-
-<span class="sd">    Every subclass of an SVG element class joins it when the class is defined, under its module path</span>
-<span class="sd">    (``"mypkg.widgets.Badge"``) or the name it sets with ``component="badge"`` on the class line or</span>
-<span class="sd">    ``@svg.component("badge")``; ``component=False`` keeps a class out. Functions join with</span>
-<span class="sd">    ``@svg.component``. Packages add an entry point in the ``svgwriter.component`` group; every name an</span>
-<span class="sd">    entry point brings in starts with the package's import name and a dot (``"avatar.face"``), so two</span>
-<span class="sd">    packages never clash. Opening a file only ever looks names up here: it never imports a module named in</span>
-<span class="sd">    the file.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; "star" in svg.registry.component.list(), svg.registry.component.get("vstack") is svg.VStack</span>
-<span class="sd">    (True, True)</span>
-<span class="sd">    """</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"component"</span><span class="p">,</span> <span class="n">_load_builtins</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">natives</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">type</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
-
-<div class="viewcode-block" id="ComponentRegistry.name_of">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.name_of">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">name_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The name *item* is saved under: the one it was registered with, else its module path."""</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
-            <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s2">"__qualname__"</span><span class="p">):</span>
-                <span class="k">return</span> <span class="n">_qualified</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a component is an element class or a function, got </span><span class="si">{</span><span class="n">item</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">own</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_NAME</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">own</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">own</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">_qualified</span><span class="p">(</span><span class="n">item</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="ComponentRegistry.prepare">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.prepare">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Maker</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Maker</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Check *item*: an element class records its constructor calls, a function is wrapped to record its calls."""</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">):</span>
-            <span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
-            <span class="k">return</span> <span class="n">item</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a component is an element class or a function, got </span><span class="si">{</span><span class="n">item</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">FunctionComponent</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Element</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a component is a subclass of an SVG element class, got </span><span class="si">{</span><span class="n">item</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_NAME</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="nb">type</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">_NAME</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">_OFF</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
-            <span class="nb">type</span><span class="o">.</span><span class="fm">__delattr__</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">_OFF</span><span class="p">)</span>
-        <span class="n">record_calls</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-        <span class="n">_CLASSES</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">item</span></div>
-
-
-<div class="viewcode-block" id="ComponentRegistry.unregister">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.unregister">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">unregister</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Maker</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Remove the class saved as *name*; files naming it then open as its nearest component ancestor.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        name : str</span>
-<span class="sd">            The saved name.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        type</span>
-<span class="sd">            The removed class.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Tag(svg.Group, component="doc-tag"):</span>
-<span class="sd">        ...     pass</span>
-<span class="sd">        &gt;&gt;&gt; svg.registry.component.unregister("doc-tag") is Tag</span>
-<span class="sd">        True</span>
-<span class="sd">        """</span>
-        <span class="n">item</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="n">item</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_NAME</span><span class="p">)</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
-            <span class="nb">type</span><span class="o">.</span><span class="fm">__delattr__</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">_NAME</span><span class="p">)</span>
-        <span class="n">_CLASSES</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">item</span></div>
-
-
-<div class="viewcode-block" id="ComponentRegistry.claim">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.claim">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">claim</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Maker</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Maker</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Register *item* as it is defined; defining the same class or function again (a re-run cell) replaces it."""</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
-            <span class="nb">type</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">_NAME</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">_internal</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_load_builtins</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>  <span class="c1"># a library class, sealed as built in with its package</span>
-                <span class="k">return</span> <span class="n">item</span>
-        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">same</span> <span class="o">=</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">_qualified</span><span class="p">(</span><span class="n">current</span><span class="p">)</span> <span class="o">==</span> <span class="n">_qualified</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">same</span><span class="p">)</span></div>
-
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_plugins</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Load the entry points, keeping only names that start with their package's import name and a dot."""</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plugins_loaded</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">False</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_plugins_loaded</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">entry_points</span>
-
-        <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">entry_points</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">group</span><span class="p">):</span>
-            <span class="n">prefix</span> <span class="o">=</span> <span class="n">_top</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">+</span> <span class="s2">"."</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">point</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">):</span>
-                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"component plugin </span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> (</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">) was skipped: package components are "</span>
-                              <span class="sa">f</span><span class="s2">"named </span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">&lt;name&gt;, so name the entry point </span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">point</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-                              <span class="ne">RuntimeWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-                <span class="k">continue</span>
-            <span class="n">before</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">loaded</span> <span class="o">=</span> <span class="n">point</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">point</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">user</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">-</span> <span class="n">before</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">loaded</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">point</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-                <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"component plugin </span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> (</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">) failed to load: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-                              <span class="ne">RuntimeWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-                <span class="k">continue</span>
-            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">)</span> <span class="o">-</span> <span class="n">before</span><span class="p">:</span>
-                <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">):</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-                    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"component </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> from </span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> was skipped: package components are named "</span>
-                                  <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">&lt;name&gt;"</span><span class="p">,</span> <span class="ne">RuntimeWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">True</span>
-
-<div class="viewcode-block" id="ComponentRegistry.category_of">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.category_of">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">category_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The category the component saved as *name* declared, or None.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        name : str</span>
-<span class="sd">            The saved name.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        str or None</span>
-<span class="sd">            The category (``"shapes"``, ``"layout"``).</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.registry.component.category_of("star"), svg.registry.component.category_of("vstack")</span>
-<span class="sd">        ('shapes', 'layout')</span>
-<span class="sd">        """</span>
-        <span class="n">item</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">item</span><span class="o">.</span><span class="n">category</span>
-        <span class="n">found</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_CATEGORY</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">found</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span></div>
-
-
-<div class="viewcode-block" id="ComponentRegistry.example">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.example">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">example</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A small example of the component saved as *name*, from its declared example call, or None.</span>
-
-<span class="sd">        The example is a zero-argument function returning the element, keyword arguments (a mapping) or</span>
-<span class="sd">        positional ones (a sequence). A component without one is called with no arguments; one that needs</span>
-<span class="sd">        arguments then has no example.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        name : str</span>
-<span class="sd">            The saved name.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Element or None</span>
-<span class="sd">            A new element.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; type(svg.registry.component.example("star")).__name__</span>
-<span class="sd">        'Star'</span>
-<span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-
-        <span class="n">item</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="n">example</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">example</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">)</span> <span class="k">else</span> <span class="n">item</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_EXAMPLE</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">example</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">made</span> <span class="o">=</span> <span class="n">item</span><span class="p">()</span>
-            <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
-                <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">elif</span> <span class="nb">callable</span><span class="p">(</span><span class="n">example</span><span class="p">):</span>
-            <span class="n">made</span> <span class="o">=</span> <span class="n">example</span><span class="p">()</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">example</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
-            <span class="n">made</span> <span class="o">=</span> <span class="n">item</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">_fresh</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">example</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">made</span> <span class="o">=</span> <span class="n">item</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">_fresh</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">example</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">made</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span></div>
-
-
-<div class="viewcode-block" id="ComponentRegistry.lineage">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.lineage">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">lineage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">cls</span><span class="p">:</span> <span class="n">Maker</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""The saved names of *cls* and its component ancestors, nearest first.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        cls : type or FunctionComponent</span>
-<span class="sd">            An element class or a function component (whose lineage is its own name).</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        list of str</span>
-<span class="sd">            The names; empty for one that is not a component.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Column(svg.VStack, component="doc-column"):</span>
-<span class="sd">        ...     pass</span>
-<span class="sd">        &gt;&gt;&gt; svg.registry.component.lineage(Column)</span>
-<span class="sd">        ['doc-column', 'vstack']</span>
-<span class="sd">        &gt;&gt;&gt; _ = svg.registry.component.unregister("doc-column")</span>
-<span class="sd">        """</span>
-        <span class="n">names</span><span class="p">:</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">):</span>
-            <span class="k">return</span> <span class="p">[</span><span class="bp">cls</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="bp">cls</span> <span class="k">else</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">_OFF</span> <span class="ow">in</span> <span class="n">klass</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
-                <span class="k">break</span>
-            <span class="n">name</span> <span class="o">=</span> <span class="n">klass</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_NAME</span><span class="p">)</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="n">klass</span><span class="p">:</span>
-                <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">names</span></div>
-
-
-<div class="viewcode-block" id="ComponentRegistry.native">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.native">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">native</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">writer</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># noqa: A002</span>
-<span class="w">        </span><span class="sd">"""Attach a native writer for one output format to a component class (or return a decorator that does).</span>
-
-<span class="sd">        Exporters that support native objects (PowerPoint shapes, DXF blocks, TikZ nodes) look the writer</span>
-<span class="sd">        up with :meth:`native_for`; formats without one draw the plain SVG.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        cls : type</span>
-<span class="sd">            The component class; its subclasses inherit the writer.</span>
-<span class="sd">        format : str</span>
-<span class="sd">            The format name (``"pptx"``).</span>
-<span class="sd">        writer : callable, optional</span>
-<span class="sd">            Called by the exporter with the element and its own context. Defaults to None, which returns a</span>
-<span class="sd">            decorator.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        callable</span>
-<span class="sd">            The writer, or a decorator that attaches one.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Chip(svg.Group, component="doc-chip"):</span>
-<span class="sd">        ...     pass</span>
-<span class="sd">        &gt;&gt;&gt; @svg.registry.component.native(Chip, "pptx")</span>
-<span class="sd">        ... def chip_shape(element, context):</span>
-<span class="sd">        ...     return "roundRect"</span>
-<span class="sd">        &gt;&gt;&gt; svg.registry.component.native_for(Chip(), "pptx") is chip_shape</span>
-<span class="sd">        True</span>
-<span class="sd">        &gt;&gt;&gt; _ = svg.registry.component.unregister("doc-chip")</span>
-<span class="sd">        """</span>
-
-        <span class="k">def</span><span class="w"> </span><span class="nf">attach</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">natives</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="p">{})[</span><span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="n">function</span>
-            <span class="k">return</span> <span class="n">function</span>
-
-        <span class="k">return</span> <span class="n">attach</span> <span class="k">if</span> <span class="n">writer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">attach</span><span class="p">(</span><span class="n">writer</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="ComponentRegistry.native_for">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.native_for">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">native_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">element</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: A002</span>
-<span class="w">        </span><span class="sd">"""The native writer of *element* (or a class) for *format*, from its class or nearest ancestor.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        element : Element or type</span>
-<span class="sd">            A component or its class.</span>
-<span class="sd">        format : str</span>
-<span class="sd">            The format name.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        callable or None</span>
-<span class="sd">            The writer, or None when the object has no native form in that format.</span>
-<span class="sd">        """</span>
-        <span class="bp">cls</span> <span class="o">=</span> <span class="n">element</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="k">else</span> <span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">:</span>
-            <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">natives</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">klass</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-            <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">found</span>
-        <span class="k">return</span> <span class="kc">None</span></div>
-
-
-<div class="viewcode-block" id="ComponentRegistry.describe">
-<a class="viewcode-back" href="../../../reference/paths.html#svgwriter.library.registry.ComponentRegistry.describe">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""One line about the component class saved as *name*: its class, parameters and first doc line.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        name : str</span>
-<span class="sd">            The saved name.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        str</span>
-<span class="sd">            The description.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.registry.component.describe("star").startswith("star: svgwriter.library.paths.Star(")</span>
-<span class="sd">        True</span>
-<span class="sd">        """</span>
-        <span class="bp">cls</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">):</span>
-            <span class="bp">cls</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">function</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">found</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-            <span class="n">signature</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">annotation</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">empty</span><span class="p">))</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">found</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s2">)"</span>
-        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
-            <span class="n">signature</span> <span class="o">=</span> <span class="s2">"(...)"</span>
-        <span class="n">lines</span> <span class="o">=</span> <span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__doc__</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
-        <span class="n">summary</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" - </span><span class="si">{</span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">lines</span> <span class="k">else</span> <span class="s2">""</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
-        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">parts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
-            <span class="n">parts</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">'.'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__qualname__</span><span class="si">}{</span><span class="n">signature</span><span class="si">}{</span><span class="n">summary</span><span class="si">}</span><span class="s2">"</span></div>
-</div>
-
-
-
-<span class="n">COMPONENTS</span> <span class="o">=</span> <span class="n">ComponentRegistry</span><span class="p">()</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_fresh</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A copy of an element in an example call (examples are called again for every sheet)."""</span>
-    <span class="n">clone</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">"clone"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">clone</span><span class="p">()</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">clone</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">describe_component</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Maker</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">category</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">example</span><span class="p">:</span> <span class="n">Example</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Set the category and example call of a component class or function component."""</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">):</span>
-        <span class="n">item</span><span class="o">.</span><span class="n">category</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">example</span> <span class="o">=</span> <span class="n">category</span><span class="p">,</span> <span class="n">example</span>
-        <span class="k">return</span>
-    <span class="nb">type</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">_CATEGORY</span><span class="p">,</span> <span class="n">category</span><span class="p">)</span>
-    <span class="nb">type</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">_EXAMPLE</span><span class="p">,</span> <span class="n">example</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">cast</span><span class="p">,</span> <span class="n">overload</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._component_behavior</span><span class="w"> </span><span class="kn">import</span> <span class="n">give_parameters</span><span class="p">,</span> <span class="n">has_parameters</span><span class="p">,</span> <span class="n">unwrapped</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._component_registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPONENTS</span><span class="p">,</span> <span class="n">ComponentRegistry</span><span class="p">,</span> <span class="n">describe_component</span><span class="p">,</span> <span class="n">saved_name</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._component_state</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_CLASSES</span><span class="p">,</span>
+    <span class="n">_NAME</span><span class="p">,</span>
+    <span class="n">_SAVED</span><span class="p">,</span>
+    <span class="n">CALL</span><span class="p">,</span>
+    <span class="n">CHILD_STATES</span><span class="p">,</span>
+    <span class="n">MADE_BY</span><span class="p">,</span>
+    <span class="n">C</span><span class="p">,</span>
+    <span class="n">FunctionComponent</span><span class="p">,</span>
+    <span class="n">Maker</span><span class="p">,</span>
+    <span class="n">Preview</span><span class="p">,</span>
+    <span class="n">R</span><span class="p">,</span>
+    <span class="n">_internal</span><span class="p">,</span>
+    <span class="n">_qualified</span><span class="p">,</span>
+    <span class="n">constructor_signature</span><span class="p">,</span>
+    <span class="n">record_calls</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span><span class="p">,</span> <span class="n">dataclass_transform</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CALL"</span><span class="p">,</span> <span class="s2">"CHILD_STATES"</span><span class="p">,</span> <span class="s2">"COMPONENTS"</span><span class="p">,</span> <span class="s2">"MADE_BY"</span><span class="p">,</span> <span class="s2">"ComponentRegistry"</span><span class="p">,</span> <span class="s2">"Preview"</span><span class="p">,</span> <span class="s2">"FunctionComponent"</span><span class="p">,</span>
+           <span class="s2">"constructor_signature"</span><span class="p">,</span>
+           <span class="s2">"Maker"</span><span class="p">,</span> <span class="s2">"component"</span><span class="p">,</span> <span class="s2">"component_class"</span><span class="p">,</span> <span class="s2">"declare"</span><span class="p">,</span> <span class="s2">"describe_component"</span><span class="p">,</span> <span class="s2">"find_maker"</span><span class="p">,</span> <span class="s2">"keeps_constructor"</span><span class="p">,</span>
+           <span class="s2">"listed"</span><span class="p">,</span> <span class="s2">"maker_of"</span><span class="p">,</span> <span class="s2">"recorded"</span><span class="p">,</span> <span class="s2">"record_calls"</span><span class="p">,</span> <span class="s2">"saved_name"</span><span class="p">,</span> <span class="s2">"to_plain"</span><span class="p">]</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_Decorator</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
@@ -839,22 +386,32 @@
 
 
 <span class="nd">@overload</span>
+<span class="nd">@dataclass_transform</span><span class="p">()</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">component</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="n">C</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">C</span><span class="p">:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">component</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">R</span><span class="p">],</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionComponent</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">R</span><span class="p">]:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">component</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">category</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-              <span class="n">example</span><span class="p">:</span> <span class="n">Example</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Decorator</span><span class="p">:</span> <span class="o">...</span>
+              <span class="n">preview</span><span class="p">:</span> <span class="n">Preview</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Decorator</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="component">
-<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.registry.component">[docs]</a>
+<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.component">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">component</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="nb">type</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">category</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-              <span class="n">example</span><span class="p">:</span> <span class="n">Example</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Make a function or an element class a component: saved files keep its arguments and open as it again.</span>
+              <span class="n">preview</span><span class="p">:</span> <span class="n">Preview</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Make an element class or a function a component: listed, browsable, and drawn from typed parameters.</span>
+
+<span class="sd">    On a class (any element class: a :class:`~svgwriter.Group`, an :class:`~svgwriter.Image`, a layout...)</span>
+<span class="sd">    the annotated attributes become its parameters, a default making one optional. A class without its own</span>
+<span class="sd">    ``__init__`` gets a constructor taking them in order or by name, plus the element's attributes by name;</span>
+<span class="sd">    it fills itself from ``draw()``, and setting a parameter (``gauge.value = 70``) calls ``redraw()``.</span>
+<span class="sd">    ``draw()`` returns the content of a container (an element, several, or None after ``self.add``); other</span>
+<span class="sd">    elements set their own attributes in it. Saved files keep the parameters and open as the class again.</span>
 
 <span class="sd">    On a function that returns an element, calling it returns the element and records the call; saving and</span>
-<span class="sd">    opening the file calls the function again with the same arguments. On a class it does what</span>
-<span class="sd">    ``component="name"`` on the class line does, plus the category and example. Used bare</span>
-<span class="sd">    (``@svg.component``) the saved name is the module path; ``@svg.component("brand.badge")`` sets one.</span>
+<span class="sd">    opening the file calls the function again with the same arguments.</span>
+
+<span class="sd">    Every element subclass already saves and reopens as itself; the decorator also registers it, so</span>
+<span class="sd">    ``svg.components.list()``, ``get`` and ``swatches`` show it. Used bare (``@svg.component``) the saved</span>
+<span class="sd">    name is the module path; ``@svg.component("brand.badge")`` sets one.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -862,8 +419,8 @@
 <span class="sd">        The function or class, when used bare; or the name saved in files. Defaults to None, the module path.</span>
 <span class="sd">    category : str, optional</span>
 <span class="sd">        The group it is listed under in ``svg.components.swatches()``. Defaults to None.</span>
-<span class="sd">    example : callable or mapping or sequence, optional</span>
-<span class="sd">        A small example for the swatch sheet: a function returning it (``lambda: badge("New")``), or keyword</span>
+<span class="sd">    preview : callable or mapping or sequence, optional</span>
+<span class="sd">        A small preview for the swatch sheet: a function returning it (``lambda: badge("New")``), or keyword</span>
 <span class="sd">        (a mapping) or positional (a sequence) arguments to call the component with. Defaults to None, which</span>
 <span class="sd">        calls it with no arguments.</span>
 
@@ -876,11 +433,32 @@
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If the name is taken by another component; the message names its owner.</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If the target is neither an element class nor a function, or a parameter without a default follows</span>
+<span class="sd">        one with a default.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
+<span class="sd">    A class drawn from its parameters:</span>
+
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; @svg.component("doc.badge", category="labels", example={"text": "New"})</span>
+<span class="sd">    &gt;&gt;&gt; @svg.component("doc.gauge", category="meters")</span>
+<span class="sd">    ... class Gauge(svg.Group):</span>
+<span class="sd">    ...     value: float = 50</span>
+<span class="sd">    ...     width: float = 80</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def draw(self):</span>
+<span class="sd">    ...         return [svg.rect(0, 0, self.width, 8, fill="#ddd"),</span>
+<span class="sd">    ...                 svg.rect(0, 0, self.width * self.value / 100, 8, fill="teal")]</span>
+<span class="sd">    &gt;&gt;&gt; gauge = Gauge(30)</span>
+<span class="sd">    &gt;&gt;&gt; gauge.value = 70</span>
+<span class="sd">    &gt;&gt;&gt; gauge[1].width, gauge.to_params()</span>
+<span class="sd">    (56.0, {'value': 70, 'width': 80})</span>
+<span class="sd">    &gt;&gt;&gt; _ = svg.registry.component.unregister("doc.gauge")</span>
+
+<span class="sd">    A function:</span>
+
+<span class="sd">    &gt;&gt;&gt; @svg.component("doc.badge", category="labels", preview={"text": "New"})</span>
 <span class="sd">    ... def badge(text: str, color: str = "teal") -&gt; svg.Group:</span>
 <span class="sd">    ...     return svg.group(svg.rect(0, 0, 40, 16, rx=8, fill=color), svg.text(text, x=20, y=12))</span>
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(60, 20)</span>
@@ -892,13 +470,19 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The function's arguments are saved as data, like a class's constructor arguments (see the Components</span>
-<span class="sd">    guide). Inside a package, name components ``&lt;package&gt;.&lt;name&gt;`` so they load through entry points.</span>
+<span class="sd">    Edit a drawn component through its parameters: children added by hand are replaced at the next redraw.</span>
+<span class="sd">    The arguments are saved as data (see the Components guide). Inside a package, name components</span>
+<span class="sd">    ``&lt;package&gt;.&lt;name&gt;`` so they load through entry points.</span>
 <span class="sd">    """</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">target</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Element</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"@svg.component decorates a function or an element class, got </span><span class="si">{</span><span class="n">item</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">give_parameters</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
             <span class="n">label</span> <span class="o">=</span> <span class="n">name</span> <span class="ow">or</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">name_of</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
             <span class="n">old</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_NAME</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">old</span> <span class="o">!=</span> <span class="n">label</span> <span class="ow">and</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="n">item</span><span class="p">:</span>
@@ -908,7 +492,7 @@
             <span class="n">made</span> <span class="o">=</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">claim</span><span class="p">(</span><span class="n">FunctionComponent</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">name</span> <span class="ow">or</span> <span class="n">_qualified</span><span class="p">(</span><span class="n">item</span><span class="p">)),</span> <span class="n">name</span> <span class="ow">or</span> <span class="n">_qualified</span><span class="p">(</span><span class="n">item</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"@svg.component decorates a function or an element class, got </span><span class="si">{</span><span class="n">item</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">describe_component</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">category</span><span class="p">,</span> <span class="n">example</span><span class="o">=</span><span class="n">example</span><span class="p">)</span>
+        <span class="n">describe_component</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">category</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="n">preview</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">made</span>
 
     <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -917,45 +501,28 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">record_calls</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Make *cls* remember the arguments each instance was constructed with (the outermost call)."""</span>
-    <span class="n">init</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"__init__"</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">cls</span><span class="o">.</span><span class="fm">__init__</span>
-    <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">init</span><span class="p">,</span> <span class="n">_RECORDS</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
-        <span class="k">return</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">declare</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span> <span class="n">native</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run for every element subclass: index one defined outside svgwriter under its import path.</span>
 
-    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">init</span><span class="p">)</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fields</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span>
-        <span class="k">if</span> <span class="n">CALL</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
-            <span class="n">fields</span><span class="p">[</span><span class="n">CALL</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span>
-        <span class="n">init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-
-    <span class="nb">setattr</span><span class="p">(</span><span class="fm">__init__</span><span class="p">,</span> <span class="n">_RECORDS</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-    <span class="nb">type</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s2">"__init__"</span><span class="p">,</span> <span class="fm">__init__</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">declare</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span> <span class="n">component</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">native</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
-            <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Run for every element subclass: register it as a component unless it is a core or opted-out class.</span>
-
-<span class="sd">    Classes defined outside svgwriter join under their module path unless they define an SVG tag or pass</span>
-<span class="sd">    ``component=False``; classes inside svgwriter join only with an explicit ``component="name"``.</span>
+<span class="sd">    Such a class saves and reopens as itself (unlisted; ``@svg.component`` lists it). A subclass of a class</span>
+<span class="sd">    with component parameters takes its own annotations as more parameters. A class defining an SVG `tag`</span>
+<span class="sd">    is an element type, not a component.</span>
 <span class="sd">    """</span>
     <span class="n">_CLASSES</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">component</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
-        <span class="nb">type</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">_OFF</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-        <span class="k">return</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">component</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">component</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"component= is a non-empty name, or False to keep the class out"</span><span class="p">)</span>
-        <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">claim</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">component</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">component</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tag</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_internal</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-        <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">claim</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__qualname__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">component</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"component= is a name or False, got </span><span class="si">{</span><span class="n">component</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">has_parameters</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="n">give_parameters</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">tag</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_internal</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="n">_SAVED</span><span class="p">[</span><span class="n">_qualified</span><span class="p">(</span><span class="bp">cls</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">cls</span>
+        <span class="n">record_calls</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">native</span><span class="p">:</span>
         <span class="k">for</span> <span class="nb">format</span><span class="p">,</span> <span class="n">writer</span> <span class="ow">in</span> <span class="n">native</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>  <span class="c1"># noqa: A001</span>
             <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">native</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">writer</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">find_maker</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Maker</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What a saved name stands for: a registered component (entry points included), else an indexed class."""</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">found</span> <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_SAVED</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">maker_of</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Maker</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -966,34 +533,61 @@
     <span class="k">return</span> <span class="n">component_class</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">))</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">listed</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">C</span><span class="p">],</span> <span class="n">C</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">""":func:`component` for a built-in class that keeps an inherited constructor, without the typed-parameter view.</span>
+
+<span class="sd">    Type checkers read ``@component`` as making a constructor from the class's annotations; a class with no</span>
+<span class="sd">    parameters of its own that inherits its constructor (``VStack``) registers through this instead.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[[C], C]"</span><span class="p">,</span> <span class="n">component</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+
+
+<span class="n">F</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recorded</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">category</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">preview</span><span class="p">:</span> <span class="n">Preview</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Register a built-in shape function as a function component, keeping the function itself.</span>
+
+<span class="sd">    The function stays what it was (its overloads and broadcasting too); each call's element remembers the</span>
+<span class="sd">    call, so a saved file opens it by calling the function again. ``svg.components.get(name)`` returns the</span>
+<span class="sd">    :class:`FunctionComponent` it is registered as.</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">F</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span><span class="p">:</span>
+        <span class="n">maker</span><span class="p">:</span> <span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">FunctionComponent</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">maker</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">describe_component</span><span class="p">(</span><span class="n">maker</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">category</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="n">preview</span><span class="p">)</span>
+
+        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+            <span class="n">made</span> <span class="o">=</span> <span class="n">function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="n">made</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">MADE_BY</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">maker</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">made</span>
+
+        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">call</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">apply</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">component_class</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The component class instances of *cls* are saved as: itself or its nearest registered ancestor, else None."""</span>
+<span class="w">    </span><span class="sd">"""The class instances of *cls* are saved as: itself or its nearest saved ancestor, else None."""</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_CLASSES</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span>
     <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
         <span class="k">pass</span>
-    <span class="n">found</span><span class="p">:</span> <span class="nb">type</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">_OFF</span> <span class="ow">in</span> <span class="n">klass</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
-            <span class="k">break</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="n">klass</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_NAME</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="n">klass</span><span class="p">:</span>
-                <span class="n">found</span> <span class="o">=</span> <span class="n">klass</span>
-            <span class="k">break</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">klass</span> <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__mro__</span> <span class="k">if</span> <span class="n">saved_name</span><span class="p">(</span><span class="n">klass</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
     <span class="n">_CLASSES</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span> <span class="o">=</span> <span class="n">found</span>
     <span class="k">return</span> <span class="n">found</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">keeps_constructor</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Whether *element*'s class still uses the constructor of its nearest component class defined in svgwriter.</span>
+<span class="w">    </span><span class="sd">"""Whether *element*'s class still uses the constructor of its nearest class defined in svgwriter.</span>
 
 <span class="sd">    A library ``to_params()`` describes that constructor; a subclass with its own ``__init__`` is saved by</span>
 <span class="sd">    its own constructor arguments instead (``to_params()`` returns None for it).</span>
 <span class="sd">    """</span>
     <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">_internal</span><span class="p">(</span><span class="n">klass</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">klass</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_NAME</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span> <span class="ow">is</span> <span class="n">klass</span><span class="o">.</span><span class="fm">__init__</span>  <span class="c1"># type: ignore[misc]</span>
+        <span class="k">if</span> <span class="n">_internal</span><span class="p">(</span><span class="n">klass</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">unwrapped</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">)</span> <span class="ow">is</span> <span class="n">unwrapped</span><span class="p">(</span><span class="n">klass</span><span class="o">.</span><span class="fm">__init__</span><span class="p">)</span>  <span class="c1"># type: ignore[misc]</span>
     <span class="k">return</span> <span class="kc">False</span>
 
 
@@ -1009,13 +603,15 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">to_plain</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A copy of *element* made of SVG element classes only, layouts arranged first."""</span>
+<span class="w">    </span><span class="sd">"""A copy of *element* made of SVG element classes only, layouts arranged and batches expanded first."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">settled</span>
 
     <span class="k">with</span> <span class="n">settled</span><span class="p">(</span><span class="n">element</span><span class="p">):</span>
         <span class="n">copy</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">iter</span><span class="p">()):</span>
         <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">MADE_BY</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">"compact"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">"expand"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)):</span>
+            <span class="n">node</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
         <span class="n">core</span> <span class="o">=</span> <span class="n">_core</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">core</span> <span class="ow">is</span> <span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
             <span class="k">continue</span>

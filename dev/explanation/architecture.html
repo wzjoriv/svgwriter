@@ -404,14 +404,15 @@ looked up identically. The plural catalogues (<code class="docutils literal notr
 </section>
 <section id="components">
 <h2>Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h2>
-<p>Every subclass of an element class defined outside svgwriter joins <code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code> when the class is
-defined (<code class="docutils literal notranslate"><span class="pre">Element.__init_subclass__</span></code>), under its module path or the <code class="docutils literal notranslate"><span class="pre">component=&quot;name&quot;</span></code> of its class line; library
-classes join only with an explicit name. Such classes record their constructor arguments
-(<code class="docutils literal notranslate"><span class="pre">_internal/_component.py</span></code>). The SVG writer (<code class="docutils literal notranslate"><span class="pre">formats/io/_component.py</span></code>) turns each one into plain SVG plus
+<p>Every subclass of an element class defined outside svgwriter is indexed by its import path when the class is
+defined (<code class="docutils literal notranslate"><span class="pre">Element.__init_subclass__</span></code>) and records its constructor arguments, so it saves and reopens as itself,
+unlisted; <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> also registers it in <code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code> (listed, browsable) under its module
+path or a short name, and gives it typed parameters, <code class="docutils literal notranslate"><span class="pre">draw()</span></code> and a redraw on set
+(<code class="docutils literal notranslate"><span class="pre">_internal/_component.py</span></code>, <code class="docutils literal notranslate"><span class="pre">_internal/_component_behavior.py</span></code>). The SVG writer (<code class="docutils literal notranslate"><span class="pre">formats/io/_component.py</span></code>) turns each one into plain SVG plus
 <code class="docutils literal notranslate"><span class="pre">svgwriter:component</span></code>, <code class="docutils literal notranslate"><span class="pre">bases</span></code>, <code class="docutils literal notranslate"><span class="pre">params</span></code> and <code class="docutils literal notranslate"><span class="pre">hash</span></code> attributes, after rebuilding the object from the arguments
-and comparing the canonical form of both drawings; the parser rebuilds each one from the registry (never by
+and comparing the canonical form of both drawings; the parser rebuilds each one from the registry or the class index (never by
 importing a module named in the file), checks the fingerprint and the rebuilt drawing, and otherwise keeps
-the plain elements. Layout item options travel with the children through <code class="docutils literal notranslate"><span class="pre">CHILD_STATES</span></code>; format natives
+the plain elements. Layout pins, grid spans and cascade turns travel with the children through <code class="docutils literal notranslate"><span class="pre">CHILD_STATES</span></code>; format natives
 attach to a class through <code class="docutils literal notranslate"><span class="pre">svg.registry.component.native</span></code>, ready for exporters that write native objects.</p>
 </section>
 <section id="formats-and-converters">

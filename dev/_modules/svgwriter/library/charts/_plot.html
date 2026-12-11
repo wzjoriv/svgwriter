@@ -343,14 +343,14 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">cast</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component_behavior</span><span class="w"> </span><span class="kn">import</span> <span class="n">redraw</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..components</span><span class="w"> </span><span class="kn">import</span> <span class="n">Component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">AXIS_GAP</span><span class="p">,</span> <span class="n">TICKS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._data</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_pandas</span><span class="p">,</span> <span class="n">plain</span><span class="p">,</span> <span class="n">values_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Legend</span><span class="p">,</span> <span class="n">axis_space</span><span class="p">,</span> <span class="n">draw_axis</span><span class="p">,</span> <span class="n">rotated_reach</span>
@@ -456,12 +456,12 @@
 
 <div class="viewcode-block" id="Chart">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Chart">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Chart</span><span class="p">(</span><span class="n">Component</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Chart</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""What every chart shares: a plain size for layouts, pandas input and a matching legend.</span>
 
-<span class="sd">    A chart is a :class:`~svgwriter.Component`: assigning a parameter (``chart.data = new``) draws it again,</span>
-<span class="sd">    and a saved file opens as the chart. pandas values are kept as lists (a DataFrame as a dict of columns, its</span>
-<span class="sd">    index as the ``labels``), so files save without pandas.</span>
+<span class="sd">    Each chart is a component (:func:`~svgwriter.component`): assigning a parameter (``chart.data = new``)</span>
+<span class="sd">    draws it again, and a saved file opens as the chart. pandas values are kept as lists (a DataFrame as a dict</span>
+<span class="sd">    of columns, its index as the ``labels``), so files save without pandas.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -470,29 +470,51 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
+    <span class="n">parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""The parameter names, in constructor order."""</span>
+    <span class="n">defaults</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="w">    </span><span class="sd">"""The default value of each optional parameter."""</span>
     <span class="n">width</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
     <span class="n">height</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+    <span class="n">plotted</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="w">    </span><span class="sd">"""Whether the chart draws axes (its first two pieces): its parts are then ``x_axis``, ``y_axis`` and ``series``."""</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_name_parts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">drawn</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Element</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The chart's named parts (see :attr:`parts`): the axes, then every mark in one ``series`` group."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">plotted</span><span class="p">:</span>
+            <span class="n">x_axis</span><span class="p">,</span> <span class="n">y_axis</span><span class="p">,</span> <span class="o">*</span><span class="n">marks</span> <span class="o">=</span> <span class="n">drawn</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"x_axis"</span><span class="p">:</span> <span class="n">x_axis</span><span class="p">,</span> <span class="s2">"y_axis"</span><span class="p">:</span> <span class="n">y_axis</span><span class="p">,</span> <span class="s2">"series"</span><span class="p">:</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="n">marks</span><span class="p">)}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"series"</span><span class="p">:</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="n">drawn</span><span class="p">)}</span>
+
+<div class="viewcode-block" id="Chart.redraw">
+<a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Chart.redraw">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Draw the chart again from its parameters, keeping pandas values as plain lists first.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; chart = svg.charts.Bar([3, 1, 2])</span>
+<span class="sd">        &gt;&gt;&gt; chart.clear()</span>
+<span class="sd">        &gt;&gt;&gt; chart.redraw()</span>
+<span class="sd">        &gt;&gt;&gt; len(chart) &gt; 0</span>
+<span class="sd">        True</span>
+<span class="sd">        """</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, Any]"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span>
-            <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">is_pandas</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"data"</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span>
                                     <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">is_pandas</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">values</span><span class="p">())):</span>
-                <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_absorb</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+                <span class="n">fields</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_absorb</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="n">redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span> <span class="ow">and</span> <span class="p">(</span><span class="n">is_pandas</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
-                <span class="n">name</span> <span class="o">==</span> <span class="s2">"data"</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">is_pandas</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">values</span><span class="p">()))):</span>
-            <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_absorb</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_absorb</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A pandas value as plain data; the data's index becomes the labels."""</span>
         <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"data"</span><span class="p">:</span>
             <span class="n">data</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="n">plain</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">"labels"</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span>
-                <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"labels"</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+                <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, Any]"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)[</span><span class="s2">"labels"</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
             <span class="k">return</span> <span class="n">data</span>
         <span class="k">return</span> <span class="n">values_of</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 

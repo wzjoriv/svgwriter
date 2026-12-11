@@ -448,16 +448,15 @@
         <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">category</span><span class="p">:</span> <span class="n">Category</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">content</span><span class="p">:</span> <span class="n">ContentModel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">component</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">native</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Register a new element class: by its SVG `tag`, or else as a component.</span>
+<span class="w">        </span><span class="sd">"""Register a new element class: by its SVG `tag`, or else as a class saved as itself.</span>
 
-<span class="sd">        A subclass defined outside svgwriter becomes a component: saved files record its constructor</span>
-<span class="sd">        arguments, and opening them builds the class again (see the Components guide). `component` sets the</span>
-<span class="sd">        name saved in files (default: the module path, ``"mypkg.widgets.Badge"``); ``component=False`` keeps the</span>
-<span class="sd">        class plain. `native` maps output formats to native writers (``{"pptx": write_badge}``).</span>
+<span class="sd">        A subclass defined outside svgwriter is saved with its constructor arguments under its import path</span>
+<span class="sd">        (``"mypkg.widgets.Badge"``), and opening the file builds it again while its module is loaded (see the</span>
+<span class="sd">        Components guide); ``@svg.component`` also lists it. `native` maps output formats to native writers</span>
+<span class="sd">        (``{"pptx": write_badge}``).</span>
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">category</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -467,7 +466,7 @@
         <span class="k">if</span> <span class="n">tag</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">tag</span> <span class="o">=</span> <span class="n">tag</span>
             <span class="n">Element</span><span class="o">.</span><span class="n">_registry</span><span class="p">[</span><span class="n">tag</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span>
-        <span class="n">declare</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">component</span><span class="p">,</span> <span class="n">native</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span>
+        <span class="n">declare</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">native</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>

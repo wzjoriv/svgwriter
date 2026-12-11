@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="75" viewBox="-3 -3 16 6" version="1.1">
-  <style id="sccfc65-svgwriter-theme" type="text/css">.sccfc65-role-line { fill:none;stroke:#0f766e;stroke-width:2px }</style>
-  <line x1="0" y1="0" x2="10" y2="0" style="stroke:red" class="sccfc65-role-line" stroke-dasharray="4 2" fill="none" stroke="red" stroke-width="2px"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="10" height="10" viewBox="0 0 10 10" version="1.1">
+  <style id="s9706e8-svgwriter-theme" type="text/css">.s9706e8-role-dot { fill:#b45309;stroke:#99f6e4;stroke-width:1px }</style>
+  <circle cx="5" cy="5" r="2" class="s9706e8-role-dot" fill="#b45309" stroke="#99f6e4" stroke-width="1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:5,&quot;cy&quot;:5}" svgwriter:hash="17617afc6286a5ac"/>
 </svg>

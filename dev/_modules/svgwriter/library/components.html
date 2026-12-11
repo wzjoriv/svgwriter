@@ -335,10 +335,11 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.components</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Components: browse them (``list``, ``get``, ``swatches``), make them (``@svg.component``) and redraw them (``Component``).</span>
+<span></span><span class="sd">"""Components: browse them (``list``, ``get``, ``swatches``) and make them (``@svg.component``).</span>
 
-<span class="sd">A component is an element class or a function that saved files remember: the file keeps the arguments next</span>
-<span class="sd">to the plain SVG, and opening it calls the class or function again. The library's own shape classes</span>
+<span class="sd">A component is an element class or a function marked with ``@svg.component``: it is listed here, a class</span>
+<span class="sd">draws itself from typed parameters, and saved files keep the arguments next to the plain SVG, so opening</span>
+<span class="sd">the file calls the class or function again. The library's own shape classes</span>
 <span class="sd">(``svg.paths.Star``) and layouts (``svg.VStack``) are components too, under the categories ``"shapes"`` and</span>
 <span class="sd">``"layout"``.</span>
 
@@ -352,27 +353,88 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">builtins</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPONENTS</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">,</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">browsing</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass_transform</span>
-
     <span class="kn">from</span><span class="w"> </span><span class="nn">..document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
-<span class="k">else</span><span class="p">:</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">dataclass_transform</span><span class="p">(</span><span class="o">**</span><span class="n">_</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-        <span class="k">return</span> <span class="k">lambda</span> <span class="bp">cls</span><span class="p">:</span> <span class="bp">cls</span>
+<span class="c1"># -- built-in component names for type checkers (python scripts/dev.py svgwriter component-names write)</span>
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">_ChartsComponents</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The built-in components under ``charts.``."""</span>
+
+        <span class="n">area</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Area</span><span class="p">]</span>
+        <span class="n">Area</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Area</span><span class="p">]</span>
+        <span class="n">axis</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Axis</span><span class="p">]</span>
+        <span class="n">Axis</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Axis</span><span class="p">]</span>
+        <span class="n">bar</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">]</span>
+        <span class="n">Bar</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">]</span>
+        <span class="n">donut</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Donut</span><span class="p">]</span>
+        <span class="n">Donut</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Donut</span><span class="p">]</span>
+        <span class="n">histogram</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Histogram</span><span class="p">]</span>
+        <span class="n">Histogram</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Histogram</span><span class="p">]</span>
+        <span class="n">legend</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Legend</span><span class="p">]</span>
+        <span class="n">Legend</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Legend</span><span class="p">]</span>
+        <span class="n">line</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">]</span>
+        <span class="n">Line</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">]</span>
+        <span class="n">pie</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Pie</span><span class="p">]</span>
+        <span class="n">Pie</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Pie</span><span class="p">]</span>
+        <span class="n">scatter</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">]</span>
+        <span class="n">Scatter</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">]</span>
+        <span class="n">title</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Title</span><span class="p">]</span>
+        <span class="n">Title</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Title</span><span class="p">]</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="n">arc</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arc</span><span class="p">]</span>
+    <span class="n">Arc</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arc</span><span class="p">]</span>
+    <span class="n">arrow</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arrow</span><span class="p">]</span>
+    <span class="n">Arrow</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arrow</span><span class="p">]</span>
+    <span class="n">box</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Box</span><span class="p">]</span>
+    <span class="n">Box</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Box</span><span class="p">]</span>
+    <span class="n">callout</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Callout</span><span class="p">]</span>
+    <span class="n">Callout</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Callout</span><span class="p">]</span>
+    <span class="n">cascade</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Cascade</span><span class="p">]</span>
+    <span class="n">Cascade</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Cascade</span><span class="p">]</span>
+    <span class="n">cross</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Cross</span><span class="p">]</span>
+    <span class="n">Cross</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Cross</span><span class="p">]</span>
+    <span class="n">dashed_line</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+    <span class="n">dot</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+    <span class="n">gear</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Gear</span><span class="p">]</span>
+    <span class="n">Gear</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Gear</span><span class="p">]</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Grid</span><span class="p">]</span>
+    <span class="n">Grid</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Grid</span><span class="p">]</span>
+    <span class="n">heart</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Heart</span><span class="p">]</span>
+    <span class="n">Heart</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Heart</span><span class="p">]</span>
+    <span class="n">hstack</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">HStack</span><span class="p">]</span>
+    <span class="n">HStack</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">HStack</span><span class="p">]</span>
+    <span class="n">outline</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+    <span class="n">pptx_text</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">PptxText</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">regular_polygon</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">RegularPolygon</span><span class="p">]</span>
+    <span class="n">RegularPolygon</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">RegularPolygon</span><span class="p">]</span>
+    <span class="n">spacer</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Spacer</span><span class="p">]</span>
+    <span class="n">Spacer</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Spacer</span><span class="p">]</span>
+    <span class="n">spiral</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Spiral</span><span class="p">]</span>
+    <span class="n">Spiral</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Spiral</span><span class="p">]</span>
+    <span class="n">star</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Star</span><span class="p">]</span>
+    <span class="n">Star</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Star</span><span class="p">]</span>
+    <span class="n">text_block</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">]</span>
+    <span class="n">TextBlock</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">]</span>
+    <span class="n">vstack</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">VStack</span><span class="p">]</span>
+    <span class="n">VStack</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">VStack</span><span class="p">]</span>
+    <span class="n">wave</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Wave</span><span class="p">]</span>
+    <span class="n">Wave</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Wave</span><span class="p">]</span>
+    <span class="n">charts</span><span class="p">:</span> <span class="n">_ChartsComponents</span>
+<span class="c1"># -- end of built-in component names</span>
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Component"</span><span class="p">,</span> <span class="s2">"FunctionComponent"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">,</span> <span class="s2">"component"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ComponentGroup"</span><span class="p">,</span> <span class="s2">"FunctionComponent"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">,</span> <span class="s2">"component"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
 
 <span class="n">_UNSORTED</span> <span class="o">=</span> <span class="s2">"other"</span>
 <span class="sd">"""The category of components that declare none."""</span>
@@ -431,7 +493,7 @@
 <div class="viewcode-block" id="swatches">
 <a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.swatches">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">swatches</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A sheet of every component drawn from its example call, one section per category.</span>
+<span class="w">    </span><span class="sd">"""A sheet of every component drawn from its preview, one section per category.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -462,201 +524,92 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A component by name (``svg.components.star``); names with dots go through :func:`get`."""</span>
-    <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">found</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_key</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_annotations</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""The class's own annotations, without evaluating them."""</span>
-    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">14</span><span class="p">):</span>
-        <span class="kn">import</span><span class="w"> </span><span class="nn">annotationlib</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve</span><span class="p">(</span><span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The component or namespace *name* stands for under *prefix* (``""`` at the top)."""</span>
+    <span class="n">full</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">prefix</span> <span class="k">else</span> <span class="n">name</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">found</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">."</span> <span class="k">if</span> <span class="n">prefix</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">local</span> <span class="o">=</span> <span class="p">[</span><span class="n">entry</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">start</span><span class="p">):]</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">_all</span><span class="p">()</span> <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">start</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">local</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"."</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">entry</span> <span class="ow">and</span> <span class="n">_key</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span> <span class="o">==</span> <span class="n">_key</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">entry</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">local</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ComponentGroup</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">annotationlib</span><span class="o">.</span><span class="n">get_annotations</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="n">annotationlib</span><span class="o">.</span><span class="n">Format</span><span class="o">.</span><span class="n">FORWARDREF</span><span class="p">)</span>
-    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"__annotations__"</span><span class="p">,</span> <span class="p">{}))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_listing</span><span class="p">(</span><span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The names under *prefix*: registered names, class names and nested prefixes."""</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">."</span> <span class="k">if</span> <span class="n">prefix</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">_all</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">entry</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">start</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">local</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">start</span><span class="p">):]</span>
+        <span class="n">head</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">local</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dot</span><span class="p">:</span>
+            <span class="n">names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">local</span><span class="p">)</span>
+        <span class="n">spelled</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">COMPONENTS</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">entry</span><span class="p">),</span> <span class="s2">"__name__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spelled</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_key</span><span class="p">(</span><span class="n">spelled</span><span class="p">)</span> <span class="o">==</span> <span class="n">_key</span><span class="p">(</span><span class="n">local</span><span class="p">):</span>
+            <span class="n">names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">spelled</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_class_var</span><span class="p">(</span><span class="n">annotation</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">annotation</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"typing."</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"ClassVar"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">annotation</span> <span class="ow">is</span> <span class="n">ClassVar</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="s2">"__origin__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="n">ClassVar</span>
-
-
-<div class="viewcode-block" id="Component">
-<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.Component">[docs]</a>
-<span class="nd">@dataclass_transform</span><span class="p">()</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Component</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A group drawn from typed parameters: setting one draws it again, and saved files keep the new value.</span>
-
-<span class="sd">    Declare the parameters as annotated class attributes (a default makes one optional) and draw the content</span>
-<span class="sd">    in :meth:`draw`. The constructor takes the parameters in order or by name, plus presentation attributes</span>
-<span class="sd">    by name. Assigning a parameter (``gauge.value = 70``) calls :meth:`redraw`.</span>
+<div class="viewcode-block" id="ComponentGroup">
+<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.ComponentGroup">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ComponentGroup</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The components under a dotted prefix (``svg.components.charts``): read them as attributes.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    *args</span>
-<span class="sd">        The parameters, in the order they are declared.</span>
-<span class="sd">    **kwargs</span>
-<span class="sd">        Parameters by name, and presentation attributes of the group.</span>
+<span class="sd">    prefix : str</span>
+<span class="sd">        The names' common start, without the last dot (``"charts"``).</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; class Gauge(svg.Component):</span>
-<span class="sd">    ...     value: float = 50</span>
-<span class="sd">    ...     width: float = 80</span>
-<span class="sd">    ...</span>
-<span class="sd">    ...     def draw(self):</span>
-<span class="sd">    ...         return [svg.rect(0, 0, self.width, 8, fill="#ddd"),</span>
-<span class="sd">    ...                 svg.rect(0, 0, self.width * self.value / 100, 8, fill="teal")]</span>
-<span class="sd">    &gt;&gt;&gt; gauge = Gauge(30)</span>
-<span class="sd">    &gt;&gt;&gt; gauge.value = 70</span>
-<span class="sd">    &gt;&gt;&gt; gauge[1].width, gauge.to_params()</span>
-<span class="sd">    (56.0, {'value': 70, 'width': 80})</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    Edit the content through the parameters: children added by hand are replaced at the next redraw.</span>
+<span class="sd">    &gt;&gt;&gt; svg.components.charts.bar is svg.components.charts.Bar is svg.charts.Bar</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; "Bar" in dir(svg.components.charts)</span>
+<span class="sd">    True</span>
 <span class="sd">    """</span>
 
-    <span class="n">parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">()</span>
-<span class="w">    </span><span class="sd">"""The parameter names, in constructor order."""</span>
-    <span class="n">defaults</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="w">    </span><span class="sd">"""The default value of each optional parameter."""</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"prefix"</span><span class="p">,)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="bp">cls</span><span class="o">.</span><span class="n">parameters</span><span class="p">]</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">annotation</span> <span class="ow">in</span> <span class="n">_annotations</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_class_var</span><span class="p">(</span><span class="n">annotation</span><span class="p">)</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
-                <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="bp">cls</span><span class="o">.</span><span class="n">parameters</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
-        <span class="n">defaults</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">defaults</span><span class="p">)</span>
-        <span class="n">defaults</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">})</span>
-        <span class="bp">cls</span><span class="o">.</span><span class="n">defaults</span> <span class="o">=</span> <span class="n">defaults</span>
-        <span class="n">fields</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
-            <span class="n">default</span> <span class="o">=</span> <span class="n">defaults</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">fields</span> <span class="ow">and</span> <span class="n">fields</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span> <span class="ow">and</span> <span class="n">default</span> <span class="ow">is</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: parameter </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> without a default follows one with a default"</span><span class="p">)</span>
-            <span class="n">fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_OR_KEYWORD</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">))</span>
-        <span class="n">fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="s2">"kwargs"</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_KEYWORD</span><span class="p">))</span>
-        <span class="bp">cls</span><span class="o">.</span><span class="n">__signature__</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Signature</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">prefix</span> <span class="o">=</span> <span class="n">prefix</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">names</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> takes </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2"> parameters, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">values</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
-        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> got </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> twice"</span><span class="p">)</span>
-                <span class="n">values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="n">defaults</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">defaults</span>
-        <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">values</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">defaults</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> needs </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">missing</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
-            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">values</span> <span class="k">else</span> <span class="n">defaults</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_resolve</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span>
-            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
-            <span class="k">return</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">_listing</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="p">)</span>
 
-<div class="viewcode-block" id="Component.draw">
-<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.Component.draw">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The content, from the parameters: an element, several, or None after adding them with ``self.add``.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Element or iterable of Element or None</span>
-<span class="sd">            What to put in the group.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Dot(svg.Component):</span>
-<span class="sd">        ...     r: float = 4</span>
-<span class="sd">        ...</span>
-<span class="sd">        ...     def draw(self):</span>
-<span class="sd">        ...         return svg.circle(0, 0, self.r)</span>
-<span class="sd">        &gt;&gt;&gt; Dot(r=6)[0].r</span>
-<span class="sd">        6.0</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="kc">None</span></div>
-
-
-<div class="viewcode-block" id="Component.redraw">
-<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.Component.redraw">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Replace the content with what :meth:`draw` returns now.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Dot(svg.Component):</span>
-<span class="sd">        ...     r: float = 4</span>
-<span class="sd">        ...</span>
-<span class="sd">        ...     def draw(self):</span>
-<span class="sd">        ...         return svg.circle(0, 0, self.r)</span>
-<span class="sd">        &gt;&gt;&gt; dot = Dot()</span>
-<span class="sd">        &gt;&gt;&gt; dot.clear()</span>
-<span class="sd">        &gt;&gt;&gt; dot.redraw()</span>
-<span class="sd">        &gt;&gt;&gt; len(dot)</span>
-<span class="sd">        1</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-        <span class="n">drawn</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">drawn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">drawn</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">drawn</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">drawn</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">drawn</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">child</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Component.to_params">
-<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.Component.to_params">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">to_params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""The current parameters (saved in files).</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        dict</span>
-<span class="sd">            Parameter names and values.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Dot(svg.Component):</span>
-<span class="sd">        ...     r: float = 4</span>
-<span class="sd">        ...</span>
-<span class="sd">        ...     def draw(self):</span>
-<span class="sd">        ...         return svg.circle(0, 0, self.r)</span>
-<span class="sd">        &gt;&gt;&gt; Dot(9).to_params()</span>
-<span class="sd">        {'r': 9}</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="p">}</span></div>
-</div>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;components </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="si">}</span><span class="s2">.*: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_listing</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="p">))</span><span class="si">}</span><span class="s2">&gt;"</span></div>
 
 
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
+<span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A component by name (``svg.components.star``), by class name (``svg.components.Star``), or the group</span>
+<span class="sd">    under a dotted prefix (``svg.components.charts``)."""</span>
+    <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_resolve</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 
-<span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="o">*</span><span class="n">__all__</span><span class="p">,</span> <span class="o">*</span><span class="n">_listing</span><span class="p">(</span><span class="s2">""</span><span class="p">)})</span>
 </pre></div>
         </article>
       </div>

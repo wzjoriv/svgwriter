@@ -486,6 +486,34 @@ chart’s series names in the same colours, and <code class="docutils literal no
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">legend(direction=&quot;horizontal&quot;)</span></code> puts the entries in a row; a pie’s legend names its slices.</p>
 </section>
+<section id="editing-a-chart">
+<h2>Editing a chart<a class="headerlink" href="#editing-a-chart" title="Link to this heading">¶</a></h2>
+<p>A chart stays live while you change it two ways. Its <strong>parameters</strong> (<code class="docutils literal notranslate"><span class="pre">chart.data</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.y_label</span></code>,
+<code class="docutils literal notranslate"><span class="pre">chart.colors</span></code>…) draw it again. Its <strong>parts</strong>, <code class="docutils literal notranslate"><span class="pre">chart.parts.x_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.parts.y_axis</span></code> and
+<code class="docutils literal notranslate"><span class="pre">chart.parts.series</span></code> (a pie has only <code class="docutils literal notranslate"><span class="pre">series</span></code>), take any element edit, and the edit is re-applied after every
+redraw and saved with the file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">])</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">y_axis</span><span class="o">.</span><span class="n">opacity</span> <span class="o">=</span> <span class="mf">0.4</span>        <span class="c1"># a quieter axis</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>                  <span class="c1"># redrawn; both edits stay</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                     <span class="c1"># back as drawn</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-charts-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-5-1.svg" />
+</figcaption>
+</figure>
+<p>Other changes (<code class="docutils literal notranslate"><span class="pre">del</span> <span class="pre">chart[0]</span></code>, adding a child, editing a child by position) are undone by the next redraw
+and save the chart as plain SVG. To edit freely, take a plain copy, which no longer redraws:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">flat</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">plain</span><span class="p">()</span>
+<span class="k">del</span> <span class="n">flat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                             <span class="c1"># gone for good: flat is ordinary elements</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-charts-6-0.svg" />
+</figure>
+</section>
 <section id="colours-themes-and-highlight">
 <h2>Colours, themes and highlight<a class="headerlink" href="#colours-themes-and-highlight" title="Link to this heading">¶</a></h2>
 <p>Marks and text take theme roles, so the document’s theme decides how they look and changing it restyles
@@ -531,7 +559,7 @@ the accent colour and greys the rest; <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-7-0.svg" />
 </figure>
 </section>
 <section id="many-points">
@@ -547,7 +575,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-8-0.svg" />
 </figure>
 </section>
 <section id="exporting">
@@ -617,6 +645,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
 <li><a class="reference internal" href="#data">Data</a></li>
 <li><a class="reference internal" href="#axes-and-ticks">Axes and ticks</a></li>
 <li><a class="reference internal" href="#legends-titles-and-layouts">Legends, titles and layouts</a></li>
+<li><a class="reference internal" href="#editing-a-chart">Editing a chart</a></li>
 <li><a class="reference internal" href="#colours-themes-and-highlight">Colours, themes and highlight</a></li>
 <li><a class="reference internal" href="#many-points">Many points</a></li>
 <li><a class="reference internal" href="#exporting">Exporting</a></li>

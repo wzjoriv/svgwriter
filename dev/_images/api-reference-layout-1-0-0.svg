@@ -1,27 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="73.3333" viewBox="-2 -2 60 22" version="1.1">
-  <style id="se06b45-svgwriter-theme" type="text/css">.se06b45-role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
-.se06b45-role-surface { fill:#f4f6f8;stroke:none }
-.se06b45-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <filter id="se06b45-filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="se06b45-feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
-      <feOffset id="se06b45-feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
-      <feColorMatrix id="se06b45-feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
-      <feFlood id="se06b45-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="se06b45-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="se06b45-feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="se06b45-feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
-      <feOffset id="se06b45-feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
-      <feFlood id="se06b45-feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="se06b45-role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="se06b45-feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="feComposite2-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[4,8]},&quot;fill&quot;:&quot;surface&quot;,&quot;shadow&quot;:&quot;card&quot;}" svgwriter:hash="7a50c4bef0d6edb9">
-    <rect x="0" y="0" width="56" height="18" class="se06b45-role-card se06b45-role-surface" fill="#f4f6f8" stroke="none" stroke-width="1px"/>
-    <rect x="0" y="0" width="40" height="10" transform="translate(8 4)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="106.25" viewBox="-2 -2 64 34" version="1.1">
+  <g svgwriter:component="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}]}" svgwriter:hash="e8237ab7bf64432e">
+    <rect x="0" y="0" width="60" height="30" rx="6"/>
+    <rect x="0" y="0" width="10" height="10" transform="translate(25 10)"/>
+    <text font-size="12" transform="translate(17.5 19.1602)">Sale</text>
   </g>
 </svg>

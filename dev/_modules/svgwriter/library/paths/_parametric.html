@@ -349,6 +349,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">overload</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">take_points</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_number</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._points</span><span class="w"> </span><span class="kn">import</span> <span class="n">center_call</span>
@@ -381,7 +382,7 @@
     <span class="k">return</span> <span class="n">format_number</span><span class="p">(</span><span class="n">radians</span><span class="p">,</span> <span class="n">PARAMETER_PRECISION</span><span class="p">)</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">_Shape</span><span class="p">(</span><span class="n">Path</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Shape</span><span class="p">(</span><span class="n">Path</span><span class="p">):</span>
     <span class="n">shape_type</span> <span class="o">=</span> <span class="s2">""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_parameter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
@@ -422,7 +423,8 @@
 
 <div class="viewcode-block" id="Star">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Star">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Star</span><span class="p">(</span><span class="n">_Shape</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"star"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"star"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Star</span><span class="p">(</span><span class="n">_Shape</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A star or regular polygon that keeps its parameters: assign one and the outline redraws.</span>
 
 <span class="sd">    The parameters are stored with Inkscape's names, so the path is also an editable star in</span>
@@ -668,7 +670,8 @@
 
 <div class="viewcode-block" id="Arc">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Arc">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Arc</span><span class="p">(</span><span class="n">_Shape</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"arc"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"arc"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Arc</span><span class="p">(</span><span class="n">_Shape</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""An ellipse, arc or pie slice that keeps its parameters: assign one and the outline redraws.</span>
 
 <span class="sd">    The parameters are stored with Inkscape's names (``sodipodi:type="arc"``), so the path is also an</span>

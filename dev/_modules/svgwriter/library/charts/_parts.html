@@ -344,10 +344,11 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Line</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..components</span><span class="w"> </span><span class="kn">import</span> <span class="n">Component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">AXIS_GAP</span><span class="p">,</span> <span class="n">LABEL_GAP</span><span class="p">,</span> <span class="n">LEGEND_GAP</span><span class="p">,</span> <span class="n">LEGEND_SWATCH</span><span class="p">,</span> <span class="n">TICK_ROTATION</span><span class="p">,</span> <span class="n">TICKS</span><span class="p">,</span> <span class="n">TITLE_GAP</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._scale</span><span class="w"> </span><span class="kn">import</span> <span class="n">BandScale</span><span class="p">,</span> <span class="n">Scale</span><span class="p">,</span> <span class="n">ScaleName</span><span class="p">,</span> <span class="n">make_scale</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">box</span><span class="p">,</span> <span class="n">font_size</span><span class="p">,</span> <span class="n">highlighted</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">series_role</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">text_width</span>
@@ -459,7 +460,8 @@
 
 <div class="viewcode-block" id="Axis">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Axis">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Axis</span><span class="p">(</span><span class="n">Component</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.axis"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.axis"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Axis</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A chart axis: tick labels on nice numbers, optional grid lines and a title.</span>
 
 <span class="sd">    The axis line runs from the origin along *size*: rightward for ``"bottom"`` and ``"top"``, downward for</span>
@@ -549,7 +551,8 @@
 
 <div class="viewcode-block" id="Legend">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Legend">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Legend</span><span class="p">(</span><span class="n">Component</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.legend"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.legend"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Legend</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Swatches and names of chart series, in the same theme colours as the chart.</span>
 
 <span class="sd">    Parameters</span>
@@ -631,7 +634,8 @@
 
 <div class="viewcode-block" id="Title">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Title">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Title</span><span class="p">(</span><span class="n">Component</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"charts.title"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"charts.title"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Title</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A chart title with an optional subtitle, as real text in the theme's chart title roles.</span>
 
 <span class="sd">    Parameters</span>

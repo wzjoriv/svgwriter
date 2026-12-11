@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="63.6364" height="200" viewBox="-2 -2 14 44" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:40}" svgwriter:hash="97d42bd4a9f0f9df">
-    <rect x="0" y="0" width="10" height="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="135.3383" height="200" viewBox="-2 -16 36 53.2" version="1.1">
+  <style id="sf97dc8-svgwriter-theme" type="text/css">.sf97dc8-role-surface { fill:#f4f6f8;stroke:none }</style>
+  <g>
+    <path d="M0 8 A8 8 0 0 1 8 0 L11.2 0 L16 -14 L20.8 0 L24 0 A8 8 0 0 1 32 8 L32 27.2 A8 8 0 0 1 24 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="sf97dc8-role-surface" fill="#f4f6f8" stroke="none"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hi&quot;}" svgwriter:hash="ed4d9c08fca24e18">
+      <text><tspan x="0" y="15.1469">Hi</tspan></text>
+    </g>
   </g>
 </svg>

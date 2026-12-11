@@ -343,12 +343,13 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOX_ALIGN</span><span class="p">,</span> <span class="n">POINTS</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">Frame</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._items</span><span class="w"> </span><span class="kn">import</span> <span class="n">constrain</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">prepare</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Edges</span><span class="p">,</span> <span class="n">is_percent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_percent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_child_bbox</span><span class="p">,</span> <span class="n">move</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._sizing</span><span class="w"> </span><span class="kn">import</span> <span class="n">constrain</span><span class="p">,</span> <span class="n">prepare</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spacer</span><span class="p">,</span> <span class="n">check_choice</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -359,18 +360,19 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_relative</span><span class="p">(</span><span class="n">child</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Whether *child* is sized by a percentage of its parent, across and down."""</span>
-    <span class="n">own</span> <span class="o">=</span> <span class="n">options</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
-    <span class="n">frame</span> <span class="o">=</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="s2">"_width"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="s2">"_height"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Frame</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">(</span><span class="n">is_percent</span><span class="p">(</span><span class="n">own</span><span class="o">.</span><span class="n">width</span><span class="p">)</span> <span class="ow">or</span> <span class="n">is_percent</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">is_percent</span><span class="p">(</span><span class="n">own</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="ow">or</span> <span class="n">is_percent</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Layout</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">is_percent</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">_width</span><span class="p">),</span> <span class="n">is_percent</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">_height</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Box">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Box">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Box</span><span class="p">(</span><span class="n">Frame</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"box"</span><span class="p">):</span>
+<span class="nd">@component</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Box</span><span class="p">(</span><span class="n">Layout</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Children on top of each other, later ones painted over earlier ones, aligned within the box.</span>
 
 <span class="sd">    The box is as large as its largest child (plus padding) unless `width` or `height` fix</span>
-<span class="sd">    it; see :class:`Frame` for `padding`, the size options, `clip` and the box parameters.</span>
+<span class="sd">    it; see :class:`Layout` for `padding`, the size options, `clip` and the box parameters.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -379,22 +381,21 @@
 <span class="sd">    align : str, optional</span>
 <span class="sd">        Where each child sits in the box: ``"top_left"``, ``"top"``, ``"top_right"``,</span>
 <span class="sd">        ``"left"``, ``"center"``, ``"right"``, ``"bottom_left"``, ``"bottom"`` or</span>
-<span class="sd">        ``"bottom_right"``. A child's own ``svg.layout.item(child, align=...)`` wins.</span>
-<span class="sd">        Defaults to ``"center"``.</span>
+<span class="sd">        ``"bottom_right"`` (hyphens work too). Defaults to ``"center"``.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``&lt;g&gt;`` attributes.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    svgwriter.layout.item : Pin a child to a corner (``pin=``) or give it its own alignment.</span>
+<span class="sd">    Layout.pin : Float a child on a corner or edge of the box instead.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    With one child a box is the card around it: ``svg.Box(logo, padding=6, fill="white", radius=4)``</span>
-<span class="sd">    fits its :attr:`~Frame.box` to the child plus padding, and fits it again when the child changes.</span>
+<span class="sd">    fits its :attr:`~Layout.box` to the child plus padding, and fits it again when the child changes.</span>
 
-<span class="sd">    ``svg.layout.item(child, width="100%", height="100%")`` makes a rect, image or layout group fill</span>
-<span class="sd">    the box; in a box sized by its content, percentages refer to the largest of the other children.</span>
+<span class="sd">    A child layout with ``width="100%"`` (or `height`) fills the box; in a box sized by its content,</span>
+<span class="sd">    percentages refer to the largest of the other children.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -430,11 +431,14 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">align_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">POINTS</span><span class="p">),</span> <span class="s2">"align"</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_position_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">],</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">pad</span><span class="p">:</span> <span class="n">Edges</span><span class="p">,</span>
-                        <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<div class="viewcode-block" id="Box.arrange">
+<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Box.arrange">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">arrange</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">children</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">],</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""</span>
+        <span class="n">pad</span><span class="p">,</span> <span class="n">scale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pad</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale</span>
         <span class="n">measure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">measure</span>
         <span class="n">placed</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">children</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Spacer</span><span class="p">):</span>
                 <span class="k">continue</span>
             <span class="n">prepare</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">))</span>
@@ -452,11 +456,11 @@
                 <span class="n">measured</span> <span class="o">=</span> <span class="n">_child_bbox</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">measure</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">measured</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="n">placed</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">constrain</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">measured</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">measure</span><span class="p">,</span> <span class="n">reference</span><span class="p">))</span>
+        <span class="n">fx</span><span class="p">,</span> <span class="n">fy</span> <span class="o">=</span> <span class="n">POINTS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_align</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">child</span><span class="p">,</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">placed</span><span class="p">:</span>
-            <span class="n">own</span> <span class="o">=</span> <span class="n">options</span><span class="p">(</span><span class="n">child</span><span class="p">)</span><span class="o">.</span><span class="n">align</span>
-            <span class="n">fx</span><span class="p">,</span> <span class="n">fy</span> <span class="o">=</span> <span class="n">POINTS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="k">if</span> <span class="n">own</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">own</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">POINTS</span><span class="p">),</span> <span class="s2">"align"</span><span class="p">)]</span>
             <span class="n">move</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">pad</span><span class="o">.</span><span class="n">left</span> <span class="o">+</span> <span class="p">(</span><span class="n">across</span> <span class="o">-</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">)</span> <span class="o">*</span> <span class="n">fx</span><span class="p">,</span> <span class="n">pad</span><span class="o">.</span><span class="n">top</span> <span class="o">+</span> <span class="p">(</span><span class="n">down</span> <span class="o">-</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="o">*</span> <span class="n">fy</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span></div>
+</div>
 
 </pre></div>
         </article>

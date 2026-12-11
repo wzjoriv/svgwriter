@@ -1,16 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="323.4486" height="369" viewBox="15.5 15.5 323.4486 369" version="1.1">
-  <g class="graph">
-    <g class="edges" fill="none" stroke="#555555" stroke-width="1.5">
-      <line x1="314.0563" y1="194" x2="40.3923" y2="36"/>
-      <line x1="30" y1="42" x2="30" y2="358"/>
-    </g>
-    <g class="nodes" stroke="#1e1e1e">
-      <circle id="s6cef3b-node-0" cx="324.4486" cy="200" r="12" fill="#4c9be8"/>
-      <text x="324.4486" y="203.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">0</text>
-      <circle id="s6cef3b-node-1" cx="30" cy="30" r="12" fill="#4c9be8"/>
-      <text x="30" y="33.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">1</text>
-      <circle id="s6cef3b-node-2" cx="30" cy="370" r="12" fill="#4c9be8"/>
-      <text x="30" y="373.85" fill="#1e1e1e" stroke="none" font-size="11" text-anchor="middle">2</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2.5 -6.5 9 9" version="1.1">
+  <path d="M0 0 L4 0 L4 -4 L0 -4 L0 0 Z" fill="#9ecae1" fill-rule="evenodd" stroke="#3182bd" stroke-width="1"/>
 </svg>
