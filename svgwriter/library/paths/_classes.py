@@ -18,13 +18,13 @@ from ...model.elements.shapes import Path, Polygon
 from ._constants import DEFAULT_HEAD_SIZE, DEFAULT_TEETH
 from ._lines import spiral, wave
 from ._shapes import arrow, gear, regular_polygon
-from ._symbols import cross, heart
+from ._symbols import cross, heart, rounded_rect
 
 if TYPE_CHECKING:
     from ...model.transform import Matrix
     from ...types import PointLike
 
-__all__ = ["Arrow", "Cross", "Gear", "Heart", "RegularPolygon", "Spiral", "Wave"]
+__all__ = ["Arrow", "Cross", "Gear", "Heart", "RegularPolygon", "RoundedRect", "Spiral", "Wave"]
 
 _PARAMS = "_shape_params"
 
@@ -58,7 +58,7 @@ class _Parametric:
     def _map_points(self, matrix: Matrix) -> None:
         """Map the point parameters (centre or ends) by *matrix* and redraw; sizes stay as given."""
         params = dict(self.__dict__[_PARAMS])
-        for x_name, y_name in (("cx", "cy"), ("x1", "y1"), ("x2", "y2")):
+        for x_name, y_name in (("cx", "cy"), ("x", "y"), ("x1", "y1"), ("x2", "y2")):
             if x_name in params:
                 params[x_name], params[y_name] = matrix.map(params[x_name], params[y_name])
         self._draw_from(params)
@@ -327,6 +327,45 @@ class Heart(_Parametric, Path):
         self._draw_from({"cx": cx, "cy": cy, "size": size})
 
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
+
+
+@component("rounded_rect")
+class RoundedRect(_Parametric, Path):
+    """A rectangle with round corners that keeps its parameters; see :func:`rounded_rect`.
+
+    Parameters
+    ----------
+    x, y : float
+        Top-left corner.
+    width, height : float
+        Size.
+    radius : float or tuple of 4 floats, optional
+        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``; radii that do not
+        fit shrink together, as CSS ``border-radius`` does. Defaults to 0.
+    **kwargs
+        Presentation attributes.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> card = svg.paths.RoundedRect(0, 0, 80, 40, radius=8)
+    >>> card.radius = (12, 12, 0, 0)
+    >>> card.width = 100
+    >>> card.bbox.width, card.radius
+    (100.0, (12, 12, 0, 0))
+    """
+
+    _builder = staticmethod(rounded_rect)
+    x = _parameter("x", "Left edge.")
+    y = _parameter("y", "Top edge.")
+    width = _parameter("width", "Width.")
+    height = _parameter("height", "Height.")
+    radius = _parameter("radius", "Corner radius, or four: top left, top right, bottom right, bottom left.")
+
+    def __init__(self, x: float, y: float, width: float, height: float, *,
+                 radius: float | tuple[float, float, float, float] = 0, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._draw_from({"x": x, "y": y, "width": width, "height": height, "radius": radius})
 
 
 @component("spiral")
