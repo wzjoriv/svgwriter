@@ -40,6 +40,7 @@ __all__ = [
     "PROFILE_CACHE",
     "PROOF_LAB",
     "SRGB_PROFILE",
+    "TRANSFORM_CACHE",
 ]
 
 COLOR_PROFILE: Final = "color-profile"
@@ -78,6 +79,8 @@ LIGHTNESS_IGNORED: Final = 1e6
 PROOF_LAB: Final = "Lab"
 """The LittleCMS built-in profile gamut checks compare colours in."""
 PROFILE_CACHE: Final = 64
+TRANSFORM_CACHE: Final = 64
+"""How many LittleCMS transforms (one per pair of ends, intent and black handling) are kept built."""
 
 PNG_SIGNATURE: Final = b"\x89PNG\r\n\x1a\n"
 PNG_ICC_CHUNK: Final = b"iCCP"

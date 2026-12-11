@@ -3,6 +3,7 @@
 python scripts/dev.py svgwriter fetch-suite
 python scripts/dev.py svgwriter conformance [--filter shapes] [--report build/conformance.md]
 python scripts/dev.py svgwriter bench [--count 100000]
+python scripts/dev.py svgwriter bench-color [--count 1000000]
 python scripts/dev.py svgwriter gallery
 python scripts/dev.py svgwriter formats [--format pdf --format tikz] [--out build/formats]
 python scripts/dev.py svgwriter signatures write|check
@@ -79,6 +80,15 @@ def bench(count: int = typer.Option(100_000, help="Elements in the large-tree be
 
     for timing in run(count, figures):
         typer.echo(f"{timing.name:34} {timing.seconds * 1000:9.1f} ms {timing.per_item_us:10.2f} us/item")
+
+
+@app.command("bench-color")
+def bench_color(count: int = typer.Option(1_000_000, help="Colours in the array benchmarks.")) -> None:
+    """Time single colours, colour arrays and profile conversions."""
+    from ._color_bench import run
+
+    for name, value, unit in run(count):
+        typer.echo(f"{name:34}: {value:10.2f} {unit}")
 
 
 @app.command()
