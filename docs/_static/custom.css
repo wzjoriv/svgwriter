@@ -70,3 +70,6 @@ p.gallery-figure { margin: 0.5rem 0 1.5rem; text-align: center; }
 .demo-card { padding: 1rem; border: 1px solid var(--color-background-border); border-radius: 8px; }
 .demo-card p.gallery-figure { margin: 0.5rem 0; }
 .demo-card > p:first-child { margin-top: 0; }
+
+/* The sidebar logo a little smaller than furo's full sidebar width. */
+.sidebar-logo { max-width: 75%; }
