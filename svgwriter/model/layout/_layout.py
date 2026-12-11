@@ -1,0 +1,258 @@
+"""
+``Layout``: the base of layout groups (padding, size, the box behind them, pins, lazy arranging).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any
+
+from ..._internal._component import keeps_constructor
+from ..._internal._component_behavior import parts as _parts
+from ..elements import Rect
+from ..elements.core import Element
+from ._constants import VISUAL
+from ._layout_bounds import LayoutBounds
+from ._layout_box import check_shadow, style_box
+from ._lengths import edges
+from ._pass import MADE
+
+if TYPE_CHECKING:
+    from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike, PaintLike
+
+__all__ = ["Layout"]
+
+PART_GEOMETRY = frozenset({"x", "y", "width", "height", "rx", "ry", "d", "transform"})
+"""Attributes the layout sets on its parts when it arranges, so they are never recorded as edits."""
+_UNSET = object()
+
+class Layout(LayoutBounds):
+    """A ``<g>`` that places its children itself: the base of every layout (:class:`VStack`, :class:`Grid`, ...).
+
+    The layout's box starts at its local origin and is sized by its content plus padding, unless
+    `width` or `height` fix it. Children are moved with transforms (and stretched children
+    resized), so the output is plain SVG. Arranging is lazy: it runs when the layout or a child is
+    measured and before any output, and never on attribute writes.
+
+    A new layout subclasses it and defines :meth:`arrange`, which places the flowing children in the
+    content box and returns its size; the layout adds the padding, the box (`fill`, `stroke`, `radius`,
+    `shadow`), size limits and pinned children (:meth:`pin`). Every subclass saves and reopens as
+    itself; ``@svg.component`` also lists it.
+
+    Parameters
+    ----------
+    *children : Element
+        The content, in order.
+    padding : length or sequence of lengths, optional
+        Space inside the edges, like CSS: one length, ``(vertical, horizontal)`` or
+        ``(top, right, bottom, left)``. Defaults to 0.
+    width, height : length, optional
+        Fixed outer size; None sizes the layout to its content. A percentage (``"50%"``) is a
+        share of the parent layout's inner box, and fits the content while the parent itself
+        sizes to its content. Defaults to None.
+    min_width, max_width, min_height, max_height : length, optional
+        Limits on the outer size, whether it fits the content, is fixed, grows or is stretched
+        by the parent; percentages as for `width`. Defaults to None.
+    aspect_ratio : float, optional
+        Width divided by height: a layout given one side takes the other from it, and a layout
+        fitting its content grows the short side to the ratio. Defaults to None.
+    clip : bool, optional
+        Clip the content to the layout's box, so nothing paints outside it and the parent
+        measures the layout by its box alone. Defaults to False.
+    fill : str, Color or paint, optional
+        Fill of the layout's :attr:`box`, the rect sized to the layout behind the children: a theme
+        role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)
+        or a gradient or pattern. A string that parses as a colour is a colour; any other string is
+        a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.
+    stroke : str, Color or paint, optional
+        Outline of the box. Defaults to None.
+    stroke_width : length, optional
+        Outline width of the box. Defaults to None.
+    radius : length, optional
+        Corner radius of the box. Defaults to None (square corners, or the shadow role's radius).
+    shadow : {"card", "raised", "overlay"}, optional
+        Elevation of the box: the theme's shadow token of that level, from the role of the same name
+        (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a
+        `fill`, the box also takes that role's panel look. Defaults to None.
+    measure : {"visual", "geometry"}, optional
+        The box children take up: ``"visual"`` includes what paints outside the geometry
+        (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
+        keep clear of neighbours, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`.
+        Defaults to ``"visual"``.
+    **kwargs
+        Presentation, core and other ``<g>`` attributes in Python spelling.
+
+    Notes
+    -----
+    Lengths are numbers of user units, or lengths with units (``"2mm"``, ``svg.mm(2)``). In a
+    document whose ``viewBox`` counts in a physical unit (``Document(size="a4")``), lengths with
+    units convert to that unit, so ``gap=svg.mm(2)`` is 2 mm on paper.
+
+    The layout order of the children (their :attr:`slots`) is kept apart from their drawing
+    order: :meth:`~svgwriter.Element.to_front`, :meth:`~svgwriter.Element.swap`,
+    :meth:`~svgwriter.Element.sort` and the other drawing-order methods change only which child
+    paints over which, never where it sits. :meth:`move` changes the slot.
+
+    Examples
+    --------
+    A layout of its own: children along a diagonal.
+
+    >>> import svgwriter as svg
+    >>> class Diagonal(svg.Layout):
+    ...     def arrange(self, children, width, height):
+    ...         x = y = 0.0
+    ...         for child in children:
+    ...             box = self.box_of(child)
+    ...             self.put(child, x, y)
+    ...             x, y = x + box.width, y + box.height
+    ...         return x, y
+    >>> Diagonal(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), padding=2).bbox
+    BBox(x=0.0, y=0.0, width=24.0, height=24.0)
+
+    The box model on a built-in layout:
+
+    >>> card = svg.VStack(svg.rect(0, 0, 40, 10), padding=(4, 8), fill="surface", shadow="card")
+    >>> card.bbox
+    BBox(x=0.0, y=0.0, width=56.0, height=18.0)
+
+    A rounded tile; anything the box parameters do not cover goes through :attr:`box`:
+
+    >>> tile = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", radius=8)
+    >>> tile.box.stroke_dasharray = "4 2"
+    >>> tile.box.rx, tile.box.bbox.width, tile.box.stroke_dasharray
+    (8.0, 52.0, '4 2')
+    """
+
+    def __init__(
+        self,
+        *children: Child,
+        padding: PaddingLike = 0,
+        width: LayoutLength | None = None,
+        height: LayoutLength | None = None,
+        min_width: LayoutLength | None = None,
+        max_width: LayoutLength | None = None,
+        min_height: LayoutLength | None = None,
+        max_height: LayoutLength | None = None,
+        aspect_ratio: float | None = None,
+        clip: bool = False,
+        fill: PaintLike = None,
+        stroke: PaintLike = None,
+        stroke_width: LayoutLength | None = None,
+        radius: LayoutLength | None = None,
+        shadow: str | None = None,
+        measure: LayoutMeasure = VISUAL,
+        parts: Mapping[str, Mapping[str, Any]] | None = None,
+        **kwargs: Any,
+    ) -> None:
+        MADE[0] = True
+        self.measure = measure
+        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width, "radius": radius,
+                               "shadow": check_shadow(shadow)}
+        super().__init__(*children, **kwargs)
+        edges(padding)
+        self._padding = padding
+        self._width = width
+        self._height = height
+        if min_width is not None:
+            self.min_width = min_width
+        if max_width is not None:
+            self.max_width = max_width
+        if min_height is not None:
+            self.min_height = min_height
+        if max_height is not None:
+            self.max_height = max_height
+        if aspect_ratio is not None:
+            self.aspect_ratio = aspect_ratio
+        if clip:
+            self.clipped = True
+        self._box_options = {name: value for name, value in box.items() if value is not None}  # type: ignore[misc]
+        self._build_box()
+        for name, change in (parts or {}).items():
+            part = self._layout_parts().get(name)
+            if part is None:
+                continue
+            for key, value in change.items():
+                if value is None:
+                    part.attributes.pop(key, None)
+                else:
+                    part.set(key, value)
+
+    def _layout_parts(self) -> dict[str, Element]:
+        """The layout's own named parts (see :attr:`parts`): its :attr:`box`."""
+        box = self.box
+        return {} if box is None else {"box": box}
+
+    def _part_baseline(self, name: str) -> dict[str, Any]:
+        """The attributes a part of the layout has as the layout styles it, before any edit."""
+        fresh = Rect(0, 0, 1, 1)
+        style_box(fresh, self._box_options)
+        return dict(fresh.attributes)
+
+    def _part_edits(self) -> dict[str, dict[str, Any]]:
+        """How the layout's parts differ from how it styles them (sizes and positions left out), as data."""
+        edits: dict[str, dict[str, Any]] = {}
+        for name, part in self._layout_parts().items():
+            drawn = self._part_baseline(name)
+            change = {key: value if value is None or isinstance(value, (str, int, float)) else str(value)
+                      for key, value in part.attributes.items()
+                      if key not in PART_GEOMETRY and drawn.get(key, _UNSET) != value}
+            change.update({key: None for key in drawn if key not in part.attributes and key not in PART_GEOMETRY})
+            if change:
+                edits[name] = change
+        return edits
+
+    def to_params(self) -> dict[str, Any] | None:
+        """The current options and children in layout order, as the constructor takes them (saved in files).
+
+        Pins (:meth:`pin`) travel with the children.
+
+        Returns
+        -------
+        dict or None
+            Argument names and values, defaults left out; None for a subclass with its own constructor,
+            which is saved by its own arguments.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> column = svg.VStack(svg.rect(0, 0, 4, 4), gap=3)
+        >>> column.gap = 5
+        >>> params = column.to_params()
+        >>> params["gap"], len(params["children"])
+        (5, 1)
+        """
+        if not keeps_constructor(self):
+            return None
+        params: dict[str, Any] = {"children": self.slots} if self._takes_children else {}
+        params.update(self._component_options())
+        return params
+
+    def _component_options(self) -> dict[str, Any]:
+        """The layout options that differ from their defaults, by constructor argument (children left out)."""
+        params: dict[str, Any] = {}
+        for klass in reversed(type(self).__mro__):
+            for name, (attribute, default) in klass.__dict__.get("_parameters", {}).items():
+                value = getattr(self, attribute)
+                if value is default or (type(value) is type(default) and value == default):
+                    params.pop(name, None)
+                else:
+                    params[name] = value
+        edits = self._part_edits()
+        if edits:
+            params["parts"] = edits
+        return params
+
+    parts = property(_parts, doc="""The layout's named parts: its :attr:`box` (a :class:`Callout` also has ``bubble`` and ``content``).
+
+        Edits to a part are saved with the layout and kept when it arranges again.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.VStack(svg.rect(0, 0, 20, 10), padding=4, fill="surface")
+        >>> card.parts.box.opacity = 0.5
+        >>> list(card.parts), card.to_params()["parts"]
+        (['box'], {'box': {'style': 'opacity:0.5'}})
+        """)
+
+

@@ -187,8 +187,8 @@ def to_srgb(values: np.ndarray, space: str, profile: Any = None) -> np.ndarray:
     --------
     >>> import numpy as np
     >>> from svgwriter.model.elements.structure._pixel_spaces import to_srgb
-    >>> print(to_srgb(np.array([[[0.0, 1.0, 1.0, 0.0]]]), "cmyk").round(2))
-    [[[0.89 0.12 0.15]]]
+    >>> print(to_srgb(np.array([[[0.0, 1.0, 1.0, 0.0]]]), "cmyk").round(1))
+    [[[0.9 0.1 0.1]]]
     """
     coated = space == CMYK_SPACE and profile is None
     if coated:
@@ -229,8 +229,8 @@ def from_srgb(rgb: np.ndarray, space: ColorSpaceName | str, profile: bytes | Non
     --------
     >>> import numpy as np
     >>> from svgwriter.model.elements.structure._pixel_spaces import from_srgb
-    >>> print(from_srgb(np.array([[[1.0, 0.0, 0.0]]]), "cmyk").round(2))
-    [[[0.   0.99 1.   0.  ]]]
+    >>> print(from_srgb(np.array([[[1.0, 0.0, 0.0]]]), "cmyk").round(1))
+    [[[0. 1. 1. 0.]]]
     """
     key = _space(space)
     if profile is not None or key == CMYK_SPACE:

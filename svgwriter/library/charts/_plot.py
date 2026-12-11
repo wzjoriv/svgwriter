@@ -6,14 +6,14 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import numpy as np
 
+from ..._internal._component_behavior import redraw
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
 from ...model.pathdata import BBox
-from ..components import Component
 from ._constants import AXIS_GAP, TICKS
 from ._data import is_pandas, plain, values_of
 from ._parts import Legend, axis_space, draw_axis, rotated_reach
@@ -117,12 +117,12 @@ def paint(element: Element, index: int, kind: str, highlight: set[int] | None, c
     return element
 
 
-class Chart(Component):
+class Chart(Group):
     """What every chart shares: a plain size for layouts, pandas input and a matching legend.
 
-    A chart is a :class:`~svgwriter.Component`: assigning a parameter (``chart.data = new``) draws it again,
-    and a saved file opens as the chart. pandas values are kept as lists (a DataFrame as a dict of columns, its
-    index as the ``labels``), so files save without pandas.
+    Each chart is a component (:func:`~svgwriter.component`): assigning a parameter (``chart.data = new``)
+    draws it again, and a saved file opens as the chart. pandas values are kept as lists (a DataFrame as a dict
+    of columns, its index as the ``labels``), so files save without pandas.
 
     Examples
     --------
@@ -131,29 +131,48 @@ class Chart(Component):
     True
     """
 
+    parameters: ClassVar[tuple[str, ...]] = ()
+    """The parameter names, in constructor order."""
+    defaults: ClassVar[dict[str, Any]] = {}
+    """The default value of each optional parameter."""
     width: ClassVar[float]
     height: ClassVar[float]
+    plotted: ClassVar[bool] = True
+    """Whether the chart draws axes (its first two pieces): its parts are then ``x_axis``, ``y_axis`` and ``series``."""
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
+    def _name_parts(self, drawn: list[Element]) -> dict[str, Element]:
+        """The chart's named parts (see :attr:`parts`): the axes, then every mark in one ``series`` group."""
+        if self.plotted:
+            x_axis, y_axis, *marks = drawn
+            return {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*marks)}
+        return {"series": Group(*drawn)}
+
+    def redraw(self) -> None:
+        """Draw the chart again from its parameters, keeping pandas values as plain lists first.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> chart = svg.charts.Bar([3, 1, 2])
+        >>> chart.clear()
+        >>> chart.redraw()
+        >>> len(chart) > 0
+        True
+        """
+        fields = cast("dict[str, Any]", self.__dict__)
         for name in type(self).parameters:
-            value = self.__dict__[name]
+            value = fields.get(name)
             if is_pandas(value) or (name == "data" and isinstance(value, dict)
                                     and any(is_pandas(item) for item in value.values())):
-                object.__setattr__(self, name, self._absorb(name, value))
-
-    def __setattr__(self, name: str, value: Any) -> None:
-        if name in type(self).parameters and (is_pandas(value) or (
-                name == "data" and isinstance(value, dict) and any(is_pandas(item) for item in value.values()))):
-            value = self._absorb(name, value)
-        super().__setattr__(name, value)
+                fields[name] = self._absorb(name, value)
+        redraw(self)
 
     def _absorb(self, name: str, value: Any) -> Any:
         """A pandas value as plain data; the data's index becomes the labels."""
         if name == "data":
             data, index = plain(value)
             if index is not None and "labels" in type(self).parameters:
-                object.__setattr__(self, "labels", index)
+                cast("dict[str, Any]", self.__dict__)["labels"] = index
             return data
         return values_of(value, type(self).__name__, name).tolist()
 

@@ -10,7 +10,9 @@ from __future__ import annotations
 
 from ..._internal._component import COMPONENTS, describe_component
 from ..._internal._presets import SHAPES, browsing
-from ._classes import Arrow, Callout, Cross, Gear, Heart, RegularPolygon, Spiral, Wave
+from ._callouts import OUTLINES as OUTLINES
+from ._callouts import Outline as Outline
+from ._classes import Arrow, Cross, Gear, Heart, RegularPolygon, Spiral, Wave
 from ._drawing import drawing
 from ._functions import dashed_line, dot, outline
 from ._lines import grid, spiral, wave
@@ -21,7 +23,6 @@ from ._symbols import callout, cross, heart
 __all__ = [
     "Arc",
     "Arrow",
-    "Callout",
     "Cross",
     "Gear",
     "Heart",
@@ -49,11 +50,12 @@ __all__ = [
     "wave",
 ]
 
-for _cls, _example in (
+for _cls, _preview in (
         (Star, (0, 0, 20)), (Arc, {"cx": 0, "cy": 0, "rx": 20, "ry": 20, "end": 270}), (RegularPolygon, (0, 0, 20, 6)),
-        (Gear, (0, 0, 20)), (Arrow, (0, 0, 40, 0)), (Heart, (0, 0, 20)), (Spiral, (0, 0, 3, 1, 20)),
-        (Wave, (0, 0, 60, 6, 20)), (Callout, (0, 0, 40, 24, (8, 34))), (Cross, (0, 0, 20))):
-    describe_component(_cls, category="shapes", example=_example)
+        (Gear, (0, 0, 20)), (Arrow, (0, 0, 40, 0)), (Heart, (0, 0, 20)), (Spiral, lambda: Spiral(0, 0, turns=3, start_radius=1, end_radius=20, fill="none", stroke="currentColor")),
+        (Wave, lambda: Wave(0, 0, 60, amplitude=6, wavelength=20, fill="none", stroke="currentColor")),
+        (Cross, (0, 0, 20))):
+    describe_component(_cls, category="shapes", preview=_preview)
 SHAPES.seal()
 COMPONENTS.seal()
 list, get, swatches = browsing(SHAPES, __name__)

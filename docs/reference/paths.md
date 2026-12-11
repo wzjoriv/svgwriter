@@ -12,7 +12,7 @@ operations like any other element.
 | `gear` | `gear(cx, cy, radius, teeth=12)` | `Polygon` |
 | `heart` | `heart(cx, cy, size)` | `Path` |
 | `cross` | `cross(cx, cy, size, *, thickness=None)` | `Polygon` |
-| `callout` | `callout(x, y, width, height, *, tail, corner_radius=8)` | `Path` |
+| `callout` | `callout(x, y, width, height, *, tail, shape="speech", corner_radius=8)` | `Path` |
 | `arrow` | `arrow(x1, y1, x2, y2, head=10)` | `Path` |
 | `grid` | `grid(x, y, width, height, *, rows, cols)` or `*, spacing` | `Path` |
 | `spiral` | `spiral(cx, cy, *, turns, start_radius, end_radius)` | `Path` |
@@ -40,7 +40,7 @@ are `outline`, `line` and `dot`. Presentation keywords you pass go into the inli
 ## Shapes that keep their parameters
 
 The lowercase functions draw plain shapes. The classes `paths.Star`, `paths.Arc`, `paths.RegularPolygon`,
-`paths.Gear`, `paths.Arrow`, `paths.Heart`, `paths.Spiral`, `paths.Wave`, `paths.Callout` and `paths.Cross`
+`paths.Gear`, `paths.Arrow`, `paths.Heart`, `paths.Spiral`, `paths.Wave` and `paths.Cross`
 take the same arguments and keep them: assigning one (`gear.teeth = 8`) redraws the shape, and they are
 [components](../guides/components.md), so a saved file opens as the class again. Each is an ordinary
 path or polygon, so every export format draws it. `paths.star(..., parametric=True)` and

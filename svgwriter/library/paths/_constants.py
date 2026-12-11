@@ -16,6 +16,12 @@ __all__ = [
     "ARC_TURN_PARTS",
     "ARROW_HEAD_ANGLE",
     "CALLOUT_RADIUS",
+    "CALLOUT_SHAPE",
+    "CLOUD_BUMP",
+    "ROUND_RADIUS",
+    "SAME_POINT",
+    "SHOUT_SPIKES",
+    "THOUGHT_DOTS",
     "CALLOUT_TAIL_RATIO",
     "CROSS_THICKNESS_RATIO",
     "DASH_PATTERN",
@@ -121,3 +127,16 @@ ARC_KINDS: Final = ("slice", "arc", "chord")
 ARC_TURN_PARTS: Final = 4
 ARC_MAX_SEGMENTS: Final = 4
 ARC_MIN_RADIUS: Final = 1e-8
+
+CALLOUT_SHAPE: Final = "speech"
+"""The callout outline drawn without `shape=`: a rounded box with a pointed tail."""
+CLOUD_BUMP: Final = 14.0
+"""About how far apart the bumps of a ``"thought"`` cloud are, in user units."""
+THOUGHT_DOTS: Final = (0.45, 0.3, 0.18)
+"""The radii of a ``"thought"`` trail's circles, as fractions of the cloud bump, largest first."""
+SHOUT_SPIKES: Final = 16
+"""How many points a ``"shout"`` burst has around its box."""
+ROUND_RADIUS: Final = 0.4
+"""A ``"round"`` callout's corner radius, as a fraction of its box's shorter side."""
+SAME_POINT: Final = 1e-9
+"""Outline points closer than this are one point (a tail wing on a square corner)."""

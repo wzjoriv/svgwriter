@@ -7,10 +7,11 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from ..._internal._component import component
+from ...model.elements import Group
 from ...model.elements.core import Element
 from ...model.elements.shapes import Circle, Line, Rect
 from ...model.pathdata import BBox
-from ..components import Component
 from ._constants import AXIS_GAP, LABEL_GAP, LEGEND_GAP, LEGEND_SWATCH, TICK_ROTATION, TICKS, TITLE_GAP
 from ._scale import BandScale, Scale, ScaleName, make_scale
 from ._style import box, font_size, highlighted, role, series_role, text, text_width
@@ -120,7 +121,8 @@ def domain_scale(domain: Any, log: bool) -> ScaleName:
     return "log" if log else "linear"
 
 
-class Axis(Component, component="charts.axis"):
+@component("charts.axis")
+class Axis(Group):
     """A chart axis: tick labels on nice numbers, optional grid lines and a title.
 
     The axis line runs from the origin along *size*: rightward for ``"bottom"`` and ``"top"``, downward for
@@ -204,7 +206,8 @@ def _swatch(shape: str, index: int, x: float, y: float, highlight: set[int]) -> 
     return role(Rect(x, y - half, LEGEND_SWATCH, LEGEND_SWATCH, rx=2), series_role(index, "series", highlight))
 
 
-class Legend(Component, component="charts.legend"):
+@component("charts.legend")
+class Legend(Group):
     """Swatches and names of chart series, in the same theme colours as the chart.
 
     Parameters
@@ -280,7 +283,8 @@ class Legend(Component, component="charts.legend"):
         return box(self, width, height)
 
 
-class Title(Component, component="charts.title"):
+@component("charts.title")
+class Title(Group):
     """A chart title with an optional subtitle, as real text in the theme's chart title roles.
 
     Parameters

@@ -19,7 +19,7 @@ doc.save("badge.png", scale=3)
 New here? Start with {doc}`start/installation` and {doc}`start/quickstart`, then the {doc}`start/tutorial`.
 Looking for something specific:
 
-- reusable drawings that save and reopen as themselves: {doc}`guides/components` (`@svg.component`, `svg.Component`)
+- reusable drawings that save and reopen as themselves: {doc}`guides/components` (`@svg.component`)
 - bar, line, pie and other charts: {doc}`guides/charts` (`svg.charts`)
 - millimetres, inches, angles and relative lengths such as `"50%"` and `em`: {doc}`guides/units`
 - adding, moving and removing elements (`el.remove()`): {doc}`guides/documents`

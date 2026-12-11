@@ -5,20 +5,20 @@ import threading
 import pytest
 
 import svgwriter as svg
-from svgwriter.model.layout._frame import Frame
+from svgwriter.model.layout._layout import Layout
 
 
 @pytest.fixture
 def arranged(monkeypatch):
     """A list that counts every real arrangement."""
     calls = []
-    original = Frame._arrange_now
+    original = Layout._arrange_now
 
     def counted(self):
         calls.append(self)
         return original(self)
 
-    monkeypatch.setattr(Frame, "_arrange_now", counted)
+    monkeypatch.setattr(Layout, "_arrange_now", counted)
     return calls
 
 

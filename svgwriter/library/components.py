@@ -1,7 +1,8 @@
-"""Components: browse them (``list``, ``get``, ``swatches``), make them (``@svg.component``) and redraw them (``Component``).
+"""Components: browse them (``list``, ``get``, ``swatches``) and make them (``@svg.component``).
 
-A component is an element class or a function that saved files remember: the file keeps the arguments next
-to the plain SVG, and opening it calls the class or function again. The library's own shape classes
+A component is an element class or a function marked with ``@svg.component``: it is listed here, a class
+draws itself from typed parameters, and saved files keep the arguments next to the plain SVG, so opening
+the file calls the class or function again. The library's own shape classes
 (``svg.paths.Star``) and layouts (``svg.VStack``) are components too, under the categories ``"shapes"`` and
 ``"layout"``.
 
@@ -15,27 +16,88 @@ Examples
 from __future__ import annotations
 
 import builtins
-import inspect
-import sys
-from collections.abc import Iterable
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from .._internal._component import COMPONENTS, FunctionComponent, component
 from .._internal._presets import browsing
-from ..model.elements import Group
-from ..model.elements.core import Element
 
 if TYPE_CHECKING:
-    from typing_extensions import dataclass_transform
-
     from ..document import Document
-else:
 
-    def dataclass_transform(**_: Any) -> Any:
-        return lambda cls: cls
+# -- built-in component names for type checkers (python scripts/dev.py svgwriter component-names write)
+if TYPE_CHECKING:
+    import svgwriter
+
+    class _ChartsComponents:
+        """The built-in components under ``charts.``."""
+
+        area: type[svgwriter.library.charts.Area]
+        Area: type[svgwriter.library.charts.Area]
+        axis: type[svgwriter.library.charts.Axis]
+        Axis: type[svgwriter.library.charts.Axis]
+        bar: type[svgwriter.library.charts.Bar]
+        Bar: type[svgwriter.library.charts.Bar]
+        donut: type[svgwriter.library.charts.Donut]
+        Donut: type[svgwriter.library.charts.Donut]
+        histogram: type[svgwriter.library.charts.Histogram]
+        Histogram: type[svgwriter.library.charts.Histogram]
+        legend: type[svgwriter.library.charts.Legend]
+        Legend: type[svgwriter.library.charts.Legend]
+        line: type[svgwriter.library.charts.Line]
+        Line: type[svgwriter.library.charts.Line]
+        pie: type[svgwriter.library.charts.Pie]
+        Pie: type[svgwriter.library.charts.Pie]
+        scatter: type[svgwriter.library.charts.Scatter]
+        Scatter: type[svgwriter.library.charts.Scatter]
+        title: type[svgwriter.library.charts.Title]
+        Title: type[svgwriter.library.charts.Title]
+
+        def __getattr__(self, name: str) -> Any: ...
+
+    arc: type[svgwriter.library.paths.Arc]
+    Arc: type[svgwriter.library.paths.Arc]
+    arrow: type[svgwriter.library.paths.Arrow]
+    Arrow: type[svgwriter.library.paths.Arrow]
+    box: type[svgwriter.model.layout.Box]
+    Box: type[svgwriter.model.layout.Box]
+    callout: type[svgwriter.model.layout.Callout]
+    Callout: type[svgwriter.model.layout.Callout]
+    cascade: type[svgwriter.model.layout.Cascade]
+    Cascade: type[svgwriter.model.layout.Cascade]
+    cross: type[svgwriter.library.paths.Cross]
+    Cross: type[svgwriter.library.paths.Cross]
+    dashed_line: svgwriter.library.components.FunctionComponent[..., Any]
+    dot: svgwriter.library.components.FunctionComponent[..., Any]
+    gear: type[svgwriter.library.paths.Gear]
+    Gear: type[svgwriter.library.paths.Gear]
+    grid: type[svgwriter.model.layout.Grid]
+    Grid: type[svgwriter.model.layout.Grid]
+    heart: type[svgwriter.library.paths.Heart]
+    Heart: type[svgwriter.library.paths.Heart]
+    hstack: type[svgwriter.model.layout.HStack]
+    HStack: type[svgwriter.model.layout.HStack]
+    outline: svgwriter.library.components.FunctionComponent[..., Any]
+    pptx_text: Any
+    PptxText: Any
+    regular_polygon: type[svgwriter.library.paths.RegularPolygon]
+    RegularPolygon: type[svgwriter.library.paths.RegularPolygon]
+    spacer: type[svgwriter.model.layout.Spacer]
+    Spacer: type[svgwriter.model.layout.Spacer]
+    spiral: type[svgwriter.library.paths.Spiral]
+    Spiral: type[svgwriter.library.paths.Spiral]
+    star: type[svgwriter.library.paths.Star]
+    Star: type[svgwriter.library.paths.Star]
+    text_block: type[svgwriter.model.layout.TextBlock]
+    TextBlock: type[svgwriter.model.layout.TextBlock]
+    vstack: type[svgwriter.model.layout.VStack]
+    VStack: type[svgwriter.model.layout.VStack]
+    wave: type[svgwriter.library.paths.Wave]
+    Wave: type[svgwriter.library.paths.Wave]
+    charts: _ChartsComponents
+# -- end of built-in component names
 
 
-__all__ = ["Component", "FunctionComponent", "categories", "component", "get", "list", "swatches"]
+__all__ = ["ComponentGroup", "FunctionComponent", "categories", "component", "get", "list", "swatches"]
 
 _UNSORTED = "other"
 """The category of components that declare none."""
@@ -86,7 +148,7 @@ def categories() -> builtins.list[str]:
 
 
 def swatches() -> Document:
-    """A sheet of every component drawn from its example call, one section per category.
+    """A sheet of every component drawn from its preview, one section per category.
 
     Returns
     -------
@@ -116,186 +178,86 @@ def swatches() -> Document:
     return doc
 
 
-def __getattr__(name: str) -> Any:
-    """A component by name (``svg.components.star``); names with dots go through :func:`get`."""
-    if name.startswith("_"):
-        raise AttributeError(name)
-    found = COMPONENTS.find(name)
-    if found is None:
-        raise COMPONENTS.missing(name)
-    return found
+def _key(name: str) -> str:
+    return name.replace("_", "").replace(".", "").lower()
 
 
-def _annotations(cls: type) -> dict[str, Any]:
-    """The class's own annotations, without evaluating them."""
-    if sys.version_info >= (3, 14):
-        import annotationlib
+def _resolve(prefix: str, name: str) -> Any:
+    """The component or namespace *name* stands for under *prefix* (``""`` at the top)."""
+    full = f"{prefix}.{name}" if prefix else name
+    found = COMPONENTS.find(full)
+    if found is not None:
+        return found
+    start = f"{prefix}." if prefix else ""
+    local = [entry[len(start):] for entry in _all() if entry.startswith(start)]
+    for entry in local:
+        if "." not in entry and _key(entry) == _key(name):
+            return COMPONENTS.get(start + entry)
+    if any(entry.startswith(f"{name}.") for entry in local):
+        return ComponentGroup(full)
+    raise COMPONENTS.missing(full)
 
-        return annotationlib.get_annotations(cls, format=annotationlib.Format.FORWARDREF)
-    return dict(cls.__dict__.get("__annotations__", {}))
+
+def _listing(prefix: str) -> builtins.list[str]:
+    """The names under *prefix*: registered names, class names and nested prefixes."""
+    start = f"{prefix}." if prefix else ""
+    names: set[str] = set()
+    for entry in _all():
+        if not entry.startswith(start):
+            continue
+        local = entry[len(start):]
+        head, dot, _ = local.partition(".")
+        if dot:
+            names.add(head)
+            continue
+        names.add(local)
+        spelled = getattr(COMPONENTS.find(entry), "__name__", None)
+        if isinstance(spelled, str) and _key(spelled) == _key(local):
+            names.add(spelled)
+    return sorted(names)
 
 
-def _class_var(annotation: Any) -> bool:
-    if isinstance(annotation, str):
-        return annotation.replace("typing.", "").startswith("ClassVar")
-    return annotation is ClassVar or getattr(annotation, "__origin__", None) is ClassVar
-
-
-@dataclass_transform()
-class Component(Group):
-    """A group drawn from typed parameters: setting one draws it again, and saved files keep the new value.
-
-    Declare the parameters as annotated class attributes (a default makes one optional) and draw the content
-    in :meth:`draw`. The constructor takes the parameters in order or by name, plus presentation attributes
-    by name. Assigning a parameter (``gauge.value = 70``) calls :meth:`redraw`.
+class ComponentGroup:
+    """The components under a dotted prefix (``svg.components.charts``): read them as attributes.
 
     Parameters
     ----------
-    *args
-        The parameters, in the order they are declared.
-    **kwargs
-        Parameters by name, and presentation attributes of the group.
+    prefix : str
+        The names' common start, without the last dot (``"charts"``).
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> class Gauge(svg.Component):
-    ...     value: float = 50
-    ...     width: float = 80
-    ...
-    ...     def draw(self):
-    ...         return [svg.rect(0, 0, self.width, 8, fill="#ddd"),
-    ...                 svg.rect(0, 0, self.width * self.value / 100, 8, fill="teal")]
-    >>> gauge = Gauge(30)
-    >>> gauge.value = 70
-    >>> gauge[1].width, gauge.to_params()
-    (56.0, {'value': 70, 'width': 80})
-
-    Notes
-    -----
-    Edit the content through the parameters: children added by hand are replaced at the next redraw.
+    >>> svg.components.charts.bar is svg.components.charts.Bar is svg.charts.Bar
+    True
+    >>> "Bar" in dir(svg.components.charts)
+    True
     """
 
-    parameters: ClassVar[tuple[str, ...]] = ()
-    """The parameter names, in constructor order."""
-    defaults: ClassVar[dict[str, Any]] = {}
-    """The default value of each optional parameter."""
+    __slots__ = ("prefix",)
 
-    def __init_subclass__(cls, **kwargs: Any) -> None:
-        names = [*cls.parameters]
-        for name, annotation in _annotations(cls).items():
-            if not name.startswith("_") and not _class_var(annotation) and name not in names:
-                names.append(name)
-        cls.parameters = tuple(names)
-        defaults = dict(cls.defaults)
-        defaults.update({name: cls.__dict__[name] for name in names if name in cls.__dict__})
-        cls.defaults = defaults
-        fields = []
-        for name in names:
-            default = defaults.get(name, inspect.Parameter.empty)
-            if fields and fields[-1].default is not inspect.Parameter.empty and default is inspect.Parameter.empty:
-                raise TypeError(f"{cls.__name__}: parameter {name!r} without a default follows one with a default")
-            fields.append(inspect.Parameter(name, inspect.Parameter.POSITIONAL_OR_KEYWORD, default=default))
-        fields.append(inspect.Parameter("kwargs", inspect.Parameter.VAR_KEYWORD))
-        cls.__signature__ = inspect.Signature(fields)  # type: ignore[attr-defined]
-        super().__init_subclass__(**kwargs)
+    def __init__(self, prefix: str) -> None:
+        self.prefix = prefix
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        names = type(self).parameters
-        if len(args) > len(names):
-            raise TypeError(f"{type(self).__name__} takes {len(names)} parameters, got {len(args)}")
-        values = dict(zip(names, args, strict=False))
-        for name in names:
-            if name in kwargs:
-                if name in values:
-                    raise TypeError(f"{type(self).__name__} got {name!r} twice")
-                values[name] = kwargs.pop(name)
-        defaults = type(self).defaults
-        missing = [name for name in names if name not in values and name not in defaults]
-        if missing:
-            raise TypeError(f"{type(self).__name__} needs {', '.join(map(repr, missing))}")
-        super().__init__(**kwargs)
-        for name in names:
-            object.__setattr__(self, name, values[name] if name in values else defaults[name])
-        self.redraw()
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return _resolve(self.prefix, name)
 
-    def __setattr__(self, name: str, value: Any) -> None:
-        if name in type(self).parameters:
-            object.__setattr__(self, name, value)
-            self.redraw()
-            return
-        super().__setattr__(name, value)
+    def __dir__(self) -> builtins.list[str]:
+        return _listing(self.prefix)
 
-    def draw(self) -> Element | Iterable[Element] | None:
-        """The content, from the parameters: an element, several, or None after adding them with ``self.add``.
-
-        Returns
-        -------
-        Element or iterable of Element or None
-            What to put in the group.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> class Dot(svg.Component):
-        ...     r: float = 4
-        ...
-        ...     def draw(self):
-        ...         return svg.circle(0, 0, self.r)
-        >>> Dot(r=6)[0].r
-        6.0
-        """
-        return None
-
-    def redraw(self) -> None:
-        """Replace the content with what :meth:`draw` returns now.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> class Dot(svg.Component):
-        ...     r: float = 4
-        ...
-        ...     def draw(self):
-        ...         return svg.circle(0, 0, self.r)
-        >>> dot = Dot()
-        >>> dot.clear()
-        >>> dot.redraw()
-        >>> len(dot)
-        1
-        """
-        self.clear()
-        drawn = self.draw()
-        if drawn is None:
-            return
-        if isinstance(drawn, Element) or not isinstance(drawn, Iterable):
-            self.add(drawn)
-        else:
-            for child in drawn:
-                self.add(child)
-
-    def to_params(self) -> dict[str, Any]:
-        """The current parameters (saved in files).
-
-        Returns
-        -------
-        dict
-            Parameter names and values.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> class Dot(svg.Component):
-        ...     r: float = 4
-        ...
-        ...     def draw(self):
-        ...         return svg.circle(0, 0, self.r)
-        >>> Dot(9).to_params()
-        {'r': 9}
-        """
-        return {name: self.__dict__[name] for name in type(self).parameters}
+    def __repr__(self) -> str:
+        return f"<components {self.prefix}.*: {', '.join(_listing(self.prefix))}>"
 
 
-from .._internal._namespace import public_dir as _public_dir  # noqa: E402
+def __getattr__(name: str) -> Any:
+    """A component by name (``svg.components.star``), by class name (``svg.components.Star``), or the group
+    under a dotted prefix (``svg.components.charts``)."""
+    if name.startswith("_"):
+        raise AttributeError(name)
+    return _resolve("", name)
 
-__dir__ = _public_dir(globals())
+
+def __dir__() -> builtins.list[str]:
+    return sorted({*__all__, *_listing("")})

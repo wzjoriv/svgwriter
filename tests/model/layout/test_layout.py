@@ -230,7 +230,7 @@ def test_shortcuts_add_children_to_a_stack():
     column = svg.VStack(gap=2)
     column.rect(0, 0, 10, 4)
     column.circle(0, 0, 3)
-    column.arrange()
+    column.settle()
     assert [child.tag for child in column] == ["rect", "circle"]
     assert column[1].bbox.y == 6
 
@@ -264,13 +264,13 @@ def test_box_fill_accepts_colours_roles_and_paints():
 
 
 def test_layout_pass_arranges_a_group_whose_id_was_left_by_another():
-    from svgwriter.model.layout._frame import _layout_pass
+    from svgwriter.model.layout._pass import layout_pass as _layout_pass
 
     stale = svg.VStack(svg.rect(0, 0, 5, 5))
     stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10))
     with _layout_pass() as done:
         done[id(stack)] = stale
-        stack.arrange()
+        stack.settle()
     assert stack.bbox.height == 20
 
 

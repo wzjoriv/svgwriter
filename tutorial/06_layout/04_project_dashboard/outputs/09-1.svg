@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="350" height="281.25" viewBox="0 0 350 281.25" version="1.1">
   <defs>
-    <linearGradient id="s58264a-linearGradient1" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="s826512-linearGradient1" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#38bdf8"/>
       <stop offset="1" stop-color="#0284c7"/>
     </linearGradient>
@@ -17,36 +17,36 @@
         <rect x="0" y="0" width="148" height="94.4531" rx="12" fill="white" stroke="#e2e8f0"/>
         <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Temperature</text>
         <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">21 &#176;C</text>
-        <g transform="translate(14 72.4531)" svgwriter:component="__main__.Meter" svgwriter:params="{&quot;value&quot;:0.55}" svgwriter:hash="171b3abc9249f446">
+        <g transform="translate(14 72.4531)" svgwriter:component="tutorial.meter" svgwriter:params="{&quot;value&quot;:0.55,&quot;width&quot;:120}" svgwriter:hash="171b3abc9249f446">
           <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
-          <rect x="0" y="0" width="66" height="8" rx="4" fill="url(#s58264a-linearGradient1) #1da0e0"/>
+          <rect x="0" y="0" width="66" height="8" rx="4" fill="url(#s826512-linearGradient1) #1da0e0"/>
         </g>
       </g>
       <g transform="translate(161.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:14,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#e2e8f0&quot;,&quot;radius&quot;:12,&quot;gap&quot;:8}" svgwriter:hash="d1aa1572569fe6a5">
         <rect x="0" y="0" width="148" height="94.4531" rx="12" fill="white" stroke="#e2e8f0"/>
         <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Humidity</text>
         <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">64 %</text>
-        <g transform="translate(14 72.4531)" svgwriter:component="__main__.Meter" svgwriter:params="{&quot;value&quot;:0.64}" svgwriter:hash="23f5b2135d469736">
+        <g transform="translate(14 72.4531)" svgwriter:component="tutorial.meter" svgwriter:params="{&quot;value&quot;:0.64,&quot;width&quot;:120}" svgwriter:hash="23f5b2135d469736">
           <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
-          <rect x="0" y="0" width="76.8" height="8" rx="4" fill="url(#s58264a-linearGradient1) #1da0e0"/>
+          <rect x="0" y="0" width="76.8" height="8" rx="4" fill="url(#s826512-linearGradient1) #1da0e0"/>
         </g>
       </g>
       <g transform="translate(0.5 107.9531)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:14,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#e2e8f0&quot;,&quot;radius&quot;:12,&quot;gap&quot;:8}" svgwriter:hash="27b7d6b0d68a130c">
         <rect x="0" y="0" width="148" height="94.4531" rx="12" fill="white" stroke="#e2e8f0"/>
         <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Wind</text>
         <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">12 km/h</text>
-        <g transform="translate(14 72.4531)" svgwriter:component="__main__.Meter" svgwriter:params="{&quot;value&quot;:0.3}" svgwriter:hash="5d5c4082b30f8bba">
+        <g transform="translate(14 72.4531)" svgwriter:component="tutorial.meter" svgwriter:params="{&quot;value&quot;:0.3,&quot;width&quot;:120}" svgwriter:hash="5d5c4082b30f8bba">
           <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
-          <rect x="0" y="0" width="36" height="8" rx="4" fill="url(#s58264a-linearGradient1) #1da0e0"/>
+          <rect x="0" y="0" width="36" height="8" rx="4" fill="url(#s826512-linearGradient1) #1da0e0"/>
         </g>
       </g>
       <g transform="translate(161.5 107.9531)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:14,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#e2e8f0&quot;,&quot;radius&quot;:12,&quot;gap&quot;:8}" svgwriter:hash="9f4e62685357c447">
         <rect x="0" y="0" width="148" height="94.4531" rx="12" fill="white" stroke="#e2e8f0"/>
         <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Sunshine</text>
         <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">7 h</text>
-        <g transform="translate(14 72.4531)" svgwriter:component="__main__.Meter" svgwriter:params="{&quot;value&quot;:0.7}" svgwriter:hash="9173fcb0ad4004a9">
+        <g transform="translate(14 72.4531)" svgwriter:component="tutorial.meter" svgwriter:params="{&quot;value&quot;:0.7,&quot;width&quot;:120}" svgwriter:hash="9173fcb0ad4004a9">
           <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
-          <rect x="0" y="0" width="84" height="8" rx="4" fill="url(#s58264a-linearGradient1) #1da0e0"/>
+          <rect x="0" y="0" width="84" height="8" rx="4" fill="url(#s826512-linearGradient1) #1da0e0"/>
         </g>
       </g>
     </g>

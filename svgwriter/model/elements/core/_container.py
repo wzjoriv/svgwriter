@@ -112,6 +112,47 @@ class Container(Element, Generic[ChildT]):
 
         replace_in_parent(self[index], element)  # type: ignore[arg-type]
 
+    def __delitem__(self, index: int | slice | Iterable[int] | Iterable[bool]) -> None:
+        """``del group[i]``, ``del group[1:3]``, ``del group[[0, 2]]`` or ``del group[mask]``: remove child elements.
+
+        Positions count child elements as ``group[i]`` does; a sequence (or numpy array) of positions, or of
+        booleans one per child, removes several. On a component the next redraw draws them again; edit its
+        :attr:`parts` for lasting changes.
+
+        Raises
+        ------
+        IndexError
+            For a position past the children.
+        TypeError
+            For an index of another kind.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> g = svg.group(*(svg.circle(i, 0, 1) for i in range(5)))
+        >>> del g[0]
+        >>> del g[1:3]
+        >>> del g[[True, False]]
+        >>> [c.cx for c in g]
+        [4.0]
+        """
+        items = list(self)
+        if isinstance(index, (int, slice)):
+            chosen = [items[index]] if isinstance(index, int) else items[index]
+        elif isinstance(index, (str, bytes)) or not isinstance(index, Iterable):
+            raise TypeError(f"<{self.tag}> children are deleted by position, slice, positions or a mask, "
+                            f"not {type(index).__name__}")
+        else:
+            picks = list(index)
+            if picks and all(isinstance(p, bool) or type(p).__name__ == "bool_" for p in picks):
+                if len(picks) > len(items):
+                    raise IndexError(f"a mask of {len(picks)} for {len(items)} children")
+                chosen = [item for item, keep in zip(items, picks, strict=False) if keep]
+            else:
+                chosen = [items[int(p)] for p in picks]
+        for child in chosen:
+            self.remove(child)
+
 
 class GraphicsContainer(  # type: ignore[misc]
     ElementFactory,

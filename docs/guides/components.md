@@ -9,8 +9,8 @@ import svgwriter as svg
 class Badge(svg.Group):
     def __init__(self, label, *, size=24, **kwargs):
         super().__init__(**kwargs)
-        self.add(svg.rect(0, 0, size, size, rx=4, fill="gold"))
-        self.add(svg.text(label, x=size / 2, y=size * 0.65, text_anchor="middle"))
+        plate = self.add(svg.rect(0, 0, size, size, rx=4, fill="gold"))
+        self.add(svg.text(label)).center = plate.center
 
 
 doc = svg.Document(100, 40)
@@ -24,21 +24,31 @@ print(type(badge).__name__)  # Badge
 That is the whole recipe: no registration, no extra methods. Every program draws the file as an ordinary
 `<g>` with a rect and a text; svgwriter also sees the `Badge`.
 
+There are two levels:
+
+- **every element subclass** (a `Group`, an `Image`, a layout...) saves and reopens as itself, under its
+  import path (`"mypkg.widgets.Badge"`), while its module is loaded. It stays unlisted;
+- **`@svg.component`** also registers it: `svg.components.list()`, `get` and `swatches()` show it, it can
+  have a short saved name and a category, and a class draws itself from typed parameters
+  ([below](#draw-from-typed-parameters)). Functions that return an element become components the same way.
+
 ## Function components
 
 A function that returns an element becomes a component with `@svg.component`. Calling it returns the
 element; the call is recorded, so saving and opening the file calls the function again:
 
 ```python
-@svg.component("brand.badge")
+@svg.component("brand.badge", preview={"text": "New"})
 def badge(text: str, color: str = "teal") -> svg.Group:
-    return svg.group(svg.rect(0, 0, 60, 20, rx=10, fill=color),
-                     svg.text(text, x=30, y=14, text_anchor="middle", fill="white"))
+    plate = svg.rect(0, 0, 60, 20, rx=10, fill=color)
+    label = svg.text(text, fill="white")
+    label.center = plate.center
+    return svg.group(plate, label)
 
 
 doc = svg.Document(140, 30)
 doc.add(badge("New")).translate(5, 5)
-doc.add(badge("Sale", color="crimson")).translate(75, 5)
+doc.add(badge("Sale", color="crimson")).place(75, 5, at="top_left")
 doc.save("labels.svg")
 
 opened = svg.Document.open("labels.svg")   # each badge is badge("New") and badge("Sale", color=...) again
@@ -49,9 +59,25 @@ opened = svg.Document.open("labels.svg")   # each badge is badge("New") and badg
 it a component is the recorded call. Editing it after the call (adding a child) saves it as plain SVG,
 like a class.
 
-The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Box`, `TextBlock`,
-`Spacer`) come back as live layouts, and the shape classes in `svg.paths` (`Star`, `Arc`, `RegularPolygon`,
-`Gear`, `Arrow`, `Heart`, `Spiral`, `Wave`, `Callout`, `Cross`) come back with their parameters, ready to
+Return a mapping instead to name the pieces: the call gives one group whose `parts` are those names, and
+edits to them are saved with the call (see [Editing a component](#editing-a-component)):
+
+```python
+@svg.component("brand.tag", preview={"text": "New"})
+def tag(text: str) -> dict:
+    plate = svg.rect(0, 0, 60, 20, rx=10, fill="teal")
+    label = svg.text(text, fill="white")
+    label.center = plate.center
+    return {"plate": plate, "label": label}
+
+
+sale = tag("Sale")
+sale.parts.plate.fill = "crimson"     # saved and reopened with the call
+```
+
+The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Box`, `Cascade`, `TextBlock`,
+`Spacer`, `Callout`) come back as live layouts, and the shape classes in `svg.paths` (`Star`, `Arc`, `RegularPolygon`,
+`Gear`, `Arrow`, `Heart`, `Spiral`, `Wave`, `Cross`) come back with their parameters, ready to
 edit:
 
 ```python
@@ -100,14 +126,15 @@ plain SVG elements. After opening, `element.plain()` returns a copy of one objec
 `doc.plain()` a copy of the whole document; `doc.save(path, plain=True)` writes plain SVG without the
 svgwriter data.
 
-## Redraw on change: `svg.Component`
+## Draw from typed parameters
 
-`svg.Component` is a group drawn from typed parameters. Declare them as annotated class attributes (a
-default makes one optional) and return the content from `draw()`. Setting a parameter draws it again, and
-the next save keeps the new value:
+`@svg.component` on a class makes its annotated class attributes its parameters (a default makes one
+optional). Return the content from `draw()`; setting a parameter draws it again, and the next save keeps
+the new value:
 
 ```python
-class Gauge(svg.Component):
+@svg.component("brand.gauge", category="meters")
+class Gauge(svg.Group):
     value: float = 50
     width: float = 80
 
@@ -123,38 +150,93 @@ doc.add(gauge)
 doc.save("gauge.svg")     # opens as Gauge(value=70, width=80)
 ```
 
-The constructor takes the parameters in order or by name, plus presentation attributes by name
-(`Gauge(30, opacity=0.8)`); type checkers see the parameters as the constructor's. `draw()` returns an
-element, several, or None after adding them with `self.add`. `gauge.parameters` names the parameters,
-`gauge.to_params()` returns their values and `gauge.redraw()` draws again by hand.
+A class without its own `__init__` gets a constructor taking the parameters in order or by name, plus the
+element's attributes by name (`Gauge(30, opacity=0.8)`); type checkers see the parameters as the
+constructor's. `draw()` returns an element, several, or None after adding them with `self.add`.
+`Gauge.parameters` names the parameters and `gauge.redraw()` draws again by hand. Subclasses add their own annotated parameters after the inherited ones.
 
-## Write your own component
-
-Most classes need nothing beyond their constructor. Give a class `to_params()` (and `from_params()`) when
-its constructor arguments are not the best record, for instance because the object stays editable after it
-is made; `component="name"` on the class line (or `@svg.component("name")` above it) sets a short name to
-save (the default is the module path, `"mypkg.widgets.Meter"`), and `component=False` keeps a class plain.
+It works on any element class. An element that holds no children sets its own attributes in `draw()`:
 
 ```python
-class Meter(svg.Group, component="meter"):
-    def __init__(self, value, *, width=80):
-        super().__init__()
-        self.value, self.span = value, width
-        self.add(svg.rect(0, 0, width, 8, fill="#ddd"))
-        self.add(svg.rect(0, 0, width * value, 8, fill="teal"))
+@svg.component("brand.thumb")
+class Thumb(svg.Image):
+    size: float = 32
 
-    def to_params(self):
-        return {"value": self.value, "width": self.span}
-
-    @classmethod
-    def from_params(cls, params):
-        return cls(params["value"], width=params["width"])
+    def draw(self):
+        self.width = self.height = self.size
 
 
-doc = svg.Document(100, 20)
-doc.add(Meter(0.4))
-print(type(svg.Document.from_string(doc.to_string())[0]).__name__)  # Meter
+thumb = Thumb(48, href="logo.png")
+thumb.size = 64           # width and height follow
 ```
+
+On a layout, `draw()` fills it while its box stays. Give the class a constructor that takes its
+parameters and passes the rest on, so the layout's own options (`padding`, `fill`, `offset`...) go through
+and type checkers see both:
+
+```python
+@svg.component("brand.deck")
+class Deck(svg.Cascade):
+    count: int = 3
+
+    def __init__(self, count: int = 3, **options):
+        super().__init__(**options)
+        self.count = count
+
+    def draw(self):
+        return [svg.rect(0, 0, 40, 56, rx=4, fill="white", stroke="#94a3b8") for _ in range(self.count)]
+
+
+deck = Deck(4, offset=(6, 3), padding=4, fill="#f1f5f9")
+deck.count = 5            # five cards, same box
+```
+
+A component with its own constructor draws once that constructor returns, and saves its current
+parameters. Without one, the generated constructor also accepts the layout's options at run time, but type
+checkers read it from the annotations alone (that is how `dataclass_transform` works) and flag them.
+
+## Editing a component
+
+A component stays live while you change it through its parameters and its parts:
+
+- **parameters**: `gauge.value = 70`, `chart.data = [...]`, `stack.gap = 8`. It draws again and the next
+  save keeps the new values;
+- **parts**: `draw()` names its pieces by returning a mapping (`{"track": ..., "bar": ...}`), and
+  `component.parts.track` is that piece. Edit it like any element (`fill`, `opacity`, `stroke`, a
+  transform) and the change is re-applied after every redraw and saved with the file. svgwriter's charts
+  name `x_axis`, `y_axis` and `series`; layouts name their `box`; a `Callout` names `bubble` and `content`.
+  `parts.reset()` undoes the edits. Parts can't be deleted: leave a piece out through a parameter where
+  the component has one (`x_label=None` drops a chart's axis title);
+- **anything else** (deleting a child, `del chart[0]`, adding one, editing a child by position) is undone by
+  the next redraw, and the component saves as plain SVG. For free edits, take a plain copy first:
+  `element.plain()` returns ordinary elements that no longer redraw.
+
+```python
+@svg.component("meter", preview={"value": 0.4})
+class Meter(svg.Group):
+    value: float = 0.5
+    width: float = 80
+
+    def draw(self):
+        return {"track": svg.rect(0, 0, self.width, 8, rx=4, fill="#e2e8f0"),
+                "bar": svg.rect(0, 0, self.width * self.value, 8, rx=4, fill="teal")}
+
+
+meter = Meter(0.4)
+meter.parts.bar.fill = "crimson"   # an edit to a part: kept
+meter.value = 0.8                  # redrawn, still crimson
+doc = svg.Document(100, 20)
+doc.add(meter)
+print(type(svg.Document.from_string(doc.to_string())[0]).__name__)  # Meter, value 0.8, crimson bar
+
+flat = meter.plain()               # plain elements: edit freely, it no longer redraws
+del flat[0]
+```
+
+A class with its own `__init__` works too: its arguments are recorded when the object is made and passed
+again when the file opens, so nothing else is needed.
+
+## Native writers
 
 Exporters that know a native object for a format (a PowerPoint shape, a DXF block) look up a native writer
 with `svg.registry.component.native_for(element, "pptx")`; attach one on the class line,
@@ -165,24 +247,33 @@ with `svg.registry.component.native_for(element, "pptx")`; attach one on the cla
 
 `svg.components` browses every component like the other catalogues: `list()` names them, `get(name)`
 returns the class or function, and `swatches()` draws a sheet of them, one section per category.
-`@svg.component` takes the category and a small example for the sheet:
+Only `@svg.component` classes and functions are listed. `@svg.component` takes the category and a small
+preview for the sheet:
 
 ```python
-@svg.component("brand.pill", category="labels", example=lambda: pill("Draft"))
+@svg.component("brand.pill", category="labels", preview=lambda: pill("Draft"))
 def pill(text: str) -> svg.Group:
     return svg.group(svg.rect(0, 0, 50, 16, rx=8, fill="#e2e8f0"), svg.text(text, x=25, y=12, text_anchor="middle"))
 
 
 svg.components.list("labels")        # ['brand.pill']
-svg.components.categories()          # ['labels', 'layout', 'office', 'other', 'shapes']
+svg.components.categories()          # ['charts', 'labels', 'layout', 'meters', 'office', 'other', 'shapes']
 svg.components.swatches()            # a document; a notebook shows it
 ```
 
-The example is a function returning an element, or the arguments to call the component with: a dict of
-keywords (`example={"text": "Draft"}`) or a tuple of positional ones. Without one the sheet calls the
+The preview is a function returning an element, or the arguments to call the component with: a dict of
+keywords (`preview={"text": "Draft"}`) or a tuple of positional ones. Without one the sheet calls the
 component with no arguments. svgwriter's own shape classes are listed under `"shapes"` and the layouts
 under `"layout"`; components that declare no category are under `"other"`.
 `svg.registry.component.describe(name)` says what one takes.
+
+Every component is also an attribute, under its name or its class name: `svg.components.vstack` and
+`svg.components.VStack` are `svg.VStack`, and dotted names nest, so `svg.components.charts.Bar` is the bar
+chart and `svg.components.mypkg.badge` a package's badge. Tab completion lists them, and editors know the
+type of every built-in one.
+
+A component can be as small as a styled shape: `svg.paths.dot`, `dashed_line` and `outline` are function
+components, so a saved file opens them as `dot(...)` again.
 
 ## Components from packages
 

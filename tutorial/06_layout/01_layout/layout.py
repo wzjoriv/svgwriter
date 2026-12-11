@@ -1,7 +1,7 @@
 """# Layout
 
 You will build: a calculator whose keys, keypad and card size themselves, so changing one setting re-lays out
-the whole design.
+the whole design, a shelf of price tags with pinned ribbons, and a pile of notes with a speech bubble.
 
 Run it from this folder with ``python layout.py``, or open ``layout.ipynb``.
 """
@@ -88,7 +88,7 @@ both
 # Every layout draws its own box: `padding` inside, then `fill`, `stroke`, `radius` and a theme `shadow`
 # (`"card"`, `"raised"` or `"overlay"`). A `Box` layers its children in that box, so a `Box` around one
 # column is a card. Here a shelf of price tags: big dollars with small raised cents, a unit price, a barcode
-# of thin rects, and a ribbon placed on each finished tag's corner by its points.
+# of thin rects, and a ribbon pinned on each tag's corner with `card.pin`, so it floats over the paper.
 
 # %%
 INK = "#1c1917"
@@ -106,7 +106,7 @@ def barcode(seed: int) -> svg.HStack:
 
 
 def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str, colour: str,
-        seed: int) -> svg.Group:
+        seed: int) -> svg.Box:
     """One shelf tag on warm paper, with its ribbon on the top-left corner."""
     body = svg.VStack(
         svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),
@@ -118,13 +118,12 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
         barcode(seed),
         gap=6, align="center",
     )
-    card = svg.Box(body, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
-                   radius=8, shadow="raised")
     label = svg.Box(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
                     padding=(3, 8), fill=colour, radius=3)
-    corner = card.top_left
-    label.place(corner.x + 8, corner.y + 8, at="top_left")
-    return svg.group(card, label)
+    card = svg.Box(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
+                   radius=8, shadow="raised")
+    card.pin(label, "top-left", offset=(8, 8))
+    return card
 
 
 shelf = svg.Document(theme="light")
@@ -138,18 +137,50 @@ shelf.save("01_shelf_tags.svg")
 shelf
 
 # %% [markdown]
-# Children can size themselves too. `svg.layout.item` pins a memory badge on the display's top-right
-# corner without changing the display's size, and a `TextBlock` wraps a long note to the card's width,
-# at most two lines. Next: [6.2 Components](../02_components/components.py) makes shapes of your own that
-# survive saving.
+# A layout can float a child, too. `display.pin` puts a memory badge on the display's top-right corner
+# without changing the display's size, and a `TextBlock` wraps a long note to the card's width,
+# at most two lines.
 
 # %%
 badge = svg.Box(svg.text("M", font_size=11).as_role("text"), padding=(2, 6),
                 fill="accent", radius=8)
-display.append(svg.layout.item(badge, pin=("center", "top_right"), offset=(-8, 0)))
+display.append(badge)
+display.pin(badge, ("center", "top-right"), offset=(-8, 0))
 note = svg.TextBlock("Memory holds 3.14159265358979; press M again to recall it, or C twice to clear "
                      "both the display and the memory. Long-press any key to see what it does, and swipe the display "
                      "left to delete the last digit.", font_size=12, max_lines=2).as_role("caption")
 card.append(note)
 doc.save("01_calculator_note.svg")
 doc
+
+# %% [markdown]
+# Two more layouts. A `Cascade` piles its children, each one `offset` further on and turned by an angle from
+# the `rotate` range, like notes dropped on a desk. A `Callout` is a speech bubble: its outline fits the text
+# (wrapped to `width`) and its tail starts from a point of the box, here the left edge.
+
+# %%
+notes = svg.Cascade(
+    *(svg.TextBlock(text, width=110, font_size=12, padding=10, fill=paper, shadow="card")
+      for text, paper in (("Buy oat milk", "#fef08a"), ("Call the bakery", "#bbf7d0"), ("Shelf tags!", "#fecaca"))),
+    offset=(34, 34), rotate=(-8, 8), seed=4,
+)
+bubble = svg.Callout("Three things before noon, and the tags come first.", width=150, tail="left",
+                     tail_offset=(-18, 10), stroke="#44403c", font_size=13)
+desk = svg.Document(theme="light")
+desk += svg.HStack(notes, bubble, gap=40, padding=24, align="center", fill="#f5f5f4")
+desk.save("01_callouts.svg")
+desk
+
+# %% [markdown]
+# `shape=` picks the bubble's outline: `"speech"` (the default), `"rect"`, `"round"`, `"thought"` and
+# `"shout"`. Each one fits the text and follows the tail, and `svg.paths.callout(shape=...)` draws the same
+# outline as a plain path. Next: [6.2 Components](../02_components/components.py) makes shapes of your own
+# that survive saving.
+
+# %%
+kinds = svg.Document(theme="light")
+kinds += svg.HStack(*(svg.Callout(name.title(), shape=name, stroke="#44403c", font_size=13, tail_offset=(18, 22))
+                      for name in ("speech", "rect", "round", "thought", "shout")),
+                    gap=28, padding=(20, 24, 40, 24), align="start", fill="#f5f5f4")
+kinds.save("01_callout_shapes.svg")
+kinds

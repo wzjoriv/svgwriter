@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="213" height="41" viewBox="0 0 213 41" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:6,&quot;gap&quot;:20}" svgwriter:hash="4c42be988b896830">
+    <g transform="translate(6 6)" svgwriter:component="tutorial.tag" svgwriter:params="{&quot;text&quot;:&quot;Draft&quot;}" svgwriter:hash="12847dd7c46b67f6">
+      <rect x="0" y="0" width="90" height="28" rx="14" fill="#6366f1"/>
+      <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(29.3423 19.0142)">Draft</text>
+    </g>
+    <g transform="translate(116.5 6.5)" svgwriter:component="tutorial.tag" svgwriter:params="{&quot;text&quot;:&quot;Shipped&quot;,&quot;color&quot;:&quot;#10b981&quot;,&quot;parts&quot;:{&quot;pill&quot;:{&quot;stroke&quot;:&quot;#065f46&quot;}}}" svgwriter:hash="2ed1a1e2223b7cfa">
+      <rect x="0" y="0" width="90" height="28" rx="14" fill="#10b981" stroke="#065f46"/>
+      <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(19.502 17.7051)">Shipped</text>
+    </g>
+  </g>
+</svg>

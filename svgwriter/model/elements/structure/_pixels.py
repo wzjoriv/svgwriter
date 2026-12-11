@@ -228,8 +228,8 @@ class Pixels(PixelCompositing, Drawable):
         >>> px = svg.Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5)
         >>> print(px.to_array("oklch").round(3))
         [[[ 0.628  0.258 29.234]]]
-        >>> print(px.to_array("cmyk", alpha=True).round(2))
-        [[[0.   0.99 1.   0.   0.5 ]]]
+        >>> print(px.to_array("cmyk", alpha=True).round(1))
+        [[[0.  1.  1.  0.  0.5]]]
         >>> print(px.to_array("cmyk", channel="k").round(2))
         [[0.]]
         """

@@ -7,4 +7,10 @@ Stacks and grids that place their children by size; see the [Layout guide](../gu
 .. automodule:: svgwriter.model.layout
    :members:
    :show-inheritance:
+   :exclude-members: Layout
+
+.. autoclass:: svgwriter.model.layout.Layout
+   :members:
+   :inherited-members: Group
+   :no-show-inheritance:
 ```

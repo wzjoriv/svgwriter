@@ -10,6 +10,7 @@ import inspect
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
+from ..._internal._component import component
 from ..._internal._frames import take_points
 from ..._internal._points import center_call, end_call
 from ...model.elements.core import Element
@@ -17,13 +18,13 @@ from ...model.elements.shapes import Path, Polygon
 from ._constants import DEFAULT_HEAD_SIZE, DEFAULT_TEETH
 from ._lines import spiral, wave
 from ._shapes import arrow, gear, regular_polygon
-from ._symbols import callout, cross, heart
+from ._symbols import cross, heart
 
 if TYPE_CHECKING:
     from ...model.transform import Matrix
     from ...types import PointLike
 
-__all__ = ["Arrow", "Callout", "Cross", "Gear", "Heart", "RegularPolygon", "Spiral", "Wave"]
+__all__ = ["Arrow", "Cross", "Gear", "Heart", "RegularPolygon", "Spiral", "Wave"]
 
 _PARAMS = "_shape_params"
 
@@ -93,7 +94,8 @@ class _Parametric:
         self._draw_from(dict(self.__dict__[_PARAMS]))
 
 
-class RegularPolygon(_Parametric, Path, component="regular_polygon"):
+@component("regular_polygon")
+class RegularPolygon(_Parametric, Path):
     """A regular polygon that keeps its parameters; see :func:`regular_polygon`.
 
     Parameters
@@ -186,7 +188,8 @@ class RegularPolygon(_Parametric, Path, component="regular_polygon"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Gear(_Parametric, Polygon, component="gear"):
+@component("gear")
+class Gear(_Parametric, Polygon):
     """A gear that keeps its parameters; see :func:`gear`.
 
     Parameters
@@ -233,7 +236,8 @@ class Gear(_Parametric, Polygon, component="gear"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Arrow(_Parametric, Path, component="arrow"):
+@component("arrow")
+class Arrow(_Parametric, Path):
     """An arrow that keeps its end points and head size; see :func:`arrow`.
 
     Parameters
@@ -282,7 +286,8 @@ class Arrow(_Parametric, Path, component="arrow"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Heart(_Parametric, Path, component="heart"):
+@component("heart")
+class Heart(_Parametric, Path):
     """A heart that keeps its centre and size; see :func:`heart`.
 
     Parameters
@@ -324,7 +329,8 @@ class Heart(_Parametric, Path, component="heart"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Spiral(_Parametric, Path, component="spiral"):
+@component("spiral")
+class Spiral(_Parametric, Path):
     """A spiral that keeps its turns and radii; see :func:`spiral`.
 
     Parameters
@@ -389,7 +395,8 @@ class Spiral(_Parametric, Path, component="spiral"):
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
 
 
-class Wave(_Parametric, Path, component="wave"):
+@component("wave")
+class Wave(_Parametric, Path):
     """A wave line that keeps its parameters; see :func:`wave`.
 
     Parameters
@@ -431,45 +438,8 @@ class Wave(_Parametric, Path, component="wave"):
                          "kind": kind})
 
 
-class Callout(_Parametric, Path, component="callout"):
-    """A speech bubble that keeps its box and tail; see :func:`callout`.
-
-    Parameters
-    ----------
-    x, y, width, height : float
-        The bubble's box.
-    tail : (float, float)
-        Point the tail reaches.
-    corner_radius : float, optional
-        Rounding of the box corners. Defaults to 8.
-    **kwargs
-        Presentation attributes.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> bubble = svg.paths.Callout(0, 0, 60, 30, tail=(10, 45))
-    >>> bubble.tail = (10, 60)
-    >>> round(bubble.bbox.height)
-    60
-    """
-
-    _builder = staticmethod(callout)
-    x = _parameter("x", "Box left.")
-    y = _parameter("y", "Box top.")
-    width = _parameter("width", "Box width.")
-    height = _parameter("height", "Box height.")
-    tail = _parameter("tail", "Point the tail reaches.")
-    corner_radius = _parameter("corner_radius", "Rounding of the box corners.")
-
-    def __init__(self, x: float, y: float, width: float, height: float, *, tail: tuple[float, float],
-                 corner_radius: float = 8.0, **kwargs: Any) -> None:
-        super().__init__(**kwargs)
-        self._draw_from({"x": x, "y": y, "width": width, "height": height, "tail": tuple(tail),
-                         "corner_radius": corner_radius})
-
-
-class Cross(_Parametric, Polygon, component="cross"):
+@component("cross")
+class Cross(_Parametric, Polygon):
     """A plus-shaped cross that keeps its size; see :func:`cross`.
 
     Parameters

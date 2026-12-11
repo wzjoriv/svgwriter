@@ -24,6 +24,13 @@ __all__ = [
     "LINE_HEIGHT",
     "MEASURES",
     "BOX_ALIGN",
+    "CALLOUT_PADDING",
+    "CALLOUT_SHAPE",
+    "CALLOUT_RADIUS",
+    "CALLOUT_TAIL",
+    "CALLOUT_TAIL_OFFSET",
+    "CASCADE_OFFSET",
+    "SEED_RANGE",
     "POINTS",
     "RESIZABLE_TAGS",
     "SPACE_AROUND",
@@ -90,7 +97,21 @@ POINTS: Final[dict[str, tuple[float, float]]] = {
 }
 """Points of a box as fractions of its width and height: where a box aligns or pins a child."""
 BOX_ALIGN: Final = "center"
-"""Default alignment of the children of an overlay."""
+"""Default alignment of the children of a box."""
+
+CALLOUT_TAIL: Final = "bottom-left"
+"""Default point of a callout's box its tail starts from."""
+CALLOUT_TAIL_OFFSET: Final = (16, 14)
+"""Default place of a callout's tail tip from that point, right and down."""
+CALLOUT_PADDING: Final = 8
+"""Default space between a callout's outline and its content."""
+CALLOUT_RADIUS: Final = 8
+"""Default corner radius of a callout's box."""
+
+CASCADE_OFFSET: Final = (8, 8)
+"""Default step from one child of a cascade to the next, right and down."""
+SEED_RANGE: Final = 2**32
+"""Seeds a cascade picks for itself (to keep its random angles across arrangements) lie below this."""
 
 LINE_HEIGHT: Final = 1.2
 """Default distance between the baselines of wrapped lines, as a multiple of the font size."""
@@ -99,3 +120,11 @@ ELLIPSIS: Final = "…"
 TEXT_ALIGN: Final = START
 TEXT_ALIGNS: Final = (START, CENTER, END)
 """Horizontal placement of wrapped lines."""
+
+CALLOUT_SHAPE: Final = "speech"
+"""The bubble outline a :class:`Callout` draws without `shape=`: a rounded box with a pointed tail."""
+
+SHOUT_SPIKES: Final = 16
+"""How many points a ``"shout"`` burst has around its box."""
+ROUND_RADIUS: Final = 0.4
+"""A ``"round"`` callout's corner radius, as a fraction of its box's shorter side."""

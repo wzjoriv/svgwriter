@@ -1,0 +1,128 @@
+"""Tests for ``svg.Callout``: a bubble that fits its content, with a tail at a point of its box."""
+
+from __future__ import annotations
+
+import warnings
+
+import pytest
+
+import svgwriter as svg
+
+
+def test_string_becomes_text_and_bubble_wraps_it() -> None:
+    say = svg.Callout("Hello", padding=6)
+    assert isinstance(say.parts.content, svg.TextBlock)
+    bubble, text = say.parts.bubble.bbox, say.parts.content.bbox
+    assert bubble.x <= text.x - 6 + 1e-6 and bubble.y <= text.y - 6 + 1e-6
+
+
+def test_bubble_redraws_when_content_grows() -> None:
+    say = svg.Callout("Hi")
+    before = say.parts.bubble.bbox.width
+    say.parts.content.text_content = "A much longer remark"
+    assert say.parts.bubble.bbox.width > before
+
+
+def test_width_wraps_text() -> None:
+    assert len(svg.Callout("one two three four five six", width=80).parts.content.lines) > 1
+
+
+@pytest.mark.parametrize(("tail", "offset", "side", "reach"), [
+    ("bottom-left", (16, 14), "below", 14), ("top", (0, -20), "above", 20),
+    ("right", (20, 0), "right", 20), ("left", (-20, 0), "left", 20)])
+def test_tail_leaves_the_named_side(tail: str, offset: tuple[float, float], side: str, reach: float) -> None:
+    say = svg.Callout("Hi", tail=tail, tail_offset=offset)
+    box, bubble = say.bbox, say.parts.bubble.bbox
+    found = {"below": bubble.y + bubble.height - (box.y + box.height), "above": box.y - bubble.y,
+             "right": bubble.x + bubble.width - (box.x + box.width), "left": box.x - bubble.x}[side]
+    assert found == pytest.approx(reach, abs=0.5)
+
+
+def test_bad_tail_values_raise() -> None:
+    with pytest.raises(ValueError):
+        svg.Callout("Hi", tail_offset=(1, 2, 3))
+    with pytest.raises((ValueError, KeyError)):
+        svg.Callout("Hi", tail="nowhere")
+
+
+def test_elements_as_content() -> None:
+    say = svg.Callout(svg.circle(0, 0, 10, fill="gold"), padding=4)
+    assert say.parts.content.tag == "circle"
+    assert say.bbox.width == pytest.approx(28)
+
+
+def test_saves_and_reopens_with_bubble_edits() -> None:
+    say = svg.Callout("Saved", tail="right", tail_offset=(18, 0), stroke="#334155")
+    say.parts.bubble.opacity = 0.8
+    doc = svg.Document(200, 80)
+    doc.add(say).translate(10, 10)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        opened = svg.Document.from_string(doc.to_string())[0]
+    assert type(opened) is svg.Callout and opened.tail == "right"
+    assert str(opened.parts.bubble.opacity) == "0.8"
+    assert opened.parts.bubble.d == say.parts.bubble.d
+
+
+def test_plain_is_one_path_and_text() -> None:
+    flat = svg.Callout("Flat").plain()
+    assert type(flat) is svg.Group and flat[0].tag == "path" and "Flat" in flat.to_string()
+
+
+SHAPES = ["speech", "rect", "round", "thought", "shout"]
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+def test_every_preset_encloses_its_content(shape: str) -> None:
+    say = svg.Callout("A remark", shape=shape)
+    bubble, content = say.parts.bubble.bbox, say.parts.content.bbox
+    assert bubble.x <= content.x and bubble.y <= content.y
+    assert bubble.x + bubble.width >= content.x + content.width
+    assert bubble.y + bubble.height >= content.y + content.height
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+def test_every_preset_redraws_on_tail_and_content(shape: str) -> None:
+    say = svg.Callout("Hi", shape=shape)
+    first = say.parts.bubble.d
+    say.tail_offset = (40, 30)
+    moved = say.parts.bubble.d
+    say.parts.content.text_content = "A much longer remark"
+    assert len({str(first), str(moved), str(say.parts.bubble.d)}) == 3
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+def test_every_preset_saves_and_reopens(shape: str) -> None:
+    doc = svg.Document(240, 120)
+    doc.add(svg.Callout("Saved", shape=shape, stroke="#334155"))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        opened = svg.Document.from_string(doc.to_string())[0]
+    assert type(opened) is svg.Callout and opened.shape == shape
+
+
+def test_outline_function_and_registered_outline() -> None:
+    def boxy(box, tail):
+        return svg.rect(box.x, box.y, box.width, box.height)
+
+    custom = svg.Callout("Mine", shape=boxy)
+    assert custom.parts.bubble.bbox.width == pytest.approx(custom.bbox.width)
+    svg.registry.callout.register(boxy, name="test_boxy")
+    assert svg.Callout("Mine", shape="test_boxy").parts.bubble.d == custom.parts.bubble.d
+
+
+def test_bad_shapes_raise() -> None:
+    with pytest.raises(svg.errors.UnknownNameError):
+        svg.Callout("x", shape="nope")
+    with pytest.raises(TypeError):
+        svg.Callout("x", shape=3)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("shape", SHAPES)
+def test_bubble_is_the_paths_callout(shape: str) -> None:
+    say = svg.Callout("Same shape", shape=shape, tail="right", tail_offset=(20, 6), radius=5)
+    say.settle()
+    width, height = say._size
+    tip = (width + 20, height / 2 + 6)
+    expected = svg.paths.callout(0, 0, width, height, tail=tip, shape=shape, corner_radius=5)
+    assert say.parts.bubble.d == expected.d

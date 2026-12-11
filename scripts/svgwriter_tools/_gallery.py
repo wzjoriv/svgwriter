@@ -49,6 +49,8 @@ GALLERY = {
     "typography": Picture("05_text/01_typography", "01_typography.svg"),
     "fonts": Picture("10_advanced/02_making_fonts", "02_fonts.svg"),
     "layout": Picture("06_layout/01_layout", "01_layout.svg"),
+    "callouts": Picture("06_layout/01_layout", "01_callouts.svg"),
+    "callout_shapes": Picture("06_layout/01_layout", "01_callout_shapes.svg"),
     "widgets": Picture("09_capstone/03_widgets", "03_card_sweep.gif"),
     "paths_and_markers": Picture("02_shapes_and_paths/01_paths", "01_trail.svg"),
     "animation": Picture("07_motion/01_animation", "01_animation.gif"),

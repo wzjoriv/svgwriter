@@ -1,12 +1,13 @@
 # Project: a dashboard card
 
 You will build: a weather station dashboard card made of stacks and a grid that size themselves, with a
-reusable `Meter` component, saved and opened again with its meters intact.
+reusable `Meter` component that redraws when its value changes, a speech-bubble alert pinned to a corner,
+saved and opened again with its meters intact.
 
 Run it from this folder with ``python dashboard.py``, or open ``dashboard.ipynb``.
 
-Skills from this module: stacks, grids and spacers (lesson 1), components (lesson 2) and shared
-definitions (lesson 3).
+Skills from this module: stacks, grids, spacers, pins and callouts (lesson 1), components and their parts
+(lesson 2) and shared definitions (lesson 3).
 
 ```python
 import svgwriter as svg
@@ -21,17 +22,21 @@ FONT = "Arial, Helvetica, sans-serif"
 INK, MUTED, ACCENT = "#0f172a", "#64748b", "#0284c7"
 ```
 
-A `Meter` is a component: a bar with a filled part. Every meter shares one gradient definition.
+A `Meter` is a component: a track and a filled bar, named so they can be edited later. Every meter
+shares one gradient definition.
 
 ```python
+@svg.component("tutorial.meter", preview={"value": 0.6})
 class Meter(svg.Group):
     """A horizontal meter filled to *value* (0 to 1)."""
 
-    def __init__(self, value: float, *, width: float = 120, **kwargs: object) -> None:
-        super().__init__(**kwargs)
-        self.add(svg.rect(0, 0, width, 8, rx=4, fill="#e2e8f0"))
-        self.add(svg.rect(0, 0, width * value, 8, rx=4,
-                          fill=svg.LinearGradient.horizontal("#38bdf8", ACCENT)))
+    value: float = 0.5
+    width: float = 120
+
+    def draw(self) -> dict[str, svg.Element]:
+        return {"track": svg.rect(0, 0, self.width, 8, rx=4, fill="#e2e8f0"),
+                "bar": svg.rect(0, 0, self.width * self.value, 8, rx=4,
+                                fill=svg.LinearGradient.horizontal("#38bdf8", ACCENT))}
 
 
 Meter(0.6)
@@ -76,14 +81,32 @@ dashboard
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="350"></p>
 
-One change re-lays out the card: a wider gap moves every tile and grows the card around them.
+One change re-lays out the card: a wider gap moves every tile and grows the card around them. A meter
+redraws when its value changes, and an edit to its `bar` part (a warning outline) stays.
 
 ```python
 grid.gap = 20
+wind = grid.slots[2].slots[2]
+wind.parts.bar.stroke = "#dc2626"
+wind.value = 0.9
 dashboard
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="358"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="359"></p>
+
+A `Callout` pinned to the wind tile's top-right corner flags the gusts. Pinned children float over the
+layout, so the tile keeps its size.
+
+```python
+alert = svg.Callout("Gusts!", tail="bottom-left", tail_offset=(10, 8), padding=(4, 8),
+                    fill="#fee2e2", stroke="#dc2626", font_size=11, font_family=FONT)
+wind_tile = grid.slots[2]
+wind_tile.append(alert)
+wind_tile.pin(alert, "top-right", offset=(-10, 10))
+dashboard
+```
+
+<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="359"></p>
 
 Save it, then open the file again: the meters come back as `Meter` objects, and the four meters share a
 single gradient in the file.
@@ -100,6 +123,6 @@ again
 4 meters; 1 gradient definition
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="358"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="359"></p>
 
 Next: [7.1 Animation](../../07_motion/01_animation/) makes things move.

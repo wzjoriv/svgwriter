@@ -17,6 +17,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal import _component as registry
 from svgwriter._internal._component import COMPONENTS
 from svgwriter._internal._constants import COMPONENT_NS
 from svgwriter.formats.io import _component
@@ -47,12 +48,6 @@ class Meter(svg.Group):
     def __init__(self, value: float) -> None:
         super().__init__()
         self.add(svg.rect(0, 0, 100 * value, 8, fill=svg.LinearGradient.horizontal("#38bdf8", "#0284c7")))
-
-
-class Plain(svg.Group, component=False):
-    def __init__(self, size: float) -> None:
-        super().__init__()
-        self.add(svg.rect(0, 0, size, size))
 
 
 class Holder(svg.Group):
@@ -117,22 +112,29 @@ def shapes() -> list[svg.Element]:
             paths.Arrow(0, 0, 40, 10, stroke="black"), paths.Heart(5, 5, 10),
             paths.Spiral(0, 0, turns=2.5, start_radius=1, end_radius=10),
             paths.Wave(0, 0, 100, amplitude=5, wavelength=20, kind="square"),
-            paths.Callout(0, 0, 60, 30, tail=(10, 45)), paths.Cross(0, 0, 9, thickness=2)]
+            paths.Cross(0, 0, 9, thickness=2)]
 
 
 def layouts() -> list[svg.Element]:
+    badge = svg.circle(0, 0, 3)
+    column = svg.VStack(svg.rect(0, 0, 20, 10), svg.rect(0, 0, 10, 10), badge, gap=4, padding=2, fill="#eef")
+    column.pin(badge, ("center", "top-right"), offset=(1, 0))
+    wide = svg.rect(0, 0, 5, 5)
+    grid = svg.Grid(wide, *[svg.rect(0, 0, 5, 5) for _ in range(4)], columns=3, gap=(2, 3), padding=1)
+    grid.span(wide, columns=2)
     return [
-        svg.VStack(svg.rect(0, 0, 20, 10), svg.layout.item(svg.rect(0, 0, 10, 10), align="end"), gap=4, padding=2,
-                   fill="#eef"),
+        column,
         svg.HStack(svg.circle(0, 0, 4), svg.Spacer(2), svg.rect(0, 0, 5, 5), width=60, align="center"),
-        svg.Grid(*[svg.rect(0, 0, 5, 5) for _ in range(5)], columns=2, gap=(2, 3), padding=1),
+        grid,
         svg.Box(svg.rect(0, 0, 20, 20), svg.circle(0, 0, 3), align="top_right"),
         svg.TextBlock("a few words to wrap", width=40, max_lines=2, line_height=1.4),
+        svg.Cascade(*[svg.rect(0, 0, 20, 30) for _ in range(3)], offset=(6, -4), rotate=(-12, 12), seed=5, reverse=True,
+                    padding=3, fill="#eee"),
     ]
 
 
 class TestRoundTrip:
-    @pytest.mark.parametrize("index", range(10))
+    @pytest.mark.parametrize("index", range(9))
     def test_shape_classes(self, index: int) -> None:
         original = shapes()[index]
         text = save(original)
@@ -142,14 +144,14 @@ class TestRoundTrip:
         assert back.to_params() == original.to_params()
         assert doc.to_string() == text
 
-    @pytest.mark.parametrize("index", range(5))
+    @pytest.mark.parametrize("index", range(6))
     def test_layouts(self, index: int) -> None:
         original = layouts()[index]
         text = save(original)
         doc, notes = reopen(text)
         back = doc[0]
         assert type(back) is type(original) and not notes
-        assert doc.to_string() == text
+        assert _rounded(doc.to_string()) == _rounded(text)
         if hasattr(back, "slots"):
             assert [type(child) for child in back.slots] == [type(child) for child in original.slots]
 
@@ -240,9 +242,23 @@ class TestUserClasses:
         doc, _ = reopen(text)
         assert type(doc[0]) is svg.Group and len(doc[0].children) == 3
 
-    def test_opt_out(self) -> None:
-        assert "svgwriter:" not in save(Plain(4))
-        assert COMPONENTS.lineage(Plain) == []
+    def test_undecorated_classes_are_saved_but_not_listed(self) -> None:
+        assert f"{__name__}.Badge" not in svg.components.list()
+        assert COMPONENTS.lineage(Badge) == [f"{__name__}.Badge"]
+        assert component_attributes(save(Badge("x")))[0]["component"] == f"{__name__}.Badge"
+
+    def test_decorated_classes_are_listed(self) -> None:
+        @svg.component("test-listed", category="tests")
+        class Listed(Badge):
+            pass
+
+        try:
+            assert "test-listed" in svg.components.list("tests") and svg.components.get("test-listed") is Listed
+            text = save(Listed("x"))
+            assert component_attributes(text)[0]["bases"] == f"{__name__}.Badge"
+            assert type(reopen(text)[0][0]) is Listed
+        finally:
+            COMPONENTS.unregister("test-listed")
 
     def test_data_values(self) -> None:
         holder = Holder({"a": [1, 2.5, None, True], "$odd": "kept"}, svg.Color(0.1, 0.2, 0.3, 0.5),
@@ -276,16 +292,18 @@ class TestUserClasses:
             return Again
 
         first, second = define(), define()
-        assert COMPONENTS.get(COMPONENTS.name_of(second)) is second
-        assert COMPONENTS.name_of(first) == COMPONENTS.name_of(second)
+        assert registry.find_maker(registry.saved_name(second) or "") is second
+        assert registry.saved_name(first) is None
 
     def test_short_name_taken_by_another_class(self) -> None:
-        class First(svg.Group, component="test-taken"):
+        @svg.component("test-taken")
+        class First(svg.Group):
             pass
 
         try:
             with pytest.raises(ValueError, match="already registered"):
-                class Second(svg.Group, component="test-taken"):
+                @svg.component("test-taken")
+                class Second(svg.Group):
                     pass
         finally:
             COMPONENTS.unregister("test-taken")
@@ -298,7 +316,7 @@ class TestUserClasses:
 
 class TestRegistration:
     def test_call_form(self) -> None:
-        class Chip(svg.Group, component=False):
+        class Chip(svg.Group):
             def __init__(self, label: str) -> None:
                 super().__init__()
                 self.add(svg.Text(label))
@@ -317,7 +335,8 @@ class TestRegistration:
         defined: list[type] = []
 
         def load() -> type:
-            class Plugged(Badge, component="acme.Plugged"):
+            @svg.component("acme.Plugged")
+            class Plugged(Badge):
                 pass
 
             defined.append(Plugged)
@@ -337,10 +356,12 @@ class TestRegistration:
         def write_card(element: svg.Element, context: Any) -> str:
             return "roundRect"
 
-        class Card(svg.Group, component="test-card", native={"pptx": write_card}):
+        @svg.component("test-card")
+        class Card(svg.Group, native={"pptx": write_card}):
             pass
 
-        class Wide(Card, component="test-wide"):
+        @svg.component("test-wide")
+        class Wide(Card):
             pass
 
         try:
@@ -352,7 +373,7 @@ class TestRegistration:
 
     def test_browsing(self) -> None:
         names = svg.registry.component.list()
-        assert {"star", "gear", "vstack", "text_block", f"{__name__}.Badge"} <= set(names)
+        assert {"star", "gear", "vstack", "text_block", "cascade"} <= set(names)
         assert svg.registry.component.describe("gear").startswith("gear: svgwriter.library.paths.Gear(cx, cy, radius")
         assert COMPONENTS.lineage(NotedBadge) == [f"{__name__}.NotedBadge", f"{__name__}.Badge"]
 
@@ -369,17 +390,20 @@ class TestFallback:
     def test_nearest_ancestor(self) -> None:
         text = save(NotedBadge("hi", note="kept in params"))
         assert f'svgwriter:bases="{__name__}.Badge"' in text
-        COMPONENTS.unregister(f"{__name__}.NotedBadge")
+        del registry._SAVED[f"{__name__}.NotedBadge"]
+        registry._CLASSES.clear()
         try:
             doc, notes = reopen(text)
         finally:
-            COMPONENTS.register(NotedBadge, name=f"{__name__}.NotedBadge")
+            registry._SAVED[f"{__name__}.NotedBadge"] = NotedBadge
+            registry._CLASSES.clear()
         assert type(doc[0]) is Badge
         assert notes == ["NotedBadge isn't loaded; opened as its base Badge. Import "
                          f"{__name__} before opening to get NotedBadge back."]
 
     def test_library_ancestor(self) -> None:
-        class Pill(svg.VStack, component="test-pill"):
+        @svg.component("test-pill")
+        class Pill(svg.VStack):
             pass
 
         text = save(Pill(svg.rect(0, 0, 4, 4), gap=1))
@@ -562,3 +586,8 @@ def test_pptx_text_boxes_reopen_as_themselves() -> None:
     assert type(back) is PptxText and not notes
     assert back.paragraphs == box.paragraphs and back.settings == box.settings
     assert doc.to_string() == text
+
+
+def _rounded(text: str) -> str:
+    """The markup with numbers to 2 decimals: reopening may move a turned child by the last saved digit."""
+    return re.sub(r"-?\d+\.\d+", lambda found: f"{float(found.group()):.2f}", text)

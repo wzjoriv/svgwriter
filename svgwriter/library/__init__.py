@@ -12,8 +12,7 @@ graphs
 patterns, gradients, filters, markers, effects
     Ready-made paints, filters, line markers and effects for any element.
 components
-    Browse components (``list``, ``get``, ``swatches``), make them (``@svg.component``) and redraw them
-    (``svg.Component``).
+    Browse components (``list``, ``get``, ``swatches``) and make them (``@svg.component``).
 colors
     Every CSS named color as a ``Color`` (``svg.colors.tomato``).
 interactions

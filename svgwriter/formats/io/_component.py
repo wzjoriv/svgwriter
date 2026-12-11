@@ -34,6 +34,8 @@ from ..._internal._component import (
     MADE_BY,
     FunctionComponent,
     Maker,
+    constructor_signature,
+    find_maker,
     maker_of,
 )
 from ..._internal._constants import (
@@ -51,6 +53,7 @@ from ..._internal._constants import (
 from ..._internal._errors import ComponentWarning
 from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
+from ..._internal._parts import PARTS, apply_edits, saved_edits
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import Color
 from ...model.elements.core import Element
@@ -426,7 +429,7 @@ def _params_of(element: Element, maker: Maker) -> dict[str, Any] | None:
         if call is None:
             return None
         args, kwargs = call
-        signature = inspect.signature(type(element))
+        signature = constructor_signature(type(element))
     bound = signature.bind_partial(*args, **kwargs)
     params = {}
     for name, value in bound.arguments.items():
@@ -437,6 +440,10 @@ def _params_of(element: Element, maker: Maker) -> dict[str, Any] | None:
             params[name] = list(value)
         else:
             params[name] = value
+    if isinstance(maker, FunctionComponent) and PARTS in element.__dict__:
+        edits = saved_edits(element)
+        if edits:
+            params["parts"] = edits
     return params
 
 
@@ -452,8 +459,9 @@ def build(cls: Maker, params: dict[str, Any], *, exact: bool = True) -> tuple[El
         if not isinstance(made, Element):
             raise TypeError(f"{cls.__name__}.from_params() did not return an element")
         return made, []
-    signature = inspect.signature(cls.function if isinstance(cls, FunctionComponent) else cls)
+    signature = inspect.signature(cls.function) if isinstance(cls, FunctionComponent) else constructor_signature(cls)
     rest = dict(params)
+    edits = rest.pop("parts", None) if isinstance(cls, FunctionComponent) and "parts" not in signature.parameters else None
     positional: list[Any] = []
     named: dict[str, Any] = {}
     keywords = False
@@ -484,6 +492,8 @@ def build(cls: Maker, params: dict[str, Any], *, exact: bool = True) -> tuple[El
     element = cls(*positional, **named)
     if not isinstance(element, Element):
         raise TypeError(f"{cls.__name__} did not build an element")
+    if isinstance(edits, dict):
+        apply_edits(element, edits)
     return element, sorted(rest)
 
 
@@ -701,13 +711,13 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
     except Exception:  # noqa: BLE001 - any damage opens the plain SVG
         return _Reopened(None, False, f"A component's saved data is damaged; it opened as {plain}, exactly as "
                                       "drawn.")
-    exact = COMPONENTS.find(names[0], plugins=False)
+    exact = find_maker(names[0])
     label = _label(exact) if exact is not None else names[0].rpartition(".")[2]
     shown = canonical(node)
     if fingerprint(shown) != digest:
         return _Reopened(None, False, f"{label} was changed by another program after svgwriter saved it; it "
                                       f"opened as {plain} so nothing changes.")
-    candidates = [(name, cls) for name, cls in ((name, COMPONENTS.find(name)) for name in names) if cls is not None]
+    candidates = [(name, cls) for name, cls in ((name, find_maker(name)) for name in names) if cls is not None]
     if not candidates:
         return _Reopened(None, False, _missing(names[0], plain))
     first: _Reopened | None = None

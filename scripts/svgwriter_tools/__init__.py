@@ -6,6 +6,7 @@ python scripts/dev.py svgwriter bench [--count 100000]
 python scripts/dev.py svgwriter gallery
 python scripts/dev.py svgwriter formats [--format pdf --format tikz] [--out build/formats]
 python scripts/dev.py svgwriter signatures write|check
+python scripts/dev.py svgwriter component-names write|check
 python scripts/dev.py svgwriter demo-notebooks build|check
 python scripts/dev.py svgwriter typing sources [--update] | stubs
 """
@@ -152,3 +153,20 @@ def typing_gate(kind: str = typer.Argument(..., help="sources: the package again
         for line in worse:
             typer.echo(f"more: {line}", err=True)
         raise typer.Exit(1)
+
+
+@app.command("component-names")
+def component_names(action: str = typer.Argument(..., help="write: regenerate; check: fail when stale.")) -> None:
+    """Write the typed names of the built-in components into svgwriter/library/components.py, or check them."""
+    from ._component_names import check, write
+
+    if action == "write":
+        for path in write():
+            typer.echo(f"wrote {path}")
+    elif action == "check":
+        stale = check()
+        if stale:
+            typer.echo("stale component names; run: python scripts/dev.py svgwriter component-names write", err=True)
+            raise typer.Exit(1)
+    else:
+        raise typer.BadParameter("write or check")

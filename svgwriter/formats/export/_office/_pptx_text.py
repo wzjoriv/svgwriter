@@ -8,7 +8,7 @@ import re
 from dataclasses import asdict, dataclass, field, fields, replace
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._component import describe_component, keeps_constructor
+from ...._internal._component import component, describe_component, keeps_constructor
 from ....model.elements import TSpan
 from ....model.layout import TextBlock
 from ._constants import ASCENT, LINE_HEIGHT
@@ -229,7 +229,11 @@ def plain_paragraphs(text: str, size: float, *, family: str | None = None, bold:
                                size=size) for line in text.split("\n"))
 
 
-class PptxText(TextBlock, component="pptx_text"):
+_DERIVED = frozenset({"text", "padding", "width", "height"})
+"""Layout options a box takes from its paragraphs and settings, not saved twice."""
+
+@component("pptx_text")
+class PptxText(TextBlock):
     """A PowerPoint text box: styled paragraphs wrapped inside the box, with its PowerPoint settings.
 
     The block is the box itself (its `width` and `height`, `padding` from the insets); the
@@ -279,14 +283,15 @@ class PptxText(TextBlock, component="pptx_text"):
         Examples
         --------
         >>> from svgwriter.formats.export._office._pptx_text import PptxText, plain_paragraphs
-        >>> sorted(PptxText(plain_paragraphs("a", 16), width=50).to_params())
-        ['height', 'paragraphs', 'settings', 'width']
+        >>> sorted(PptxText(plain_paragraphs("a", 16), width=50, stroke="red").to_params())
+        ['height', 'paragraphs', 'settings', 'stroke', 'width']
         """
         if not keeps_constructor(self):
             return None
         paragraphs = [{**{f.name: getattr(p, f.name) for f in fields(p) if f.name != "runs"},
                        "runs": [asdict(run) | {"fill": run.fill} for run in p.runs]} for p in self.paragraphs]
-        return {"paragraphs": paragraphs, "settings": asdict(self.settings), "width": self.width,
+        options = {key: value for key, value in self._component_options().items() if key not in _DERIVED}
+        return {"paragraphs": paragraphs, "settings": asdict(self.settings), **options, "width": self.width,
                 "height": self.height}
 
     @classmethod
@@ -316,7 +321,8 @@ class PptxText(TextBlock, component="pptx_text"):
             paragraphs.append(TextParagraph(**{**data, "runs": runs}))
         settings = dict(params["settings"])
         settings["insets"] = tuple(settings["insets"])
-        return cls(paragraphs, BoxSettings(**settings), width=params.get("width"), height=params.get("height"))
+        options = {key: value for key, value in params.items() if key not in ("paragraphs", "settings")}
+        return cls(paragraphs, BoxSettings(**settings), **options)
 
     @property
     def paragraphs(self) -> tuple[TextParagraph, ...]:
@@ -361,13 +367,13 @@ class PptxText(TextBlock, component="pptx_text"):
         >>> PptxText(plain_paragraphs("a", 16), BoxSettings(autofit="normal", font_scale=0.5)).fitted
         (0.5, 0.0)
         """
-        self.arrange()
+        self.settle()
         return self._fitted
 
     @property
     def lines(self) -> list[str]:
         """The lines as laid out now, bullets included (a new list)."""
-        self.arrange()
+        self.settle()
         text = self._text()
         if text is None:
             return []
@@ -475,8 +481,9 @@ class PptxText(TextBlock, component="pptx_text"):
                 total += paragraph.space_after
         return total
 
-    def _position_items(self, items: list[Any], width: float | None, height: float | None, pad: Any,
-                        scale: float) -> tuple[float, float]:
+    def arrange(self, children: list[Any], width: float | None, height: float | None) -> tuple[float, float]:
+        """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""
+        pad = self._pad
         text = self._text()
         if text is None:
             return 0.0, 0.0
@@ -570,4 +577,5 @@ def scaled(paragraph: TextParagraph, factor: float) -> TextParagraph:
                    margin=paragraph.margin * factor, indent=paragraph.indent * factor, size=paragraph.size * factor)
 
 
-describe_component(PptxText, category="office", example=None)
+describe_component(PptxText, category="office",
+                   preview=lambda: PptxText(plain_paragraphs("Text box", 14), width=90, stroke="#94a3b8"))

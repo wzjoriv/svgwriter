@@ -6,14 +6,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from ..._internal._component import component
 from ..._internal._constants import DEFAULT_FONT_SIZE
 from ..._internal._typography._fonts import font_size, font_weight, resolve_font
 from ..._internal._typography._variations import run_axes
 from ..elements import Text, TSpan
 from ..elements.core import Element
 from ._constants import CENTER, ELLIPSIS, END, LINE_HEIGHT, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
-from ._frame import Frame
-from ._lengths import Edges, edges, user_scale
+from ._layout import Layout
+from ._lengths import edges, user_scale
 from ._measure import _text_box
 from ._stack import check_choice
 
@@ -48,15 +49,16 @@ def _width(style: tuple[object, ...], line: str) -> float:
     return known
 
 
-class TextBlock(Frame, component="text_block"):
+@component("text_block")
+class TextBlock(Layout):
     """Text that breaks into lines to fit the width it is given, as real ``<text>`` with ``<tspan>`` lines.
 
     Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it
-    (a :class:`VStack` with a width, a growing or crowded :class:`HStack`); newlines always
+    (a :class:`VStack` with a width, a crowded :class:`HStack`); newlines always
     break. Lines are measured with the font that renders them. Font settings (``font_size``,
     ``font_family``, ...) go on the block and the text inherits them; the text colour is
     `text_fill`, since `fill` and `stroke` paint the block's box as on every layout. See
-    :class:`Frame` for `padding`, the size options and the box parameters.
+    :class:`Layout` for `padding`, the size options and the box parameters.
 
     Parameters
     ----------
@@ -276,7 +278,7 @@ class TextBlock(Frame, component="text_block"):
         >>> svg.TextBlock("first\\nsecond").lines
         ['first', 'second']
         """
-        self.arrange()
+        self.settle()
         text = self._text()
         return [] if text is None else [child.text_content for child in text.children
                                         if isinstance(child, TSpan)]
@@ -324,8 +326,9 @@ class TextBlock(Frame, component="text_block"):
                 lines[-1] = last + mark
         return lines
 
-    def _position_items(self, items: list[Element], width: float | None, height: float | None, pad: Edges,
-                        scale: float) -> tuple[float, float]:
+    def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
+        """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""
+        pad = self._pad
         text = self._text()
         if text is None:
             return 0.0, 0.0

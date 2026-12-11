@@ -33,6 +33,17 @@ def owner_of(item: object) -> str:
     return f"{getattr(item, '__module__', None) or '?'}.{qualname}"
 
 
+def importing_library(item: object) -> bool:
+    """Whether *item* comes from an svgwriter module that is being imported right now (a built-in entry)."""
+    import sys
+
+    module = getattr(item, "__module__", None) or type(item).__module__
+    if not isinstance(module, str) or not (module == "svgwriter" or module.startswith("svgwriter.")):
+        return False
+    spec = getattr(sys.modules.get(module), "__spec__", None)
+    return bool(getattr(spec, "_initializing", False))
+
+
 class Registry(Generic[T], Drawable):
     """Entries of one kind by name: built-in ones, and user ones that add to or replace them.
 
@@ -130,8 +141,15 @@ class Registry(Generic[T], Drawable):
         return item
 
     def add(self, name: str, item: T, *, replace: bool = False) -> T:
-        """Store *item* under *name*; a taken name raises ValueError naming its owner unless *replace*."""
+        """Store *item* under *name*; a taken name raises ValueError naming its owner unless *replace*.
+
+        A library entry whose registration set off the loading of the built-ins (a module imported for
+        another registry) is stored as built in with them.
+        """
+        loading = self._load_builtins is not None
         self._builtins()
+        if loading and importing_library(item) and name not in self.builtins:
+            return self.add_builtin(name, item)
         current = self.user.get(name, self.builtins.get(name))
         if current is not None and not replace:
             built_in = " (built in)" if name in self.builtins and name not in self.user else ""
