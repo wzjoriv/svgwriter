@@ -12,15 +12,14 @@ import numpy as np
 
 from ._icc_constants import (
     BPC_INTENTS,
-    CMYK_SCALE,
     OUTPUT_INTENT,
     OUTPUT_INTENTS,
     OUTPUT_PROFILES,
     PROFILE_CACHE,
 )
 
-__all__ = ["IccLike", "OutputProfile", "RenderingIntent", "colors_to_profile", "output_profile", "print_intent",
-           "to_profile"]
+__all__ = ["IccLike", "OutputProfile", "RenderingIntent", "colors_to_profile", "keep_black", "output_profile",
+           "print_intent", "to_profile"]
 
 IccLike: TypeAlias = "Literal['srgb', 'display-p3'] | bytes"
 """An output profile: ``"srgb"``, ``"display-p3"`` or the bytes of an ICC profile."""
@@ -137,6 +136,11 @@ def print_intent(intent: str | None) -> tuple[str, bool]:
     return name, name in BPC_INTENTS
 
 
+def keep_black(target: OutputProfile) -> dict[str, Any]:
+    """Options that keep pure black as black ink only (0/0/0/100) when printing to CMYK."""
+    return {"preserve_black": True} if target.space == "CMYK" else {}
+
+
 def colors_to_profile(rgb: np.ndarray, target: OutputProfile, intent: str | None = None) -> np.ndarray:
     """Convert float sRGB colours to the target profile's values, in ``0..1`` per channel.
 
@@ -163,11 +167,13 @@ def colors_to_profile(rgb: np.ndarray, target: OutputProfile, intent: str | None
     >>> colors_to_profile(np.array([1.0, 1.0, 1.0]), cmyk).round(2).tolist()
     [0.0, 0.0, 0.0, 0.0]
     """
+    from lcms2 import convert
+
     name, bpc = print_intent(intent)
     source = output_profile("srgb").profile
-    values = np.asarray(source.transform(np.ascontiguousarray(rgb, dtype=np.float64), target.profile,
-                                         intent=name, bpc=bpc), dtype=np.float64)
-    return np.clip(values / CMYK_SCALE if target.space == "CMYK" else values, 0.0, 1.0)
+    values = np.asarray(convert(np.ascontiguousarray(rgb, dtype=np.float64), source, target.profile, intent=name,
+                                bpc=bpc, normalized=True, **keep_black(target)), dtype=np.float64)
+    return np.clip(values, 0.0, 1.0)
 
 
 def to_profile(rgba: np.ndarray, target: OutputProfile, intent: str | None = None) -> np.ndarray:
@@ -205,10 +211,12 @@ def to_profile(rgba: np.ndarray, target: OutputProfile, intent: str | None = Non
         return rgba
     if target.space not in ("RGB", "CMYK"):
         raise ValueError(f"cannot write pixels in a {target.space} profile; use an RGB or CMYK profile")
+    from lcms2 import convert
+
     name, bpc = print_intent(intent)
     source = output_profile("srgb").profile
-    converted = np.asarray(source.transform(np.ascontiguousarray(rgba[..., :3]), target.profile,
-                                            intent=name, bpc=bpc), dtype=np.uint8)
+    converted = np.asarray(convert(np.ascontiguousarray(rgba[..., :3]), source, target.profile, intent=name,
+                                   bpc=bpc, **keep_black(target)), dtype=np.uint8)
     if target.space == "CMYK":
         return converted
     return np.concatenate([converted, rgba[..., 3:]], axis=2)

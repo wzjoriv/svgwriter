@@ -9,9 +9,9 @@ from typing import Any
 
 import numpy as np
 
-from ._icc_constants import DEFAULT_INTENT, INTENTS, PROFILE_CACHE, SPACE_SCALES
+from ._icc_constants import DEFAULT_INTENT, INTENTS, PROFILE_CACHE
 
-__all__ = ["color_to_srgb", "load_profile", "pixels_to_srgb", "srgb_to_values", "values_to_srgb"]
+__all__ = ["coated_cmyk", "color_to_srgb", "load_profile", "pixels_to_srgb", "srgb_to_values", "values_to_srgb"]
 
 @lru_cache(maxsize=PROFILE_CACHE)
 def load_profile(data: bytes) -> Any:
@@ -39,6 +39,26 @@ def load_profile(data: bytes) -> Any:
         return Profile.from_bytes(data)
     except Exception:
         return None
+
+
+@lru_cache(maxsize=1)
+def coated_cmyk() -> Any:
+    """The ``"Coated CMYK"`` built-in (an ISO 12647-2 coated press), built once: its first use takes seconds.
+
+    Returns
+    -------
+    lcms2.Profile
+        The press profile that profile-less ``"cmyk"`` pixels are read and written in.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._color._icc import coated_cmyk
+    >>> coated_cmyk().channels
+    4
+    """
+    from lcms2 import Profile
+
+    return Profile.builtin("Coated CMYK")
 
 
 def _intent(name: str | None) -> str:
@@ -71,10 +91,9 @@ def color_to_srgb(profile: Any, components: list[float], intent: str | None = No
     """
     if len(components) != profile.channels:
         return None
-    scale = SPACE_SCALES.get(profile.color_space, 1.0)
-    values = np.asarray(components, dtype=np.float64) * scale
+    values = np.asarray(components, dtype=np.float64)
     try:
-        out = profile.transform(values, "sRGB", intent=_intent(intent), out_dtype=np.float64)
+        out = profile.transform(values, _srgb(), intent=_intent(intent), out_dtype=np.float64, normalized=True)
     except Exception:
         return None
     r, g, b = (min(max(float(c), 0.0), 1.0) for c in np.ravel(out)[:3])
@@ -149,7 +168,7 @@ def values_to_srgb(profile: Any, values: np.ndarray, intent: str | None = None) 
     data = np.asarray(values, dtype=np.float64)
     if data.shape[-1] != profile.channels:
         return None
-    return _unbounded_srgb(profile, np.ascontiguousarray(data * SPACE_SCALES.get(profile.color_space, 1.0)), intent)
+    return _unbounded_srgb(profile, np.ascontiguousarray(data), intent)
 
 
 def srgb_to_values(profile: Any, rgb: np.ndarray, intent: str | None = None) -> np.ndarray | None:
@@ -178,41 +197,42 @@ def srgb_to_values(profile: Any, rgb: np.ndarray, intent: str | None = None) -> 
     >>> print(srgb_to_values(Profile.srgb(), np.array([0.25, 0.5, 1.0])).round(3).tolist())
     [0.25, 0.5, 1.0]
     """
-    from ...model.color import convert_array
+    from lcms2 import convert
 
     data = np.asarray(rgb, dtype=np.float64)
-    scale = SPACE_SCALES.get(profile.color_space, 1.0)
-    linear = np.ascontiguousarray(convert_array(data, "srgb", "srgb-linear"))
+    source = _srgb()
+    options: dict[str, Any] = {}
+    if profile.color_space == "CMYK":
+        # Pure black prints as black ink only; that needs profiles at both ends, so colours outside sRGB are clipped.
+        source, data = _srgb_profile(), np.clip(data, 0.0, 1.0)
+        options["preserve_black"] = True
     try:
-        out = _linear_profile().transform(linear, profile, intent=_intent(intent), out_dtype=np.float64)
+        out = convert(np.ascontiguousarray(data), source, profile, intent=_intent(intent), out_dtype=np.float32,
+                      normalized=True, **options)
     except Exception:
         return None
-    return (np.asarray(out, dtype=np.float32) / np.float32(scale)).reshape(data.shape[:-1] + (profile.channels,))
+    return np.asarray(out, dtype=np.float32).reshape(data.shape[:-1] + (profile.channels,))
 
 
 @lru_cache(maxsize=1)
-def _linear_profile() -> Any:
-    from lcms2 import Profile, spaces
+def _srgb() -> Any:
+    """The sRGB colour space: LittleCMS mirrors negative values like CSS, so out-of-gamut colours stay smooth."""
+    from lcms2 import spaces
 
-    return Profile.from_space(spaces.srgb_linear)
+    return spaces.srgb
+
+
+@lru_cache(maxsize=1)
+def _srgb_profile() -> Any:
+    from lcms2 import Profile
+
+    return Profile.srgb()
 
 
 def _unbounded_srgb(profile: Any, device: np.ndarray, intent: str | None) -> np.ndarray | None:
-    """LittleCMS to float sRGB, re-encoding negative channels with the mirrored CSS curve.
-
-    LittleCMS extends the sRGB curve below zero by its linear toe, which blows small negative
-    linear values up to large negative ones; those pixels go through linear sRGB instead.
-    """
-    from ...model.color import convert_array
-
+    """LittleCMS to float sRGB that may leave ``0..1`` for colours outside its gamut."""
     try:
-        rgb = np.asarray(profile.transform(device, "sRGB", intent=_intent(intent), out_dtype=np.float32), np.float32)
-        rgb = rgb.reshape(device.shape[:-1] + (3,))
-        outside = (rgb < 0).any(axis=-1)
-        if outside.any():
-            linear = profile.transform(np.ascontiguousarray(device[outside]), _linear_profile(),
-                                       intent=_intent(intent), out_dtype=np.float32)
-            rgb[outside] = convert_array(np.asarray(linear, np.float32).reshape(-1, 3), "srgb-linear", "srgb")
+        rgb = profile.transform(device, _srgb(), intent=_intent(intent), out_dtype=np.float32, normalized=True)
     except Exception:
         return None
-    return rgb
+    return np.asarray(rgb, np.float32).reshape(device.shape[:-1] + (3,))
