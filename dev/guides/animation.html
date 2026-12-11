@@ -353,7 +353,7 @@ are in <a class="reference internal" href="extending.html"><span class="std std-
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">ball</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
-<span class="n">ball</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"cx"</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="s2">"2s"</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">))</span>
+<span class="n">ball</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"cx"</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="s2">"2s"</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"ball.svg"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>        <span class="c1"># the ball halfway along, as a still</span>
 </pre></div>
@@ -365,6 +365,7 @@ are in <a class="reference internal" href="extending.html"><span class="std std-
 </a>
 </figcaption>
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">+=</span></code> puts an animation inside the shape it animates (<code class="docutils literal notranslate"><span class="pre">ball.append(...)</span></code> does the same).</p>
 </section>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
