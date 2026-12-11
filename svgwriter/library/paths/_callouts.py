@@ -18,7 +18,15 @@ from typing import Any, Final
 from ..._internal._registry import Registry
 from ...model.elements.shapes import Path
 from ...model.pathdata.data import BBox
-from ._constants import CALLOUT_TAIL_RATIO, CLOUD_BUMP, ROUND_RADIUS, SAME_POINT, SHOUT_SPIKES, THOUGHT_DOTS
+from ._constants import (
+    CALLOUT_TAIL_RATIO,
+    CLOUD_BUMP,
+    ROUND_RADIUS,
+    SAME_POINT,
+    SHOUT_SPIKES,
+    THOUGHT_CLEARANCE,
+    THOUGHT_DOTS,
+)
 from ._rounded import rounded_outline
 
 __all__ = ["OUTLINES", "Outline", "outline_data"]
@@ -133,14 +141,29 @@ def thought(box: BBox, tail: tuple[float, float], radius: float) -> Path:
         bump = math.hypot(end[0] - start[0], end[1] - start[1]) * 0.6
         parts.append(f"A{bump:g} {bump:g} 0 0 1 {end[0]:g} {end[1]:g}")
     parts.append("Z")
+    chord = max(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(points, points[1:] + points[:1], strict=True))
+    bulge = chord * (0.6 - math.sqrt(0.6 ** 2 - 0.25))
     cx, cy = box.x + box.width / 2, box.y + box.height / 2
+    half_w, half_h = box.width / 2 + bulge, box.height / 2 + bulge
     dx, dy = tail[0] - cx, tail[1] - cy
-    reach = max(abs(dx) / (box.width / 2 or 1), abs(dy) / (box.height / 2 or 1), 1e-9)
-    edge = (cx + dx / reach, cy + dy / reach)
+    length = math.hypot(dx, dy) or 1.0
+    ux, uy = dx / length, dy / length
+
+    def clear(along: float, radius: float) -> bool:
+        gap_x = max(abs(ux * along) - half_w, 0.0)
+        gap_y = max(abs(uy * along) - half_h, 0.0)
+        return math.hypot(gap_x, gap_y) >= radius + CLOUD_BUMP * THOUGHT_CLEARANCE
+
+    radius = CLOUD_BUMP * THOUGHT_DOTS[0]
+    low, high = 0.0, max(half_w, half_h) * 2 + radius * 4
+    for _ in range(40):
+        middle = (low + high) / 2
+        low, high = (low, middle) if clear(middle, radius) else (middle, high)
+    start = high
+    end = max(length, start)
     for index, fraction in enumerate(THOUGHT_DOTS):
-        t = (index + 1) / len(THOUGHT_DOTS)
-        parts.append(_circle(edge[0] + (tail[0] - edge[0]) * t, edge[1] + (tail[1] - edge[1]) * t,
-                             CLOUD_BUMP * fraction))
+        along = start + (end - start) * index / max(len(THOUGHT_DOTS) - 1, 1)
+        parts.append(_circle(cx + ux * along, cy + uy * along, CLOUD_BUMP * fraction))
     return Path(" ".join(parts))
 
 
