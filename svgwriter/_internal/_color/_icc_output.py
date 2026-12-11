@@ -12,13 +12,15 @@ import numpy as np
 
 from ._icc_constants import (
     BPC_INTENTS,
+    INK_PRECISION,
     OUTPUT_INTENT,
     OUTPUT_INTENTS,
     OUTPUT_PROFILES,
     PROFILE_CACHE,
 )
+from ._transforms import remember_profile
 
-__all__ = ["IccLike", "OutputProfile", "RenderingIntent", "colors_to_profile", "keep_black", "output_profile",
+__all__ = ["press_values", "IccLike", "OutputProfile", "RenderingIntent", "colors_to_profile", "keep_black", "output_profile",
            "print_intent", "to_profile"]
 
 IccLike: TypeAlias = "Literal['srgb', 'display-p3'] | bytes"
@@ -90,11 +92,12 @@ def output_profile(icc: str | bytes) -> OutputProfile:
             raise ValueError(f"unknown ICC profile {icc!r}; expected one of {sorted(OUTPUT_PROFILES)} or profile bytes")
         profile = Profile.srgb() if key == "srgb" else Profile.builtin(OUTPUT_PROFILES[key])
         data = profile.to_bytes()
+        remember_profile(profile, data)
     else:
         key = None
         data = bytes(icc)
         try:
-            profile = Profile.from_bytes(data)
+            profile = remember_profile(Profile.from_bytes(data), data)
         except Exception as error:
             raise ValueError(f"the icc bytes are not a readable ICC profile: {error}") from None
     space = str(getattr(profile.color_space, "value", profile.color_space)).upper()
@@ -220,3 +223,26 @@ def to_profile(rgba: np.ndarray, target: OutputProfile, intent: str | None = Non
     if target.space == "CMYK":
         return converted
     return np.concatenate([converted, rgba[..., 3:]], axis=2)
+
+
+def press_values(color: Any, target: OutputProfile) -> list[float]:
+    """*color* as ink of the press profile *target*: its own values when it is already that ink.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from lcms2 import Profile, spaces
+    >>> from svgwriter._internal._color._icc_output import output_profile
+    >>> from svgwriter._internal._color._icc_output import press_values
+    >>> press = output_profile(Profile.from_space(spaces.cmyk).to_bytes())
+    >>> press_values(svg.Color([0, 0.6, 0.9, 0], space="cmyk"), press)
+    [0.0, 0.6, 0.9, 0.0]
+    """
+    from ._transforms import profile_key
+
+    space = color.space
+    if space.profile is None or space.key == profile_key(target.profile):
+        values = color._channels
+    else:
+        values = color.to(profile=target.profile)._channels
+    return [round(float(v), INK_PRECISION) for v in values]

@@ -15,36 +15,12 @@ from ._constants import CMYK_PRECISION, EXPONENTIAL, PROCESS_INKS, STITCHING
 from ._pdf_objects import Name, Ref, Stream, _decode, _objects
 
 if TYPE_CHECKING:
-    from ...._internal._color._icc_output import OutputProfile
     from ...._internal._color._sentinels import DeviceTable
     from ....model.color.color import Color
 
-__all__ = ["device_pdf", "press_shading", "press_values", "remap_function", "shading_colors", "spot_inks"]
+__all__ = ["device_pdf", "press_shading", "remap_function", "shading_colors", "spot_inks"]
 
 _DEVICE_SPACES = {"GRAY": 1, "RGB": 3, "CMYK": 4}
-
-
-def press_values(color: Color, target: OutputProfile) -> list[float]:
-    """*color* as ink of the press profile *target*: its own values when it is already that ink.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from lcms2 import Profile, spaces
-    >>> from svgwriter._internal._color._icc_output import output_profile
-    >>> from svgwriter.formats.export._vector._pdf_device import press_values
-    >>> press = output_profile(Profile.from_space(spaces.cmyk).to_bytes())
-    >>> press_values(svg.Color([0, 0.6, 0.9, 0], space="cmyk"), press)
-    [0.0, 0.6, 0.9, 0.0]
-    """
-    from ...._internal._color._transforms import profile_key
-
-    space = color.space
-    if space.profile is None or space.key == profile_key(target.profile):
-        values = color._channels
-    else:
-        values = color.to(profile=target.profile)._channels
-    return [round(float(v), CMYK_PRECISION) for v in values]
 
 
 def _icc_size(color: Color) -> int | None:
@@ -65,12 +41,13 @@ class _Spaces:
         self.spots: dict[bytes, tuple[str, Ref]] = {}
 
     def icc(self, color: Color) -> tuple[str, Ref]:
+        from ...._internal._color._transforms import profile_bytes
         from ._pdf_rewrite import stream_object
 
         key = color.space.key
         if key not in self.refs:
             ref = Ref(self.first_new + len(self.added))
-            self.added.append(stream_object({"N": color.space.size}, color.space.profile.to_bytes(), compress=True))
+            self.added.append(stream_object({"N": color.space.size}, profile_bytes(color.space.profile), compress=True))
             self.refs[key] = (f"SWICC{len(self.refs)}", ref)
         return self.refs[key]
 

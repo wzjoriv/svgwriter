@@ -135,3 +135,15 @@ def test_tikz_defines_ink_colours_in_cmyk() -> None:
     text = svg.export.export(_document(), "tikz")
     text = text.decode() if isinstance(text, bytes) else text
     assert "{cmyk}{0,0.6,0.9,0}" in text and "{cmyk}{0,0,0,1}" in text
+
+
+def test_cmyk_tiff_holds_exact_plates_for_ink_fills() -> None:
+    from svgwriter._internal._codecs._tiff import decode_tiff
+
+    doc = svg.Document(20, 10)
+    doc.rect(0, 0, 10, 10, fill=svg.Color([0, 0, 0, 0.4], space="cmyk"))
+    doc.rect(10, 0, 10, 10, fill="#e57e22")
+    pixels, space, _ = decode_tiff(svg.export.export(doc, "tiff", icc=_press()))
+    assert space == "CMYK"
+    assert pixels[5, 3].tolist() == [0, 0, 0, 102]
+    assert pixels[5, 15, :3].any()

@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+import numpy as np
+
 from ...._internal._constants import PX_PER_INCH
 from ..._constants import PRIORITY_BINARY, TIFF_MAGICS
 from ..._format import Format
@@ -42,7 +44,8 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
         printer profile) write CMYK ink. Defaults to None, untagged sRGB.
     intent : {"relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric"}, optional
         How colours outside the profile's range are brought in. Defaults to None, relative
-        colorimetric with black point compensation.
+        colorimetric with black point compensation. Ink and profile colours are not separated: wherever
+        one covers a pixel alone, the pixel holds its press ink (black stays on the black plate).
 
     Returns
     -------
@@ -80,13 +83,42 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
     cmyk = target is not None and target.space == "CMYK"
     if cmyk and background is None:
         background = "white"
-    image = to_uint8(document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background))
+    options = {"scale": scale, "pixels": pixels, "padding": padding, "background": background}
+    rendered = to_uint8(document.rasterize(**options))
+    image = rendered
     if target is not None:
         from ...._internal._color._icc_output import to_profile
 
-        image = to_profile(image, target, intent)
+        image = to_profile(rendered, target, intent)
+    if cmyk and target is not None:
+        image = _exact_plates(document, options, rendered, image, target)
     return encode_tiff(image, "CMYK" if cmyk else "RGB", dpi=dpi if dpi is not None else scale * PX_PER_INCH,
                        profile=None if target is None else target.data)
+
+
+def _exact_plates(document: Document, options: dict[str, Any], rendered: np.ndarray, separated: np.ndarray,
+                  target: Any) -> np.ndarray:
+    """*separated* with every pixel fully covered by an ink or profile colour set to that colour's press ink.
+
+    A second render draws each such colour as a stand-in sRGB value; a pixel showing a stand-in there and the
+    colour's preview in *rendered* is that colour alone, while edges, blends and translucent pixels keep their
+    separation.
+    """
+    from ...._internal._codecs._rgba import to_uint8
+    from ...._internal._color._icc_output import press_values
+    from ...._internal._color._sentinels import device_sentinels
+
+    with device_sentinels([document.root]) as table:
+        if table is None:
+            return separated
+        stand_ins = to_uint8(document.rasterize(**options))
+    exact = np.array(separated)
+    for number, color in table.colors.items():
+        code = np.array([number >> 16, (number >> 8) & 0xFF, number & 0xFF], np.uint8)
+        covered = (stand_ins[..., :3] == code).all(axis=-1) & (rendered[..., :3] == color.uint8[:3]).all(axis=-1)
+        if covered.any():
+            exact[covered] = np.clip(np.rint(np.array(press_values(color, target)) * 255.0), 0, 255).astype(np.uint8)
+    return exact
 
 
 def read_tiff(data: bytes) -> Document:
