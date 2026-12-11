@@ -98,9 +98,10 @@ def kept_images(documents: Iterable[Document]) -> dict[bytes, bytes]:
 
     Returns
     -------
-    dict of bytes to bytes
+    dict of bytes to bytes or Pixels
         A digest of the ``uint8`` RGB pixels an image is drawn with, mapped to the JPEG file it
-        was opened from, for opaque images still exactly as decoded.
+        was opened from (for opaque images still exactly as decoded) or to the pixels themselves
+        when they are CMYK ink.
 
     Examples
     --------
@@ -114,19 +115,23 @@ def kept_images(documents: Iterable[Document]) -> dict[bytes, bytes]:
     """
     from ....model.elements.structure import Image
 
-    kept: dict[bytes, bytes] = {}
+    kept: dict[bytes, Any] = {}
     for document in documents:
         for element in document.root.iter():
             pixels = element.pixels if isinstance(element, Image) else None
-            original = pixels._unedited_source() if pixels is not None else None
-            if pixels is not None and original is not None:
+            if pixels is None:
+                continue
+            space = pixels.color.space
+            ink = space.device and space.size == 4 and (space.profile is None or space.channels[-1] in ("k", "black"))
+            original = pixels if ink else pixels._unedited_source()
+            if original is not None:
                 rgb = pixels.rgba()[..., :3]
                 kept[_digest(np.clip(np.rint(rgb * 255.0), 0, 255).astype(np.uint8))] = original
     return kept
 
 
 def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
-            kept: dict[bytes, bytes] | None = None, device: DeviceTable | None = None) -> bytes:
+            kept: dict[bytes, Any] | None = None, device: DeviceTable | None = None) -> bytes:
     """Rewrite a skia PDF so its page colours are CMYK ink for *target*.
 
     Solid fills and strokes (``rg``/``RG``) become ``k``/``K``, gradient shadings and images
@@ -280,8 +285,8 @@ def _cmyk_function(objects: dict[int, Any], function: Any, separation: _Separati
             "Encode": [0, 1] * GRADIENT_SEGMENTS}
 
 
-def _cmyk_image(stream: Stream, separation: _Separation, kept: dict[bytes, bytes]) -> bytes | None:
-    """An 8-bit RGB image as CMYK, or its original JPEG when it is listed in *kept*."""
+def _cmyk_image(stream: Stream, separation: _Separation, kept: dict[bytes, Any]) -> bytes | None:
+    """An 8-bit RGB image as CMYK: its own ink, its original JPEG, or separated from sRGB."""
     from ...._internal._color._icc_output import to_profile
 
     info = stream.info
@@ -292,11 +297,26 @@ def _cmyk_image(stream: Stream, separation: _Separation, kept: dict[bytes, bytes
         return None
     rgb = np.frombuffer(pixels, np.uint8).reshape(height, width, 3)
     original = kept.get(_digest(rgb))
+    if original is not None and not isinstance(original, bytes):
+        return _ink_image(info, original, separation)
     if original is not None and (body := _kept_jpeg(info, original, separation)) is not None:
         return body
     ink = to_profile(rgb, separation.target, separation.intent)
     plain = {key: value for key, value in info.items() if key not in ("Filter", "Length", "DecodeParms")}
     return stream_object({**plain, "ColorSpace": _CMYK}, np.ascontiguousarray(ink).tobytes(), compress=True)
+
+
+def _ink_image(info: dict[str, Any], pixels: Any, separation: _Separation) -> bytes:
+    """CMYK pixels as their own ink: ``DeviceCMYK`` when they are the press's ink, else in their own profile."""
+    from ...._internal._color._transforms import profile_key
+
+    space = pixels.color.space
+    values = np.clip(np.rint(pixels.to_array() * 255.0), 0, 255).astype(np.uint8)
+    profile = space.profile
+    own = profile is None or space.key == profile_key(separation.target.profile)
+    target = _CMYK if profile is None or own else separation.profile(profile.to_bytes(), 4)
+    plain = {key: value for key, value in info.items() if key not in ("Filter", "Length", "DecodeParms")}
+    return stream_object({**plain, "ColorSpace": target}, np.ascontiguousarray(values).tobytes(), compress=True)
 
 
 def _kept_jpeg(info: dict[str, Any], jpeg: bytes, separation: _Separation) -> bytes | None:

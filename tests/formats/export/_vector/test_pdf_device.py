@@ -114,3 +114,18 @@ def test_process_only_profile_has_no_spot_space() -> None:
     doc = svg.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill=svg.Color([0, 0, 0, 1], profile=lcms2.Profile("Coated CMYK")))
     assert b"/DeviceN" not in svg.export.export(doc, "pdf")
+
+
+def test_cmyk_image_keeps_its_ink_in_a_press_pdf() -> None:
+    import numpy as np
+
+    values = np.zeros((2, 2, 4))
+    values[..., 3] = 1.0
+    values[0, 0] = [0.0, 0.6, 0.9, 0.0]
+    doc = svg.Document(2, 2)
+    doc.add(svg.Image(values, space="cmyk"))
+    pdf = svg.export.export(doc, "pdf", icc=_press())
+    match = re.search(rb"/ColorSpace /DeviceCMYK[^>]*?/Subtype /Image|/Subtype /Image[^>]*?/ColorSpace /DeviceCMYK", pdf)
+    assert match is not None
+    expected = np.clip(np.rint(values * 255), 0, 255).astype(np.uint8).tobytes()
+    assert expected in _streams(pdf)
