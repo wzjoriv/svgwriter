@@ -21,7 +21,7 @@ FONT = "Arial, Helvetica, sans-serif"
 RING = 2 * np.pi * 42  # the length of a ring of radius 42
 
 
-@svg.component("tutorial.dial", example={"value": 0.72})
+@svg.component("tutorial.dial", preview={"value": 0.72})
 class Dial(svg.Group):
     """A round dial showing *value* from 0 to 1."""
 
@@ -102,7 +102,7 @@ and opening it calls the function again. The name in quotes is what the file sav
 names the pieces, so the label gets `parts` like the dial.
 
 ```python
-@svg.component("tutorial.tag", example={"text": "Draft"})
+@svg.component("tutorial.tag", preview={"text": "Draft"})
 def tag(text: str, color: str = "#6366f1") -> dict[str, svg.Element]:
     """A rounded label."""
     pill = svg.rect(0, 0, 90, 28, rx=14, fill=color)

@@ -47,7 +47,8 @@ def point_name(value: str) -> str:
     """
     spelled = value.replace("-", "_") if isinstance(value, str) else value
     if spelled not in POINTS:
-        raise ValueError(f"unknown point {value!r}; choose one of {', '.join(POINTS)}")
+        choices = ", ".join(repr(name.replace("_", "-")) for name in POINTS)
+        raise ValueError(f"unknown point {value!r}; choose one of {choices}")
     return spelled
 
 

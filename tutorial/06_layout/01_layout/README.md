@@ -172,8 +172,7 @@ doc
 
 Two more layouts. A `Cascade` piles its children, each one `offset` further on and turned by an angle from
 the `rotate` range, like notes dropped on a desk. A `Callout` is a speech bubble: its outline fits the text
-(wrapped to `width`) and its tail starts from a point of the box, here the left edge. Next:
-[6.2 Components](../02_components/) makes shapes of your own that survive saving.
+(wrapped to `width`) and its tail starts from a point of the box, here the left edge.
 
 ```python
 notes = svg.Cascade(
@@ -190,3 +189,19 @@ desk
 ```
 
 <p align="center"><img src="outputs/19-1.png" alt="Output of cell 19" width="438"></p>
+
+`shape=` picks the bubble's outline: `"speech"` (the default), `"rect"`, `"round"`, `"thought"` and
+`"shout"`. Each one fits the text and follows the tail, and `svg.paths.callout(shape=...)` draws the same
+outline as a plain path. Next: [6.2 Components](../02_components/) makes shapes of your own
+that survive saving.
+
+```python
+kinds = svg.Document(theme="light")
+kinds += svg.HStack(*(svg.Callout(name.title(), shape=name, stroke="#44403c", font_size=13, tail_offset=(18, 22))
+                      for name in ("speech", "rect", "round", "thought", "shout")),
+                    gap=28, padding=(20, 24, 40, 24), align="start", fill="#f5f5f4")
+kinds.save("01_callout_shapes.svg")
+kinds
+```
+
+<p align="center"><img src="outputs/21-1.svg" alt="Output of cell 21" width="479"></p>

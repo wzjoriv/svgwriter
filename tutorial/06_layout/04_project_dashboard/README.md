@@ -26,7 +26,7 @@ A `Meter` is a component: a track and a filled bar, named so they can be edited 
 shares one gradient definition.
 
 ```python
-@svg.component("tutorial.meter", example={"value": 0.6})
+@svg.component("tutorial.meter", preview={"value": 0.6})
 class Meter(svg.Group):
     """A horizontal meter filled to *value* (0 to 1)."""
 
