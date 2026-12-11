@@ -533,7 +533,8 @@
 
 <div class="viewcode-block" id="Pixels.to_array">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.to_array">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">to_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">PixelSpace</span> <span class="o">=</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">PixelSpace</span> <span class="o">=</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Read the pixels back as an array in a colour space.</span>
 
 <span class="sd">        Parameters</span>
@@ -546,17 +547,23 @@
 <span class="sd">            Append alpha as the last channel, spread over the full grid. Defaults to False.</span>
 <span class="sd">        profile : bytes, optional</span>
 <span class="sd">            An ICC profile to convert into instead of `space`. Defaults to None.</span>
+<span class="sd">        channel : str, optional</span>
+<span class="sd">            Return just this channel as an ``(H, W)`` plane, by name and in any case: ``"k"`` for CMYK, ``"l"`` or</span>
+<span class="sd">            ``"lightness"`` for OKLCH, an ink such as ``"PANTONE 185 C"`` for an nCLR `profile`. Defaults to None,</span>
+<span class="sd">            all channels.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
-<span class="sd">            A new ``float32`` ``(H, W, C)`` array in the space's units. Nothing is clipped, so</span>
-<span class="sd">            wide-gamut colours survive a round trip through :meth:`from_array`.</span>
+<span class="sd">            A new ``float32`` ``(H, W, C)`` array in the space's units (``(H, W)`` with `channel`). Nothing is</span>
+<span class="sd">            clipped, so wide-gamut colours survive a round trip through :meth:`from_array`.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If the space or profile is unknown.</span>
+<span class="sd">        KeyError</span>
+<span class="sd">            If `channel` is not a channel of the space; the message lists the names.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -567,13 +574,19 @@
 <span class="sd">        [[[ 0.628  0.258 29.234]]]</span>
 <span class="sd">        &gt;&gt;&gt; print(px.to_array("cmyk", alpha=True).round(2))</span>
 <span class="sd">        [[[0.   0.99 1.   0.   0.5 ]]]</span>
+<span class="sd">        &gt;&gt;&gt; print(px.to_array("cmyk", channel="k").round(2))</span>
+<span class="sd">        [[0.]]</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">space</span> <span class="o">==</span> <span class="n">SRGB_SPACE</span> <span class="ow">and</span> <span class="n">profile</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">space</span> <span class="o">==</span> <span class="n">SRGB_SPACE</span> <span class="ow">and</span> <span class="n">profile</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">channel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">())</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_srgb</span>
 
             <span class="n">values</span> <span class="o">=</span> <span class="n">from_srgb</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rgba</span><span class="p">()[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">space</span><span class="p">,</span> <span class="n">profile</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">channel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">channel_of</span>
+
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">channel_of</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">channel</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">profile</span><span class="p">))</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">alpha</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">values</span>
         <span class="n">plane</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="p">,))</span>

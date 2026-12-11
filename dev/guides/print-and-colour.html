@@ -433,6 +433,16 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 </div>
 <p>Without the extra, <code class="docutils literal notranslate"><span class="pre">icc=</span></code> raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming it.</p>
 </section>
+<section id="channel-names">
+<h2>Channel names<a class="headerlink" href="#channel-names" title="Link to this heading">¶</a></h2>
+<p>Ink channels have names. CMYK pixels read as <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">k</span></code>, so the black plate is
+<code class="docutils literal notranslate"><span class="pre">img.to_array(&quot;cmyk&quot;,</span> <span class="pre">channel=&quot;k&quot;)</span></code>. With the printer’s ICC profile (<code class="docutils literal notranslate"><span class="pre">profile=</span></code>) the names come from
+the profile itself: a spot-colour or DeviceN profile that lists its inks gives
+<code class="docutils literal notranslate"><span class="pre">img.to_array(profile=press,</span> <span class="pre">channel=&quot;PANTONE</span> <span class="pre">185</span> <span class="pre">C&quot;)</span></code>, in any case, and one without ink names has <code class="docutils literal notranslate"><span class="pre">ch1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ch2</span></code>, and so on. Values run <code class="docutils literal notranslate"><span class="pre">0..1</span></code> per ink (<code class="docutils literal notranslate"><span class="pre">1</span></code> is full ink). A wrong name raises a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> that lists
+the names the space or profile has, and a wrong channel count in <code class="docutils literal notranslate"><span class="pre">svg.Image(array,</span> <span class="pre">space=&quot;cmyk&quot;)</span></code> says
+which channels it expects.</p>
+</section>
 <section id="printing">
 <h2>Printing<a class="headerlink" href="#printing" title="Link to this heading">¶</a></h2>
 <p>A print shop asks for CMYK: the four inks of the press, not the red, green and blue of a screen. Ask
@@ -561,6 +571,7 @@ masks are left as they are, since they hold coverage, not ink.</p>
 <li><a class="reference internal" href="#">Print and colour</a><ul>
 <li><a class="reference internal" href="#physical-size">Physical size</a></li>
 <li><a class="reference internal" href="#colour-profiles">Colour profiles</a></li>
+<li><a class="reference internal" href="#channel-names">Channel names</a></li>
 <li><a class="reference internal" href="#printing">Printing</a></li>
 </ul>
 </li>

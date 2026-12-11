@@ -69,6 +69,16 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 
 Without the extra, `icc=` raises an `ImportError` naming it.
 
+## Channel names
+
+Ink channels have names. CMYK pixels read as `c`, `m`, `y`, `k`, so the black plate is
+`img.to_array("cmyk", channel="k")`. With the printer's ICC profile (`profile=`) the names come from
+the profile itself: a spot-colour or DeviceN profile that lists its inks gives
+`img.to_array(profile=press, channel="PANTONE 185 C")`, in any case, and one without ink names has `ch1`,
+`ch2`, and so on. Values run `0..1` per ink (`1` is full ink). A wrong name raises a `KeyError` that lists
+the names the space or profile has, and a wrong channel count in `svg.Image(array, space="cmyk")` says
+which channels it expects.
+
 ## Printing
 
 A print shop asks for CMYK: the four inks of the press, not the red, green and blue of a screen. Ask

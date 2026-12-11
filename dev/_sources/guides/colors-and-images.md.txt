@@ -314,6 +314,24 @@ press pass the printer's ICC profile instead, which goes through LittleCMS:
 assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.
 
+#### Channel names
+
+Every channel goes by name, in any case. The short names come from the colour space itself (`r g b`,
+`l a b`, `l c h`, `h w b`, `x y z`, and `c m y k` for CMYK); the CSS long spellings work too
+(`"lightness"`, `"chroma"`, `"hue"`, `"saturation"`, `"whiteness"`). `to_array(..., channel=...)` returns
+one plane instead of all channels, and a wrong name lists the ones to write:
+
+```python
+black = img.to_array("cmyk", channel="k")          # (H, W): the black ink
+hue = img.to_array("oklch", channel="hue")
+# img.to_array("cmyk", channel="x") raises KeyError: 'cmyk' has no channel 'x'; it has ['c', 'm', 'y', 'k']
+```
+
+With a press profile the names come from the profile: a DeviceN (nCLR) profile that lists its inks
+gives `channel="PANTONE 185 C"`, matched without regard to case. A profile without ink names has
+`ch1`, `ch2` and so on. Colour arrays (`svg.Color`) always hold three channels, so a multi-ink colour
+lives in the pixel arrays, not in a colour object.
+
 `img.color` (the same as `img.pixels.color`) reads the pixels as a `(H, W)` colour array with their
 alpha, and assigning one in any space writes it back; `np.asarray(img.color)` gives the numbers:
 

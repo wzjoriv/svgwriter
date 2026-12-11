@@ -757,7 +757,8 @@
 
 <div class="viewcode-block" id="Image.to_array">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Image.to_array">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">to_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">PixelSpace</span> <span class="o">=</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">PixelSpace</span> <span class="o">=</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Read the pixels back as an array in a colour space.</span>
 
 <span class="sd">        Parameters</span>
@@ -769,12 +770,15 @@
 <span class="sd">            Append alpha as the last channel. Defaults to False.</span>
 <span class="sd">        profile : bytes, optional</span>
 <span class="sd">            An ICC profile to convert into instead of `space`. Defaults to None.</span>
+<span class="sd">        channel : str, optional</span>
+<span class="sd">            Return just this channel as an ``(H, W)`` plane, by name: ``"k"`` for CMYK, ``"lightness"`` for OKLCH,</span>
+<span class="sd">            an ink name for an nCLR `profile`. Defaults to None, all channels.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
-<span class="sd">            A new ``float32`` ``(H, W, C)`` array, unclipped; ``svg.Image(array, space=...)``</span>
-<span class="sd">            reads it back.</span>
+<span class="sd">            A new ``float32`` ``(H, W, C)`` array (``(H, W)`` with `channel`), unclipped;</span>
+<span class="sd">            ``svg.Image(array, space=...)`` reads it back.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -797,8 +801,10 @@
 <span class="sd">        &gt;&gt;&gt; vivid = svg.Image(lch, space="oklch")</span>
 <span class="sd">        &gt;&gt;&gt; bool(vivid.to_array()[0, 0, 0] &gt; img.to_array()[0, 0, 0])</span>
 <span class="sd">        True</span>
+<span class="sd">        &gt;&gt;&gt; img.to_array("cmyk", channel="k").shape</span>
+<span class="sd">        (4, 4)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">()</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Image.grayscale">

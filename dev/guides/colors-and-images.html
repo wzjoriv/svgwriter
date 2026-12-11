@@ -682,6 +682,21 @@ built-in “Coated CMYK” profile of LittleCMS, close to ISO 12647-2 PC1), so p
 press pass the printer’s ICC profile instead, which goes through LittleCMS:
 <code class="docutils literal notranslate"><span class="pre">svg.Image(ink,</span> <span class="pre">profile=open(&quot;press.icc&quot;,</span> <span class="pre">&quot;rb&quot;).read())</span></code> and <code class="docutils literal notranslate"><span class="pre">img.to_array(profile=...)</span></code>. Add alpha by
 assigning <code class="docutils literal notranslate"><span class="pre">img.alpha</span></code>, and remove it with <code class="docutils literal notranslate"><span class="pre">img.alpha</span> <span class="pre">=</span> <span class="pre">1.0</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.color.convert_array(values,</span> <span class="pre">&quot;srgb&quot;,</span> <span class="pre">&quot;lab&quot;)</span></code> converts any <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code> array between the CSS spaces.</p>
+<section id="channel-names">
+<h4>Channel names<a class="headerlink" href="#channel-names" title="Link to this heading">¶</a></h4>
+<p>Every channel goes by name, in any case. The short names come from the colour space itself (<code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">g</span> <span class="pre">b</span></code>,
+<code class="docutils literal notranslate"><span class="pre">l</span> <span class="pre">a</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">l</span> <span class="pre">c</span> <span class="pre">h</span></code>, <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">w</span> <span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">y</span> <span class="pre">z</span></code>, and <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">m</span> <span class="pre">y</span> <span class="pre">k</span></code> for CMYK); the CSS long spellings work too
+(<code class="docutils literal notranslate"><span class="pre">&quot;lightness&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;chroma&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hue&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;saturation&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;whiteness&quot;</span></code>). <code class="docutils literal notranslate"><span class="pre">to_array(...,</span> <span class="pre">channel=...)</span></code> returns
+one plane instead of all channels, and a wrong name lists the ones to write:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">black</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="s2">"cmyk"</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>          <span class="c1"># (H, W): the black ink</span>
+<span class="n">hue</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s2">"hue"</span><span class="p">)</span>
+<span class="c1"># img.to_array("cmyk", channel="x") raises KeyError: 'cmyk' has no channel 'x'; it has ['c', 'm', 'y', 'k']</span>
+</pre></div>
+</div>
+<p>With a press profile the names come from the profile: a DeviceN (nCLR) profile that lists its inks
+gives <code class="docutils literal notranslate"><span class="pre">channel=&quot;PANTONE</span> <span class="pre">185</span> <span class="pre">C&quot;</span></code>, matched without regard to case. A profile without ink names has
+<code class="docutils literal notranslate"><span class="pre">ch1</span></code>, <code class="docutils literal notranslate"><span class="pre">ch2</span></code> and so on. Colour arrays (<code class="docutils literal notranslate"><span class="pre">svg.Color</span></code>) always hold three channels, so a multi-ink colour
+lives in the pixel arrays, not in a colour object.</p>
 <p><code class="docutils literal notranslate"><span class="pre">img.color</span></code> (the same as <code class="docutils literal notranslate"><span class="pre">img.pixels.color</span></code>) reads the pixels as a <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> colour array with their
 alpha, and assigning one in any space writes it back; <code class="docutils literal notranslate"><span class="pre">np.asarray(img.color)</span></code> gives the numbers:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">img</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"white"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
@@ -689,12 +704,13 @@ alpha, and assigning one in any space writes it back; <code class="docutils lite
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-16-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-16-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-17-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-17-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-16-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-16-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-17-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-17-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
+</section>
 </section>
 </section>
 <section id="patterns">
@@ -711,10 +727,10 @@ alpha, and assigning one in any space writes it back; <code class="docutils lite
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-17-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-17-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-17-2.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-17-3.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-18-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-18-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-18-3.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">expand_pattern()</span></code> is for targets without pattern support (plotters, cutters, some editors);
@@ -740,7 +756,7 @@ keeps whatever is not shared. <code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-18-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-18-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-19-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-19-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Two pixel grids combine pixel for pixel, so their shapes must broadcast. An element or a whole document
@@ -822,7 +838,10 @@ composites onto a whole image.</p>
 </li>
 <li><a class="reference internal" href="#colour-profiles">Colour profiles</a></li>
 <li><a class="reference internal" href="#images-are-numpy-arrays">Images are numpy arrays</a><ul>
-<li><a class="reference internal" href="#colour-spaces-and-channels">Colour spaces and channels</a></li>
+<li><a class="reference internal" href="#colour-spaces-and-channels">Colour spaces and channels</a><ul>
+<li><a class="reference internal" href="#channel-names">Channel names</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a class="reference internal" href="#patterns">Patterns</a></li>
