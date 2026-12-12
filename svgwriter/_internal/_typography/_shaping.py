@@ -16,13 +16,15 @@ from .._constants import (
     LATIN_EXTENDED_ADDITIONAL,
 )
 from .._platform import missing
+from ._font_constants import KERNING_CACHE, KERNING_FEATURES
 from ._font_match import axis_tag, variation_axes
 from ._fonts import color_font
+from ._outlines import glyph_outline
 
 if TYPE_CHECKING:
     from ...model.pathdata import PathData
 
-__all__ = ["ColorGlyphs", "harfbuzz", "hb_font", "needs_shaping", "shape_run"]
+__all__ = ["ColorGlyphs", "harfbuzz", "hb_font", "needs_shaping", "pair_kerning", "shape_run"]
 
 
 @dataclass(frozen=True)
@@ -54,6 +56,7 @@ class ColorGlyphs:
     offsets: tuple[tuple[float, float], ...]
 
 _HB_FONTS: dict[int, Any] = {}
+_PAIRS: dict[tuple[int, str], tuple[float, float]] = {}
 
 
 def harfbuzz() -> Any:
@@ -85,6 +88,59 @@ def hb_font(typeface: Any) -> Any:
             shaper.set_variations(position)
         _HB_FONTS[key] = (shaper, face.upem, tables, table)
     return _HB_FONTS[key]
+
+
+def pair_kerning(font: Any, pair: str) -> tuple[float, float]:
+    """The kerning HarfBuzz puts on the advances of two neighbouring characters, in user units.
+
+    Kerning (OpenType ``kern`` in ``GPOS`` or the legacy ``kern`` table) adjusts mostly the first
+    advance and sometimes the second; both come back, at the font's size. Pairs the font draws as
+    one glyph, and every pair without ``uharfbuzz``, are not kerned. Kept per face in font units.
+
+    Parameters
+    ----------
+    font : skia.Font
+        The font that draws both characters, at its size.
+    pair : str
+        The two characters.
+
+    Returns
+    -------
+    (float, float)
+        Change to the first and to the second character's advance.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._fonts import font_for
+    >>> from svgwriter._internal._typography._shaping import pair_kerning
+    >>> font = font_for("A", "sans-serif", 100)
+    >>> pair_kerning(font, "AV")[0] < 0 == pair_kerning(font, "AB")[0]
+    True
+    """
+    typeface = font.getTypeface()
+    key = (typeface.uniqueID(), pair)
+    units = _PAIRS.get(key)
+    if units is None:
+        units = (0.0, 0.0)
+        hb = harfbuzz()
+        if hb is not None:
+            shaper = hb_font(typeface)[0]
+            buffer = hb.Buffer()
+            buffer.add_str(pair)
+            buffer.guess_segment_properties()
+            hb.shape(shaper, buffer, KERNING_FEATURES)
+            infos, positions = buffer.glyph_infos, buffer.glyph_positions
+            if len(infos) == len(pair) == 2 and [info.cluster for info in infos] == [0, 1]:
+                first, second = (float(position.x_advance - shaper.get_glyph_h_advance(info.codepoint))
+                                 for info, position in zip(infos, positions, strict=True))
+                units = (first, second)
+        if len(_PAIRS) >= KERNING_CACHE:
+            _PAIRS.clear()
+        _PAIRS[key] = units
+    if units == (0.0, 0.0):
+        return units
+    scale = font.getSize() / hb_font(typeface)[1]
+    return units[0] * scale, units[1] * scale
 
 
 def needs_shaping(text: str) -> bool:
@@ -135,7 +191,6 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ColorGlyphs |
     """
     from ...model.pathdata import PathData
     from ...model.transform import Matrix
-    from ...ops import from_skia
 
     hb = harfbuzz()
     if hb is None:
@@ -152,9 +207,9 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ColorGlyphs |
     pen = 0.0
     for info, position in zip(buffer.glyph_infos, buffer.glyph_positions, strict=True):
         x, y = pen + position.x_offset * scale, -position.y_offset * scale
-        glyph = font.getPath(info.codepoint)
-        if glyph is not None and (glyph.countVerbs() or not colored):
-            outlines.setdefault(info.cluster, []).append(from_skia(glyph).transformed(Matrix.translate(x, y)))
+        glyph = glyph_outline(font, info.codepoint)
+        if glyph is not None and (len(glyph) or not colored):
+            outlines.setdefault(info.cluster, []).append(glyph.transformed(Matrix.translate(x, y)))
         elif colored:
             colors.setdefault(info.cluster, []).append((info.codepoint, x, y))
         pen += position.x_advance * scale

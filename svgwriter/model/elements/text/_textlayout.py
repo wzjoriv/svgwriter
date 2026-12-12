@@ -226,6 +226,7 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
     from ...._internal._constants import ANCHOR_SHIFT, RTL_ANCHORS
     from ....ops.text import GlyphBox, glyph_shape
     from ._textfit import fit_lengths
+    from ._textkern import Kerning
 
     if rules is None:
         root = text.root
@@ -238,23 +239,33 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
     chunks: list[int] = [0]
     pen_x = pen_y = 0.0
     shaped = _shaped_runs(chars, lists, fonts, rules)
+    kerning = Kerning(rules)
     for index, char in enumerate(chars):
         source = char.chain[0]
-        family, size, weight, italic, language, axes = _font_key(source, fonts, rules)
+        key = _font_key(source, fonts, rules)
         x, y = lists.value(char, "x"), lists.value(char, "y")
         if x is not None:
             pen_x = x
             if index:
                 chunks.append(index)
+        if x is not None or y is not None or index in shaped:
+            kerning.stop()
         if y is not None:
             pen_y = y
         pen_x += lists.value(char, "dx") or 0.0
         pen_y += lists.value(char, "dy") or 0.0
-        outline, advance, color = shaped[index] if index in shaped else (*glyph_shape(
-            char.char, family, size, weight, italic, language, axes), None)
+        if index in shaped:
+            outline, advance, color = shaped[index]
+        else:
+            (outline, advance), color = glyph_shape(char.char, *key), None
+            before, after = kerning.step(source, char.char, key)
+            if before:
+                boxes[-1].advance += before
+                pen_x += before
+            advance += after
         boxes.append(GlyphBox(char.char, outline, pen_x, pen_y, lists.value(char, "rotate") or 0.0, advance, source,
                               color))
-        letter, word = _spacing(source, size, spacings, rules)
+        letter, word = _spacing(source, key[1], spacings, rules)
         pen_x += advance + letter + (word if char.char == WORD_SEPARATOR else 0.0)
     chunks.append(len(boxes))
     fit_lengths(chars, boxes, chunks, lists.reference["x"])

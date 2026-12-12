@@ -267,7 +267,8 @@ class Cascade(Layout):
 
     def _paint_in_order(self, children: list[Element]) -> None:
         wanted = children[::-1] if self._reverse else children
-        drawn = [child for child in self.children if any(child is item for item in children)]
+        laid = {id(item) for item in children}
+        drawn = [child for child in self.children if id(child) in laid]
         if any(a is not b for a, b in zip(drawn, wanted, strict=True)):
             for child in wanted:
                 child.to_front()

@@ -79,7 +79,7 @@ math
 
 A list of documents saves as one slide each, and `Document.open_all` reads every slide back. Side by side,
 in a `Grid` from module 6, the shapes come back as drawn; the equation, a PowerPoint equation now, comes
-back as its plain text.
+back as a typeset formula again.
 
 ```python
 DECK = [cover, flow, math]

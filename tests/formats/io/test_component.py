@@ -577,7 +577,8 @@ class TestSafety:
 
 
 def test_pptx_text_boxes_reopen_as_themselves() -> None:
-    from svgwriter.formats.export._office._pptx_text import BoxSettings, PptxText, TextParagraph, TextRun
+    from svgwriter.formats.export._office._pptx_paragraphs import BoxSettings, TextParagraph, TextRun
+    from svgwriter.formats.export._office._pptx_text import PptxText
 
     box = PptxText((TextParagraph((TextRun("Hello ", 16, bold=True, fill=svg.Color(1, 0, 0)), TextRun("world", 16)),
                                   align="ctr"),), BoxSettings(anchor="ctr"), width=80, height=40)

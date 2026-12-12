@@ -26,6 +26,9 @@ __all__ = [
     "INSTANCE_CACHE_FILES",
     "INSTANCE_DIGEST",
     "INSTANCE_FOLDER",
+    "KERNING_CACHE",
+    "KERNING_FEATURES",
+    "KERNING_OFF",
     "HEAD_TABLE",
     "MATCH_WEIGHT_HIGH",
     "MATCH_WEIGHT_LOW",
@@ -35,6 +38,8 @@ __all__ = [
     "NAME_RECORD",
     "NAME_TABLE",
     "NORMAL_STRETCH",
+    "OUTLINE_CACHE",
+    "PATH_EM",
     "REGULAR_SUBFAMILY",
     "SFNT_CFF",
     "SFNT_CHECKSUM_MASK",
@@ -72,6 +77,16 @@ INSTANCE_DIGEST: Final = 16
 INSTANCE_CACHE_FILES: Final = 256
 """Instances kept on disk; the least recently used beyond this are removed."""
 TAG_BYTES: Final = 4
+KERNING_FEATURES: Final = {"liga": False, "clig": False, "dlig": False, "calt": False}
+"""HarfBuzz features when reading pair kerning: everything browsers apply except what joins or swaps glyphs."""
+KERNING_OFF: Final = "none"
+"""The ``font-kerning`` value that turns kerning off (``auto`` and ``normal`` keep it on, as in browsers)."""
+KERNING_CACHE: Final = 65536
+"""Character pairs whose kerning is kept per face; the cache starts over when it fills."""
+PATH_EM: Final = 64.0
+"""Size at which skia makes unhinted glyph paths, which it scales to every other size."""
+OUTLINE_CACHE: Final = 16384
+"""Glyph outlines kept at :data:`PATH_EM`; the cache starts over when it fills."""
 FONT_FILE_SUFFIXES: Final = frozenset({".ttf", ".otf", ".ttc", ".otc"})
 STANDALONE_SUFFIXES: Final = frozenset({".ttf", ".otf"})
 FONT_MIME: Final = {"truetype": "font/ttf", "opentype": "font/otf"}

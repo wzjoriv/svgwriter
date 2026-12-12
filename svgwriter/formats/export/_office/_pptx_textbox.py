@@ -15,6 +15,7 @@ from ._constants import (
     ASCENT,
     EMU_PER_POINT,
     GENERIC_FONTS,
+    KERN_ALL,
     LINE_HEIGHT,
     MATH_FONT,
     MC_NS,
@@ -23,8 +24,8 @@ from ._drawingml import _a
 
 if TYPE_CHECKING:
     from ._layout import Equation, TextBox
+    from ._pptx_paragraphs import TextParagraph, TextRun
     from ._pptx_shapes import Place
-    from ._pptx_text import TextParagraph, TextRun
 
 
 def textbox(slide: Any, run: Any, place: Place) -> Any:
@@ -46,6 +47,8 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
     font.size = Pt(size * place.scale / EMU_PER_POINT)
     font.name = office_family(run.family)
     font.bold, font.italic = run.bold, run.italic
+    if run.source is None or _kerns(run.source):
+        text_run._r.get_or_add_rPr().set("kern", KERN_ALL)  # noqa: SLF001 - python-pptx exposes no kerning
     if run.fill is not None:
         font.color.rgb = RGBColor(*run.fill.uint8[:3])
         if run.opacity < 1:
@@ -54,6 +57,14 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
             fill.append(alpha)
     return box
 
+
+
+def _kerns(source: Any) -> bool:
+    """Whether the text *source* kerns, as measured: its ``font-kerning`` is not ``none``."""
+    from ...._internal._typography._font_constants import KERNING_OFF
+    from ....model.attributes.cascade import computed
+
+    return str(computed(source, "font-kerning", "auto")).strip() != KERNING_OFF
 
 def text_frame(slide: Any, box: TextBox, place: Place) -> Any:
     """A text block as one editable PowerPoint text box with its wrap, insets, anchor, autofit and paragraphs."""
@@ -123,7 +134,7 @@ def _run_xml(run: TextRun, points: Any) -> str:
         inner += f'<a:solidFill><a:srgbClr val="{red:02X}{green:02X}{blue:02X}">{alpha}</a:srgbClr></a:solidFill>'
     if run.family:
         inner += f'<a:latin typeface="{escape(office_family(run.family), {chr(34): "&quot;"})}"/>'
-    properties = f'<a:rPr lang="en-US" sz="{points(run.size)}"{flags} dirty="0">{inner}</a:rPr>'
+    properties = f'<a:rPr lang="en-US" sz="{points(run.size)}"{flags} kern="{KERN_ALL}" dirty="0">{inner}</a:rPr>'
     if tag == "br":
         return f"<a:br>{properties}</a:br>"
     return f"<a:r>{properties}<a:t>{escape(run.text)}</a:t></a:r>"

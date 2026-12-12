@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
-from ..._internal._generation import bump
+from ..._internal._generation import bump, generation
 from ._constants import (
     AT_BLOCK_RE,
     CLASS_KEY,
@@ -21,6 +21,7 @@ from ._constants import (
     ROOT_RULES,
     RULE_RE,
     RULE_SET_CACHE_SIZE,
+    RULES_KEPT,
     SHEET_CACHE_SIZE,
     TAG_KEY,
     UNIVERSAL_KEY,
@@ -291,7 +292,20 @@ def rules_of(root: Element) -> RuleSet:
     known = cache.get(id(root)) if cache is not None else None
     if known is not None and known[0] is root:
         return known[1]
-    by_class: dict[str, list[Rule]] = root.__dict__.get(ROOT_RULES) or {}
+    marker, attached = generation(), root.__dict__.get(ROOT_RULES)
+    kept = root.__dict__.get(RULES_KEPT)
+    if kept is not None and kept[0] is marker and kept[1] is attached:
+        shared: RuleSet = kept[2]
+    else:
+        shared = _collect(root, attached or {})
+        root.__dict__[RULES_KEPT] = (marker, attached, shared)
+    if cache is not None:
+        cache[id(root)] = (root, shared)
+    return shared
+
+
+def _collect(root: Element, by_class: dict[str, list[Rule]]) -> RuleSet:
+    """The rules of every ``<style>`` under *root*, after the attached class rules the tree uses."""
     sheets: list[str] = []
     used: set[str] = set()
     for element in root.iter():
@@ -302,10 +316,7 @@ def rules_of(root: Element) -> RuleSet:
     rules = [rule for name in sorted(used & by_class.keys()) for rule in by_class[name]]
     for css in sheets:
         rules.extend(_parse_css(css, len(rules)))
-    shared = rule_set(rules)
-    if cache is not None:
-        cache[id(root)] = (root, shared)
-    return shared
+    return rule_set(rules)
 
 
 def set_class_rules(root: Element, rules: dict[str, list[Rule]]) -> None:

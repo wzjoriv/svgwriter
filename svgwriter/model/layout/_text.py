@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 __all__ = ["TextBlock"]
 
 STYLE = ("font-family", "font-size", "font-weight", "font-style", "letter-spacing", "word-spacing",
-         "font-variation-settings", "font-optical-sizing")
+         "font-variation-settings", "font-optical-sizing", "font-kerning")
 """The computed properties a wrapped line's width depends on (the key of its cached width)."""
 ANCHORS = {TEXT_ALIGN: None, CENTER: "middle", END: "end"}
 SHARES = {TEXT_ALIGN: 0.0, CENTER: 0.5, END: 1.0}
