@@ -105,6 +105,17 @@ class TestChannels:
         shown = [[text.get("visibility") for text in baked.at(seconds)] for seconds in (0.2, 0.6, 1.0)]
         assert shown == [[None, "hidden", "hidden"], ["hidden", "visible", "hidden"], ["hidden", "hidden", "visible"]]
 
+    def test_a_repeated_text_is_one_copy_shown_in_turn(self) -> None:
+        def update(self: svg.Scene, t: float) -> None:
+            self.label.children[0] = "on" if int(t * 4) % 2 == 0 else "off"
+
+        scene = scene_of(lambda self, doc: setattr(self, "label", doc.text("on", x=5, y=20)), update)
+        baked = baked_quietly(scene)
+        assert [text.children[-1] for text in baked] == ["on", "off"]
+        assert sum(len(smil(text)) for text in baked) == 2
+        shown = [[text.get("visibility") for text in baked.at(seconds)] for seconds in (0.1, 0.3, 0.6, 0.8)]
+        assert shown == [[None, "hidden"], ["hidden", "visible"], [None, "hidden"], ["hidden", "visible"]]
+
 
 class TestElementsAndTransforms:
     def test_added_and_removed_elements(self) -> None:
@@ -120,7 +131,7 @@ class TestElementsAndTransforms:
         baked = baked_quietly(scene)
         circle = baked[1]
         assert circle.tag == "circle" and circle.get("visibility") == "hidden"
-        assert [(s.get("to"), s.get("begin")) for s in smil(circle)] == [("visible", "0.3s"), ("hidden", "0.7s")]
+        assert [(s.get("to"), s.get("begin"), s.get("end")) for s in smil(circle)] == [("visible", "0.3s", "0.7s")]
         assert [baked.at(seconds)[1].get("visibility") for seconds in (0.0, 0.5, 0.9)] == ["hidden", "visible",
                                                                                             "hidden"]
 
