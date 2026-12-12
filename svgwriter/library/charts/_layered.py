@@ -229,7 +229,7 @@ class Plot(Chart):
             layer._place(self, frame.on_right() if index in right else frame, start)
             drawn.append(layer)
             start += len(layer.series_names())
-        fields = self.__dict__
+        fields = vars(self)
         for old in fields.get(HELD, ()):
             if not any(old is layer for layer in layers) and old.__dict__.get(PLOT, lambda: None)() is self:
                 old._release()
