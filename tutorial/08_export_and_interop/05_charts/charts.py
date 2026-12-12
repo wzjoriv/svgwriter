@@ -78,6 +78,22 @@ doc.theme = svg.themes.get("dark")
 doc
 
 # %% [markdown]
+# Charts with axes are also layers: `svg.charts.Plot` draws several on one pair of axes. Here daily orders
+# as dots, their average over the last seven days as a line, and a `Rule` marking the target. The layers stay
+# themselves: when a correction adds four orders a day, give the line its new numbers and the whole plot,
+# axes included, follows.
+
+# %%
+days = np.arange(1, 29)
+orders = 40 + days * 1.5 + rng.normal(0, 6, days.size)
+weekly = np.convolve(orders, np.ones(7) / 7, mode="valid")
+trend = svg.charts.Line({"7-day average": weekly}, x=days[6:], x_label="Day", y_label="Orders")
+plot = svg.charts.Plot(svg.charts.Scatter(days, orders, name="daily"), trend,
+                       svg.charts.Rule(y=70, label="target"), width=420, height=240)
+trend.data = {"7-day average": weekly + 4}
+svg.HStack(plot, plot.legend(), gap=8, align="center")
+
+# %% [markdown]
 # A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colours it.
 
 # %%
