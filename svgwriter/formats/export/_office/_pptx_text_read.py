@@ -8,8 +8,10 @@ from typing import Any
 
 from ._constants import (
     ALPHA_SCALE,
+    BODY_FONT,
     DEFAULT_TEXT_PT,
     EMU_PER_UNIT,
+    HEADING_FONT,
     LEVEL_INDENT,
     LINE_HEIGHT,
     POINTS_PER_UNIT,
@@ -21,7 +23,8 @@ from ._pptx_outline_read import local_name, solid_color
 
 
 def read_text_body(body: Any, left: float, top: float, width: float, height: float,
-                   scheme: dict[str, str] | None = None, fonts: dict[str, str] | None = None) -> Any:
+                   scheme: dict[str, str] | None = None, fonts: dict[str, str] | None = None, *,
+                   heading: bool = False) -> Any:
     """A DrawingML ``<p:txBody>`` as a :class:`PptxText` filling the box at *left*, *top*.
 
     Parameters
@@ -33,7 +36,11 @@ def read_text_body(body: Any, left: float, top: float, width: float, height: flo
     scheme : dict, optional
         Theme colours by slot, for ``<a:schemeClr>`` text.
     fonts : dict, optional
-        Theme typefaces by reference (``+mj-lt``, ``+mn-lt``, ...), for text set in the theme's fonts.
+        Theme typefaces by reference (``+mj-lt``, ``+mn-lt``, ...), for text set in the theme's fonts. A run
+        with no typeface of its own is set in the theme's body font (``+mn-lt``).
+    heading : bool, optional
+        The box is a title placeholder: runs with no typeface of their own take the theme's heading font
+        (``+mj-lt``) instead. Defaults to False.
 
     Returns
     -------
@@ -75,7 +82,9 @@ def read_text_body(body: Any, left: float, top: float, width: float, height: flo
                             inset("rIns", TEXT_INSETS[2]), inset("bIns", TEXT_INSETS[3])),
                            wrap=attributes.get("wrap", "square") != "none", anchor=attributes.get("anchor", "t"),
                            autofit=autofit, font_scale=font_scale, line_reduction=reduction)
-    paragraphs = [_paragraph(node, scheme, fonts) for node in body.iter(_a("p"))]
+    fonts = fonts or {}
+    default = fonts.get(HEADING_FONT if heading else BODY_FONT)
+    paragraphs = [_paragraph(node, scheme, fonts, default) for node in body.iter(_a("p"))]
     grows = autofit == "shape"
     block = PptxText(paragraphs, settings, width=None if grows and not settings.wrap else width,
                      height=None if grows else height)
@@ -84,7 +93,7 @@ def read_text_body(body: Any, left: float, top: float, width: float, height: flo
     return block
 
 
-def _paragraph(node: Any, scheme: dict[str, str] | None, fonts: dict[str, str] | None) -> Any:
+def _paragraph(node: Any, scheme: dict[str, str] | None, fonts: dict[str, str], default: str | None) -> Any:
     """One ``<a:p>`` as a :class:`TextParagraph`."""
     from ._pptx_paragraphs import TextParagraph
 
@@ -95,11 +104,11 @@ def _paragraph(node: Any, scheme: dict[str, str] | None, fonts: dict[str, str] |
     for child in node:
         name = local_name(child)
         if name in ("r", "fld"):
-            runs.append(_run(child, "".join(t.text or "" for t in child.iter(_a("t"))), scheme, fonts))
+            runs.append(_run(child, "".join(t.text or "" for t in child.iter(_a("t"))), scheme, fonts, default))
         elif name == "br":
-            runs.append(_run(child, "\n", scheme, fonts))
+            runs.append(_run(child, "\n", scheme, fonts, default))
     end = node.find(_a("endParaRPr"))
-    size = runs[0].size if runs else _run(end, "", scheme, fonts).size if end is not None else DEFAULT_TEXT_PT / POINTS_PER_UNIT
+    size = runs[0].size if runs else _run(end, "", scheme, fonts, default).size if end is not None else DEFAULT_TEXT_PT / POINTS_PER_UNIT
     spacing, points = 1.0, None
     found = properties.find(_a("lnSpc")) if properties is not None else None
     if found is not None and found.find(_a("spcPct")) is not None:
@@ -136,8 +145,11 @@ def _spacing(properties: Any, name: str, size: float) -> float:
     return 0.0
 
 
-def _run(node: Any, text: str, scheme: dict[str, str] | None, fonts: dict[str, str] | None) -> Any:
-    """A run's characters with the font of its ``<a:rPr>`` (or of an ``<a:endParaRPr>`` itself), theme fonts resolved."""
+def _run(node: Any, text: str, scheme: dict[str, str] | None, fonts: dict[str, str], default: str | None) -> Any:
+    """A run's characters with the font of its ``<a:rPr>`` (or of an ``<a:endParaRPr>`` itself), theme fonts resolved.
+
+    A run with no typeface takes *default*, the theme font of the box.
+    """
     from ._pptx_paragraphs import TextRun
 
     properties = node if local_name(node) == "endParaRPr" else node.find(_a("rPr"))
@@ -145,8 +157,10 @@ def _run(node: Any, text: str, scheme: dict[str, str] | None, fonts: dict[str, s
     size = int(attributes["sz"]) / PPTX_SIZE_SCALE if "sz" in attributes else DEFAULT_TEXT_PT
     latin = properties.find(_a("latin")) if properties is not None else None
     family = latin.get("typeface") if latin is not None else None
-    if family is not None and family.startswith("+"):
-        family = (fonts or {}).get(family)
+    if family is None:
+        family = default
+    elif family.startswith("+"):
+        family = fonts.get(family)
     fill = solid_color(properties.find(_a("solidFill")), scheme) if properties is not None else None
     return TextRun(text, size / POINTS_PER_UNIT, family, attributes.get("b") in ("1", "true"),
                    attributes.get("i") in ("1", "true"), fill)

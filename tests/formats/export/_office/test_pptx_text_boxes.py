@@ -12,7 +12,7 @@ from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN  # noqa: E402
 from pptx.oxml import parse_xml  # noqa: E402
 from pptx.util import Emu, Inches, Pt  # noqa: E402
 
-from svgwriter.formats.export._office._constants import A_NS  # noqa: E402
+from svgwriter.formats.export._office._constants import A_NS, THEME_RELATIONSHIP  # noqa: E402
 from svgwriter.formats.export._office._pptx_text import PptxText  # noqa: E402
 
 LONG = "A long paragraph that should wrap inside its box rather than run off the edge of the slide."
@@ -298,3 +298,32 @@ def test_theme_font_references_read_as_the_theme_typefaces():
     from svgwriter.formats.export._office._pptx_read import read_theme_fonts
 
     assert block.paragraphs[0].runs[0].family == read_theme_fonts(major)["+mj-lt"]
+
+
+def _theme_fonts(data):
+    from svgwriter.formats.export._office._pptx_read import read_theme_fonts
+
+    return read_theme_fonts(pptx.Presentation(io.BytesIO(data)).slide_masters[0].part)
+
+
+def test_text_with_no_font_reads_in_the_theme_body_font():
+    data = _deck(lambda slide: _box(slide, "Body"))
+    _, (block,) = _blocks(data)
+    assert block.paragraphs[0].runs[0].family == _theme_fonts(data)["+mn-lt"]
+
+
+def test_title_placeholders_read_in_the_theme_heading_font():
+    deck = pptx.Presentation()
+    slide = deck.slides.add_slide(deck.slide_layouts[0])
+    slide.shapes.title.text = "Heading"
+    slide.placeholders[1].text = "Subtitle"
+    theme = deck.slide_masters[0].part.part_related_by(THEME_RELATIONSHIP)
+    theme._blob = theme.blob.replace(b'<a:majorFont><a:latin typeface="Calibri"', b'<a:majorFont><a:latin typeface="Georgia"')
+    buffer = io.BytesIO()
+    deck.save(buffer)
+    data = buffer.getvalue()
+    _, blocks = _blocks(data)
+    fonts = _theme_fonts(data)
+    assert fonts["+mj-lt"] == "Georgia"
+    families = {block.lines[0]: block.paragraphs[0].runs[0].family for block in blocks}
+    assert families == {"Heading": fonts["+mj-lt"], "Subtitle": fonts["+mn-lt"]}
