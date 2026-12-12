@@ -84,6 +84,7 @@ __all__ = [
     "Fillet",
     "FilterInput",
     "FilterLike",
+    "FontKerning",
     "FontSource",
     "FontVariations",
     "FontWeight",
@@ -207,6 +208,8 @@ Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""
 FontWeight: TypeAlias = int | Literal["normal", "bold"]
 """A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
+FontKerning: TypeAlias = Literal["auto", "normal", "none"]
+"""``font-kerning``: ``"auto"`` and ``"normal"`` apply the font's pair kerning, as browsers do; ``"none"`` turns it off."""
 FontSource: TypeAlias = PathLike | bytes | BinaryIO
 """A font file: a path, its bytes, or an open binary file."""
 FontVariations: TypeAlias = Mapping[str, float] | str

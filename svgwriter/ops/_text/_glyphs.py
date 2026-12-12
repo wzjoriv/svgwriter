@@ -9,15 +9,17 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import ANCHOR_SHIFT
+from ..._internal._typography._font_constants import KERNING_OFF
 from ..._internal._typography._fonts import resolve_font
 from ..._internal._typography._outlines import glyph_outline
+from ..._internal._typography._shaping import pair_kerning
 from ...model.pathdata.data import BBox, PathData
 from ...model.transform.matrix import Matrix
 from .._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE
 
 if TYPE_CHECKING:
     from ..._internal._typography._shaping import ColorGlyphs
-    from ...types import Anchor, FontWeight
+    from ...types import Anchor, FontKerning, FontWeight
 
 __all__ = ["GlyphBox", "layout_glyphs"]
 
@@ -122,6 +124,7 @@ def layout_glyphs(
     anchor: Anchor = "start",
     weight: FontWeight = "normal",
     italic: bool = False,
+    font_kerning: FontKerning = "auto",
 ) -> list[GlyphBox]:
     """Place each character following SVG 1.1's per-character positioning rules.
 
@@ -145,6 +148,8 @@ def layout_glyphs(
         Font weight. Defaults to "normal".
     italic : bool, optional
         Use the italic style. Defaults to False.
+    font_kerning : {"auto", "normal", "none"}, optional
+        ``"none"`` turns off the font's pair kerning, as the CSS property. Defaults to "auto".
 
     Returns
     -------
@@ -165,9 +170,16 @@ def layout_glyphs(
     font = resolve_font(font_family, size, weight, italic)
     glyphs = font.textToGlyphs(text)
     advances = font.getWidths(glyphs)
+    kerns = [0.0] * len(text)
+    for index in range(len(text) - 1 if font_kerning != KERNING_OFF else 0):
+        if _pick(x, index + 1) is None and _pick(y, index + 1) is None:
+            before, after = pair_kerning(font, text[index:index + 2])
+            kerns[index] += before
+            kerns[index + 1] += after
     pen_x, pen_y = (x[0] if x else 0.0), (y[0] if y else 0.0)
     boxes = []
-    for index, (char, glyph, advance) in enumerate(zip(text, glyphs, advances, strict=False)):
+    for index, (char, glyph, width) in enumerate(zip(text, glyphs, advances, strict=False)):
+        advance = float(width) + kerns[index]
         given_x, given_y = _pick(x, index), _pick(y, index)
         pen_x = given_x if given_x is not None else pen_x
         pen_y = given_y if given_y is not None else pen_y
@@ -177,7 +189,7 @@ def layout_glyphs(
         angle = angle if angle is not None else (rotate[-1] if rotate else 0.0)
         outline = glyph_outline(font, glyph)
         data = outline if outline is not None else PathData()
-        boxes.append(GlyphBox(char, data, pen_x, pen_y, angle, float(advance)))
+        boxes.append(GlyphBox(char, data, pen_x, pen_y, angle, advance))
         pen_x += advance
     if boxes and anchor != "start" and len(x) <= 1:
         shift = ANCHOR_SHIFT[anchor] * (boxes[-1].x + boxes[-1].advance - boxes[0].x)

@@ -9,8 +9,10 @@ from typing import TYPE_CHECKING, Any
 
 from .._internal._constants import ANCHOR_SHIFT
 from .._internal._presets import FONTS
+from .._internal._typography._font_constants import KERNING_OFF
 from .._internal._typography._fonts import font_for, resolve_font
 from .._internal._typography._outlines import glyph_outline
+from .._internal._typography._shaping import pair_kerning
 from .._internal._typography._variations import Axes, font_axes
 from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Matrix
@@ -18,7 +20,7 @@ from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
 from ._text import GlyphBox, layout_glyphs
 
 if TYPE_CHECKING:
-    from ..types import Anchor, FontVariations, FontWeight, OpticalSizing
+    from ..types import Anchor, FontKerning, FontVariations, FontWeight, OpticalSizing
 
 __all__ = [
     "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_width",
@@ -83,6 +85,7 @@ def text_width(
     italic: bool = False,
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing = "auto",
+    font_kerning: FontKerning = "auto",
 ) -> float:
     """Advance width of *text* set in the given font.
 
@@ -102,6 +105,8 @@ def text_width(
         Variable font axis values, as the CSS property: ``{"wght": 650, "GRAD": 50}``. Defaults to None.
     font_optical_sizing : {"auto", "none"}, optional
         ``"auto"`` sets a font's ``opsz`` axis to the size. Defaults to "auto".
+    font_kerning : {"auto", "normal", "none"}, optional
+        ``"none"`` turns off the font's pair kerning, as the CSS property. Defaults to "auto".
 
     Returns
     -------
@@ -117,16 +122,23 @@ def text_width(
     >>> from svgwriter.ops import text_width
     >>> text_width("Hello") > text_width("Hi") > 0
     True
+    >>> text_width("AV", size=100) < text_width("AV", size=100, font_kerning="none")
+    True
     """
     if text.isascii():
         axes = font_axes(font_variation_settings, font_optical_sizing, size)
-        return float(resolve_font(font_family, size, weight, italic, axes).measureText(text))
-    boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing)
+        font = resolve_font(font_family, size, weight, italic, axes)
+        kerned = 0.0 if font_kerning == KERNING_OFF else sum(
+            sum(pair_kerning(font, text[index:index + 2])) for index in range(len(text) - 1))
+        return float(font.measureText(text)) + kerned
+    boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing,
+                      font_kerning)
     return float(boxes[-1].x + boxes[-1].advance - boxes[0].x) if boxes else 0.0
 
 
 def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, italic: bool,
-              variations: FontVariations | None = None, optical_sizing: OpticalSizing = "auto") -> list[Any]:
+              variations: FontVariations | None = None, optical_sizing: OpticalSizing = "auto",
+              kerning: FontKerning = "auto") -> list[Any]:
     """Glyph boxes from the full text engine (per-character font fallback and shaping included)."""
     from ..model.elements.text import Text
 
@@ -134,6 +146,8 @@ def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, ital
                    font_weight=None if weight == "normal" else weight, font_style="italic" if italic else None,
                    font_variation_settings=variations or None,
                    font_optical_sizing=None if optical_sizing == "auto" else optical_sizing)
+    if kerning == KERNING_OFF:
+        element.set("font-kerning", kerning)
     return element.layout()
 
 
@@ -149,6 +163,7 @@ def text_outline(
     italic: bool = False,
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing = "auto",
+    font_kerning: FontKerning = "auto",
 ) -> PathData:
     """Glyph outlines of *text* as path data, baseline at ``(x, y)``.
 
@@ -175,6 +190,8 @@ def text_outline(
         Variable font axis values, as the CSS property. Defaults to None.
     font_optical_sizing : {"auto", "none"}, optional
         ``"auto"`` sets a font's ``opsz`` axis to the size. Defaults to "auto".
+    font_kerning : {"auto", "normal", "none"}, optional
+        ``"none"`` turns off the font's pair kerning, as the CSS property. Defaults to "auto".
 
     Returns
     -------
@@ -194,7 +211,8 @@ def text_outline(
     >>> svg.Path(text_outline("Hi", size=24), fill="navy").tag
     'path'
     """
-    boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing)
+    boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing,
+                      font_kerning)
     if not boxes:
         return PathData()
     width = boxes[-1].x + boxes[-1].advance - boxes[0].x

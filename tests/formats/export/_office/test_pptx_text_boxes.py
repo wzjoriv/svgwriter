@@ -249,3 +249,13 @@ def test_a_text_block_exports_as_a_wrapping_text_box():
     assert paragraph.find(f"{{{A_NS}}}r/{{{A_NS}}}t").text == "one two three four five six"
     shape = pptx.Presentation(io.BytesIO(svg.export.export(doc, "pptx"))).slides[0].shapes[0]
     assert (shape.left, shape.top, shape.width) == (20 * 9525, 30 * 9525, 120 * 9525)
+
+
+def test_text_kerns_in_powerpoint_as_it_was_measured():
+    doc = svg.Document(width=400, height=200)
+    doc.add(svg.Text("AVATAR", x=10, y=50, font_size=30))
+    doc.add(svg.Text("To Ty", x=10, y=120, font_size=30, style="font-kerning: none"))
+    deck = pptx.Presentation(io.BytesIO(doc.export("pptx")))
+    kerns = {shape.text_frame.text: shape.text_frame.paragraphs[0].runs[0].font._rPr.get("kern")
+             for shape in deck.slides[0].shapes if shape.has_text_frame}
+    assert kerns == {"AVATAR": "0", "To Ty": None}

@@ -167,7 +167,7 @@ class _Line:
 def _style(run: TextRun, scale: float) -> tuple[object, ...]:
     """The measuring key of *run* at *scale* (the values of :data:`svgwriter.model.layout._text.STYLE`)."""
     return (run.family, round(run.size * scale, DIGITS), "bold" if run.bold else None,
-            "italic" if run.italic else None, None, None, None, None)
+            "italic" if run.italic else None, None, None, None, None, None)
 
 
 def _space(run: TextRun, scale: float) -> float:
