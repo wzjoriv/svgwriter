@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any, Concatenate, Final, Generic, ParamSpec, T
 from ...._internal._component_state import constructor_signature
 
 if TYPE_CHECKING:
+    from ....motion.video.element import Video
     from ..filters import Filter
     from ..paint import ClipPath, LinearGradient, Marker, Mask, Pattern, RadialGradient
     from ..shapes import Circle, Connector, Ellipse, Line, Path, Polygon, Polyline, Rect
@@ -33,7 +34,7 @@ PLACED: Final = {
     "line": ("shapes", "Line"), "polyline": ("shapes", "Polyline"), "polygon": ("shapes", "Polygon"),
     "path": ("shapes", "Path"), "connector": ("shapes", "Connector"), "text": ("text", "Text"), "group": ("structure", "Group"),
     "link": ("structure", "A"), "switch": ("structure", "Switch"), "use": ("structure", "Use"),
-    "image": ("structure", "Image"),
+    "image": ("structure", "Image"), "video": ("svgwriter.motion.video.element", "Video"),
 }
 DEFINED: Final = {
     "linear_gradient": ("paint", "LinearGradient"), "radial_gradient": ("paint", "RadialGradient"),
@@ -53,7 +54,8 @@ class _Shortcut(Generic[P, R]):
         self.attribute = attribute
 
     def _build(self) -> Callable[..., Any]:
-        cls = getattr(importlib.import_module(f"..{self.module}", __package__), self.name)
+        module = self.module if self.module.startswith("svgwriter.") else f"..{self.module}"
+        cls = getattr(importlib.import_module(module, __package__), self.name)
         place = "_define" if self.define else "_place"
         where = "into ``<defs>`` (with an id)" if self.define else "at the insertion point"
 
@@ -86,7 +88,7 @@ class ElementFactory:
 
     ``doc.rect(...)`` takes exactly the arguments of :class:`~svgwriter.Rect`,
     adds the new element and returns it, and so on for every element class:
-    shapes, text, groups, links, ``<switch>``, ``<use>`` and images go to the
+    shapes, text, groups, links, ``<switch>``, ``<use>``, images and videos go to the
     insertion point; gradients, patterns, clip paths, masks, markers, filters
     and symbols go into ``<defs>`` with an id. Editors and type checkers see
     each constructor's own signature.
@@ -163,6 +165,7 @@ class ElementFactory:
         switch = _typed(Switch)
         use = _typed(Use)
         image = _typed(Image)
+        video = _typed(Video)
         linear_gradient = _typed(LinearGradient)
         radial_gradient = _typed(RadialGradient)
         pattern = _typed(Pattern)

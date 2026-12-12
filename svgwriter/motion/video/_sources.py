@@ -48,6 +48,9 @@ class Source:
     def stream(self, start: int, count: int) -> Iterator[np.ndarray]:
         raise NotImplementedError
 
+    def close(self) -> None:
+        """Let go of anything held open for reading."""
+
 
 class ArraySource(Source):
     """Frames held as one ``(count, height, width, 4)`` uint8 array."""
@@ -74,6 +77,8 @@ class FileSource(Source):
         self._executable = ffmpeg
         self._resolved: str | None = None
         self._known = known
+        self._held: tuple[int, np.ndarray] | None = None
+        self._reader: tuple[int, Iterator[np.ndarray]] | None = None
 
     def _ffmpeg(self) -> str:
         if self._resolved is None:
@@ -107,6 +112,34 @@ class FileSource(Source):
                 "-frames:v", str(count), "-f", "rawvideo", "-pix_fmt", "rgba", "-"]
 
     def frame(self, index: int) -> np.ndarray:
+        """Frame *index*; asked for in order, as video output does, frames come from one running decode."""
+        if self._held is not None and self._held[0] == index:
+            return self._held[1]
+        if self._reader is not None and self._reader[0] == index:
+            array = next(self._reader[1], None)
+            if array is not None:
+                self._reader = (index + 1, self._reader[1])
+                self._held = (index, array)
+                return array
+        sequential = self._held is not None and self._held[0] + 1 == index
+        self.close()
+        if sequential:
+            stream = self.stream(index, self.count - index)
+            array = next(stream, None)
+            if array is not None:
+                self._reader, self._held = (index + 1, stream), (index, array)
+                return array
+            self.close()
+        array = self._decode(index)
+        self._held = (index, array)
+        return array
+
+    def close(self) -> None:
+        if self._reader is not None:
+            self._reader[1].close()  # type: ignore[attr-defined]
+            self._reader = None
+
+    def _decode(self, index: int) -> np.ndarray:
         try:
             done = run_tree(self._command(index, 1), timeout=PROBE_TIMEOUT)
         except subprocess.TimeoutExpired as error:

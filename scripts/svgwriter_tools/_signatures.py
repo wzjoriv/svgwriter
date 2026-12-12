@@ -33,6 +33,8 @@ FORWARD_MODULE = PACKAGE / "model" / "elements" / "core" / "_forward.py"
 FORWARD_FUNCTION = "forward_common"
 FORWARD_ATTRIBUTE = "_forward_common"
 PRESENTATION = "PresentationAttributes"
+ELEMENT_MODULES = ("svgwriter.motion.video.element",)
+"""Modules outside ``svgwriter.model.elements`` whose element classes get generated signatures too."""
 INDENT = "    "
 WRAP = 116
 IMPORT_WIDTH = 110
@@ -306,7 +308,8 @@ def _wrap(prefix: str, names: list[str], indent: str, suffix: str = "") -> list[
 
 
 def _docstring(p: Plan, indent: str) -> list[str]:
-    out = [f'{indent}"""Create a ``<{p.cls.tag}>`` element.', "", f"{indent}Parameters", f"{indent}----------"]
+    subject = f"``<{p.cls.tag}>`` element" if p.cls.lookup(p.cls.tag) is p.cls else f":class:`{p.cls.__name__}`"
+    out = [f'{indent}"""Create a {subject}.', "", f"{indent}Parameters", f"{indent}----------"]
     own = [q.name for q in p.positional] + ([f"*{p.vararg.name}"] if p.vararg else []) + [k.name for k in p.own_keywords]
     groups: dict[str, list[str]] = {}
     for param in p.forwarded:
@@ -703,7 +706,7 @@ def _after_imports(tree: ast.Module) -> int:
 
 
 def targets() -> list[type]:
-    """Every registered element class defined in ``svgwriter.model.elements``."""
+    """Every registered element class defined in ``svgwriter.model.elements``, and those of `ELEMENT_MODULES`."""
     import svgwriter
     from svgwriter.model.elements import Element
 
@@ -711,6 +714,10 @@ def targets() -> list[type]:
         raise SystemExit(f"svgwriter is imported from {Path(svgwriter.__file__).parent}, not {PACKAGE}; set PYTHONPATH")
 
     found = {cls for cls in Element._registry.values() if cls.__module__.startswith("svgwriter.model.elements.")}
+    for module in ELEMENT_MODULES:
+        loaded = importlib.import_module(module)
+        found |= {cls for cls in vars(loaded).values()
+                  if isinstance(cls, type) and issubclass(cls, Element) and cls.__module__ == module}
     return sorted(found, key=lambda c: (c.__module__, _class_node(c).lineno))
 
 

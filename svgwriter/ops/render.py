@@ -371,7 +371,7 @@ def render_frame(document: Document, seconds: float) -> np.ndarray:
     document : Document
         The document to draw.
     seconds : float
-        The frame's moment; SMIL animation is sampled there, Python state is already on the document.
+        The frame's moment; SMIL animation and videos are sampled there, Python state is already on the document.
 
     Returns
     -------
@@ -395,10 +395,9 @@ def render_frame(document: Document, seconds: float) -> np.ndarray:
     >>> frame.shape, frame.dtype.name
     ((2, 4, 4), 'uint8')
     """
-    from .._internal._animation._smil import snapshot
-    from ..model.elements.animation import AnimationElement
+    from .._internal._animation._smil import is_timed, snapshot
 
-    if document.root.find(AnimationElement) is not None:
+    if is_timed(document):
         document = snapshot(document, seconds)
     image = document.rasterize(background="white", snapshot=True)
     info = skia.ImageInfo.Make(image.width(), image.height(), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)

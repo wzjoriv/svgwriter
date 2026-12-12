@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
-from .._constants import ANIMATED_DEFAULTS, EPSILON, NUMBER_RE
+from .._constants import ANIMATED_DEFAULTS, EPSILON, NUMBER_RE, PLAY_HOOK
 from ._easing import spline_progress
 from ._timing import timing
 
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
 
-__all__ = ["add_values", "blend", "snapshot"]
+__all__ = ["add_values", "blend", "is_timed", "snapshot"]
 
 
 def _values(animation: Element, base: Any) -> list[str]:
@@ -227,7 +227,7 @@ def snapshot(document: Document, time: float) -> Document:
     ``fill="freeze"``, ``values``/``from``/``to``/``by``, ``keyTimes``,
     every ``calcMode`` (``discrete``, ``linear``, ``paced`` with distances
     between numbers or colors, ``spline`` with ``keySplines``), ``keyPoints``
-    and ``additive="sum"``. ``begin`` and ``end`` lists may hold sync bases (``other.end + 1s``);
+    and ``additive="sum"``. Videos show their frame at *time*. ``begin`` and ``end`` lists may hold sync bases (``other.end + 1s``);
     event-based and ``indefinite`` times never occur, so animations waiting only on them stay idle.
     """
     from ...document import Document
@@ -251,4 +251,16 @@ def snapshot(document: Document, time: float) -> Document:
     for animation in animations:
         if animation.parent is not None:
             animation.parent.remove(animation)
+    for node in root.iter():
+        play = getattr(type(node), PLAY_HOOK, None)
+        if play is not None:
+            play(node, time)
     return copy
+
+
+def is_timed(document: Document) -> bool:
+    """Whether *document* changes over time: it holds SMIL animation or something that plays, such as a video."""
+    from ...model.elements.animation import AnimationElement
+
+    return document.root.find(AnimationElement) is not None or any(
+        hasattr(type(node), PLAY_HOOK) for node in document.root.iter())

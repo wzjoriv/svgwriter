@@ -14,6 +14,7 @@ from ._cache import cached
 from ._constants import VIDEO_FORMATS
 from ._write import write_frames
 from .animation import _resolve_renderer, animation_duration
+from .element import Video
 from .footage import Footage
 from .frames import Frame, frame_times, to_frame
 
@@ -63,7 +64,8 @@ def _identity(renderer: Renderer | str) -> str:
 def _key(document: Document, times: list[float], update: Update | None, *parts: object) -> str:
     from ... import __version__
 
-    digest = hashlib.sha256(repr((__version__, *parts)).encode())
+    videos = [video._fingerprint() for video in document.root.find_all(Video)]
+    digest = hashlib.sha256(repr((__version__, *parts, videos)).encode())
     if update is None:
         digest.update(document.to_string().encode())
     else:
@@ -109,7 +111,11 @@ def render_video(document: Document, *, fps: float, duration: float | None, rend
             yield to_frame(index, seconds, draw(document, seconds))
 
     def make(path: Path) -> Path:
-        return write_frames(frames, path, fps, ffmpeg=ffmpeg)
+        try:
+            return write_frames(frames, path, fps, ffmpeg=ffmpeg)
+        finally:
+            for video in document.root.find_all(Video):
+                video._close()
 
     if cache:
         path = cached(_key(document, times, update, _identity(renderer), float(fps), len(times), suffix), suffix, make)

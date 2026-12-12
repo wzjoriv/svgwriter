@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Final
 
 from ..._internal._color._icc_constants import ICC_PAINTS
-from ..._internal._constants import SVG_NS, XLINK_NS, XML_NS
+from ..._internal._constants import MEDIA_DATA, SVG_NS, XLINK_NS, XML_NS
 from ...errors import SVGParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
@@ -104,8 +104,26 @@ def _ink_of(local: str) -> str:
     return paint if paint != local and paint in ICC_PAINTS else ""
 
 
+def _media(node: ET.Element, attributes: dict[str, str], strictness: Strictness, prefixes: dict[str, str]
+           ) -> Element | None:
+    """The element a group written for a live video stands in for, or None when *node* is not one."""
+    data = {}
+    for key, value in node.attrib.items():
+        key_ns, key_local = _split(key)
+        if key_ns is not None and is_component_uri(key_ns):
+            data[key_local] = value
+    poster = next((child for child in node if _split(child.tag)[1] == "image"), None)
+    if MEDIA_DATA not in data or poster is None:
+        return None
+    from ...motion.video.element import Video
+
+    own = {prefix for uri, prefix in prefixes.items() if is_component_uri(uri)}
+    kept = {key: value for key, value in attributes.items() if key.partition(":")[0] not in own or ":" not in key}
+    return Video._reopened(kept, _convert(poster, strictness, prefixes, None).attributes, data)
+
+
 def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
-             components: list[tuple[Element, ET.Element]] | None) -> Element:
+             components: list[tuple[Element, ET.Element]] | None, plain: bool = False) -> Element:
     namespace, local = _split(node.tag)
     attributes: dict[str, str] = {}
     inks: dict[str, str] = {}
@@ -124,9 +142,12 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
     for paint, ink in inks.items():
         attributes[paint] = f"{paint_fallback(attributes.get(paint, 'black'))} {ink}"
     if "href" in attributes:
-        plain = attributes.pop("href")
-        attributes.setdefault("xlink:href", plain)
+        link = attributes.pop("href")
+        attributes.setdefault("xlink:href", link)
 
+    if components is not None and not plain and local == "g" and (media := _media(
+            node, attributes, strictness, prefixes)) is not None:
+        return media
     cls = Element.lookup(local) if namespace in (SVG_NS, None) else None
     element: Element
     if cls is None:
@@ -151,7 +172,7 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
 
     _add_text(element, node.text)
     for child_node in node:
-        child = _convert(child_node, strictness, prefixes, components)
+        child = _convert(child_node, strictness, prefixes, components, plain)
         child.parent = element
         element.children.append(child)
         _add_text(element, child_node.tail)
@@ -217,7 +238,7 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
         raise SVGParseError(str(exc)) from exc
     component_prefixes = {prefix for uri, prefix in builder.prefixes.items() if is_component_uri(uri)}
     found: list[tuple[Element, ET.Element]] | None = [] if component_prefixes else None
-    element = _convert(root, strictness, builder.prefixes, found)
+    element = _convert(root, strictness, builder.prefixes, found, plain)
     if isinstance(element, UnknownElement):
         raise SVGParseError(f"<{element.tag}> is not an SVG element; expected <svg> or an SVG fragment such as <g>")
     declared = {f"xmlns:{prefix}": uri for uri, prefix in builder.prefixes.items()
