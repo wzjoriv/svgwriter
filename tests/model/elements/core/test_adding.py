@@ -59,7 +59,7 @@ class TestPaths:
     def test_typed_names_cover_the_builtins(self) -> None:
         text = Path(_adding.__file__).read_text(encoding="utf-8")
         body = text[text.index("class AddedPaths"):text.index("class AddedComponents")]
-        typed = set(re.findall(r"^        (\w+): ", body, re.M))
+        typed = set(re.findall(r"^        (?:def )?(\w+)(?:: | = staticmethod\(|\()", body, re.M))
         assert typed == set(svg.Document(1, 1).paths.__dir__())
 
 

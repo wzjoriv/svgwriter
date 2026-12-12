@@ -41,10 +41,8 @@ def load_profile(data: bytes) -> Any:
     """
     from lcms2 import Profile
 
-    from ._transforms import remember_profile
-
     try:
-        return remember_profile(Profile.from_bytes(data), data)
+        return Profile.from_bytes(data)
     except Exception:
         return None
 

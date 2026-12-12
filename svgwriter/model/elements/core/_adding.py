@@ -10,11 +10,9 @@ import inspect
 from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
-
     import svgwriter
 
-    from ..shapes import Circle, Line, Path, Polygon, Rect
+    from ..shapes import Polygon
 
 __all__ = ["AddedComponents", "AddedPaths"]
 
@@ -87,29 +85,32 @@ class AddedPaths(_Adding):
     if TYPE_CHECKING:
         Arc: type[svgwriter.library.paths.Arc]
         Arrow: type[svgwriter.library.paths.Arrow]
-        arrow: Callable[..., Path]
-        callout: Callable[..., Path]
+        arrow = staticmethod(svgwriter.library.paths.arrow)
+        callout = staticmethod(svgwriter.library.paths.callout)
         Cross: type[svgwriter.library.paths.Cross]
-        cross: Callable[..., Polygon | Path]
-        dashed_line: Callable[..., Line | Path]
-        dot: Callable[..., Circle | Path]
+        cross = staticmethod(svgwriter.library.paths.cross)
+        dashed_line = staticmethod(svgwriter.library.paths.dashed_line)
+        dot = staticmethod(svgwriter.library.paths.dot)
         Gear: type[svgwriter.library.paths.Gear]
-        gear: Callable[..., Polygon | Path]
-        grid: Callable[..., Path]
+        gear = staticmethod(svgwriter.library.paths.gear)
+        grid = staticmethod(svgwriter.library.paths.grid)
         Heart: type[svgwriter.library.paths.Heart]
-        heart: Callable[..., Path]
-        outline: Callable[..., Rect | Path]
-        regular_polygon: Callable[..., Polygon | Path]
-        polygon: Callable[..., Polygon]
+        heart = staticmethod(svgwriter.library.paths.heart)
+        outline = staticmethod(svgwriter.library.paths.outline)
+        regular_polygon = staticmethod(svgwriter.library.paths.regular_polygon)
+
+        @staticmethod
+        def polygon(cx: float, cy: float, radius: float, sides: int = ..., **kwargs: Any) -> Polygon: ...
+
         RegularPolygon: type[svgwriter.library.paths.RegularPolygon]
-        rounded_rect: Callable[..., Path]
+        rounded_rect = staticmethod(svgwriter.library.paths.rounded_rect)
         RoundedRect: type[svgwriter.library.paths.RoundedRect]
         Spiral: type[svgwriter.library.paths.Spiral]
-        spiral: Callable[..., Path]
+        spiral = staticmethod(svgwriter.library.paths.spiral)
         Star: type[svgwriter.library.paths.Star]
-        star: Callable[..., Polygon | Path]
+        star = staticmethod(svgwriter.library.paths.star)
         Wave: type[svgwriter.library.paths.Wave]
-        wave: Callable[..., Path]
+        wave = staticmethod(svgwriter.library.paths.wave)
 
     def _find(self, name: str) -> Any:
         from ...._internal._presets import SHAPES
