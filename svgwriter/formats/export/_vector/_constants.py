@@ -114,6 +114,15 @@ __all__ = [
     "ADOBE_INVERTED_DECODE",
     "PDF_OUTPUT_INTENTS",
     "PDF_STRING_ESCAPES",
+    "PDF_STANDARDS",
+    "PDF_STANDARD_TITLE",
+    "PAGE_OBJECT_RE",
+    "PAGE_BOX_RE",
+    "MEDIA_BOX_ARRAY_RE",
+    "CATALOG_METADATA_RE",
+    "PDF_VERSION_RE",
+    "PRODUCER_RE",
+    "XMP_PACKET",
     "PDF_HEADER",
     "ROOT_RE",
     "STARTXREF_RE",
@@ -141,6 +150,11 @@ __all__ = [
     "SHADING_TOLERANCE",
     "SHADING",
     "SAMPLED",
+    "SAMPLES_PER_UNIT",
+    "SAMPLES_RANGE",
+    "SAMPLED_GRID",
+    "SAMPLED_BITS",
+    "MASK_LUMA",
     "CALCULATOR",
     "CALCULATOR_TOKEN_RE",
     "DEVICE_SPACES",
@@ -251,6 +265,15 @@ RANGE_RE: Final = re.compile(r"<([0-9A-Fa-f]+)>" + r"\s*<([0-9A-Fa-f]+)>" + r"\s
 TILING: Final = 1
 SHADING: Final = 2
 SAMPLED: Final = 0
+SAMPLES_PER_UNIT: Final = 1024
+"""Samples per unit of a function's domain when it is rebuilt in ink: one repeat of a repeating gradient."""
+SAMPLES_RANGE: Final = (256, 32768)
+"""The fewest and most samples along one input of a rebuilt function."""
+SAMPLED_GRID: Final = 256
+"""Samples along each input of a two-input function whose colour depends on both."""
+SAMPLED_BITS: Final = 16
+MASK_LUMA: Final = (0.3, 0.59, 0.11)
+"""The weights of red, green and blue in the luminosity of a soft mask (PDF's DeviceRGB to DeviceGray)."""
 EXPONENTIAL: Final = 2
 STITCHING: Final = 3
 CALCULATOR: Final = 4
@@ -300,6 +323,31 @@ JPEG_FRAMES: Final = frozenset({0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 
 """Start-of-frame markers, which hold the component count."""
 ADOBE_INVERTED_DECODE: Final = (1, 0, 1, 0, 1, 0, 1, 0)
 PDF_STRING_ESCAPES: Final = {ord("\\"): r"\\", ord("("): r"\(", ord(")"): r"\)"}
+PDF_STANDARDS: Final = {"pdf/x-4": (b"PDF/X-4", b"1.6")}
+"""Per print standard: its ``GTS_PDFXVersion`` and the PDF version its files declare."""
+PDF_STANDARD_TITLE: Final = "Untitled"
+"""The title of a print-standard file saved without one: PDF/X requires a title."""
+PAGE_OBJECT_RE: Final = re.compile(rb"/Type\s*/Page(?![s\w])")
+PAGE_BOX_RE: Final = re.compile(rb"/(?:TrimBox|BleedBox|ArtBox)\s*\[[^\]]*\]")
+MEDIA_BOX_ARRAY_RE: Final = re.compile(rb"/MediaBox\s*(\[[^\]]*\])")
+CATALOG_METADATA_RE: Final = re.compile(rb"/Metadata\s+\d+\s+0\s+R")
+PDF_VERSION_RE: Final = re.compile(rb"^%PDF-\d\.\d")
+PRODUCER_RE: Final = re.compile(rb"/Producer\s*\(((?:[^()\\]|\\.)*)\)")
+XMP_PACKET: Final = """<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+ xmlns:pdf="http://ns.adobe.com/pdf/1.3/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"
+ xmlns:pdfxid="http://www.npes.org/pdfx/ns/id/">
+<dc:format>application/pdf</dc:format>
+<dc:title><rdf:Alt><rdf:li xml:lang="x-default">{title}</rdf:li></rdf:Alt></dc:title>{creator}
+<xmp:CreateDate>{date}</xmp:CreateDate><xmp:ModifyDate>{date}</xmp:ModifyDate><xmp:MetadataDate>{date}</xmp:MetadataDate>
+<pdf:Producer>{producer}</pdf:Producer><pdf:Trapped>False</pdf:Trapped>
+<pdfxid:GTS_PDFXVersion>{version}</pdfxid:GTS_PDFXVersion>
+<xmpMM:DocumentID>uuid:{uuid}</xmpMM:DocumentID><xmpMM:InstanceID>uuid:{uuid}</xmpMM:InstanceID>
+<xmpMM:VersionID>1</xmpMM:VersionID><xmpMM:RenditionClass>default</xmpMM:RenditionClass>
+</rdf:Description></rdf:RDF></x:xmpmeta>
+<?xpacket end="r"?>"""
+"""The XMP metadata of a print-standard PDF, which repeats the document information."""
 ENCRYPT_RE: Final = re.compile(rb"/Encrypt\s*(?:\d+\s+\d+\s+R|<<)")
 NAME_ESCAPE_RE: Final = re.compile(rb"#([0-9A-Fa-f]{2})")
 LITERALS: Final = {b"true": True, b"false": False, b"null": None}

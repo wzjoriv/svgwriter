@@ -3,35 +3,15 @@
 from __future__ import annotations
 
 import io
-import os
 import re
 import zipfile
-from datetime import datetime, timezone
 from typing import Any
+
+from .._stamp import build_time
 
 __all__: list[str] = []
 
-ZIP_EPOCH = datetime(1980, 1, 1, tzinfo=timezone.utc)
-"""The earliest time a zip entry can hold, used when ``SOURCE_DATE_EPOCH`` is not set."""
-
-
 _TIMES = re.compile(rb"(<dcterms:(?:created|modified)[^>]*>)[^<]*(</dcterms:(?:created|modified)>)")
-
-
-def build_time() -> datetime:
-    """The time stamped on every Office file: ``SOURCE_DATE_EPOCH`` (seconds) when set and valid, else 1980-01-01 UTC.
-
-    Examples
-    --------
-    >>> from svgwriter.formats.export._office._stable import build_time
-    >>> build_time().year >= 1980
-    True
-    """
-    try:
-        stamp = datetime.fromtimestamp(int(os.environ["SOURCE_DATE_EPOCH"]), timezone.utc)
-    except (KeyError, ValueError, OverflowError, OSError):
-        return ZIP_EPOCH
-    return max(stamp, ZIP_EPOCH)
 
 
 def stamp_properties(properties: Any) -> None:

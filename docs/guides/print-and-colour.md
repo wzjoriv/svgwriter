@@ -130,6 +130,23 @@ own profile attached when it came from another press. An unedited JPEG with its 
 (Adobe RGB, Display P3) is converted from that profile directly, so none of its colours are
 squeezed through sRGB on the way. Editing the pixels turns the image into ordinary pixels again.
 
+### PDF/X
+
+Most print shops ask for PDF/X-4, the print standard that keeps transparency live. Add
+`standard="pdf/x-4"` to a CMYK export and the file carries everything a preflight check looks for:
+the press profile as its output intent, the standard's version keys and matching XMP metadata, a
+title, a trim and bleed box on every page and a file identifier.
+
+```python
+card.save("card.pdf", icc=press, standard="pdf/x-4", title="Business card")
+```
+
+The page is the finished size: the trim and bleed boxes are both the document's page, with no bleed
+beyond it, so a design printed to the edge of the paper needs its bleed agreed with the shop. PDF/X requires a title, so a file saved without one is titled
+`"Untitled"`. The dates come from `SOURCE_DATE_EPOCH` when it is set (else 1 January 1980), so two
+builds of the same drawing are byte for byte the same. `standard=` without a CMYK `icc=` raises a
+`ValueError`, since the standard is defined by the press it is printed on.
+
 ### Ink colours in exports
 
 Colours you choose as ink (`space="cmyk"` or `profile=`) reach the press unchanged. Pure ink stays on its
@@ -156,6 +173,7 @@ plates.save("plates-screen.pdf")                       # DeviceCMYK on screen to
 Gradients blend ink when all their stops are in one ink space; a gradient that mixes ink with other
 colours, and anything under a filter or mask (which is composited as pixels), uses the sRGB preview.
 
-A few things stay sRGB in a CMYK PDF and are tagged with the sRGB profile for the RIP to convert:
-gradients with `spreadMethod="reflect"` or `"repeat"`, which are written as small programs. Soft
-masks are left as they are, since they hold coverage, not ink.
+Gradients with `spreadMethod="reflect"` or `"repeat"` are separated like any other: each period
+becomes ordinary stops over the area the gradient paints, so their ink is exact and repeating edges
+stay sharp. Soft masks hold coverage, not ink, so they are written in gray of the same brightness and
+the file holds no RGB at all.

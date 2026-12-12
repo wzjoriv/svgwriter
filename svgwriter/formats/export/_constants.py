@@ -5,12 +5,14 @@ Constants for the export package's shared helpers: flattening, text, HTML and SV
 from __future__ import annotations
 
 import re
+from datetime import datetime, timezone
 from typing import Final
 
 from ...model.units.lengths import Unit
 
 __all__ = [
     "PHYSICAL_UNITS",
+    "ZIP_EPOCH",
     "QUOTE_RE",
     "BODY_SIZE",
     "BULLET",
@@ -83,3 +85,5 @@ SPACES_PER_LEVEL: Final = 2
 PHYSICAL_UNITS: Final = frozenset({Unit.MM, Unit.CM, Unit.IN, Unit.PT, Unit.PC})
 """Page size units that fix the printed size, so ``units_per_inch`` leaves them alone."""
 SPRITE_ID: Final = "symbol-{}"
+ZIP_EPOCH: Final = datetime(1980, 1, 1, tzinfo=timezone.utc)
+"""The earliest time a zip entry can hold: the build time when ``SOURCE_DATE_EPOCH`` is not set."""

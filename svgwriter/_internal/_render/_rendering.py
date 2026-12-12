@@ -214,7 +214,7 @@ def expand_batches(root: Element, *, keep_shapes: bool = False) -> None:
 
 
 def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None = None,
-                    color_glyphs: bool = False, compact_batches: bool = False) -> Element:
+                    color_glyphs: bool = False, compact_batches: bool = False, pad_spreads: bool = False) -> Element:
     """A copy of *root* with every ``<text>`` replaced by its glyph outlines.
 
     Skia's SVG renderer draws no text, so text is drawn as paths. Styles are resolved,
@@ -233,6 +233,9 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     compact_batches : bool, optional
         Leave compact batches of shapes as they are (their markup draws the same) instead of
         expanding them into elements; text batches always expand. Defaults to False.
+    pad_spreads : bool, optional
+        Unroll reflecting and repeating gradients into padded ones that draw the same (see
+        ``padded_spreads``), so a canvas sees only stops. Defaults to False.
 
     Returns
     -------
@@ -273,6 +276,10 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     expand_image_patterns(copy)
     user_space_patterns(copy)
     expand_markers(copy)
+    if pad_spreads:
+        from ._spreads import padded_spreads
+
+        padded_spreads(copy)
     if isinstance(copy, Text):
         if keep_text is not None and keep_text(copy):
             return copy
