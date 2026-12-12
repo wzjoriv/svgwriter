@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import skia
 
@@ -111,6 +111,39 @@ def _lineage(element: Element, root: Element) -> list[Element]:
     return lineage
 
 
+def _filter_in_float(canvas: skia.Canvas, graph: Any, paint: skia.Paint, content: Callable[[skia.Canvas], None]) -> None:
+    """Run *graph* on half-float pixels of the clipped area, so blends and linearRGB steps keep every shade.
+
+    A raster layer would hold each step's result in 8 bits, which turns smooth dark gradients into
+    bands once a filter works in linear light.
+    """
+    bounds = canvas.getDeviceClipBounds()
+    if bounds.isEmpty():
+        return
+    device = canvas.getTotalMatrix()
+    info = skia.ImageInfo.Make(bounds.width(), bounds.height(), skia.kRGBA_F16_ColorType, skia.kPremul_AlphaType)
+    surface = skia.Surface.MakeRaster(info)
+    offscreen = surface.getCanvas()
+    offscreen.translate(-bounds.x(), -bounds.y())
+    offscreen.concat(device)
+    content(offscreen)
+    image = surface.makeImageSnapshot()
+    if graph is not None:
+        local = skia.Matrix.Translate(-bounds.x(), -bounds.y()).preConcat(device)
+        whole, subset, offset = skia.IRect.MakeWH(bounds.width(), bounds.height()), skia.IRect(), skia.IPoint(0, 0)
+        image = image.makeWithFilter(None, graph.makeWithLocalMatrix(local), whole, whole, subset, offset)
+        if image is None:
+            return
+        image = image.makeSubset(subset)
+        if image is None:
+            return
+        bounds = skia.IRect.MakeXYWH(bounds.x() + offset.x(), bounds.y() + offset.y(), image.width(), image.height())
+    canvas.save()
+    canvas.resetMatrix()
+    canvas.drawImage(image, bounds.x(), bounds.y(), skia.SamplingOptions(), paint)
+    canvas.restore()
+
+
 def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Callable[[str], str],
                   size: tuple[float, float], view: Matrix) -> None:
     """Paint *element* through its filter, run with skia image filters in the element's user space.
@@ -182,12 +215,19 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         canvas.concat(skia_matrix(matrix))
         canvas.clipRect(region, doAntiAlias=True)
         layer = skia.Paint()
-        layer.setImageFilter(graph)
         layer.setAlphaf(math.prod(float(value) for value in opacities if value is not None))
-        canvas.saveLayer(None, layer)
-        canvas.concat(skia_matrix(matrix.inverse()))
-        _paint_content(canvas, element, root, wrap, size, view, others)
-        canvas.restore()
+
+        def content(target: skia.Canvas) -> None:
+            target.concat(skia_matrix(matrix.inverse()))
+            _paint_content(target, element, root, wrap, size, view, others)
+
+        if canvas.imageInfo().colorType() == skia.kUnknown_ColorType:
+            layer.setImageFilter(graph)
+            canvas.saveLayer(None, layer)
+            content(canvas)
+            canvas.restore()
+        else:
+            _filter_in_float(canvas, graph, layer, content)
         canvas.restore()
     finally:
         element.attributes.update(saved)
