@@ -339,6 +339,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal</span><span class="w"> </span><span class="kn">import</span> <span class="n">_platform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">VIEWERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">TITLE</span><span class="p">,</span> <span class="n">TK_HINT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._pictures</span><span class="w"> </span><span class="kn">import</span> <span class="n">document_of</span><span class="p">,</span> <span class="n">side_by_side</span>
@@ -445,6 +446,9 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="n">_live</span><span class="p">(</span><span class="n">document</span><span class="p">)</span></div>
 
+
+
+<span class="n">VIEWERS</span><span class="p">[</span><span class="s2">"show"</span><span class="p">]</span> <span class="o">=</span> <span class="n">show</span>
 </pre></div>
         </article>
       </div>
