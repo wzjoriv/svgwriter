@@ -57,7 +57,11 @@ returning them. `seed=` makes random layouts reproducible.
 
 - `.pptx` out: one slide per drawing (a list gives a deck), each outline an editable PowerPoint shape
   (curves, solid or gradient fill, outline with dashes, caps and joins, transparency, hyperlink), text
-  as editable text boxes, images as pictures and SMIL as slide effects. In: shapes, pictures, text
+  as editable text boxes, images as pictures and SMIL as slide effects. Connectors are native connectors
+  glued to the shapes at their ends and kept in drawing order; their arrowheads, dots and diamonds become
+  PowerPoint line ends (sized small, medium or large, whichever is nearest) when they are the line's colour,
+  and other markers are drawn as shapes. Horizontal and vertical guides become the slide's guides, with
+  their labels and colours. In: shapes, pictures, text
   boxes and effects of a slide (`svg.Document.open("deck.pptx", slide=2)`) as native SVG elements and
   presets, with the same paints and links.
   Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,

@@ -45,6 +45,17 @@ class TestConnector:
         wire = again[2]
         assert isinstance(wire, svg.Connector) and wire.start.id == a.id and wire.end.id == b.id
 
+    def test_end_added_later_keeps_its_own_id(self, doc: svg.Document) -> None:
+        a, b = doc.add(svg.Rect(0, 0, 20, 20)), svg.Rect(100, 0, 20, 20)
+        wire = doc.connector(a, b)
+        doc.add(b)
+        assert a.id != b.id and wire.get("inkscape:connection-end") == f"#{b.id}"
+        assert wire.start is a and wire.end is b
+        loose = svg.Rect(100, 60, 20, 20)
+        wire.end = loose
+        doc.add(loose)
+        assert wire.end is loose and loose.id not in (a.id, b.id)
+
     def test_detach(self, doc: svg.Document) -> None:
         wire = doc.connector(doc.circle(10, 10, 5), doc.circle(90, 10, 5), stroke="red")
         plain = wire.detach()

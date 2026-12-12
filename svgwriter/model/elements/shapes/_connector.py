@@ -82,15 +82,22 @@ class Connector(Path):
         super().__init__(**kwargs)
         self.attributes[CONNECTOR_CURVATURE] = 0
         self.kind = kind
-        self._attach(CONNECTION_START, start)
-        self._attach(CONNECTION_END, end)
+        self._attach(CONNECTION_START, start, end)
+        self._attach(CONNECTION_END, end, start)
         self.redraw(start, end)
 
-    def _attach(self, name: str, target: Element | None) -> None:
+    def _attach(self, name: str, target: Element | None, other: Element | None = None) -> None:
+        """Point end *name* at *target*; an id it lacks is numbered in the document of the connector or *other*."""
         if target is None:
             self.attributes.pop(name, None)
-        else:
-            self.attributes[name] = f"#{target.ensure_id()}"
+            return
+        if target.id is None and target.root.tag != "svg":
+            home = next((node.root for node in (self, other) if node is not None and node.root.tag == "svg"), None)
+            if home is not None:
+                target.id = home._auto_id_for(target.tag or "el")
+                object.__setattr__(target, "_id_owner", home)
+                object.__setattr__(target, "_auto_id", True)
+        self.attributes[name] = f"#{target.ensure_id()}"
 
     @property
     def start(self) -> Element | None:
@@ -110,7 +117,7 @@ class Connector(Path):
 
     @start.setter
     def start(self, value: Element | None) -> None:
-        self._attach(CONNECTION_START, value)
+        self._attach(CONNECTION_START, value, self.end)
         self.redraw(value, self.end)
 
     @property
@@ -129,7 +136,7 @@ class Connector(Path):
 
     @end.setter
     def end(self, value: Element | None) -> None:
-        self._attach(CONNECTION_END, value)
+        self._attach(CONNECTION_END, value, self.start)
         self.redraw(self.start, value)
 
     @property

@@ -150,6 +150,7 @@ __all__ = [
     "WIPE_PAD",
     "WIPE_SIDES",
     "MARKER_CLIP_ID",
+    "PLACED_MARKER",
     "MARKABLE",
     "MARKER_FREE",
     "MARKED_TOGETHER",
@@ -413,6 +414,8 @@ ARROW_HEAD_ROLE: Final = "arrow.head"
 MARKER_DEFAULT_SIZE: Final = 3.0
 MARKER_SHORTHAND: Final = "marker"
 MARKER_CLIP_ID: Final = "svgwriter-marker-viewport-"
+PLACED_MARKER: Final = "_placed_marker"
+"""Set on each placed marker copy of a render copy: the marked shape, the marker property and the ``<marker>``."""
 MARKABLE: Final = frozenset({"path", "line", "polyline", "polygon"})
 MARKER_FREE: Final = frozenset({"marker", "defs", "clipPath", "mask", "pattern", "symbol"})
 MARKED_TOGETHER: Final = ("filter", "opacity", "mask", "clip-path")
