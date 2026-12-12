@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="109.0909" viewBox="-2 -2 44 24" version="1.1">
-  <style id="s0571d6_svgwriter-theme" type="text/css">.s0571d6_role-surface { fill:#f4f6f8;stroke:none }</style>
-  <g>
-    <rect x="0" y="0" width="40" height="20" rx="6" class="s0571d6_role-surface" fill="#f4f6f8" stroke="none"/>
-    <rect x="0" y="0" width="30" height="10" transform="translate(5 5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="116.6667" viewBox="-2 -2 24 14" version="1.1">
+  <g svgwriter:component="__docs__.Indent" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;padding&quot;:3}" svgwriter:hash="a25740f176c38986">
+    <circle cx="0" cy="0" r="2" transform="translate(15 5)"/>
   </g>
 </svg>

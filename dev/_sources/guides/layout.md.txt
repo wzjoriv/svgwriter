@@ -106,7 +106,8 @@ side from one known side, or grows the short side of a layout that fits its cont
 size of its own, wrap it in a layout with that size; `svg.Spacer` takes a stack's free space.
 
 A percentage (`width="50%"`, `max_width="25%"`) refers to the parent layout's inner box: its size minus
-padding. While the parent fits its content there is nothing to refer to, and the percentage is ignored.
+padding. Along a stack's direction the gaps come off first, so two `"50%"` children and a gap fill the row
+exactly. While the parent fits its content there is nothing to refer to, and the percentage is ignored.
 
 ```python
 import svgwriter as svg
@@ -312,8 +313,8 @@ edges, and a rect behind the children sized to the layout, drawn from these para
 | Parameter | Values | Meaning |
 | --- | --- | --- |
 | `fill` | role name (`"surface"`), colour (`"#eef"`, `svg.Color`), gradient or pattern | the box's paint; a string that parses as a colour is a colour, any other a theme role |
-| `stroke`, `stroke_width` | paint, length | the box's outline |
-| `radius` | length | rounds the box's corners |
+| `stroke`, `stroke_width` | paint, length or a length per side | the box's outline |
+| `radius` | length, or four lengths | rounds the box's corners, each its own with four |
 | `shadow` | `"card"`, `"raised"`, `"overlay"` | the theme's elevation at that level; with no `fill`, also that role's panel |
 
 ```python
@@ -350,6 +351,52 @@ card.append(svg.text("grows, the box follows", font_size=11))
 ```
 
 Other keywords of a layout (`id=`, `opacity=`, `transform=`, ...) go to its `<g>`, never to the box.
+
+### Corners and sides of their own
+
+`radius` takes four lengths for the top-left, top-right, bottom-right and bottom-left corners, and
+`stroke_width` takes a width per side in `padding`'s order (`(top, right, bottom, left)`, or
+`(vertical, horizontal)`). Radii too large for a side shrink together, as in CSS.
+
+```python
+import svgwriter as svg
+
+tab = svg.VStack(svg.text("Overview", font_size=13), padding=(6, 12), fill="white",
+                 stroke="#a1a1aa", stroke_width=(1, 1, 0, 1), radius=(8, 8, 0, 0))
+row = svg.VStack(svg.text("Underlined", font_size=13), padding=8, fill="#f4f4f5",
+                 stroke="#2563eb", stroke_width=(0, 0, 2, 0))
+doc = svg.Document()
+doc += svg.HStack(tab, row, gap=16, padding=16)
+print(tab.box.tag, list(row.parts))
+```
+
+With four different radii the box is a `Path` rather than a `Rect` (one radius, or four equal ones, keep
+the rect). Widths that differ between sides draw a second part, `layout.parts.border`: a path filled with
+the `stroke` paint, centred on the box's edge as a stroke of that width would be, so a side of width 0
+draws nothing. Both are plain shapes, so every export (SVG, PDF, PNG, PowerPoint, ...) draws them as they
+are; edits to them save with the layout like edits to the box.
+
+## Seeing the boxes
+
+`layout.debug()` returns an overlay of the layout and every layout inside it: content boxes in blue,
+padding in green, the gaps between children in pink, each outline in red with its type and size.
+Hovering an area in a browser names it and its size. The overlay is a new group in the layout's parent
+coordinates, attached nowhere: add it to look, remove it to hide it. It never goes into the layout, so
+nothing of it is saved unless you add it to the document yourself.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document()
+card = doc.add(svg.VStack(svg.text("Inbox", font_size=14),
+                          svg.HStack(svg.rect(0, 0, 30, 20), svg.rect(0, 0, 40, 20), gap=8),
+                          gap=6, padding=12, fill="white", stroke="#d4d4d8"))
+view = doc.add(card.debug())      # look
+view.remove()                     # and hide again before saving
+quiet = card.debug(labels=False)  # areas only, no text
+```
+
+The overlay is a snapshot: take a new one after changing the layout.
 
 ## Figures, graphs, pictures and documents
 

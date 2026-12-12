@@ -819,6 +819,17 @@ named for what layouts take it for.</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.RadiusLike">
+<span class="sig-name descname"><span class="pre">RadiusLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.units.lengths.Length</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">collections.abc.Sequence[svgwriter.model.units.lengths.Length</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">str]</span></span><a class="headerlink" href="#svgwriter.types.RadiusLike" title="Link to this definition">¶</a></dt>
+<dd><p>top left, top right, bottom right, bottom left.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One <a class="reference internal" href="#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><code class="xref py py-data docutils literal notranslate"><span class="pre">LayoutLength</span></code></a> for every corner, or four</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.Renderer">
 <span class="sig-name descname"><span class="pre">Renderer</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Callable[[Document,</span> <span class="pre">float],</span> <span class="pre">FrameData]'</span></span><a class="headerlink" href="#svgwriter.types.Renderer" title="Link to this definition">¶</a></dt>
 <dd><p>draws a document at a time in seconds.</p>
@@ -1063,6 +1074,7 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.Pivot"><code class="docutils literal notranslate"><span class="pre">Pivot</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PointLike"><code class="docutils literal notranslate"><span class="pre">PointLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PointsLike"><code class="docutils literal notranslate"><span class="pre">PointsLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.RadiusLike"><code class="docutils literal notranslate"><span class="pre">RadiusLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Renderer"><code class="docutils literal notranslate"><span class="pre">Renderer</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.RepeatCount"><code class="docutils literal notranslate"><span class="pre">RepeatCount</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.RoleSource"><code class="docutils literal notranslate"><span class="pre">RoleSource</span></code></a></li>

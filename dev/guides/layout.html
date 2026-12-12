@@ -476,7 +476,8 @@ is fixed or is stretched by the parent. <code class="docutils literal notranslat
 side from one known side, or grows the short side of a layout that fits its content. To give a child a
 size of its own, wrap it in a layout with that size; <code class="docutils literal notranslate"><span class="pre">svg.Spacer</span></code> takes a stack’s free space.</p>
 <p>A percentage (<code class="docutils literal notranslate"><span class="pre">width=&quot;50%&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">max_width=&quot;25%&quot;</span></code>) refers to the parent layout’s inner box: its size minus
-padding. While the parent fits its content there is nothing to refer to, and the percentage is ignored.</p>
+padding. Along a stack’s direction the gaps come off first, so two <code class="docutils literal notranslate"><span class="pre">&quot;50%&quot;</span></code> children and a gap fill the row
+exactly. While the parent fits its content there is nothing to refer to, and the percentage is ignored.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">half</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Left"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="s2">"50%"</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
@@ -712,12 +713,12 @@ edges, and a rect behind the children sized to the layout, drawn from these para
 <td><p>the box’s paint; a string that parses as a colour is a colour, any other a theme role</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke_width</span></code></p></td>
-<td><p>paint, length</p></td>
+<td><p>paint, length or a length per side</p></td>
 <td><p>the box’s outline</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code></p></td>
-<td><p>length</p></td>
-<td><p>rounds the box’s corners</p></td>
+<td><p>length, or four lengths</p></td>
+<td><p>rounds the box’s corners, each its own with four</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shadow</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;card&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raised&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;overlay&quot;</span></code></p></td>
@@ -762,6 +763,57 @@ with the layout.</p>
 <img alt="What the code above draws" src="../_images/guides-layout-13-0.svg" />
 </figure>
 <p>Other keywords of a layout (<code class="docutils literal notranslate"><span class="pre">id=</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>, <code class="docutils literal notranslate"><span class="pre">transform=</span></code>, …) go to its <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>, never to the box.</p>
+<section id="corners-and-sides-of-their-own">
+<h3>Corners and sides of their own<a class="headerlink" href="#corners-and-sides-of-their-own" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">radius</span></code> takes four lengths for the top-left, top-right, bottom-right and bottom-left corners, and
+<code class="docutils literal notranslate"><span class="pre">stroke_width</span></code> takes a width per side in <code class="docutils literal notranslate"><span class="pre">padding</span></code>’s order (<code class="docutils literal notranslate"><span class="pre">(top,</span> <span class="pre">right,</span> <span class="pre">bottom,</span> <span class="pre">left)</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">(vertical,</span> <span class="pre">horizontal)</span></code>). Radii too large for a side shrink together, as in CSS.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">tab</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Overview"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+                 <span class="n">stroke</span><span class="o">=</span><span class="s2">"#a1a1aa"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Underlined"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f4f4f5"</span><span class="p">,</span>
+                 <span class="n">stroke</span><span class="o">=</span><span class="s2">"#2563eb"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">parts</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-14-0.svg" />
+</figure>
+<p>With four different radii the box is a <code class="docutils literal notranslate"><span class="pre">Path</span></code> rather than a <code class="docutils literal notranslate"><span class="pre">Rect</span></code> (one radius, or four equal ones, keep
+the rect). Widths that differ between sides draw a second part, <code class="docutils literal notranslate"><span class="pre">layout.parts.border</span></code>: a path filled with
+the <code class="docutils literal notranslate"><span class="pre">stroke</span></code> paint, centred on the box’s edge as a stroke of that width would be, so a side of width 0
+draws nothing. Both are plain shapes, so every export (SVG, PDF, PNG, PowerPoint, …) draws them as they
+are; edits to them save with the layout like edits to the box.</p>
+</section>
+</section>
+<section id="seeing-the-boxes">
+<h2>Seeing the boxes<a class="headerlink" href="#seeing-the-boxes" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">layout.debug()</span></code> returns an overlay of the layout and every layout inside it: content boxes in blue,
+padding in green, the gaps between children in pink, each outline in red with its type and size.
+Hovering an area in a browser names it and its size. The overlay is a new group in the layout’s parent
+coordinates, attached nowhere: add it to look, remove it to hide it. It never goes into the layout, so
+nothing of it is saved unless you add it to the document yourself.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Inbox"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">),</span>
+                          <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span>
+                          <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#d4d4d8"</span><span class="p">))</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">debug</span><span class="p">())</span>      <span class="c1"># look</span>
+<span class="n">view</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>                     <span class="c1"># and hide again before saving</span>
+<span class="n">quiet</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># areas only, no text</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-15-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-15-2.svg" />
+</figcaption>
+</figure>
+<p>The overlay is a snapshot: take a new one after changing the layout.</p>
 </section>
 <section id="figures-graphs-pictures-and-documents">
 <h2>Figures, graphs, pictures and documents<a class="headerlink" href="#figures-graphs-pictures-and-documents" title="Link to this heading">¶</a></h2>
@@ -777,8 +829,8 @@ objects with <code class="docutils literal notranslate"><span class="pre">_repr_
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-14-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-layout-14-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-16-1.svg" />
 </figcaption>
 </figure>
 <p>A nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> is placed by its <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (SVG 1.1 gives it no transform) and measured by its
@@ -795,7 +847,7 @@ box, <code class="docutils literal notranslate"><span class="pre">mode=&quot;fil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-15-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-17-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Fitted into the dashed box, it shrinks to the box’s width and sits centred in it:</p>
@@ -805,7 +857,7 @@ box, <code class="docutils literal notranslate"><span class="pre">mode=&quot;fil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-16-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-18-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -825,7 +877,7 @@ a new child) all show on the next read.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-19-0.svg" />
 </figure>
 <p>Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.</p>
@@ -842,7 +894,7 @@ A group’s own <code class="docutils literal notranslate"><span class="pre">bbo
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-20-0.svg" />
 </figure>
 </section>
 <section id="shadows-glows-and-strokes-take-room">
@@ -862,9 +914,9 @@ by the bare geometry instead, letting effects overlap neighbours.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-19-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-19-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-21-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-layout-19-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-19-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-21-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-21-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -917,9 +969,9 @@ the drawing order alone. It works for stacks and grids.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-21-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-23-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-23-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-layout-21-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-21-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-23-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-23-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -944,7 +996,7 @@ and path tools.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-22-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-24-0.svg" />
 </figure>
 </section>
 <section id="output-and-export">
@@ -1021,7 +1073,11 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
 <li><a class="reference internal" href="#cascades">Cascades</a></li>
 <li><a class="reference internal" href="#callouts">Callouts</a></li>
 <li><a class="reference internal" href="#your-own-layout">Your own layout</a></li>
-<li><a class="reference internal" href="#the-box-fill-stroke-radius-and-shadow">The box: fill, stroke, radius and shadow</a></li>
+<li><a class="reference internal" href="#the-box-fill-stroke-radius-and-shadow">The box: fill, stroke, radius and shadow</a><ul>
+<li><a class="reference internal" href="#corners-and-sides-of-their-own">Corners and sides of their own</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#seeing-the-boxes">Seeing the boxes</a></li>
 <li><a class="reference internal" href="#figures-graphs-pictures-and-documents">Figures, graphs, pictures and documents</a></li>
 <li><a class="reference internal" href="#changes-re-lay-the-group-out">Changes re-lay the group out</a></li>
 <li><a class="reference internal" href="#shadows-glows-and-strokes-take-room">Shadows, glows and strokes take room</a><ul>

@@ -1,7 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="78.88" height="30.88" viewBox="-5.44 -5.44 78.88 30.88" version="1.1">
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4}" svgwriter:hash="a08a952f6de1ff41">
-    <rect x="0" y="0" width="20" height="20" fill="gold"/>
-    <rect x="0" y="0" width="20" height="20" fill="teal" transform="translate(24)"/>
-    <rect x="0" y="0" width="20" height="20" fill="tomato" transform="translate(48)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="122.2222" viewBox="-2 -2 72 44" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4f3e9ecd94b5825d">
+    <g>
+      <svg width="40" height="40" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="18" fill="tomato"/>
+      </svg>
+    </g>
+    <image width="20" height="3" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAADCAYAAACTWi8uAAAABHNCSVQICAgIfAhkiAAAAC1JREFUCJljZGBg+M/CwsLAysrKwMLCwkAOG4UfFhZGkWHobMa1a9diuJASgwHccQfzCuOgMgAAAABJRU5ErkJggg==" transform="translate(48 18.5)"/>
   </g>
 </svg>
