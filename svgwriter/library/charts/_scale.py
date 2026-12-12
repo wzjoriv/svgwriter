@@ -1,20 +1,22 @@
 """
-Scales from data to drawing: linear and log value scales with nice ticks, and category bands.
+Scales from data to drawing: linear and log value scales with nice ticks, time scales and category bands.
 """
 
 from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from datetime import datetime, timezone
 from typing import Any, Literal
 
 import numpy as np
 
-from ._constants import NICE_STEPS, TICKS
+from ._constants import NICE_STEPS, TICKS, TIME_FORMATS, TIME_STEPS, TIME_UNITS
 
-__all__ = ["BandScale", "LinearScale", "LogScale", "Scale", "ScaleName", "format_tick", "make_scale", "nice_ticks"]
+__all__ = ["BandScale", "LinearScale", "LogScale", "Scale", "ScaleName", "TimeScale", "format_tick", "make_scale",
+           "nice_ticks", "seconds"]
 
-ScaleName = Literal["linear", "log", "category"]
+ScaleName = Literal["linear", "log", "category", "time"]
 
 
 def nice_step(span: float, count: int) -> float:
@@ -161,14 +163,77 @@ class BandScale(Scale):
         return self.start + (np.asarray(values, dtype=float) + 0.5) * self.step
 
 
+def seconds(values: Any) -> np.ndarray:
+    """Datetimes (numpy ``datetime64``) as float seconds since 1970 (NaT as NaN); numbers pass through.
+
+    Examples
+    --------
+    >>> seconds(np.array(["1970-01-02"], dtype="datetime64[D]")).tolist()
+    [86400.0]
+    """
+    array = np.asarray(values)
+    if array.dtype.kind != "M":
+        return np.asarray(array, dtype=float)
+    stamps = array.astype("datetime64[us]")
+    found = stamps.astype(np.int64).astype(float) / 1e6
+    return np.where(np.isnat(stamps), np.nan, found)
+
+
+def _stamp(value: float) -> datetime:
+    return datetime.fromtimestamp(value, tz=timezone.utc)
+
+
+def _time_ticks(low: float, high: float, count: int) -> tuple[list[float], str]:
+    """Ticks on calendar boundaries between *low* and *high* (seconds), and the step unit."""
+    span = max(high - low, 1.0)
+    unit, step = next(((unit, step) for unit, step in TIME_STEPS if TIME_UNITS[unit] * step * count >= span),
+                      ("year", 0))
+    if unit == "year":
+        years = step or max(1, round(nice_step(span / TIME_UNITS["year"], count)))
+        first, last = _stamp(low).year, _stamp(high).year + 1
+        moments = [datetime(year, 1, 1, tzinfo=timezone.utc) for year in range(first - first % years, last + 1, years)]
+    elif unit == "month":
+        start = _stamp(low)
+        index = start.year * 12 + (start.month - 1) // step * step
+        moments = []
+        while True:
+            moment = datetime(index // 12, index % 12 + 1, 1, tzinfo=timezone.utc)
+            if moment.timestamp() > high:
+                break
+            moments.append(moment)
+            index += step
+    else:
+        size = TIME_UNITS[unit] * step
+        return np.arange(math.ceil(low / size) * size, high + 1e-6, size).tolist(), unit
+    return [moment.timestamp() for moment in moments if low - 1e-6 <= moment.timestamp() <= high + 1e-6], unit
+
+
+class TimeScale(Scale):
+    """A time scale over datetimes, with ticks on whole seconds, minutes, hours, days, months or years."""
+
+    def __init__(self, low: float, high: float, start: float, end: float, *, count: int = TICKS,
+                 format: str | None = None) -> None:  # noqa: A002
+        if high == low:
+            low, high = low - TIME_UNITS["day"] / 2, high + TIME_UNITS["day"] / 2
+        self.low, self.high, self.start, self.end = min(low, high), max(low, high), start, end
+        self.ticks, unit = _time_ticks(self.low, self.high, count)
+        pattern = format or TIME_FORMATS[unit]
+        self.labels = [_stamp(tick).strftime(pattern) for tick in self.ticks]
+
+    def map(self, values: Any) -> np.ndarray:
+        return self.start + (seconds(values) - self.low) / (self.high - self.low) * (self.end - self.start)
+
+
 def make_scale(name: ScaleName, domain: Any, start: float, end: float, *, count: int = TICKS, nice: bool = True,
                format: str | None = None, gap: float = 0.0) -> Scale:  # noqa: A002
     """The scale called *name* over *domain* (``(low, high)``, or category labels for ``"category"``)."""
     if name == "category":
         return BandScale([str(label) for label in domain], start, end, gap=gap)
-    low, high = (float(value) for value in domain)
+    low, high = (float(value) for value in seconds(np.asarray(domain)))
+    if name == "time":
+        return TimeScale(low, high, start, end, count=count, format=format)
     if name == "log":
         return LogScale(low, high, start, end, count=count, nice=nice, format=format)
     if name == "linear":
         return LinearScale(low, high, start, end, count=count, nice=nice, format=format)
-    raise ValueError(f"unknown axis scale {name!r}: use 'linear', 'log' or 'category'")
+    raise ValueError(f"unknown axis scale {name!r}: use 'linear', 'log', 'time' or 'category'")

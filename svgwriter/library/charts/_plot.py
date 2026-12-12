@@ -1,11 +1,10 @@
 """
-The plot area shared by charts with axes, and the base class every chart builds on.
+The base classes of charts: ``Layer`` (what a plot draws from: axes wanted and marks) and ``Chart``.
 """
 
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import numpy as np
@@ -14,76 +13,18 @@ from ..._internal._component_behavior import redraw
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
 from ...model.pathdata import BBox
-from ._constants import AXIS_GAP, TICKS
-from ._data import is_pandas, plain, values_of
-from ._parts import Legend, axis_space, draw_axis, rotated_reach
-from ._scale import BandScale, Scale, ScaleName, make_scale
-from ._style import box, font_size, role, series_role, text_width
+from ._data import is_pandas, plain, times_of, values_of
+from ._frame import Axes, Frame
+from ._parts import Legend
+from ._style import box, role, series_role
 
 if TYPE_CHECKING:
     from ...model.color import Color
 
-__all__ = ["Axes", "Chart", "Plot", "paint", "value_text"]
+__all__ = ["Chart", "Layer", "nan_range", "paint", "value_text"]
 
-
-@dataclass(frozen=True)
-class Axes:
-    """What one axis of a plot shows: its scale name, domain and options."""
-
-    scale: ScaleName
-    domain: Any
-    label: str | None = None
-    nice: bool = True
-    format: str | None = None
-    ticks: int = TICKS
-    gap: float = 0.0
-    grid: bool = False
-
-    def build(self, start: float, end: float) -> Scale:
-        return make_scale(self.scale, self.domain, start, end, count=self.ticks, nice=self.nice, format=self.format,
-                          gap=self.gap)
-
-
-@dataclass(frozen=True)
-class Plot:
-    """A plot area inside a chart of a given size, with the scales of its two axes in drawing units."""
-
-    left: float
-    top: float
-    width: float
-    height: float
-    x: Scale
-    y: Scale
-
-    @classmethod
-    def fit(cls, width: float, height: float, x: Axes, y: Axes, *, top: float = 0.0, right: float = 0.0) -> Plot:
-        """The largest plot whose tick labels and axis titles fit *width* by *height*."""
-        size = font_size("chart.tick")
-        left = axis_space(y.build(1.0, 0.0), "left", y.label)
-        top = max(top, size * 0.7)
-        right = max(right, AXIS_GAP + 4)
-        plot_width = max(width - left - right, 10.0)
-        x_scale = x.build(0.0, plot_width)
-        if not isinstance(x_scale, BandScale) and x_scale.labels:
-            right = max(right, text_width(x_scale.labels[-1], "chart.tick") / 2 + 2)
-            plot_width = max(width - left - right, 10.0)
-            x_scale = x.build(0.0, plot_width)
-        reach = rotated_reach(x_scale)
-        if reach > left:
-            left = reach
-            plot_width = max(width - left - right, 10.0)
-            x_scale = x.build(0.0, plot_width)
-        plot_height = max(height - top - axis_space(x_scale, "bottom", x.label), 10.0)
-        y_scale = y.build(0.0, plot_height) if y.scale == "category" else y.build(plot_height, 0.0)
-        return cls(left, top, plot_width, plot_height, x_scale, y_scale)
-
-    def axes(self, x: Axes, y: Axes) -> list[Element]:
-        """Both axes, placed on the plot: grid lines first, then tick labels and titles."""
-        bottom = Group(*draw_axis(self.x, "bottom", self.width, grid=self.height if x.grid else 0.0, label=x.label,
-                                  line=x.scale != "category"))
-        left = Group(*draw_axis(self.y, "left", self.height, grid=self.width if y.grid else 0.0, label=y.label,
-                                line=False))
-        return [bottom.translate(self.left, self.top + self.height), left.translate(self.left, self.top)]
+TIMED = ("x", "y")
+"""Parameters that may hold datetimes, kept as numpy ``datetime64`` arrays so files save them."""
 
 
 def value_text(value: float, format: str | None = None) -> str:  # noqa: A002
@@ -106,9 +47,9 @@ builtin_format = format
 
 
 def paint(element: Element, index: int, kind: str, highlight: set[int] | None, colors: Sequence[Any] | None,
-          *, edge: bool = False) -> Element:
-    """Give a series mark its theme role, or the explicit colour from *colors* when given."""
-    role(element, series_role(index, kind, highlight))
+          *, edge: bool = False, start: int = 0) -> Element:
+    """Give series *index* its theme role (colour slot ``start + index``), or its colour from *colors* when given."""
+    role(element, series_role(start + index, kind, highlight))
     if edge:
         role(element, "chart.edge")
     if colors:
@@ -117,17 +58,16 @@ def paint(element: Element, index: int, kind: str, highlight: set[int] | None, c
     return element
 
 
-class Chart(Group):
-    """What every chart shares: a plain size for layouts, pandas input and a matching legend.
+class Layer(Group):
+    """What a plot draws from: the axes a layer wants and its marks on a fitted frame.
 
-    Each chart is a component (:func:`~svgwriter.component`): assigning a parameter (``chart.data = new``)
-    draws it again, and a saved file opens as the chart. pandas values are kept as lists (a DataFrame as a dict
-    of columns, its index as the ``labels``), so files save without pandas.
+    Charts with axes and annotations are layers; :class:`~svgwriter.charts.Plot` merges the axes of its
+    layers and draws each on the shared frame.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> isinstance(svg.charts.Bar([3, 1, 2]), svg.charts.Chart)
+    >>> isinstance(svg.charts.Line([1, 2]), svg.charts.Layer)
     True
     """
 
@@ -135,20 +75,12 @@ class Chart(Group):
     """The parameter names, in constructor order."""
     defaults: ClassVar[dict[str, Any]] = {}
     """The default value of each optional parameter."""
-    width: ClassVar[float]
-    height: ClassVar[float]
-    plotted: ClassVar[bool] = True
-    """Whether the chart draws axes (its first two pieces): its parts are then ``x_axis``, ``y_axis`` and ``series``."""
 
-    def _name_parts(self, drawn: list[Element]) -> dict[str, Element]:
-        """The chart's named parts (see :attr:`parts`): the axes, then every mark in one ``series`` group."""
-        if self.plotted:
-            x_axis, y_axis, *marks = drawn
-            return {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*marks)}
-        return {"series": Group(*drawn)}
+    legend_swatch: ClassVar[str] = "square"
+    """The legend swatch matching the layer's marks."""
 
     def redraw(self) -> None:
-        """Draw the chart again from its parameters, keeping pandas values as plain lists first.
+        """Draw again from the parameters, keeping pandas values as plain lists and datetimes as numpy times first.
 
         Examples
         --------
@@ -162,8 +94,11 @@ class Chart(Group):
         fields = cast("dict[str, Any]", self.__dict__)
         for name in type(self).parameters:
             value = fields.get(name)
-            if is_pandas(value) or (name == "data" and isinstance(value, dict)
-                                    and any(is_pandas(item) for item in value.values())):
+            times = times_of(value) if name in TIMED else None
+            if times is not None and not (isinstance(value, np.ndarray) and value.dtype == times.dtype):
+                fields[name] = times
+            elif is_pandas(value) or (name == "data" and isinstance(value, dict)
+                                      and any(is_pandas(item) for item in value.values())):
                 fields[name] = self._absorb(name, value)
         redraw(self)
 
@@ -176,12 +111,20 @@ class Chart(Group):
             return data
         return values_of(value, type(self).__name__, name).tolist()
 
-    def _layout_box(self) -> BBox:
-        """The box a layout gives the chart: its plain size."""
-        return box(self, float(self.width), float(self.height))
+    def _axes(self) -> tuple[Axes | None, Axes | None]:
+        """The x and y axes the layer's values want (None for an axis it leaves to others)."""
+        raise NotImplementedError
+
+    def _room(self) -> tuple[float, float]:
+        """Space the marks need above and right of the plot area (value labels)."""
+        return 0.0, 0.0
+
+    def _marks(self, frame: Frame, start: int) -> list[Element]:
+        """The marks on *frame*, the first series in colour slot *start*."""
+        raise NotImplementedError
 
     def series_names(self) -> list[str]:
-        """The names a legend shows for this chart, in series order.
+        """The names a legend shows for this layer, in series order.
 
         Returns
         -------
@@ -196,8 +139,40 @@ class Chart(Group):
         """
         raise NotImplementedError
 
-    legend_swatch: ClassVar[str] = "square"
-    """The legend swatch matching the chart's marks."""
+    def _series_highlight(self) -> bool:
+        """Whether ``highlight`` picks series (rather than categories of one series)."""
+        return True
+
+
+class Chart(Layer):
+    """What every chart shares: a plain size for layouts, pandas input and a matching legend.
+
+    Each chart is a component (:func:`~svgwriter.component`): assigning a parameter (``chart.data = new``)
+    draws it again, and a saved file opens as the chart. pandas values are kept as lists (a DataFrame as a dict
+    of columns, its index as the ``labels``), so files save without pandas.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> isinstance(svg.charts.Bar([3, 1, 2]), svg.charts.Chart)
+    True
+    """
+
+    width: ClassVar[float]
+    height: ClassVar[float]
+    plotted: ClassVar[bool] = True
+    """Whether the chart draws axes (its first two pieces): its parts are then ``x_axis``, ``y_axis`` and ``series``."""
+
+    def _name_parts(self, drawn: list[Element]) -> dict[str, Element]:
+        """The chart's named parts (see :attr:`parts`): the axes, then every mark in one ``series`` group."""
+        if self.plotted:
+            x_axis, y_axis, *marks = drawn
+            return {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*marks)}
+        return {"series": Group(*drawn)}
+
+    def _layout_box(self) -> BBox:
+        """The box a layout gives the chart: its plain size."""
+        return box(self, float(self.width), float(self.height))
 
     def legend(self, *, direction: str = "vertical", swatch: str | None = None) -> Legend:
         """A legend matching this chart: its series names in its series colours and highlight.
@@ -234,9 +209,25 @@ class Chart(Group):
         return Legend(names, swatch=swatch or self.legend_swatch, direction=direction,
                       highlight=highlight if self._series_highlight() else None)
 
-    def _series_highlight(self) -> bool:
-        """Whether ``highlight`` picks series (rather than categories of one series)."""
-        return True
+    def draw(self) -> list[Element]:
+        """The axes, then the marks, on a plot area fitted to the chart's size.
+
+        Returns
+        -------
+        list of Element
+            The axes and marks.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> len(svg.charts.Line([1, 3, 2]).draw()) > 2
+        True
+        """
+        x, y = self._axes()
+        assert x is not None and y is not None
+        top, room = self._room()
+        frame = Frame.fit(float(self.width), float(self.height), x, y, top=top, room=room)
+        return frame.axes(x, y) + self._marks(frame, 0)
 
 
 def nan_range(values: np.ndarray, *, include_zero: bool = False) -> tuple[float, float]:
