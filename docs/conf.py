@@ -28,6 +28,7 @@ extensions = [
     "sphinx.ext.viewcode",
     "myst_parser",
     "sphinx_copybutton",
+    "sphinx_design",
     "snippet_images",
     "gallery_svgs",
 ]

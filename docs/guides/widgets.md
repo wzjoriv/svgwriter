@@ -111,9 +111,23 @@ option, with a `ValueError` naming the problem.
 element, and redraws it as they change. In a notebook the panel appears below the cell and needs the
 `widget` extra:
 
+::::{tab-set}
+:sync-group: installer
+:::{tab-item} pip
+:sync: pip
+
 ```console
 $ pip install "pysvgwriter[widget]"
 ```
+:::
+:::{tab-item} uv
+:sync: uv
+
+```console
+$ uv add "pysvgwriter[widget]"
+```
+:::
+::::
 
 From a script, the controls are HTML inputs beside the picture in the same browser tab `doc.show()` uses
 (see {doc}`documents`): sliders, colour pickers, menus, text boxes and switches, nothing to install. The
