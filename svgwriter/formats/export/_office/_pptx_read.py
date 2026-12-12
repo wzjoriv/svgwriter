@@ -31,8 +31,7 @@ from ._constants import (
     STYLE_LINE_WIDTH,
     THEME_RELATIONSHIP,
 )
-from ._drawingml import read_gradient, read_line_style
-from ._pptx import _a
+from ._drawingml import _a, read_gradient, read_line_style
 from ._pptx_curved import preset_data
 from ._pptx_presets import preset_points
 from ._pptx_timing_read import read_timing, read_triggers

@@ -1,0 +1,154 @@
+"""
+PowerPoint shapes out: outlines as custom-geometry shapes with their paints, and images as pictures or movies.
+"""
+
+from __future__ import annotations
+
+import io
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
+
+from . import require
+from ._constants import A_NS, ALPHA_SCALE, MOVIE_TYPES
+from ._drawingml import _a, gradient_xml, line_style
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from ...._internal._flat._flatten import Item
+    from ....model.color.color import Color
+    from ....model.elements.core import Element
+    from ....model.pathdata.data import PathData
+    from ....model.transform.matrix import Matrix
+
+
+@dataclass(frozen=True)
+class Place:
+    """Maps page user units onto a slide: EMU per unit and the offset that centres the page."""
+
+    scale: float
+    dx: float = 0.0
+    dy: float = 0.0
+
+    def emu(self, x: float, y: float, width: float, height: float) -> tuple[int, int, int, int]:
+        return (round((x + self.dx) * self.scale), round((y + self.dy) * self.scale),
+                round(width * self.scale), round(height * self.scale))
+
+
+def freeform(slide: Any, item: Item, place: Place) -> Any:
+    """One flattened item as a custom-geometry shape with its paints; None when it has no extent."""
+    shapes_module = require("pptx.enum.shapes")
+    oxml = require("pptx.oxml")
+    from ....ops import from_skia, to_skia
+
+    data = from_skia(to_skia(item.data))
+    box = data.bbox
+    if box is None:
+        return None
+    scale = place.scale
+    left, top, _, _ = place.emu(box.x, box.y, 0, 0)
+    width, height = max(box.width * scale, 1.0), max(box.height * scale, 1.0)
+    shape = slide.shapes.add_shape(shapes_module.MSO_SHAPE.RECTANGLE, left, top, round(width), round(height))
+    element = shape._element
+    style = element.find("{http://schemas.openxmlformats.org/presentationml/2006/main}style")
+    if style is not None:
+        element.remove(style)
+    properties = element.spPr
+    preset = properties.find(_a("prstGeom"))
+    geometry = oxml.parse_xml(geometry_xml(data, box.x, box.y, scale, round(width), round(height)))
+    properties.replace(preset, geometry)
+    paint(shape.fill, item.fill, item.fill_opacity)
+    solid = properties.find(_a("solidFill"))
+    if item.shading is not None and solid is not None:
+        properties.replace(solid, oxml.parse_xml(gradient_xml(item.shading, box, item.fill_opacity)))
+    if item.stroke is None or item.stroke_width <= 0:
+        shape.line.fill.background()
+    else:
+        paint(shape.line.fill, item.stroke, item.stroke_opacity)
+        shape.line.width = round(item.stroke_width * scale)
+        line_style(properties.find(_a("ln")), item.stroke_width, item.dashes, item.linecap, item.linejoin,
+                   item.miter_limit)
+    if item.link:
+        shape.click_action.hyperlink.address = item.link
+    return shape
+
+
+def geometry_xml(data: PathData, x0: float, y0: float, scale: float, width: int, height: int) -> str:
+    """``<a:custGeom>`` with the path in shape-local EMU."""
+    from ....model.pathdata.commands import ClosePath, CurveTo, LineTo, MoveTo, QuadTo
+
+    def point(x: float, y: float) -> str:
+        return f'<a:pt x="{round((x - x0) * scale)}" y="{round((y - y0) * scale)}"/>'
+
+    parts = []
+    for command in data:
+        if isinstance(command, MoveTo):
+            parts.append(f"<a:moveTo>{point(command.x, command.y)}</a:moveTo>")
+        elif isinstance(command, LineTo):
+            parts.append(f"<a:lnTo>{point(command.x, command.y)}</a:lnTo>")
+        elif isinstance(command, QuadTo):
+            parts.append(f"<a:quadBezTo>{point(command.x1, command.y1)}{point(command.x, command.y)}</a:quadBezTo>")
+        elif isinstance(command, CurveTo):
+            parts.append(f"<a:cubicBezTo>{point(command.x1, command.y1)}{point(command.x2, command.y2)}"
+                         f"{point(command.x, command.y)}</a:cubicBezTo>")
+        elif isinstance(command, ClosePath):
+            parts.append("<a:close/>")
+    return (f'<a:custGeom xmlns:a="{A_NS}"><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/>'
+            f'<a:rect l="0" t="0" r="r" b="b"/><a:pathLst><a:path w="{width}" h="{height}">'
+            f'{"".join(parts)}</a:path></a:pathLst></a:custGeom>')
+
+
+def paint(fill: Any, color: Color | None, opacity: float) -> None:
+    """A solid fill (with alpha) or none."""
+    dml = require("pptx.dml.color")
+    if color is None or opacity <= 0:
+        fill.background()
+        return
+    fill.solid()
+    red, green, blue, _ = color.uint8
+    fill.fore_color.rgb = dml.RGBColor(red, green, blue)
+    if opacity < 1:
+        solid = fill._xPr.find(_a("solidFill")) if hasattr(fill, "_xPr") else None
+        target = solid.find(_a("srgbClr")) if solid is not None else None
+        if target is not None:
+            alpha = target.makeelement(_a("alpha"), {"val": str(round(opacity * ALPHA_SCALE))})
+            target.append(alpha)
+
+
+
+def glue_targets(glued: dict[str, Any], shape: Any, source: Any) -> None:
+    """Remember *shape* as the first drawn shape of *source* and of each ancestor with an id."""
+    node = source
+    while shape is not None and node is not None:
+        name = node.attributes.get("id")
+        if name is not None:
+            glued.setdefault(str(name), shape)
+        node = node.parent
+
+
+def picture(slide: Any, image: Element, matrix: Matrix, place: Place) -> Any:
+    """An image as a picture, or as a movie with the image as its poster when it is a video PowerPoint can play."""
+    from ...._internal._render._layers import pixel_box
+
+    box = place.emu(*pixel_box(image, matrix))
+    movie = _movie_file(image)
+    if movie is not None:
+        return slide.shapes.add_movie(str(movie[0]), *box, poster_frame_image=io.BytesIO(image.encode("png")),
+                                      mime_type=movie[1])
+    return slide.shapes.add_picture(io.BytesIO(image.encode("png")), *box)
+
+
+def _movie_file(image: Element) -> tuple[Path, str] | None:
+    """The video file and its media type for a video whose footage is a whole file PowerPoint can play."""
+    from ....motion.video import Video
+
+    if not isinstance(image, Video):
+        return None
+    try:
+        footage = image.footage
+    except FileNotFoundError:
+        return None
+    kind = MOVIE_TYPES.get(footage.path.suffix.lower()) if footage.path is not None else None
+    if kind is None or footage.path is None or not footage._whole_file():
+        return None
+    return footage.path, kind
