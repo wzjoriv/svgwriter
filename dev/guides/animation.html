@@ -650,6 +650,20 @@ with <code class="docutils literal notranslate"><span class="pre">&#64;svg.regis
 </svg>
 </div></figure>
 </section>
+<section id="component-parameters">
+<h2>Component parameters<a class="headerlink" href="#component-parameters" title="Link to this heading">Â¶</a></h2>
+<p>A componentâ€™s parameters animate through the same namespace: <code class="docutils literal notranslate"><span class="pre">gauge.animate.value(70,</span> <span class="pre">1)</span></code> tweens the
+<code class="docutils literal notranslate"><span class="pre">value</span></code> parameter and the component redraws itself along the way, written as SMIL on the parts that
+change (or drawn frame by frame in a scene). Timing options, <code class="docutils literal notranslate"><span class="pre">animate.on(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">tween(&quot;value&quot;,</span> <span class="pre">...)</span></code>
+work as for the presets above; see <a class="reference internal" href="components.html#animating-parameters"><span class="std std-ref">Animating parameters</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bars</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">bars</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">data</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="mf">0.6</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-animation-12-0.svg" />
+</figure>
+</section>
 <section id="presets-of-your-own">
 <h2>Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Link to this heading">Â¶</a></h2>
 <p>A reusable animation is a typed function decorated with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code>. Its first positional
@@ -677,9 +691,9 @@ default, and it returns the motion so calls chain:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-12-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-12-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-13-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-12-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-12-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-13-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-13-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -744,7 +758,7 @@ timing curve for the whole animation. The named curves are the standard cubic bÃ
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
 </figure>
 <p>Any Python function from time to progress works too, overshoot included:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">back_out</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
@@ -757,8 +771,8 @@ timing curve for the whole animation. The named curves are the standard cubic bÃ
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-14-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-15-1.svg" />
 </figcaption>
 </figure>
 <p>The curve covers the whole timeline, so a preset with several <code class="docutils literal notranslate"><span class="pre">values</span></code> (<code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code>,
@@ -774,7 +788,7 @@ bends more) played linearly; <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-15-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-16-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -789,7 +803,7 @@ spline with <code class="docutils literal notranslate"><span class="pre">keySpli
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
 </figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
 and <code class="docutils literal notranslate"><span class="pre">.gif</span></code> becomes an animated GIF of the whole animation (<code class="docutils literal notranslate"><span class="pre">fps=</span></code>, <code class="docutils literal notranslate"><span class="pre">duration=</span></code>, <code class="docutils literal notranslate"><span class="pre">loop=</span></code>; no ffmpeg
@@ -814,7 +828,7 @@ started where the points have least distance to travel, so the in-between shapes
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" />
 </figure>
 <p>In an <code class="docutils literal notranslate"><span class="pre">update</span></code> callback this gives morphs and tweens per frame, for instance
 <code class="docutils literal notranslate"><span class="pre">doc[0]</span> <span class="pre">=</span> <span class="pre">svg.interpolate(start,</span> <span class="pre">end,</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">duration)</span></code>.</p>
@@ -852,9 +866,9 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-18-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-18-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-19-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-19-2.svg" />
 </figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see
@@ -925,6 +939,7 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#started-by-a-click-or-hover">Started by a click or hover</a></li>
+<li><a class="reference internal" href="#component-parameters">Component parameters</a></li>
 <li><a class="reference internal" href="#presets-of-your-own">Presets of your own</a></li>
 <li><a class="reference internal" href="#easing">Easing</a></li>
 <li><a class="reference internal" href="#playing-smil">Playing SMIL</a></li>

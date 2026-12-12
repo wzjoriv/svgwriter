@@ -346,6 +346,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">motion_defaults</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_change</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChangePresets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">Triggered</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._motion_params</span><span class="w"> </span><span class="kn">import</span> <span class="n">parameter_preset</span><span class="p">,</span> <span class="n">parameters_of</span><span class="p">,</span> <span class="n">tween_parameter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_reveal</span><span class="w"> </span><span class="kn">import</span> <span class="n">RevealPresets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformPresets</span><span class="p">,</span> <span class="n">timing</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span><span class="p">,</span> <span class="n">Set</span>
@@ -401,6 +402,11 @@
 <span class="sd">    one instant, so they take only the moment. Presets added with</span>
 <span class="sd">    :data:`@svg.registry.animation &lt;svgwriter.library.registry.animation&gt;` are methods too, and so are per-frame</span>
 <span class="sd">    animations (``@svg.registry.animation(per_frame=True)``), which attach to the scene owning the element.</span>
+
+<span class="sd">    On a component, each parameter is a method too (``gauge.animate.value(70, 1)``; a preset of the same name</span>
+<span class="sd">    wins, and ``tween`` reaches the parameter then): the component is redrawn over time. In a scene that owns</span>
+<span class="sd">    it, the scene redraws it every frame; anywhere else it is redrawn at 30 samples a second and the changes are</span>
+<span class="sd">    written as SMIL on the parts that change, so the animation plays in every format that plays SMIL.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -513,12 +519,14 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="n">function</span> <span class="o">=</span> <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">function</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preset</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">function</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preset</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">function</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">parameters_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">parameter_preset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="o">*</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__dir__</span><span class="p">(),</span> <span class="o">*</span><span class="n">ANIMATIONS</span><span class="p">})</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="o">*</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__dir__</span><span class="p">(),</span> <span class="o">*</span><span class="n">ANIMATIONS</span><span class="p">,</span> <span class="o">*</span><span class="n">parameters_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)})</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_preset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Motion</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The method ``element.animate.&lt;name&gt;`` for a registered *function*, keyframe or per-frame."""</span>
@@ -591,7 +599,28 @@
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.tween">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">tween</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
               <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Change any attribute from *start* to *end* (numbers, lengths, colors, lists)."""</span>
+<span class="w">        </span><span class="sd">"""Change any attribute from *start* to *end* (numbers, lengths, colors, lists).</span>
+
+<span class="sd">        On a component, a parameter of that name is tweened instead, redrawing the component over time (see</span>
+<span class="sd">        the parameter methods above); it does not repeat.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If *attribute* is a component parameter and *repeat* is given.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; dot = svg.circle(10, 10, 5)</span>
+<span class="sd">        &gt;&gt;&gt; _ = dot.animate.tween("r", 5, 9, 1)</span>
+<span class="sd">        &gt;&gt;&gt; dot.children[-1].get("to")</span>
+<span class="sd">        9</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="n">parameters_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">):</span>
+            <span class="n">tween_parameter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">,</span>
+                            <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span>
         <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="n">attribute</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
                                  <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span></div>

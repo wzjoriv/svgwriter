@@ -621,6 +621,139 @@ the next redraw, and the component saves as plain SVG. For free edits, take a pl
 <p>A class with its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> works too: its arguments are recorded when the object is made and passed
 again when the file opens, so nothing else is needed.</p>
 </section>
+<section id="animating-parameters">
+<h2>Animating parameters<a class="headerlink" href="#animating-parameters" title="Link to this heading">¶</a></h2>
+<p>On <code class="docutils literal notranslate"><span class="pre">element.animate</span></code>, every parameter of a component is a method too: <code class="docutils literal notranslate"><span class="pre">meter.animate.value(0.9,</span> <span class="pre">1)</span></code> runs
+<code class="docutils literal notranslate"><span class="pre">value</span></code> to 0.9 over one second and the component draws itself along the way. It takes <code class="docutils literal notranslate"><span class="pre">dur</span></code>, <code class="docutils literal notranslate"><span class="pre">begin</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ease</span></code> and <code class="docutils literal notranslate"><span class="pre">freeze</span></code> like the other presets, plus <code class="docutils literal notranslate"><span class="pre">start=</span></code> (by default the value the parameter has when the
+tween begins, so tweens chain), and <code class="docutils literal notranslate"><span class="pre">animate.tween(&quot;value&quot;,</span> <span class="pre">0.2,</span> <span class="pre">0.9,</span> <span class="pre">1)</span></code> does the same by name.
+Numbers, points, numeric lists and colors blend; an <code class="docutils literal notranslate"><span class="pre">int</span></code> parameter stays whole; text and other values
+switch halfway. A preset of the same name (<code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate</span></code>…) keeps the name, and <code class="docutils literal notranslate"><span class="pre">tween</span></code> still reaches
+the parameter:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"docs.load"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">})</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Load</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">80</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"track"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span>
+                <span class="s2">"bar"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">),</span>
+                <span class="s2">"label"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">4</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)}</span>
+
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">load</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Load</span><span class="p">(</span><span class="mf">0.2</span><span class="p">))</span>
+<span class="n">load</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bar</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"crimson"</span>                      <span class="c1"># part edits stay through the animation</span>
+<span class="n">load</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-out"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>               <span class="c1"># 72: the end of the first tween</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">data</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mf">0.8</span><span class="p">)</span>                   <span class="c1"># the bars grow and shrink into place</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-9-1.svg" />
+</figcaption>
+</figure>
+<p>Outside a scene the component is drawn 30 times a second and only what changes is written as SMIL on
+those parts: a bar’s <code class="docutils literal notranslate"><span class="pre">width</span></code> becomes one <code class="docutils literal notranslate"><span class="pre">&lt;animate&gt;</span></code> with as few keyframes as keep it exact, and a label
+whose text changes becomes one copy per text, each shown in turn. So the animation plays wherever SMIL
+plays: <code class="docutils literal notranslate"><span class="pre">.svg</span></code>, <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> and <code class="docutils literal notranslate"><span class="pre">.html</span></code> in browsers, <code class="docutils literal notranslate"><span class="pre">doc.at(t)</span></code>, GIF, APNG, WebP and video. PowerPoint plays
+the visibility switches but not changes of geometry, which the export lists in its loss warning. The
+parameters keep their values at the start (<code class="docutils literal notranslate"><span class="pre">load.value</span></code> is still 0.2), and the file saves as plain SVG
+with SMIL, since the drawing no longer matches one set of parameters. Setting a parameter afterwards
+redraws the component without the animation, and the next tween starts a new one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">animate.on(event)</span></code> starts parameter tweens on a click or hover too, and a hover plays back when the pointer
+leaves. One component animates its parameters either on the clock or after one event:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Load</span><span class="p">(</span><span class="mf">0.3</span><span class="p">))</span>
+<span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>             <span class="c1"># fills while the pointer is over it</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="120" height="20" viewBox="0 0 120 20" version="1.1">
+  <g>
+    <rect x="0" y="0" width="80" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="0" y="0" width="16" height="8" rx="4" fill="crimson">
+      <animate attributeName="width" values="16;19.1003;22.0881;24.992;27.821;30.5791;33.2685;35.8902;38.4443;40.9304;43.3475;45.6944;47.9693;50.1702;52.2947;54.34;56.3031;58.1803;59.9678;61.661;63.2548;64.7437;66.1212;67.3801;68.5122;69.5081;70.357;71.0465;71.5621;71.8867;72;72;40" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.5;0.75;1" begin="0s" dur="2s" fill="freeze"/>
+    </rect>
+    <text x="84" y="8" font-size="8"><set attributeName="visibility" begin="0.0333333s" fill="freeze" to="hidden"/>20%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.0333333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.0666667s" fill="freeze" to="hidden"/>24%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.0666667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.1s" fill="freeze" to="hidden"/>28%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.1s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.133333s" fill="freeze" to="hidden"/>31%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.133333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.166667s" fill="freeze" to="hidden"/>35%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.166667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.2s" fill="freeze" to="hidden"/>38%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.233333s" fill="freeze" to="hidden"/>42%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.233333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.266667s" fill="freeze" to="hidden"/>45%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.266667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.3s" fill="freeze" to="hidden"/>48%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.3s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.333333s" fill="freeze" to="hidden"/>51%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.333333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.366667s" fill="freeze" to="hidden"/>54%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.366667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.4s" fill="freeze" to="hidden"/>57%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.4s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="hidden"/>60%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.433333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.466667s" fill="freeze" to="hidden"/><set attributeName="visibility" begin="1.83333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.86667s" fill="freeze" to="hidden"/>63%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.466667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.5s" fill="freeze" to="hidden"/>65%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.5s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.533333s" fill="freeze" to="hidden"/>68%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.533333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.566667s" fill="freeze" to="hidden"/>70%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.566667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.6s" fill="freeze" to="hidden"/>73%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.6s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.633333s" fill="freeze" to="hidden"/>75%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.633333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.666667s" fill="freeze" to="hidden"/><set attributeName="visibility" begin="1.66667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.7s" fill="freeze" to="hidden"/>77%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.666667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.7s" fill="freeze" to="hidden"/><set attributeName="visibility" begin="1.63333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.66667s" fill="freeze" to="hidden"/>79%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.7s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.733333s" fill="freeze" to="hidden"/>81%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.733333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.766667s" fill="freeze" to="hidden"/>83%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.766667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.8s" fill="freeze" to="hidden"/>84%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.8s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.833333s" fill="freeze" to="hidden"/>86%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.833333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.866667s" fill="freeze" to="hidden"/><set attributeName="visibility" begin="1.53333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.56667s" fill="freeze" to="hidden"/>87%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.866667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.9s" fill="freeze" to="hidden"/>88%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.9s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.966667s" fill="freeze" to="hidden"/>89%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.966667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.53333s" fill="freeze" to="hidden"/>90%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.56667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.6s" fill="freeze" to="hidden"/>85%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.6s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.63333s" fill="freeze" to="hidden"/>82%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.7s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.73333s" fill="freeze" to="hidden"/>74%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.73333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.76667s" fill="freeze" to="hidden"/>71%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.76667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.8s" fill="freeze" to="hidden"/>69%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.8s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.83333s" fill="freeze" to="hidden"/>66%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.86667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.9s" fill="freeze" to="hidden"/>61%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.9s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.93333s" fill="freeze" to="hidden"/>58%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.93333s" fill="freeze" to="visible"/><set attributeName="visibility" begin="1.96667s" fill="freeze" to="hidden"/>55%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.96667s" fill="freeze" to="visible"/><set attributeName="visibility" begin="2s" fill="freeze" to="hidden"/>53%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>50%</text>
+  </g>
+  <g id="s881ba8_g1">
+    <rect x="0" y="0" width="80" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="0" y="0" width="24" height="8" rx="4" fill="teal">
+      <animate attributeName="width" values="24;80" keyTimes="0;1" begin="s881ba8_g1.mouseover" dur="0.4s" fill="freeze"/>
+      <animate attributeName="width" begin="s881ba8_g1.mouseout" dur="0.4s" fill="freeze" to="24"/>
+    </rect>
+    <text x="84" y="8" font-size="8"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.0333s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>30%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.0333s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.0667s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>36%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.0667s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.1s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>42%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.1s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.1333s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>48%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.1333s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.1667s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>53%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.1667s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.2s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>59%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.2s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.2333s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>65%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.2333s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.2667s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>71%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.2667s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.3s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>77%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.3s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.3333s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>82%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.3333s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.3667s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>88%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.3667s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.4s" fill="remove" to="hidden" end="s881ba8_g1.mouseout"/>94%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s881ba8_g1.mouseover+0.4s" fill="remove" to="visible" end="s881ba8_g1.mouseout"/>100%</text>
+  </g>
+</svg>
+</div></figure>
+<p>In a <a class="reference internal" href="scenes-and-video.html"><span class="std std-doc">scene</span></a> that owns the component, the scene redraws it every frame instead, so
+<code class="docutils literal notranslate"><span class="pre">scene.at(t)</span></code> and video are exact and <code class="docutils literal notranslate"><span class="pre">scene.meter.value</span></code> follows the scene’s time; saving the scene as
+SVG, HTML or PowerPoint bakes it into SMIL the same way. Setting a parameter in <code class="docutils literal notranslate"><span class="pre">update</span></code> bakes the same:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Fill</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">1.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">meter</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Load</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">meter</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">Fill</span><span class="p">()</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>              <span class="c1"># 40.0: drawn at value 0.5</span>
+</pre></div>
+</div>
+</section>
 <section id="native-writers">
 <h2>Native writers<a class="headerlink" href="#native-writers" title="Link to this heading">¶</a></h2>
 <p>Exporters that know a native object for a format (a PowerPoint shape, a DXF block) look up a native writer
@@ -645,7 +778,7 @@ preview for the sheet:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-12-0.svg" />
 </figure>
 <p>The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (<code class="docutils literal notranslate"><span class="pre">preview={&quot;text&quot;:</span> <span class="pre">&quot;Draft&quot;}</span></code>) or a tuple of positional ones. Without one the sheet calls the
@@ -664,7 +797,7 @@ every group has it too:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-13-0.svg" />
 </figure>
 <p>A component can be as small as a styled shape: <code class="docutils literal notranslate"><span class="pre">svg.paths.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">dashed_line</span></code> and <code class="docutils literal notranslate"><span class="pre">outline</span></code> are function
 components, so a saved file opens them as <code class="docutils literal notranslate"><span class="pre">dot(...)</span></code> again.</p>
@@ -771,6 +904,7 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
 <li><a class="reference internal" href="#opening-a-file">Opening a file</a></li>
 <li><a class="reference internal" href="#draw-from-typed-parameters">Draw from typed parameters</a></li>
 <li><a class="reference internal" href="#editing-a-component">Editing a component</a></li>
+<li><a class="reference internal" href="#animating-parameters">Animating parameters</a></li>
 <li><a class="reference internal" href="#native-writers">Native writers</a></li>
 <li><a class="reference internal" href="#categories-and-browsing">Categories and browsing</a></li>
 <li><a class="reference internal" href="#components-from-packages">Components from packages</a></li>
