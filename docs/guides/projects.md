@@ -17,16 +17,24 @@ asks in a terminal. With the optional `cli` extra (`pip install "pysvgwriter[cli
 prompts for the preset (each with its description), script or notebook, theme, page size (common names or
 a custom width and height) and the project name when `NAME` is left out; without it, a numbered menu picks
 the preset. Naming the preset skips the other prompts too (every unset choice takes the preset's own), and
-input that is not a terminal never prompts, so scripts stay non-interactive:
+input that is not a terminal never prompts, so scripts stay non-interactive.
+
+`--theme` names a built-in theme that `theme.toml` extends, and `--size` a size name or `WIDTH,HEIGHT`
+(numbers or lengths such as `50cm,70cm`) written to `svgwriter.toml`; both default to the preset's own.
+
+::::{tab-set}
+:sync-group: interface
+:::{tab-item} Command line
+:sync: cli
 
 ```console
 svgwriter new my-poster --preset poster --theme dracula --size a3
 svgwriter new my-deck --preset slides --notebook --size 1920,1080
 ```
 
-`--theme` names a built-in theme that `theme.toml` extends, and `--size` a size name or `WIDTH,HEIGHT`
-(numbers or lengths such as `50cm,70cm`) written to `svgwriter.toml`; both default to the preset's own.
-The same steps from Python:
+:::
+:::{tab-item} Python
+:sync: python
 
 ```python
 import svgwriter as svg
@@ -35,6 +43,8 @@ project = svg.Project.new("my-poster", preset="poster", theme="dracula", size="a
 print([path.name for path in project.build()])             # svgwriter build
 print([path.name for path in project.build(["png"])])      # svgwriter build --format png
 ```
+:::
+::::
 
 ## Layout
 
