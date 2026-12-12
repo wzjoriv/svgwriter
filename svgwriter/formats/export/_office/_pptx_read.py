@@ -25,6 +25,7 @@ from ._constants import (
     THEME_RELATIONSHIP,
 )
 from ._drawingml import _a
+from ._pptx_guides import read_slide_guides
 from ._pptx_outline_read import outline
 from ._pptx_text_read import read_text_body
 from ._pptx_timing_read import read_timing, read_triggers
@@ -63,6 +64,9 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
             sources = drawn.get(clicked, [])
             for element in drawn.get(spid, []) if sources else []:
                 _clicked_effect(element, effect, sources[0])
+        guides = read_slide_guides(slide._element)
+        if guides:
+            doc.guides = guides
         docs.append(doc)
     return docs if index is None else docs[0]
 

@@ -10,7 +10,7 @@ from typing import Final
 from ...._internal._constants import PT_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
-    "TEXT_INSETS", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
+    "GUIDE_DIGITS", "TEXT_INSETS", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
     "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BAR_CHARS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "GENERIC_FONTS",
@@ -56,6 +56,8 @@ GUIDE_EMU: Final = EMU_PER_INCH / 576
 """EMU per unit of a guide position (an eighth of a point)."""
 GUIDE_ORIENT: Final = {0: "horz", 90: "vert"}
 """PowerPoint guide orientation per guide angle in degrees (modulo 180)."""
+GUIDE_DIGITS: Final = 4
+"""Decimal places kept on guide positions read from a slide."""
 BLANK_LAYOUT: Final = 6
 ALPHA_SCALE: Final = 100000
 POINTS_PER_UNIT: Final = 1 / PX_PER_PT

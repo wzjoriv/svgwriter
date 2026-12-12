@@ -54,3 +54,31 @@ def test_guides_sit_after_the_slide_timing() -> None:
     doc.guides = [svg.Guide.horizontal(5)]
     slide = pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0]._element
     assert [etree.QName(child).localname for child in slide][-2:] == ["timing", "extLst"]
+
+
+def test_guides_read_back_with_labels_and_colours() -> None:
+    doc = svg.Document(200, 100)
+    doc.rect(0, 0, 10, 10)
+    doc.guides = [svg.Guide.horizontal(40, label="base"), svg.Guide.vertical(100, color="#00ff00")]
+    back = svg.formats.reader("pptx").read(doc.export("pptx"))
+    assert back.guides == doc.guides
+
+
+def test_guides_survive_a_second_round_trip() -> None:
+    doc = svg.Document(300, 200)
+    doc.guides = [svg.Guide.vertical(12.5, label="left"), svg.Guide.horizontal(150, color="#123456")]
+    once = svg.formats.reader("pptx").read(doc.export("pptx"))
+    twice = svg.formats.reader("pptx").read(once.export("pptx"))
+    assert twice.guides == once.guides == doc.guides
+
+
+def test_letterboxed_guides_read_back_in_slide_units() -> None:
+    doc = svg.Document(100, 50, view_box=(0, 0, 50, 25))
+    doc.guides = [svg.Guide.vertical(25)]
+    back = svg.formats.reader("pptx").read(svg.export.export([doc, svg.Document(100, 200)], "pptx"), slide=0)
+    (guide,) = back.guides
+    assert guide.angle == 90 and guide.x == pytest.approx(back.root.view_box.min_x + back.root.view_box.width / 2)
+
+
+def test_decks_without_guides_read_none() -> None:
+    assert svg.formats.reader("pptx").read(svg.Document(10, 10).export("pptx")).guides == []
