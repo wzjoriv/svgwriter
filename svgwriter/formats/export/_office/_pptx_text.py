@@ -14,6 +14,7 @@ from ._constants import (
     ALIGN_SHARES,
     ANCHOR_SHARES,
     ASCENT,
+    JUSTIFIED,
     LINE_HEIGHT,
     SHRINK_STEPS,
     TEXT_DIGITS,
@@ -346,6 +347,16 @@ class PptxText(TextBlock):
                     text.append(mark)
                     x = max(x, round(pad.left + paragraph.margin, TEXT_DIGITS)) if paragraph.indent < 0 else x + round(
                         TextBlock._line_width(_style(lead, font_scale), label + " "), TEXT_DIGITS)
+                spaces = sum(chunk == " " for chunk, _ in line.pieces)
+                spread = 0.0
+                if (paragraph.align in JUSTIFIED and width is not None and spaces
+                        and (paragraph.align == "dist" or number < len(lines) - 1)):
+                    spread = max(free - (x - pad.left - shift), 0.0) / spaces
+                if spread:
+                    for span in _justified(line.pieces, x, baseline, spread, font_scale):
+                        text.append(span)
+                    y += step
+                    continue
                 for position, (chunk, run) in enumerate(_merged(line.pieces)):
                     span = TSpan(chunk, x=x, y=baseline) if position == 0 else TSpan(chunk)
                     _apply(span, run, font_scale)
@@ -366,6 +377,24 @@ def _merged(pieces: list[tuple[str, TextRun]]) -> list[tuple[str, TextRun]]:
         else:
             merged.append((chunk, run))
     return merged
+
+
+def _justified(pieces: list[tuple[str, TextRun]], x: float, baseline: float, spread: float,
+               scale: float) -> list[TSpan]:
+    """The words of a justified line, each placed after the one before with *spread* added to every space."""
+    spans: list[TSpan] = []
+    cursor, placed = x, True
+    for chunk, run in pieces:
+        if chunk == " ":
+            cursor += _space(run, scale) + spread
+            placed = True
+            continue
+        span = TSpan(chunk, x=round(cursor, TEXT_DIGITS), y=baseline) if placed else TSpan(chunk)
+        _apply(span, run, scale)
+        spans.append(span)
+        cursor += TextBlock._line_width(_style(run, scale), chunk)
+        placed = False
+    return spans
 
 
 def _apply(span: TSpan, run: TextRun, scale: float) -> None:

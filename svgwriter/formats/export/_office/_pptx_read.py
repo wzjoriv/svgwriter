@@ -25,6 +25,7 @@ from ._constants import (
     THEME_RELATIONSHIP,
 )
 from ._drawingml import _a
+from ._omml_read import omml_to_latex
 from ._pptx_guides import read_slide_guides
 from ._pptx_outline_read import outline
 from ._pptx_text_read import read_text_body
@@ -36,6 +37,8 @@ if TYPE_CHECKING:
 
 _SCHEMES: weakref.WeakKeyDictionary[Any, dict[str, str]] = weakref.WeakKeyDictionary()
 """Theme colour schemes read so far, by slide master part; dropped with the deck."""
+_FONTS: weakref.WeakKeyDictionary[Any, dict[str, str]] = weakref.WeakKeyDictionary()
+"""Theme font schemes read so far, by slide master part; dropped with the deck."""
 
 def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
     """Read one slide, or every slide when *index* is None; see :func:`svgwriter.formats.export._office.read_pptx`."""
@@ -159,9 +162,8 @@ def _outline(shape: Any, left: float, top: float, width: float, height: float) -
 
 def _scheme(shape: Any) -> dict[str, str]:
     """The theme colour scheme of the slide holding *shape* (``accent1``, ``dk1``, ...) as ``#rrggbb``."""
-    try:
-        master = shape.part.slide.slide_layout.slide_master.part
-    except AttributeError:
+    master = _master(shape)
+    if master is None:
         return {}
     cached = _SCHEMES.get(master)
     if cached is None:
@@ -169,13 +171,76 @@ def _scheme(shape: Any) -> dict[str, str]:
     return cached
 
 
+def _fonts(shape: Any) -> dict[str, str]:
+    """The theme fonts of the slide holding *shape*, by reference (``+mj-lt``, ``+mn-lt``, ...)."""
+    master = _master(shape)
+    if master is None:
+        return {}
+    cached = _FONTS.get(master)
+    if cached is None:
+        cached = _FONTS[master] = read_theme_fonts(master)
+    return cached
+
+
+def _master(shape: Any) -> Any:
+    """The slide master part of the slide holding *shape*, or None."""
+    try:
+        return shape.part.slide.slide_layout.slide_master.part
+    except AttributeError:
+        return None
+
+
+def _theme(master: Any) -> Any:
+    """The theme related to a slide master or document part, parsed, or None."""
+    from lxml import etree  # type: ignore[attr-defined]
+
+    try:
+        return etree.fromstring(master.part_related_by(THEME_RELATIONSHIP).blob)
+    except (KeyError, ValueError, etree.XMLSyntaxError):
+        return None
+
+
+def read_theme_fonts(master: Any) -> dict[str, str]:
+    """The font scheme of the theme related to a slide master, by the reference text uses for each font.
+
+    Parameters
+    ----------
+    master : Part
+        A slide master (or document) part with a theme relationship.
+
+    Returns
+    -------
+    dict of str to str
+        Typefaces by reference: ``+mj-lt``, ``+mj-ea`` and ``+mj-cs`` for the heading (major) fonts,
+        ``+mn-lt``, ``+mn-ea`` and ``+mn-cs`` for the body (minor) fonts; empty slots are left out.
+
+    Examples
+    --------
+    >>> import io, pptx
+    >>> from svgwriter.formats.export._office._pptx_read import read_theme_fonts
+    >>> deck = pptx.Presentation()
+    >>> sorted(read_theme_fonts(deck.slide_masters[0].part))[:2]
+    ['+mj-lt', '+mn-lt']
+    """
+    theme = _theme(master)
+    fonts: dict[str, str] = {}
+    if theme is None:
+        return fonts
+    for group, prefix in (("majorFont", "+mj"), ("minorFont", "+mn")):
+        found = next(theme.iter(_a(group)), None)
+        for script, suffix in (("latin", "lt"), ("ea", "ea"), ("cs", "cs")):
+            face = found.find(_a(script)) if found is not None else None
+            if face is not None and face.get("typeface"):
+                fonts[f"{prefix}-{suffix}"] = str(face.get("typeface"))
+    return fonts
+
+
 def read_scheme(master: Any) -> dict[str, str]:
     """The colour scheme of the theme related to a slide master or document part, by slot, as ``#rrggbb``."""
     from lxml import etree  # type: ignore[attr-defined]
 
-    try:
-        theme = etree.fromstring(master.part_related_by(THEME_RELATIONSHIP).blob)
-    except (KeyError, ValueError, etree.XMLSyntaxError):
+    theme = _theme(master)
+    if theme is None:
         return {}
     colors = {}
     for entry in theme.iter(_a("clrScheme")):
@@ -200,11 +265,16 @@ def _text(shape: Any, left: float, top: float) -> Any:
     if not frame.text.strip():
         return _equation(shape, left, top, Group())
     return read_text_body(frame._txBody, left, top, (shape.width or 0) / EMU_PER_UNIT,  # noqa: SLF001
-                          (shape.height or 0) / EMU_PER_UNIT, _scheme(shape))
+                          (shape.height or 0) / EMU_PER_UNIT, _scheme(shape), _fonts(shape))
 
 
 def _equation(shape: Any, left: float, top: float, group: Any) -> Any:
-    """An equation box as its characters centred in the box, at the equation's own size."""
+    """An equation box typeset again as math, at the equation's own size and centred in the box.
+
+    Equations that do not typeset (no math engine, unknown structure) come back as their characters.
+    """
+    from ...._internal._constants import LATEX_SIZE
+    from ...._internal._latex import latex
     from ....model.elements.text import Text
 
     body = shape.text_frame._txBody  # noqa: SLF001 - equations are not exposed by python-pptx
@@ -212,9 +282,14 @@ def _equation(shape: Any, left: float, top: float, group: Any) -> Any:
     size_units = (sizes[0] / PPTX_SIZE_SCALE if sizes else DEFAULT_TEXT_PT) / POINTS_PER_UNIT
     centre_x = left + shape.width / EMU_PER_UNIT / 2
     centre_y = top + shape.height / EMU_PER_UNIT / 2
-    group.add(Text(_math_text(body), x=centre_x, y=centre_y + size_units * (ASCENT - LINE_HEIGHT / 2),
-                   font_size=math.floor(size_units * 100) / 100, text_anchor="middle"))
-    return group
+    try:
+        formula = latex(omml_to_latex(body), display=True)
+        scale = size_units / float(formula.get(LATEX_SIZE) or size_units)
+    except Exception:  # noqa: BLE001 - any typesetting failure falls back to the plain characters
+        group.add(Text(_math_text(body), x=centre_x, y=centre_y + size_units * (ASCENT - LINE_HEIGHT / 2),
+                       font_size=math.floor(size_units * 100) / 100, text_anchor="middle"))
+        return group
+    return formula.scale(scale).place(centre_x, centre_y)
 
 
 def _math_text(element: Any) -> str:

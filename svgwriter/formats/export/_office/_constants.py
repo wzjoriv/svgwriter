@@ -10,6 +10,8 @@ from typing import Final
 from ...._internal._constants import PT_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
+    "JUSTIFIED",
+    "ACCENT_COMMANDS", "FUNCTION_NAMES", "LATEX_ESCAPES",
     "GUIDE_DIGITS", "TEXT_INSETS", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
     "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BAR_CHARS", "BLANK_LAYOUT", "CAPS",
@@ -144,6 +146,8 @@ SHRINK_STEPS: Final = ((1.0, 0.0), (0.925, 0.1), (0.85, 0.1), (0.775, 0.2), (0.7
 """Font scale and line spacing reduction tried in turn when shrinking text to fit its box."""
 ALIGN_SHARES: Final = {"l": 0.0, "ctr": 0.5, "r": 1.0, "just": 0.0, "dist": 0.0}
 """Share of the free width left of a line, by DrawingML paragraph alignment."""
+JUSTIFIED: Final = frozenset({"just", "dist"})
+"""DrawingML alignments that spread a line's words across the box (``dist`` also the last line)."""
 ANCHOR_SHARES: Final = {"t": 0.0, "ctr": 0.5, "b": 1.0}
 """Share of the free height above the text, by DrawingML vertical anchor."""
 WORD_SPACE_RE: Final = re.compile(r"(\s+)")
@@ -153,3 +157,16 @@ TEXT_DIGITS: Final = 4
 ROMAN_NUMERALS: Final = ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"),
                          (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
 """Roman numeral letters by value, largest first, for automatic numbering."""
+ACCENT_COMMANDS: Final = {"^": r"\hat", "\u0302": r"\hat", "\u02c6": r"\hat", "~": r"\tilde", "\u0303": r"\tilde",
+                          "\u02dc": r"\tilde", "\u00af": r"\bar", "\u0304": r"\bar", "\u02d9": r"\dot",
+                          "\u0307": r"\dot", "\u00a8": r"\ddot", "\u0308": r"\ddot", "\u2192": r"\vec",
+                          "\u20d7": r"\vec", "\u02c7": r"\check", "\u030c": r"\check", "\u00b4": r"\acute",
+                          "\u0301": r"\acute", "`": r"\grave", "\u0300": r"\grave", "\u02d8": r"\breve", "\u0306": r"\breve"}
+"""LaTeX accent commands by the accent character of an Office equation."""
+FUNCTION_NAMES: Final = frozenset({"sin", "cos", "tan", "cot", "sec", "csc", "sinh", "cosh", "tanh", "coth", "arcsin",
+                                   "arccos", "arctan", "log", "ln", "lg", "exp", "lim", "max", "min", "sup", "inf",
+                                   "det", "dim", "gcd", "deg", "arg", "ker", "Pr", "hom"})
+"""Function names LaTeX writes upright with a command of their own."""
+LATEX_ESCAPES: Final = {"{": r"\{", "}": r"\}", "%": r"\%", "#": r"\#", "&": r"\&", "$": r"\$", "_": r"\_",
+                        "\\": r"\backslash "}
+"""Characters of equation text that LaTeX reads as markup, written as themselves."""

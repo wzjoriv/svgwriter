@@ -129,7 +129,21 @@ def test_pptx_writes_an_editable_equation_where_the_formula_was():
     size = math.find(".//{http://schemas.openxmlformats.org/drawingml/2006/main}rPr").get("sz")
     assert int(size) == 1500
     back = svg.formats.reader("pptx").read(data)
-    assert [e.tag for e in back] == ["path", "g"] and back[1][0].text_content == "ab+x2"
+    assert [e.tag for e in back] == ["path", "g"] and back[1].get("data-latex") == r"\frac{a}{b}+x^{2}"
+    box = back[1].bbox
+    assert (box.x + box.width / 2, box.y + box.height / 2) == pytest.approx((150, 60), abs=0.5)
+
+
+def test_pptx_equations_fall_back_to_their_characters(monkeypatch):
+    pytest.importorskip("pptx")
+    data = svg.export.export(_formula_doc(), "pptx")
+
+    def fail(*args, **kwargs):
+        raise svg.errors.DiagramToolError("no engine")
+
+    monkeypatch.setattr("svgwriter._internal._latex.latex", fail)
+    back = svg.formats.reader("pptx").read(data)
+    assert back[1][0].tag == "text" and back[1][0].text_content == "ab+x2"
 
 
 def test_pptx_falls_back_to_outlines_when_the_source_does_not_convert():
