@@ -24,6 +24,7 @@ from ._constants import (
     LINE_MARKER,
     STACKED_AREA_OPACITY,
     TICKS,
+    VALUE_HEADROOM,
     VALUE_ROOM,
 )
 from ._data import Table, series_table, times_of, values_of
@@ -46,7 +47,11 @@ def bars(x: np.ndarray, y: np.ndarray, w: np.ndarray, h: np.ndarray, index: int,
 
 
 def value_axes(log: bool, low: float, high: float, label: str | None, format: str | None,  # noqa: A002
-                ticks: int, grid: bool = True) -> Axes:
+                ticks: int, grid: bool = True, labelled: bool = False) -> Axes:
+    """The value axis from *low* to *high*; *labelled* leaves headroom past the ends for value labels."""
+    if labelled and not log:
+        pad = (high - low) * VALUE_HEADROOM
+        low, high = (low - pad if low < 0 else low), (high + pad if high > 0 else high)
     if log:
         positive = [value for value in (low, high) if value > 0]
         if not positive:
@@ -152,7 +157,7 @@ class Bar(Chart):
     def _axes(self) -> tuple[Axes | None, Axes | None]:
         table, _, _, low, high = self._levels()
         value = value_axes(self.log, low, high, self.x_label if self.horizontal else self.y_label, self.format,
-                            self.ticks)
+                            self.ticks, labelled=self.values)
         category = Axes("category", table.categories, self.y_label if self.horizontal else self.x_label,
                         gap=BAR_GAP)
         return (value, category) if self.horizontal else (category, value)
@@ -336,7 +341,7 @@ class Line(Chart):
              else Axes("time" if times_of(self.x) is not None else "linear", (float(np.nanmin(xs)),
                        float(np.nanmax(xs))), self.x_label, nice=False))
         _, _, (low, high) = self._levels(table)
-        return x, value_axes(self.log, low, high, self.y_label, self.format, self.ticks)
+        return x, value_axes(self.log, low, high, self.y_label, self.format, self.ticks, labelled=self.values)
 
     def _room(self) -> tuple[float, float]:
         return (font_size("chart.value") * VALUE_ROOM if self.values else 0.0), 0.0

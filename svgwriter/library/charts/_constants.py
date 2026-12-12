@@ -41,6 +41,7 @@ __all__ = [
     "TICKS",
     "TICK_ROTATION",
     "TITLE_GAP",
+    "VALUE_HEADROOM",
     "VALUE_ROOM",
     "WEEK_START",
 ]
@@ -89,6 +90,9 @@ NOTE_HEAD: Final = 5.0
 """Length of the arrowhead strokes of a note."""
 NOTE_ARROW: Final = 4.0
 """Gap left between a note's arrow and its text and point."""
+VALUE_HEADROOM: Final = 0.12
+"""Share of the value range added past the largest values when they are labelled, so no label meets the last
+gridline."""
 VALUE_ROOM: Final = 1.6
 """Space kept above the plot for value labels, in value font sizes."""
 LEGEND_LINE: Final = 1.4
