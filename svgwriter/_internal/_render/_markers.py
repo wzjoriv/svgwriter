@@ -244,7 +244,7 @@ def expand_markers(root: Element) -> None:
                 serial += 1
                 copy = Group(*_instance(marker, rules, serial))
                 copy.matrix = _placement(marker, x, y, angle, stroke_width)
-                copy.__dict__[PLACED_MARKER] = (shape, name, marker)
+                vars(copy)[PLACED_MARKER] = (shape, name, marker)
                 placed.add(copy)
         parent = shape.parent
         if len(placed) and parent is not None:

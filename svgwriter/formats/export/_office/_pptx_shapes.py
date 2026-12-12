@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ...._internal._flat._flatten import Item
     from ....model.color.color import Color
     from ....model.elements.core import Element
+    from ....model.elements.structure import Image
     from ....model.pathdata.data import PathData
     from ....model.transform.matrix import Matrix
 
@@ -126,7 +127,7 @@ def glue_targets(glued: dict[str, Any], shape: Any, source: Any) -> None:
         node = node.parent
 
 
-def picture(slide: Any, image: Element, matrix: Matrix, place: Place) -> Any:
+def picture(slide: Any, image: Image, matrix: Matrix, place: Place) -> Any:
     """An image as a picture, or as a movie with the image as its poster when it is a video PowerPoint can play."""
     from ...._internal._render._layers import pixel_box
 
