@@ -6,10 +6,11 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.layout._grid - svgwriter 2.31.0</title>
+        <title>svgwriter.model.layout._grid - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=c943d202" />
     
@@ -169,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -340,7 +341,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALIGN_SHARE</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="n">GRID_ALIGN</span><span class="p">,</span> <span class="n">STRETCH</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALIGN_SHARE</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="n">GRID_ALIGN</span><span class="p">,</span> <span class="n">STRETCH</span><span class="p">,</span> <span class="n">TRACKS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">pair</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">_child_bbox</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">resizable</span><span class="p">,</span> <span class="n">resize</span>
@@ -655,6 +656,7 @@
                     <span class="n">spanning</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">cell</span><span class="p">[</span><span class="n">axis</span><span class="p">],</span> <span class="n">span</span><span class="p">[</span><span class="n">axis</span><span class="p">],</span> <span class="n">size</span><span class="p">))</span>
             <span class="n">sizes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">size_tracks</span><span class="p">(</span><span class="n">tracks</span><span class="p">,</span> <span class="n">contents</span><span class="p">,</span> <span class="n">spanning</span><span class="p">,</span> <span class="n">available</span><span class="p">,</span> <span class="n">gaps</span><span class="p">[</span><span class="n">axis</span><span class="p">]))</span>
         <span class="n">starts</span> <span class="o">=</span> <span class="p">[</span><span class="n">_offsets</span><span class="p">(</span><span class="n">sizes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pad</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">gaps</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">_offsets</span><span class="p">(</span><span class="n">sizes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">pad</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">gaps</span><span class="p">[</span><span class="mi">1</span><span class="p">])]</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">TRACKS</span><span class="p">,</span> <span class="p">(</span><span class="n">starts</span><span class="p">,</span> <span class="n">sizes</span><span class="p">))</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="n">cell</span><span class="p">,</span> <span class="n">span</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">placed</span><span class="p">,</span> <span class="n">cells</span><span class="p">,</span> <span class="n">spans</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">continue</span>
@@ -725,12 +727,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../../../../_static/documentation_options.js?v=75f08298"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

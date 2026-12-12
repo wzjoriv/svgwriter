@@ -7,10 +7,11 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Filters - svgwriter 2.31.0</title>
+        <title>Filters - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -170,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -565,7 +566,7 @@ text on it (<a class="reference external" href="https://github.com/wzjoriv/svgwr
 <td><p><code class="docutils literal notranslate"><span class="pre">sharpen</span></code>, <code class="docutils literal notranslate"><span class="pre">posterize</span></code>, <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">solarize</span></code>, <code class="docutils literal notranslate"><span class="pre">mosaic</span></code>, <code class="docutils literal notranslate"><span class="pre">vignette</span></code>, <code class="docutils literal notranslate"><span class="pre">noise</span></code>, <code class="docutils literal notranslate"><span class="pre">grain</span></code>, <code class="docutils literal notranslate"><span class="pre">duotone</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Photo and art looks</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">faded</span></code>, <code class="docutils literal notranslate"><span class="pre">warm</span></code>, <code class="docutils literal notranslate"><span class="pre">cool</span></code>, <code class="docutils literal notranslate"><span class="pre">noir</span></code>, <code class="docutils literal notranslate"><span class="pre">chromatic_aberration</span></code>, <code class="docutils literal notranslate"><span class="pre">sketch</span></code>, <code class="docutils literal notranslate"><span class="pre">frosted</span></code>, <code class="docutils literal notranslate"><span class="pre">neon</span></code>, <code class="docutils literal notranslate"><span class="pre">watercolor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">faded</span></code>, <code class="docutils literal notranslate"><span class="pre">warm</span></code>, <code class="docutils literal notranslate"><span class="pre">cool</span></code>, <code class="docutils literal notranslate"><span class="pre">noir</span></code>, <code class="docutils literal notranslate"><span class="pre">chromatic_aberration</span></code>, <code class="docutils literal notranslate"><span class="pre">sketch</span></code>, <code class="docutils literal notranslate"><span class="pre">frosted</span></code>, <code class="docutils literal notranslate"><span class="pre">neon</span></code>, <code class="docutils literal notranslate"><span class="pre">watercolor</span></code>, <code class="docutils literal notranslate"><span class="pre">vintage</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Distortions</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">wave</span></code>, <code class="docutils literal notranslate"><span class="pre">ripple</span></code>, <code class="docutils literal notranslate"><span class="pre">displace</span></code>, <code class="docutils literal notranslate"><span class="pre">dilate</span></code>, <code class="docutils literal notranslate"><span class="pre">erode</span></code>, <code class="docutils literal notranslate"><span class="pre">blur</span></code></p></td>
@@ -589,7 +590,7 @@ values: <code class="docutils literal notranslate"><span class="pre">grayscale</
 is a visible amount instead (<code class="docutils literal notranslate"><span class="pre">saturate(2)</span></code>, <code class="docutils literal notranslate"><span class="pre">brightness(1.5)</span></code>, <code class="docutils literal notranslate"><span class="pre">hue_rotate(90)</span></code>, …).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">photo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">look</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">sepia</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">hue_rotate</span><span class="p">(</span><span class="s2">"0.25turn"</span><span class="p">),</span>
-                              <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">contrast</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">vignette</span><span class="p">(</span><span class="mf">0.8</span><span class="p">)]):</span>
+                              <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">vintage</span><span class="p">()]):</span>
     <span class="n">photo</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">sunset</span><span class="p">(),</span> <span class="nb">filter</span><span class="o">=</span><span class="n">look</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -601,7 +602,7 @@ is a visible amount instead (<code class="docutils literal notranslate"><span cl
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">mosaic</span></code> samples one point per cell (SVG has no averaging primitive), so details between samples can
 drop out; cells start at the element’s top left corner.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">point_light</span></code>, <code class="docutils literal notranslate"><span class="pre">spot_light</span></code> and <code class="docutils literal notranslate"><span class="pre">vignette</span></code> place their light and shading in fractions of the element’s
+<li><p><code class="docutils literal notranslate"><span class="pre">point_light</span></code>, <code class="docutils literal notranslate"><span class="pre">spot_light</span></code>, <code class="docutils literal notranslate"><span class="pre">vignette</span></code> and <code class="docutils literal notranslate"><span class="pre">vintage</span></code> place their light and shading in fractions of the element’s
 box, so they fit any element; the noise-based filters (<code class="docutils literal notranslate"><span class="pre">noise</span></code>, <code class="docutils literal notranslate"><span class="pre">grain</span></code>, <code class="docutils literal notranslate"><span class="pre">wave</span></code>, <code class="docutils literal notranslate"><span class="pre">ripple</span></code>, <code class="docutils literal notranslate"><span class="pre">displace</span></code>,
 <code class="docutils literal notranslate"><span class="pre">frosted</span></code>, <code class="docutils literal notranslate"><span class="pre">watercolor</span></code>) take a <code class="docutils literal notranslate"><span class="pre">seed=</span></code> for a different but repeatable pattern.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sharpen</span></code> and <code class="docutils literal notranslate"><span class="pre">sketch</span></code> use a pixel kernel, which browsers run on screen pixels, so their strength shifts a
@@ -681,12 +682,13 @@ little with zoom.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../_static/documentation_options.js?v=75f08298"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

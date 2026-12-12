@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="600" height="180" viewBox="0 0 600 180" version="1.1">
+  <style id="s274704_svgwriter-theme" type="text/css">.s274704_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s274704_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s274704_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s274704_role-chart-label { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s274704_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s274704_role-chart-rule { fill:none;stroke:#575e66;stroke-width:1px;stroke-dasharray:4 3 }</style>
+  <g transform="translate(10 10)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;columns&quot;:3,&quot;gap&quot;:10}" svgwriter:hash="549309eccffa2ce5">
+    <g svgwriter:component="charts.plot" svgwriter:params="{&quot;layers&quot;:[{&quot;$child&quot;:[2,0]},{&quot;$child&quot;:[2,1]}],&quot;width&quot;:180,&quot;height&quot;:150,&quot;right&quot;:null,&quot;x_label&quot;:&quot;North&quot;,&quot;y_label&quot;:null,&quot;right_label&quot;:null,&quot;x_range&quot;:{&quot;$tuple&quot;:[0.0,15.0]},&quot;y_range&quot;:{&quot;$tuple&quot;:[0.0,20.0]},&quot;right_range&quot;:null,&quot;log_x&quot;:false,&quot;log_y&quot;:false,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;right_format&quot;:null,&quot;ticks&quot;:null}" svgwriter:hash="33f0c3a0715808e6">
+      <g transform="translate(18 114)">
+        <line x1="0" y1="0" x2="0" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="50.6667" y1="0" x2="50.6667" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="101.3333" y1="0" x2="101.3333" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="152" y1="0" x2="152" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="0" x2="152" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s274704_role-chart-axis"/>
+        <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">0</text>
+        <text x="50.6667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">5</text>
+        <text x="101.3333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">10</text>
+        <text x="152" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">15</text>
+        <text x="76" y="33.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-label">North</text>
+      </g>
+      <g transform="translate(18 7.7)">
+        <line x1="0" y1="106.3" x2="152" y2="106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="79.725" x2="152" y2="79.725" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="53.15" x2="152" y2="53.15" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="26.575" x2="152" y2="26.575" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="0" x2="152" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <text x="-6" y="110.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">0</text>
+        <text x="-6" y="83.575" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">5</text>
+        <text x="-6" y="57" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">10</text>
+        <text x="-6" y="30.425" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">15</text>
+        <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">20</text>
+      </g>
+      <g>
+        <g svgwriter:component="charts.scatter" svgwriter:params="{&quot;x&quot;:{&quot;$array&quot;:[7.0409191213851825,2.4443349686858182,5.418098846725779,4.43223039387207,4.547350707889554,4.7844028369102345,2.980013870852749,4.768067622355811,4.134786923725058,8.322999516644883,5.225786613227922,4.647369205658404,4.718712581848649,4.33195365389105,3.9448494487948786,4.609199022765345,5.4819453885067855,4.761446393426633,5.957758702959764,4.80019787093342,5.024259565076664,6.545820851212812,5.545105522687645,4.494771264385982,4.817161025402265,5.540525131754802,6.935088034098853,4.730379672658087,4.756441320920896,6.0023136012756915],&quot;dtype&quot;:&quot;float64&quot;},&quot;y&quot;:{&quot;$array&quot;:[4.113540056839413,4.7082797675601356,5.882538967456484,5.580350016190899,5.091516703282352,5.67010435482848,2.1718376931562373,6.02130681750008,4.040355240191858,3.3313801573440305,5.276445759521,5.70054488534939,4.5552325443172155,3.923594159899192,5.026124833534034,4.947252691757121,6.405598166018093,5.747407987479351,5.19381564626462,6.111633205223992,4.794476950094207,4.074100426351632,5.584058311025248,5.58253841865569,4.7851710888731445,4.217191422036034,5.229153905213263,2.5061057215420095,5.690124770162812,5.491368260744991],&quot;dtype&quot;:&quot;float64&quot;},&quot;size&quot;:null,&quot;color&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;colormap&quot;:&quot;viridis&quot;,&quot;log_x&quot;:false,&quot;log_y&quot;:false,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;ticks&quot;:5,&quot;name&quot;:null}" svgwriter:hash="91a449bea5bde6f0">
+          <g>
+            <g fill="#0f766e" stroke="none" class="s274704_role-chart-series-1">
+              <circle cx="89.348" cy="92.1365" r="3" opacity="0.75"/>
+              <circle cx="42.7693" cy="88.9755" r="3" opacity="0.75"/>
+              <circle cx="72.9034" cy="82.7343" r="3" opacity="0.75"/>
+              <circle cx="62.9133" cy="84.3404" r="3" opacity="0.75"/>
+              <circle cx="64.0798" cy="86.9386" r="3" opacity="0.75"/>
+              <circle cx="66.4819" cy="83.8634" r="3" opacity="0.75"/>
+              <circle cx="48.1975" cy="102.4567" r="3" opacity="0.75"/>
+              <circle cx="66.3164" cy="81.9968" r="3" opacity="0.75"/>
+              <circle cx="59.8992" cy="92.5255" r="3" opacity="0.75"/>
+              <circle cx="102.3397" cy="96.2937" r="3" opacity="0.75"/>
+              <circle cx="70.9546" cy="85.9557" r="3" opacity="0.75"/>
+              <circle cx="65.0933" cy="83.7016" r="3" opacity="0.75"/>
+              <circle cx="65.8163" cy="89.7889" r="3" opacity="0.75"/>
+              <circle cx="61.8971" cy="93.1461" r="3" opacity="0.75"/>
+              <circle cx="57.9745" cy="87.2861" r="3" opacity="0.75"/>
+              <circle cx="64.7066" cy="87.7054" r="3" opacity="0.75"/>
+              <circle cx="73.5504" cy="79.9542" r="3" opacity="0.75"/>
+              <circle cx="66.2493" cy="83.4525" r="3" opacity="0.75"/>
+              <circle cx="78.372" cy="86.3949" r="3" opacity="0.75"/>
+              <circle cx="66.642" cy="81.5167" r="3" opacity="0.75"/>
+              <circle cx="68.9125" cy="88.5174" r="3" opacity="0.75"/>
+              <circle cx="84.331" cy="92.3462" r="3" opacity="0.75"/>
+              <circle cx="74.1904" cy="84.3207" r="3" opacity="0.75"/>
+              <circle cx="63.547" cy="84.3288" r="3" opacity="0.75"/>
+              <circle cx="66.8139" cy="88.5668" r="3" opacity="0.75"/>
+              <circle cx="74.144" cy="91.5856" r="3" opacity="0.75"/>
+              <circle cx="88.2756" cy="86.207" r="3" opacity="0.75"/>
+              <circle cx="65.9345" cy="100.68" r="3" opacity="0.75"/>
+              <circle cx="66.1986" cy="83.757" r="3" opacity="0.75"/>
+              <circle cx="78.8234" cy="84.8134" r="3" opacity="0.75"/>
+            </g>
+          </g>
+        </g>
+        <g svgwriter:component="charts.rule" svgwriter:params="{&quot;x&quot;:null,&quot;y&quot;:5,&quot;label&quot;:null}" svgwriter:hash="c105f628ea1b7744">
+          <line x1="18" y1="87.425" x2="170" y2="87.425" fill="none" stroke="#575e66" stroke-width="1px" stroke-dasharray="4 3" class="s274704_role-chart-rule"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(190)" svgwriter:component="charts.plot" svgwriter:params="{&quot;layers&quot;:[{&quot;$child&quot;:[2,0]},{&quot;$child&quot;:[2,1]}],&quot;width&quot;:180,&quot;height&quot;:150,&quot;right&quot;:null,&quot;x_label&quot;:&quot;South&quot;,&quot;y_label&quot;:null,&quot;right_label&quot;:null,&quot;x_range&quot;:{&quot;$tuple&quot;:[0.0,15.0]},&quot;y_range&quot;:{&quot;$tuple&quot;:[0.0,20.0]},&quot;right_range&quot;:null,&quot;log_x&quot;:false,&quot;log_y&quot;:false,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;right_format&quot;:null,&quot;ticks&quot;:null}" svgwriter:hash="97c7d8d54e39a029">
+      <g transform="translate(18 114)">
+        <line x1="0" y1="0" x2="0" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="50.6667" y1="0" x2="50.6667" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="101.3333" y1="0" x2="101.3333" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="152" y1="0" x2="152" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="0" x2="152" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s274704_role-chart-axis"/>
+        <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">0</text>
+        <text x="50.6667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">5</text>
+        <text x="101.3333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">10</text>
+        <text x="152" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">15</text>
+        <text x="76" y="33.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-label">South</text>
+      </g>
+      <g transform="translate(18 7.7)">
+        <line x1="0" y1="106.3" x2="152" y2="106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="79.725" x2="152" y2="79.725" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="53.15" x2="152" y2="53.15" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="26.575" x2="152" y2="26.575" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="0" x2="152" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <text x="-6" y="110.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">0</text>
+        <text x="-6" y="83.575" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">5</text>
+        <text x="-6" y="57" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">10</text>
+        <text x="-6" y="30.425" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">15</text>
+        <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">20</text>
+      </g>
+      <g>
+        <g svgwriter:component="charts.scatter" svgwriter:params="{&quot;x&quot;:{&quot;$array&quot;:[3.083428568328535,8.184060529514515,5.107701009376279,10.271663134274451,1.8974981796697161,5.256516386016234,10.128739963226202,11.469203145296472,1.525983859621376,6.50588046574609,8.98406027762773,6.172351586150388,12.771920693969431,4.426319955146658,9.063595838860778,4.854783444366467,12.217888829404655,7.935046312833325,6.883248307998152,2.845445150802151,13.045476635200043,10.258335778092164,10.260691512528085,11.413643776753343,9.047679734369089,6.082260168270737,5.599276318909695,5.599400061916985,12.110217024001134,3.6188563964137614],&quot;dtype&quot;:&quot;float64&quot;},&quot;y&quot;:{&quot;$array&quot;:[6.210891464687633,7.036268242141413,8.673857076047282,9.726048165523427,4.252708972713372,2.809959646182434,7.986757302134097,11.640691475858244,10.271174177889574,8.64695235109988,7.048533067947934,8.879701087400674,7.2699947427734735,10.451619741477785,5.616657983339355,8.402719841259017,7.667659591665218,9.630078168590458,8.67391557094813,15.650103908923718,12.495964274406449,12.490211496555531,1.8814884872160729,6.9790501258928686,6.174168152261211,9.598164799667117,1.1629205328340193,11.523496037027563,11.200949932685942,4.093787425262616],&quot;dtype&quot;:&quot;float64&quot;},&quot;size&quot;:null,&quot;color&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;colormap&quot;:&quot;viridis&quot;,&quot;log_x&quot;:false,&quot;log_y&quot;:false,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;ticks&quot;:5,&quot;name&quot;:null}" svgwriter:hash="c592cd0da86f0dda">
+          <g>
+            <g fill="#0f766e" stroke="none" class="s274704_role-chart-series-1">
+              <circle cx="49.2454" cy="80.9891" r="3" opacity="0.75"/>
+              <circle cx="100.9318" cy="76.6022" r="3" opacity="0.75"/>
+              <circle cx="69.758" cy="67.8984" r="3" opacity="0.75"/>
+              <circle cx="122.0862" cy="62.3061" r="3" opacity="0.75"/>
+              <circle cx="37.228" cy="91.3969" r="3" opacity="0.75"/>
+              <circle cx="71.266" cy="99.0651" r="3" opacity="0.75"/>
+              <circle cx="120.6379" cy="71.5504" r="3" opacity="0.75"/>
+              <circle cx="134.2213" cy="52.1297" r="3" opacity="0.75"/>
+              <circle cx="33.4633" cy="59.4087" r="3" opacity="0.75"/>
+              <circle cx="83.9263" cy="68.0414" r="3" opacity="0.75"/>
+              <circle cx="109.0385" cy="76.537" r="3" opacity="0.75"/>
+              <circle cx="80.5465" cy="66.8044" r="3" opacity="0.75"/>
+              <circle cx="147.4221" cy="75.36" r="3" opacity="0.75"/>
+              <circle cx="62.8534" cy="58.4496" r="3" opacity="0.75"/>
+              <circle cx="109.8444" cy="84.1475" r="3" opacity="0.75"/>
+              <circle cx="67.1951" cy="69.3395" r="3" opacity="0.75"/>
+              <circle cx="141.8079" cy="73.2464" r="3" opacity="0.75"/>
+              <circle cx="98.4085" cy="62.8161" r="3" opacity="0.75"/>
+              <circle cx="87.7502" cy="67.8981" r="3" opacity="0.75"/>
+              <circle cx="46.8338" cy="30.8197" r="3" opacity="0.75"/>
+              <circle cx="150.1942" cy="47.5839" r="3" opacity="0.75"/>
+              <circle cx="121.9511" cy="47.6145" r="3" opacity="0.75"/>
+              <circle cx="121.975" cy="103.9999" r="3" opacity="0.75"/>
+              <circle cx="133.6583" cy="76.9063" r="3" opacity="0.75"/>
+              <circle cx="109.6832" cy="81.1843" r="3" opacity="0.75"/>
+              <circle cx="79.6336" cy="62.9858" r="3" opacity="0.75"/>
+              <circle cx="74.7393" cy="107.8191" r="3" opacity="0.75"/>
+              <circle cx="74.7406" cy="52.7526" r="3" opacity="0.75"/>
+              <circle cx="140.7169" cy="54.467" r="3" opacity="0.75"/>
+              <circle cx="54.6711" cy="92.2415" r="3" opacity="0.75"/>
+            </g>
+          </g>
+        </g>
+        <g svgwriter:component="charts.rule" svgwriter:params="{&quot;x&quot;:null,&quot;y&quot;:5,&quot;label&quot;:null}" svgwriter:hash="c105f628ea1b7744">
+          <line x1="18" y1="87.425" x2="170" y2="87.425" fill="none" stroke="#575e66" stroke-width="1px" stroke-dasharray="4 3" class="s274704_role-chart-rule"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(380)" svgwriter:component="charts.plot" svgwriter:params="{&quot;layers&quot;:[{&quot;$child&quot;:[2,0]},{&quot;$child&quot;:[2,1]}],&quot;width&quot;:180,&quot;height&quot;:150,&quot;right&quot;:null,&quot;x_label&quot;:&quot;East&quot;,&quot;y_label&quot;:null,&quot;right_label&quot;:null,&quot;x_range&quot;:{&quot;$tuple&quot;:[0.0,15.0]},&quot;y_range&quot;:{&quot;$tuple&quot;:[0.0,20.0]},&quot;right_range&quot;:null,&quot;log_x&quot;:false,&quot;log_y&quot;:false,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;right_format&quot;:null,&quot;ticks&quot;:null}" svgwriter:hash="cabfb1a8598c15da">
+      <g transform="translate(18 114)">
+        <line x1="0" y1="0" x2="0" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="50.6667" y1="0" x2="50.6667" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="101.3333" y1="0" x2="101.3333" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="152" y1="0" x2="152" y2="-106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="0" x2="152" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s274704_role-chart-axis"/>
+        <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">0</text>
+        <text x="50.6667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">5</text>
+        <text x="101.3333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">10</text>
+        <text x="152" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">15</text>
+        <text x="76" y="33.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-label">East</text>
+      </g>
+      <g transform="translate(18 7.7)">
+        <line x1="0" y1="106.3" x2="152" y2="106.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="79.725" x2="152" y2="79.725" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="53.15" x2="152" y2="53.15" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="26.575" x2="152" y2="26.575" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <line x1="0" y1="0" x2="152" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s274704_role-chart-grid"/>
+        <text x="-6" y="110.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">0</text>
+        <text x="-6" y="83.575" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">5</text>
+        <text x="-6" y="57" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">10</text>
+        <text x="-6" y="30.425" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">15</text>
+        <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s274704_role-chart-tick">20</text>
+      </g>
+      <g>
+        <g svgwriter:component="charts.scatter" svgwriter:params="{&quot;x&quot;:{&quot;$array&quot;:[2.510725735689294,2.5994139946094093,3.0216479501415723,3.3204855323447355,4.0239430276786665,2.9012772850561643,3.38375127945181,3.0777089050297173,3.8799631419541267,3.3710789306057842,3.68427522543724,2.4611624051082686,2.9038796442370245,2.5931137890789797,3.7524737020041536,3.3288199519088866,2.847427787111242,2.7737660564647992,3.242332439103351,2.6492522349102234,2.5347055618939223,3.240637246135766,4.2315660160526125,2.8769332229675935,2.7220671096032225,2.4144215829872286,2.3324945212203088,3.2624916172821132,3.425401516389276,3.004587360441245],&quot;dtype&quot;:&quot;float64&quot;},&quot;y&quot;:{&quot;$array&quot;:[3.1662879943381044,3.057958288753552,3.0693274230236103,2.2369204737085764,2.7709408634753894,3.0557396537949737,2.6084166097181574,2.761785128070091,2.5904399098361326,2.8332516629007793,3.426554137162568,2.796709824672201,2.923064659901448,3.406859179719059,3.3223851070784582,3.8476037794798166,1.954757460935706,3.428429472261553,2.758857956613459,3.0673459094089406,3.418859692449532,3.5416265778456726,3.519675345154418,3.077553345539126,3.804831341509157,2.8585128863919316,2.9295090434646065,3.399675594447043,2.7243137960097683,4.080453129350623],&quot;dtype&quot;:&quot;float64&quot;},&quot;size&quot;:null,&quot;color&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;colormap&quot;:&quot;viridis&quot;,&quot;log_x&quot;:false,&quot;log_y&quot;:false,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;ticks&quot;:5,&quot;name&quot;:null}" svgwriter:hash="b06fb65fd17724e7">
+          <g>
+            <g fill="#0f766e" stroke="none" class="s274704_role-chart-series-1">
+              <circle cx="43.442" cy="97.1712" r="3" opacity="0.75"/>
+              <circle cx="44.3407" cy="97.747" r="3" opacity="0.75"/>
+              <circle cx="48.6194" cy="97.6865" r="3" opacity="0.75"/>
+              <circle cx="51.6476" cy="102.1108" r="3" opacity="0.75"/>
+              <circle cx="58.776" cy="99.2724" r="3" opacity="0.75"/>
+              <circle cx="47.3996" cy="97.7587" r="3" opacity="0.75"/>
+              <circle cx="52.2887" cy="100.1363" r="3" opacity="0.75"/>
+              <circle cx="49.1875" cy="99.3211" r="3" opacity="0.75"/>
+              <circle cx="57.317" cy="100.2318" r="3" opacity="0.75"/>
+              <circle cx="52.1603" cy="98.9413" r="3" opacity="0.75"/>
+              <circle cx="55.334" cy="95.7879" r="3" opacity="0.75"/>
+              <circle cx="42.9398" cy="99.1355" r="3" opacity="0.75"/>
+              <circle cx="47.426" cy="98.4639" r="3" opacity="0.75"/>
+              <circle cx="44.2769" cy="95.8925" r="3" opacity="0.75"/>
+              <circle cx="56.0251" cy="96.3415" r="3" opacity="0.75"/>
+              <circle cx="51.732" cy="93.55" r="3" opacity="0.75"/>
+              <circle cx="46.8539" cy="103.6105" r="3" opacity="0.75"/>
+              <circle cx="46.1075" cy="95.7779" r="3" opacity="0.75"/>
+              <circle cx="50.8556" cy="99.3367" r="3" opacity="0.75"/>
+              <circle cx="44.8458" cy="97.6971" r="3" opacity="0.75"/>
+              <circle cx="43.685" cy="95.8288" r="3" opacity="0.75"/>
+              <circle cx="50.8385" cy="95.1763" r="3" opacity="0.75"/>
+              <circle cx="60.8799" cy="95.2929" r="3" opacity="0.75"/>
+              <circle cx="47.1529" cy="97.6428" r="3" opacity="0.75"/>
+              <circle cx="45.5836" cy="93.7773" r="3" opacity="0.75"/>
+              <circle cx="42.4661" cy="98.807" r="3" opacity="0.75"/>
+              <circle cx="41.6359" cy="98.4297" r="3" opacity="0.75"/>
+              <circle cx="51.0599" cy="95.9307" r="3" opacity="0.75"/>
+              <circle cx="52.7107" cy="99.5203" r="3" opacity="0.75"/>
+              <circle cx="48.4465" cy="92.3124" r="3" opacity="0.75"/>
+            </g>
+          </g>
+        </g>
+        <g svgwriter:component="charts.rule" svgwriter:params="{&quot;x&quot;:null,&quot;y&quot;:5,&quot;label&quot;:null}" svgwriter:hash="c105f628ea1b7744">
+          <line x1="18" y1="87.425" x2="170" y2="87.425" fill="none" stroke="#575e66" stroke-width="1px" stroke-dasharray="4 3" class="s274704_role-chart-rule"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

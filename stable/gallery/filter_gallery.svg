@@ -307,17 +307,23 @@
       <feColorMatrix id="feColorMatrix11" in="feGaussianBlur12-out" type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1" result="feColorMatrix11-out"/>
       <feComposite in="SourceGraphic" in2="feColorMatrix11-out" operator="arithmetic" k1="0.6" k2="0.4"/>
     </filter>
-    <filter id="filter43" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <filter id="filter43" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+      <feColorMatrix id="feColorMatrix12" type="matrix" values="0.4745 0.4441 0.1091 0 0.056 0.2015 0.6437 0.097 0 0.056 0.1571 0.3084 0.3232 0 0.056 0 0 0 1 0" result="feColorMatrix12-out"/>
+      <feGaussianBlur id="feGaussianBlur13" in="SourceAlpha" stdDeviation="0.2" result="feGaussianBlur13-out"/>
+      <feColorMatrix id="feColorMatrix13" in="feGaussianBlur13-out" type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1" result="feColorMatrix13-out"/>
+      <feComposite in="feColorMatrix12-out" in2="feColorMatrix13-out" operator="arithmetic" k1="0.35" k2="0.65"/>
+    </filter>
+    <filter id="filter44" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="1.075 0 0 0 0.015 0 1.015 0 0 0.005 0 0 0.9 0 0 0 0 0 1 0"/>
     </filter>
-    <filter id="filter44" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <filter id="filter45" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence6" baseFrequency="0.04" numOctaves="4" seed="0" type="fractalNoise" result="feTurbulence6-out"/>
       <feDisplacementMap id="feDisplacementMap2" in="SourceGraphic" in2="feTurbulence6-out" scale="8" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
-      <feGaussianBlur id="feGaussianBlur13" in="feDisplacementMap2-out" stdDeviation="0.8" result="feGaussianBlur13-out"/>
-      <feComposite id="feComposite18" in="feGaussianBlur13-out" in2="feGaussianBlur13-out" operator="arithmetic" k1="0.6" k2="0.7" result="feComposite18-out"/>
+      <feGaussianBlur id="feGaussianBlur14" in="feDisplacementMap2-out" stdDeviation="0.8" result="feGaussianBlur14-out"/>
+      <feComposite id="feComposite18" in="feGaussianBlur14-out" in2="feGaussianBlur14-out" operator="arithmetic" k1="0.6" k2="0.7" result="feComposite18-out"/>
       <feColorMatrix in="feComposite18-out" type="saturate" values="1.3"/>
     </filter>
-    <filter id="filter45" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <filter id="filter46" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence7" baseFrequency="0 0.025" numOctaves="1" seed="0" type="fractalNoise" result="feTurbulence7-out"/>
       <feDisplacementMap in="SourceGraphic" in2="feTurbulence7-out" scale="24" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
@@ -674,7 +680,7 @@
     <rect x="420" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
     <text x="422" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
   </g>
-  <text x="468" y="738" fill="#475569" font-size="12" text-anchor="middle">warm</text>
+  <text x="468" y="738" fill="#475569" font-size="12" text-anchor="middle">vintage</text>
   <g filter="url(#filter44)">
     <rect x="540" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
     <circle cx="624" cy="650" r="16" fill="#fde68a"/>
@@ -682,7 +688,7 @@
     <rect x="552" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
     <text x="554" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
   </g>
-  <text x="600" y="738" fill="#475569" font-size="12" text-anchor="middle">watercolor</text>
+  <text x="600" y="738" fill="#475569" font-size="12" text-anchor="middle">warm</text>
   <g filter="url(#filter45)">
     <rect x="672" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
     <circle cx="756" cy="650" r="16" fill="#fde68a"/>
@@ -690,5 +696,13 @@
     <rect x="684" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
     <text x="686" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
   </g>
-  <text x="732" y="738" fill="#475569" font-size="12" text-anchor="middle">wave</text>
+  <text x="732" y="738" fill="#475569" font-size="12" text-anchor="middle">watercolor</text>
+  <g filter="url(#filter46)">
+    <rect x="804" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
+    <circle cx="888" cy="650" r="16" fill="#fde68a"/>
+    <path d="M804 690 Q834 664 864 686 T924 680 V724 H804 Z" fill="#166534"/>
+    <rect x="816" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+    <text x="818" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
+  </g>
+  <text x="864" y="738" fill="#475569" font-size="12" text-anchor="middle">wave</text>
 </svg>

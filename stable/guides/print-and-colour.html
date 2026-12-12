@@ -7,10 +7,11 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Print and colour - svgwriter 2.31.0</title>
+        <title>Print and colour - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -170,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -498,6 +499,24 @@ unedited goes into the PDF as the original file: its ink values reach the press 
 own profile attached when it came from another press. An unedited JPEG with its own RGB profile
 (Adobe RGB, Display P3) is converted from that profile directly, so none of its colours are
 squeezed through sRGB on the way. Editing the pixels turns the image into ordinary pixels again.</p>
+<section id="pdf-x">
+<span id="pdfx"></span><h3>PDF/X<a class="headerlink" href="#pdf-x" title="Link to this heading">¶</a></h3>
+<p>Most print shops ask for PDF/X-4, the print standard that keeps transparency live. Add
+<code class="docutils literal notranslate"><span class="pre">standard=&quot;pdf/x-4&quot;</span></code> to a CMYK export and the file carries everything a preflight check looks for:
+the press profile as its output intent, the standard’s version keys and matching XMP metadata, a
+title, a trim and bleed box on every page and a file identifier.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="s2">"pdf/x-4"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Business card"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-print-and-colour-4-0.svg" />
+</figure>
+<p>The page is the finished size: the trim and bleed boxes are both the document’s page, with no bleed
+beyond it, so a design printed to the edge of the paper needs its bleed agreed with the shop. PDF/X requires a title, so a file saved without one is titled
+<code class="docutils literal notranslate"><span class="pre">&quot;Untitled&quot;</span></code>. The dates come from <code class="docutils literal notranslate"><span class="pre">SOURCE_DATE_EPOCH</span></code> when it is set (else 1 January 1980), so two
+builds of the same drawing are byte for byte the same. <code class="docutils literal notranslate"><span class="pre">standard=</span></code> without a CMYK <code class="docutils literal notranslate"><span class="pre">icc=</span></code> raises a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, since the standard is defined by the press it is printed on.</p>
+</section>
 <section id="ink-colours-in-exports">
 <h3>Ink colours in exports<a class="headerlink" href="#ink-colours-in-exports" title="Link to this heading">¶</a></h3>
 <p>Colours you choose as ink (<code class="docutils literal notranslate"><span class="pre">space=&quot;cmyk&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">profile=</span></code>) reach the press unchanged. Pure ink stays on its
@@ -510,7 +529,7 @@ plates: <code class="docutils literal notranslate"><span class="pre">svg.Color([
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-print-and-colour-4-0.svg"><img alt="What the code above draws" src="../_images/guides-print-and-colour-4-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-print-and-colour-5-0.svg"><img alt="What the code above draws" src="../_images/guides-print-and-colour-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -525,10 +544,10 @@ plates: <code class="docutils literal notranslate"><span class="pre">svg.Color([
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> colours and colours in that press profile are written as ink directly; other profiles are converted to the press keeping black on its plate; spot inks get a <code class="docutils literal notranslate"><span class="pre">DeviceN</span></code> (or <code class="docutils literal notranslate"><span class="pre">Separation</span></code>) space with their profile as the alternate; CMYK images keep their ink</p></td>
 </tr>
 <tr class="row-odd"><td><p>PDF without <code class="docutils literal notranslate"><span class="pre">icc=</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> as <code class="docutils literal notranslate"><span class="pre">DeviceCMYK</span></code>, profile colours in an <code class="docutils literal notranslate"><span class="pre">ICCBased</span></code> space holding their profile, spot inks as <code class="docutils literal notranslate"><span class="pre">DeviceN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> as <code class="docutils literal notranslate"><span class="pre">DeviceCMYK</span></code>, profile colours in an <code class="docutils literal notranslate"><span class="pre">ICCBased</span></code> space holding their profile, spot inks as <code class="docutils literal notranslate"><span class="pre">DeviceN</span></code>; CMYK images keep their ink the same way (<code class="docutils literal notranslate"><span class="pre">DeviceCMYK</span></code>, or <code class="docutils literal notranslate"><span class="pre">ICCBased</span></code> in their profile)</p></td>
 </tr>
 <tr class="row-even"><td><p>TIFF with a CMYK <code class="docutils literal notranslate"><span class="pre">icc=</span></code></p></td>
-<td><p>wherever an ink colour alone covers a pixel, the pixel holds that ink; edges and blends are separated</p></td>
+<td><p>wherever an ink colour alone covers a pixel, the pixel holds that ink; a CMYK image placed one image pixel to one page pixel keeps its exact ink wherever nothing covers or fades it; edges, blends and scaled or rotated images are separated</p></td>
 </tr>
 <tr class="row-odd"><td><p>EPS</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">setcmykcolor</span></code> for ink colours, including gradients whose stops are all ink</p></td>
@@ -547,9 +566,10 @@ plates: <code class="docutils literal notranslate"><span class="pre">svg.Color([
 </div>
 <p>Gradients blend ink when all their stops are in one ink space; a gradient that mixes ink with other
 colours, and anything under a filter or mask (which is composited as pixels), uses the sRGB preview.</p>
-<p>A few things stay sRGB in a CMYK PDF and are tagged with the sRGB profile for the RIP to convert:
-gradients with <code class="docutils literal notranslate"><span class="pre">spreadMethod=&quot;reflect&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;repeat&quot;</span></code>, which are written as small programs. Soft
-masks are left as they are, since they hold coverage, not ink.</p>
+<p>Gradients with <code class="docutils literal notranslate"><span class="pre">spreadMethod=&quot;reflect&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;repeat&quot;</span></code> are separated like any other: each period
+becomes ordinary stops over the area the gradient paints, so their ink is exact and repeating edges
+stay sharp. Soft masks hold coverage, not ink, so they are written in gray of the same brightness and
+the file holds no RGB at all.</p>
 </section>
 </section>
 </section>
@@ -614,6 +634,7 @@ masks are left as they are, since they hold coverage, not ink.</p>
 <li><a class="reference internal" href="#colour-profiles">Colour profiles</a></li>
 <li><a class="reference internal" href="#channel-names">Channel names</a></li>
 <li><a class="reference internal" href="#printing">Printing</a><ul>
+<li><a class="reference internal" href="#pdf-x">PDF/X</a></li>
 <li><a class="reference internal" href="#ink-colours-in-exports">Ink colours in exports</a></li>
 </ul>
 </li>
@@ -628,12 +649,13 @@ masks are left as they are, since they hold coverage, not ink.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../_static/documentation_options.js?v=75f08298"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

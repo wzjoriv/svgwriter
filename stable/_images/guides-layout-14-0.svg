@@ -1,3 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" version="1.1">
-  <circle cx="20" cy="20" r="18" fill="tomato"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="204" height="63.5234" viewBox="0 0 204 63.5234" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:16,&quot;gap&quot;:16}" svgwriter:hash="2a5e147fa4f30d20">
+    <g transform="translate(16.5 16.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[6,12]},&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#a1a1aa&quot;,&quot;stroke_width&quot;:{&quot;$tuple&quot;:[1,1,0,1]},&quot;radius&quot;:{&quot;$tuple&quot;:[8,8,0,0]}}" svgwriter:hash="98237dd76a3f899a">
+      <path d="M8 0H70A8 8 0 0 1 78 8V26.5234H0V8A8 8 0 0 1 8 0Z" fill="white" stroke="none"/>
+      <path d="M8 -0.5H70A8.5 8.5 0 0 1 78.5 8V26.5234H-0.5V8A8.5 8.5 0 0 1 8 -0.5ZM8 0.5A7.5 7.5 0 0 0 0.5 8V26.5234H77.5V8A7.5 7.5 0 0 0 70 0.5Z" fill="#a1a1aa" stroke="none"/>
+      <text font-size="13" transform="translate(12 17.7686)">Overview</text>
+    </g>
+    <g transform="translate(111 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[2]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;#f4f4f5&quot;,&quot;stroke&quot;:&quot;#2563eb&quot;,&quot;stroke_width&quot;:{&quot;$tuple&quot;:[0,0,2,0]}}" svgwriter:hash="10774a1fb07ff1d6">
+      <rect x="0" y="0" width="77" height="30.5234" fill="#f4f4f5" stroke="none"/>
+      <path d="M0 0H77V31.5234H0V0ZM0 0V29.5234H77V0Z" fill="#2563eb" stroke="none"/>
+      <text font-size="13" transform="translate(8 19.7686)">Underlined</text>
+    </g>
+  </g>
 </svg>

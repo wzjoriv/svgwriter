@@ -7,10 +7,11 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Attribute values and styles - svgwriter 2.31.0</title>
+        <title>Attribute values and styles - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -170,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -1262,7 +1263,7 @@ length; a <cite>Quantity</cite> (an area, a length per angle, …) fits no attri
 <p id="module-svgwriter.model.attributes.cascade">CSS style sheets and computed values: parsing, selector matching and inheritance.</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.model.attributes.cascade.INHERITED">
-<span class="sig-name descname"><span class="pre">INHERITED</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Final</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'clip-rule',</span> <span class="pre">'color',</span> <span class="pre">'color-interpolation',</span> <span class="pre">'color-interpolation-filters',</span> <span class="pre">'color-profile',</span> <span class="pre">'color-rendering',</span> <span class="pre">'cursor',</span> <span class="pre">'direction',</span> <span class="pre">'fill',</span> <span class="pre">'fill-opacity',</span> <span class="pre">'fill-rule',</span> <span class="pre">'font',</span> <span class="pre">'font-family',</span> <span class="pre">'font-optical-sizing',</span> <span class="pre">'font-size',</span> <span class="pre">'font-size-adjust',</span> <span class="pre">'font-stretch',</span> <span class="pre">'font-style',</span> <span class="pre">'font-variant',</span> <span class="pre">'font-variation-settings',</span> <span class="pre">'font-weight',</span> <span class="pre">'glyph-orientation-horizontal',</span> <span class="pre">'glyph-orientation-vertical',</span> <span class="pre">'image-rendering',</span> <span class="pre">'kerning',</span> <span class="pre">'letter-spacing',</span> <span class="pre">'marker',</span> <span class="pre">'marker-end',</span> <span class="pre">'marker-mid',</span> <span class="pre">'marker-start',</span> <span class="pre">'pointer-events',</span> <span class="pre">'shape-rendering',</span> <span class="pre">'stroke',</span> <span class="pre">'stroke-dasharray',</span> <span class="pre">'stroke-dashoffset',</span> <span class="pre">'stroke-linecap',</span> <span class="pre">'stroke-linejoin',</span> <span class="pre">'stroke-miterlimit',</span> <span class="pre">'stroke-opacity',</span> <span class="pre">'stroke-width',</span> <span class="pre">'text-anchor',</span> <span class="pre">'text-rendering',</span> <span class="pre">'visibility',</span> <span class="pre">'word-spacing',</span> <span class="pre">'writing-mode'})</span></span><a class="headerlink" href="#svgwriter.model.attributes.cascade.INHERITED" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">INHERITED</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Final</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'clip-rule',</span> <span class="pre">'color',</span> <span class="pre">'color-interpolation',</span> <span class="pre">'color-interpolation-filters',</span> <span class="pre">'color-profile',</span> <span class="pre">'color-rendering',</span> <span class="pre">'cursor',</span> <span class="pre">'direction',</span> <span class="pre">'fill',</span> <span class="pre">'fill-opacity',</span> <span class="pre">'fill-rule',</span> <span class="pre">'font',</span> <span class="pre">'font-family',</span> <span class="pre">'font-kerning',</span> <span class="pre">'font-optical-sizing',</span> <span class="pre">'font-size',</span> <span class="pre">'font-size-adjust',</span> <span class="pre">'font-stretch',</span> <span class="pre">'font-style',</span> <span class="pre">'font-variant',</span> <span class="pre">'font-variation-settings',</span> <span class="pre">'font-weight',</span> <span class="pre">'glyph-orientation-horizontal',</span> <span class="pre">'glyph-orientation-vertical',</span> <span class="pre">'image-rendering',</span> <span class="pre">'kerning',</span> <span class="pre">'letter-spacing',</span> <span class="pre">'marker',</span> <span class="pre">'marker-end',</span> <span class="pre">'marker-mid',</span> <span class="pre">'marker-start',</span> <span class="pre">'pointer-events',</span> <span class="pre">'shape-rendering',</span> <span class="pre">'stroke',</span> <span class="pre">'stroke-dasharray',</span> <span class="pre">'stroke-dashoffset',</span> <span class="pre">'stroke-linecap',</span> <span class="pre">'stroke-linejoin',</span> <span class="pre">'stroke-miterlimit',</span> <span class="pre">'stroke-opacity',</span> <span class="pre">'stroke-width',</span> <span class="pre">'text-anchor',</span> <span class="pre">'text-rendering',</span> <span class="pre">'visibility',</span> <span class="pre">'word-spacing',</span> <span class="pre">'writing-mode'})</span></span><a class="headerlink" href="#svgwriter.model.attributes.cascade.INHERITED" title="Link to this definition">¶</a></dt>
 <dd><p>Properties that inherit by default (SVG 1.1, appendix N, and CSS Fonts 4 for the variation properties).</p>
 </dd></dl>
 
@@ -1872,12 +1873,13 @@ classes the tree uses, so measuring before output sees the same styles as the ou
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../_static/documentation_options.js?v=75f08298"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="131.7195" viewBox="-2.25 -2.25 106.5 70.1406" version="1.1">
+  <g pointer-events="none" class="svgwriter-debug">
+    <g>
+      <path d="M0 0 H102 V65.6406 H0 Z M12 12 h78 v41.6406 h-78 Z" fill="#4ade80" fill-opacity="0.3" fill-rule="evenodd">
+        <title>VStack padding 12 12 12 12</title>
+      </path>
+      <rect x="12" y="12" width="78" height="41.6406" fill="#60a5fa" fill-opacity="0.3">
+        <title>VStack content 78&#215;41.64</title>
+      </rect>
+      <rect x="12" y="27.6406" width="78" height="6" fill="#f472b6" fill-opacity="0.3">
+        <title>VStack gap 78&#215;6</title>
+      </rect>
+      <rect x="0" y="0" width="102" height="65.6406" fill="none" stroke="#ef4444" stroke-width="0.5"/>
+    </g>
+    <g transform="translate(12 33.6406)">
+      <rect x="0" y="0" width="78" height="20" fill="#60a5fa" fill-opacity="0.3">
+        <title>HStack content 78&#215;20</title>
+      </rect>
+      <rect x="30" y="0" width="8" height="20" fill="#f472b6" fill-opacity="0.3">
+        <title>HStack gap 8&#215;20</title>
+      </rect>
+      <rect x="0" y="0" width="78" height="20" fill="none" stroke="#ef4444" stroke-width="0.5"/>
+    </g>
+  </g>
+</svg>

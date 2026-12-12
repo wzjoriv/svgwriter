@@ -1,0 +1,929 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Charts" href="charts.html"><link rel="prev" title="Layout" href="layout.html">
+        <link rel="prefetch" href="../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Components - svgwriter 2.32.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">svgwriter 2.32.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
+  
+</a><div class="sidebar-versions">
+  <span class="sidebar-versions-label">2.32.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+</div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry and transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fonts.html">Making fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="colors-and-images.html">Colors and images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/output.html">Documents &amp; output</a><input aria-label="Toggle navigation of Documents &amp; output" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="documents.html">Documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rendering.html">Rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="print-and-colour.html">Print and colour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logos.html">Logos and icons</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion</a><input aria-label="Toggle navigation of Motion" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="animation.html">Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/extending.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="extending.html">Extending svgwriter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extensions.html">Write an extension</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API</a><input aria-label="Toggle navigation of API" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/components.html">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/batch.html">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/color.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ops.html">Geometry operations and rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/attributes.html">Attribute values and styles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/units.html">Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/host.html">Other apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/types.html">Types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command line</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+</ul>
+
+</div></div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/components.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/components.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="components">
+<h1>Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h1>
+<p>Subclass any element class, save, open the file again: you get your class back, not a pile of shapes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Badge</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">plate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">))</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">center</span>
+
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Badge</span><span class="p">(</span><span class="s2">"A"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badges.svg"</span><span class="p">)</span>
+
+<span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"badges.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">badge</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>  <span class="c1"># Badge</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-0-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-0-1.svg" />
+</figcaption>
+</figure>
+<p>That is the whole recipe: no registration, no extra methods. Every program draws the file as an ordinary
+<code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with a rect and a text; svgwriter also sees the <code class="docutils literal notranslate"><span class="pre">Badge</span></code>.</p>
+<p>There are two levels:</p>
+<ul class="simple">
+<li><p><strong>every element subclass</strong> (a <code class="docutils literal notranslate"><span class="pre">Group</span></code>, an <code class="docutils literal notranslate"><span class="pre">Image</span></code>, a layout…) saves and reopens as itself, under its
+import path (<code class="docutils literal notranslate"><span class="pre">&quot;mypkg.widgets.Badge&quot;</span></code>), while its module is loaded. It stays unlisted;</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code></strong> also registers it: <code class="docutils literal notranslate"><span class="pre">svg.components.list()</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span></code> and <code class="docutils literal notranslate"><span class="pre">swatches()</span></code> show it, it can
+have a short saved name and a category, and a class draws itself from typed parameters
+(<a class="reference internal" href="#draw-from-typed-parameters">below</a>). Functions that return an element become components the same way.</p></li>
+</ul>
+<section id="a-shape-with-a-property">
+<h2>A shape with a property<a class="headerlink" href="#a-shape-with-a-property" title="Link to this heading">¶</a></h2>
+<p>A subclass may add plain Python properties. A square is a rectangle whose <code class="docutils literal notranslate"><span class="pre">size</span></code> keeps its sides equal:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="o">**</span><span class="n">attributes</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="o">**</span><span class="n">attributes</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span>
+
+    <span class="nd">@size</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="n">value</span>
+
+
+<span class="n">tile</span> <span class="o">=</span> <span class="n">Square</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="n">tile</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">60</span>            <span class="c1"># width and height are both 60</span>
+<span class="n">tile</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">200</span><span class="p">))</span>   <span class="c1"># a slider that edits the square through its property</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-1-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">element.explore()</span></code> gives controls for the attributes the element holds and edits the element as they move;
+a keyword naming a property, as <code class="docutils literal notranslate"><span class="pre">size=</span></code> here, edits through the property. See <a class="reference internal" href="widgets.html"><span class="doc">Widgets</span></a>.</p>
+</section>
+<section id="function-components">
+<h2>Function components<a class="headerlink" href="#function-components" title="Link to this heading">¶</a></h2>
+<p>A function that returns an element becomes a component with <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>. Calling it returns the
+element; the call is recorded, so saving and opening the file calls the function again:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.badge"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"New"</span><span class="p">})</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">badge</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"teal"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
+    <span class="n">plate</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+    <span class="n">label</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">center</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">plate</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="p">(</span><span class="s2">"New"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="p">(</span><span class="s2">"Sale"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">))</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="s2">"top_left"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"labels.svg"</span><span class="p">)</span>
+
+<span class="n">opened</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"labels.svg"</span><span class="p">)</span>   <span class="c1"># each badge is badge("New") and badge("Sale", color=...) again</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-2-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-2-2.svg" />
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> without a name saves the function’s module path (<code class="docutils literal notranslate"><span class="pre">&quot;mypkg.labels.badge&quot;</span></code>);
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.component(&quot;brand.badge&quot;)</span></code> sets a shorter one. The returned element is an ordinary <code class="docutils literal notranslate"><span class="pre">Group</span></code>; what makes
+it a component is the recorded call. Editing it after the call (adding a child) saves it as plain SVG,
+like a class.</p>
+<p>Return a mapping instead to name the pieces: the call gives one group whose <code class="docutils literal notranslate"><span class="pre">parts</span></code> are those names, and
+edits to them are saved with the call (see <a class="reference internal" href="#editing-a-component">Editing a component</a>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.tag"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"New"</span><span class="p">})</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">plate</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+    <span class="n">label</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">center</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"plate"</span><span class="p">:</span> <span class="n">plate</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">}</span>
+
+
+<span class="n">sale</span> <span class="o">=</span> <span class="n">tag</span><span class="p">(</span><span class="s2">"Sale"</span><span class="p">)</span>
+<span class="n">sale</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">plate</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"crimson"</span>     <span class="c1"># saved and reopened with the call</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-3-0.svg" />
+</figure>
+<p>The same goes for svgwriter’s own classes: layouts (<code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Box</span></code>, <code class="docutils literal notranslate"><span class="pre">Cascade</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Spacer</span></code>, <code class="docutils literal notranslate"><span class="pre">Callout</span></code>) come back as live layouts, and the shape classes in <code class="docutils literal notranslate"><span class="pre">svg.paths</span></code> (<code class="docutils literal notranslate"><span class="pre">Star</span></code>, <code class="docutils literal notranslate"><span class="pre">Arc</span></code>, <code class="docutils literal notranslate"><span class="pre">RegularPolygon</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Gear</span></code>, <code class="docutils literal notranslate"><span class="pre">Arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">Heart</span></code>, <code class="docutils literal notranslate"><span class="pre">Spiral</span></code>, <code class="docutils literal notranslate"><span class="pre">Wave</span></code>, <code class="docutils literal notranslate"><span class="pre">Cross</span></code>, <code class="docutils literal notranslate"><span class="pre">RoundedRect</span></code>) come back with their parameters, ready to
+edit:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">sides</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"Five tips"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.svg"</span><span class="p">)</span>
+
+<span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"card.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">slots</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">star</span><span class="o">.</span><span class="n">sides</span> <span class="o">=</span> <span class="mi">7</span>          <span class="c1"># still a Star: it redraws with seven tips</span>
+<span class="n">card</span><span class="o">.</span><span class="n">gap</span> <span class="o">=</span> <span class="mi">10</span>           <span class="c1"># still a VStack: it lays out again</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-4-1.svg" />
+</figcaption>
+</figure>
+</section>
+<section id="what-gets-saved">
+<h2>What gets saved<a class="headerlink" href="#what-gets-saved" title="Link to this heading">¶</a></h2>
+<p>Saving writes what the object draws, as plain SVG, plus the arguments it was built with. Your class’s
+constructor arguments are recorded when the object is made, and opening the file calls the class with them
+again. Moving or restyling the object afterwards (<code class="docutils literal notranslate"><span class="pre">translate</span></code>, <code class="docutils literal notranslate"><span class="pre">fill=</span></code>, <code class="docutils literal notranslate"><span class="pre">as_role</span></code>) is kept as usual.</p>
+<p>Before recording anything, saving rebuilds the object from its arguments and checks that it draws the
+same. If you changed it after building it (added a child, edited a shape inside), it is saved as plain SVG
+instead, so opening the file never loses your edits.</p>
+<p>Arguments are saved as data: numbers, strings, booleans, None, lists, tuples, dicts with string keys, numpy
+arrays, colours, lengths, and elements (the object’s own children by position, others as SVG). An argument
+that is not data (a function, an open file) saves the object as plain SVG with a warning naming the class
+and the argument.</p>
+</section>
+<section id="opening-a-file">
+<h2>Opening a file<a class="headerlink" href="#opening-a-file" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Document.open(path)</span></code> rebuilds each component whose class is loaded in your program. Anything it
+cannot rebuild opens as the plain SVG you saw, with one <code class="docutils literal notranslate"><span class="pre">svg.errors.ComponentWarning</span></code> saying what
+happened and what to do:</p>
+<ul class="simple">
+<li><p>the class or function is not loaded: <em>“Badge isn’t loaded; opened as a plain Group. Import mypkg.widgets
+before opening to get Badge back.”</em> Opening never imports anything named in a file, so import the module
+that defines it first. When the package itself is not installed the warning says so and names it; for
+one defined in a script it says to run the script first;</p></li>
+<li><p>the class is not loaded but a parent class is: the parent is rebuilt with the arguments it takes, as long
+as it draws exactly the same (a <code class="docutils literal notranslate"><span class="pre">Pill(svg.VStack)</span></code> opens as a <code class="docutils literal notranslate"><span class="pre">VStack</span></code>);</p></li>
+<li><p>another program changed the object’s drawing (moving or restyling it is fine), or the class draws
+differently now: plain SVG, exactly as drawn.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Document.open(path,</span> <span class="pre">plain=True)</span></code> (and <code class="docutils literal notranslate"><span class="pre">Document.from_string(text,</span> <span class="pre">plain=True)</span></code>) opens everything as
+plain SVG elements. After opening, <code class="docutils literal notranslate"><span class="pre">element.plain()</span></code> returns a copy of one object made of plain elements and
+<code class="docutils literal notranslate"><span class="pre">doc.plain()</span></code> a copy of the whole document; <code class="docutils literal notranslate"><span class="pre">doc.save(path,</span> <span class="pre">plain=True)</span></code> writes plain SVG without the
+svgwriter data.</p>
+</section>
+<section id="draw-from-typed-parameters">
+<h2>Draw from typed parameters<a class="headerlink" href="#draw-from-typed-parameters" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> on a class makes its annotated class attributes its parameters (a default makes one
+optional). Return the content from <code class="docutils literal notranslate"><span class="pre">draw()</span></code>; setting a parameter draws it again, and the next save keeps
+the new value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.gauge"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"meters"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Gauge</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">50</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">80</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span>
+                <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)]</span>
+
+
+<span class="n">gauge</span> <span class="o">=</span> <span class="n">Gauge</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">gauge</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="mi">70</span>          <span class="c1"># redrawn now</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">gauge</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"gauge.svg"</span><span class="p">)</span>     <span class="c1"># opens as Gauge(value=70, width=80)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-components-5-0.svg"><img alt="What the code above draws" src="../_images/guides-components-5-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>A class without its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> gets a constructor taking the parameters in order or by name, plus the
+element’s attributes by name (<code class="docutils literal notranslate"><span class="pre">Gauge(30,</span> <span class="pre">opacity=0.8)</span></code>); type checkers see the parameters as the
+constructor’s. <code class="docutils literal notranslate"><span class="pre">draw()</span></code> returns an element, several, or None after adding them with <code class="docutils literal notranslate"><span class="pre">self.add</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Gauge.parameters</span></code> names the parameters and <code class="docutils literal notranslate"><span class="pre">gauge.redraw()</span></code> draws again by hand. Subclasses add their own annotated parameters after the inherited ones.</p>
+<p>It works on any element class. An element that holds no children sets its own attributes in <code class="docutils literal notranslate"><span class="pre">draw()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.thumb"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Thumb</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">):</span>
+    <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">32</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>
+
+
+<span class="n">thumb</span> <span class="o">=</span> <span class="n">Thumb</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s2">"logo.png"</span><span class="p">)</span>
+<span class="n">thumb</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">64</span>           <span class="c1"># width and height follow</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-6-0.svg" />
+</figure>
+<p>On a layout, <code class="docutils literal notranslate"><span class="pre">draw()</span></code> fills it while its box stays. Give the class a constructor that takes its
+parameters and passes the rest on, so the layout’s own options (<code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code>…) go through
+and type checkers see both:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.deck"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Deck</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Cascade</span><span class="p">):</span>
+    <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="n">count</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#94a3b8"</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">count</span><span class="p">)]</span>
+
+
+<span class="n">deck</span> <span class="o">=</span> <span class="n">Deck</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f1f5f9"</span><span class="p">)</span>
+<span class="n">deck</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="mi">5</span>            <span class="c1"># five cards, same box</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-7-0.svg" />
+</figure>
+<p>A component with its own constructor draws once that constructor returns, and saves its current
+parameters. Without one, the generated constructor also accepts the layout’s options at run time, but type
+checkers read it from the annotations alone (that is how <code class="docutils literal notranslate"><span class="pre">dataclass_transform</span></code> works) and flag them.</p>
+</section>
+<section id="editing-a-component">
+<h2>Editing a component<a class="headerlink" href="#editing-a-component" title="Link to this heading">¶</a></h2>
+<p>A component stays live while you change it through its parameters and its parts:</p>
+<ul class="simple">
+<li><p><strong>parameters</strong>: <code class="docutils literal notranslate"><span class="pre">gauge.value</span> <span class="pre">=</span> <span class="pre">70</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.data</span> <span class="pre">=</span> <span class="pre">[...]</span></code>, <code class="docutils literal notranslate"><span class="pre">stack.gap</span> <span class="pre">=</span> <span class="pre">8</span></code>. It draws again and the next
+save keeps the new values;</p></li>
+<li><p><strong>parts</strong>: <code class="docutils literal notranslate"><span class="pre">draw()</span></code> names its pieces by returning a mapping (<code class="docutils literal notranslate"><span class="pre">{&quot;track&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;bar&quot;:</span> <span class="pre">...}</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">component.parts.track</span></code> is that piece. Edit it like any element (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, a
+transform) and the change is re-applied after every redraw and saved with the file. svgwriter’s charts
+name <code class="docutils literal notranslate"><span class="pre">x_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">y_axis</span></code> and <code class="docutils literal notranslate"><span class="pre">series</span></code>; layouts name their <code class="docutils literal notranslate"><span class="pre">box</span></code>; a <code class="docutils literal notranslate"><span class="pre">Callout</span></code> names <code class="docutils literal notranslate"><span class="pre">bubble</span></code> and <code class="docutils literal notranslate"><span class="pre">content</span></code>.
+<code class="docutils literal notranslate"><span class="pre">parts.reset()</span></code> undoes the edits. Parts can’t be deleted: leave a piece out through a parameter where
+the component has one (<code class="docutils literal notranslate"><span class="pre">x_label=None</span></code> drops a chart’s axis title);</p></li>
+<li><p><strong>anything else</strong> (deleting a child, <code class="docutils literal notranslate"><span class="pre">del</span> <span class="pre">chart[0]</span></code>, adding one, editing a child by position) is undone by
+the next redraw, and the component saves as plain SVG. For free edits, take a plain copy first:
+<code class="docutils literal notranslate"><span class="pre">element.plain()</span></code> returns ordinary elements that no longer redraw.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">})</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Meter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">80</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"track"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span>
+                <span class="s2">"bar"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)}</span>
+
+
+<span class="n">meter</span> <span class="o">=</span> <span class="n">Meter</span><span class="p">(</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="n">meter</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bar</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"crimson"</span>   <span class="c1"># an edit to a part: kept</span>
+<span class="n">meter</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="mf">0.8</span>                  <span class="c1"># redrawn, still crimson</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">meter</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">())[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>  <span class="c1"># Meter, value 0.8, crimson bar</span>
+
+<span class="n">flat</span> <span class="o">=</span> <span class="n">meter</span><span class="o">.</span><span class="n">plain</span><span class="p">()</span>               <span class="c1"># plain elements: edit freely, it no longer redraws</span>
+<span class="k">del</span> <span class="n">flat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-8-1.svg" />
+</figcaption>
+</figure>
+<p>A class with its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> works too: its arguments are recorded when the object is made and passed
+again when the file opens, so nothing else is needed.</p>
+</section>
+<section id="animating-parameters">
+<h2>Animating parameters<a class="headerlink" href="#animating-parameters" title="Link to this heading">¶</a></h2>
+<p>On <code class="docutils literal notranslate"><span class="pre">element.animate</span></code>, every parameter of a component is a method too: <code class="docutils literal notranslate"><span class="pre">meter.animate.value(0.9,</span> <span class="pre">1)</span></code> runs
+<code class="docutils literal notranslate"><span class="pre">value</span></code> to 0.9 over one second and the component draws itself along the way. It takes <code class="docutils literal notranslate"><span class="pre">dur</span></code>, <code class="docutils literal notranslate"><span class="pre">begin</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ease</span></code> and <code class="docutils literal notranslate"><span class="pre">freeze</span></code> like the other presets, plus <code class="docutils literal notranslate"><span class="pre">start=</span></code> (by default the value the parameter has when the
+tween begins, so tweens chain), and <code class="docutils literal notranslate"><span class="pre">animate.tween(&quot;value&quot;,</span> <span class="pre">0.2,</span> <span class="pre">0.9,</span> <span class="pre">1)</span></code> does the same by name.
+Numbers, points, numeric lists and colors blend; an <code class="docutils literal notranslate"><span class="pre">int</span></code> parameter stays whole; text and other values
+switch halfway. A preset of the same name (<code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate</span></code>…) keeps the name, and <code class="docutils literal notranslate"><span class="pre">tween</span></code> still reaches
+the parameter:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"docs.load"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">})</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Load</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">80</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"track"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span>
+                <span class="s2">"bar"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">),</span>
+                <span class="s2">"label"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">4</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)}</span>
+
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">load</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Load</span><span class="p">(</span><span class="mf">0.2</span><span class="p">))</span>
+<span class="n">load</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bar</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"crimson"</span>                      <span class="c1"># part edits stay through the animation</span>
+<span class="n">load</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-out"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>               <span class="c1"># 72: the end of the first tween</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">data</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mf">0.8</span><span class="p">)</span>                   <span class="c1"># the bars grow and shrink into place</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-components-9-1.svg" />
+</figcaption>
+</figure>
+<p>Outside a scene the component is drawn 30 times a second and only what changes is written as SMIL on
+those parts: a bar’s <code class="docutils literal notranslate"><span class="pre">width</span></code> becomes one <code class="docutils literal notranslate"><span class="pre">&lt;animate&gt;</span></code> with as few keyframes as keep it exact, and a label
+whose text changes becomes one copy per text, each shown in turn. So the animation plays wherever SMIL
+plays: <code class="docutils literal notranslate"><span class="pre">.svg</span></code>, <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> and <code class="docutils literal notranslate"><span class="pre">.html</span></code> in browsers, <code class="docutils literal notranslate"><span class="pre">doc.at(t)</span></code>, GIF, APNG, WebP and video. PowerPoint plays
+the visibility switches but not changes of geometry, which the export lists in its loss warning. The
+parameters keep their values at the start (<code class="docutils literal notranslate"><span class="pre">load.value</span></code> is still 0.2), and the file saves as plain SVG
+with SMIL, since the drawing no longer matches one set of parameters. Setting a parameter afterwards
+redraws the component without the animation, and the next tween starts a new one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">animate.on(event)</span></code> starts parameter tweens on a click or hover too, and a hover plays back when the pointer
+leaves. One component animates its parameters either on the clock or after one event:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Load</span><span class="p">(</span><span class="mf">0.3</span><span class="p">))</span>
+<span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>             <span class="c1"># fills while the pointer is over it</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="120" height="20" viewBox="0 0 120 20" version="1.1">
+  <g>
+    <rect x="0" y="0" width="80" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="0" y="0" width="16" height="8" rx="4" fill="crimson">
+      <animate attributeName="width" values="16;19.1003;22.0881;24.992;27.821;30.5791;33.2685;35.8902;38.4443;40.9304;43.3475;45.6944;47.9693;50.1702;52.2947;54.34;56.3031;58.1803;59.9678;61.661;63.2548;64.7437;66.1212;67.3801;68.5122;69.5081;70.357;71.0465;71.5621;71.8867;72;72;40" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.5;0.75;1" begin="0s" dur="2s" fill="freeze"/>
+    </rect>
+    <text x="84" y="8" font-size="8"><set attributeName="visibility" begin="0.0333333s" to="hidden"/>20%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.0333333s" end="0.0666667s" to="visible"/>24%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.0666667s" end="0.1s" to="visible"/>28%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.1s" end="0.133333s" to="visible"/>31%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.133333s" end="0.166667s" to="visible"/>35%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.166667s" end="0.2s" to="visible"/>38%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.233333s" to="visible"/>42%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.233333s" end="0.266667s" to="visible"/>45%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.266667s" end="0.3s" to="visible"/>48%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.3s" end="0.333333s" to="visible"/>51%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.333333s" end="0.366667s" to="visible"/>54%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.366667s" end="0.4s" to="visible"/>57%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.4s" end="0.433333s" to="visible"/>60%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.433333s;1.83333s" end="0.466667s;1.86667s" to="visible"/>63%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.466667s" end="0.5s" to="visible"/>65%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.5s" end="0.533333s" to="visible"/>68%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.533333s" end="0.566667s" to="visible"/>70%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.566667s" end="0.6s" to="visible"/>73%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.6s" end="0.633333s" to="visible"/>75%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.633333s;1.66667s" end="0.666667s;1.7s" to="visible"/>77%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.666667s;1.63333s" end="0.7s;1.66667s" to="visible"/>79%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.7s" end="0.733333s" to="visible"/>81%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.733333s" end="0.766667s" to="visible"/>83%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.766667s" end="0.8s" to="visible"/>84%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.8s" end="0.833333s" to="visible"/>86%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.833333s;1.53333s" end="0.866667s;1.56667s" to="visible"/>87%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.866667s" end="0.9s" to="visible"/>88%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.9s" end="0.966667s" to="visible"/>89%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.966667s" end="1.53333s" to="visible"/>90%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.56667s" end="1.6s" to="visible"/>85%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.6s" end="1.63333s" to="visible"/>82%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.7s" end="1.73333s" to="visible"/>74%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.73333s" end="1.76667s" to="visible"/>71%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.76667s" end="1.8s" to="visible"/>69%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.8s" end="1.83333s" to="visible"/>66%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.86667s" end="1.9s" to="visible"/>61%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.9s" end="1.93333s" to="visible"/>58%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.93333s" end="1.96667s" to="visible"/>55%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.96667s" end="2s" to="visible"/>53%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="2s" to="visible"/>50%</text>
+  </g>
+  <g id="s6b75d3_g1">
+    <rect x="0" y="0" width="80" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="0" y="0" width="24" height="8" rx="4" fill="teal">
+      <animate attributeName="width" values="24;80" keyTimes="0;1" begin="s6b75d3_g1.mouseover" dur="0.4s" fill="freeze"/>
+      <animate attributeName="width" begin="s6b75d3_g1.mouseout" dur="0.4s" fill="freeze" to="24"/>
+    </rect>
+    <text x="84" y="8" font-size="8"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.0333s" to="hidden" end="s6b75d3_g1.mouseout" fill="remove"/>30%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.0333s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>36%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.0667s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>42%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.1s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>48%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.1333s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>53%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.1667s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>59%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.2s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>65%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.2333s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>71%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.2667s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>77%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.3s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>82%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.3333s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>88%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.3667s" end="s6b75d3_g1.mouseout" to="visible" fill="remove"/>94%</text>
+    <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="s6b75d3_g1.mouseover+0.4s" to="visible" end="s6b75d3_g1.mouseout" fill="remove"/>100%</text>
+  </g>
+</svg>
+</div></figure>
+<p>In a <a class="reference internal" href="scenes-and-video.html"><span class="std std-doc">scene</span></a> that owns the component, the scene redraws it every frame instead, so
+<code class="docutils literal notranslate"><span class="pre">scene.at(t)</span></code> and video are exact and <code class="docutils literal notranslate"><span class="pre">scene.meter.value</span></code> follows the scene’s time; saving the scene as
+SVG, HTML or PowerPoint bakes it into SMIL the same way. Setting a parameter in <code class="docutils literal notranslate"><span class="pre">update</span></code> bakes the same:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Fill</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">1.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">meter</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Load</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">meter</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">Fill</span><span class="p">()</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>              <span class="c1"># 40.0: drawn at value 0.5</span>
+</pre></div>
+</div>
+</section>
+<section id="native-writers">
+<h2>Native writers<a class="headerlink" href="#native-writers" title="Link to this heading">¶</a></h2>
+<p>Exporters that know a native object for a format (a PowerPoint shape, a DXF block) look up a native writer
+with <code class="docutils literal notranslate"><span class="pre">svg.registry.component.native_for(element,</span> <span class="pre">&quot;pptx&quot;)</span></code>; attach one on the class line,
+<code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">Meter(svg.Group,</span> <span class="pre">native={&quot;pptx&quot;:</span> <span class="pre">write_meter})</span></code>, or later with
+<code class="docutils literal notranslate"><span class="pre">svg.registry.component.native(Meter,</span> <span class="pre">&quot;pptx&quot;,</span> <span class="pre">write_meter)</span></code>. Formats without one draw the plain SVG.</p>
+</section>
+<section id="categories-and-browsing">
+<h2>Categories and browsing<a class="headerlink" href="#categories-and-browsing" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.components</span></code> browses every component like the other catalogues: <code class="docutils literal notranslate"><span class="pre">list()</span></code> names them, <code class="docutils literal notranslate"><span class="pre">get(name)</span></code>
+returns the class or function, and <code class="docutils literal notranslate"><span class="pre">swatches()</span></code> draws a sheet of them, one section per category.
+Only <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> classes and functions are listed. <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> takes the category and a small
+preview for the sheet:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.pill"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"labels"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">pill</span><span class="p">(</span><span class="s2">"Draft"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pill</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">))</span>
+
+
+<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s2">"labels"</span><span class="p">)</span>        <span class="c1"># ['brand.pill']</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">categories</span><span class="p">()</span>          <span class="c1"># ['charts', 'labels', 'layout', 'meters', 'office', 'other', 'shapes']</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>            <span class="c1"># a document; a notebook shows it</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-12-0.svg" />
+</figure>
+<p>The preview is a function returning an element, or the arguments to call the component with: a dict of
+keywords (<code class="docutils literal notranslate"><span class="pre">preview={&quot;text&quot;:</span> <span class="pre">&quot;Draft&quot;}</span></code>) or a tuple of positional ones. Without one the sheet calls the
+component with no arguments. svgwriter’s own shape classes are listed under <code class="docutils literal notranslate"><span class="pre">&quot;shapes&quot;</span></code> and the layouts
+under <code class="docutils literal notranslate"><span class="pre">&quot;layout&quot;</span></code>; components that declare no category are under <code class="docutils literal notranslate"><span class="pre">&quot;other&quot;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">svg.registry.component.describe(name)</span></code> says what one takes.</p>
+<p>Every component is also an attribute, under its name or its class name: <code class="docutils literal notranslate"><span class="pre">svg.components.vstack</span></code> and
+<code class="docutils literal notranslate"><span class="pre">svg.components.VStack</span></code> are <code class="docutils literal notranslate"><span class="pre">svg.VStack</span></code>, and dotted names nest, so <code class="docutils literal notranslate"><span class="pre">svg.components.charts.Bar</span></code> is the bar
+chart and <code class="docutils literal notranslate"><span class="pre">svg.components.mypkg.badge</span></code> a package’s badge. Tab completion lists them, and editors know the
+type of every built-in one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.components</span></code> reads the same names and adds what it makes where the document is building, returning it;
+every group has it too:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">({</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">9</span><span class="p">})</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-components-13-0.svg" />
+</figure>
+<p>A component can be as small as a styled shape: <code class="docutils literal notranslate"><span class="pre">svg.paths.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">dashed_line</span></code> and <code class="docutils literal notranslate"><span class="pre">outline</span></code> are function
+components, so a saved file opens them as <code class="docutils literal notranslate"><span class="pre">dot(...)</span></code> again.</p>
+</section>
+<section id="components-from-packages">
+<h2>Components from packages<a class="headerlink" href="#components-from-packages" title="Link to this heading">¶</a></h2>
+<p>A package ships components through the <code class="docutils literal notranslate"><span class="pre">svgwriter.component</span></code> entry-point group, and every name it brings
+in starts with the package’s import name and a dot, so two packages never clash:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"svgwriter.component"</span><span class="k">]</span>
+<span class="s2">"avatar.face"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"avatar.parts:face"</span>
+</pre></div>
+</div>
+<p>The entry point loads the first time a name is looked up and not found, or when the components are listed:
+opening a file that names <code class="docutils literal notranslate"><span class="pre">avatar.face</span></code> loads it. A name without the prefix is skipped with a warning. The
+simplest way to follow the rule is to leave the name out (the module path, <code class="docutils literal notranslate"><span class="pre">&quot;avatar.parts.face&quot;</span></code>, already
+starts with it) or to spell it <code class="docutils literal notranslate"><span class="pre">&#64;svg.component(&quot;avatar.face&quot;)</span></code>. A file whose package is not installed
+opens as plain SVG with a warning naming the package: <em>“face comes from the avatar package, which isn’t
+installed; opened as a plain Group. Install the package that provides avatar and open the file again to
+get face back.”</em> <a class="reference internal" href="extensions.html"><span class="std std-doc">Write an extension</span></a> has a complete package template.</p>
+</section>
+<section id="in-the-file">
+<h2>In the file<a class="headerlink" href="#in-the-file" title="Link to this heading">¶</a></h2>
+<p>The data sits next to the plain SVG, in the svgwriter namespace (<code class="docutils literal notranslate"><span class="pre">xmlns:svgwriter=</span> <span class="pre">&quot;https://wzjoriv.github.io/svgwriter/ns/2&quot;</span></code>, the last part being the format version), the way Inkscape keeps
+its own data:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;g</span><span class="w"> </span><span class="na">transform=</span><span class="s">"translate(10 8)"</span><span class="w"> </span><span class="na">svgwriter:component=</span><span class="s">"mypkg.widgets.Badge"</span>
+<span class="w">   </span><span class="na">svgwriter:params=</span><span class="s">"{&amp;quot;label&amp;quot;:&amp;quot;A&amp;quot;}"</span><span class="w"> </span><span class="na">svgwriter:hash=</span><span class="s">"3f2c9a0d81b7e645"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;rect</span><span class="w"> </span><span class="na">x=</span><span class="s">"0"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0"</span><span class="w"> </span><span class="na">width=</span><span class="s">"24"</span><span class="w"> </span><span class="na">height=</span><span class="s">"24"</span><span class="w"> </span><span class="na">rx=</span><span class="s">"4"</span><span class="w"> </span><span class="na">fill=</span><span class="s">"gold"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;text</span><span class="w"> </span><span class="na">x=</span><span class="s">"12"</span><span class="w"> </span><span class="na">y=</span><span class="s">"15.6"</span><span class="w"> </span><span class="na">text-anchor=</span><span class="s">"middle"</span><span class="nt">&gt;</span>A<span class="nt">&lt;/text&gt;</span>
+<span class="nt">&lt;/g&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">svgwriter:component</span></code> is the saved class name; <code class="docutils literal notranslate"><span class="pre">svgwriter:bases</span></code> lists its component parent classes, nearest
+first, for opening when the class itself is missing;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">svgwriter:params</span></code> holds the arguments as JSON;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">svgwriter:hash</span></code> fingerprints what the object draws: its own geometry and everything inside it, with
+numbers rounded to two decimals and ids ignored, leaving out its own style, class and transform. A
+changed fingerprint means another program edited the drawing.</p></li>
+</ul>
+<p>Documents without components are written exactly as before, without the namespace. A file saved in another
+format version opens as plain SVG, with a <code class="docutils literal notranslate"><span class="pre">ComponentWarning</span></code> saying whether an older or newer svgwriter wrote it.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="charts.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Charts</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="layout.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Layout</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Josue N Rivera
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Components</a><ul>
+<li><a class="reference internal" href="#a-shape-with-a-property">A shape with a property</a></li>
+<li><a class="reference internal" href="#function-components">Function components</a></li>
+<li><a class="reference internal" href="#what-gets-saved">What gets saved</a></li>
+<li><a class="reference internal" href="#opening-a-file">Opening a file</a></li>
+<li><a class="reference internal" href="#draw-from-typed-parameters">Draw from typed parameters</a></li>
+<li><a class="reference internal" href="#editing-a-component">Editing a component</a></li>
+<li><a class="reference internal" href="#animating-parameters">Animating parameters</a></li>
+<li><a class="reference internal" href="#native-writers">Native writers</a></li>
+<li><a class="reference internal" href="#categories-and-browsing">Categories and browsing</a></li>
+<li><a class="reference internal" href="#components-from-packages">Components from packages</a></li>
+<li><a class="reference internal" href="#in-the-file">In the file</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=75f08298"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/sidebar.js?v=3954a420"></script>
+    </body>
+</html>

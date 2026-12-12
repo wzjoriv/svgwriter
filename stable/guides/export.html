@@ -7,10 +7,11 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.31.0</title>
+        <title>Export and import - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -170,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -457,7 +458,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.pdf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes a CMYK print file, <code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses the rendering intent (<a class="reference internal" href="print-and-colour.html#printing"><span class="std std-ref">Printing</span></a>); <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
+<td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes a CMYK print file, <code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses the rendering intent and <code class="docutils literal notranslate"><span class="pre">standard=&quot;pdf/x-4&quot;</span></code> makes a PDF/X-4 file (<a class="reference internal" href="print-and-colour.html#printing"><span class="std std-ref">Printing</span></a>); <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>EPS / PostScript</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.eps</span></code> <code class="docutils literal notranslate"><span class="pre">.ps</span></code></p></td>
@@ -1025,7 +1026,10 @@ alpha, and reads page 1 unless you pass <code class="docutils literal notranslat
 <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">clip-path</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, and link annotations as <code class="docutils literal notranslate"><span class="pre">&lt;a&gt;</span></code> around what they cover. Text is decoded through the font’s <code class="docutils literal notranslate"><span class="pre">/ToUnicode</span></code> map, which most
 PDF writers embed. Glyphs placed one at a time are joined back into words, and the font family
 comes from the font’s name. Axial and radial shadings become gradients and tiling patterns become
-<code class="docutils literal notranslate"><span class="pre">&lt;pattern&gt;</span></code>. The EPS reader is a small PostScript interpreter. It handles paths, <code class="docutils literal notranslate"><span class="pre">arc</span></code>, painting,
+<code class="docutils literal notranslate"><span class="pre">&lt;pattern&gt;</span></code>. Colours keep their space where the file names one: a spot ink (<code class="docutils literal notranslate"><span class="pre">Separation</span></code> or <code class="docutils literal notranslate"><span class="pre">DeviceN</span></code>)
+whose alternate is an ICC profile listing the same inks comes back as a colour in that profile, so a spot
+colour saved to PDF reopens as the same <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code>; other spot inks are shown through their tint
+transform. CMYK images come back as CMYK pixels, in their ICC profile when they have one. The EPS reader is a small PostScript interpreter. It handles paths, <code class="docutils literal notranslate"><span class="pre">arc</span></code>, painting,
 colours, line styles, <code class="docutils literal notranslate"><span class="pre">gsave</span></code>/<code class="docutils literal notranslate"><span class="pre">grestore</span></code>, transforms, <code class="docutils literal notranslate"><span class="pre">image</span></code>/<code class="docutils literal notranslate"><span class="pre">colorimage</span></code>, <code class="docutils literal notranslate"><span class="pre">clip</span></code>, <code class="docutils literal notranslate"><span class="pre">shfill</span></code>, <code class="docutils literal notranslate"><span class="pre">show</span></code> with
 <code class="docutils literal notranslate"><span class="pre">findfont</span></code>, and procedures and dictionaries with <code class="docutils literal notranslate"><span class="pre">def</span></code>. It honours <code class="docutils literal notranslate"><span class="pre">%%BoundingBox</span></code> and ignores
 operators it does not know. The TikZ reader takes <code class="docutils literal notranslate"><span class="pre">\draw</span></code>, <code class="docutils literal notranslate"><span class="pre">\fill</span></code>, <code class="docutils literal notranslate"><span class="pre">\filldraw</span></code> and <code class="docutils literal notranslate"><span class="pre">\path</span></code> with
@@ -1276,12 +1280,13 @@ interaction is attached by the page, by element id:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../_static/documentation_options.js?v=75f08298"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="90.9091" viewBox="-2 -2 44 20" version="1.1">
+  <g svgwriter:component="__docs__.Tag" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;parts&quot;:{&quot;plate&quot;:{&quot;fill&quot;:&quot;tomato&quot;}}}" svgwriter:hash="3c38d91553709e19">
+    <rect x="0" y="0" width="40" height="16" rx="8" fill="tomato"/>
+    <text fill="white" transform="translate(3.543 13.7188)">Sale</text>
+  </g>
+</svg>

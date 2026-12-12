@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="200" height="100" viewBox="0 0 200 100" version="1.1">
+  <rect id="sf0a80a_rect1" x="10" y="10" width="50" height="30" rx="4" fill="gold"/>
+  <circle id="sf0a80a_circle1" cx="160" cy="70" r="20" fill="teal" transform="translate(0 -30)"/>
+  <path d="M60 25 H100 V40 H140" fill="none" stroke="crimson" stroke-width="3" inkscape:connector-curvature="0" inkscape:connector-type="orthogonal" inkscape:connection-start="#sf0a80a_rect1" inkscape:connection-end="#sf0a80a_circle1"/>
+</svg>

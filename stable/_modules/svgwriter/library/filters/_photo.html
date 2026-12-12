@@ -6,10 +6,11 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.filters._photo - svgwriter 2.31.0</title>
+        <title>svgwriter.library.filters._photo - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=c943d202" />
     
@@ -169,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -325,7 +326,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.filters._photo</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Photo and artistic looks: faded, warm, cool, noir, chromatic_aberration, sketch, frosted, neon and watercolor.</span>
+<span class="sd">Photo and artistic looks: faded, warm, cool, noir, chromatic_aberration, sketch, frosted, neon, watercolor and vintage.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -362,6 +363,7 @@
     <span class="n">NEON_BLUR</span><span class="p">,</span>
     <span class="n">SKETCH_STRENGTH</span><span class="p">,</span>
     <span class="n">TINT_AMOUNT</span><span class="p">,</span>
+    <span class="n">VINTAGE_AMOUNT</span><span class="p">,</span>
     <span class="n">WATERCOLOR_SCALE</span><span class="p">,</span>
     <span class="n">WIDE_EXTENT</span><span class="p">,</span>
     <span class="n">WIDE_MARGIN</span><span class="p">,</span>
@@ -371,7 +373,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"chromatic_aberration"</span><span class="p">,</span> <span class="s2">"cool"</span><span class="p">,</span> <span class="s2">"faded"</span><span class="p">,</span> <span class="s2">"frosted"</span><span class="p">,</span> <span class="s2">"neon"</span><span class="p">,</span> <span class="s2">"noir"</span><span class="p">,</span> <span class="s2">"sketch"</span><span class="p">,</span> <span class="s2">"warm"</span><span class="p">,</span> <span class="s2">"watercolor"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"chromatic_aberration"</span><span class="p">,</span> <span class="s2">"cool"</span><span class="p">,</span> <span class="s2">"faded"</span><span class="p">,</span> <span class="s2">"frosted"</span><span class="p">,</span> <span class="s2">"neon"</span><span class="p">,</span> <span class="s2">"noir"</span><span class="p">,</span> <span class="s2">"sketch"</span><span class="p">,</span> <span class="s2">"vintage"</span><span class="p">,</span> <span class="s2">"warm"</span><span class="p">,</span> <span class="s2">"watercolor"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_diagonal</span><span class="p">(</span><span class="n">scales</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">offsets</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
@@ -695,6 +697,52 @@
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">paper</span><span class="p">,</span> <span class="n">bled</span><span class="p">,</span> <span class="n">soft</span><span class="p">,</span> <span class="n">pooled</span><span class="p">,</span> <span class="n">rich</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
+
+
+<div class="viewcode-block" id="vintage">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.vintage">[docs]</a>
+<span class="nd">@filter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">vintage</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">VINTAGE_AMOUNT</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An old print: sepia-toned, faded and darkened toward the edges.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    amount : float, optional</span>
+<span class="sd">        How aged, ``0..1``; 0 leaves the element unchanged. Defaults to 0.7.</span>
+<span class="sd">    **kwargs</span>
+<span class="sd">        Forwarded to :class:`~svgwriter.Filter`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Filter</span>
+<span class="sd">        The vintage filter.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    faded : The fade without the sepia or the darker edges.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.vintage().children]</span>
+<span class="sd">    ['feColorMatrix', 'feGaussianBlur', 'feColorMatrix', 'feComposite']</span>
+<span class="sd">    """</span>
+    <span class="n">amount</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">sepia</span> <span class="o">=</span> <span class="p">((</span><span class="mf">0.393</span><span class="p">,</span> <span class="mf">0.769</span><span class="p">,</span> <span class="mf">0.189</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.349</span><span class="p">,</span> <span class="mf">0.686</span><span class="p">,</span> <span class="mf">0.168</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.272</span><span class="p">,</span> <span class="mf">0.534</span><span class="p">,</span> <span class="mf">0.131</span><span class="p">))</span>
+    <span class="n">scale</span><span class="p">,</span> <span class="n">lift</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="mf">0.08</span> <span class="o">*</span> <span class="n">amount</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">weights</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sepia</span><span class="p">):</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">scale</span> <span class="o">*</span> <span class="p">(</span><span class="n">amount</span> <span class="o">*</span> <span class="n">weight</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">amount</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">column</span> <span class="o">==</span> <span class="n">index</span><span class="p">)),</span> <span class="mi">6</span><span class="p">)</span>
+               <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">weight</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">weights</span><span class="p">)]</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="n">row</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">lift</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+    <span class="n">tone</span> <span class="o">=</span> <span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="n">rows</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">ALPHA_ROW</span><span class="p">))</span>
+    <span class="n">edge</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
+    <span class="n">shade</span> <span class="o">=</span> <span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">in_</span><span class="o">=</span><span class="n">edge</span><span class="p">)</span>
+    <span class="n">edged</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">ARITHMETIC</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">tone</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">shade</span><span class="p">,</span> <span class="n">k1</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+                        <span class="n">k2</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"primitive_units"</span><span class="p">,</span> <span class="s2">"objectBoundingBox"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">tone</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="n">shade</span><span class="p">,</span> <span class="n">edged</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
 </pre></div>
         </article>
       </div>
@@ -727,12 +775,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../../../../_static/documentation_options.js?v=75f08298"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

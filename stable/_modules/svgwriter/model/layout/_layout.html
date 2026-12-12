@@ -6,10 +6,11 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.layout._layout - svgwriter 2.31.0</title>
+        <title>svgwriter.model.layout._layout - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=c943d202" />
     
@@ -169,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -335,16 +336,17 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">keeps_constructor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component_behavior</span><span class="w"> </span><span class="kn">import</span> <span class="n">parts</span> <span class="k">as</span> <span class="n">_parts</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">VISUAL</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._corners</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_per_corner</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._layout_bounds</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutBounds</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._layout_box</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_shadow</span><span class="p">,</span> <span class="n">style_box</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._layout_box</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_radius</span><span class="p">,</span> <span class="n">check_shadow</span><span class="p">,</span> <span class="n">check_widths</span><span class="p">,</span> <span class="n">style_border</span><span class="p">,</span> <span class="n">style_box</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">edges</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._pass</span><span class="w"> </span><span class="kn">import</span> <span class="n">MADE</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span><span class="p">,</span> <span class="n">PaddingLike</span><span class="p">,</span> <span class="n">PaintLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span><span class="p">,</span> <span class="n">PaddingLike</span><span class="p">,</span> <span class="n">PaintLike</span><span class="p">,</span> <span class="n">RadiusLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Layout"</span><span class="p">]</span>
 
@@ -394,10 +396,12 @@
 <span class="sd">        a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.</span>
 <span class="sd">    stroke : str, Color or paint, optional</span>
 <span class="sd">        Outline of the box. Defaults to None.</span>
-<span class="sd">    stroke_width : length, optional</span>
-<span class="sd">        Outline width of the box. Defaults to None.</span>
-<span class="sd">    radius : length, optional</span>
-<span class="sd">        Corner radius of the box. Defaults to None (square corners, or the shadow role's radius).</span>
+<span class="sd">    stroke_width : length or sequence of lengths, optional</span>
+<span class="sd">        Outline width of the box: one length, or a width per side like `padding` (``(0, 0, 2, 0)``</span>
+<span class="sd">        strokes the bottom only). Defaults to None.</span>
+<span class="sd">    radius : length or sequence of four lengths, optional</span>
+<span class="sd">        Corner radius of the box: one length, or one per corner (top left, top right, bottom right,</span>
+<span class="sd">        bottom left). Defaults to None (square corners, or the shadow role's radius).</span>
 <span class="sd">    shadow : {"card", "raised", "overlay"}, optional</span>
 <span class="sd">        Elevation of the box: the theme's shadow token of that level, from the role of the same name</span>
 <span class="sd">        (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a</span>
@@ -465,8 +469,8 @@
         <span class="n">clip</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">fill</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">stroke</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">stroke_width</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">radius</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">stroke_width</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">radius</span><span class="p">:</span> <span class="n">RadiusLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">shadow</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">measure</span><span class="p">:</span> <span class="n">LayoutMeasure</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
         <span class="n">parts</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -474,8 +478,8 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">MADE</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">measure</span> <span class="o">=</span> <span class="n">measure</span>
-        <span class="n">box</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="n">fill</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="n">stroke</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="n">stroke_width</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="n">radius</span><span class="p">,</span>
-                               <span class="s2">"shadow"</span><span class="p">:</span> <span class="n">check_shadow</span><span class="p">(</span><span class="n">shadow</span><span class="p">)}</span>
+        <span class="n">box</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="n">fill</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="n">stroke</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="n">check_widths</span><span class="p">(</span><span class="n">stroke_width</span><span class="p">),</span>
+                               <span class="s2">"radius"</span><span class="p">:</span> <span class="n">check_radius</span><span class="p">(</span><span class="n">radius</span><span class="p">),</span> <span class="s2">"shadow"</span><span class="p">:</span> <span class="n">check_shadow</span><span class="p">(</span><span class="n">shadow</span><span class="p">)}</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">edges</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_padding</span> <span class="o">=</span> <span class="n">padding</span>
@@ -505,14 +509,57 @@
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">part</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
+<div class="viewcode-block" id="Layout.debug">
+<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Layout.debug">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">debug</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Group</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A new overlay showing the layout's boxes: content, padding, gaps and sizes, for every layout inside.</span>
+
+<span class="sd">        Each layout gets its content box (blue), padding (green), the gaps between its children</span>
+<span class="sd">        (pink), its outline and, with `labels`, its type and size. Hovering an area in a browser</span>
+<span class="sd">        names it. The overlay is a plain group in the layout's parent coordinates, attached nowhere:</span>
+<span class="sd">        add it next to the layout to look, remove it (or never add it) to hide it. It is a snapshot,</span>
+<span class="sd">        so take a new one after changes; nothing is saved with the layout.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        labels : bool, optional</span>
+<span class="sd">            Write each box's type and size, and each gap's size. Defaults to True.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Group</span>
+<span class="sd">            The overlay, with class ``svgwriter-debug``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; doc = svg.Document(200, 100)</span>
+<span class="sd">        &gt;&gt;&gt; card = doc.add(svg.VStack(svg.text("Title"), svg.text("Body"), gap=6, padding=8, fill="white"))</span>
+<span class="sd">        &gt;&gt;&gt; view = doc.add(card.debug())</span>
+<span class="sd">        &gt;&gt;&gt; [area.tag for area in view[0]][:3]</span>
+<span class="sd">        ['path', 'rect', 'rect']</span>
+<span class="sd">        &gt;&gt;&gt; view.remove()</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._debug</span><span class="w"> </span><span class="kn">import</span> <span class="n">overlay</span>
+
+        <span class="k">return</span> <span class="n">overlay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span></div>
+
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_layout_parts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Element</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The layout's own named parts (see :attr:`parts`): its :attr:`box`."""</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span>
-        <span class="k">return</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"box"</span><span class="p">:</span> <span class="n">box</span><span class="p">}</span>
+        <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"box"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">),</span> <span class="p">(</span><span class="s2">"border"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_border</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">part</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">found</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">part</span>
+        <span class="k">return</span> <span class="n">found</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_part_baseline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The attributes a part of the layout has as the layout styles it, before any edit."""</span>
-        <span class="n">fresh</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"border"</span><span class="p">:</span>
+            <span class="n">border</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"M0 0Z"</span><span class="p">)</span>
+            <span class="n">style_border</span><span class="p">(</span><span class="n">border</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">border</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span>
+        <span class="n">fresh</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"M0 0Z"</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_per_corner</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">))</span> <span class="k">else</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">style_box</span><span class="p">(</span><span class="n">fresh</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="p">)</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">fresh</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span>
 
@@ -620,12 +667,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../../../../_static/documentation_options.js?v=75f08298"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

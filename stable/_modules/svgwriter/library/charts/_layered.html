@@ -6,10 +6,11 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.charts._layered - svgwriter 2.31.0</title>
+        <title>svgwriter.library.charts._layered - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=c943d202" />
     
@@ -169,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -331,15 +332,17 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">weakref</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHART_HEIGHT</span><span class="p">,</span> <span class="n">CHART_WIDTH</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHART_HEIGHT</span><span class="p">,</span> <span class="n">CHART_WIDTH</span><span class="p">,</span> <span class="n">HELD</span><span class="p">,</span> <span class="n">PLOT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">Frame</span><span class="p">,</span> <span class="n">merge_axes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Legend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._plot</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chart</span><span class="p">,</span> <span class="n">Layer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">highlighted</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Plot"</span><span class="p">,</span> <span class="s2">"share"</span><span class="p">]</span>
 
@@ -366,8 +369,9 @@
 <span class="sd">        Layers (or their positions) drawn against a second value axis on the right. Defaults to None.</span>
 <span class="sd">    x_label, y_label, right_label : str, optional</span>
 <span class="sd">        Axis titles. Defaults to None (the first title among the layers).</span>
-<span class="sd">    x_range, y_range, right_range : tuple of float, optional</span>
-<span class="sd">        ``(low, high)`` of a value axis, kept as given. Defaults to None (every layer's values, rounded out).</span>
+<span class="sd">    x_range, y_range, right_range : tuple of float or list of str, optional</span>
+<span class="sd">        ``(low, high)`` of a value axis, or the categories of a category axis in order, kept as given.</span>
+<span class="sd">        Defaults to None (every layer's values, rounded out, or their categories in first-seen order).</span>
 <span class="sd">    log_x, log_y : bool, optional</span>
 <span class="sd">        Log axes; a layer with ``log=True`` also makes its axis log. Defaults to False.</span>
 <span class="sd">    x_format, y_format, right_format : str, optional</span>
@@ -385,8 +389,8 @@
 <span class="sd">    ['orders', 'target']</span>
 <span class="sd">    &gt;&gt;&gt; sorted(plot.parts)</span>
 <span class="sd">    ['series', 'x_axis', 'y_axis']</span>
-<span class="sd">    &gt;&gt;&gt; len(plot.parts.series)   # one group per layer</span>
-<span class="sd">    2</span>
+<span class="sd">    &gt;&gt;&gt; plot.parts.series[1] is plot.layers[1]   # the layers are its children</span>
+<span class="sd">    True</span>
 <span class="sd">    """</span>
 
     <span class="n">layers</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="p">()</span>
@@ -478,7 +482,7 @@
 <div class="viewcode-block" id="Plot.legend">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Plot.legend">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">legend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"vertical"</span><span class="p">,</span> <span class="n">swatch</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Legend</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A legend of every named series, each with its layer's swatch and colour.</span>
+<span class="w">        </span><span class="sd">"""A legend of every named series, each with its layer's swatch, colour and highlight.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -509,28 +513,38 @@
         <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">shapes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">slots</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">picked</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">among</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layers</span><span class="p">():</span>
-            <span class="k">for</span> <span class="n">offset</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">series_names</span><span class="p">()):</span>
+            <span class="n">own</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">series_names</span><span class="p">()</span>
+            <span class="n">chosen</span> <span class="o">=</span> <span class="n">highlighted</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="s2">"highlight"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">own</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span> \
+                <span class="k">if</span> <span class="n">layer</span><span class="o">.</span><span class="n">_series_highlight</span><span class="p">()</span> <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">offset</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">own</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">name</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">chosen</span><span class="p">:</span>
+                        <span class="n">among</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+                        <span class="k">if</span> <span class="n">offset</span> <span class="ow">in</span> <span class="n">chosen</span><span class="p">:</span>
+                            <span class="n">picked</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
                     <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
                     <span class="n">shapes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">swatch</span> <span class="ow">or</span> <span class="n">layer</span><span class="o">.</span><span class="n">legend_swatch</span><span class="p">)</span>
                     <span class="n">slots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">offset</span><span class="p">)</span>
-            <span class="n">start</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">series_names</span><span class="p">())</span>
+            <span class="n">start</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">own</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">names</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Plot has no named series; name them ({'name': values} or name=...) for a legend"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Legend</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">swatch</span><span class="o">=</span><span class="n">shapes</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span> <span class="n">series</span><span class="o">=</span><span class="n">slots</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">Legend</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">swatch</span><span class="o">=</span><span class="n">shapes</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span> <span class="n">series</span><span class="o">=</span><span class="n">slots</span><span class="p">,</span> <span class="n">highlight</span><span class="o">=</span><span class="n">picked</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+                      <span class="n">highlight_among</span><span class="o">=</span><span class="n">among</span> <span class="k">if</span> <span class="n">picked</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">among</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Plot.draw">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.Plot.draw">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Both axes (and the right one), then one group of marks per layer.</span>
+<span class="w">        </span><span class="sd">"""Both axes (and the right one), then every layer holding its marks on them.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        list of Element</span>
-<span class="sd">            The axes and the layer groups.</span>
+<span class="sd">            The axes and the layers.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -549,15 +563,31 @@
             <span class="n">drawn</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Group</span><span class="p">())</span>
         <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layers</span><span class="p">):</span>
-            <span class="n">drawn</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="n">layer</span><span class="o">.</span><span class="n">_marks</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">on_right</span><span class="p">()</span> <span class="k">if</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">right</span> <span class="k">else</span> <span class="n">frame</span><span class="p">,</span> <span class="n">start</span><span class="p">)))</span>
+            <span class="n">layer</span><span class="o">.</span><span class="n">_place</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">on_right</span><span class="p">()</span> <span class="k">if</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">right</span> <span class="k">else</span> <span class="n">frame</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+            <span class="n">drawn</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
             <span class="n">start</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">series_names</span><span class="p">())</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">old</span> <span class="ow">in</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">HELD</span><span class="p">,</span> <span class="p">()):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">old</span> <span class="ow">is</span> <span class="n">layer</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">)</span> <span class="ow">and</span> <span class="n">old</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">PLOT</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="kc">None</span><span class="p">)()</span> <span class="ow">is</span> <span class="bp">self</span><span class="p">:</span>
+                <span class="n">old</span><span class="o">.</span><span class="n">_release</span><span class="p">()</span>
+        <span class="n">fields</span><span class="p">[</span><span class="n">HELD</span><span class="p">]</span> <span class="o">=</span> <span class="n">layers</span>
         <span class="k">return</span> <span class="n">drawn</span></div>
 
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_duplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A copy whose layers are the copied children, held by the copy."""</span>
+        <span class="n">copy</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_duplicate</span><span class="p">()</span>
+        <span class="n">placed</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">old</span><span class="p">):</span> <span class="n">new</span> <span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">copy</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)}</span>
+        <span class="n">layers</span> <span class="o">=</span> <span class="p">[</span><span class="n">placed</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">layer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">layer</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">:</span>
+            <span class="n">layer</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">PLOT</span><span class="p">]</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">copy</span><span class="p">)</span>
+        <span class="n">copy</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">layers</span><span class="o">=</span><span class="n">layers</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">HELD</span><span class="p">:</span> <span class="n">layers</span><span class="p">})</span>
+        <span class="k">return</span> <span class="n">copy</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_name_parts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">drawn</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Element</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""``x_axis``, ``y_axis``, ``right_axis`` (with a right axis) and ``series``, one group per layer."""</span>
-        <span class="n">x_axis</span><span class="p">,</span> <span class="n">y_axis</span><span class="p">,</span> <span class="n">right_axis</span><span class="p">,</span> <span class="o">*</span><span class="n">groups</span> <span class="o">=</span> <span class="n">drawn</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x_axis"</span><span class="p">:</span> <span class="n">x_axis</span><span class="p">,</span> <span class="s2">"y_axis"</span><span class="p">:</span> <span class="n">y_axis</span><span class="p">,</span> <span class="s2">"series"</span><span class="p">:</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="n">groups</span><span class="p">)}</span>
+<span class="w">        </span><span class="sd">"""``x_axis``, ``y_axis``, ``right_axis`` (with a right axis) and ``series``, holding the layers."""</span>
+        <span class="n">x_axis</span><span class="p">,</span> <span class="n">y_axis</span><span class="p">,</span> <span class="n">right_axis</span><span class="p">,</span> <span class="o">*</span><span class="n">layers</span> <span class="o">=</span> <span class="n">drawn</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x_axis"</span><span class="p">:</span> <span class="n">x_axis</span><span class="p">,</span> <span class="s2">"y_axis"</span><span class="p">:</span> <span class="n">y_axis</span><span class="p">,</span> <span class="s2">"series"</span><span class="p">:</span> <span class="n">Group</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)}</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">right_axis</span><span class="p">):</span>
             <span class="n">parts</span><span class="p">[</span><span class="s2">"right_axis"</span><span class="p">]</span> <span class="o">=</span> <span class="n">right_axis</span>
         <span class="k">return</span> <span class="n">parts</span></div>
@@ -596,18 +626,18 @@
 <div class="viewcode-block" id="share">
 <a class="viewcode-back" href="../../../../reference/charts.html#svgwriter.library.charts.share">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">share</span><span class="p">(</span><span class="o">*</span><span class="n">charts</span><span class="p">:</span> <span class="n">Chart</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Plot</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Plots of *charts* on the same value ranges, for small multiples laid out with a grid or stack.</span>
+<span class="w">    </span><span class="sd">"""Plots of *charts* on the same axes, for small multiples laid out with a grid or stack.</span>
 
-<span class="sd">    Each chart becomes a :class:`Plot` (a plot stays one, with its options) whose shared axes span every</span>
-<span class="sd">    chart's values, rounded out to ticks, so the panels compare at a glance. Category axes are not changed:</span>
-<span class="sd">    give the panels the same labels.</span>
+<span class="sd">    Each chart becomes a :class:`Plot` (a plot stays one, with its options) of copies of its layers. A shared</span>
+<span class="sd">    value axis spans every chart's values, rounded out to ticks; a shared category axis shows every chart's</span>
+<span class="sd">    categories, in first-seen order, so the same category sits in the same place on every panel.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    *charts : Chart</span>
 <span class="sd">        Charts with axes, or plots.</span>
 <span class="sd">    x, y : bool, optional</span>
-<span class="sd">        Share the x range, the y range (and the right axis range). Defaults to True.</span>
+<span class="sd">        Share the x axis, the y axis (and the right axis). Defaults to True.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -620,24 +650,42 @@
 <span class="sd">    &gt;&gt;&gt; panels = svg.charts.share(svg.charts.Line([1, 2, 3]), svg.charts.Line([10, 40, 20]), x=False)</span>
 <span class="sd">    &gt;&gt;&gt; [panel.y_range for panel in panels]</span>
 <span class="sd">    [(0.0, 40.0), (0.0, 40.0)]</span>
+<span class="sd">    &gt;&gt;&gt; bars = svg.charts.share(svg.charts.Bar([1, 2], labels=["a", "b"]), svg.charts.Bar([3], labels=["c"]))</span>
+<span class="sd">    &gt;&gt;&gt; bars[1].x_range</span>
+<span class="sd">    ['a', 'b', 'c']</span>
 <span class="sd">    &gt;&gt;&gt; grid = svg.Grid(*panels, columns=2, gap=12)</span>
 <span class="sd">    """</span>
-    <span class="n">plots</span> <span class="o">=</span> <span class="p">[</span><span class="n">chart</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">chart</span><span class="p">,</span> <span class="n">Plot</span><span class="p">)</span> <span class="k">else</span> <span class="n">Plot</span><span class="p">(</span><span class="n">chart</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">chart</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">chart</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
-             <span class="k">for</span> <span class="n">chart</span> <span class="ow">in</span> <span class="n">charts</span><span class="p">]</span>
+    <span class="n">plots</span> <span class="o">=</span> <span class="p">[</span><span class="n">_copied</span><span class="p">(</span><span class="n">chart</span><span class="p">)</span> <span class="k">for</span> <span class="n">chart</span> <span class="ow">in</span> <span class="n">charts</span><span class="p">]</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">plots</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>
     <span class="n">merged</span> <span class="o">=</span> <span class="p">[</span><span class="n">plot</span><span class="o">.</span><span class="n">_merged</span><span class="p">()</span> <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="n">plots</span><span class="p">]</span>
     <span class="n">ranges</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">wanted</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"x_range"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="s2">"y_range"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="p">(</span><span class="s2">"right_range"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span><span class="p">)):</span>
         <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="k">for</span> <span class="n">axes</span> <span class="ow">in</span> <span class="n">merged</span><span class="p">]</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">wanted</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">item</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">item</span><span class="o">.</span><span class="n">scale</span> <span class="o">==</span> <span class="s2">"category"</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">wanted</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">item</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">):</span>
             <span class="k">continue</span>
         <span class="n">joined</span> <span class="o">=</span> <span class="n">merge_axes</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="k">assert</span> <span class="n">joined</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">joined</span><span class="o">.</span><span class="n">scale</span> <span class="o">==</span> <span class="s2">"category"</span><span class="p">:</span>
+            <span class="n">ranges</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">joined</span><span class="o">.</span><span class="n">domain</span><span class="p">)</span>
+            <span class="k">continue</span>
         <span class="n">scale</span> <span class="o">=</span> <span class="n">joined</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
         <span class="n">ranges</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">scale</span><span class="o">.</span><span class="n">low</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">scale</span><span class="o">.</span><span class="n">high</span><span class="p">))</span>  <span class="c1"># type: ignore[attr-defined]</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">Plot</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="o">**</span><span class="n">plot</span><span class="o">.</span><span class="n">to_params</span><span class="p">(),</span> <span class="o">**</span><span class="n">ranges</span><span class="p">})</span> <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="n">plots</span><span class="p">]</span></div>
+    <span class="k">return</span> <span class="p">[</span><span class="n">Plot</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="o">**</span><span class="n">plot</span><span class="o">.</span><span class="n">to_params</span><span class="p">(),</span> <span class="o">**</span><span class="n">ranges</span><span class="p">})</span> <span class="k">if</span> <span class="n">ranges</span> <span class="k">else</span> <span class="n">plot</span> <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="n">plots</span><span class="p">]</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_copied</span><span class="p">(</span><span class="n">chart</span><span class="p">:</span> <span class="n">Chart</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Plot</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A new plot of copies of *chart*'s layers (*chart* itself when it is one), with its options."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">chart</span><span class="p">,</span> <span class="n">Plot</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Plot</span><span class="p">(</span><span class="n">_rebuilt</span><span class="p">(</span><span class="n">chart</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="n">chart</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">chart</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">to_params</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">Plot</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="o">**</span><span class="n">params</span><span class="p">,</span> <span class="s2">"layers"</span><span class="p">:</span> <span class="p">[</span><span class="n">_rebuilt</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">layers</span><span class="p">]})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rebuilt</span><span class="p">(</span><span class="n">layer</span><span class="p">:</span> <span class="n">Layer</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Layer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A layer made again from its parameters, on its own."""</span>
+    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">layer</span><span class="p">)(</span><span class="o">**</span><span class="n">layer</span><span class="o">.</span><span class="n">to_params</span><span class="p">())</span>
 </pre></div>
         </article>
       </div>
@@ -670,12 +718,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../../../../_static/documentation_options.js?v=75f08298"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

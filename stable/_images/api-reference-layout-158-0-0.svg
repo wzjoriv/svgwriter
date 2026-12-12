@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-5 -5 10 10" version="1.1">
-  <polygon points="-3,-3 3,0 -3,3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="6.96" height="6.96" viewBox="-3.48 -3.48 6.96 6.96" version="1.1">
+  <g>
+    <circle cx="0" cy="0" r="3"/>
+    <circle cx="0" cy="0" r="2"/>
+    <circle cx="0" cy="0" r="1"/>
+  </g>
 </svg>

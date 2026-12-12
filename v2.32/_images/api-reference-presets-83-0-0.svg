@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="1058" viewBox="0 0 776 1058" version="1.1">
+  <style id="sb8f578_svgwriter-theme" type="text/css">.sb8f578_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400 }</style>
+  <rect x="8" y="8" width="120" height="20" fill="aliceblue" stroke="#00000022"/>
+  <text x="8" y="39" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">aliceblue</text>
+  <rect x="136" y="8" width="120" height="20" fill="antiquewhite" stroke="#00000022"/>
+  <text x="136" y="39" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">antiquewhite</text>
+  <rect x="264" y="8" width="120" height="20" fill="aqua" stroke="#00000022"/>
+  <text x="264" y="39" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">aqua</text>
+  <rect x="392" y="8" width="120" height="20" fill="aquamarine" stroke="#00000022"/>
+  <text x="392" y="39" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">aquamarine</text>
+  <rect x="520" y="8" width="120" height="20" fill="azure" stroke="#00000022"/>
+  <text x="520" y="39" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">azure</text>
+  <rect x="648" y="8" width="120" height="20" fill="beige" stroke="#00000022"/>
+  <text x="648" y="39" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">beige</text>
+  <rect x="8" y="50" width="120" height="20" fill="bisque" stroke="#00000022"/>
+  <text x="8" y="81" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">bisque</text>
+  <rect x="136" y="50" width="120" height="20" fill="black" stroke="#00000022"/>
+  <text x="136" y="81" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">black</text>
+  <rect x="264" y="50" width="120" height="20" fill="blanchedalmond" stroke="#00000022"/>
+  <text x="264" y="81" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">blanchedalmond</text>
+  <rect x="392" y="50" width="120" height="20" fill="blue" stroke="#00000022"/>
+  <text x="392" y="81" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">blue</text>
+  <rect x="520" y="50" width="120" height="20" fill="blueviolet" stroke="#00000022"/>
+  <text x="520" y="81" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">blueviolet</text>
+  <rect x="648" y="50" width="120" height="20" fill="brown" stroke="#00000022"/>
+  <text x="648" y="81" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">brown</text>
+  <rect x="8" y="92" width="120" height="20" fill="burlywood" stroke="#00000022"/>
+  <text x="8" y="123" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">burlywood</text>
+  <rect x="136" y="92" width="120" height="20" fill="cadetblue" stroke="#00000022"/>
+  <text x="136" y="123" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">cadetblue</text>
+  <rect x="264" y="92" width="120" height="20" fill="chartreuse" stroke="#00000022"/>
+  <text x="264" y="123" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">chartreuse</text>
+  <rect x="392" y="92" width="120" height="20" fill="chocolate" stroke="#00000022"/>
+  <text x="392" y="123" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">chocolate</text>
+  <rect x="520" y="92" width="120" height="20" fill="coral" stroke="#00000022"/>
+  <text x="520" y="123" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">coral</text>
+  <rect x="648" y="92" width="120" height="20" fill="cornflowerblue" stroke="#00000022"/>
+  <text x="648" y="123" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">cornflowerblue</text>
+  <rect x="8" y="134" width="120" height="20" fill="cornsilk" stroke="#00000022"/>
+  <text x="8" y="165" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">cornsilk</text>
+  <rect x="136" y="134" width="120" height="20" fill="crimson" stroke="#00000022"/>
+  <text x="136" y="165" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">crimson</text>
+  <rect x="264" y="134" width="120" height="20" fill="cyan" stroke="#00000022"/>
+  <text x="264" y="165" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">cyan</text>
+  <rect x="392" y="134" width="120" height="20" fill="darkblue" stroke="#00000022"/>
+  <text x="392" y="165" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkblue</text>
+  <rect x="520" y="134" width="120" height="20" fill="darkcyan" stroke="#00000022"/>
+  <text x="520" y="165" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkcyan</text>
+  <rect x="648" y="134" width="120" height="20" fill="darkgoldenrod" stroke="#00000022"/>
+  <text x="648" y="165" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkgoldenrod</text>
+  <rect x="8" y="176" width="120" height="20" fill="darkgray" stroke="#00000022"/>
+  <text x="8" y="207" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkgray</text>
+  <rect x="136" y="176" width="120" height="20" fill="darkgreen" stroke="#00000022"/>
+  <text x="136" y="207" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkgreen</text>
+  <rect x="264" y="176" width="120" height="20" fill="darkgrey" stroke="#00000022"/>
+  <text x="264" y="207" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkgrey</text>
+  <rect x="392" y="176" width="120" height="20" fill="darkkhaki" stroke="#00000022"/>
+  <text x="392" y="207" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkkhaki</text>
+  <rect x="520" y="176" width="120" height="20" fill="darkmagenta" stroke="#00000022"/>
+  <text x="520" y="207" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkmagenta</text>
+  <rect x="648" y="176" width="120" height="20" fill="darkolivegreen" stroke="#00000022"/>
+  <text x="648" y="207" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkolivegreen</text>
+  <rect x="8" y="218" width="120" height="20" fill="darkorange" stroke="#00000022"/>
+  <text x="8" y="249" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkorange</text>
+  <rect x="136" y="218" width="120" height="20" fill="darkorchid" stroke="#00000022"/>
+  <text x="136" y="249" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkorchid</text>
+  <rect x="264" y="218" width="120" height="20" fill="darkred" stroke="#00000022"/>
+  <text x="264" y="249" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkred</text>
+  <rect x="392" y="218" width="120" height="20" fill="darksalmon" stroke="#00000022"/>
+  <text x="392" y="249" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darksalmon</text>
+  <rect x="520" y="218" width="120" height="20" fill="darkseagreen" stroke="#00000022"/>
+  <text x="520" y="249" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkseagreen</text>
+  <rect x="648" y="218" width="120" height="20" fill="darkslateblue" stroke="#00000022"/>
+  <text x="648" y="249" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkslateblue</text>
+  <rect x="8" y="260" width="120" height="20" fill="darkslategray" stroke="#00000022"/>
+  <text x="8" y="291" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkslategray</text>
+  <rect x="136" y="260" width="120" height="20" fill="darkslategrey" stroke="#00000022"/>
+  <text x="136" y="291" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkslategrey</text>
+  <rect x="264" y="260" width="120" height="20" fill="darkturquoise" stroke="#00000022"/>
+  <text x="264" y="291" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkturquoise</text>
+  <rect x="392" y="260" width="120" height="20" fill="darkviolet" stroke="#00000022"/>
+  <text x="392" y="291" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">darkviolet</text>
+  <rect x="520" y="260" width="120" height="20" fill="deeppink" stroke="#00000022"/>
+  <text x="520" y="291" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">deeppink</text>
+  <rect x="648" y="260" width="120" height="20" fill="deepskyblue" stroke="#00000022"/>
+  <text x="648" y="291" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">deepskyblue</text>
+  <rect x="8" y="302" width="120" height="20" fill="dimgray" stroke="#00000022"/>
+  <text x="8" y="333" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">dimgray</text>
+  <rect x="136" y="302" width="120" height="20" fill="dimgrey" stroke="#00000022"/>
+  <text x="136" y="333" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">dimgrey</text>
+  <rect x="264" y="302" width="120" height="20" fill="dodgerblue" stroke="#00000022"/>
+  <text x="264" y="333" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">dodgerblue</text>
+  <rect x="392" y="302" width="120" height="20" fill="firebrick" stroke="#00000022"/>
+  <text x="392" y="333" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">firebrick</text>
+  <rect x="520" y="302" width="120" height="20" fill="floralwhite" stroke="#00000022"/>
+  <text x="520" y="333" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">floralwhite</text>
+  <rect x="648" y="302" width="120" height="20" fill="forestgreen" stroke="#00000022"/>
+  <text x="648" y="333" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">forestgreen</text>
+  <rect x="8" y="344" width="120" height="20" fill="fuchsia" stroke="#00000022"/>
+  <text x="8" y="375" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">fuchsia</text>
+  <rect x="136" y="344" width="120" height="20" fill="gainsboro" stroke="#00000022"/>
+  <text x="136" y="375" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">gainsboro</text>
+  <rect x="264" y="344" width="120" height="20" fill="ghostwhite" stroke="#00000022"/>
+  <text x="264" y="375" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">ghostwhite</text>
+  <rect x="392" y="344" width="120" height="20" fill="gold" stroke="#00000022"/>
+  <text x="392" y="375" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">gold</text>
+  <rect x="520" y="344" width="120" height="20" fill="goldenrod" stroke="#00000022"/>
+  <text x="520" y="375" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">goldenrod</text>
+  <rect x="648" y="344" width="120" height="20" fill="gray" stroke="#00000022"/>
+  <text x="648" y="375" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">gray</text>
+  <rect x="8" y="386" width="120" height="20" fill="green" stroke="#00000022"/>
+  <text x="8" y="417" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">green</text>
+  <rect x="136" y="386" width="120" height="20" fill="greenyellow" stroke="#00000022"/>
+  <text x="136" y="417" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">greenyellow</text>
+  <rect x="264" y="386" width="120" height="20" fill="grey" stroke="#00000022"/>
+  <text x="264" y="417" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">grey</text>
+  <rect x="392" y="386" width="120" height="20" fill="honeydew" stroke="#00000022"/>
+  <text x="392" y="417" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">honeydew</text>
+  <rect x="520" y="386" width="120" height="20" fill="hotpink" stroke="#00000022"/>
+  <text x="520" y="417" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">hotpink</text>
+  <rect x="648" y="386" width="120" height="20" fill="indianred" stroke="#00000022"/>
+  <text x="648" y="417" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">indianred</text>
+  <rect x="8" y="428" width="120" height="20" fill="indigo" stroke="#00000022"/>
+  <text x="8" y="459" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">indigo</text>
+  <rect x="136" y="428" width="120" height="20" fill="ivory" stroke="#00000022"/>
+  <text x="136" y="459" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">ivory</text>
+  <rect x="264" y="428" width="120" height="20" fill="khaki" stroke="#00000022"/>
+  <text x="264" y="459" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">khaki</text>
+  <rect x="392" y="428" width="120" height="20" fill="lavender" stroke="#00000022"/>
+  <text x="392" y="459" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lavender</text>
+  <rect x="520" y="428" width="120" height="20" fill="lavenderblush" stroke="#00000022"/>
+  <text x="520" y="459" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lavenderblush</text>
+  <rect x="648" y="428" width="120" height="20" fill="lawngreen" stroke="#00000022"/>
+  <text x="648" y="459" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lawngreen</text>
+  <rect x="8" y="470" width="120" height="20" fill="lemonchiffon" stroke="#00000022"/>
+  <text x="8" y="501" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lemonchiffon</text>
+  <rect x="136" y="470" width="120" height="20" fill="lightblue" stroke="#00000022"/>
+  <text x="136" y="501" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightblue</text>
+  <rect x="264" y="470" width="120" height="20" fill="lightcoral" stroke="#00000022"/>
+  <text x="264" y="501" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightcoral</text>
+  <rect x="392" y="470" width="120" height="20" fill="lightcyan" stroke="#00000022"/>
+  <text x="392" y="501" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightcyan</text>
+  <rect x="520" y="470" width="120" height="20" fill="lightgoldenrodyellow" stroke="#00000022"/>
+  <text x="520" y="501" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightgoldenrodyellow</text>
+  <rect x="648" y="470" width="120" height="20" fill="lightgray" stroke="#00000022"/>
+  <text x="648" y="501" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightgray</text>
+  <rect x="8" y="512" width="120" height="20" fill="lightgreen" stroke="#00000022"/>
+  <text x="8" y="543" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightgreen</text>
+  <rect x="136" y="512" width="120" height="20" fill="lightgrey" stroke="#00000022"/>
+  <text x="136" y="543" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightgrey</text>
+  <rect x="264" y="512" width="120" height="20" fill="lightpink" stroke="#00000022"/>
+  <text x="264" y="543" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightpink</text>
+  <rect x="392" y="512" width="120" height="20" fill="lightsalmon" stroke="#00000022"/>
+  <text x="392" y="543" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightsalmon</text>
+  <rect x="520" y="512" width="120" height="20" fill="lightseagreen" stroke="#00000022"/>
+  <text x="520" y="543" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightseagreen</text>
+  <rect x="648" y="512" width="120" height="20" fill="lightskyblue" stroke="#00000022"/>
+  <text x="648" y="543" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightskyblue</text>
+  <rect x="8" y="554" width="120" height="20" fill="lightslategray" stroke="#00000022"/>
+  <text x="8" y="585" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightslategray</text>
+  <rect x="136" y="554" width="120" height="20" fill="lightslategrey" stroke="#00000022"/>
+  <text x="136" y="585" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightslategrey</text>
+  <rect x="264" y="554" width="120" height="20" fill="lightsteelblue" stroke="#00000022"/>
+  <text x="264" y="585" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightsteelblue</text>
+  <rect x="392" y="554" width="120" height="20" fill="lightyellow" stroke="#00000022"/>
+  <text x="392" y="585" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lightyellow</text>
+  <rect x="520" y="554" width="120" height="20" fill="lime" stroke="#00000022"/>
+  <text x="520" y="585" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">lime</text>
+  <rect x="648" y="554" width="120" height="20" fill="limegreen" stroke="#00000022"/>
+  <text x="648" y="585" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">limegreen</text>
+  <rect x="8" y="596" width="120" height="20" fill="linen" stroke="#00000022"/>
+  <text x="8" y="627" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">linen</text>
+  <rect x="136" y="596" width="120" height="20" fill="magenta" stroke="#00000022"/>
+  <text x="136" y="627" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">magenta</text>
+  <rect x="264" y="596" width="120" height="20" fill="maroon" stroke="#00000022"/>
+  <text x="264" y="627" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">maroon</text>
+  <rect x="392" y="596" width="120" height="20" fill="mediumaquamarine" stroke="#00000022"/>
+  <text x="392" y="627" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumaquamarine</text>
+  <rect x="520" y="596" width="120" height="20" fill="mediumblue" stroke="#00000022"/>
+  <text x="520" y="627" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumblue</text>
+  <rect x="648" y="596" width="120" height="20" fill="mediumorchid" stroke="#00000022"/>
+  <text x="648" y="627" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumorchid</text>
+  <rect x="8" y="638" width="120" height="20" fill="mediumpurple" stroke="#00000022"/>
+  <text x="8" y="669" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumpurple</text>
+  <rect x="136" y="638" width="120" height="20" fill="mediumseagreen" stroke="#00000022"/>
+  <text x="136" y="669" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumseagreen</text>
+  <rect x="264" y="638" width="120" height="20" fill="mediumslateblue" stroke="#00000022"/>
+  <text x="264" y="669" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumslateblue</text>
+  <rect x="392" y="638" width="120" height="20" fill="mediumspringgreen" stroke="#00000022"/>
+  <text x="392" y="669" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumspringgreen</text>
+  <rect x="520" y="638" width="120" height="20" fill="mediumturquoise" stroke="#00000022"/>
+  <text x="520" y="669" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumturquoise</text>
+  <rect x="648" y="638" width="120" height="20" fill="mediumvioletred" stroke="#00000022"/>
+  <text x="648" y="669" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mediumvioletred</text>
+  <rect x="8" y="680" width="120" height="20" fill="midnightblue" stroke="#00000022"/>
+  <text x="8" y="711" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">midnightblue</text>
+  <rect x="136" y="680" width="120" height="20" fill="mintcream" stroke="#00000022"/>
+  <text x="136" y="711" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mintcream</text>
+  <rect x="264" y="680" width="120" height="20" fill="mistyrose" stroke="#00000022"/>
+  <text x="264" y="711" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">mistyrose</text>
+  <rect x="392" y="680" width="120" height="20" fill="moccasin" stroke="#00000022"/>
+  <text x="392" y="711" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">moccasin</text>
+  <rect x="520" y="680" width="120" height="20" fill="navajowhite" stroke="#00000022"/>
+  <text x="520" y="711" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">navajowhite</text>
+  <rect x="648" y="680" width="120" height="20" fill="navy" stroke="#00000022"/>
+  <text x="648" y="711" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">navy</text>
+  <rect x="8" y="722" width="120" height="20" fill="oldlace" stroke="#00000022"/>
+  <text x="8" y="753" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">oldlace</text>
+  <rect x="136" y="722" width="120" height="20" fill="olive" stroke="#00000022"/>
+  <text x="136" y="753" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">olive</text>
+  <rect x="264" y="722" width="120" height="20" fill="olivedrab" stroke="#00000022"/>
+  <text x="264" y="753" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">olivedrab</text>
+  <rect x="392" y="722" width="120" height="20" fill="orange" stroke="#00000022"/>
+  <text x="392" y="753" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">orange</text>
+  <rect x="520" y="722" width="120" height="20" fill="orangered" stroke="#00000022"/>
+  <text x="520" y="753" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">orangered</text>
+  <rect x="648" y="722" width="120" height="20" fill="orchid" stroke="#00000022"/>
+  <text x="648" y="753" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">orchid</text>
+  <rect x="8" y="764" width="120" height="20" fill="palegoldenrod" stroke="#00000022"/>
+  <text x="8" y="795" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">palegoldenrod</text>
+  <rect x="136" y="764" width="120" height="20" fill="palegreen" stroke="#00000022"/>
+  <text x="136" y="795" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">palegreen</text>
+  <rect x="264" y="764" width="120" height="20" fill="paleturquoise" stroke="#00000022"/>
+  <text x="264" y="795" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">paleturquoise</text>
+  <rect x="392" y="764" width="120" height="20" fill="palevioletred" stroke="#00000022"/>
+  <text x="392" y="795" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">palevioletred</text>
+  <rect x="520" y="764" width="120" height="20" fill="papayawhip" stroke="#00000022"/>
+  <text x="520" y="795" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">papayawhip</text>
+  <rect x="648" y="764" width="120" height="20" fill="peachpuff" stroke="#00000022"/>
+  <text x="648" y="795" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">peachpuff</text>
+  <rect x="8" y="806" width="120" height="20" fill="peru" stroke="#00000022"/>
+  <text x="8" y="837" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">peru</text>
+  <rect x="136" y="806" width="120" height="20" fill="pink" stroke="#00000022"/>
+  <text x="136" y="837" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">pink</text>
+  <rect x="264" y="806" width="120" height="20" fill="plum" stroke="#00000022"/>
+  <text x="264" y="837" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">plum</text>
+  <rect x="392" y="806" width="120" height="20" fill="powderblue" stroke="#00000022"/>
+  <text x="392" y="837" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">powderblue</text>
+  <rect x="520" y="806" width="120" height="20" fill="purple" stroke="#00000022"/>
+  <text x="520" y="837" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">purple</text>
+  <rect x="648" y="806" width="120" height="20" fill="rebeccapurple" stroke="#00000022"/>
+  <text x="648" y="837" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">rebeccapurple</text>
+  <rect x="8" y="848" width="120" height="20" fill="red" stroke="#00000022"/>
+  <text x="8" y="879" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">red</text>
+  <rect x="136" y="848" width="120" height="20" fill="rosybrown" stroke="#00000022"/>
+  <text x="136" y="879" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">rosybrown</text>
+  <rect x="264" y="848" width="120" height="20" fill="royalblue" stroke="#00000022"/>
+  <text x="264" y="879" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">royalblue</text>
+  <rect x="392" y="848" width="120" height="20" fill="saddlebrown" stroke="#00000022"/>
+  <text x="392" y="879" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">saddlebrown</text>
+  <rect x="520" y="848" width="120" height="20" fill="salmon" stroke="#00000022"/>
+  <text x="520" y="879" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">salmon</text>
+  <rect x="648" y="848" width="120" height="20" fill="sandybrown" stroke="#00000022"/>
+  <text x="648" y="879" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">sandybrown</text>
+  <rect x="8" y="890" width="120" height="20" fill="seagreen" stroke="#00000022"/>
+  <text x="8" y="921" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">seagreen</text>
+  <rect x="136" y="890" width="120" height="20" fill="seashell" stroke="#00000022"/>
+  <text x="136" y="921" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">seashell</text>
+  <rect x="264" y="890" width="120" height="20" fill="sienna" stroke="#00000022"/>
+  <text x="264" y="921" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">sienna</text>
+  <rect x="392" y="890" width="120" height="20" fill="silver" stroke="#00000022"/>
+  <text x="392" y="921" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">silver</text>
+  <rect x="520" y="890" width="120" height="20" fill="skyblue" stroke="#00000022"/>
+  <text x="520" y="921" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">skyblue</text>
+  <rect x="648" y="890" width="120" height="20" fill="slateblue" stroke="#00000022"/>
+  <text x="648" y="921" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">slateblue</text>
+  <rect x="8" y="932" width="120" height="20" fill="slategray" stroke="#00000022"/>
+  <text x="8" y="963" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">slategray</text>
+  <rect x="136" y="932" width="120" height="20" fill="slategrey" stroke="#00000022"/>
+  <text x="136" y="963" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">slategrey</text>
+  <rect x="264" y="932" width="120" height="20" fill="snow" stroke="#00000022"/>
+  <text x="264" y="963" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">snow</text>
+  <rect x="392" y="932" width="120" height="20" fill="springgreen" stroke="#00000022"/>
+  <text x="392" y="963" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">springgreen</text>
+  <rect x="520" y="932" width="120" height="20" fill="steelblue" stroke="#00000022"/>
+  <text x="520" y="963" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">steelblue</text>
+  <rect x="648" y="932" width="120" height="20" fill="tan" stroke="#00000022"/>
+  <text x="648" y="963" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">tan</text>
+  <rect x="8" y="974" width="120" height="20" fill="teal" stroke="#00000022"/>
+  <text x="8" y="1005" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">teal</text>
+  <rect x="136" y="974" width="120" height="20" fill="thistle" stroke="#00000022"/>
+  <text x="136" y="1005" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">thistle</text>
+  <rect x="264" y="974" width="120" height="20" fill="tomato" stroke="#00000022"/>
+  <text x="264" y="1005" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">tomato</text>
+  <rect x="392" y="974" width="120" height="20" fill="turquoise" stroke="#00000022"/>
+  <text x="392" y="1005" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">turquoise</text>
+  <rect x="520" y="974" width="120" height="20" fill="violet" stroke="#00000022"/>
+  <text x="520" y="1005" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">violet</text>
+  <rect x="648" y="974" width="120" height="20" fill="wheat" stroke="#00000022"/>
+  <text x="648" y="1005" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">wheat</text>
+  <rect x="8" y="1016" width="120" height="20" fill="white" stroke="#00000022"/>
+  <text x="8" y="1047" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">white</text>
+  <rect x="136" y="1016" width="120" height="20" fill="whitesmoke" stroke="#00000022"/>
+  <text x="136" y="1047" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">whitesmoke</text>
+  <rect x="264" y="1016" width="120" height="20" fill="yellow" stroke="#00000022"/>
+  <text x="264" y="1047" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">yellow</text>
+  <rect x="392" y="1016" width="120" height="20" fill="yellowgreen" stroke="#00000022"/>
+  <text x="392" y="1047" style="font-size:10" class="sb8f578_role-text" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="400">yellowgreen</text>
+</svg>

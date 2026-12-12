@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="100" viewBox="0 0 200 100" version="1.1">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;white&quot;,&quot;gap&quot;:6}" svgwriter:hash="a96ac9b0a93fc241">
+    <rect x="0" y="0" width="53" height="57.75" fill="white"/>
+    <text transform="translate(8 22.4844)">Title</text>
+    <text transform="translate(8 46.3594)">Body</text>
+  </g>
+</svg>

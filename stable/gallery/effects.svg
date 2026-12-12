@@ -55,7 +55,7 @@
       <stop offset="0.9" stop-color="#6899b8"/>
       <stop offset="1" stop-color="#5c8fb0"/>
     </linearGradient>
-    <filter id="filter3" x="0.1255" y="-0.7037" width="0.1631" height="2.1893" color-interpolation-filters="sRGB">
+    <filter id="filter3" x="0.1227" y="-0.7037" width="0.1621" height="2.1893" color-interpolation-filters="sRGB">
       <feGaussianBlur id="feGaussianBlur4" in="SourceGraphic" stdDeviation="4.963 0" result="feGaussianBlur4-out"/>
       <feOffset id="feOffset2" in="feGaussianBlur4-out" dx="-6.204" dy="0" result="feOffset2-out">
         <animate attributeName="dx" values="-3.722;-9.926;-3.722" dur="1.6s" repeatCount="indefinite"/>
@@ -89,7 +89,7 @@
       <stop offset="0.95" stop-color="#7b0612"/>
       <stop offset="1" stop-color="#6a040f"/>
     </linearGradient>
-    <filter id="filter4" x="0.3737" y="-0.9" width="0.1917" height="2.8" color-interpolation-filters="sRGB">
+    <filter id="filter4" x="0.3703" y="-0.9" width="0.1927" height="2.8" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence2" baseFrequency="0.0315 0.0882" numOctaves="2" seed="0" type="turbulence" result="feTurbulence2-out">
         <animate attributeName="baseFrequency" values="0.0315 0.0882;0.0378 0.126;0.0277 0.1071;0.0315 0.0882" dur="1.2s" repeatCount="indefinite"/>
       </feTurbulence>
@@ -115,7 +115,7 @@
       <stop offset="0.9" stop-color="#c5daee"/>
       <stop offset="1" stop-color="#bcd4ea"/>
     </linearGradient>
-    <filter id="filter5" x="0.7115" y="-0.6319" width="0.161" height="2.0747" color-interpolation-filters="sRGB">
+    <filter id="filter5" x="0.7099" y="-0.6319" width="0.1618" height="2.0747" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence3" baseFrequency="0.3062" numOctaves="1" seed="0" type="fractalNoise" result="feTurbulence3-out"/>
       <feColorMatrix id="feColorMatrix2" in="feTurbulence3-out" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 14 0 0 0 -10" result="feColorMatrix2-out"/>
       <feOffset id="feOffset3" in="feColorMatrix2-out" dx="0" dy="0" result="feOffset3-out">

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="340" height="60" viewBox="0 0 340 60" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;padding&quot;:10,&quot;gap&quot;:24,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b51723d9f2dbbdbf">
+    <circle cx="0" cy="0" r="8" fill="steelblue" transform="translate(18 26)"/>
+    <circle cx="0" cy="0" r="8" fill="steelblue" transform="translate(58 26)"/>
+    <circle cx="0" cy="0" r="8" fill="steelblue" transform="matrix(2 0 0 2 106 26)"/>
+    <rect x="0" y="0" width="24" height="6" fill="tomato" transform="translate(144.6066 23) rotate(45 12 3)"/>
+    <circle cx="0" cy="0" r="8" fill="steelblue" transform="translate(199.2132 26)"/>
+    <path d="M8 0 A8 8 0 0 1 -8 0 A8 8 0 0 1 8 0 Z M28 0 A8 8 0 0 1 12 0 A8 8 0 0 1 28 0 Z" fill="steelblue" transform="translate(239.2132 26)"/>
+  </g>
+</svg>

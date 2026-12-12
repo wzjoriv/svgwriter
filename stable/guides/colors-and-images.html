@@ -7,10 +7,11 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Colors and images - svgwriter 2.31.0</title>
+        <title>Colors and images - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -170,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -711,7 +712,8 @@ built-in “Coated CMYK” profile of LittleCMS, close to ISO 12647-2 PC1), so p
 press pass the printer’s ICC profile instead, which goes through LittleCMS:
 <code class="docutils literal notranslate"><span class="pre">svg.Image(ink,</span> <span class="pre">profile=open(&quot;press.icc&quot;,</span> <span class="pre">&quot;rb&quot;).read())</span></code> and <code class="docutils literal notranslate"><span class="pre">img.to_array(profile=...)</span></code>. CMYK pixels stay
 ink: <code class="docutils literal notranslate"><span class="pre">img.color[&quot;k&quot;]</span> <span class="pre">*=</span> <span class="pre">0.9</span></code> changes the black plate alone, <code class="docutils literal notranslate"><span class="pre">img.encode(&quot;tiff&quot;)</span></code> writes the ink with its
-profile, and a CMYK TIFF opens with its plates and profile. Add alpha by
+profile, and a CMYK TIFF opens with its plates and profile. A PDF holds the ink too, with or without
+<code class="docutils literal notranslate"><span class="pre">icc=</span></code>, and reopens with it. Add alpha by
 assigning <code class="docutils literal notranslate"><span class="pre">img.alpha</span></code>, and remove it with <code class="docutils literal notranslate"><span class="pre">img.alpha</span> <span class="pre">=</span> <span class="pre">1.0</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.color.convert_array(values,</span> <span class="pre">&quot;srgb&quot;,</span> <span class="pre">&quot;lab&quot;)</span></code> converts any <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code> array between the CSS spaces.</p>
 <section id="channel-names">
 <h4>Channel names<a class="headerlink" href="#channel-names" title="Link to this heading">¶</a></h4>
@@ -888,12 +890,13 @@ composites onto a whole image.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../_static/documentation_options.js?v=75f08298"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

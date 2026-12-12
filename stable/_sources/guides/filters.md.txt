@@ -171,7 +171,7 @@ text on it ([24 Presets](https://github.com/wzjoriv/svgwriter/blob/main/tutorial
 |---|---|
 | Color, as in CSS `filter` | `grayscale`, `sepia`, `saturate`, `hue_rotate`, `brightness`, `contrast`, `invert`, `opacity` |
 | Image looks | `sharpen`, `posterize`, `threshold`, `solarize`, `mosaic`, `vignette`, `noise`, `grain`, `duotone` |
-| Photo and art looks | `faded`, `warm`, `cool`, `noir`, `chromatic_aberration`, `sketch`, `frosted`, `neon`, `watercolor` |
+| Photo and art looks | `faded`, `warm`, `cool`, `noir`, `chromatic_aberration`, `sketch`, `frosted`, `neon`, `watercolor`, `vintage` |
 | Distortions | `wave`, `ripple`, `displace`, `dilate`, `erode`, `blur` |
 | Light | `point_light`, `spot_light`, `bevel`, `relief`, `emboss` |
 | Shadows and edges | `drop_shadow`, `elevation`, `inner_shadow`, `long_shadow`, `glow`, `outline`, `goo` |
@@ -186,7 +186,7 @@ is a visible amount instead (`saturate(2)`, `brightness(1.5)`, `hue_rotate(90)`,
 ```python
 photo = svg.Document(240, 60)
 for index, look in enumerate([svg.filters.sepia(), svg.filters.hue_rotate("0.25turn"),
-                              svg.filters.contrast(2) >> svg.filters.vignette(0.8)]):
+                              svg.filters.vintage()]):
     photo.rect(10 + index * 80, 10, 60, 40, fill=svg.gradients.sunset(), filter=look)
 ```
 
@@ -195,7 +195,7 @@ They combine with the operators above: `svg.filters.sepia() >> svg.filters.grain
 
 - `mosaic` samples one point per cell (SVG has no averaging primitive), so details between samples can
   drop out; cells start at the element's top left corner.
-- `point_light`, `spot_light` and `vignette` place their light and shading in fractions of the element's
+- `point_light`, `spot_light`, `vignette` and `vintage` place their light and shading in fractions of the element's
   box, so they fit any element; the noise-based filters (`noise`, `grain`, `wave`, `ripple`, `displace`,
   `frosted`, `watercolor`) take a `seed=` for a different but repeatable pattern.
 - `sharpen` and `sketch` use a pixel kernel, which browsers run on screen pixels, so their strength shifts a

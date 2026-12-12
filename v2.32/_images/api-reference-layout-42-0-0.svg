@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="128" viewBox="-3 -3 25 16" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;}" svgwriter:hash="45cb592ed219970a">
+    <rect x="0" y="0" width="10" height="10" stroke="black" stroke-width="2"/>
+    <rect x="0" y="0" width="10" height="10" transform="translate(10)"/>
+  </g>
+</svg>

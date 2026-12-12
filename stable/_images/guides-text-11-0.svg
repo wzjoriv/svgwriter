@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="71.3013" viewBox="1.1406 13.6875 80.6875 28.7656" version="1.1">
-  <text x="0" y="40" font-family="Brand Sans" font-size="32">Hello</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="100" viewBox="0 0 340 100" version="1.1">
+  <text x="10" y="30" font-family="'Roboto Flex', Bahnschrift, 'Segoe UI Variable Text', sans-serif" font-size="22">Regular</text>
+  <text x="10" y="60" style="font-variation-settings:&quot;GRAD&quot; 50, &quot;wdth&quot; 80, &quot;wght&quot; 700" font-family="'Roboto Flex', Bahnschrift, 'Segoe UI Variable Text', sans-serif" font-size="22" font-variation-settings="&quot;GRAD&quot; 50, &quot;wdth&quot; 80, &quot;wght&quot; 700">Bold and narrow</text>
+  <text x="10" y="85" font-family="'Roboto Flex', Bahnschrift, 'Segoe UI Variable Text', sans-serif" font-size="9">Caption at its own optical size</text>
+  <text x="170" y="85" style="font-optical-sizing:none" font-family="'Roboto Flex', Bahnschrift, 'Segoe UI Variable Text', sans-serif" font-size="9" font-optical-sizing="none">Caption with the default optical size</text>
 </svg>

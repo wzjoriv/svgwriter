@@ -1,73 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="363.0703" height="218.0381" viewBox="-10.5703 1.8693 363.0703 218.0381" version="1.1">
-  <style id="sc98585_svgwriter-theme" type="text/css">.sc98585_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
-.sc98585_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.sc98585_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.sc98585_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
+  <style id="s9938b6_svgwriter-theme" type="text/css">.s9938b6_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s9938b6_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s9938b6_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s9938b6_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
   <g>
     <g transform="translate(12 203)">
       <animateTransform attributeName="transform" values="0 0;0 0;9 0;9 0;0 0;0 0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" additive="sum" begin="0s" dur="0.8s" fill="freeze" type="translate"/>
-      <text x="56.3333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick"><animate attributeName="x" values="56.3333;56.3333;54.8333;54.8333;56.3333;56.3333" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1</text>
-      <text x="169" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick"><animate attributeName="x" values="169;169;164.5;164.5;169;169" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>2</text>
-      <text x="281.6667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick"><animate attributeName="x" values="281.667;281.667;274.167;274.167;281.667;281.667" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>3</text>
+      <text x="56.3333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick"><animate attributeName="x" values="56.3333;56.3333;54.8333;54.8333;56.3333;56.3333" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1</text>
+      <text x="169" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick"><animate attributeName="x" values="169;169;164.5;164.5;169;169" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>2</text>
+      <text x="281.6667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick"><animate attributeName="x" values="281.667;281.667;274.167;274.167;281.667;281.667" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>3</text>
     </g>
     <g transform="translate(12 7.7)">
       <animateTransform attributeName="transform" values="0 0;0 0;9 0;9 0;0 0;0 0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" additive="sum" begin="0s" dur="0.8s" fill="freeze" type="translate"/>
-      <line x1="0" y1="195.3" x2="338" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sc98585_role-chart-grid">
+      <line x1="0" y1="195.3" x2="338" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9938b6_role-chart-grid">
         <animate attributeName="x2" values="338;338;329;329;338;338" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
       </line>
-      <line x1="0" y1="130.2" x2="338" y2="130.2" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sc98585_role-chart-grid">
+      <line x1="0" y1="130.2" x2="338" y2="130.2" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9938b6_role-chart-grid">
         <animate attributeName="x2" values="338;338;329;329;338;338" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y1" values="130.2;130.2;156.24;156.24;130.2;130.2" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y2" values="130.2;130.2;156.24;156.24;130.2;130.2" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
       </line>
-      <line x1="0" y1="65.1" x2="338" y2="65.1" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sc98585_role-chart-grid">
+      <line x1="0" y1="65.1" x2="338" y2="65.1" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9938b6_role-chart-grid">
         <animate attributeName="x2" values="338;338;329;329;338;338" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y1" values="65.1;65.1;117.18;117.18;65.1;65.1" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y2" values="65.1;65.1;117.18;117.18;65.1;65.1" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
       </line>
-      <line x1="0" y1="0" x2="338" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sc98585_role-chart-grid">
+      <line x1="0" y1="0" x2="338" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9938b6_role-chart-grid">
         <animate attributeName="x2" values="338;338;329;329;338;338" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y1" values="0;0;78.12;78.12;0;0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y2" values="0;0;78.12;78.12;0;0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
       </line>
-      <line x1="0" y1="39.06" x2="329" y2="39.06" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sc98585_role-chart-grid" visibility="hidden">
-        <set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/>
-        <set attributeName="visibility" begin="0.433333s" fill="freeze" to="hidden"/>
+      <line x1="0" y1="39.06" x2="329" y2="39.06" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9938b6_role-chart-grid" visibility="hidden">
+        <set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>
       </line>
-      <line x1="0" y1="0" x2="329" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sc98585_role-chart-grid" visibility="hidden">
-        <set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/>
-        <set attributeName="visibility" begin="0.433333s" fill="freeze" to="hidden"/>
+      <line x1="0" y1="0" x2="329" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9938b6_role-chart-grid" visibility="hidden">
+        <set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>
       </line>
-      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick">0</text>
-      <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick"><set attributeName="visibility" begin="0.2s" fill="freeze" to="hidden"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="visible"/><animate attributeName="y" values="134.05;134.05;160.09;160.09;134.05;134.05" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1</text>
-      <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="hidden"/><animate attributeName="y" values="134.05;134.05;160.09;160.09;134.05;134.05" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>0.5</text>
-      <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick"><set attributeName="visibility" begin="0.2s" fill="freeze" to="hidden"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="visible"/><animate attributeName="y" values="68.95;68.95;121.03;121.03;68.95;68.95" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>2</text>
-      <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="hidden"/><animate attributeName="y" values="68.95;68.95;121.03;121.03;68.95;68.95" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1.0</text>
-      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick"><set attributeName="visibility" begin="0.2s" fill="freeze" to="hidden"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="visible"/><animate attributeName="y" values="3.85;3.85;81.97;81.97;3.85;3.85" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>3</text>
-      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="hidden"/><animate attributeName="y" values="3.85;3.85;81.97;81.97;3.85;3.85" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1.5</text>
-      <text x="-6" y="42.91" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="hidden"/>2.0</text>
-      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sc98585_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/><set attributeName="visibility" begin="0.433333s" fill="freeze" to="hidden"/>2.5</text>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick">0</text>
+      <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="134.05;134.05;160.09;160.09;134.05;134.05" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1</text>
+      <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="134.05;134.05;160.09;160.09;134.05;134.05" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>0.5</text>
+      <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="68.95;68.95;121.03;121.03;68.95;68.95" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>2</text>
+      <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="68.95;68.95;121.03;121.03;68.95;68.95" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1.0</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="3.85;3.85;81.97;81.97;3.85;3.85" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>3</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="3.85;3.85;81.97;81.97;3.85;3.85" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1.5</text>
+      <text x="-6" y="42.91" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>2.0</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s9938b6_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>2.5</text>
     </g>
     <g>
-      <rect x="26.0833" y="7.7" width="84.5" height="195.3" rx="2" fill="#0f766e" stroke="none" class="sc98585_role-chart-series-1">
+      <rect x="26.0833" y="7.7" width="84.5" height="195.3" rx="2" fill="#0f766e" stroke="none" class="s9938b6_role-chart-series-1">
         <animate attributeName="height" values="195.3;168.175;195.3;156.24;124.775;65.1" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="width" values="84.5;84.5;82.25;82.25;84.5;84.5" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="x" values="26.0833;26.0833;34.7083;34.7083;26.0833;26.0833" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y" values="7.7;34.825;7.7;46.76;78.225;137.9" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
       </rect>
-      <rect x="138.75" y="137.9" width="84.5" height="65.1" rx="2" fill="#0f766e" stroke="none" class="sc98585_role-chart-series-1">
+      <rect x="138.75" y="137.9" width="84.5" height="65.1" rx="2" fill="#0f766e" stroke="none" class="s9938b6_role-chart-series-1">
         <animate attributeName="height" values="65.1;78.6625;97.65;117.18;100.362;130.2" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="width" values="84.5;84.5;82.25;82.25;84.5;84.5" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="x" values="138.75;138.75;144.375;144.375;138.75;138.75" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y" values="137.9;124.338;105.35;85.82;102.638;72.8" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
       </rect>
-      <rect x="251.4167" y="72.8" width="84.5" height="130.2" rx="2" fill="#0f766e" stroke="none" class="sc98585_role-chart-series-1">
+      <rect x="251.4167" y="72.8" width="84.5" height="130.2" rx="2" fill="#0f766e" stroke="none" class="s9938b6_role-chart-series-1">
         <animate attributeName="height" values="130.2;143.762;175.77;195.3;165.463;195.3" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="width" values="84.5;84.5;82.25;82.25;84.5;84.5" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="x" values="251.417;251.417;254.042;254.042;251.417;251.417" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
         <animate attributeName="y" values="72.8;59.2375;27.23;7.7;37.5375;7.7" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
       </rect>
-      <line x1="12" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="sc98585_role-chart-axis">
+      <line x1="12" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="s9938b6_role-chart-axis">
         <animate attributeName="x1" values="12;12;21;21;12;12" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
       </line>
     </g>

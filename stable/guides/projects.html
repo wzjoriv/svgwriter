@@ -7,10 +7,11 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Projects - svgwriter 2.31.0</title>
+        <title>Projects - svgwriter 2.32.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -170,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.32.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.32.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.31.0</span>
+  <span class="sidebar-versions-label">2.32.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -351,20 +352,29 @@ asks in a terminal. With the optional <code class="docutils literal notranslate"
 prompts for the preset (each with its description), script or notebook, theme, page size (common names or
 a custom width and height) and the project name when <code class="docutils literal notranslate"><span class="pre">NAME</span></code> is left out; without it, a numbered menu picks
 the preset. Naming the preset skips the other prompts too (every unset choice takes the preset’s own), and
-input that is not a terminal never prompts, so scripts stay non-interactive:</p>
+input that is not a terminal never prompts, so scripts stay non-interactive.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--theme</span></code> names a built-in theme that <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code> extends, and <code class="docutils literal notranslate"><span class="pre">--size</span></code> a size name or <code class="docutils literal notranslate"><span class="pre">WIDTH,HEIGHT</span></code>
+(numbers or lengths such as <code class="docutils literal notranslate"><span class="pre">50cm,70cm</span></code>) written to <code class="docutils literal notranslate"><span class="pre">svgwriter.toml</span></code>; both default to the preset’s own.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="cli" for="sd-tab-item-0">
+Command line</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">svgwriter new my-poster --preset poster --theme dracula --size a3</span>
 <span class="go">svgwriter new my-deck --preset slides --notebook --size 1920,1080</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">--theme</span></code> names a built-in theme that <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code> extends, and <code class="docutils literal notranslate"><span class="pre">--size</span></code> a size name or <code class="docutils literal notranslate"><span class="pre">WIDTH,HEIGHT</span></code>
-(numbers or lengths such as <code class="docutils literal notranslate"><span class="pre">50cm,70cm</span></code>) written to <code class="docutils literal notranslate"><span class="pre">svgwriter.toml</span></code>; both default to the preset’s own.
-The same steps from Python:</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-1">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">project</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"my-poster"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"poster"</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dracula"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"a3"</span><span class="p">)</span>   <span class="c1"># svgwriter new my-poster --preset poster --theme dracula --size a3</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">build</span><span class="p">()])</span>             <span class="c1"># svgwriter build</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">build</span><span class="p">([</span><span class="s2">"png"</span><span class="p">])])</span>      <span class="c1"># svgwriter build --format png</span>
 </pre></div>
+</div>
+</div>
 </div>
 <section id="layout">
 <h2>Layout<a class="headerlink" href="#layout" title="Link to this heading">¶</a></h2>
@@ -868,12 +878,13 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
+</div><script src="../_static/documentation_options.js?v=75f08298"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

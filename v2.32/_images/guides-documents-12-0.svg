@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
+  <rect x="0" y="0" width="120" height="60" rx="10" fill="teal" opacity="0.8"/>
+  <text x="60" y="38" fill="white" font-size="24" text-anchor="middle">peak</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="168" viewBox="0 0 330 168" version="1.1">
+  <text x="0" y="15" font-size="11">srgb</text>
+  <rect x="90" y="2" width="20" height="20" fill="#ff0000"/>
+  <rect x="112" y="2" width="20" height="20" fill="#e6001a"/>
+  <rect x="134" y="2" width="20" height="20" fill="#cc0033"/>
+  <rect x="156" y="2" width="20" height="20" fill="#b2004c"/>
+  <rect x="178" y="2" width="20" height="20" fill="#990066"/>
+  <rect x="200" y="2" width="20" height="20" fill="#800080"/>
+  <rect x="222" y="2" width="20" height="20" fill="#660099"/>
+  <rect x="244" y="2" width="20" height="20" fill="#4d00b2"/>
+  <rect x="266" y="2" width="20" height="20" fill="#3300cc"/>
+  <rect x="288" y="2" width="20" height="20" fill="#1900e6"/>
+  <rect x="310" y="2" width="20" height="20" fill="#0000ff"/>
+  <text x="0" y="39" font-size="11">srgb-linear</text>
+  <rect x="90" y="26" width="20" height="20" fill="#ff0000"/>
+  <rect x="112" y="26" width="20" height="20" fill="#f30059"/>
+  <rect x="134" y="26" width="20" height="20" fill="#e7007c"/>
+  <rect x="156" y="26" width="20" height="20" fill="#da0095"/>
+  <rect x="178" y="26" width="20" height="20" fill="#cb00aa"/>
+  <rect x="200" y="26" width="20" height="20" fill="#bc00bc"/>
+  <rect x="222" y="26" width="20" height="20" fill="#aa00cb"/>
+  <rect x="244" y="26" width="20" height="20" fill="#9500da"/>
+  <rect x="266" y="26" width="20" height="20" fill="#7c00e7"/>
+  <rect x="288" y="26" width="20" height="20" fill="#5900f3"/>
+  <rect x="310" y="26" width="20" height="20" fill="#0000ff"/>
+  <text x="0" y="63" font-size="11">oklab</text>
+  <rect x="90" y="50" width="20" height="20" fill="#ff0000"/>
+  <rect x="112" y="50" width="20" height="20" fill="#e83342"/>
+  <rect x="134" y="50" width="20" height="20" fill="#d14460"/>
+  <rect x="156" y="50" width="20" height="20" fill="#ba4d79"/>
+  <rect x="178" y="50" width="20" height="20" fill="#a3528e"/>
+  <rect x="200" y="50" width="20" height="20" fill="#8c53a2"/>
+  <rect x="222" y="50" width="20" height="20" fill="#7551b6"/>
+  <rect x="244" y="50" width="20" height="20" fill="#5d4bc8"/>
+  <rect x="266" y="50" width="20" height="20" fill="#4441db"/>
+  <rect x="288" y="50" width="20" height="20" fill="#2930ed"/>
+  <rect x="310" y="50" width="20" height="20" fill="#0000ff"/>
+  <text x="0" y="87" font-size="11">lab</text>
+  <rect x="90" y="74" width="20" height="20" fill="#ff0000"/>
+  <rect x="112" y="74" width="20" height="20" fill="#f4002a"/>
+  <rect x="134" y="74" width="20" height="20" fill="#e90043"/>
+  <rect x="156" y="74" width="20" height="20" fill="#dd005b"/>
+  <rect x="178" y="74" width="20" height="20" fill="#d00071"/>
+  <rect x="200" y="74" width="20" height="20" fill="#c10088"/>
+  <rect x="222" y="74" width="20" height="20" fill="#b0009f"/>
+  <rect x="244" y="74" width="20" height="20" fill="#9c00b7"/>
+  <rect x="266" y="74" width="20" height="20" fill="#8400ce"/>
+  <rect x="288" y="74" width="20" height="20" fill="#6000e6"/>
+  <rect x="310" y="74" width="20" height="20" fill="#0000ff"/>
+  <text x="0" y="111" font-size="11">oklch</text>
+  <rect x="90" y="98" width="20" height="20" fill="#ff0000"/>
+  <rect x="112" y="98" width="20" height="20" fill="#f90047"/>
+  <rect x="134" y="98" width="20" height="20" fill="#ef006b"/>
+  <rect x="156" y="98" width="20" height="20" fill="#e1008a"/>
+  <rect x="178" y="98" width="20" height="20" fill="#cf00a7"/>
+  <rect x="200" y="98" width="20" height="20" fill="#ba00c2"/>
+  <rect x="222" y="98" width="20" height="20" fill="#a300d9"/>
+  <rect x="244" y="98" width="20" height="20" fill="#8800ec"/>
+  <rect x="266" y="98" width="20" height="20" fill="#6b00fa"/>
+  <rect x="288" y="98" width="20" height="20" fill="#4900ff"/>
+  <rect x="310" y="98" width="20" height="20" fill="#0000ff"/>
+  <text x="0" y="135" font-size="11">lch</text>
+  <rect x="90" y="122" width="20" height="20" fill="#ff0000"/>
+  <rect x="112" y="122" width="20" height="20" fill="#ff0025"/>
+  <rect x="134" y="122" width="20" height="20" fill="#ff003d"/>
+  <rect x="156" y="122" width="20" height="20" fill="#ff0054"/>
+  <rect x="178" y="122" width="20" height="20" fill="#ff006c"/>
+  <rect x="200" y="122" width="20" height="20" fill="#f50086"/>
+  <rect x="222" y="122" width="20" height="20" fill="#e300a1"/>
+  <rect x="244" y="122" width="20" height="20" fill="#cb00bb"/>
+  <rect x="266" y="122" width="20" height="20" fill="#a900d5"/>
+  <rect x="288" y="122" width="20" height="20" fill="#7a00ec"/>
+  <rect x="310" y="122" width="20" height="20" fill="#0000ff"/>
+  <text x="0" y="159" font-size="11">hsl</text>
+  <rect x="90" y="146" width="20" height="20" fill="#ff0000"/>
+  <rect x="112" y="146" width="20" height="20" fill="#ff0033"/>
+  <rect x="134" y="146" width="20" height="20" fill="#ff0066"/>
+  <rect x="156" y="146" width="20" height="20" fill="#ff0099"/>
+  <rect x="178" y="146" width="20" height="20" fill="#ff00cc"/>
+  <rect x="200" y="146" width="20" height="20" fill="#ff00ff"/>
+  <rect x="222" y="146" width="20" height="20" fill="#cc00ff"/>
+  <rect x="244" y="146" width="20" height="20" fill="#9900ff"/>
+  <rect x="266" y="146" width="20" height="20" fill="#6600ff"/>
+  <rect x="288" y="146" width="20" height="20" fill="#3300ff"/>
+  <rect x="310" y="146" width="20" height="20" fill="#0000ff"/>
+</svg>
