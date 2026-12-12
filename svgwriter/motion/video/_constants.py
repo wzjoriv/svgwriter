@@ -51,6 +51,8 @@ __all__ = [
     "VIDEO_STYLE",
     "VIDEO_DIGITS",
     "LOOP_SLACK",
+    "PARAMETER_FPS",
+    "PARAMETER_RELEASE",
     "OUTPUTS",
     "PNG_SIGNATURE",
     "PNG_SIZE_OFFSET",
@@ -178,5 +180,9 @@ BAKE_INITIAL: Final = {
     "stroke-linecap": "butt", "stroke-linejoin": "miter", "clip-path": "none", "mask": "none", "filter": "none",
     "marker-start": "none", "marker-mid": "none", "marker-end": "none",
 }
+PARAMETER_FPS: Final = 30.0
+"""Samples a second when a component's animated parameters are baked into SMIL."""
+PARAMETER_RELEASE: Final = 1e-3
+"""Seconds after a tween that does not freeze at which its parameter is back to the value before it."""
 LOOP_SLACK: Final = 1e-6
 """Seconds an animation may differ from the scene duration and still count as spanning it when looping."""
