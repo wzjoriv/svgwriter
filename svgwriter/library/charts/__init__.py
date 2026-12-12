@@ -15,18 +15,19 @@ Examples
 >>> import svgwriter as svg
 >>> chart = svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9})
 >>> sorted(svg.components.list("charts"))[:3]
-['charts.area', 'charts.axis', 'charts.bar']
+['charts.area', 'charts.axis', 'charts.band']
 """
 
 from __future__ import annotations
 
 from ..._internal._component import COMPONENTS, describe_component
-from ._charts import Area, Bar, Histogram, Line, Scatter
+from ._charts import Area, Bar, Line
 from ._layered import Plot, share
 from ._notes import Annotation, Band, Note, Rule
 from ._parts import Axis, Legend, Title
 from ._pie import Donut, Pie
 from ._plot import Chart, Layer
+from ._scatter import Histogram, Scatter
 
 __all__ = ["Annotation", "Area", "Axis", "Band", "Bar", "Chart", "Donut", "Histogram", "Layer", "Legend", "Line",
            "Note", "Pie", "Plot", "Rule", "Scatter", "Title", "share"]
