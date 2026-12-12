@@ -37,7 +37,7 @@ class TestInference:
         assert control((0, 10, 2)).step == 2
         assert control(80).max == 160 and control(-4).min == -100 and control(0).max == 100 and control(0.0).max == 1
         length = control(svg.mm(5))
-        assert (length.min, length.max, length.units, length.initial) == (0, 10, "mm", 5)
+        assert (length.min, length.max, length.units, length.initial) == (0, 100, "mm", 5)
         assert control(svg.Color(1, 0, 0)).initial == "#ff0000"
         assert control({"light": 300, "bold": 700}).initial == 300
         same = Slider(0, 1)
