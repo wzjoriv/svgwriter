@@ -1,5 +1,5 @@
 """
-Baking: sample a scene's Python motion and write it into a copy of its document as SMIL.
+Baking: sample Python motion (a scene, or a component's parameters) and write it into a copy of its document as SMIL.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from ..._internal._constants import ANIMATED_DEFAULTS, EPSILON
 from ...model.attributes.cascade import INHERITED
 from ...model.attributes.style import Style
 from ...model.elements.animation import Animate, AnimateTransform, AnimationElement, Set
-from ._bake_record import Record, Tape, label
+from ._bake_record import Key, Record, Tape, label
 from ._bake_series import Vector, colors, fill, number, numbers, parts, runs, simplify, template
 from ._constants import BAKE_DISCRETE, BAKE_HIDDEN, BAKE_INITIAL, BAKE_PARTS, BAKE_VISIBILITY, BAKE_VISIBLE
 
@@ -142,7 +142,7 @@ class _Baker:
             result.append((own or BAKE_VISIBLE) if present[index] and shown[index] else BAKE_HIDDEN)
         return result
 
-    def bake(self, key: int) -> None:
+    def bake(self, key: Key) -> None:
         tape, element = self.tape, self.tape.elements[key]
         target = tape.baked[key]
         held, present = tape.series(key)
@@ -229,7 +229,7 @@ def bake_document(document: Document, advance: Callable[[Document, float], None]
     """A copy of *document* whose SMIL replays what *advance* does at *times*, and what SMIL cannot express."""
     from ...document import Document
 
-    tape = Tape(document)
+    tape = Tape(document.root)
     for time in times:
         advance(document, time)
         tape.capture()
