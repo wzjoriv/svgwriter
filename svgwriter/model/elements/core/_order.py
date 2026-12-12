@@ -25,9 +25,9 @@ def _orderable(parent: Element) -> list[int]:
     """
     from ._element import Element
 
-    background = parent.__dict__.get("_box_child")
+    frame = [parent.__dict__.get("_box_child"), parent.__dict__.get("_border_child")]
     return [index for index, child in enumerate(parent.children)
-            if isinstance(child, Element) and child.tag not in NON_CONTENT and child is not background]
+            if isinstance(child, Element) and child.tag not in NON_CONTENT and not any(child is part for part in frame)]
 
 
 def _reorder(parent: Element, order: list[Element]) -> None:

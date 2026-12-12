@@ -19,7 +19,8 @@ from ._constants import (
     CALLOUT_TAIL_OFFSET,
     POINTS,
 )
-from ._layout_box import style_box
+from ._corners import is_per_corner, is_per_side
+from ._layout_box import single_length, style_box
 from ._lengths import resolve
 from ._pins import point_name
 from ._text import TextBlock
@@ -210,6 +211,9 @@ class Callout(Box):
 
     def _build_box(self) -> None:
         """Make or restyle the bubble path (always present: a callout is its bubble)."""
+        options = self._box_options
+        if is_per_corner(options.get("radius")) or is_per_side(options.get("stroke_width")):
+            raise ValueError("a callout's radius and stroke_width are one length each, the same all round")
         bubble = self.box
         if bubble is None:
             bubble = Path("M0 0")
@@ -218,7 +222,7 @@ class Callout(Box):
         options = dict(self._box_options)
         if not any(name in options for name in ("fill", "stroke", "shadow")):
             options["fill"] = "surface"
-        style_box(bubble, options)  # type: ignore[arg-type]
+        style_box(bubble, options)
         bubble.attributes.pop("rx", None)
 
     def _fit_box(self, rect: Any) -> None:
@@ -236,7 +240,7 @@ class Callout(Box):
                 ox = 0.0
             offset = (ox, oy)
         tip = (fx * width + resolve(offset[0], scale), fy * height + resolve(offset[1], scale))
-        radius = self._box_options.get("radius")
+        radius = single_length(self._box_options.get("radius"))
         outline = callout(0.0, 0.0, max(width, 1e-6), max(height, 1e-6), tail=tip, shape=self._shape,
                           corner_radius=CALLOUT_RADIUS if radius is None else resolve(radius, scale))
         d = outline.attributes.get("d")

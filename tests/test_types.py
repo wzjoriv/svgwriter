@@ -22,7 +22,7 @@ ALIASES = {
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontSource", "FontVariations", "FontWeight",
     "FrameData", "Geometry", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "LayoutMeasure",
     "LengthAdjust", "LengthLike", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaletteSource",
-    "PathDataLike", "PathLike", "Pivot", "PointLike", "PointsLike", "Renderer", "RepeatCount", "RoleSource",
+    "PathDataLike", "PathLike", "Pivot", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
     "TransformLike", "Units", "Update", "ViewBoxLike",
 }
