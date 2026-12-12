@@ -142,3 +142,27 @@ def test_measuring_a_frame_arranges_each_group_once(monkeypatch, measure):
     result = result() if callable(result) else result
     assert result is not None
     assert len(calls) <= len(keys) + 2
+
+
+def test_slots_find_their_members_by_identity_and_survive_copies():
+    import copy
+
+    from svgwriter.model.layout._layout_children import SlotList
+
+    a, b, c = trio()
+    slots = SlotList([a, b])
+    slots.append(c)
+    slots.remove(a)
+    assert [slots.holds(item) for item in (a, b, c)] == [False, True, True]
+    slots[:] = [a]
+    assert slots.holds(a) and not slots.holds(b)
+    twin = copy.deepcopy(slots)
+    assert twin.holds(twin[0]) and not twin.holds(a)
+
+
+def test_appending_a_child_again_moves_its_slot_to_the_end():
+    a, b, c = trio()
+    row = svg.HStack(a, b, c, gap=2)
+    row.append(a)
+    assert [child.id for child in row.slots] == ["b", "c", "a"]
+    assert xs(b, c, a) == [0, 12, 24]

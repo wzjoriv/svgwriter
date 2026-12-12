@@ -5,8 +5,8 @@ remember their value until anything changes.
 Each element keeps its boxes with the tree generation (:mod:`._generation`) and the context outside the tree
 that measuring reads (the active theme and the static-fonts switch), as layout stamps do; a read with the same
 generation and context returns the kept box. A box is kept only when computing it changed nothing (a first read
-that arranges a layout moves the generation, so the next read keeps it), and never inside a layout pass, where
-arranging changes the tree as it measures.
+that arranges a layout moves the generation, so the next read keeps it). The open layout pass is part of the
+context: a box measured inside a pass is reused only in that pass, while arranging leaves the tree unchanged.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ __all__ = ["BOXES", "cached_box"]
 T = TypeVar("T")
 
 BOXES = "_boxes"
-"""The instance field holding an element's kept boxes: ``(generation, theme, static_fonts, {kind: box})``."""
+"""The instance field holding an element's kept boxes: ``(generation, (pass, theme, static_fonts), {kind: box})``."""
 
 _CONTEXT: list[Any] = []
 """Readers of the layout pass, the active theme and the static-fonts switch, bound on first use."""
@@ -79,14 +79,12 @@ def cached_box(element: Element, kind: str, compute: Callable[[], T]) -> T:
     2
     """
     layout, theme, static = _context()
-    if layout() is not None:
-        return _measure(compute)
     marker = generation()
-    active, fonts = theme(), static()
+    context = (layout(), theme(), static())
     fields = element.__dict__
     kept = fields.get(BOXES)
-    if kept is not None and kept[0] is marker and kept[1] is active and kept[2] is fonts:
-        boxes = kept[3]
+    if kept is not None and kept[0] is marker and all(old is new for old, new in zip(kept[1], context, strict=True)):
+        boxes = kept[2]
         if kind in boxes:
             return boxes[kind]  # type: ignore[no-any-return]
     else:
@@ -94,7 +92,7 @@ def cached_box(element: Element, kind: str, compute: Callable[[], T]) -> T:
     value = _measure(compute)
     if generation() is marker:
         if kept is None:
-            fields[BOXES] = (marker, active, fonts, {kind: value})
+            fields[BOXES] = (marker, context, {kind: value})
         else:
-            kept[3][kind] = value
+            kept[2][kind] = value
     return value
