@@ -577,11 +577,11 @@
 <td class="text-center"><p>✓</p></td>
 <td><p>formulas as glyph outlines: TeX (<code class="docutils literal notranslate"><span class="pre">latex</span></code> + <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>), else Ziamath (<code class="docutils literal notranslate"><span class="pre">pysvgwriter[math]</span></code>), else matplotlib mathtext</p></td>
 </tr>
-<tr class="row-even"><td><p>Video frames</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code> <code class="docutils literal notranslate"><span class="pre">.webm</span></code> <code class="docutils literal notranslate"><span class="pre">.mov</span></code></p></td>
+<tr class="row-even"><td><p>Video</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code> <code class="docutils literal notranslate"><span class="pre">.webm</span></code> <code class="docutils literal notranslate"><span class="pre">.mov</span></code> <code class="docutils literal notranslate"><span class="pre">.m4v</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>needs ffmpeg: <code class="docutils literal notranslate"><span class="pre">render_animation</span></code> writes frames, <code class="docutils literal notranslate"><span class="pre">svgwriter.motion.video.Video</span></code> reads them</p></td>
+<td><p>needs ffmpeg: <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">to_video()</span></code> render the animation, <code class="docutils literal notranslate"><span class="pre">svg.Footage</span></code> reads frames back</p></td>
 </tr>
 </tbody>
 </table>
@@ -915,7 +915,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 </table>
 </div>
 <p>“as written” is the drawing without its animation, as <code class="docutils literal notranslate"><span class="pre">rasterize</span></code> draws it; <code class="docutils literal notranslate"><span class="pre">seconds=</span></code> exports the frame at
-that time instead, and <code class="docutils literal notranslate"><span class="pre">render_animation</span></code> writes animated GIF and video.</p>
+that time instead, and <code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code> and <code class="docutils literal notranslate"><span class="pre">.mov</span></code> (or <code class="docutils literal notranslate"><span class="pre">doc.to_video()</span></code>) render it as video.</p>
 <p>Reading back gives each format’s own view of the drawing: SVG, SVGZ and HTML give the same elements;
 PDF, EPS, PowerPoint, Word and Excalidraw give <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> outlines with their paints, <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>,
 gradients and (PDF) clip paths and patterns, on the same page in pixels (a page in millimetres comes back

@@ -607,8 +607,6 @@
         </ul></li>
         <li><a href="reference/presets.html#svgwriter.library.interpolators.array">array() (in module svgwriter.library.interpolators)</a>
 </li>
-        <li><a href="reference/video.html#svgwriter.motion.video.Video.array_at">array_at() (Video method)</a>
-</li>
         <li><a href="reference/types.html#svgwriter.types.ArrayLike">ArrayLike (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/paths.html#svgwriter.library.paths.Arrow">Arrow (class in svgwriter.library.paths)</a>
@@ -646,13 +644,13 @@
 </li>
           <li><a href="reference/ops.html#svgwriter.ops.FaceMetrics.at">(FaceMetrics method)</a>
 </li>
+          <li><a href="reference/video.html#svgwriter.motion.video.Footage.at">(Footage method)</a>
+</li>
           <li><a href="reference/ops.html#svgwriter.ops.at">(in module svgwriter.ops)</a>
 </li>
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.at">(Layout method)</a>
 </li>
           <li><a href="reference/video.html#svgwriter.motion.video.Scene.at">(Scene method)</a>
-</li>
-          <li><a href="reference/video.html#svgwriter.motion.video.Video.at">(Video method)</a>
 </li>
         </ul></li>
         <li><a href="reference/ops.html#svgwriter.ops.at_length">at_length() (in module svgwriter.ops)</a>
@@ -1089,6 +1087,8 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.clear">(Layout method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/video.html#svgwriter.motion.video.clear_cache">clear_cache() (in module svgwriter.motion.video)</a>
+</li>
         <li><a href="reference/color.html#svgwriter.model.color.Color.clip">clip() (Color method)</a>
 
         <ul>
@@ -1683,8 +1683,12 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.EdgeMode.DUPLICATE">DUPLICATE (EdgeMode attribute)</a>
 </li>
-        <li><a href="reference/video.html#svgwriter.motion.video.Scene.duration">duration (Scene attribute)</a>
+        <li><a href="reference/video.html#svgwriter.motion.video.Footage.duration">duration (Footage property)</a>
+
+        <ul>
+          <li><a href="reference/video.html#svgwriter.motion.video.Scene.duration">(Scene attribute)</a>
 </li>
+        </ul></li>
     </ul></td>
   </tr></table>
 </section>
@@ -2071,6 +2075,10 @@
 </li>
         <li><a href="reference/types.html#svgwriter.types.FontWeight">FontWeight (in module svgwriter.types)</a>
 </li>
+        <li><a href="reference/video.html#svgwriter.motion.video.Footage">Footage (class in svgwriter.motion.video)</a>
+</li>
+        <li><a href="reference/video.html#svgwriter.motion.video.Video.footage">footage (Video property)</a>
+</li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Axis.format">format (Axis attribute)</a>
 
         <ul>
@@ -2099,15 +2107,17 @@
 </li>
         <li><a href="reference/project.html#svgwriter.tools.project.PreviewConfig.formats_on_build">formats_on_build (PreviewConfig attribute)</a>
 </li>
-        <li><a href="reference/video.html#svgwriter.motion.video.Scene.fps">fps (Scene attribute)</a>
+        <li><a href="reference/video.html#svgwriter.motion.video.Footage.fps">fps (Footage property)</a>
+
+        <ul>
+          <li><a href="reference/video.html#svgwriter.motion.video.Scene.fps">(Scene attribute)</a>
 </li>
+        </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.TurbulenceType.FRACTAL_NOISE">FRACTAL_NOISE (TurbulenceType attribute)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.IRI.fragment">fragment (IRI property)</a>
 </li>
         <li><a href="reference/video.html#svgwriter.motion.video.Frame">Frame (class in svgwriter.motion.video)</a>
-</li>
-        <li><a href="reference/video.html#svgwriter.motion.video.Video.frame">frame() (Video method)</a>
 </li>
         <li><a href="reference/video.html#svgwriter.motion.video.frame_times">frame_times() (in module svgwriter.motion.video)</a>
 </li>
@@ -2121,8 +2131,12 @@
         </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.AnimationFill.FREEZE">FREEZE (AnimationFill attribute)</a>
 </li>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.from_array">from_array() (Matrix class method)</a>
+        <li><a href="reference/video.html#svgwriter.motion.video.Footage.from_array">from_array() (Footage class method)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.from_array">(Matrix class method)</a>
 </li>
+        </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Element.from_attributes">from_attributes() (Element class method)</a>
 
         <ul>
@@ -2367,6 +2381,8 @@
           <li><a href="reference/charts.html#svgwriter.library.charts.Chart.height">(Chart attribute)</a>
 </li>
           <li><a href="reference/document.html#svgwriter.Document.height">(Document property)</a>
+</li>
+          <li><a href="reference/video.html#svgwriter.motion.video.Footage.height">(Footage property)</a>
 </li>
           <li><a href="reference/video.html#svgwriter.motion.video.Frame.height">(Frame attribute)</a>
 </li>
@@ -3201,6 +3217,8 @@
 </li>
           <li><a href="reference/charts.html#svgwriter.library.charts.Scatter.name">(Scatter attribute)</a>
 </li>
+          <li><a href="reference/widgets.html#svgwriter.tools.widgets.Sweep.name">(Sweep attribute)</a>
+</li>
           <li><a href="reference/theme.html#svgwriter.model.theme.Theme.name">(Theme property)</a>
 </li>
           <li><a href="reference/ops.html#svgwriter.Typeface.name">(Typeface property)</a>
@@ -3564,10 +3582,10 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.paint.Pattern">Pattern (class in svgwriter.model.elements.paint)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.pattern">pattern() (Layout method)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/units.html#svgwriter.model.units.Unit.PC">PC (Unit attribute)</a>
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Unit.PERCENT">PERCENT (Unit attribute)</a>
@@ -3670,6 +3688,8 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.position">(Transformable property)</a>
 </li>
         </ul></li>
+        <li><a href="reference/video.html#svgwriter.motion.video.Footage.poster">poster (Footage property)</a>
+</li>
         <li><a href="reference/color.html#svgwriter.model.color.Color.posterize">posterize() (Color method)</a>
 
         <ul>
@@ -3884,12 +3904,6 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.remove">(Layout method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/document.html#svgwriter.Document.render_animation">render_animation() (Document method)</a>
-
-        <ul>
-          <li><a href="reference/video.html#svgwriter.motion.video.render_animation">(in module svgwriter.motion.video)</a>
-</li>
-        </ul></li>
         <li><a href="reference/ops.html#svgwriter.ops.render_frame">render_frame() (in module svgwriter.ops)</a>
 </li>
         <li><a href="reference/document.html#svgwriter.Document.render_png">render_png() (Document method)</a>
@@ -3910,10 +3924,10 @@
 </li>
         <li><a href="reference/types.html#svgwriter.types.RepeatCount">RepeatCount (in module svgwriter.types)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Additive.REPLACE">REPLACE (Additive attribute)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/theme.html#svgwriter.model.theme.Fonts.replace">replace() (Fonts method)</a>
 
         <ul>
@@ -4107,6 +4121,8 @@
 </li>
           <li><a href="reference/fonts.html#svgwriter.library.fonts.FontBuilder.save">(FontBuilder method)</a>
 </li>
+          <li><a href="reference/video.html#svgwriter.motion.video.Footage.save">(Footage method)</a>
+</li>
           <li><a href="reference/export.html#svgwriter.formats.export.save">(in module svgwriter.formats.export)</a>
 </li>
           <li><a href="reference/host.html#svgwriter.tools.host.save">(in module svgwriter.tools.host)</a>
@@ -4114,8 +4130,6 @@
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.Interactive.save">(Interactive method)</a>
 </li>
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.save">(Layout method)</a>
-</li>
-          <li><a href="reference/video.html#svgwriter.motion.video.Scene.save">(Scene method)</a>
 </li>
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.Sweep.save">(Sweep method)</a>
 </li>
@@ -4408,8 +4422,12 @@
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Spacer">Spacer (class in svgwriter.model.layout)</a>
 </li>
-        <li><a href="reference/layout.html#svgwriter.model.layout.Grid.span">span() (Grid method)</a>
+        <li><a href="reference/video.html#svgwriter.motion.video.Footage.span">span() (Footage method)</a>
+
+        <ul>
+          <li><a href="reference/layout.html#svgwriter.model.layout.Grid.span">(Grid method)</a>
 </li>
+        </ul></li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.rules.Rule.specificity">specificity (Rule attribute)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.cascade.specified">specified() (in module svgwriter.model.attributes.cascade)</a>
@@ -5290,7 +5308,11 @@
 </li>
         </ul></li>
         <li><a href="reference/video.html#svgwriter.motion.video.Scene.time">time (Scene property)</a>
+
+        <ul>
+          <li><a href="reference/video.html#svgwriter.motion.video.Video.time">(Video property)</a>
 </li>
+        </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Ease.time_of">time_of() (Ease method)</a>
 </li>
         <li><a href="reference/color.html#svgwriter.model.color.Color.tint">tint() (Color method)</a>
@@ -5453,6 +5475,12 @@
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Length.to_user_units">to_user_units() (Length method)</a>
 </li>
+        <li><a href="reference/document.html#svgwriter.Document.to_video">to_video() (Document method)</a>
+
+        <ul>
+          <li><a href="reference/widgets.html#svgwriter.tools.widgets.Sweep.to_video">(Sweep method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/paths.html#svgwriter.library.geo.to_wkt">to_wkt() (in module svgwriter.library.geo)</a>
 </li>
         <li><a href="reference/video.html#svgwriter.motion.video.RGBAArray.tobytes">tobytes() (RGBAArray method)</a>
@@ -5827,6 +5855,8 @@
           <li><a href="reference/charts.html#svgwriter.library.charts.Chart.width">(Chart attribute)</a>
 </li>
           <li><a href="reference/document.html#svgwriter.Document.width">(Document property)</a>
+</li>
+          <li><a href="reference/video.html#svgwriter.motion.video.Footage.width">(Footage property)</a>
 </li>
           <li><a href="reference/video.html#svgwriter.motion.video.Frame.width">(Frame attribute)</a>
 </li>

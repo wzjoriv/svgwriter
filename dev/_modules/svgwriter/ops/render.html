@@ -704,7 +704,7 @@
 <div class="viewcode-block" id="render_frame">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.render_frame">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">render_frame</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Frame renderer for :func:`~svgwriter.motion.video.render_animation`: an opaque uint8 RGBA frame.</span>
+<span class="w">    </span><span class="sd">"""Frame renderer for :meth:`~svgwriter.Document.to_video`: an opaque uint8 RGBA frame.</span>
 
 <span class="sd">    Draws the document as it is at each frame (use ``update=`` to change it</span>
 <span class="sd">    over time) on white, and returns raw pixels so ffmpeg needs no PNG</span>

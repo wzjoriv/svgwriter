@@ -52,8 +52,8 @@ Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for e
 `SVGWRITER_FFMPEG=/opt/ffmpeg/bin/ffmpeg`). Inkscape is also found in its standard install folder
 (Program Files, `/Applications`, flatpak or snap) and Graphviz in Program Files when they are not on `PATH`:
 
-- **ffmpeg** for {doc}`video export <../guides/scenes-and-video>`. Without it, `render_animation` raises
-  `FFmpegNotFoundError` before doing any work.
+- **ffmpeg** for {doc}`video export <../guides/scenes-and-video>`. Without it, `to_video()` and saving
+  as video raise `FFmpegNotFoundError` before doing any work (GIF has a built-in encoder).
 - **LaTeX** with **dvisvgm** for `svg.latex` with real TeX (otherwise Ziamath or matplotlib's mathtext).
 - **Graphviz** (`dot`), the **Mermaid CLI** (`mmdc`), **PlantUML** and **D2** for diagram files.
 

@@ -307,8 +307,7 @@ ball.append(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_
 ## Playing SMIL
 
 `doc.at(seconds)` returns a static copy with every animation applied at that moment, so SMIL can be
-inspected, rasterized or exported frame by frame, and `render_animation` plays it without an `update`
-callback. It covers `animate`, `set`, `animateColor`, `animateTransform` and `animateMotion` with clock
+inspected, rasterized or exported frame by frame, and `doc.to_video()` plays it as video. It covers `animate`, `set`, `animateColor`, `animateTransform` and `animateMotion` with clock
 timing, repeats, `fill="freeze"`, `values`/`keyTimes`, every `calcMode` (discrete, linear, paced and
 spline with `keySplines`), `keyPoints` and `additive="sum"`, so frames match what browsers play. To turn Python-driven motion into video, GIFs or SMIL, see
 [Scenes and video](scenes-and-video.md).

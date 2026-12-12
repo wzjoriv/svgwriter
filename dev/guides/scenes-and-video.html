@@ -345,7 +345,7 @@ files in and out, and baking that motion back into SMIL so an SVG plays it in a 
 itself (presets, easing, tweening) is in the <a class="reference internal" href="animation.html"><span class="std std-doc">Animation guide</span></a>.</p>
 <section id="python-updates-and-smil-together">
 <h2>Python updates and SMIL together<a class="headerlink" href="#python-updates-and-smil-together" title="Link to this heading">¶</a></h2>
-<p>A scene or <code class="docutils literal notranslate"><span class="pre">render_animation</span></code> can drive the same drawing from Python (<code class="docutils literal notranslate"><span class="pre">update</span></code>) and from SMIL. For each
+<p>A scene can drive the same drawing from Python (<code class="docutils literal notranslate"><span class="pre">update</span></code>) and from SMIL. For each
 frame at time <code class="docutils literal notranslate"><span class="pre">t</span></code>:</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">update(t)</span></code> runs first and changes the document;</p></li>
@@ -381,26 +381,29 @@ and <code class="docutils literal notranslate"><span class="pre">scene.at(t)</sp
 </section>
 <section id="video-through-ffmpeg">
 <h2>Video through ffmpeg<a class="headerlink" href="#video-through-ffmpeg" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">render_animation</span></code> draws frames and pipes them to ffmpeg (mp4, gif, webm, mov, apng; a <code class="docutils literal notranslate"><span class="pre">.png</span></code> path
-writes numbered frames). The <code class="docutils literal notranslate"><span class="pre">update</span></code> callback changes the document for each frame:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<p><code class="docutils literal notranslate"><span class="pre">to_video()</span></code> draws every frame and pipes it to ffmpeg, returning the video as <code class="docutils literal notranslate"><span class="pre">svg.Footage</span></code>;
+<code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> copies it out. A document plays its SMIL; a scene runs its Python too:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="n">dur</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-<span class="n">ball</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
-    <span class="n">ball</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">50</span> <span class="o">+</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">seconds</span><span class="p">),</span> <span class="mi">50</span> <span class="o">+</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">seconds</span><span class="p">))</span>
-
-<span class="c1"># doc.render_animation("orbit.mp4", fps=30, duration=2, renderer="skia", update=update)</span>
+<span class="c1"># doc.to_video(fps=30).save("fade.mp4")</span>
+<span class="c1"># doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v</span>
+<span class="c1"># Pulse().to_video(format="gif")         # a scene (below); also "webm", "mov", "m4v", "apng"</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <a class="reference internal image-reference" href="../_images/guides-scenes-and-video-1-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-1-0.svg" style="width: 160px;" />
 </a>
 </figure>
+<p>Videos are kept in a cache by content: rendering the same drawing with the same settings again returns
+the cached file at once, and any change to the drawing at any frame renders anew. The cache holds the 64
+most recently used videos, up to 1 GB, and <code class="docutils literal notranslate"><span class="pre">svg.video.clear_cache()</span></code> empties it (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_VIDEO_CACHE</span></code>
+moves it); <code class="docutils literal notranslate"><span class="pre">to_video(cache=False)</span></code> skips it.</p>
 <p>The built-in <code class="docutils literal notranslate"><span class="pre">&quot;skia&quot;</span></code> renderer returns raw RGBA frames. Any callable <code class="docutils literal notranslate"><span class="pre">renderer(document,</span> <span class="pre">seconds)</span></code> that
-returns PNG bytes or a uint8 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">4)</span></code> array works, as does a <code class="docutils literal notranslate"><span class="pre">&quot;module:function&quot;</span></code> name. Missing ffmpeg
-raises <code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code> before any rendering.</p>
+returns PNG bytes or a uint8 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">4)</span></code> array works, as does a <code class="docutils literal notranslate"><span class="pre">&quot;module:function&quot;</span></code> name; a custom
+renderer is known to the cache only by its name, so pass <code class="docutils literal notranslate"><span class="pre">cache=False</span></code> while changing one. Missing
+ffmpeg raises <code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code> before any rendering, except for GIF, which has a built-in encoder.
+A stalled ffmpeg is stopped, with every process it started, after two minutes without progress.</p>
 </section>
 <section id="scenes">
 <h2>Scenes<a class="headerlink" href="#scenes" title="Link to this heading">¶</a></h2>
@@ -423,6 +426,7 @@ the drawing play as well, so a scene can use presets, Python, or both.</p>
 <span class="n">still</span> <span class="o">=</span> <span class="n">pulse</span><span class="o">.</span><span class="n">render_png</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>        <span class="c1"># PNG bytes of the frame at 1 s</span>
 <span class="n">pulse</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>                    <span class="c1"># the same frame as a Document</span>
 <span class="n">frames</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">pulse</span><span class="o">.</span><span class="n">frames</span><span class="p">())</span>    <span class="c1"># 48 frames, not encoded</span>
+<span class="c1"># pulse.to_video()               # the video as svg.Footage, cached</span>
 <span class="c1"># pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames</span>
 </pre></div>
 </div>
@@ -560,17 +564,31 @@ last moment.</p>
 </section>
 <section id="video-in">
 <h2>Video in<a class="headerlink" href="#video-in" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter.motion.video.Video(path)</span></code> reads a video lazily through ffmpeg: <code class="docutils literal notranslate"><span class="pre">video[i]</span></code> is frame <code class="docutils literal notranslate"><span class="pre">i</span></code> as an
-<code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">video.at(seconds)</span></code> the frame shown at that time, and iterating streams every frame as a
-numpy array. Mix footage with vector animation in <code class="docutils literal notranslate"><span class="pre">update</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.motion.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">Video</span>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Footage(path)</span></code> reads a video lazily through ffmpeg: <code class="docutils literal notranslate"><span class="pre">footage[i]</span></code> is frame <code class="docutils literal notranslate"><span class="pre">i</span></code> as an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code>,
+<code class="docutils literal notranslate"><span class="pre">footage.at(seconds)</span></code> the frame shown at that time, and iterating streams every frame. Slices and
+<code class="docutils literal notranslate"><span class="pre">footage.span(start,</span> <span class="pre">end)</span></code> (in seconds) are views of the same frames, so cutting costs nothing until a
+frame is used; <code class="docutils literal notranslate"><span class="pre">footage.save(path)</span></code> writes a view as a new file. <code class="docutils literal notranslate"><span class="pre">svg.Footage.from_array(frames,</span> <span class="pre">fps=)</span></code>
+makes footage from a <code class="docutils literal notranslate"><span class="pre">(count,</span> <span class="pre">height,</span> <span class="pre">width[,</span> <span class="pre">channels])</span></code> array or a list of images. <code class="docutils literal notranslate"><span class="pre">doc.add(footage)</span></code>
+places an <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code>, an image showing the first frame (<code class="docutils literal notranslate"><span class="pre">svg.Video(footage,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">time=2.0)</span></code> picks
+another; assigning <code class="docutils literal notranslate"><span class="pre">video.time</span></code> shows another frame). Mix footage with vector animation in a scene’s <code class="docutils literal notranslate"><span class="pre">update</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Overlay</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mf">3.0</span>
 
-<span class="c1"># clip = Video("footage.mp4")</span>
-<span class="c1"># backdrop = doc.add(clip[0])</span>
-<span class="c1"># def update(document, seconds):</span>
-<span class="c1">#     backdrop.color = clip.at(seconds).color</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Footage</span><span class="p">(</span><span class="s2">"footage.mp4"</span><span class="p">)</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backdrop</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clip</span><span class="p">)</span>
+        <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Live"</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backdrop</span><span class="o">.</span><span class="n">time</span> <span class="o">=</span> <span class="n">seconds</span>
+
+<span class="c1"># Overlay().to_video().save("overlay.mp4")</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-5-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-5-0.svg" style="width: 160px;" />
+</a>
+</figure>
 </section>
 </section>
 

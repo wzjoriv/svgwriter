@@ -2202,6 +2202,66 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">&lt;nam
 </div>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.tools.widgets.Sweep.to_video">
+<span class="sig-name descname"><span class="pre">to_video</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Renderer" title="svgwriter.types.Renderer"><span class="pre">Renderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'mp4'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ffmpeg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="video.html#svgwriter.motion.video.Footage" title="svgwriter.motion.video.Footage"><span class="pre">Footage</span></a></span></span><a class="headerlink" href="#svgwriter.tools.widgets.Sweep.to_video" title="Link to this definition">¶</a></dt>
+<dd><p>Render the scene frame by frame into a video, kept in the video cache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Overrides the class’s <code class="docutils literal notranslate"><span class="pre">fps</span></code>.</p></li>
+<li><p><strong>duration</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Overrides the class’s <code class="docutils literal notranslate"><span class="pre">duration</span></code>.</p></li>
+<li><p><strong>renderer</strong> (<em>callable</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Overrides the class’s <code class="docutils literal notranslate"><span class="pre">renderer</span></code>.</p></li>
+<li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;mp4&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;webm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;mov&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;m4v&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gif&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;apng&quot;</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;mp4&quot;</span></code>.</p></li>
+<li><p><strong>ffmpeg</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The ffmpeg executable. Defaults to <code class="docutils literal notranslate"><span class="pre">SVGWRITER_FFMPEG</span></code>, else <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
+<li><p><strong>cache</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Keep the video in the cache, and reuse it when every frame would come out the same.
+Defaults to True.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Footage</em> – The video; <code class="docutils literal notranslate"><span class="pre">.save(path)</span></code> copies it out.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – Before rendering anything, when ffmpeg is missing (a GIF is made without it).</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegError" title="svgwriter.errors.FFmpegError"><strong>FFmpegError</strong></a> – When ffmpeg fails.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the format is not a video format, or no duration is set and the drawing has no SMIL
+    animation.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.save" title="svgwriter.tools.widgets.Sweep.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a></dt><dd><p>Save in one step.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.video.clear_cache</span></code></dt><dd><p>Empty the cache.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The cache key is a hash of the drawing at every frame time (after <a class="reference internal" href="#svgwriter.tools.widgets.Sweep.update" title="svgwriter.tools.widgets.Sweep.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> and the per-frame
+animations), the frame rate, the renderer’s name and the svgwriter version. A custom renderer is
+known only by its name, so pass <code class="docutils literal notranslate"><span class="pre">cache=False</span></code> while changing one.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Grow</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mf">1.0</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">dot</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="bp">self</span><span class="o">.</span><span class="n">dot</span><span class="o">.</span><span class="n">r</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">seconds</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">footage</span> <span class="o">=</span> <span class="n">Grow</span><span class="p">()</span><span class="o">.</span><span class="n">to_video</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">footage</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"grow.mp4"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.tools.widgets.Sweep.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#svgwriter.tools.widgets.Sweep.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -2927,7 +2987,7 @@ name the element’s class has a property for (<code class="docutils literal not
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-widgets-87-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-widgets-88-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3181,6 +3241,8 @@ controls (<a class="reference internal" href="#svgwriter.tools.widgets.controls"
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.values_at"><code class="docutils literal notranslate"><span class="pre">Sweep.values_at()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.update"><code class="docutils literal notranslate"><span class="pre">Sweep.update()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.save"><code class="docutils literal notranslate"><span class="pre">Sweep.save()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.to_video"><code class="docutils literal notranslate"><span class="pre">Sweep.to_video()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.tools.widgets.Sweep.name"><code class="docutils literal notranslate"><span class="pre">Sweep.name</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.tools.widgets.Swatches"><code class="docutils literal notranslate"><span class="pre">Swatches</span></code></a><ul>

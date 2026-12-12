@@ -337,33 +337,33 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._document.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">resolve_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._animation._scenes</span><span class="w"> </span><span class="kn">import</span> <span class="n">adopt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BAKE_DOCUMENTS</span><span class="p">,</span> <span class="n">SCENE_FORMAT</span><span class="p">,</span> <span class="n">SCENE_HEIGHT</span><span class="p">,</span> <span class="n">SCENE_RENDERER</span><span class="p">,</span> <span class="n">SCENE_WIDTH</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCENE_HEIGHT</span><span class="p">,</span> <span class="n">SCENE_RENDERER</span><span class="p">,</span> <span class="n">SCENE_WIDTH</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._scene_motion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SceneMotion</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FPS</span><span class="p">,</span> <span class="n">animation_duration</span><span class="p">,</span> <span class="n">iter_frames</span><span class="p">,</span> <span class="n">render_animation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._scene_output</span><span class="w"> </span><span class="kn">import</span> <span class="n">SceneOutput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FPS</span><span class="p">,</span> <span class="n">animation_duration</span><span class="p">,</span> <span class="n">iter_frames</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">Frame</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">Renderer</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">Renderer</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Scene"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Scene">
 <a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.Scene">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Scene</span><span class="p">(</span><span class="n">SceneMotion</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Scene</span><span class="p">(</span><span class="n">SceneMotion</span><span class="p">,</span> <span class="n">SceneOutput</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""An animation: a drawing built once, then changed over time.</span>
 
 <span class="sd">    Subclass it, set the class attributes and override :meth:`build` and,</span>
 <span class="sd">    for procedural motion, :meth:`update`; :meth:`attach` adds reusable</span>
-<span class="sd">    per-frame animations. SMIL animations in the drawing play as well. Saving as SVG or</span>
-<span class="sd">    PowerPoint bakes the Python motion into SMIL (:meth:`bake`). One file</span>
-<span class="sd">    can hold several scenes; ``svgwriter animate`` renders each one.</span>
+<span class="sd">    per-frame animations. SMIL animations in the drawing play as well. :meth:`to_video` renders it</span>
+<span class="sd">    into a video; saving as SVG or PowerPoint bakes the Python motion into SMIL (:meth:`bake`). One</span>
+<span class="sd">    file can hold several scenes; ``svgwriter animate`` renders each one.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -397,7 +397,7 @@
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    svgwriter.motion.video.load_scenes : Collect the scenes of a file or module.</span>
-<span class="sd">    svgwriter.motion.video.render_animation : The encoder underneath :meth:`save`.</span>
+<span class="sd">    to_video : The scene as a video.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -426,7 +426,7 @@
 <span class="sd">    [0, 1, 2, 3]</span>
 <span class="sd">    &gt;&gt;&gt; scene.render_png(0.5)[:4]</span>
 <span class="sd">    b'\\x89PNG'</span>
-<span class="sd">    &gt;&gt;&gt; scene.save("grow.gif")  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; scene.to_video().save("grow.mp4")  # doctest: +SKIP</span>
 <span class="sd">    &gt;&gt;&gt; class Story(svg.Scene):</span>
 <span class="sd">    ...     size = "instagram-story"</span>
 <span class="sd">    &gt;&gt;&gt; Story.width, Story.height</span>
@@ -606,7 +606,7 @@
 
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
-<span class="sd">        save : Encode the frames into a file.</span>
+<span class="sd">        to_video : Encode the frames into a video.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -690,63 +690,6 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_advance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">render_png</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">seconds</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Scene.save">
-<a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.Scene.save">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-             <span class="n">renderer</span><span class="p">:</span> <span class="n">Renderer</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ffmpeg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Render the scene and encode it with ffmpeg, or bake it into an animated SVG or PowerPoint deck.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        path : str or path-like, optional</span>
-<span class="sd">            Output file; the extension picks the format (``.mp4``, ``.gif``,</span>
-<span class="sd">            ``.webm``, ``.mov``, ``.apng``; ``.png`` writes numbered frames).</span>
-<span class="sd">            ``.svg``, ``.svgz``, ``.html`` and ``.pptx`` save :meth:`bake`'s</span>
-<span class="sd">            document instead, without ffmpeg.</span>
-<span class="sd">            Defaults to ``&lt;name&gt;.mp4`` in the current folder.</span>
-<span class="sd">        fps : float, optional</span>
-<span class="sd">            Overrides the class's ``fps`` (the sampling rate when baking).</span>
-<span class="sd">        duration : float, optional</span>
-<span class="sd">            Overrides the class's ``duration``.</span>
-<span class="sd">        renderer : callable or str, optional</span>
-<span class="sd">            Overrides the class's ``renderer``.</span>
-<span class="sd">        ffmpeg : str, optional</span>
-<span class="sd">            The ffmpeg executable. Defaults to ``ffmpeg`` on ``PATH``.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        pathlib.Path</span>
-<span class="sd">            The written file, or the pattern of the numbered frames.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        FFmpegNotFoundError</span>
-<span class="sd">            Before rendering anything, when ffmpeg is missing.</span>
-<span class="sd">        FFmpegError</span>
-<span class="sd">            When ffmpeg fails.</span>
-
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        frames : The frames without encoding.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Still(svg.Scene):</span>
-<span class="sd">        ...     width, height, duration = 8, 6, 1.0</span>
-<span class="sd">        &gt;&gt;&gt; Still().save("still.png", ffmpeg="no-such-ffmpeg")</span>
-<span class="sd">        Traceback (most recent call last):</span>
-<span class="sd">        ...</span>
-<span class="sd">        svgwriter.errors.FFmpegNotFoundError: ...</span>
-<span class="sd">        """</span>
-        <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">SCENE_FORMAT</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">BAKE_DOCUMENTS</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">bake</span><span class="p">(</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">target</span>
-        <span class="k">return</span> <span class="n">render_animation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span>
-                                <span class="n">renderer</span><span class="o">=</span><span class="n">renderer</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span><span class="p">(),</span> <span class="n">update</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_advance</span><span class="p">,</span> <span class="n">ffmpeg</span><span class="o">=</span><span class="n">ffmpeg</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_renderer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Renderer</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
