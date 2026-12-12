@@ -14,7 +14,7 @@ from ..._internal._component import CHILD_STATES, component
 from ..._internal._generation import bump
 from ..elements.core import Element
 from ..pathdata.data import BBox
-from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH
+from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, TRACKS
 from ._layout import Layout
 from ._lengths import pair
 from ._measure import _child_bbox, move, resizable, resize
@@ -322,6 +322,7 @@ class Grid(Layout):
                     spanning.append((cell[axis], span[axis], size))
             sizes.append(size_tracks(tracks, contents, spanning, available, gaps[axis]))
         starts = [_offsets(sizes[0], pad.left, gaps[0]), _offsets(sizes[1], pad.top, gaps[1])]
+        object.__setattr__(self, TRACKS, (starts, sizes))
         for (child, box, _), cell, span in zip(placed, cells, spans, strict=True):
             if box is None:
                 continue

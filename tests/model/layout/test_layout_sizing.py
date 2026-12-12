@@ -53,6 +53,22 @@ class TestLimits:
 
 
 class TestPercent:
+    def test_main_axis_percent_leaves_out_the_gaps(self):
+        left, right = svg.VStack(square(), width="50%"), svg.VStack(square(), width="50%")
+        row = svg.HStack(left, right, width=400, gap=10, padding=5)
+        assert (left.bbox.width, right.bbox.width) == (190.0, 190.0)
+        assert right.bbox.x + right.bbox.width == pytest.approx(row.bbox.width - 5)
+
+    def test_cross_axis_percent_keeps_the_whole_inner_box(self):
+        bar = svg.VStack(square(), width="50%")
+        svg.VStack(bar, square(), width=100, gap=10)
+        assert bar.bbox.width == 50.0
+
+    def test_column_percent_heights_share_the_room_after_gaps(self):
+        top, bottom = svg.VStack(square(), height="25%"), svg.VStack(square(), height="75%")
+        column = svg.VStack(top, bottom, height=110, gap=10)
+        assert (top.bbox.height, bottom.bbox.height, column.bbox.height) == (25.0, 75.0, 110.0)
+
     def test_frame_width_percent_of_parent_inner_box(self):
         half = svg.VStack(square(), width="50%", fill="box")
         svg.HStack(half, width=220, padding=10)

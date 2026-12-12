@@ -267,15 +267,20 @@ class Stack(Layout):
         fit: list[float | None] = [None, None]
         fit[cross] = given[cross]
         entries: list[list[Any]] = []
+        shared: list[float | None] = list(given)
+        length = given[main]
+        if length is not None:
+            shared[main] = max(length - gap * max(len(children) - 1, 0), 0.0)
+        reference = (shared[0], shared[1])
         for child in children:
             child.__dict__.pop(SLOT_EXTRA, None)
             if isinstance(child, Spacer):
                 entries.append([child, None, child.grow])
                 continue
-            prepare(child, given)
+            prepare(child, reference)
             box = _child_bbox(child, measure)
             if box is not None:
-                box = constrain(child, box, given, scale, measure, (fit[0], fit[1]))
+                box = constrain(child, box, reference, scale, measure, (fit[0], fit[1]))
                 entries.append([child, box, 0.0])
         given_along, given_across = given[main], given[cross]
         if main == 1 and given_across is None:

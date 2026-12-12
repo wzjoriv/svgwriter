@@ -30,6 +30,11 @@ __all__ = [
     "CALLOUT_TAIL",
     "CALLOUT_TAIL_OFFSET",
     "CASCADE_OFFSET",
+    "DEBUG_CLASS",
+    "DEBUG_COLORS",
+    "DEBUG_FONT_SIZE",
+    "DEBUG_OPACITY",
+    "TRACKS",
     "SEED_RANGE",
     "POINTS",
     "RESIZABLE_TAGS",
@@ -128,3 +133,14 @@ SHOUT_SPIKES: Final = 16
 """How many points a ``"shout"`` burst has around its box."""
 ROUND_RADIUS: Final = 0.4
 """A ``"round"`` callout's corner radius, as a fraction of its box's shorter side."""
+
+DEBUG_COLORS: Final = {"content": "#60a5fa", "padding": "#4ade80", "gap": "#f472b6", "outline": "#ef4444"}
+"""Colours of a layout's debug overlay: its content box, padding, gaps, and outline and labels."""
+DEBUG_OPACITY: Final = 0.3
+"""Fill opacity of the debug overlay's areas, so the drawing shows through."""
+DEBUG_FONT_SIZE: Final = 7.0
+"""Font size of the debug overlay's size labels, in CSS pixels."""
+DEBUG_CLASS: Final = "svgwriter-debug"
+"""Class of the debug overlay's group, to find or style it."""
+TRACKS: Final = "_drawn_tracks"
+"""Instance field of a grid: the start and size of each column and row it last drew, for the debug overlay."""

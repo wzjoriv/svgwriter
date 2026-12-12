@@ -9,16 +9,17 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._component import keeps_constructor
 from ..._internal._component_behavior import parts as _parts
-from ..elements import Rect
+from ..elements import Group, Path, Rect
 from ..elements.core import Element
 from ._constants import VISUAL
+from ._corners import is_per_corner
 from ._layout_bounds import LayoutBounds
-from ._layout_box import check_shadow, style_box
+from ._layout_box import check_radius, check_shadow, check_widths, style_border, style_box
 from ._lengths import edges
 from ._pass import MADE
 
 if TYPE_CHECKING:
-    from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike, PaintLike
+    from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike, PaintLike, RadiusLike
 
 __all__ = ["Layout"]
 
@@ -66,10 +67,12 @@ class Layout(LayoutBounds):
         a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.
     stroke : str, Color or paint, optional
         Outline of the box. Defaults to None.
-    stroke_width : length, optional
-        Outline width of the box. Defaults to None.
-    radius : length, optional
-        Corner radius of the box. Defaults to None (square corners, or the shadow role's radius).
+    stroke_width : length or sequence of lengths, optional
+        Outline width of the box: one length, or a width per side like `padding` (``(0, 0, 2, 0)``
+        strokes the bottom only). Defaults to None.
+    radius : length or sequence of four lengths, optional
+        Corner radius of the box: one length, or one per corner (top left, top right, bottom right,
+        bottom left). Defaults to None (square corners, or the shadow role's radius).
     shadow : {"card", "raised", "overlay"}, optional
         Elevation of the box: the theme's shadow token of that level, from the role of the same name
         (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a
@@ -137,8 +140,8 @@ class Layout(LayoutBounds):
         clip: bool = False,
         fill: PaintLike = None,
         stroke: PaintLike = None,
-        stroke_width: LayoutLength | None = None,
-        radius: LayoutLength | None = None,
+        stroke_width: PaddingLike | None = None,
+        radius: RadiusLike | None = None,
         shadow: str | None = None,
         measure: LayoutMeasure = VISUAL,
         parts: Mapping[str, Mapping[str, Any]] | None = None,
@@ -146,8 +149,8 @@ class Layout(LayoutBounds):
     ) -> None:
         MADE[0] = True
         self.measure = measure
-        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": stroke_width, "radius": radius,
-                               "shadow": check_shadow(shadow)}
+        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": check_widths(stroke_width),
+                               "radius": check_radius(radius), "shadow": check_shadow(shadow)}
         super().__init__(*children, **kwargs)
         edges(padding)
         self._padding = padding
@@ -177,14 +180,54 @@ class Layout(LayoutBounds):
                 else:
                     part.set(key, value)
 
+    def debug(self, *, labels: bool = True) -> Group:
+        """A new overlay showing the layout's boxes: content, padding, gaps and sizes, for every layout inside.
+
+        Each layout gets its content box (blue), padding (green), the gaps between its children
+        (pink), its outline and, with `labels`, its type and size. Hovering an area in a browser
+        names it. The overlay is a plain group in the layout's parent coordinates, attached nowhere:
+        add it next to the layout to look, remove it (or never add it) to hide it. It is a snapshot,
+        so take a new one after changes; nothing is saved with the layout.
+
+        Parameters
+        ----------
+        labels : bool, optional
+            Write each box's type and size, and each gap's size. Defaults to True.
+
+        Returns
+        -------
+        Group
+            The overlay, with class ``svgwriter-debug``.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 100)
+        >>> card = doc.add(svg.VStack(svg.text("Title"), svg.text("Body"), gap=6, padding=8, fill="white"))
+        >>> view = doc.add(card.debug())
+        >>> [area.tag for area in view[0]][:3]
+        ['path', 'rect', 'rect']
+        >>> view.remove()
+        """
+        from ._debug import overlay
+
+        return overlay(self, labels)
+
     def _layout_parts(self) -> dict[str, Element]:
         """The layout's own named parts (see :attr:`parts`): its :attr:`box`."""
-        box = self.box
-        return {} if box is None else {"box": box}
+        found: dict[str, Element] = {}
+        for name, part in (("box", self.box), ("border", self._border)):
+            if part is not None:
+                found[name] = part
+        return found
 
     def _part_baseline(self, name: str) -> dict[str, Any]:
         """The attributes a part of the layout has as the layout styles it, before any edit."""
-        fresh = Rect(0, 0, 1, 1)
+        if name == "border":
+            border = Path("M0 0Z")
+            style_border(border, self._box_options)
+            return dict(border.attributes)
+        fresh = Path("M0 0Z") if is_per_corner(self._box_options.get("radius")) else Rect(0, 0, 1, 1)
         style_box(fresh, self._box_options)
         return dict(fresh.attributes)
 
