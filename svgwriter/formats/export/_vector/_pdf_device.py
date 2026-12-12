@@ -261,7 +261,7 @@ def device_pdf(data: bytes, table: DeviceTable | None, *, spot_only: bool = Fals
             names: dict[str, Any] = {}
             parts, last, changed = [], 0, False
             for edit in color_edits(content) if table is not None else []:
-                color = table.lookup(edit.rgb) if edit.rgb is not None else None
+                color = table.lookup(edit.rgb) if table is not None and edit.rgb is not None else None
                 if color is None or spot_only and not spot_inks(color):
                     continue
                 parts += [content[last:edit.start], _screen_color(color, edit.suffix[:1].isupper(), spaces, names)]
