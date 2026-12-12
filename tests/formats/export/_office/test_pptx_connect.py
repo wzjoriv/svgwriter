@@ -72,8 +72,8 @@ def test_connectors_keep_their_place_among_shapes() -> None:
 
 def test_connectors_glue_to_shapes_drawn_after_them() -> None:
     doc = svg.Document(200, 100)
-    a = svg.Rect(10, 10, 40, 30, fill="red", id="a")
-    b = svg.Rect(140, 60, 40, 30, fill="blue", id="b")
+    a = svg.Rect(10, 10, 40, 30, fill="red")
+    b = svg.Rect(140, 60, 40, 30, fill="blue")
     doc.add(a)
     doc.connector(a, b, stroke="black")
     doc.add(b)
