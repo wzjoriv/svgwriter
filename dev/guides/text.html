@@ -516,6 +516,20 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
 </figure>
 <p>Text takes part in boolean operations (<code class="docutils literal notranslate"><span class="pre">rect</span> <span class="pre">-</span> <span class="pre">text</span></code>) and clipping (<code class="docutils literal notranslate"><span class="pre">art.clip(text)</span></code>) through its
 outlines.</p>
+<p>Measurement, outlines and every export apply the font’s pair kerning, as browsers do, so <code class="docutils literal notranslate"><span class="pre">AV</span></code> and <code class="docutils literal notranslate"><span class="pre">To</span></code>
+sit closer than their plain advances and measured widths match what a browser draws. The CSS property
+<code class="docutils literal notranslate"><span class="pre">font-kerning:</span> <span class="pre">none</span></code> (<code class="docutils literal notranslate"><span class="pre">font_kerning=&quot;none&quot;</span></code> on any element) turns it off for the element and what it holds; <code class="docutils literal notranslate"><span class="pre">text_width</span></code>, <code class="docutils literal notranslate"><span class="pre">text_outline</span></code> and
+<code class="docutils literal notranslate"><span class="pre">layout_glyphs</span></code> take <code class="docutils literal notranslate"><span class="pre">font_kerning=&quot;none&quot;</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tight</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">)</span>
+<span class="n">loose</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">font_kerning</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">36</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">font_kerning</span><span class="o">=</span><span class="s2">"none"</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-text-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-8-1.svg" />
+</figcaption>
+</figure>
 </section>
 <section id="fonts-and-scripts">
 <h2>Fonts and scripts<a class="headerlink" href="#fonts-and-scripts" title="Link to this heading">¶</a></h2>
@@ -584,7 +598,7 @@ variable font covering a whole range). It works like a CSS <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-9-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">from_files</span></code> reads each face’s family, weight (OS/2 weight class), style and width from inside the
 file, never from its name: the typographic family comes first, so “Inter SemiBold” files join “Inter”,
@@ -627,7 +641,7 @@ small text gets the sturdier shapes made for it. <code class="docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-11-0.svg" />
 </figure>
 <p>Both properties inherit and cascade like the other font properties: set them on a group, a <code class="docutils literal notranslate"><span class="pre">tspan</span></code>
 (<code class="docutils literal notranslate"><span class="pre">text[0:4].wrap(font_variation_settings={&quot;wght&quot;:</span> <span class="pre">800})</span></code>), a theme role or a CSS rule. Layout,
@@ -689,7 +703,7 @@ of the same name, and every <code class="docutils literal notranslate"><span cla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-14-0.svg" />
 </figure>
 <p>Packages ship fonts through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group: the object is a path, a list of
 paths or a function returning them, registered under the entry point’s name when a family is first
