@@ -104,16 +104,30 @@ len(ending), ending.duration
 # %% [markdown]
 # ## A thumbnail from a frame
 #
-# `svg.Video` places footage in a drawing like an image, showing the frame at `time`. Here it is the
-# finished diagram, under a title band.
+# `video.at(5.5)` is the finished diagram as an image; under a title band it makes a thumbnail.
 
 # %%
 thumbnail = svg.Document(WIDTH, HEIGHT)
-thumbnail.add(svg.Video(video, time=5.5))
+thumbnail.add(video.at(5.5))
 thumbnail.rect(0, 0, WIDTH, 40, fill=INK, opacity=0.85)
 thumbnail.text("Pythagoras in 6 seconds", x=WIDTH / 2, y=27, font_size=18, font_family=FONT, fill=PAPER,
                text_anchor="middle")
 thumbnail
+
+# %% [markdown]
+# ## Play it inside a drawing
+#
+# `doc.video(...)` places footage that plays: in a browser the saved SVG or HTML page runs it with the
+# playback controls asked for, PowerPoint gets it as a movie, and a picture of the page shows the poster,
+# the frame at `time`. Here the explainer plays in a frame with a caption beside it.
+
+# %%
+page = svg.Document(WIDTH + 200, HEIGHT)
+page.rect(0, 0, WIDTH + 200, HEIGHT, fill=INK)
+player = page.video(video, 0, 0, controls=True, loop=True, time=5.5)
+page.text("Watch the squares", x=WIDTH + 100, y=HEIGHT / 2, font_size=16, font_family=FONT, fill=PAPER,
+          text_anchor="middle")
+page
 
 # %% [markdown]
 # `explainer.save("explainer.mp4")` writes the video (`.webm`, `.mov` and `.gif` too); it is already
@@ -125,4 +139,5 @@ thumbnail
 if __name__ == "__main__":
     explainer.save("04_explainer.svg")
     thumbnail.save("04_thumbnail.svg")
+    page.save("04_page.svg")
     explainer.save("04_explainer.mp4")
