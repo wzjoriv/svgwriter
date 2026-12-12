@@ -22,6 +22,8 @@ def test_python_blocks_run(page: Path, tmp_path, monkeypatch) -> None:
     monkeypatch.chdir(tmp_path)
     sample = ROOT / "tests" / "formats" / "export" / "data" / "sample.excalidraw"
     (tmp_path / "sketch.excalidraw").write_bytes(sample.read_bytes())
+    if any("footage.mp4" in block for block in blocks):
+        _write_footage(tmp_path / "footage.mp4")
     namespace: dict[str, object] = {"__name__": "__docs__"}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -37,3 +39,15 @@ def test_python_blocks_run(page: Path, tmp_path, monkeypatch) -> None:
                 raise AssertionError(f"block {index} of {page.name} failed: {exc!r}\n{block}") from exc
     if skipped:
         pytest.skip("; ".join(skipped))
+
+
+def _write_footage(path: Path) -> None:
+    """Write a one-second clip for pages whose examples read ``footage.mp4``."""
+    import svgwriter as svg
+
+    doc = svg.Document(64, 36)
+    doc.rect(0, 0, 64, 36, fill="steelblue")
+    try:
+        doc.save(path, duration=1)
+    except Exception as exc:
+        pytest.skip(f"cannot write sample footage: {exc}")
