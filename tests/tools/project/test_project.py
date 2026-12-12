@@ -247,6 +247,7 @@ class TestPreview:
         assert [path.name for path in shown.paths] == ["card.svg", "card.pdf"]
         assert html.count("<img") == 2 and "card.pdf" in html and "Preview of 2 files" in repr(shown)
 
+    @pytest.mark.slow
     def test_live_server_rebuilds(self, tmp_path: Path) -> None:
         import threading
         import time

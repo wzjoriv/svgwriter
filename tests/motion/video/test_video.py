@@ -16,7 +16,7 @@ from svgwriter.motion.video.frames import to_frame
 from svgwriter.tools.cli import main
 
 FFMPEG = shutil.which("ffmpeg")
-needs_ffmpeg = pytest.mark.skipif(FFMPEG is None, reason="ffmpeg is not on PATH")
+needs_ffmpeg = pytest.mark.ffmpeg
 WIDTH, HEIGHT = 16, 12
 
 
