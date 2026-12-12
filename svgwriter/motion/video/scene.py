@@ -7,31 +7,31 @@ from __future__ import annotations
 import functools
 import inspect
 from collections.abc import Callable, Iterator
-from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
 from ..._document.sizes import PageSize, resolve_size
 from ..._internal._animation._scenes import adopt
-from ._constants import BAKE_DOCUMENTS, SCENE_FORMAT, SCENE_HEIGHT, SCENE_RENDERER, SCENE_WIDTH
+from ._constants import SCENE_HEIGHT, SCENE_RENDERER, SCENE_WIDTH
 from ._scene_motion import SceneMotion
-from .animation import DEFAULT_FPS, animation_duration, iter_frames, render_animation
+from ._scene_output import SceneOutput
+from .animation import DEFAULT_FPS, animation_duration, iter_frames
 from .frames import Frame
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...types import ColorLike, PathLike, Renderer
+    from ...types import ColorLike, Renderer
 
 __all__ = ["Scene"]
 
 
-class Scene(SceneMotion):
+class Scene(SceneMotion, SceneOutput):
     """An animation: a drawing built once, then changed over time.
 
     Subclass it, set the class attributes and override :meth:`build` and,
     for procedural motion, :meth:`update`; :meth:`attach` adds reusable
-    per-frame animations. SMIL animations in the drawing play as well. Saving as SVG or
-    PowerPoint bakes the Python motion into SMIL (:meth:`bake`). One file
-    can hold several scenes; ``svgwriter animate`` renders each one.
+    per-frame animations. SMIL animations in the drawing play as well. :meth:`to_video` renders it
+    into a video; saving as SVG or PowerPoint bakes the Python motion into SMIL (:meth:`bake`). One
+    file can hold several scenes; ``svgwriter animate`` renders each one.
 
     Parameters
     ----------
@@ -65,7 +65,7 @@ class Scene(SceneMotion):
     See Also
     --------
     svgwriter.motion.video.load_scenes : Collect the scenes of a file or module.
-    svgwriter.motion.video.render_animation : The encoder underneath :meth:`save`.
+    to_video : The scene as a video.
 
     Notes
     -----
@@ -94,7 +94,7 @@ class Scene(SceneMotion):
     [0, 1, 2, 3]
     >>> scene.render_png(0.5)[:4]
     b'\\x89PNG'
-    >>> scene.save("grow.gif")  # doctest: +SKIP
+    >>> scene.to_video().save("grow.mp4")  # doctest: +SKIP
     >>> class Story(svg.Scene):
     ...     size = "instagram-story"
     >>> Story.width, Story.height
@@ -266,7 +266,7 @@ class Scene(SceneMotion):
 
         See Also
         --------
-        save : Encode the frames into a file.
+        to_video : Encode the frames into a video.
 
         Examples
         --------
@@ -344,60 +344,6 @@ class Scene(SceneMotion):
 
         self._advance(self.document, seconds)
         return render_png(self.document.at(seconds), scale=scale, background=background)
-
-    def save(self, path: PathLike | None = None, *, fps: float | None = None, duration: float | None = None,
-             renderer: Renderer | str | None = None, ffmpeg: str | None = None) -> Path:
-        """Render the scene and encode it with ffmpeg, or bake it into an animated SVG or PowerPoint deck.
-
-        Parameters
-        ----------
-        path : str or path-like, optional
-            Output file; the extension picks the format (``.mp4``, ``.gif``,
-            ``.webm``, ``.mov``, ``.apng``; ``.png`` writes numbered frames).
-            ``.svg``, ``.svgz``, ``.html`` and ``.pptx`` save :meth:`bake`'s
-            document instead, without ffmpeg.
-            Defaults to ``<name>.mp4`` in the current folder.
-        fps : float, optional
-            Overrides the class's ``fps`` (the sampling rate when baking).
-        duration : float, optional
-            Overrides the class's ``duration``.
-        renderer : callable or str, optional
-            Overrides the class's ``renderer``.
-        ffmpeg : str, optional
-            The ffmpeg executable. Defaults to ``ffmpeg`` on ``PATH``.
-
-        Returns
-        -------
-        pathlib.Path
-            The written file, or the pattern of the numbered frames.
-
-        Raises
-        ------
-        FFmpegNotFoundError
-            Before rendering anything, when ffmpeg is missing.
-        FFmpegError
-            When ffmpeg fails.
-
-        See Also
-        --------
-        frames : The frames without encoding.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> class Still(svg.Scene):
-        ...     width, height, duration = 8, 6, 1.0
-        >>> Still().save("still.png", ffmpeg="no-such-ffmpeg")
-        Traceback (most recent call last):
-        ...
-        svgwriter.errors.FFmpegNotFoundError: ...
-        """
-        target = Path(path) if path is not None else Path(f"{self.name}.{SCENE_FORMAT}")
-        if target.suffix.lower() in BAKE_DOCUMENTS:
-            self.bake(fps, duration=duration).save(target)
-            return target
-        return render_animation(self.document, target, fps=fps or self.fps, duration=duration or self.duration,
-                                renderer=renderer or self._renderer(), update=self._advance, ffmpeg=ffmpeg)
 
     def _renderer(self) -> Renderer | str:
         """The ``renderer`` setting as given: a function stored on the class is not bound to the scene."""

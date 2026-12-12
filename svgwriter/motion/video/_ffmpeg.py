@@ -11,9 +11,9 @@ import tempfile
 from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING
 
-from ..._internal._platform import find_executable, missing
+from ..._internal._platform import Watchdog, find_executable, kill_tree, missing, open_tree
 from ...errors import FFmpegError, FFmpegNotFoundError
-from ._constants import FFMPEG, OUTPUTS, STDERR_TAIL
+from ._constants import FFMPEG, OUTPUTS, STALL_TIMEOUT, STDERR_TAIL
 from .frames import Frame
 
 if TYPE_CHECKING:
@@ -166,11 +166,12 @@ def encode(frames: Iterable[Frame], path: PathLike, fps: float, *, executable: s
     ValueError
         If there are no frames, or a frame differs in kind or size from the first.
     FFmpegError
-        If ffmpeg exits with a non-zero status.
+        If ffmpeg exits with a non-zero status, or a frame or the final flush waits on it for
+        ``STALL_TIMEOUT`` seconds (its process tree is then stopped).
 
     See Also
     --------
-    svgwriter.motion.video.render_animation : Renders and encodes in one call.
+    svgwriter.Document.to_video : Renders and encodes in one call.
 
     Examples
     --------
@@ -186,20 +187,29 @@ def encode(frames: Iterable[Frame], path: PathLike, fps: float, *, executable: s
         raise ValueError("no frames to encode")
     command = [executable, "-y", "-loglevel", "error", *input_args(first, fps), *output_args(path), os.fspath(path)]
     with tempfile.TemporaryFile() as errors:
-        process = subprocess.Popen(command, stdin=subprocess.PIPE, stderr=errors)
+        process = open_tree(command, stdin=subprocess.PIPE, stderr=errors)
         assert process.stdin is not None
-        try:
-            for frame in _checked(stream, first):
-                if not _write(process, frame.data):
-                    break
-        except BaseException:
-            process.kill()
-            process.wait()
-            raise
-        finally:
-            with contextlib.suppress(OSError):
-                process.stdin.close()
-        code = process.wait()
+        with Watchdog(process, STALL_TIMEOUT) as dog:
+            try:
+                for frame in _checked(stream, first):
+                    dog.feed()
+                    written = _write(process, frame.data)
+                    dog.stop()
+                    if not written:
+                        break
+            except BaseException:
+                kill_tree(process)
+                raise
+            finally:
+                with contextlib.suppress(OSError):
+                    process.stdin.close()
+            try:
+                code = process.wait(STALL_TIMEOUT)
+            except subprocess.TimeoutExpired:
+                kill_tree(process)
+                code = process.returncode
+        if dog.fired:
+            raise FFmpegError(f"ffmpeg stopped responding for {STALL_TIMEOUT:g} s and was stopped")
         if code != 0:
             errors.seek(0)
             message = errors.read().decode("utf-8", "replace")[-STDERR_TAIL:]

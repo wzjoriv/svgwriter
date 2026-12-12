@@ -1,22 +1,20 @@
 """
-Rendering a document over time and encoding the frames.
+Rendering a document over time: renderers, animation length and frames.
 """
 
 from __future__ import annotations
 
 import importlib
 from collections.abc import Callable, Iterator
-from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
 from ..._internal._registry import Catalogue, Registry
-from ._constants import FRAME_PATTERN, FRAME_SUFFIX, GIF_SUFFIX, TIME_SCALE, TIMECOUNT_RE
-from ._ffmpeg import encode, find_ffmpeg
+from ._constants import TIME_SCALE, TIMECOUNT_RE
 from .frames import Frame, frame_times, to_frame
 
 if TYPE_CHECKING:
     from ...document import Document
-    from ...types import FrameData, PathLike, Renderer, Update
+    from ...types import FrameData, Renderer, Update
 
 __all__ = [
     "DEFAULT_FPS",
@@ -24,7 +22,6 @@ __all__ = [
     "renderers",
     "animation_duration",
     "iter_frames",
-    "render_animation",
 ]
 
 
@@ -198,7 +195,7 @@ def iter_frames(
 
     See Also
     --------
-    render_animation : Encode the frames into a file.
+    svgwriter.Document.to_video : Encode the frames into a video.
 
     Examples
     --------
@@ -216,103 +213,3 @@ def iter_frames(
         if update is not None:
             update(document, seconds)
         yield to_frame(index, seconds, draw(document, seconds))
-
-
-def _gif(frames: Iterator[Frame], fps: float) -> bytes:
-    """Encode *frames* as an animated GIF without ffmpeg."""
-    import numpy as np
-
-    from ..._internal._codecs._gif import encode_gif_animation
-    from ..._internal._codecs._skia import skia_rgba
-
-    images = [skia_rgba(frame.data, managed=False) if frame.png
-              else np.frombuffer(frame.data, np.uint8).reshape(frame.height, frame.width, 4) for frame in frames]
-    return encode_gif_animation(images, fps)
-
-
-def render_animation(
-    document: Document,
-    path: PathLike,
-    *,
-    fps: float = DEFAULT_FPS,
-    duration: float | None = None,
-    renderer: Renderer | str | None = None,
-    update: Update | None = None,
-    ffmpeg: str | None = None,
-) -> Path:
-    """Render frames and encode them with ffmpeg.
-
-    ffmpeg is located first, so a missing executable fails before any frame is
-    rendered. Frames are piped to a single ffmpeg process.
-
-    Parameters
-    ----------
-    document : Document
-        The drawing.
-    path : str or path-like
-        Output file; the extension picks the encoder (``.mp4``, ``.gif``,
-        ``.webm``, ``.mov``, ``.apng``, anything else ffmpeg knows). A
-        ``.png`` path writes numbered frames beside it instead:
-        ``intro.png`` becomes ``intro_0000.png``, ``intro_0001.png`` and so on.
-    fps : float, optional
-        Frames per second. Defaults to 30.0.
-    duration : float, optional
-        Seconds to render. Defaults to the end of the document's SMIL
-        animations.
-    renderer : callable, str, optional
-        ``renderer(document, seconds)`` returning PNG bytes or an
-        ``(height, width, 4)`` uint8 array; a registered name such as
-        ``"skia"``; or ``"module:function"``. Defaults to None, which raises;
-        there is no default renderer.
-    update : callable, optional
-        ``update(document, seconds)`` called before each frame, for
-        procedural animation. Defaults to None.
-    ffmpeg : str, optional
-        The ffmpeg executable. Defaults to ``ffmpeg`` found on ``PATH``.
-
-    Returns
-    -------
-    pathlib.Path
-        The written file, or the ``%04d`` pattern of the numbered PNG frames.
-
-    Raises
-    ------
-    FFmpegNotFoundError
-        Before rendering anything, when ffmpeg is missing.
-    FFmpegError
-        When ffmpeg fails.
-    ValueError
-        If no renderer or duration can be determined.
-
-    See Also
-    --------
-    iter_frames : The frames without encoding.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter.errors import FFmpegNotFoundError
-    >>> from svgwriter.motion.video import render_animation
-    >>> doc = svg.Document(8, 6)
-    >>> try:
-    ...     render_animation(doc, "out.gif", duration=1, renderer="skia", ffmpeg="no-such-ffmpeg")
-    ... except FFmpegNotFoundError:
-    ...     print("ffmpeg is required")
-    ffmpeg is required
-    """
-    from ...errors import FFmpegNotFoundError
-
-    target = Path(path)
-    try:
-        executable = find_ffmpeg(ffmpeg)
-    except FFmpegNotFoundError:
-        if target.suffix.lower() != GIF_SUFFIX or ffmpeg is not None:
-            raise
-        frames = iter_frames(document, fps=fps, duration=duration, renderer=renderer, update=update)
-        target.write_bytes(_gif(frames, fps))
-        return target
-    if target.suffix.lower() == FRAME_SUFFIX:
-        target = target.with_name(FRAME_PATTERN.format(stem=target.stem, suffix=target.suffix))
-    frames = iter_frames(document, fps=fps, duration=duration, renderer=renderer, update=update)
-    encode(frames, target, fps, executable=executable)
-    return target

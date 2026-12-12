@@ -163,7 +163,7 @@ def test_many_points_are_one_batch() -> None:
     assert sum(isinstance(child, svg.batch.Batch) for child in chart.parts.series) == 1
 
 
-EXPORTERS = tuple(svg.formats.writers())
+EXPORTERS = tuple(name for name in svg.formats.writers() if not svg.formats.writer(name).timed)
 
 
 @pytest.mark.parametrize("kind", ["bar", "line", "area", "scatter", "histogram", "pie", "donut"])

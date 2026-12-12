@@ -80,8 +80,8 @@ def test_scene_render_png() -> None:
     (lambda: svg.ops.round_corners("M0 0 H10 V10", 1, [0]), "positional"),
     (lambda: svg.Matrix().isclose(svg.Matrix(), 1e-3), "positional"),
     (lambda: list(svg.video.iter_frames(svg.Document(2, 2), 2, 1, "skia")), "positional"),
-    (lambda: svg.Document(2, 2).render_animation("x.gif", 2), "positional"),
-    (lambda: svg.video.render_animation(svg.Document(2, 2), "x.gif", 2), "positional"),
+    (lambda: svg.Document(2, 2).to_video(2), "positional"),
+    (lambda: svg.Footage.from_array([[[0]]], 2), "positional"),
     (lambda: svg.Matrix.rotate(90, 5, 5), "positional"),
     (lambda: svg.Transform.rotate(90, 5, 5), "positional"),
 ])

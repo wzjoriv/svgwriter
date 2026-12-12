@@ -26,16 +26,25 @@ __all__ = [
     "BOB_PERIOD",
     "BREATHE_AMOUNT",
     "BREATHE_PERIOD",
+    "CACHE_ENTRIES",
+    "CACHE_ENV",
+    "CACHE_FOLDER",
+    "CACHE_LIMIT",
+    "CACHE_PARTIAL",
     "CHANNELS",
     "CHANNEL_MAX",
+    "DEFAULT_SOURCE_FPS",
     "DEGREES_PER_TURN",
     "DURATION_RE",
     "EVEN_PAD",
     "FFMPEG",
+    "FOOTAGE_EMBED_LIMIT",
+    "FOOTAGE_MEDIA_TYPES",
     "FPS_RE",
     "FRAME_PATTERN",
     "FRAME_SUFFIX",
     "GIF_FILTER",
+    "IMAGE_HREF",
     "LOOP_SLACK",
     "OUTPUTS",
     "PNG_SIGNATURE",
@@ -51,16 +60,31 @@ __all__ = [
     "SCENE_WIDTH",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
+    "SEEK_LEAD",
+    "PROBE_TIMEOUT",
+    "STALL_TIMEOUT",
     "STDERR_TAIL",
     "STREAM_RE",
     "TIMECOUNT_RE",
     "TIME_SCALE",
+    "VIDEO_FORMATS",
     "WIGGLE_ANGLE",
     "WIGGLE_PERIOD",
 ]
 
 FFMPEG: Final = "ffmpeg"
 STDERR_TAIL: Final = 2000
+CACHE_FOLDER: Final = "video"
+CACHE_ENV: Final = "SVGWRITER_VIDEO_CACHE"
+"""Environment variable naming another folder for the video cache."""
+CACHE_ENTRIES: Final = 64
+CACHE_LIMIT: Final = 1 << 30
+"""Bytes the video cache may hold before the least recently used videos are dropped."""
+CACHE_PARTIAL: Final = ".partial-"
+PROBE_TIMEOUT: Final = 30.0
+"""Seconds ffmpeg may take to describe a file or decode one frame."""
+STALL_TIMEOUT: Final = 120.0
+"""Seconds a streaming ffmpeg may go without taking or giving a frame before its process tree is stopped."""
 EVEN_PAD: Final = "pad=ceil(iw/2)*2:ceil(ih/2)*2"
 GIF_FILTER: Final = "split[a][b];[a]palettegen=reserve_transparent=1[p];[b][p]paletteuse"
 OUTPUTS: Final = {
@@ -89,6 +113,14 @@ CHANNEL_MAX: Final = 255.0
 STREAM_RE: Final = re.compile(r"Stream #\S+.*?Video:.*?(\d{2,5})x(\d{2,5})")
 FPS_RE: Final = re.compile(r"(\d+(?:\.\d+)?) (?:fps|tbr)")
 DURATION_RE: Final = re.compile(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)")
+DEFAULT_SOURCE_FPS: Final = 25.0
+FOOTAGE_EMBED_LIMIT: Final = 8 << 20
+"""Largest file, in bytes, a notebook embeds to play footage inline."""
+FOOTAGE_MEDIA_TYPES: Final = {".mp4": "video/mp4", ".m4v": "video/mp4", ".mov": "video/mp4", ".webm": "video/webm",
+                              ".gif": "image/gif", ".apng": "image/apng"}
+"""Frame rate assumed for a video file that does not state one."""
+SEEK_LEAD: Final = 0.25
+"""Fraction of a frame to seek before a frame's time, so rounding never lands on the next frame."""
 
 SCENE_WIDTH: Final = 640.0
 SCENE_HEIGHT: Final = 360.0
@@ -98,6 +130,10 @@ SCENE_RUN_NAME: Final = "__scene__"
 SCENE_SCRIPT: Final = ".py"
 SCENE_SVG: Final = ".svg"
 FRAME_SUFFIX: Final = ".png"
+IMAGE_HREF: Final = "xlink:href"
+"""The attribute key under which an ``<image>`` holds its embedded pixels."""
+VIDEO_FORMATS: Final = (".mp4", ".m4v", ".mov", ".webm", ".gif", ".apng")
+"""Containers ``to_video()`` writes."""
 GIF_SUFFIX: Final = ".gif"
 """Animations saved under this suffix use the built-in encoder when ffmpeg is missing."""
 FRAME_PATTERN: Final = "{stem}_%04d{suffix}"

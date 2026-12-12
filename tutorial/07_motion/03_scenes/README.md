@@ -1,9 +1,9 @@
 # Scenes
 
 You will build: a planet orbiting its sun, moved from Python frame by frame, then a title card and a growing
-bar chart kept as named clips in one file and rendered to video from the command line.
+bar chart kept as named scenes in one file and rendered to video from the command line.
 
-Run it from this folder with ``python scenes.py`` (writes SVG stills), or render the clips::
+Run it from this folder with ``python scenes.py`` (writes SVG stills), or render the scenes::
 
     python -m svgwriter animate scenes.py --list
     python -m svgwriter animate scenes.py Orbit --format gif
@@ -58,7 +58,7 @@ orbit.document
 
 ## Several scenes in one file
 
-Scenes can share a base class. Its name starts with `_`, so it is not rendered as a clip of its own.
+Scenes can share a base class. Its name starts with `_`, so it is not rendered as a scene of its own.
 
 ```python
 INK = "#1f2937"
@@ -115,10 +115,10 @@ bars
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
 
-`scene.save("clip.mp4")` makes a video (`.gif` and `.webm` too); `python -m svgwriter animate` does
+`scene.save("orbit.mp4")` makes a video (`.gif` and `.webm` too); `python -m svgwriter animate` does
 the same for every scene in the file. Here each scene is saved as an SVG still.
-Next: [7.4 Project: animated title](../04_project_animated_title/) puts this module together in an
-animated title.
+Next: [7.4 Make a short explainer video](../04_explainer_video/) renders a scene to video and
+cuts it.
 
 ```python
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ formats
     Files: ``export`` (format registry by name or extension), ``io``
     (writers and the parser) and ``inkscape`` (Inkscape-only settings).
 motion
-    ``video``: scenes, frame rendering and encoding with ffmpeg.
+    ``video``: scenes, frame rendering, encoding with ffmpeg and footage.
 tools
     ``cli`` (the ``python -m svgwriter`` command line), ``project`` (design
     projects) and ``widgets`` (notebook panels and sweeps).
@@ -132,7 +132,7 @@ from .model.units import (
     turn,
 )
 from .motion import video
-from .motion.video import Scene, renderers
+from .motion.video import Footage, Scene, Video, renderers
 from .ops import (
     distribute,
     interpolate,
@@ -196,6 +196,8 @@ __all__ = [
     "IRI",
     "Point",
     "Scene",
+    "Footage",
+    "Video",
     "Align",
     "Color",
     "Document",
