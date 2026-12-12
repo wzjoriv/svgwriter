@@ -25,7 +25,7 @@ from .._constants import (
 if TYPE_CHECKING:
     from ...model.elements.core import Element
 
-__all__ = ["paint_mask", "primitive_filter"]
+__all__ = ["deviations", "paint_mask", "primitive_filter"]
 
 
 def _saturate(s: float) -> list[float]:
@@ -117,6 +117,12 @@ def _convolve(primitive: Element, first: Any) -> Any:
     return skia.ImageFilters.Arithmetic(0.0, 1.0, bias, 0.0, True, coverage, convolved)
 
 
+def deviations(primitive: Element, scale: tuple[float, float]) -> tuple[float, float]:
+    """The ``stdDeviation`` of an ``feGaussianBlur`` along x and y in user units."""
+    sx, *rest = number_values(primitive.get("stdDeviation", 0)) or [0.0]
+    return sx * scale[0], (rest[0] if rest else sx) * scale[1]
+
+
 def primitive_filter(primitive: Element, first: Any, second: Any, scale: tuple[float, float] = (1.0, 1.0)) -> Any:
     """One ``fe*`` element as a skia image filter reading *first* (and *second*).
 
@@ -137,8 +143,7 @@ def primitive_filter(primitive: Element, first: Any, second: Any, scale: tuple[f
     """
     tag = primitive.tag
     if tag == "feGaussianBlur":
-        sx, *rest = number_values(primitive.get("stdDeviation", 0)) or [0.0]
-        return skia.ImageFilters.Blur(sx * scale[0], (rest[0] if rest else sx) * scale[1], skia.TileMode.kDecal, first)
+        return skia.ImageFilters.Blur(*deviations(primitive, scale), skia.TileMode.kDecal, first)
     if tag == "feOffset":
         return skia.ImageFilters.Offset(float(primitive.get("dx", 0)) * scale[0], float(primitive.get("dy", 0)) * scale[1],
                                         first)

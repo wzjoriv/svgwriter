@@ -13,7 +13,7 @@ import skia
 from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
 from ..._internal._render._layers import ancestry, drawable_order, viewport_extent
 from .._constants import ENGINE_PRIMITIVES, NATIVE_BLEND_MODES, OPACITY, PICTURE_BOUNDS, STANDARD_INPUTS
-from .._raster import concealed, draw_image, hidden, paint_svg, referenced, skia_matrix
+from .._raster import draw_image, hidden, layer_markup, lifted, paint_svg, referenced, skia_matrix
 from ._filter_inputs import background_layer, standard_inputs
 
 if TYPE_CHECKING:
@@ -69,11 +69,11 @@ def _paint_content(canvas: skia.Canvas, element: Element, root: Element, wrap: C
 
     width, height = size
     if not _embeds_image(element):
-        paint_svg(canvas, _painted(root, wrap, others), width, height)
+        paint_svg(canvas, layer_markup(root, wrap, others), width, height)
         return
     for run, item in layers(element, needs_engine):
         if run:
-            paint_svg(canvas, _painted(root, wrap, hidden(root, run, atomic=needs_engine)), width, height)
+            paint_svg(canvas, layer_markup(root, wrap, hidden(root, run, atomic=needs_engine)), width, height)
         if isinstance(item, Image) and item.pixels is not None:
             draw_image(canvas, item, root, view)
         elif item is not None and needs_engine(item):
@@ -83,20 +83,6 @@ def _paint_content(canvas: skia.Canvas, element: Element, root: Element, wrap: C
 def _css_blend(child: Element) -> bool:
     """Whether *child* is an ``feBlend`` in a CSS mode beyond the five of SVG 1.1, which skia's SVG renderer lacks."""
     return getattr(child, "tag", None) == "feBlend" and str(child.get("mode", "normal")) not in NATIVE_BLEND_MODES
-
-
-def _painted(root: Element, wrap: Callable[[str], str], others: list[Element], extra: Element | None = None) -> str:
-    """*root* serialized with *others* hidden (and *extra* appended at the top level)."""
-    from ...formats.io.writer import to_string
-
-    if extra is not None:
-        root.add(extra)
-    try:
-        with concealed(others):
-            return wrap(to_string(root, xml_declaration=False, pretty=False, plain=True))
-    finally:
-        if extra is not None:
-            root.remove(extra)
 
 
 def _lineage(element: Element, root: Element) -> list[Element]:
@@ -109,39 +95,6 @@ def _lineage(element: Element, root: Element) -> list[Element]:
             break
         node = node.parent
     return lineage
-
-
-def _filter_in_float(canvas: skia.Canvas, graph: Any, paint: skia.Paint, content: Callable[[skia.Canvas], None]) -> None:
-    """Run *graph* on half-float pixels of the clipped area, so blends and linearRGB steps keep every shade.
-
-    A raster layer would hold each step's result in 8 bits, which turns smooth dark gradients into
-    bands once a filter works in linear light.
-    """
-    bounds = canvas.getDeviceClipBounds()
-    if bounds.isEmpty():
-        return
-    device = canvas.getTotalMatrix()
-    info = skia.ImageInfo.Make(bounds.width(), bounds.height(), skia.kRGBA_F16_ColorType, skia.kPremul_AlphaType)
-    surface = skia.Surface.MakeRaster(info)
-    offscreen = surface.getCanvas()
-    offscreen.translate(-bounds.x(), -bounds.y())
-    offscreen.concat(device)
-    content(offscreen)
-    image = surface.makeImageSnapshot()
-    if graph is not None:
-        local = skia.Matrix.Translate(-bounds.x(), -bounds.y()).preConcat(device)
-        whole, subset, offset = skia.IRect.MakeWH(bounds.width(), bounds.height()), skia.IRect(), skia.IPoint(0, 0)
-        image = image.makeWithFilter(None, graph.makeWithLocalMatrix(local), whole, whole, subset, offset)
-        if image is None:
-            return
-        image = image.makeSubset(subset)
-        if image is None:
-            return
-        bounds = skia.IRect.MakeXYWH(bounds.x() + offset.x(), bounds.y() + offset.y(), image.width(), image.height())
-    canvas.save()
-    canvas.resetMatrix()
-    canvas.drawImage(image, bounds.x(), bounds.y(), skia.SamplingOptions(), paint)
-    canvas.restore()
 
 
 def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Callable[[str], str],
@@ -169,6 +122,7 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
     """
     from ._filter_frame import Frame, filter_region
     from ._filter_graph import image_filter
+    from ._float_filter import filter_in_float
 
     effects = referenced(element, "filter")
     if effects is None:
@@ -191,7 +145,7 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         recording.concat(inverse)
         copy = target.clone()
         copy.attributes.pop("id", None)
-        paint_svg(recording, _painted(root, wrap, hidden(root, [], atomic=needs_engine), copy), width, height)
+        paint_svg(recording, layer_markup(root, wrap, hidden(root, [], atomic=needs_engine), copy), width, height)
         return recorder.finishRecordingAsPicture()
 
     def background() -> skia.Picture:
@@ -200,35 +154,39 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
         layer = background_layer(element, drawable_order(root, needs_engine))
         if layer:
             recording.concat(skia_matrix(matrix.inverse()))
-            paint_svg(recording, _painted(root, wrap, hidden(root, layer, atomic=needs_engine)), width, height)
+            paint_svg(recording, layer_markup(root, wrap, hidden(root, layer, atomic=needs_engine)), width, height)
         return recorder.finishRecordingAsPicture()
 
     bounding = str(effects.get("primitiveUnits", USER_SPACE)) == OBJECT_BOUNDING_BOX
     inputs = standard_inputs(effects, element, region, element_source, background)
-    graph = image_filter(effects, Frame(box, region, viewport, bounding, element_source, inputs))
+
+    def build(source: Any, blur: Callable[[float, float, Any], Any] | None) -> Any:
+        return image_filter(effects, Frame(box, region, viewport, bounding, element_source, inputs, blur, source))
+
     others = hidden(root, [element], atomic=needs_engine)
     lineage = _lineage(element, root)
     opacities = [node.attributes.pop(OPACITY, None) for node in lineage]
     saved = {name: element.attributes.pop(name) for name in ("filter",) if name in element.attributes}
     try:
-        canvas.save()
-        canvas.concat(skia_matrix(matrix))
-        canvas.clipRect(region, doAntiAlias=True)
-        layer = skia.Paint()
-        layer.setAlphaf(math.prod(float(value) for value in opacities if value is not None))
+        with lifted(root, lineage):
+            canvas.save()
+            canvas.concat(skia_matrix(matrix))
+            canvas.clipRect(region, doAntiAlias=True)
+            layer = skia.Paint()
+            layer.setAlphaf(math.prod(float(value) for value in opacities if value is not None))
 
-        def content(target: skia.Canvas) -> None:
-            target.concat(skia_matrix(matrix.inverse()))
-            _paint_content(target, element, root, wrap, size, view, others)
+            def content(target: skia.Canvas) -> None:
+                target.concat(skia_matrix(matrix.inverse()))
+                _paint_content(target, element, root, wrap, size, view, others)
 
-        if canvas.imageInfo().colorType() == skia.kUnknown_ColorType:
-            layer.setImageFilter(graph)
-            canvas.saveLayer(None, layer)
-            content(canvas)
+            if canvas.imageInfo().colorType() == skia.kUnknown_ColorType:
+                layer.setImageFilter(build(None, None))
+                canvas.saveLayer(None, layer)
+                content(canvas)
+                canvas.restore()
+            else:
+                filter_in_float(canvas, build, layer, content)
             canvas.restore()
-        else:
-            _filter_in_float(canvas, graph, layer, content)
-        canvas.restore()
     finally:
         element.attributes.update(saved)
         for node, value in zip(lineage, opacities, strict=True):

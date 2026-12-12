@@ -5,6 +5,7 @@ Painting element trees with skia: vector runs through the SVG renderer, images a
 from __future__ import annotations
 
 from collections.abc import Callable
+from contextlib import nullcontext
 from typing import TYPE_CHECKING, Any
 
 import skia
@@ -12,7 +13,8 @@ import skia
 from ..._internal._render._rendering import renderable_copy
 from ...model.transform.matrix import IDENTITY, Matrix
 from ._canvas import make_surface, paint_svg, read_pixels
-from ._layers import concealed, draw_image, hidden, layers
+from ._layers import draw_image, hidden, layers
+from ._markup import layer_markup, layer_pass
 
 if TYPE_CHECKING:
     from ...model.attributes.viewbox import ViewBox
@@ -151,7 +153,7 @@ def paint_tree(
     if view_box is not None:
         root.attributes["viewBox"] = view_box
     parts = layers(root, needs_engine)
-    with frozen_rules(), settled_text():
+    with frozen_rules(), settled_text(), layer_pass(root) if len(parts) > 1 else nullcontext():
         _paint_parts(canvas, root, parts, wrap, width, height, view, native_text)
 
 
@@ -159,7 +161,6 @@ def _paint_parts(canvas: skia.Canvas, root: Element, parts: list[tuple[list[Elem
                  wrap: Callable[[str], str], width: float, height: float, view: Matrix,
                  native_text: bool) -> None:
     """Paint the layers of :func:`paint_tree`, each vector run through the SVG renderer."""
-    from ...formats.io.writer import to_string
     from ...model.elements import Image
     from ...model.elements.text import Text
     from .._filters import draw_filtered, needs_engine
@@ -168,8 +169,8 @@ def _paint_parts(canvas: skia.Canvas, root: Element, parts: list[tuple[list[Elem
 
     for run, item in parts:
         if run or len(parts) == 1:
-            with concealed(hidden(root, run, needs_engine) if len(parts) > 1 else []):
-                paint_svg(canvas, wrap(to_string(root, xml_declaration=False, pretty=False, plain=True)), width, height)
+            paint_svg(canvas, layer_markup(root, wrap, hidden(root, run, needs_engine) if len(parts) > 1 else []),
+                      width, height)
         if item is not None and needs_engine(item):
             draw_filtered(canvas, item, root, wrap, (width, height), view)
         elif isinstance(item, Text):

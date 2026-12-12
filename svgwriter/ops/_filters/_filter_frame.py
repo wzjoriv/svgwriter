@@ -103,6 +103,10 @@ class Frame:
         Draws a referenced element (``feImage`` with ``#id``) as a picture in this space.
     inputs : dict of str to skia.ImageFilter
         The standard inputs besides the source (``BackgroundImage``, ``FillPaint``, ...) the filter reads.
+    blur : callable or None
+        Builds an ``feGaussianBlur`` node from its user-space deviations and input; None leaves blurs to skia.
+    source : skia.ImageFilter or None
+        Stands for ``SourceGraphic``; None is the layer being filtered.
     """
 
     box: BBox | None
@@ -111,6 +115,8 @@ class Frame:
     bounding: bool
     element_source: Callable[[Element], Any]
     inputs: dict[str, Any] = field(default_factory=dict)
+    blur: Callable[[float, float, Any], Any] | None = None
+    source: Any = None
 
     @property
     def scale(self) -> tuple[float, float]:

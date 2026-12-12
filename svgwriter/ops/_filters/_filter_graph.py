@@ -19,7 +19,7 @@ from .._constants import (
     SOURCE_ALPHA,
     SOURCE_GRAPHIC,
 )
-from ._image_effects import primitive_filter
+from ._image_effects import deviations, primitive_filter
 from ._lighting import lighting_filter
 
 if TYPE_CHECKING:
@@ -78,11 +78,11 @@ def image_filter(filter_element: Element, frame: Frame) -> Any:
     from ...model.attributes.cascade import computed
     from ...model.elements.filters.base import FilterPrimitive
 
-    results: dict[str, Any] = {SOURCE_GRAPHIC: None,
-                               SOURCE_ALPHA: skia.ImageFilters.ColorFilter(skia.ColorFilters.Matrix(ALPHA_ONLY), None)}
+    results: dict[str, Any] = {SOURCE_GRAPHIC: frame.source, SOURCE_ALPHA: skia.ImageFilters.ColorFilter(
+        skia.ColorFilters.Matrix(ALPHA_ONLY), frame.source)}
     results.update(frame.inputs)
     regions: dict[str, skia.Rect] = {}
-    previous: Any = None
+    previous: Any = frame.source
     previous_area = frame.region
     built = False
     for primitive in [child for child in filter_element if isinstance(child, FilterPrimitive)]:
@@ -102,6 +102,8 @@ def image_filter(filter_element: Element, frame: Frame) -> Any:
         area = frame.subregion(primitive, frame.region)
         if primitive.tag in LIGHTING:
             made = lighting_filter(primitive, first, frame, linear)
+        elif primitive.tag == "feGaussianBlur" and frame.blur is not None:
+            made = frame.blur(*deviations(primitive, frame.scale), first)
         elif primitive.tag in FRAMED:
             made = _framed(primitive, first, second, frame, area, source_area)
         else:
