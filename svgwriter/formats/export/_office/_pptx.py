@@ -18,7 +18,8 @@ from ._constants import (
     SLIDE_MAX_EMU,
     SLIDE_MIN_EMU,
 )
-from ._pptx_connect import connector, is_wire
+from ._pptx_connect import connector, drawn_ids, glue, is_wire, line_end
+from ._pptx_guides import page_guides, slide_guides
 from ._pptx_shapes import Place, freeform, glue_targets, picture
 from ._pptx_textbox import equation_box, text_frame, textbox
 from ._stable import stable_zip, stamp_properties
@@ -53,6 +54,7 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     from ._layout import split_equations, take_text_blocks
     from ._pptx_anim import slide_animations
 
+    guides = [page_guides(document) for document in documents]
     animations = [slide_animations(document) for document in documents]
     parts = [split_equations(animated.document) for animated in animations]
     documents = [rest for rest, _ in parts]
@@ -65,20 +67,24 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     pad_x, pad_y = (deck.slide_width / scale - width) / 2, (deck.slide_height / scale - height) / 2
     _record_page_size(deck, width, height, (pad_x * scale / EMU_PER_UNIT, pad_y * scale / EMU_PER_UNIT))
     dropped: list[str] = []
-    for scene, (_, equations), animated, boxes in zip(scenes, parts, animations, blocks, strict=True):
+    for scene, (_, equations), animated, boxes, lines in zip(scenes, parts, animations, blocks, guides, strict=True):
         slide = deck.slides.add_slide(deck.slide_layouts[BLANK_LAYOUT])
         place = Place(scale, pad_x + (width - scene.width) / 2, pad_y + (height - scene.height) / 2)
+        drawn = drawn_ids([item[0] if isinstance(item, tuple) else item.source for item in scene.painted()]
+                          + [run.source for run in scene.texts] + [box.source for box in boxes])
         glued: dict[str, Any] = {}
-        wires: list[Item] = []
+        wires: dict[int, tuple[Any, Item]] = {}
         for item in scene.painted():
             if isinstance(item, tuple):
                 image, matrix = item
                 shape = picture(slide, image, matrix, place)
                 animated.attach(shape, image)
                 glue_targets(glued, shape, image)
-            elif is_wire(item.source):
-                wires.append(item)
-            else:
+            elif is_wire(item.source, drawn):
+                shape = connector(slide, item, place)
+                animated.attach(shape, item.source)
+                wires[id(item.source)] = (shape, item)
+            elif not line_end(item, wires):
                 shape = freeform(slide, item, place)
                 animated.attach(shape, item.source)
                 glue_targets(glued, shape, item.source)
@@ -90,11 +96,12 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
             shape = text_frame(slide, box, place)
             animated.attach(shape, box.source)
             glue_targets(glued, shape, box.source)
-        for item in wires:
-            animated.attach(connector(slide, item, place, glued), item.source)
+        for shape, item in wires.values():
+            glue(shape, item, glued)
         for equation in equations:
             equation_box(slide, equation, place)
         dropped += animated.write(slide, (width, height))
+        slide_guides(slide, lines, place)
     lost("animation dropped (PowerPoint can't play it)", "animations dropped (PowerPoint can't play them)",
          len(dropped), sorted(set(dropped)))
     buffer = io.BytesIO()

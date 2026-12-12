@@ -15,6 +15,7 @@ from .._constants import (
     MARKER_FREE,
     MARKER_PROPERTIES,
     MARKER_SHORTHAND,
+    PLACED_MARKER,
     URL_OPEN,
     VISIBLE_OVERFLOW,
 )
@@ -243,6 +244,7 @@ def expand_markers(root: Element) -> None:
                 serial += 1
                 copy = Group(*_instance(marker, rules, serial))
                 copy.matrix = _placement(marker, x, y, angle, stroke_width)
+                copy.__dict__[PLACED_MARKER] = (shape, name, marker)
                 placed.add(copy)
         parent = shape.parent
         if len(placed) and parent is not None:
