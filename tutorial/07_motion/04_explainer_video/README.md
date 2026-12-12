@@ -58,7 +58,7 @@ class Explainer(svg.Scene):
 
     def update(self, seconds: float) -> None:
         ends = [start for start, _ in STORY[1:]] + [self.duration + FADE]
-        for caption, (start, _), end in zip(self.captions, STORY, ends):
+        for caption, (start, _), end in zip(self.captions, STORY, ends, strict=True):
             shown = min(seconds - start, end - seconds) / FADE
             caption.opacity = round(max(0.0, min(1.0, shown)), 3)
         self.progress.width = WIDTH * seconds / self.duration
