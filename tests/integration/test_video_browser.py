@@ -6,14 +6,13 @@ Skipped unless ``playwright``, ffmpeg and a Chromium-family browser (Chromium, t
 from __future__ import annotations
 
 import io
-import shutil
 
 import numpy as np
 import pytest
 
 import svgwriter as svg
 
-pytestmark = [pytest.mark.slow, pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")]
+pytestmark = [pytest.mark.slow, pytest.mark.ffmpeg]
 
 sync_api = pytest.importorskip("playwright.sync_api")
 PIL = pytest.importorskip("PIL.Image")

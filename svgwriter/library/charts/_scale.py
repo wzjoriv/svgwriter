@@ -11,7 +11,7 @@ from typing import Any, Literal
 
 import numpy as np
 
-from ._constants import NICE_STEPS, TICKS, TIME_FORMATS, TIME_STEPS, TIME_UNITS
+from ._constants import NICE_STEPS, TICKS, TIME_FORMATS, TIME_STEPS, TIME_UNITS, WEEK_START
 
 __all__ = ["BandScale", "LinearScale", "LogScale", "Scale", "ScaleName", "TimeScale", "format_tick", "make_scale",
            "nice_ticks", "seconds"]
@@ -184,7 +184,17 @@ def _stamp(value: float) -> datetime:
 
 
 def _time_ticks(low: float, high: float, count: int) -> tuple[list[float], str]:
-    """Ticks on calendar boundaries between *low* and *high* (seconds), and the step unit."""
+    """Ticks on calendar boundaries between *low* and *high* (wall-clock seconds), and the step unit.
+
+    Times count from 1970 on the data's own wall clock, so hours, days (at midnight), weeks (Mondays),
+    months (the 1st) and years (January 1st) fall on round local times.
+
+    Examples
+    --------
+    >>> hours = _time_ticks(8 * 3600, 17 * 3600, 5)
+    >>> [_stamp(tick).strftime("%H") for tick in hours[0]], hours[1]
+    (['08', '10', '12', '14', '16'], 'hour')
+    """
     span = max(high - low, 1.0)
     unit, step = next(((unit, step) for unit, step in TIME_STEPS if TIME_UNITS[unit] * step * count >= span),
                       ("year", 0))
@@ -204,7 +214,9 @@ def _time_ticks(low: float, high: float, count: int) -> tuple[list[float], str]:
             index += step
     else:
         size = TIME_UNITS[unit] * step
-        return np.arange(math.ceil(low / size) * size, high + 1e-6, size).tolist(), unit
+        origin = WEEK_START * TIME_UNITS["day"] if (unit, step) == ("day", 7) else 0.0
+        first = math.ceil((low - origin) / size - 1e-9) * size + origin
+        return np.arange(first, high + 1e-6, size).tolist(), unit
     return [moment.timestamp() for moment in moments if low - 1e-6 <= moment.timestamp() <= high + 1e-6], unit
 
 

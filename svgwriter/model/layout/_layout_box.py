@@ -4,33 +4,37 @@ A layout's box: the rect behind its children, drawn from `fill`, `stroke`, `radi
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import ELEVATION_ROLES
-from ..elements import Rect
+from ..elements import Path, Rect
+from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import GEOMETRY
+from ._corners import border_outline, box_outline, corner_radii, is_per_corner, is_per_side, radii
 from ._lengths import Edges, edges, user_scale
 from ._measure import _child_bbox, move, resize
 
 if TYPE_CHECKING:
-    from ...types import LayoutLength
+    from ...types import PaddingLike, RadiusLike
 from ._layout_size import LayoutSizing
 
-__all__ = ['BOX_MAKERS', 'LayoutBox', 'check_shadow', 'style_box']
+__all__ = ['BOX_MAKERS', 'LayoutBox', 'check_radius', 'check_shadow', 'check_widths', 'single_length', 'style_border', 'style_box']
 
 
 class LayoutBox(LayoutSizing):
     """The box of :class:`Layout` and its parameters."""
 
     @property
-    def box(self) -> Rect | None:
+    def box(self) -> Rect | Path | None:
         """The rect behind the children, sized to the layout and drawn first; None until a box parameter makes one.
 
         `fill`, `stroke` or `shadow` make it (`stroke_width` and `radius` only style it). It is a plain
-        :class:`~svgwriter.Rect` and never a layout slot: set anything the box parameters do not cover
-        on it (``card.box.stroke_dasharray = "4 2"``, ``card.box.effect.glass()``) and it stays, since
-        arranging only sets its ``x``, ``y``, ``width``, ``height`` and ``rx``.
+        :class:`~svgwriter.Rect` (a :class:`~svgwriter.Path` while `radius` differs between corners)
+        and never a layout slot: set anything the box parameters do not cover on it
+        (``card.box.stroke_dasharray = "4 2"``, ``card.box.effect.glass()``) and it stays, since
+        arranging only sets its ``x``, ``y``, ``width``, ``height`` and ``rx`` (or ``d``).
 
         Examples
         --------
@@ -45,20 +49,62 @@ class LayoutBox(LayoutSizing):
         child = self._box_child
         return child if child is not None and child.parent is self else None
 
+    @property
+    def _border(self) -> Path | None:
+        """The path drawing a stroke whose width differs between sides; None otherwise."""
+        child = self._border_child
+        return child if child is not None and child.parent is self else None
+
+    def _is_frame(self, child: object) -> bool:
+        """Whether *child* is the layout's own box or border rather than content."""
+        return child is not None and (child is self._box_child or child is self._border_child)
+
     def _build_box(self) -> None:
-        """Make, restyle or remove the :attr:`box` for the box parameters; a kept rect keeps its other attributes."""
+        """Make, restyle or remove the :attr:`box` for the box parameters; a kept box keeps its other attributes."""
         options = self._box_options
-        rect = self.box
+        shape = self.box
         if not any(name in options for name in BOX_MAKERS):
-            if rect is not None:
-                self.remove(rect)
-            self._box_child = None
+            for part in (shape, self._border):
+                if part is not None:
+                    self.remove(part)
+            self._box_child = self._border_child = None
             return
-        if rect is None:
-            rect = Rect(0, 0, 1, 1)
-            self._box_child = rect
-            self.insert(0, rect)
-        style_box(rect, options)
+        kind = Path if is_per_corner(options.get("radius")) else Rect
+        if shape is None:
+            shape = Rect(0, 0, 1, 1) if kind is Rect else Path("M0 0Z")
+            self._box_child = shape
+            self.insert(0, shape)
+        elif type(shape) is not kind:
+            shape = self._reshape_box(shape, kind)
+        style_box(shape, options)
+        self._build_border()
+
+    def _reshape_box(self, shape: Rect | Path, kind: type[Rect | Path]) -> Rect | Path:
+        """Put a *kind* box in place of *shape*, keeping every attribute but its geometry."""
+        fresh = Rect(0, 0, 1, 1) if kind is Rect else Path("M0 0Z")
+        for key, value in shape.attributes.items():
+            if key not in BOX_GEOMETRY:
+                fresh.attributes[key] = value
+        index = next(i for i, child in enumerate(self.children) if child is shape)
+        self.remove(shape)
+        self._box_child = fresh
+        self.insert(index, fresh)
+        return fresh
+
+    def _build_border(self) -> None:
+        options = self._box_options
+        border = self._border
+        if options.get("stroke") is None or not is_per_side(options.get("stroke_width")):
+            if border is not None:
+                self.remove(border)
+            self._border_child = None
+            return
+        if border is None:
+            border = Path("M0 0Z")
+            self._border_child = border
+            index = next(i for i, child in enumerate(self.children) if child is self._box_child)
+            self.insert(index + 1, border)
+        style_border(border, options)
 
     def _set_box(self, name: str, value: Any) -> None:
         box = {key: item for key, item in self._box_options.items() if key != name}
@@ -120,21 +166,32 @@ class LayoutBox(LayoutSizing):
     def stroke_width(self) -> Any:  # type: ignore[override]
         """Outline width of the layout's :attr:`box`, or None.
 
+        One length strokes every side alike; a CSS-style sequence of two (vertical, horizontal) or
+        four (top, right, bottom, left) gives each side its own width, drawn as a filled border path
+        centred on the edge like a stroke (``(0, 0, 2, 0)`` underlines the box).
+
         Examples
         --------
         >>> import svgwriter as svg
         >>> svg.VStack(svg.rect(0, 0, 10, 10), stroke="black", stroke_width=2).box.stroke_width
         2.0
+        >>> tab = svg.VStack(svg.rect(0, 0, 10, 10), stroke="black", stroke_width=(0, 0, 2, 0))
+        >>> [part for part in tab.parts], str(tab.parts.border.fill)
+        (['box', 'border'], 'black')
         """
         return self._box_options.get("stroke_width")
 
     @stroke_width.setter
-    def stroke_width(self, value: Any) -> None:
-        self._set_box("stroke_width", value)
+    def stroke_width(self, value: PaddingLike | None) -> None:
+        self._set_box("stroke_width", check_widths(value))
 
     @property
-    def radius(self) -> LayoutLength | None:
+    def radius(self) -> RadiusLike | None:
         """Corner radius of the layout's :attr:`box`, or None (square, or the radius of the `shadow` role).
+
+        One length rounds every corner; four lengths round the top-left, top-right, bottom-right and
+        bottom-left corners in turn (``(8, 8, 0, 0)`` rounds the top only), and make the box a path.
+        Radii too large for a side shrink together, as in CSS.
 
         Examples
         --------
@@ -142,12 +199,15 @@ class LayoutBox(LayoutSizing):
         >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, fill="surface", radius=6)
         >>> card.box.rx
         6.0
+        >>> card.radius = (6, 6, 0, 0)
+        >>> card.box.tag, card.box.bbox
+        ('path', BBox(x=0.0, y=0.0, width=40.0, height=20.0))
         """
         return self._box_options.get("radius")
 
     @radius.setter
-    def radius(self, value: LayoutLength | None) -> None:
-        self._set_box("radius", value)
+    def radius(self, value: RadiusLike | None) -> None:
+        self._set_box("radius", check_radius(value))
 
     @property
     def shadow(self) -> str | None:
@@ -185,15 +245,25 @@ class LayoutBox(LayoutSizing):
         """The padding in user units (for exporters that write it as their own insets)."""
         return edges(self._padding, user_scale(self))
 
-    def _fit_box(self, rect: Rect) -> None:
+    def _fit_box(self, shape: Rect | Path) -> None:
         width, height = self._size
-        box = _child_bbox(rect, GEOMETRY)
-        if box is not None:
-            resize(rect, box, width, height)
-            move(rect, BBox(box.x, box.y, width, height), 0.0, 0.0)
+        corners = radii(self._box_options.get("radius"), self._scale)
+        if isinstance(shape, Rect):
+            box = _child_bbox(shape, GEOMETRY)
+            if box is not None:
+                resize(shape, box, width, height)
+                move(shape, BBox(box.x, box.y, width, height), 0.0, 0.0)
+        else:
+            _set_d(shape, box_outline(width, height, corners))
+        border = self._border
+        if border is not None:
+            sides = edges(self._box_options["stroke_width"], self._scale)
+            _set_d(border, border_outline(width, height, corners, sides))
 
 
 BOX_MAKERS = ("fill", "stroke", "shadow")
+BOX_GEOMETRY = frozenset({"x", "y", "width", "height", "rx", "ry", "d"})
+"""The attributes arranging sets on the box, dropped when it turns from a rect into a path or back."""
 ROLE_PREFIX = "role-"
 """The class prefix of theme roles, which the box's `fill` and `shadow` set on it."""
 """The box parameters that make a :attr:`Layout.box` (`stroke_width` and `radius` only style one)."""
@@ -216,7 +286,43 @@ def check_shadow(value: str | None) -> str | None:
     return None if value is None else check_choice(value, tuple(ELEVATION_ROLES), "shadow")
 
 
-def style_box(rect: Rect, options: dict[str, Any]) -> None:
+def _is_sequence(value: Any) -> bool:
+    return not isinstance(value, str) and isinstance(value, Sequence)
+
+
+def check_radius(value: RadiusLike | None) -> RadiusLike | None:
+    """Return a box radius as one length or a tuple of four, raising ValueError for any other count."""
+    if value is None:
+        return None
+    corners = corner_radii(value)
+    return corners if _is_sequence(value) else value
+
+
+def check_widths(value: PaddingLike | None) -> PaddingLike | None:
+    """Return a box stroke width as one length or a tuple per side, raising ValueError for a bad count."""
+    if value is None:
+        return None
+    edges(value)
+    return tuple(value) if _is_sequence(value) else value  # type: ignore[arg-type]
+
+
+def _set_d(path: Element, d: str) -> None:
+    if path.attributes.get("d") != d:
+        path.attributes["d"] = d
+
+
+def single_length(value: Any) -> Any:
+    """A uniform sequence of lengths as its first length; anything else unchanged."""
+    return value[0] if _is_sequence(value) else value
+
+
+def style_border(path: Path, options: dict[str, Any]) -> None:
+    """Paint *path*, a box border with a width per side, in the stroke paint of the box *options*."""
+    path.fill = options.get("stroke")
+    path.stroke = "none"
+
+
+def style_box(rect: Rect | Path, options: dict[str, Any]) -> None:
     """Give *rect* the roles, paints and radius of the box *options*, leaving its other attributes alone."""
     fill, shadow = options.get("fill"), options.get("shadow")
     role = fill if isinstance(fill, str) and not _is_color(fill) else None
@@ -229,6 +335,14 @@ def style_box(rect: Rect, options: dict[str, Any]) -> None:
     if roles:
         rect.as_role(*roles)
     rect.fill = None if roles and (role is not None or fill is None) else ("none" if fill is None else fill)
-    rect.stroke = options.get("stroke")
-    rect.stroke_width = options.get("stroke_width")
-    rect.rx = options.get("radius")
+    width = options.get("stroke_width")
+    if is_per_side(width):
+        rect.stroke = "none" if options.get("stroke") is not None else None
+        rect.stroke_width = None
+    else:
+        rect.stroke = options.get("stroke")
+        rect.stroke_width = single_length(width)
+    if isinstance(rect, Rect):
+        rect.rx = single_length(options.get("radius"))
+    else:
+        rect.attributes.pop("rx", None)

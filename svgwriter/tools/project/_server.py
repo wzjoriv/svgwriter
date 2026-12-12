@@ -14,7 +14,7 @@ import time
 import traceback
 from collections.abc import Mapping, Sequence
 from contextlib import ExitStack, nullcontext
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +27,7 @@ from .._live import (
     PAGE_STYLE,
     PAGE_TEMPLATE,
     VERSION_POLL_MS,
+    ExclusiveServer,
     controls_form,
     readouts,
 )
@@ -192,7 +193,7 @@ class LiveServer:
         self._lock = threading.Lock()
         self._pending = threading.Lock()
         self.stopped = threading.Event()
-        self.server = ThreadingHTTPServer(("127.0.0.1", port), self._handler())
+        self.server = ExclusiveServer(("127.0.0.1", port), self._handler())
 
     @property
     def url(self) -> str:

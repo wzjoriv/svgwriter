@@ -178,6 +178,7 @@ def test_light_outputs_are_committed() -> None:
 KEYBOARD_LAYOUTS = ("60%", "65%", "75%", "TKL", "full-size", "numpad", "ortholinear")
 
 
+@pytest.mark.slow
 def test_keyboard_kit_has_every_layout_and_its_controls(tmp_path: Path) -> None:
     project = _quick_copy("keyboard-kit", tmp_path)
     controls = set(project.controls())
@@ -190,6 +191,7 @@ def test_keyboard_kit_has_every_layout_and_its_controls(tmp_path: Path) -> None:
     assert pictures["full-size"].count("<text") > pictures["numpad"].count("<text")
 
 
+@pytest.mark.slow
 def test_keyboard_kit_iso_brand_and_theme_change_the_picture(tmp_path: Path) -> None:
     project = _quick_copy("keyboard-kit", tmp_path)
 

@@ -352,7 +352,8 @@ built-in "Coated CMYK" profile of LittleCMS, close to ISO 12647-2 PC1), so pure 
 press pass the printer's ICC profile instead, which goes through LittleCMS:
 `svg.Image(ink, profile=open("press.icc", "rb").read())` and `img.to_array(profile=...)`. CMYK pixels stay
 ink: `img.color["k"] *= 0.9` changes the black plate alone, `img.encode("tiff")` writes the ink with its
-profile, and a CMYK TIFF opens with its plates and profile. Add alpha by
+profile, and a CMYK TIFF opens with its plates and profile. A PDF holds the ink too, with or without
+`icc=`, and reopens with it. Add alpha by
 assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.
 

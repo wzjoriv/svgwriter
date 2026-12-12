@@ -20,6 +20,7 @@ __all__ = ["Outline", "Shape", "cmyk_to_rgb", "string_end", "to_document"]
 
 Op = tuple[str, tuple[float, ...]]
 RGB = tuple[float, float, float]
+Paint = RGB | Color
 
 
 @dataclass
@@ -30,8 +31,8 @@ class Shape:
     ----------
     ops : list of (str, tuple of float)
         ``M``/``L``/``C``/``Z`` operations with absolute coordinates.
-    fill, stroke : tuple of float or None
-        RGB paints in 0-1; None means no paint.
+    fill, stroke : tuple of float or Color or None
+        RGB paints in 0-1, or colours kept in their own space (spot inks); None means no paint.
     fill_opacity, stroke_opacity : float
         Opacity of each paint.
     evenodd : bool
@@ -61,8 +62,8 @@ class Shape:
     """
 
     ops: list[Op]
-    fill: RGB | None = None
-    stroke: RGB | None = None
+    fill: Paint | None = None
+    stroke: Paint | None = None
     fill_opacity: float = 1.0
     stroke_opacity: float = 1.0
     evenodd: bool = False
@@ -202,22 +203,24 @@ def string_end(data: bytes, start: int) -> int:
     return len(data)
 
 
-def _hex(rgb: RGB) -> str:
-    """``#rrggbb`` of an RGB triple, clamped to 0-1."""
-    r, g, b = (min(1.0, max(0.0, v)) for v in rgb)
+def _svg_paint(paint: Paint) -> str | Color:
+    """``#rrggbb`` of an RGB triple, clamped to 0-1; a colour in its own space is kept as it is."""
+    if isinstance(paint, Color):
+        return paint
+    r, g, b = (min(1.0, max(0.0, v)) for v in paint)
     return Color(r, g, b).hex
 
 
 def _style(shape: Shape) -> dict[str, Any]:
     """Path keyword arguments: paints, stroke geometry and opacity."""
     style: dict[str, Any] = {"fill": "none" if shape.fill is None else (
-        shape.fill_paint if shape.fill_paint is not None else _hex(shape.fill))}
+        shape.fill_paint if shape.fill_paint is not None else _svg_paint(shape.fill))}
     if shape.evenodd and shape.fill is not None:
         style["fill_rule"] = "evenodd"
     stroke = shape.stroke if shape.stroke_width > 0 else None
     stroked = stroke is not None
     if stroke is not None:
-        style.update(stroke=_hex(stroke), stroke_width=shape.stroke_width)
+        style.update(stroke=_svg_paint(stroke), stroke_width=shape.stroke_width)
         if shape.linecap != "butt":
             style["stroke_linecap"] = shape.linecap
         if shape.linejoin != "miter":

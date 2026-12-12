@@ -152,6 +152,7 @@ def test_disconnecting_clients_are_quiet(server: LiveServer, capfd: pytest.Captu
     assert "Traceback" not in captured.err + captured.out and "Error" not in captured.err
 
 
+@pytest.mark.slow
 def test_file_save_reimports_and_builds(root: Path) -> None:
     manifest = root / "svgwriter.toml"
     manifest.write_text(manifest.read_text(encoding="utf-8").replace("build_on_save = false", "build_on_save = true"),

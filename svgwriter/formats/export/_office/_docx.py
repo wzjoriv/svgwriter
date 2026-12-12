@@ -26,7 +26,8 @@ from ._constants import (
     WPS,
 )
 from ._drawingml import gradient_xml, line_style
-from ._pptx import _geometry_xml, _office_family, text_box
+from ._pptx_shapes import geometry_xml
+from ._pptx_textbox import office_family, text_box
 from ._stable import stable_zip, stamp_properties
 
 if TYPE_CHECKING:
@@ -122,8 +123,8 @@ def _shape_run(number: int, item: Item, parse_xml: Any) -> list[str]:
     if box is None:
         return []
     width, height = max(box.width, 1 / EMU_PER_UNIT), max(box.height, 1 / EMU_PER_UNIT)
-    geometry = _geometry_xml(data, box.x, box.y, EMU_PER_UNIT, round(width * EMU_PER_UNIT),
-                             round(height * EMU_PER_UNIT))
+    geometry = geometry_xml(data, box.x, box.y, EMU_PER_UNIT, round(width * EMU_PER_UNIT),
+                            round(height * EMU_PER_UNIT))
     if item.shading is not None:
         fill = gradient_xml(item.shading, box, item.fill_opacity)
     else:
@@ -152,7 +153,7 @@ def _solid_xml(color: Color | None, opacity: float) -> str:
 def _text_run(number: int, run: Any) -> str:
     """One text run as an unwrapped, borderless text box whose first baseline sits on the run's baseline."""
     left, top, width, height, angle, size = text_box(run)
-    family = escape(_office_family(run.family), {'"': "&quot;"})
+    family = escape(office_family(run.family), {'"': "&quot;"})
     properties = (f'<w:rFonts w:ascii="{family}" w:hAnsi="{family}" w:cs="{family}"/>'
                   f'{"<w:b/>" if run.bold else ""}{"<w:i/>" if run.italic else ""}')
     if run.fill is not None:

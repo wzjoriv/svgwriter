@@ -83,9 +83,10 @@ class LayoutBounds(LayoutArranging):
             if any(held):
                 own = geometry
                 box = self.box
-                drawn = box.visual_bbox if box is not None else None
-                if drawn is not None:
-                    own = own.union(drawn)    # the box's own stroke and effects still count
+                for part in (box, self._border):
+                    drawn = part.visual_bbox if part is not None else None
+                    if drawn is not None:
+                        own = own.union(drawn)    # the box's own stroke and effects still count
                 if held[0]:
                     painted = BBox(own.x, painted.y, own.width, painted.height)
                 if held[1]:
@@ -164,10 +165,11 @@ class LayoutBounds(LayoutArranging):
         (True, True)
         """
         duplicate = super()._duplicate()
-        box = self.box
-        if isinstance(duplicate, LayoutState) and box is not None:
-            index = next(i for i, child in enumerate(self.children) if child is box)
-            duplicate._box_child = duplicate.children[index]  # type: ignore[assignment]
+        if isinstance(duplicate, LayoutState):
+            for name, part in (("_box_child", self.box), ("_border_child", self._border)):
+                if part is not None:
+                    index = next(i for i, child in enumerate(self.children) if child is part)
+                    setattr(duplicate, name, duplicate.children[index])
         if isinstance(duplicate, LayoutState):
             positions = {id(child): i for i, child in enumerate(self.children)}
             duplicate._slot_list()[:] = [duplicate.children[positions[id(child)]]  # type: ignore[misc]

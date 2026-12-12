@@ -109,6 +109,7 @@ __all__ = [
     "Pivot",
     "PointLike",
     "PointsLike",
+    "RadiusLike",
     "Renderer",
     "RepeatCount",
     "RoleSource",
@@ -268,6 +269,8 @@ LayoutMeasure: TypeAlias = Literal["visual", "geometry"]
 """What a layout measures: ``"visual"`` boxes (stroke and filter effects included) or ``"geometry"``."""
 PaddingLike: TypeAlias = LayoutLength | Sequence[LayoutLength]
 """One :data:`LayoutLength` for every side, or a CSS-style sequence of 2 or 4."""
+RadiusLike: TypeAlias = LayoutLength | Sequence[LayoutLength]
+"""One :data:`LayoutLength` for every corner, or four: top left, top right, bottom right, bottom left."""
 TrackLike: TypeAlias = LengthLike
 """One grid track: a :data:`LengthLike` size, which also covers ``"auto"`` and fractions such as ``"1fr"``."""
 TracksLike: TypeAlias = int | str | Sequence[TrackLike]

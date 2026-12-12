@@ -16,6 +16,7 @@ from ...model.units import Length
 from ._choices import ColorPicker, Dropdown, Segmented, Swatches, Text, Toggle, hex_color
 from ._constants import (
     CONTROLS_ATTRIBUTE,
+    FRACTION_SPAN,
     NUMBER_TYPES,
     REQUIRED_START,
     SEGMENTED_MAX,
@@ -61,13 +62,20 @@ def _slider(low: Any, high: Any, step: Any = None, value: Any = None, label: str
     return kind(low, high, step, value, label=label)
 
 
+def _reach(number: float | int) -> float | int:
+    """How far an inferred slider reaches from 0: twice the value, at least :data:`ZERO_SPAN` (1 for a fraction)."""
+    floor = FRACTION_SPAN if isinstance(number, float) and abs(number) < 1 else ZERO_SPAN
+    return max(SLIDER_SPAN * abs(number), floor)
+
+
 def _around(value: float | Length, label: str | None) -> Slider:
     number = value.value if isinstance(value, Length) else value
-    low, high = (0, SLIDER_SPAN * number) if number > 0 else (SLIDER_SPAN * number, 0) if number < 0 else (0, 1)
+    reach = _reach(number)
+    low, high = (-reach, 0) if number < 0 else (0, reach)
     if isinstance(value, Length):
         return Slider(low, high, value=number, label=label, units=value.unit.value)
     if isinstance(value, int):
-        return IntSlider(int(low), int(high) if number else ZERO_SPAN, value=value, label=label)
+        return IntSlider(int(low), int(high), value=value, label=label)
     return Slider(float(low), float(high), value=value, label=label)
 
 
@@ -81,7 +89,7 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     ``True`` / ``False``                         :class:`Toggle`
     ``(0, 10)``, ``(0, 1, 0.1)``                 :class:`Slider` (:class:`IntSlider` for ints)
     ``(svg.mm(0), svg.mm(20))``                  :class:`Slider` in millimetres
-    ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value (``0``: 0 to 100)
+    ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value, at least 100 (1 for a fraction)
     ``"#ff6347"``, a :class:`~svgwriter.Color`   :class:`ColorPicker`
     any other str                                :class:`Text`
     ``["a", "b"]``, ``{"label": value}``         :class:`Segmented` up to 4 options, else :class:`Dropdown`

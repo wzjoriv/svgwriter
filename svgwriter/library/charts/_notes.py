@@ -69,12 +69,12 @@ class Annotation(Layer):
         return []
 
     def draw(self) -> list[Element]:
-        """Nothing: an annotation is drawn by the plot holding it.
+        """Its marks in the plot holding it; nothing on its own.
 
         Returns
         -------
         list of Element
-            An empty list.
+            The marks, or an empty list outside a plot.
 
         Examples
         --------
@@ -82,7 +82,7 @@ class Annotation(Layer):
         >>> svg.charts.Rule(y=10).draw()
         []
         """
-        return []
+        return self._placed() or []
 
 
 @component("charts.rule")

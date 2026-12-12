@@ -92,7 +92,7 @@ class LayoutChildren(LayoutBox):
         4.0
         """
         child = super().append(child)
-        if isinstance(child, Element) and child is not self._box_child:
+        if isinstance(child, Element) and not self._is_frame(child):
             slots = self._slot_list()
             if slots.holds(child):
                 slots.remove(child)
@@ -123,7 +123,7 @@ class LayoutChildren(LayoutBox):
         2.0
         """
         child = super().insert(index, child)
-        if isinstance(child, Element) and child is not self._box_child:
+        if isinstance(child, Element) and not self._is_frame(child):
             slots = [item for item in self._slot_list() if item is not child]
             position = next(i for i, item in enumerate(self.children) if item is child)
             later = {id(item) for item in self.children[position + 1:]}
@@ -144,11 +144,10 @@ class LayoutChildren(LayoutBox):
         >>> card[0].tag, len(card), card.box.tag, len(card.children)
         ('circle', 1, 'rect', 2)
         """
-        box = self.box
-        return (child for child in self.children if isinstance(child, Element) and child is not box)
+        return (child for child in self.children if isinstance(child, Element) and not self._is_frame(child))
 
     def __len__(self) -> int:
-        return len(self.children) - (self.box is not None)
+        return len(self.children) - (self.box is not None) - (self._border is not None)
 
     def _slot_list(self) -> SlotList:
         slots: SlotList = vars(self).setdefault("_slots", SlotList())
@@ -171,8 +170,7 @@ class LayoutChildren(LayoutBox):
         >>> [child.tag for child in row], [child.tag for child in row.slots]
         (['circle', 'rect'], ['rect', 'circle'])
         """
-        box = self.box
-        current = [child for child in self.children if isinstance(child, Element) and child is not box]
+        current = [child for child in self.children if isinstance(child, Element) and not self._is_frame(child)]
         present = {id(child) for child in current}
         slots = self._slot_list()
         known = {id(child) for child in slots}
@@ -387,8 +385,8 @@ class LayoutChildren(LayoutBox):
         >>> len(card), card.box is not None
         (0, True)
         """
-        box = self.box
+        box, border = self.box, self._border
         super().clear()
-        if box is not None:
-            self.append(box)
-            self._box_child = box
+        for part in (box, border):
+            if part is not None:
+                self.append(part)

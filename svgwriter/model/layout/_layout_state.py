@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from ..elements import Group, Rect
+from ..elements import Group, Path, Rect
 from ._constants import VISUAL
 from ._lengths import Edges
 
@@ -32,7 +32,9 @@ class LayoutState(Group):
     _arranging: bool = False
     _stamp: tuple[object, tuple[object, ...]] | None = None
     """The generation and context of the last clean arrangement; it holds while both are unchanged."""
-    _box_child: Rect | None = None
+    _box_child: Rect | Path | None = None
+    _border_child: Path | None = None
+    """The border path of a stroke whose width differs between sides."""
     _box_options: ClassVar[dict[str, Any]] = {}
     """The box parameters that are set (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`); replaced, never mutated."""
     _stretched: tuple[float | None, float | None] = (None, None)

@@ -49,6 +49,7 @@ def test_every_picture_is_a_file_its_lesson_saves(gallery):
             assert f'"{picture.file}"' in source, f"{name}: {picture.example} does not save {picture.file}"
 
 
+@pytest.mark.slow
 def test_a_hanging_example_is_stopped_with_its_children(gallery, monkeypatch, tmp_path):
     monkeypatch.setattr(gallery, "EXAMPLE_TIMEOUT", 2)
     code = "import subprocess, sys, time; subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); time.sleep(60)"

@@ -31,7 +31,7 @@ from ._constants import (
     WP,
     WPS,
 )
-from ._pptx import _a
+from ._drawingml import _a
 from ._pptx_read import outline, read_scheme
 
 if TYPE_CHECKING:

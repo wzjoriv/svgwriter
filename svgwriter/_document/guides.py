@@ -16,7 +16,8 @@ class Guide:
     """A guide line for lining things up in an editor, in the document's user units with y pointing down.
 
     Guides are not drawn. SVG files store them where Inkscape shows them
-    (``<sodipodi:guide>``); other formats leave them out.
+    (``<sodipodi:guide>``) and PowerPoint slides as slide guides (horizontal and
+    vertical ones only); other formats leave them out.
 
     Parameters
     ----------

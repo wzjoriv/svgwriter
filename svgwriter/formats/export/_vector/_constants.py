@@ -140,6 +140,10 @@ __all__ = [
     "SERIF_WORDS",
     "SHADING_TOLERANCE",
     "SHADING",
+    "SAMPLED",
+    "CALCULATOR",
+    "CALCULATOR_TOKEN_RE",
+    "DEVICE_SPACES",
     "SHADING_LEVEL",
     "SIMPLE_ESCAPES",
     "SPACE_RE",
@@ -246,8 +250,12 @@ BF_RANGE_RE: Final = re.compile(r"beginbfrange(.*?)endbfrange", re.S)
 RANGE_RE: Final = re.compile(r"<([0-9A-Fa-f]+)>" + r"\s*<([0-9A-Fa-f]+)>" + r"\s*(<[0-9A-Fa-f]+>|\[[^\]]*\])")
 TILING: Final = 1
 SHADING: Final = 2
+SAMPLED: Final = 0
 EXPONENTIAL: Final = 2
 STITCHING: Final = 3
+CALCULATOR: Final = 4
+DEVICE_SPACES: Final = {"DeviceGray": 1, "G": 1, "DeviceRGB": 3, "RGB": 3, "DeviceCMYK": 4, "CMYK": 4}
+CALCULATOR_TOKEN_RE: Final = re.compile(r"[{}]|[^\s{}]+")
 IDENTITY_MATRIX: Final = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 PDF_HEADER: Final = b"%PDF-"
 HEADER_WINDOW: Final = 1024

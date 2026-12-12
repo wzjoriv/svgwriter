@@ -359,8 +359,9 @@ plain group is allowed, but only top-level layers and sublayers appear in its La
 Guides are lines for lining things up in an editor; they are never drawn. `doc.guides` lists them as
 {class}`~svgwriter.Guide` values in the drawing's own coordinates (y down), and assigning a list replaces them.
 `doc.guide(x=...)` adds a vertical guide, `doc.guide(y=...)` a horizontal one, and
-`doc.guide(x, y, angle=...)` a slanted one. SVG files store them where Inkscape shows them; other formats
-leave them out.
+`doc.guide(x, y, angle=...)` a slanted one. SVG files store them where Inkscape shows them and PowerPoint
+slides as the slide's guides (horizontal and vertical ones; slanted guides are reported and left out); other
+formats leave them out.
 
 ```python
 import svgwriter as svg
@@ -383,8 +384,9 @@ with `kind="elbow"`, as horizontal and vertical runs; it takes every `Path` attr
 `marker_end`, ...). `start`, `end` and `kind` can be reassigned, and `redraw()` follows objects that moved.
 
 SVG files keep the link, so Inkscape reroutes the line when either object moves there, and files read back
-with their connectors as `Connector` objects. PowerPoint files get a native connector glued to both shapes
-(a connector with markers is drawn as a plain shape, as PowerPoint's own arrowheads differ).
+with their connectors as `Connector` objects. PowerPoint files get a native connector glued to both shapes,
+in its place among them; its `arrow`, `open_arrow`, `dot` and `diamond` markers become PowerPoint's own line
+ends when they are the line's colour, and other markers stay shapes of their own.
 `wire.detach()` returns a plain `Path` with the same outline.
 
 ```python

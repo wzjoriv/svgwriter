@@ -116,7 +116,7 @@ jobs:
       - name: Quick tests
         env:
           MARKERS: ${{ github.event_name == 'pull_request' && 'not slow' || '' }}
-        run: pytest -q -p no:cacheprovider -n auto --dist loadfile --durations=25 -m "$MARKERS"
+        run: pytest -q -p no:cacheprovider -n auto --dist loadgroup --durations=25 -m "$MARKERS"
 
   full:
     needs: decide
@@ -161,7 +161,7 @@ jobs:
       - name: Install
         run: uv pip install -e ".[test]" pytest-xdist
       - name: Full tests
-        run: pytest -q -p no:cacheprovider -n auto --dist loadfile --durations=25
+        run: pytest -q -p no:cacheprovider -n auto --dist loadgroup --durations=25
 
   core:
     if: github.event.action != 'labeled'
@@ -210,4 +210,4 @@ jobs:
       - name: Browser for the preview end-to-end test
         run: playwright install chromium --with-deps
       - name: Tests with coverage
-        run: pytest -q -p no:cacheprovider -n auto --dist loadfile --durations=25 --cov=svgwriter --cov-report=term-missing
+        run: pytest -q -p no:cacheprovider -n auto --dist loadgroup --durations=25 --cov=svgwriter --cov-report=term-missing

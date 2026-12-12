@@ -31,6 +31,7 @@ ADDED = {
     "spot_light": ["feDiffuseLighting", "feComposite", "feComposite"],
     "faded": ["feColorMatrix", "feColorMatrix"],
     "warm": ["feColorMatrix"],
+    "vintage": ["feColorMatrix", "feGaussianBlur", "feColorMatrix", "feComposite"],
     "cool": ["feColorMatrix"],
     "noir": ["feColorMatrix"],
     "chromatic_aberration": ["feColorMatrix", "feOffset", "feColorMatrix", "feColorMatrix", "feOffset", "feBlend",
@@ -186,6 +187,18 @@ def test_warm_and_cool_tint_in_opposite_directions() -> None:
 def test_noir_is_grey() -> None:
     noir = tile(svg.filters.noir())
     assert np.allclose(noir[..., 0], noir[..., 2], atol=0.02)
+
+
+def test_vintage_is_warm_and_darker_at_the_edges() -> None:
+    doc = svg.Document(80, 60)
+    doc.rect(10, 10, 60, 40, fill="#808080", filter=svg.filters.vintage(1))
+    pixels = doc.rasterize(background="white")
+    middle, edge = pixels[30, 40, :3], pixels[30, 11, :3]
+    assert middle[0] > middle[1] > middle[2] and edge.mean() < middle.mean() - 0.05
+
+
+def test_vintage_zero_leaves_the_element(plain: np.ndarray) -> None:
+    assert np.abs(tile(svg.filters.vintage(0)) - plain).max() < 0.02
 
 
 def test_faded_lifts_blacks() -> None:

@@ -453,6 +453,7 @@ class TestFallback:
         doc, notes = reopen(text)
         assert type(doc[0]) is svg.Path and "draws differently" in notes[0]
 
+    @pytest.mark.slow
     def test_fresh_program_without_the_class(self, tmp_path: Path) -> None:
         module = tmp_path / "component_widgets_fixture.py"
         module.write_text(textwrap.dedent("""

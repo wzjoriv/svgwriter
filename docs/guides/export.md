@@ -248,7 +248,10 @@ alpha, and reads page 1 unless you pass `page=`. Images, clipping paths and text
 `<image>`, `clip-path` and `<text>`, and link annotations as `<a>` around what they cover. Text is decoded through the font's `/ToUnicode` map, which most
 PDF writers embed. Glyphs placed one at a time are joined back into words, and the font family
 comes from the font's name. Axial and radial shadings become gradients and tiling patterns become
-`<pattern>`. The EPS reader is a small PostScript interpreter. It handles paths, `arc`, painting,
+`<pattern>`. Colours keep their space where the file names one: a spot ink (`Separation` or `DeviceN`)
+whose alternate is an ICC profile listing the same inks comes back as a colour in that profile, so a spot
+colour saved to PDF reopens as the same `svg.Color`; other spot inks are shown through their tint
+transform. CMYK images come back as CMYK pixels, in their ICC profile when they have one. The EPS reader is a small PostScript interpreter. It handles paths, `arc`, painting,
 colours, line styles, `gsave`/`grestore`, transforms, `image`/`colorimage`, `clip`, `shfill`, `show` with
 `findfont`, and procedures and dictionaries with `def`. It honours `%%BoundingBox` and ignores
 operators it does not know. The TikZ reader takes `\draw`, `\fill`, `\filldraw` and `\path` with
