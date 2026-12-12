@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from .._internal._hover import hover_sheet
 from .._internal._ink import default_ink
+from .._internal._typography._embedded import document_fonts
 from ..model.attributes.rules import set_class_rules
 from ..model.elements.core import follow_strokes, refresh_shared
 from ..model.layout import settle
@@ -86,7 +87,8 @@ class Theming:
         if shown is not self._theme:
             set_class_rules(self.root, role_rules(shown))  # type: ignore[attr-defined]
         try:
-            with default_ink(self.root, shown), applied(self._theme, self.root, scheme), hover_sheet(self.root, shown):
+            with (document_fonts(self.root), default_ink(self.root, shown), applied(self._theme, self.root, scheme),
+                  hover_sheet(self.root, shown)):
                 settle(self.root)
                 with self._sized():
                     yield

@@ -4,6 +4,7 @@ Constants of font faces: CSS matching thresholds, OpenType axis tags, widths and
 
 from __future__ import annotations
 
+import re
 from typing import Final
 
 __all__ = [
@@ -20,6 +21,10 @@ __all__ = [
     "COLLECTION_TAG",
     "DATA_URI",
     "ENGLISH_US",
+    "FACE_DESCRIPTOR",
+    "FACE_RULE",
+    "FACE_SOURCE",
+    "FILE_URL",
     "FONT_FILE_SUFFIXES",
     "FONT_MIME",
     "HEAD_ADJUSTMENT",
@@ -116,3 +121,10 @@ COLLECTION_OFFSETS_AT: Final = 12
 DATA_URI: Final = "data:"
 BASE64_MARKER: Final = ";base64"
 SUGGESTIONS: Final = 3
+FACE_RULE: Final = re.compile(r"@font-face\s*\{([^}]*)\}", re.IGNORECASE)
+"""An ``@font-face`` block of a style sheet; group 1 is its declarations."""
+FACE_DESCRIPTOR: Final = r"(?:^|;)\s*{}\s*:\s*([^;]+)"
+"""Pattern of one ``@font-face`` descriptor, formatted with its name."""
+FACE_SOURCE: Final = re.compile(r"url\(\s*([\"']?)(.*?)\1\s*\)", re.DOTALL)
+"""A ``url(...)`` of an ``src`` descriptor; group 2 is the address."""
+FILE_URL: Final = "file:"
