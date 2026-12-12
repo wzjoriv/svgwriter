@@ -216,7 +216,7 @@ def _show(painter: _Painter, text: str) -> None:
     """Add a ``<text>`` run at the current text position and advance by its measured width."""
     from ....model.elements.text import Text
     from ....ops.text import text_width
-    from ._reading import _hex
+    from ._reading import _svg_paint
 
     if not text.strip():
         return
@@ -226,7 +226,7 @@ def _show(painter: _Painter, text: str) -> None:
              id(painter.state.clip))
     if _continue_run(painter, text, style, size):
         return
-    run = Text(text, x=0, y=0, font_size=size, font_family=family, fill=_hex(painter.state.fill),
+    run = Text(text, x=0, y=0, font_size=size, font_family=family, fill=_svg_paint(painter.state.fill),
                font_weight="bold" if bold else None, font_style="italic" if italic else None,
                xml_space="preserve")
     if painter.state.fill_alpha * painter.state.group_alpha < 1:

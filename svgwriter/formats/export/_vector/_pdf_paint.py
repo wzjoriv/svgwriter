@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 from ....model.transform.matrix import Matrix
 from ._constants import AXIAL, EXPONENTIAL, IDENTITY_MATRIX, RADIAL, SHADING, STITCHING, TILING
+from ._pdf_spaces import Space, color_space
 
 if TYPE_CHECKING:
     from ....model.elements.core import Element
@@ -16,23 +17,23 @@ if TYPE_CHECKING:
 __all__ = ["fill_with_pattern", "gradient", "paint_shading", "pattern_paint"]
 
 
-def _stops(objects: dict[Any, Any], function: Any, low: float = 0.0,
+def _stops(objects: dict[Any, Any], function: Any, space: Space | None, low: float = 0.0,
            high: float = 1.0) -> list[tuple[float, Any]] | None:
-    """Gradient stops ``(offset, rgb)`` for an exponential or stitching function, offsets mapped to 0..1."""
+    """Gradient stops ``(offset, paint)`` for an exponential or stitching function, offsets mapped to 0..1."""
     from ._pdf_objects import _resolve
     from ._pdf_painter import _color
 
     function = _resolve(objects, function)
     if isinstance(function, list):
-        parts = [_stops(objects, f, low, high) for f in function]
+        parts = [_stops(objects, f, space, low, high) for f in function]
         return parts[0] if parts and all(parts) else None
     info = function.info if hasattr(function, "info") else function
     if not isinstance(info, dict):
         return None
     kind = int(info.get("FunctionType", -1))
     if kind == EXPONENTIAL:
-        start = _color(_resolve(objects, info.get("C0")) or [0.0])
-        end = _color(_resolve(objects, info.get("C1")) or [1.0])
+        start = _color(_resolve(objects, info.get("C0")) or [0.0], space)
+        end = _color(_resolve(objects, info.get("C1")) or [1.0], space)
         return [(low, start), (high, end)]
     if kind == STITCHING:
         domain = [float(v) for v in _resolve(objects, info.get("Domain")) or [0, 1]]
@@ -42,7 +43,7 @@ def _stops(objects: dict[Any, Any], function: Any, low: float = 0.0,
         stops: list[tuple[float, Any]] = []
         for part, (a, b) in zip(_resolve(objects, info.get("Functions")) or [], zip(edges, edges[1:], strict=False),
                                 strict=False):
-            piece = _stops(objects, part, low + (a - domain[0]) / span * (high - low),
+            piece = _stops(objects, part, space, low + (a - domain[0]) / span * (high - low),
                            low + (b - domain[0]) / span * (high - low))
             if piece is None:
                 return None
@@ -62,10 +63,10 @@ def gradient(objects: dict[Any, Any], shading: Any, matrix: Matrix) -> Element |
         return None
     kind = int(info.get("ShadingType", 0))
     coords = [float(v) for v in _resolve(objects, info.get("Coords")) or []]
-    stops = _stops(objects, info.get("Function"))
+    stops = _stops(objects, info.get("Function"), color_space(objects, {}, info.get("ColorSpace")))
     if stops is None or kind not in (AXIAL, RADIAL) or len(coords) < (4 if kind == AXIAL else 6):
         return None
-    children = [Stop(offset, Color(*rgb)) for offset, rgb in stops]
+    children = [Stop(offset, paint if isinstance(paint, Color) else Color(*paint)) for offset, paint in stops]
     if kind == AXIAL:
         made: Element = LinearGradient(*children, x1=coords[0], y1=coords[1], x2=coords[2], y2=coords[3],
                                        gradient_units="userSpaceOnUse")
@@ -132,7 +133,7 @@ def _tiling(painter: _Painter, pattern: Any, matrix: Matrix) -> Element | None:
 
 def fill_with_pattern(painter: _Painter, ops: list[Any], evenodd: bool, stroke: bool) -> bool:
     """Paint *ops* with the current fill pattern; True when the pattern could be used."""
-    from ._reading import Shape, _hex, _path
+    from ._reading import Shape, _path, _svg_paint
 
     paint = pattern_paint(painter, painter.state.fill_pattern)
     if paint is None:
@@ -142,7 +143,7 @@ def fill_with_pattern(painter: _Painter, ops: list[Any], evenodd: bool, stroke: 
                         stroke=state.stroke if stroke else None, stroke_width=state.line_width))
     shape.set("fill", paint)
     if stroke:
-        shape.set("stroke", _hex(state.stroke))
+        shape.set("stroke", _svg_paint(state.stroke))
     if state.fill_alpha * state.group_alpha < 1:
         shape.set("fill-opacity", state.fill_alpha * state.group_alpha)
     if state.clip:

@@ -139,16 +139,16 @@ class _Style:
 def _shading(shades: dict[str, RGB], angle: float) -> tuple[Any, RGB]:
     """A TikZ shading as an SVG gradient over the shape's box, with its average colour as the solid stand-in."""
     from ....model.elements.paint import LinearGradient, RadialGradient, Stop
-    from ._reading import _hex
+    from ._reading import _svg_paint
 
     if "inner" in shades or "outer" in shades:
         colors = [shades.get("inner", shades.get("outer", BLACK)), shades.get("outer", shades.get("inner", BLACK))]
-        gradient: Any = RadialGradient(*(Stop(i, _hex(c)) for i, c in enumerate(colors)))
+        gradient: Any = RadialGradient(*(Stop(i, _svg_paint(c)) for i, c in enumerate(colors)))
     else:
         top, bottom = shades.get("top", shades.get("bottom", BLACK)), shades.get("bottom", shades.get("top", BLACK))
         colors = [top, shades["middle"], bottom] if "middle" in shades else [top, bottom]
         dx, dy = math.sin(math.radians(angle)) / 2, math.cos(math.radians(angle)) / 2
-        gradient = LinearGradient(*(Stop(i / (len(colors) - 1), _hex(c)) for i, c in enumerate(colors)),
+        gradient = LinearGradient(*(Stop(i / (len(colors) - 1), _svg_paint(c)) for i, c in enumerate(colors)),
                                   x1=0.5 - dx, y1=0.5 - dy, x2=0.5 + dx, y2=0.5 + dy)
     mean = tuple(sum(channel) / len(colors) for channel in zip(*colors, strict=True))
     return gradient, (mean[0], mean[1], mean[2])
