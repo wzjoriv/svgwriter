@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 from functools import lru_cache
 from typing import Any
+from weakref import WeakKeyDictionary
 
 import numpy as np
 
@@ -80,16 +81,6 @@ def apply(source: Any, target: Any, values: np.ndarray, *, intent: str = "relati
     return np.asarray(out, dtype=dtype).reshape(data.shape[:-1] + (-1,))
 
 
-def remember_profile(profile: Any, data: bytes) -> Any:
-    """Record *data* as the bytes *profile* was read from, and return *profile*.
-
-    LittleCMS may write a profile differently once it has been used, so the bytes it was read from are what
-    identify and embed it. This can go once python-lcms2 0.7.1, which writes the same bytes, is required.
-    """
-    _KEYS[id(profile)] = (profile, hashlib.md5(data, usedforsecurity=False).digest(), bytes(data))
-    return profile
-
-
 def profile_bytes(profile: Any) -> bytes:
     """The bytes of *profile*: those it was read from, or its own the first time it is seen.
 
@@ -101,16 +92,15 @@ def profile_bytes(profile: Any) -> bytes:
     >>> profile_bytes(profile) is profile_bytes(profile)
     True
     """
-    return _held(profile)[2]
+    return _held(profile)[1]
 
 
-def _held(profile: Any) -> tuple[Any, bytes, bytes]:
-    held = _KEYS.get(id(profile))
-    if held is not None and held[0] is profile:
-        return held
-    data = profile.to_bytes()
-    remember_profile(profile, data)
-    return _KEYS[id(profile)]
+def _held(profile: Any) -> tuple[bytes, bytes]:
+    held = _HELD.get(profile)
+    if held is None:
+        data = profile.to_bytes()
+        held = _HELD[profile] = (hashlib.md5(data, usedforsecurity=False).digest(), data)
+    return held
 
 
 def profile_key(profile: Any) -> bytes:
@@ -125,8 +115,11 @@ def profile_key(profile: Any) -> bytes:
     >>> profile_key(Profile.srgb()) == profile_key(Profile.srgb())
     True
     """
-    return _held(profile)[1]
+    return _held(profile)[0]
 
 
-_KEYS: dict[int, tuple[Any, bytes, bytes]] = {}
-"""Each profile object seen with its key and bytes, kept with the object so its id cannot be reused."""
+_HELD: WeakKeyDictionary[Any, tuple[bytes, bytes]] = WeakKeyDictionary()
+"""Each profile object seen with its key and its bytes as first seen.
+
+A profile read from bytes writes back exactly those bytes, but LittleCMS rewrites a built-in one once it has been
+used, so the first bytes are kept to identify and embed it."""
