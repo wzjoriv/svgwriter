@@ -23,13 +23,11 @@ from ...model.theme import Theme
 from ...motion.video import Scene
 from .._live import (
     DISCONNECTS,
-    PAGE_SCRIPT,
-    PAGE_STYLE,
-    PAGE_TEMPLATE,
     VERSION_POLL_MS,
     ExclusiveServer,
     controls_form,
     readouts,
+    render_page,
 )
 from ..widgets import Control, controls_of
 from ._build import View, page_views, scene_views, write_outputs
@@ -294,10 +292,10 @@ class LiveServer:
         custom = preview.background not in BACKGROUNDS
         backdrop = "custom" if custom else preview.background
         style = f" style='background:{html.escape(preview.background)}'" if custom else ""
-        return PAGE_TEMPLATE.format(
-            title=html.escape(self.title), style=PAGE_STYLE, layout=preview.layout, fit=preview.fit,
+        return render_page(
+            title=html.escape(self.title), layout=preview.layout, fit=preview.fit,
             backdrop=backdrop, backdrop_style=style, build_hidden="", panel_hidden="" if self.fields else " hidden",
-            form=state["form"], state=json.dumps(state).replace("</", "<\\/"), script=PAGE_SCRIPT)
+            form=state["form"], state=json.dumps(state).replace("</", "<\\/"))
 
     def _watch(self) -> None:
         seen = snapshot(self.live.root)

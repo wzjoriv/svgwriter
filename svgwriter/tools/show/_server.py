@@ -13,13 +13,11 @@ from typing import Any
 
 from .._live import (
     DISCONNECTS,
-    PAGE_SCRIPT,
-    PAGE_STYLE,
-    PAGE_TEMPLATE,
     VERSION_POLL_MS,
     ExclusiveServer,
     controls_form,
     readouts,
+    render_page,
 )
 from ..widgets import Control
 from ._constants import DEBOUNCE_MS, HISTORY, MILLISECONDS, TITLE
@@ -141,10 +139,10 @@ class ShowServer:
     def page(self) -> str:
         """The whole page, with the current state inside it."""
         state = {**self.state(form=True), "debounce": DEBOUNCE_MS, "poll": VERSION_POLL_MS}
-        return PAGE_TEMPLATE.format(
-            title=TITLE, style=PAGE_STYLE, layout="auto", fit="contain", backdrop="checker", backdrop_style="",
+        return render_page(
+            title=TITLE, layout="auto", fit="contain", backdrop="checker", backdrop_style="",
             build_hidden=" hidden", panel_hidden="" if self.controls else " hidden", form=state["form"],
-            state=json.dumps(state).replace("</", "<\\/"), script=PAGE_SCRIPT)
+            state=json.dumps(state).replace("</", "<\\/"))
 
     def _fetched(self, version: int) -> None:
         self.fetched = max(self.fetched, version)
