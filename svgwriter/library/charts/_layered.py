@@ -1,11 +1,11 @@
 """
-``Plot``: several layers (charts with axes and annotations) drawn on shared axes, with an optional right axis.
+``Plot``: layers (charts with axes and annotations) on shared axes with an optional right axis; ``share``.
 """
 
 from __future__ import annotations
 
 import inspect
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._component import component
 from ...model.elements.core import Element
@@ -15,7 +15,7 @@ from ._frame import Axes, Frame, merge_axes
 from ._parts import Legend
 from ._plot import Chart, Layer
 
-__all__ = ["Plot"]
+__all__ = ["Plot", "share"]
 
 
 @component("charts.plot")
@@ -77,6 +77,14 @@ class Plot(Chart):
     y_format: str | None = None
     right_format: str | None = None
     ticks: int | None = None
+
+    if TYPE_CHECKING:
+        def __init__(self, *layers: Layer, width: float = CHART_WIDTH, height: float = CHART_HEIGHT,
+                     right: Any = None, x_label: str | None = None, y_label: str | None = None,
+                     right_label: str | None = None, x_range: Any = None, y_range: Any = None,
+                     right_range: Any = None, log_x: bool = False, log_y: bool = False, x_format: str | None = None,
+                     y_format: str | None = None, right_format: str | None = None, ticks: int | None = None,
+                     **kwargs: Any) -> None: ...
 
     def _layers(self) -> list[Layer]:
         layers = list(self.layers)
@@ -245,3 +253,47 @@ _plot_init.__qualname__ = "Plot.__init__"
 _plot_init.__doc__ = _generated.__doc__
 type.__setattr__(Plot, "__init__", _plot_init)
 type.__setattr__(Plot, "__signature__", _plot_init.__signature__)
+
+
+def share(*charts: Chart, x: bool = True, y: bool = True) -> list[Plot]:
+    """Plots of *charts* on the same value ranges, for small multiples laid out with a grid or stack.
+
+    Each chart becomes a :class:`Plot` (a plot stays one, with its options) whose shared axes span every
+    chart's values, rounded out to ticks, so the panels compare at a glance. Category axes are not changed:
+    give the panels the same labels.
+
+    Parameters
+    ----------
+    *charts : Chart
+        Charts with axes, or plots.
+    x, y : bool, optional
+        Share the x range, the y range (and the right axis range). Defaults to True.
+
+    Returns
+    -------
+    list of Plot
+        New plots, in the same order; the charts are left as they are.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> panels = svg.charts.share(svg.charts.Line([1, 2, 3]), svg.charts.Line([10, 40, 20]), x=False)
+    >>> [panel.y_range for panel in panels]
+    [(0.0, 40.0), (0.0, 40.0)]
+    >>> grid = svg.Grid(*panels, columns=2, gap=12)
+    """
+    plots = [chart if isinstance(chart, Plot) else Plot(chart, width=chart.width, height=chart.height)
+             for chart in charts]
+    if not plots:
+        return []
+    merged = [plot._merged() for plot in plots]
+    ranges: dict[str, Any] = {}
+    for name, position, wanted in (("x_range", 0, x), ("y_range", 1, y), ("right_range", 2, y)):
+        axes = [axes[position] for axes in merged]
+        if not wanted or any(item is None or item.scale == "category" for item in axes):
+            continue
+        joined = merge_axes(axes, name)
+        assert joined is not None
+        scale = joined.build(0.0, 1.0)
+        ranges[name] = (float(scale.low), float(scale.high))  # type: ignore[attr-defined]
+    return [Plot(**{**plot.to_params(), **ranges}) for plot in plots]

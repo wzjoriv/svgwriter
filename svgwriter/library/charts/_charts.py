@@ -29,10 +29,10 @@ from ._constants import (
     TICKS,
     VALUE_ROOM,
 )
-from ._data import Table, plain, series_table, values_of
+from ._data import Table, plain, series_table, times_of, values_of
 from ._frame import Axes, Frame, locate
 from ._plot import Chart, nan_range, paint, value_text
-from ._scale import BandScale, Scale
+from ._scale import BandScale, Scale, seconds
 from ._style import font_size, highlighted, role, series_role, text, text_width
 
 __all__ = ["Area", "Bar", "Histogram", "Line", "Scatter"]
@@ -317,10 +317,11 @@ class Line(Chart):
         return self._table().names
 
     def _positions(self, table: Table) -> np.ndarray | None:
-        """The numeric x of each point, or None for points on categories."""
+        """The numeric x of each point (seconds for datetimes), or None for points on categories."""
         if self.x is None:
             return None
-        xs = values_of(self.x, type(self).__name__, "x")
+        times = times_of(self.x)
+        xs = seconds(times) if times is not None else values_of(self.x, type(self).__name__, "x")
         if len(xs) != table.values.shape[1]:
             raise ValueError(f"{type(self).__name__} has {table.values.shape[1]} values per series but "
                              f"{len(xs)} x positions")
@@ -335,7 +336,8 @@ class Line(Chart):
         table = self._table()
         xs = self._positions(table)
         x = (Axes("category", table.categories, self.x_label) if xs is None
-             else Axes("linear", (float(np.nanmin(xs)), float(np.nanmax(xs))), self.x_label, nice=False))
+             else Axes("time" if times_of(self.x) is not None else "linear", (float(np.nanmin(xs)),
+                       float(np.nanmax(xs))), self.x_label, nice=False))
         _, _, (low, high) = self._levels(table)
         return x, _value_axes(self.log, low, high, self.y_label, self.format, self.ticks)
 
@@ -510,7 +512,8 @@ class Scatter(Chart):
             xs: Any = [str(value) for value in self.x]
             shown = np.isfinite(ys)
         else:
-            xs = values_of(self.x, "Scatter", "x")
+            times = times_of(self.x)
+            xs = seconds(times) if times is not None else values_of(self.x, "Scatter", "x")
             shown = np.isfinite(xs) & np.isfinite(ys)
         if len(xs) != len(ys):
             raise ValueError(f"Scatter has {len(xs)} x values but {len(ys)} y values")
@@ -520,6 +523,8 @@ class Scatter(Chart):
         xs, ys, shown = self._points()
         if isinstance(xs, list):
             x = Axes("category", list(dict.fromkeys(xs)), self.x_label)
+        elif times_of(self.x) is not None:
+            x = Axes("time", nan_range(xs[shown]), self.x_label, nice=False, format=self.x_format, grid=True)
         else:
             x = _value_axes(self.log_x, *nan_range(xs[shown]), self.x_label, self.x_format, self.ticks, grid=True)
         return x, _value_axes(self.log_y, *nan_range(ys[shown]), self.y_label, self.y_format, self.ticks)

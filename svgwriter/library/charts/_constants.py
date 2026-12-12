@@ -93,3 +93,13 @@ NOTE_HEAD_ANGLE: Final = 26.0
 """Angle in degrees between a note's arrow and each stroke of its head."""
 NOTE_CLEAR: Final = 0.8
 """Space kept clear around a note's text before its arrow starts, in note font sizes."""
+TIME_UNITS: Final = {"second": 1.0, "minute": 60.0, "hour": 3600.0, "day": 86400.0, "month": 2629746.0,
+                     "year": 31556952.0}
+"""Length of each calendar unit in seconds (months and years on average), to pick a tick step."""
+TIME_STEPS: Final = (("second", 1), ("second", 5), ("second", 15), ("second", 30), ("minute", 1), ("minute", 5),
+                     ("minute", 15), ("minute", 30), ("hour", 1), ("hour", 3), ("hour", 6), ("hour", 12),
+                     ("day", 1), ("day", 2), ("day", 7), ("month", 1), ("month", 3), ("month", 6), ("year", 1))
+"""Tick steps a time axis picks from, shortest first; past a year it steps by nice numbers of years."""
+TIME_FORMATS: Final = {"second": "%H:%M:%S", "minute": "%H:%M", "hour": "%H:%M", "day": "%b %d", "month": "%b %Y",
+                       "year": "%Y"}
+"""Tick label format (``strftime``) for each step unit."""

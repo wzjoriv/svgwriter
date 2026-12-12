@@ -7,13 +7,17 @@ from __future__ import annotations
 import math
 from typing import Any
 
+import numpy as np
+
 from ..._internal._component import component
 from ...model.elements.core import Element
 from ...model.elements.shapes import Line as LineShape
 from ...model.elements.shapes import Path, Rect
 from ._constants import AXIS_GAP, NOTE_ARROW, NOTE_CLEAR, NOTE_HEAD, NOTE_HEAD_ANGLE, NOTE_OFFSET
+from ._data import times_of
 from ._frame import Axes, Frame, locate
 from ._plot import Layer
+from ._scale import seconds
 from ._style import font_size, role, text
 
 __all__ = ["Annotation", "Band", "Note", "Rule"]
@@ -23,7 +27,11 @@ def _wants(value: Any) -> Axes | None:
     """The axis a position (a number, a category label, or a ``(low, high)`` pair) asks for."""
     if value is None:
         return None
-    values = list(value) if isinstance(value, (list, tuple)) else [value]
+    times = times_of(value)
+    if times is not None:
+        stamps = seconds(times)
+        return Axes("time", (float(np.nanmin(stamps)), float(np.nanmax(stamps))))
+    values = list(value) if isinstance(value, (list, tuple, np.ndarray)) else [value]
     if any(isinstance(item, str) for item in values):
         return Axes("category", [str(item) for item in values])
     return Axes("linear", (min(float(v) for v in values), max(float(v) for v in values)), index=True)
@@ -147,7 +155,7 @@ class Band(Annotation):
     def _span(self) -> tuple[Any, Any]:
         _one(self.x, self.y, "Band")
         span = self.x if self.x is not None else self.y
-        if not isinstance(span, (list, tuple)) or len(span) != 2:
+        if not isinstance(span, (list, tuple, np.ndarray)) or len(span) != 2:
             raise ValueError(f"Band takes a (low, high) pair, got {span!r}")
         return span[0], span[1]
 

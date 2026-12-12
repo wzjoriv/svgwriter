@@ -13,7 +13,7 @@ from ..._internal._component_behavior import redraw
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
 from ...model.pathdata import BBox
-from ._data import is_pandas, plain, values_of
+from ._data import is_pandas, plain, times_of, values_of
 from ._frame import Axes, Frame
 from ._parts import Legend
 from ._style import box, role, series_role
@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     from ...model.color import Color
 
 __all__ = ["Chart", "Layer", "nan_range", "paint", "value_text"]
+
+TIMED = ("x", "y")
+"""Parameters that may hold datetimes, kept as numpy ``datetime64`` arrays so files save them."""
 
 
 def value_text(value: float, format: str | None = None) -> str:  # noqa: A002
@@ -68,8 +71,45 @@ class Layer(Group):
     True
     """
 
+    parameters: ClassVar[tuple[str, ...]] = ()
+    """The parameter names, in constructor order."""
+    defaults: ClassVar[dict[str, Any]] = {}
+    """The default value of each optional parameter."""
+
     legend_swatch: ClassVar[str] = "square"
     """The legend swatch matching the layer's marks."""
+
+    def redraw(self) -> None:
+        """Draw again from the parameters, keeping pandas values as plain lists and datetimes as numpy times first.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> chart = svg.charts.Bar([3, 1, 2])
+        >>> chart.clear()
+        >>> chart.redraw()
+        >>> len(chart) > 0
+        True
+        """
+        fields = cast("dict[str, Any]", self.__dict__)
+        for name in type(self).parameters:
+            value = fields.get(name)
+            times = times_of(value) if name in TIMED else None
+            if times is not None and not (isinstance(value, np.ndarray) and value.dtype == times.dtype):
+                fields[name] = times
+            elif is_pandas(value) or (name == "data" and isinstance(value, dict)
+                                      and any(is_pandas(item) for item in value.values())):
+                fields[name] = self._absorb(name, value)
+        redraw(self)
+
+    def _absorb(self, name: str, value: Any) -> Any:
+        """A pandas value as plain data; the data's index becomes the labels."""
+        if name == "data":
+            data, index = plain(value)
+            if index is not None and "labels" in type(self).parameters:
+                cast("dict[str, Any]", self.__dict__)["labels"] = index
+            return data
+        return values_of(value, type(self).__name__, name).tolist()
 
     def _axes(self) -> tuple[Axes | None, Axes | None]:
         """The x and y axes the layer's values want (None for an axis it leaves to others)."""
@@ -118,10 +158,6 @@ class Chart(Layer):
     True
     """
 
-    parameters: ClassVar[tuple[str, ...]] = ()
-    """The parameter names, in constructor order."""
-    defaults: ClassVar[dict[str, Any]] = {}
-    """The default value of each optional parameter."""
     width: ClassVar[float]
     height: ClassVar[float]
     plotted: ClassVar[bool] = True
@@ -133,35 +169,6 @@ class Chart(Layer):
             x_axis, y_axis, *marks = drawn
             return {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*marks)}
         return {"series": Group(*drawn)}
-
-    def redraw(self) -> None:
-        """Draw the chart again from its parameters, keeping pandas values as plain lists first.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> chart = svg.charts.Bar([3, 1, 2])
-        >>> chart.clear()
-        >>> chart.redraw()
-        >>> len(chart) > 0
-        True
-        """
-        fields = cast("dict[str, Any]", self.__dict__)
-        for name in type(self).parameters:
-            value = fields.get(name)
-            if is_pandas(value) or (name == "data" and isinstance(value, dict)
-                                    and any(is_pandas(item) for item in value.values())):
-                fields[name] = self._absorb(name, value)
-        redraw(self)
-
-    def _absorb(self, name: str, value: Any) -> Any:
-        """A pandas value as plain data; the data's index becomes the labels."""
-        if name == "data":
-            data, index = plain(value)
-            if index is not None and "labels" in type(self).parameters:
-                cast("dict[str, Any]", self.__dict__)["labels"] = index
-            return data
-        return values_of(value, type(self).__name__, name).tolist()
 
     def _layout_box(self) -> BBox:
         """The box a layout gives the chart: its plain size."""

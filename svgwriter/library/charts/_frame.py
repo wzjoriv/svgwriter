@@ -68,7 +68,8 @@ def merge_axes(items: Sequence[Axes | None], what: str, *, label: str | None = N
         scale: ScaleName = "category"
     else:
         merged = (min(float(item.domain[0]) for item in given), max(float(item.domain[1]) for item in given))
-        scale = "log" if log or any(item.scale == "log" for item in given) else "linear"
+        scales = {item.scale for item in given}
+        scale = "time" if "time" in scales else "log" if log or "log" in scales else "linear"
     if domain is not None:
         merged = tuple(float(value) for value in domain) if scale != "category" else list(domain)
     return Axes(scale, merged, label if label is not None else next((i.label for i in given if i.label), None),
@@ -98,7 +99,7 @@ def locate(scale: Scale, values: Any) -> np.ndarray:
             else:
                 slots.append(float(value))
         return scale.map(slots)
-    return scale.map(values)
+    return scale.map(np.ravel(np.asarray(values)))
 
 
 @dataclass(frozen=True)
@@ -151,7 +152,8 @@ class Frame:
                                   line=x.scale != "category"))
         left = Group(*draw_axis(self.y, "left", self.height, grid=self.width if y.grid else 0.0, label=y.label,
                                 line=False))
-        drawn = [bottom.translate(self.left, self.top + self.height), left.translate(self.left, self.top)]
+        drawn: list[Element] = [bottom.translate(self.left, self.top + self.height),
+                                left.translate(self.left, self.top)]
         if right is not None and self.right_y is not None:
             side = Group(*draw_axis(self.right_y, "right", self.height, label=right.label, line=False))
             drawn.append(side.translate(self.left + self.width, self.top))

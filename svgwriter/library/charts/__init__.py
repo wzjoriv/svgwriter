@@ -1,5 +1,6 @@
 """
-Charts drawn as editable SVG: bar, line, area, scatter, histogram, pie and donut, with axes, legends and titles.
+Charts drawn as editable SVG: bar, line, area, scatter, histogram, pie and donut, with axes, legends and titles;
+layers of several kinds on shared axes (``Plot``), annotations and small multiples (``share``).
 
 Every chart is a component (:func:`svgwriter.component`): setting a parameter (``chart.data = new``) draws it
 again, and a saved file opens as the chart. Colours, text and grid lines come from theme roles
@@ -21,14 +22,14 @@ from __future__ import annotations
 
 from ..._internal._component import COMPONENTS, describe_component
 from ._charts import Area, Bar, Histogram, Line, Scatter
-from ._layered import Plot
+from ._layered import Plot, share
 from ._notes import Annotation, Band, Note, Rule
 from ._parts import Axis, Legend, Title
 from ._pie import Donut, Pie
 from ._plot import Chart, Layer
 
 __all__ = ["Annotation", "Area", "Axis", "Band", "Bar", "Chart", "Donut", "Histogram", "Layer", "Legend", "Line",
-           "Note", "Pie", "Plot", "Rule", "Scatter", "Title"]
+           "Note", "Pie", "Plot", "Rule", "Scatter", "Title", "share"]
 
 _MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
 for _cls, _preview in (

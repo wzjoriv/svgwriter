@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import warnings
+from typing import Any
 
 import numpy as np
 import pytest
@@ -16,7 +17,7 @@ def _texts(element: svg.Element) -> list[str]:
     return [text.text_content for text in element.find_all("text")]
 
 
-def _combo(**options: object) -> svg.charts.Plot:
+def _combo(**options: Any) -> svg.charts.Plot:
     return svg.charts.Plot(svg.charts.Bar({"orders": [4, 7, 5, 8]}, labels=MONTHS),
                            svg.charts.Line({"rate": [0.1, 0.3, 0.2, 0.4]}, labels=MONTHS, markers=True),
                            **options)
@@ -49,7 +50,7 @@ def test_legend_has_each_layers_swatch_and_colour() -> None:
     assert legend.names == ["dots", "fit"]
     assert legend.swatch == ["dot", "line"]
     assert legend.series == [0, 2]
-    assert legend.find("line").classes == ["role-chart-line-3"]
+    assert [line.classes for line in legend.find_all("line")] == [["role-chart-line-3"]]
 
 
 def test_right_axis_by_layer_or_position() -> None:
@@ -101,7 +102,7 @@ def test_many_points_stay_one_batch() -> None:
     ((svg.charts.Bar([1, 2]), svg.charts.Scatter([1, 2], [1, 2])), ValueError),
     ((svg.charts.Rule(y=3),), ValueError),
 ])
-def test_bad_layers_explain_themselves(layers: tuple[svg.Element, ...], error: type[Exception]) -> None:
+def test_bad_layers_explain_themselves(layers: tuple[svg.charts.Layer, ...], error: type[Exception]) -> None:
     with pytest.raises(error):
         svg.charts.Plot(*layers)
 
@@ -111,3 +112,20 @@ def test_right_must_name_one_of_the_layers() -> None:
         svg.charts.Plot(svg.charts.Line([1, 2]), right=3)
     with pytest.raises(TypeError, match="both"):
         svg.charts.Plot(svg.charts.Line([1, 2]), layers=[svg.charts.Line([1, 2])])
+
+
+def test_share_puts_panels_on_one_range() -> None:
+    small = svg.charts.Line([1, 2, 3], x=[0, 1, 2])
+    big = svg.charts.Plot(svg.charts.Line([10, 40, 20], x=[0, 5, 9]), y_label="Count")
+    panels = svg.charts.share(small, big)
+    assert [panel.y_range for panel in panels] == [(0.0, 40.0), (0.0, 40.0)]
+    assert panels[0].x_range == panels[1].x_range
+    assert panels[1].y_label == "Count"
+    assert big.y_range is None
+    assert svg.charts.share(small, big, y=False)[0].y_range is None
+
+
+def test_share_leaves_category_axes_alone() -> None:
+    panels = svg.charts.share(svg.charts.Bar([1, 2], labels=["a", "b"]), svg.charts.Bar([5, 1], labels=["a", "b"]))
+    assert panels[0].x_range is None
+    assert panels[0].y_range == panels[1].y_range

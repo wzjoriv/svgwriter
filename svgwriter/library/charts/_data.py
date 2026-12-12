@@ -4,6 +4,7 @@ Chart data in: plain lists, dicts of series, numpy arrays and pandas objects (du
 
 from __future__ import annotations
 
+import datetime
 import numbers
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -11,7 +12,7 @@ from typing import Any
 
 import numpy as np
 
-__all__ = ["Table", "is_pandas", "plain", "series_table", "values_of"]
+__all__ = ["Table", "is_pandas", "plain", "series_table", "times_of", "values_of"]
 
 HINT = "pass a list of numbers, a dict of series, a numpy array or a pandas Series or DataFrame"
 
@@ -63,6 +64,39 @@ def values_of(data: Any, owner: str, what: str = "data") -> np.ndarray:
     if not array.size:
         raise ValueError(f"{owner} has no {what} to draw: {HINT}")
     return array
+
+
+def times_of(data: Any) -> np.ndarray | None:
+    """*data* as a numpy ``datetime64`` array when it holds datetimes (dates, numpy or pandas times), else None.
+
+    Examples
+    --------
+    >>> import datetime
+    >>> times_of([datetime.date(2026, 1, 1), datetime.date(2026, 2, 1)]).dtype.kind
+    'M'
+    >>> times_of([1, 2]) is None
+    True
+    """
+    if is_pandas(data):
+        data = data.to_numpy()
+    if isinstance(data, np.ndarray) and data.dtype == object:
+        data = data.tolist()
+    if isinstance(data, np.ndarray):
+        return data.astype("datetime64[us]") if data.dtype.kind == "M" else None
+    if isinstance(data, (datetime.date, np.datetime64)):
+        data = [data]
+    if isinstance(data, (list, tuple)) and data and all(
+            isinstance(item, (datetime.date, np.datetime64)) or item is None for item in data):
+        return np.array([np.datetime64("NaT") if item is None else _naive(item) for item in data],
+                        dtype="datetime64[us]")
+    return None
+
+
+def _naive(item: Any) -> Any:
+    """A datetime in UTC without its time zone (numpy keeps no zones)."""
+    if isinstance(item, datetime.datetime) and item.tzinfo is not None:
+        return item.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+    return item
 
 
 def _scalar(value: object) -> bool:
