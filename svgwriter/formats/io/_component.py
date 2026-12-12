@@ -58,7 +58,7 @@ from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
 from ...model.elements.core import Element
 from ...model.units import Length
-from ._constants import COMPONENT_SAVED
+from ._constants import COMPONENT_SAVED, COMPONENT_TOLERANCE
 
 __all__ = ["MIGRATIONS", "build", "canonical", "fingerprint", "is_component_uri", "restore", "save_data", "warn_notes"]
 
@@ -115,13 +115,17 @@ def _number(text: str) -> str:
     return "0" if out in ("-0", "") else out
 
 
-def _value(name: str, value: str) -> str:
+def _value(name: str, value: str, numbers: list[float] | None) -> str:
     if value.startswith("#"):
         return "#"
     value = _REFERENCE_RE.sub("url(#)", value)
     tokens = []
     for number, word, other in _TOKEN_RE.findall(value):
-        tokens.append(_number(number) if number else word or other)
+        if number and numbers is not None and math.isfinite(float(number)):
+            numbers.append(float(number))
+            tokens.append("0")
+        else:
+            tokens.append(_number(number) if number else word or other)
     return " ".join(tokens)
 
 
@@ -197,7 +201,7 @@ def _styled(node: ET.Element, classes: list[str]) -> set[str]:
     return {part.partition(":")[0].strip() for part in declared.split(";") if ":" in part}
 
 
-def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool) -> None:
+def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numbers: list[float] | None) -> None:
     out.append("<" + _split(node.tag)[1])
     attributes = []
     classes, filtered = _classes(node)
@@ -216,14 +220,14 @@ def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool) -> N
             continue
         elif local in _PAINTS:
             value = _FALLBACK_RE.sub(r"\1", value)
-        attributes.append(f"{local}={_value(local, value)}")
+        attributes.append(f"{local}={_value(local, value, numbers)}")
     if filtered and not root and "filter" not in styled:
-        attributes.append(f"filter={_value('filter', 'url(#)')}")
+        attributes.append(f"filter={_value('filter', 'url(#)', numbers)}")
     out.extend(sorted(attributes))
     if _text(node.text):
         out.append('"' + _text(node.text))
     for child in node:
-        _canonical(child, out, False, corners)
+        _canonical(child, out, False, corners, numbers)
         if _text(child.tail):
             out.append('"' + _text(child.tail))
     out.append(">")
@@ -236,8 +240,25 @@ def canonical(node: ET.Element, *, corners: bool = True) -> str:
     have written them; comparing a redraw uses that form, the fingerprint the full one.
     """
     out: list[str] = []
-    _canonical(node, out, True, corners)
+    _canonical(node, out, True, corners, None)
     return "\x1f".join(out)
+
+
+def _shape(node: ET.Element) -> tuple[str, list[float]]:
+    out: list[str] = []
+    numbers: list[float] = []
+    _canonical(node, out, True, False, numbers)
+    return "\x1f".join(out), numbers
+
+
+def _matches(drawn: ET.Element, saved: ET.Element) -> bool:
+    """Whether a rebuilt component draws *saved*, corner radii aside, with every number within the tolerance.
+
+    Rounding both sides to fixed decimals would split two values that straddle a rounding boundary (one saved
+    at four decimals, the redraw at full precision), so numbers are compared by distance instead.
+    """
+    (form, numbers), (expected, wanted) = _shape(drawn), _shape(saved)
+    return form == expected and all(abs(a - b) <= COMPONENT_TOLERANCE for a, b in zip(numbers, wanted, strict=True))
 
 
 def fingerprint(text: str) -> str:
@@ -252,15 +273,15 @@ def _written(element: Element, precision: int) -> ET.Element:
     return ET.fromstring(to_string(element, plain=True, xml_declaration=False, pretty=False, precision=precision))
 
 
-def _drawn(element: Element, precision: int, context: Element | None) -> str:
-    """The canonical form, corner radii aside, of a rebuilt *element*, arranged and styled as if it sat under *context*."""
+def _drawn(element: Element, precision: int, context: Element | None) -> ET.Element:
+    """A rebuilt *element* as written, arranged and styled as if it sat under *context*."""
     if context is not None:
         object.__setattr__(element, "parent", context)
     try:
         text = element.to_string(plain=True, xml_declaration=False, pretty=False, precision=precision)
     finally:
         object.__setattr__(element, "parent", None)
-    return canonical(ET.fromstring(text), corners=False)
+    return ET.fromstring(text)
 
 
 # -- parameter values as data -------------------------------------------------------------------------
@@ -586,7 +607,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
             else:
                 rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
                 _adopt(rebuilt, element)
-                verified = _drawn(rebuilt, precision, element.parent) == canonical(written, corners=False)
+                verified = _matches(_drawn(rebuilt, precision, element.parent), written)
                 element.__dict__[COMPONENT_SAVED] = (key, verified)
         except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
             notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "
@@ -732,7 +753,7 @@ def _rebuild(element: Element, node: ET.Element, version: int | None, data: dict
         try:
             rebuilt, _ = build(cls, _Decoder(element, _released).decode(params), exact=name == names[0])
             _adopt(rebuilt, element)
-            same = _drawn(rebuilt, DEFAULT_PRECISION, element.parent) == canonical(node, corners=False)
+            same = _matches(_drawn(rebuilt, DEFAULT_PRECISION, element.parent), node)
         except Exception:  # noqa: BLE001 - damaged or foreign data: try the next ancestor, then plain
             continue
         note = _missing(names[0], f"its base {_label(cls)}") if name != names[0] else None

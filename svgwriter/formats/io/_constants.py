@@ -14,6 +14,7 @@ __all__ = [
     "CENTER_Y",
     "CHUNKS_PER_YIELD",
     "COMPONENT_SAVED",
+    "COMPONENT_TOLERANCE",
     "DEFAULT_ENCODING",
     "DEVICE_MARKERS",
     "INK_SUFFIX",
@@ -45,6 +46,9 @@ CENTER_TOLERANCE: Final = 1e-9
 NAMESPACE_DECLARATION: Final = "xmlns"
 COMPONENT_SAVED: Final = "_component_saved"
 """The instance field caching whether a component rebuilt the same, with what it was checked against."""
+COMPONENT_TOLERANCE: Final = 0.005
+"""How far a number in a rebuilt component may sit from the saved one and still match: half a step at the two
+decimals the fingerprint keeps, compared by distance so values either side of a rounding boundary still agree."""
 STANDARD_NAMESPACES: Final = (SVG_NS, XLINK_NS, XML_NS)
 """The namespaces a plain SVG keeps; everything else (Inkscape, Sodipodi, any other) is foreign."""
 STANDARD_PREFIXES: Final = ("xlink", "xml")
