@@ -10,6 +10,7 @@ from typing import Final
 from ...._internal._constants import PT_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
+    "TEXT_INSETS", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
     "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BAR_CHARS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "GENERIC_FONTS",
@@ -134,3 +135,19 @@ STYLE_LINE_WIDTH: Final = 1.0 / PT_PER_INCH * PX_PER_INCH
 """Outline width (1 pt, in user units) of a shape painted by its style's line reference."""
 THEME_RELATIONSHIP: Final = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
 """Relationship type from a slide master to its theme."""
+TEXT_INSETS: Final = (9.6, 4.8, 9.6, 4.8)
+"""PowerPoint's default text insets, left, top, right and bottom (0.1 in and 0.05 in), in user units."""
+SHRINK_STEPS: Final = ((1.0, 0.0), (0.925, 0.1), (0.85, 0.1), (0.775, 0.2), (0.7, 0.2), (0.625, 0.2), (0.55, 0.2),
+                       (0.475, 0.2), (0.4, 0.2), (0.325, 0.2), (0.25, 0.2))
+"""Font scale and line spacing reduction tried in turn when shrinking text to fit its box."""
+ALIGN_SHARES: Final = {"l": 0.0, "ctr": 0.5, "r": 1.0, "just": 0.0, "dist": 0.0}
+"""Share of the free width left of a line, by DrawingML paragraph alignment."""
+ANCHOR_SHARES: Final = {"t": 0.0, "ctr": 0.5, "b": 1.0}
+"""Share of the free height above the text, by DrawingML vertical anchor."""
+WORD_SPACE_RE: Final = re.compile(r"(\s+)")
+"""Runs of white space between the words of a text box paragraph."""
+TEXT_DIGITS: Final = 4
+"""Decimal places kept on laid-out text box positions and sizes."""
+ROMAN_NUMERALS: Final = ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"),
+                         (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
+"""Roman numeral letters by value, largest first, for automatic numbering."""
