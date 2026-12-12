@@ -5,11 +5,10 @@ The live tab's server: the preview page, fed pictures by ``show()`` and controls
 from __future__ import annotations
 
 import json
-import sys
 import threading
 import time
 from collections.abc import Callable, Mapping
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from typing import Any
 
 from .._live import (
@@ -18,6 +17,7 @@ from .._live import (
     PAGE_STYLE,
     PAGE_TEMPLATE,
     VERSION_POLL_MS,
+    ExclusiveServer,
     controls_form,
     readouts,
 )
@@ -27,13 +27,6 @@ from ._constants import DEBOUNCE_MS, HISTORY, MILLISECONDS, TITLE
 __all__ = ["ShowServer"]
 
 Changed = Callable[[str, Any], None]
-
-
-class _Server(ThreadingHTTPServer):
-    """Refuses a port another process listens on: Windows lets a reused address bind it twice."""
-
-    allow_reuse_address = sys.platform != "win32"
-    daemon_threads = True
 
 
 class ShowServer:
@@ -66,7 +59,7 @@ class ShowServer:
         self._changed: Changed | None = None
         self._quiet = False
         self._lock = threading.RLock()
-        self.server = _Server(("127.0.0.1", port), self._handler())
+        self.server = ExclusiveServer(("127.0.0.1", port), self._handler())
         self._thread: threading.Thread | None = None
 
     @property

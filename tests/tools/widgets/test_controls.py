@@ -35,9 +35,9 @@ class TestInference:
 
     def test_details(self) -> None:
         assert control((0, 10, 2)).step == 2
-        assert control(40).max == 80 and control(-4).min == -8 and control(0).max == 100 and control(0.0).max == 1
+        assert control(80).max == 160 and control(-4).min == -100 and control(0).max == 100 and control(0.0).max == 1
         length = control(svg.mm(5))
-        assert (length.min, length.max, length.units, length.initial) == (0, 10, "mm", 5)
+        assert (length.min, length.max, length.units, length.initial) == (0, 100, "mm", 5)
         assert control(svg.Color(1, 0, 0)).initial == "#ff0000"
         assert control({"light": 300, "bold": 700}).initial == 300
         same = Slider(0, 1)
@@ -240,3 +240,19 @@ def test_swatches_match_by_colour_and_pass_options_as_given() -> None:
     assert isinstance(chips.argument(chips.check("#f0603c")), svg.Color)
     with pytest.raises(ValueError, match="is not one of"):
         chips.index("#000000")
+
+
+@pytest.mark.parametrize(("value", "low", "high"), [
+    (0, 0, 100), (7, 0, 100), (40, 0, 100), (80, 0, 160), (-7, -100, 0), (-80, -160, 0),
+    (0.5, 0.0, 1.0), (0.0, 0.0, 1.0), (-0.25, -1.0, 0.0), (2.5, 0.0, 100.0), (150.0, 0.0, 300.0),
+])
+def test_inferred_slider_reaches_twice_the_value_at_least_100(value, low, high) -> None:
+    slider = control(value)
+    assert (slider.min, slider.max) == (low, high)
+    assert slider.min <= value <= slider.max
+
+
+def test_inferred_length_slider_reaches_at_least_100() -> None:
+    slider = control(svg.mm(5))
+    assert (slider.min, slider.max, slider.units) == (0, 100, "mm")
+    assert control(svg.mm(80)).max == 160

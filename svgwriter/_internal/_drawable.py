@@ -6,7 +6,8 @@ from __future__ import annotations
 
 import hashlib
 import re
-from typing import Any
+from collections.abc import Callable
+from typing import Any, Final
 
 from ._constants import (
     GHOST,
@@ -20,7 +21,10 @@ from ._constants import (
     TIMING_ATTRIBUTE_RE,
 )
 
-__all__ = ["Drawable", "notebook_markup", "shows_on_github"]
+__all__ = ["VIEWERS", "Drawable", "notebook_markup", "shows_on_github"]
+
+VIEWERS: Final[dict[str, Callable[..., Any]]] = {}
+"""How drawings are shown, filled in by ``svgwriter.tools.show``: ``"show"`` is :func:`svgwriter.show`."""
 
 
 class Drawable:
@@ -57,9 +61,7 @@ class Drawable:
         >>> len(shown)
         1
         """
-        from ..tools.show import show
-
-        show(self, seconds=seconds, window=window, viewer=viewer)
+        VIEWERS["show"](self, seconds=seconds, window=window, viewer=viewer)
 
 
 def color_swatch(color: Any) -> Any:

@@ -10,7 +10,7 @@ class TestInferred:
         assert isinstance(found["fill"], ColorPicker) and found["fill"].initial == "#ff0000"
         assert isinstance(found["stroke"], ColorPicker) and found["stroke_width"].initial == 2
         assert isinstance(found["opacity"], Slider) and (found["opacity"].min, found["opacity"].max) == (0, 1)
-        assert isinstance(found["x"], IntSlider) and found["x"].max == 100 and found["width"].max == 80
+        assert isinstance(found["x"], IntSlider) and found["x"].max == 100 and found["width"].max == 100
 
     def test_unpaintable_values_are_skipped(self) -> None:
         found = element_controls(svg.rect(0, 0, 4, 4, fill="none", stroke="url(#g)", id="box"))
