@@ -17,13 +17,30 @@ def _ticks(element: svg.Element) -> list[str]:
 
 
 @pytest.mark.parametrize(("low", "high", "labels"), [
-    (dt.datetime(2026, 1, 1, 8), dt.datetime(2026, 1, 1, 17), ["09:00", "12:00", "15:00"]),
+    (dt.datetime(2026, 1, 1, 8), dt.datetime(2026, 1, 1, 17), ["08:00", "10:00", "12:00", "14:00", "16:00"]),
+    (dt.datetime(2026, 1, 1, 8), dt.datetime(2026, 1, 5, 17), ["Jan 02", "Jan 03", "Jan 04", "Jan 05"]),
+    (dt.datetime(2026, 1, 2), dt.datetime(2026, 1, 30), ["Jan 05", "Jan 12", "Jan 19", "Jan 26"]),
     (dt.datetime(2026, 1, 1), dt.datetime(2026, 8, 1), ["Jan 2026", "Apr 2026", "Jul 2026"]),
     (dt.datetime(2010, 1, 1), dt.datetime(2026, 1, 1), ["2010", "2015", "2020", "2025"]),
 ])
 def test_ticks_fall_on_calendar_steps(low: dt.datetime, high: dt.datetime, labels: list[str]) -> None:
     start, end = seconds(np.array([low, high], dtype="datetime64[us]")).tolist()
     assert TimeScale(start, end, 0, 100).labels == labels
+
+
+def test_ticks_read_the_wall_clock_of_zoned_times() -> None:
+    zone = dt.timezone(dt.timedelta(hours=-5))
+    hours = [dt.datetime(2026, 3, 2, hour, tzinfo=zone) for hour in range(8, 18)]
+    line = svg.charts.Line(list(range(10)), x=hours)
+    assert _ticks(line.parts.x_axis)[:5] == ["08:00", "10:00", "12:00", "14:00", "16:00"]
+
+
+def test_pandas_zoned_times_keep_their_wall_clock() -> None:
+    pd = pytest.importorskip("pandas")
+
+    hours = pd.date_range("2026-03-02 08:00", periods=10, freq="h", tz="Europe/Paris")
+    line = svg.charts.Line(pd.Series(range(10), index=hours), x=hours)
+    assert _ticks(line.parts.x_axis)[0] == "08:00"
 
 
 def test_a_format_overrides_the_tick_labels() -> None:

@@ -5,15 +5,17 @@
 from __future__ import annotations
 
 import inspect
+import weakref
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._component import component
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
-from ._constants import CHART_HEIGHT, CHART_WIDTH
+from ._constants import CHART_HEIGHT, CHART_WIDTH, HELD, PLOT
 from ._frame import Axes, Frame, merge_axes
 from ._parts import Legend
 from ._plot import Chart, Layer
+from ._style import highlighted
 
 __all__ = ["Plot", "share"]
 
@@ -38,8 +40,9 @@ class Plot(Chart):
         Layers (or their positions) drawn against a second value axis on the right. Defaults to None.
     x_label, y_label, right_label : str, optional
         Axis titles. Defaults to None (the first title among the layers).
-    x_range, y_range, right_range : tuple of float, optional
-        ``(low, high)`` of a value axis, kept as given. Defaults to None (every layer's values, rounded out).
+    x_range, y_range, right_range : tuple of float or list of str, optional
+        ``(low, high)`` of a value axis, or the categories of a category axis in order, kept as given.
+        Defaults to None (every layer's values, rounded out, or their categories in first-seen order).
     log_x, log_y : bool, optional
         Log axes; a layer with ``log=True`` also makes its axis log. Defaults to False.
     x_format, y_format, right_format : str, optional
@@ -57,8 +60,8 @@ class Plot(Chart):
     ['orders', 'target']
     >>> sorted(plot.parts)
     ['series', 'x_axis', 'y_axis']
-    >>> len(plot.parts.series)   # one group per layer
-    2
+    >>> plot.parts.series[1] is plot.layers[1]   # the layers are its children
+    True
     """
 
     layers: Any = ()
@@ -145,7 +148,7 @@ class Plot(Chart):
         return [name for layer in self._layers() for name in layer.series_names()]
 
     def legend(self, *, direction: str = "vertical", swatch: str | None = None) -> Legend:
-        """A legend of every named series, each with its layer's swatch and colour.
+        """A legend of every named series, each with its layer's swatch, colour and highlight.
 
         Parameters
         ----------
@@ -176,25 +179,35 @@ class Plot(Chart):
         names: list[str] = []
         shapes: list[str] = []
         slots: list[int] = []
+        picked: list[int] = []
+        among: list[int] = []
         start = 0
         for layer in self._layers():
-            for offset, name in enumerate(layer.series_names()):
+            own = layer.series_names()
+            chosen = highlighted(getattr(layer, "highlight", None), own, type(layer).__name__) \
+                if layer._series_highlight() else set()
+            for offset, name in enumerate(own):
                 if name:
+                    if chosen:
+                        among.append(len(names))
+                        if offset in chosen:
+                            picked.append(len(names))
                     names.append(name)
                     shapes.append(swatch or layer.legend_swatch)
                     slots.append(start + offset)
-            start += len(layer.series_names())
+            start += len(own)
         if not names:
             raise ValueError("Plot has no named series; name them ({'name': values} or name=...) for a legend")
-        return Legend(names, swatch=shapes, direction=direction, series=slots)
+        return Legend(names, swatch=shapes, direction=direction, series=slots, highlight=picked or None,
+                      highlight_among=among if picked and len(among) < len(names) else None)
 
     def draw(self) -> list[Element]:
-        """Both axes (and the right one), then one group of marks per layer.
+        """Both axes (and the right one), then every layer holding its marks on them.
 
         Returns
         -------
         list of Element
-            The axes and the layer groups.
+            The axes and the layers.
 
         Examples
         --------
@@ -213,14 +226,30 @@ class Plot(Chart):
             drawn.append(Group())
         start = 0
         for index, layer in enumerate(layers):
-            drawn.append(Group(*layer._marks(frame.on_right() if index in right else frame, start)))
+            layer._place(self, frame.on_right() if index in right else frame, start)
+            drawn.append(layer)
             start += len(layer.series_names())
+        fields = self.__dict__
+        for old in fields.get(HELD, ()):
+            if not any(old is layer for layer in layers) and old.__dict__.get(PLOT, lambda: None)() is self:
+                old._release()
+        fields[HELD] = layers
         return drawn
 
+    def _duplicate(self) -> Element:
+        """A copy whose layers are the copied children, held by the copy."""
+        copy = super()._duplicate()
+        placed = {id(old): new for old, new in zip(self.iter(), copy.iter(), strict=True)}
+        layers = [placed.get(id(layer)) or layer.clone() for layer in self.layers]
+        for layer in layers:
+            layer.__dict__[PLOT] = weakref.ref(copy)
+        copy.__dict__.update(layers=layers, **{HELD: layers})
+        return copy
+
     def _name_parts(self, drawn: list[Element]) -> dict[str, Element]:
-        """``x_axis``, ``y_axis``, ``right_axis`` (with a right axis) and ``series``, one group per layer."""
-        x_axis, y_axis, right_axis, *groups = drawn
-        parts = {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*groups)}
+        """``x_axis``, ``y_axis``, ``right_axis`` (with a right axis) and ``series``, holding the layers."""
+        x_axis, y_axis, right_axis, *layers = drawn
+        parts = {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*layers)}
         if len(right_axis):
             parts["right_axis"] = right_axis
         return parts
@@ -256,18 +285,18 @@ type.__setattr__(Plot, "__signature__", _plot_init.__signature__)
 
 
 def share(*charts: Chart, x: bool = True, y: bool = True) -> list[Plot]:
-    """Plots of *charts* on the same value ranges, for small multiples laid out with a grid or stack.
+    """Plots of *charts* on the same axes, for small multiples laid out with a grid or stack.
 
-    Each chart becomes a :class:`Plot` (a plot stays one, with its options) whose shared axes span every
-    chart's values, rounded out to ticks, so the panels compare at a glance. Category axes are not changed:
-    give the panels the same labels.
+    Each chart becomes a :class:`Plot` (a plot stays one, with its options) of copies of its layers. A shared
+    value axis spans every chart's values, rounded out to ticks; a shared category axis shows every chart's
+    categories, in first-seen order, so the same category sits in the same place on every panel.
 
     Parameters
     ----------
     *charts : Chart
         Charts with axes, or plots.
     x, y : bool, optional
-        Share the x range, the y range (and the right axis range). Defaults to True.
+        Share the x axis, the y axis (and the right axis). Defaults to True.
 
     Returns
     -------
@@ -280,20 +309,38 @@ def share(*charts: Chart, x: bool = True, y: bool = True) -> list[Plot]:
     >>> panels = svg.charts.share(svg.charts.Line([1, 2, 3]), svg.charts.Line([10, 40, 20]), x=False)
     >>> [panel.y_range for panel in panels]
     [(0.0, 40.0), (0.0, 40.0)]
+    >>> bars = svg.charts.share(svg.charts.Bar([1, 2], labels=["a", "b"]), svg.charts.Bar([3], labels=["c"]))
+    >>> bars[1].x_range
+    ['a', 'b', 'c']
     >>> grid = svg.Grid(*panels, columns=2, gap=12)
     """
-    plots = [chart if isinstance(chart, Plot) else Plot(chart, width=chart.width, height=chart.height)
-             for chart in charts]
+    plots = [_copied(chart) for chart in charts]
     if not plots:
         return []
     merged = [plot._merged() for plot in plots]
     ranges: dict[str, Any] = {}
     for name, position, wanted in (("x_range", 0, x), ("y_range", 1, y), ("right_range", 2, y)):
         axes = [axes[position] for axes in merged]
-        if not wanted or any(item is None or item.scale == "category" for item in axes):
+        if not wanted or any(item is None for item in axes):
             continue
         joined = merge_axes(axes, name)
         assert joined is not None
+        if joined.scale == "category":
+            ranges[name] = list(joined.domain)
+            continue
         scale = joined.build(0.0, 1.0)
         ranges[name] = (float(scale.low), float(scale.high))  # type: ignore[attr-defined]
-    return [Plot(**{**plot.to_params(), **ranges}) for plot in plots]
+    return [Plot(**{**plot.to_params(), **ranges}) if ranges else plot for plot in plots]
+
+
+def _copied(chart: Chart) -> Plot:
+    """A new plot of copies of *chart*'s layers (*chart* itself when it is one), with its options."""
+    if not isinstance(chart, Plot):
+        return Plot(_rebuilt(chart), width=chart.width, height=chart.height)
+    params = chart.to_params()
+    return Plot(**{**params, "layers": [_rebuilt(layer) for layer in chart.layers]})
+
+
+def _rebuilt(layer: Layer) -> Layer:
+    """A layer made again from its parameters, on its own."""
+    return type(layer)(**layer.to_params())

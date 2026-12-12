@@ -85,7 +85,10 @@ def axis_space(scale: Scale, side: str, label: str | None = None) -> float:
 
 def draw_axis(scale: Scale, side: str, length: float, *, grid: float = 0.0, label: str | None = None,
               line: bool = True) -> list[Element]:
-    """The marks of an axis along ``0 .. length`` from the origin: grid lines, the line, tick labels and title."""
+    """The marks of an axis along ``0 .. length`` from the origin: grid lines, the line, tick labels and title.
+
+    A title beside a vertical axis, left or right, reads bottom to top, so a reader turns the same way for both.
+    """
     horizontal = side in ("bottom", "top")
     outward = 1.0 if side in ("bottom", "right") else -1.0
     positions = [float(p) for p in scale.map(scale.ticks)]
@@ -118,8 +121,8 @@ def draw_axis(scale: Scale, side: str, length: float, *, grid: float = 0.0, labe
             y = offset if outward > 0 else -offset + font_size("chart.label") * 0.8
             marks.append(text(label, length / 2, y, "chart.label", "middle"))
         else:
-            x = outward * (offset - font_size("chart.label") * 0.6)
-            marks.append(text(label, x, length / 2, "chart.label", "middle", rotate=-90 * outward, middle=True))
+            x = offset if outward > 0 else -offset + font_size("chart.label") * 0.7
+            marks.append(text(label, x, length / 2, "chart.label", "middle", rotate=-90))
     return marks
 
 
@@ -232,6 +235,9 @@ class Legend(Group):
         Defaults to None.
     series : list of int, optional
         Colour slot of each entry (0 is ``chart.series.1``). Defaults to None (entry order).
+    highlight_among : list of int, optional
+        Positions of the entries `highlight` acts on: those it does not pick are greyed, the others keep their
+        colour (a plot's legend, where one layer highlights). Defaults to None (every entry).
 
     Examples
     --------
@@ -246,6 +252,7 @@ class Legend(Group):
     direction: str = "vertical"
     highlight: Any = None
     series: Any = None
+    highlight_among: Any = None
 
     def _shapes(self, count: int) -> list[str]:
         shapes = [self.swatch] * count if isinstance(self.swatch, str) else [str(shape) for shape in self.swatch]
@@ -292,12 +299,14 @@ class Legend(Group):
         4
         """
         names = [str(name) for name in self.names]
-        picked = {self._slots(len(names))[i] for i in highlighted(self.highlight, names, "Legend")}
+        chosen = highlighted(self.highlight, names, "Legend")
+        among = set(range(len(names))) if self.highlight_among is None else {int(i) for i in self.highlight_among}
         marks: list[Element] = []
         entries = zip(self._entries(), self._shapes(len(names)), self._slots(len(names)), strict=True)
-        for (name, x, y), shape, slot in entries:
+        for index, ((name, x, y), shape, slot) in enumerate(entries):
             middle = y + LEGEND_SWATCH / 2
-            marks.append(_swatch(shape, slot, x, middle, picked))
+            state = ({slot} if index in chosen else {-1}) if chosen and index in among else set()
+            marks.append(_swatch(shape, slot, x, middle, state))
             marks.append(text(name, x + self._room(shape), middle, "chart.legend", middle=True))
         return marks
 

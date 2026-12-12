@@ -69,6 +69,9 @@ def values_of(data: Any, owner: str, what: str = "data") -> np.ndarray:
 def times_of(data: Any) -> np.ndarray | None:
     """*data* as a numpy ``datetime64`` array when it holds datetimes (dates, numpy or pandas times), else None.
 
+    Times with a time zone keep their wall clock there (08:00 in Paris stays 08:00), so the axis reads in
+    the data's own local time.
+
     Examples
     --------
     >>> import datetime
@@ -76,8 +79,13 @@ def times_of(data: Any) -> np.ndarray | None:
     'M'
     >>> times_of([1, 2]) is None
     True
+    >>> times_of([datetime.datetime(2026, 1, 1, 8, tzinfo=datetime.timezone(datetime.timedelta(hours=-5)))])
+    array(['2026-01-01T08:00:00.000000'], dtype='datetime64[us]')
     """
-    if is_pandas(data):
+    holder = getattr(data, "dt", data)
+    if getattr(holder, "tz", None) is not None:
+        data = holder.tz_localize(None)
+    if is_pandas(data) or hasattr(data, "tz_localize"):
         data = data.to_numpy()
     if isinstance(data, np.ndarray) and data.dtype == object:
         data = data.tolist()
@@ -93,9 +101,9 @@ def times_of(data: Any) -> np.ndarray | None:
 
 
 def _naive(item: Any) -> Any:
-    """A datetime in UTC without its time zone (numpy keeps no zones)."""
+    """A datetime's wall clock without its time zone (numpy keeps no zones)."""
     if isinstance(item, datetime.datetime) and item.tzinfo is not None:
-        return item.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+        return item.replace(tzinfo=None)
     return item
 
 

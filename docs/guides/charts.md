@@ -126,7 +126,12 @@ A layer's own size is not used. Its axis titles and formats are, unless the plot
 `log_x=` / `log_y=` make it logarithmic. Category layers merge their labels in first-seen order, so bars
 and a line over the same months share the bands; numeric and category layers can't share an axis. Setting
 `plot.layers`, or any other parameter, draws the plot again. Its parts are `x_axis`, `y_axis`, `series`
-(one group per layer) and, with a right axis, `right_axis`.
+(holding the layers) and, with a right axis, `right_axis`.
+
+The layers are the plot's own children: inside a plot a layer holds only its marks on the shared axes,
+and `layer.plot` is the plot. Changing a layer (`line.data = new`) draws the whole plot again, axes
+included, and a saved file keeps each layer once. A layer belongs to one plot; a layer the plot no longer
+lists draws on its own again, and `plot.clone()` copies the layers with it.
 
 ## A second value axis
 
@@ -172,8 +177,11 @@ lines, fills and text use the `chart.rule`, `chart.band`, `chart.arrow` and `cha
 
 Give `Line` or `Scatter` datetimes as `x` (Python `date` or `datetime`, numpy `datetime64`, a pandas
 `DatetimeIndex`) and the axis becomes a time axis, with ticks on whole seconds, minutes, hours, days,
-months or years and labels to match (`x_format="%d %b"` sets your own `strftime` pattern). Times are kept
-as numpy `datetime64` arrays, so files save them; annotations take datetimes too:
+months or years and labels to match (`x_format="%d %b"` sets your own `strftime` pattern). Ticks fall on
+the calendar of the data's own wall clock: hourly data from 08:00 to 17:00 ticks at 08:00, 10:00 ... 16:00,
+days at midnight, weeks on Mondays, months on the 1st. Times with a time zone keep their local time (08:00
+in Paris stays 08:00). Times are kept as numpy `datetime64` arrays, so files save them; annotations take
+datetimes too:
 
 ```python
 import datetime as dt
@@ -191,10 +199,10 @@ Log axes work in every chart with axes (`log=True`, `log_x=`, `log_y=`) and in a
 
 ## Small multiples
 
-`svg.charts.share(*charts)` returns plots of the charts on one value range (rounded out to ticks), so
-panels side by side compare at a glance; lay them out with any [layout](layout.md). `x=False` or
-`y=False` keeps that axis per panel; category axes are left as they are, so give the panels the same
-labels:
+`svg.charts.share(*charts)` returns plots of copies of the charts on one value range (rounded out to
+ticks), so panels side by side compare at a glance; lay them out with any [layout](layout.md). A shared
+category axis shows every panel's labels in first-seen order, so a category sits in the same place on each
+panel. `x=False` or `y=False` keeps that axis per panel:
 
 ```python
 import numpy as np
