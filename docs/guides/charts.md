@@ -1,7 +1,8 @@
 # Charts
 
 `svg.charts` draws bar, line, area, scatter, histogram, pie and donut charts as ordinary SVG: rectangles,
-paths and real `<text>`, so labels stay selectable and every exporter sees shapes. Each chart is a
+paths and real `<text>`, so labels stay selectable and every exporter sees shapes. A `Plot` puts several
+of them on shared axes, with a second value axis, reference lines and notes. Each chart is a
 [component](components.md): set a parameter and it draws again, save it and the file opens as the chart.
 
 ```python
@@ -25,6 +26,7 @@ chart.data = {"Q1": 14, "Q2": 11, "Q3": 16, "Q4": 19}   # drawn again with the n
 | `Scatter(x, y, size=None, color=None)` | dots, sized and coloured by values if you like |
 | `Histogram(data, bins=10, density=False)` | counts in equal bins (or your own edges) |
 | `Pie(data, hole=0)`, `Donut(data, caption=None)` | slices clockwise from the top, named around the outside |
+| `Plot(*layers, right=None)` | several of the charts above, plus `Rule`, `Band` and `Note`, on shared axes |
 
 Every chart takes `width=` and `height=` (360 by 220 by default) for the whole picture, labels included.
 Charts with axes take `x_label=`, `y_label=`, `ticks=` (about how many value ticks), `log=True` and
@@ -95,6 +97,119 @@ print([label.text_content for label in axis.find_all("text")][:3])   # ['0', '20
 log = svg.charts.Axis((1, 5000), log=True, side="left", size=160)
 ```
 
+## Several kinds on one plot
+
+`svg.charts.Plot` draws layers on one pair of axes: bars with a line over them, dots with a fitted line,
+areas behind a line. Pass the charts you already know; the plot takes the union of their values on each
+axis, draws the axes once and every layer on them in order (first at the bottom). Later layers take the
+next theme colours, and `plot.legend()` shows each series with its own swatch:
+
+```python
+import numpy as np
+import svgwriter as svg
+
+rng = np.random.default_rng(0)
+x = np.linspace(0, 10, 40)
+y = 2 * x + 1 + rng.normal(0, 2, 40)
+
+plot = svg.charts.Plot(
+    svg.charts.Scatter(x, y, name="trials"),
+    svg.charts.Line({"fit": 2 * x + 1}, x=x),
+    x_label="Dose", y_label="Response",
+)
+doc = svg.Document(400, 270)
+doc.add(svg.VStack(plot, plot.legend(direction="horizontal"), gap=6)).translate(10, 10)
+```
+
+A layer's own size is not used. Its axis titles and formats are, unless the plot sets `x_label=`,
+`y_label=`, `x_format=` or `y_format=`; `x_range=` and `y_range=` fix a value axis to `(low, high)`, and
+`log_x=` / `log_y=` make it logarithmic. Category layers merge their labels in first-seen order, so bars
+and a line over the same months share the bands; numeric and category layers can't share an axis. Setting
+`plot.layers`, or any other parameter, draws the plot again. Its parts are `x_axis`, `y_axis`, `series`
+(one group per layer) and, with a right axis, `right_axis`.
+
+## A second value axis
+
+`right=` puts layers (the layer itself, or its position) on a value axis at the right, for two measures
+of different size over the same categories or times:
+
+```python
+import svgwriter as svg
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+orders = svg.charts.Bar({"orders": [420, 510, 480, 620, 590, 700]}, labels=months)
+rate = svg.charts.Line({"conversion": [0.021, 0.024, 0.022, 0.03, 0.028, 0.033]}, labels=months,
+                       markers=True)
+plot = svg.charts.Plot(orders, rate, right=rate, y_label="Orders", right_label="Conversion",
+                       right_format="{:.1%}")
+```
+
+`right_range=` fixes its range as `y_range=` does on the left.
+
+## Annotations
+
+Three layers point things out: `Rule` is a dashed reference line at an `x=` or `y=` value, `Band` a shaded
+`(low, high)` range, and `Note` text with an arrow to a data point. On a category axis they take a label
+(`x="Mar"`). Their values join the axis ranges, so a target line above the data stays in view:
+
+```python
+import svgwriter as svg
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+plot = svg.charts.Plot(
+    svg.charts.Band(y=(40, 60), label="normal"),
+    svg.charts.Line({"visits": [38, 52, 47, 81, 58, 55]}, labels=months, markers=True),
+    svg.charts.Rule(y=75, label="target"),
+    svg.charts.Note("campaign", x="Apr", y=81, offset=(-50, -10)),
+)
+```
+
+`offset=` places a note's text relative to its point, in drawing units (above it by default);
+`arrow=False` leaves the arrow out. Annotations draw only inside a plot and add no legend entries; their
+lines, fills and text use the `chart.rule`, `chart.band`, `chart.arrow` and `chart.note` roles.
+
+## Time axes
+
+Give `Line` or `Scatter` datetimes as `x` (Python `date` or `datetime`, numpy `datetime64`, a pandas
+`DatetimeIndex`) and the axis becomes a time axis, with ticks on whole seconds, minutes, hours, days,
+months or years and labels to match (`x_format="%d %b"` sets your own `strftime` pattern). Times are kept
+as numpy `datetime64` arrays, so files save them; annotations take datetimes too:
+
+```python
+import datetime as dt
+
+import numpy as np
+import svgwriter as svg
+
+days = [dt.date(2026, 1, 5) + dt.timedelta(weeks=week) for week in range(20)]
+price = 20 + np.cumsum(np.random.default_rng(1).normal(0.3, 1, 20))
+plot = svg.charts.Plot(svg.charts.Line({"price": price}, x=days),
+                       svg.charts.Rule(x=dt.date(2026, 3, 2), label="launch"), y_label="USD")
+```
+
+Log axes work in every chart with axes (`log=True`, `log_x=`, `log_y=`) and in a plot.
+
+## Small multiples
+
+`svg.charts.share(*charts)` returns plots of the charts on one value range (rounded out to ticks), so
+panels side by side compare at a glance; lay them out with any [layout](layout.md). `x=False` or
+`y=False` keeps that axis per panel; category axes are left as they are, so give the panels the same
+labels:
+
+```python
+import numpy as np
+import svgwriter as svg
+
+rng = np.random.default_rng(3)
+panels = svg.charts.share(*(
+    svg.charts.Plot(svg.charts.Scatter(*rng.normal(center, spread, (2, 30))), svg.charts.Rule(y=5),
+                    width=180, height=150, x_label=name)
+    for name, center, spread in (("North", 5, 1), ("South", 8, 3), ("East", 3, 0.5))
+))
+doc = svg.Document(600, 180)
+doc.add(svg.Grid(*panels, columns=3, gap=10)).translate(10, 10)
+```
+
 ## Legends, titles and layouts
 
 A chart has a plain size, so it lines up in stacks and grids. `chart.legend()` returns a legend with the
@@ -148,6 +263,7 @@ the chart:
 | `chart.axis`, `chart.grid` | baselines and grid lines |
 | `chart.tick`, `chart.label`, `chart.value`, `chart.inside`, `chart.legend` | tick labels, axis titles, values, values inside slices (`on_primary`), legend names |
 | `chart.title`, `chart.subtitle` | `Title` lines |
+| `chart.rule`, `chart.band`, `chart.arrow`, `chart.note` | reference lines, shaded ranges, note arrows and text |
 | `chart.highlight`, `chart.dim`, `chart.line.highlight`, `chart.line.dim` | `highlight=` |
 
 The series colours follow the palette: `primary`, `secondary`, `accent`, `error`, `success`, `warning`,

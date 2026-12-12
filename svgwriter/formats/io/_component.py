@@ -86,7 +86,8 @@ _FALLBACK_RE: Final = re.compile(r"(url\([^)]*\))\s+\S+\s*\Z")
 """A paint reference followed by the solid colour a notebook output adds for viewers without the paint server."""
 _DIGITS: Final = 2
 """Decimals numbers are compared at, so writing at another precision still matches."""
-_DTYPES: Final = frozenset("biuf")
+_DTYPES: Final = frozenset("biufM")
+"""Array kinds saved as data: numbers, and datetimes (written as ISO text)."""
 _MARKUP_DEPTH: ContextVar[int] = ContextVar("component_markup_depth", default=0)
 
 
@@ -305,6 +306,8 @@ class _Encoder:
                 raise _Unsupported(f"{value.dtype} arrays aren't data")
             if value.dtype.kind == "f" and not np.isfinite(value).all():
                 raise _Unsupported("arrays with NaN or infinity aren't data")
+            if value.dtype.kind == "M":
+                return {"$array": np.datetime_as_string(value).tolist(), "dtype": str(value.dtype)}
             return {"$array": value.tolist(), "dtype": str(value.dtype)}
         if isinstance(value, tuple):
             return {"$tuple": [self.encode(item, depth + 1) for item in value]}
@@ -384,7 +387,7 @@ class _Decoder:
         if tag == "$array":
             dtype = np.dtype(str(value.get("dtype", "float64")))
             if dtype.kind not in _DTYPES:
-                raise _Damaged("an array has a type that isn't numeric")
+                raise _Damaged("an array has a type that isn't numbers or datetimes")
             array = np.array(body, dtype=dtype)
             if array.size > COMPONENT_LIMITS["array"]:
                 raise _Damaged("an array is too large")

@@ -15,6 +15,7 @@ __all__ = [
     "ARRAY_CHANNELS",
     "ARRAY_INTEGER_MAX",
     "BOOLEAN_WORDS",
+    "BAND_ALPHA",
     "BORDER_MIX",
     "CHART_EDGE_WIDTH",
     "CHART_LINE_WIDTH",
@@ -33,6 +34,7 @@ __all__ = [
     "CARD_RADIUS",
     "DOCUMENT_THEME_KEY",
     "ROLE_FILTER_KEY",
+    "RULE_DASH",
     "ELEVATION_ROLES",
     "EFFECT_KEY",
     "EFFECT_LIBRARY",
@@ -219,6 +221,10 @@ CHART_LINE_WIDTH: Final = 2.0
 CHART_EDGE_WIDTH: Final = 1.5
 """Width of the background-coloured edge between pie slices and around line markers."""
 SHADOW_ALPHA: Final = 0.2
+RULE_DASH: Final = "4 3"
+"""Dash pattern of chart reference lines (``chart.rule``)."""
+BAND_ALPHA: Final = 0.15
+"""Opacity of the shaded ranges of charts (``chart.band``)."""
 HEAVY_LINE_WIDTH: Final = 2.0
 CARD_RADIUS: Final = 8
 CARD_BORDER_MIX: Final = 0.4
