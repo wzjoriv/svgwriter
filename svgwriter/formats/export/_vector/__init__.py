@@ -122,18 +122,22 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
 
     print_intent(intent)
     target = output_profile(icc) if icc is not None else None
-    if table is not None:
+    from ._pdf_cmyk import kept_images
+
+    press = target is not None and target.space == "CMYK"
+    kept = kept_images(pages, ink_only=not press)
+    if table is not None or (kept and not press):
         from ._pdf_device import device_pdf
 
-        data = device_pdf(data, table, spot_only=target is not None and target.space == "CMYK")
+        data = device_pdf(data, table, spot_only=press, kept=kept)
     if target is None:
         return data
     from ._pdf_intent import with_output_intent
 
-    if target.space == "CMYK":
-        from ._pdf_cmyk import kept_images, to_cmyk
+    if press:
+        from ._pdf_cmyk import to_cmyk
 
-        data = to_cmyk(data, target, intent=intent, kept=kept_images(pages), device=table)
+        data = to_cmyk(data, target, intent=intent, kept=kept, device=table)
     return with_output_intent(data, target)
 
 

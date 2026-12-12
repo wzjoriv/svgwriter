@@ -184,7 +184,7 @@ class _PathReader:
         """A ``node`` or ``coordinate`` read after its keyword: placed ``at`` a point, along the last segment
         for ``pos``/``midway``, or at the current point; its text, border and name become extra shapes and places."""
         from ....model.elements.text import Text
-        from ._reading import _hex
+        from ._reading import _svg_paint
 
         pairs, name, at, content, i = _read_node(tokens, i, coordinate)
         styles = self.context.styles
@@ -203,7 +203,7 @@ class _PathReader:
             style = _style("path", options, self.context.colors)
             x, y = x + _length(keys, "xshift", 0.0), y - _length(keys, "yshift", 0.0)
             text = Text(label, x=x, y=y, text_anchor=base_anchor,
-                        fill=_hex(style.text_color or style.color), **_font(keys))
+                        fill=_svg_paint(style.text_color or style.color), **_font(keys))
             rotate = keys.get("rotate")
             if rotate:
                 text.rotate(-float(rotate), about=(x, y))
@@ -233,7 +233,7 @@ class _PathReader:
             self.extras.append(style.shape(outline.take()))
         if label:
             self.extras.append(Text(label, x=x, y=y + NODE_FONT_SIZE * NODE_BASELINE, font_size=NODE_FONT_SIZE,
-                                    text_anchor="middle", fill=_hex(style.text_color or style.color)))
+                                    text_anchor="middle", fill=_svg_paint(style.text_color or style.color)))
         return i
 
     def ellipse(self, tokens: list[tuple[str, str]], i: int) -> int:

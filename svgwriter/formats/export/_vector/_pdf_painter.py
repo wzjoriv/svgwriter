@@ -23,10 +23,11 @@ from ._constants import (
 from ._pdf_content import CONTENT_HANDLERS, draw_image
 from ._pdf_objects import Name, Stream, _decode, _numbers, _operations, _resolve
 from ._pdf_paint import fill_with_pattern, paint_shading
-from ._reading import Outline, Shape, cmyk_to_rgb
+from ._pdf_spaces import Space, color_space, device_color
+from ._reading import Outline, Shape
 
 if TYPE_CHECKING:
-    from ._reading import RGB, Op
+    from ._reading import Op, Paint
 
 __all__: list[str] = []
 
@@ -36,8 +37,10 @@ class _State:
     """The PDF graphics state the reader tracks."""
 
     ctm: Matrix
-    fill: RGB = BLACK
-    stroke: RGB = BLACK
+    fill: Paint = BLACK
+    stroke: Paint = BLACK
+    fill_space: Space | None = None
+    stroke_space: Space | None = None
     fill_alpha: float = 1.0
     stroke_alpha: float = 1.0
     group_alpha: float = 1.0
@@ -153,24 +156,23 @@ def _ext_gstate(painter: _Painter, operands: list[Any], resources: dict[str, Any
         _set_dash(state, _resolve(painter.objects, entry["D"]))
 
 
-def _color(operands: list[Any]) -> RGB:
-    """An RGB colour from 1 (gray), 3 (RGB) or 4 (CMYK) numeric operands, as in DeviceGray/RGB/CMYK."""
+def _color(operands: list[Any], space: Space | None = None) -> Paint:
+    """The colour numeric *operands* give in *space*, or by their count as DeviceGray/RGB/CMYK."""
     values = [float(v) for v in operands if isinstance(v, (int, float)) and not isinstance(v, bool)]
-    if len(values) == 1:
-        return (values[0], values[0], values[0])
-    if len(values) == 3:
-        return (values[0], values[1], values[2])
-    if len(values) == 4:
-        return cmyk_to_rgb(*values)
-    raise ValueError("unsupported colour operands")
+    if space is not None and len(values) >= space.size:
+        return space.read(values[len(values) - space.size:])
+    return device_color(values)
 
 
 def _set_color(attribute: str, count: int | None) -> Callable[[_Painter, list[Any], dict[str, Any]], None]:
-    """A handler setting the fill or stroke colour from *count* operands (any count when None)."""
+    """A handler setting the fill or stroke colour from *count* device operands, or in the current space when None."""
     def handler(painter: _Painter, operands: list[Any], _: dict[str, Any]) -> None:
-        setattr(painter.state, attribute, _color(operands[-count:] if count else operands))
+        state = painter.state
+        if count:
+            setattr(state, f"{attribute}_space", None)
+        setattr(state, attribute, _color(operands[-count:] if count else operands, getattr(state, f"{attribute}_space")))
         if attribute == "fill" and count:
-            painter.state.fill_pattern = None
+            state.fill_pattern = None
     return handler
 
 
@@ -180,13 +182,17 @@ def _fill_paint(painter: _Painter, operands: list[Any], resources: dict[str, Any
         painter.state.fill_pattern = painter.resource(resources, "Pattern", operands[-1])
         return
     painter.state.fill_pattern = None
-    painter.state.fill = _color(operands)
+    painter.state.fill = _color(operands, painter.state.fill_space)
 
 
-def _fill_space(state: _State) -> None:
-    """``cs``: a new fill colour space starts at black with no pattern."""
-    state.fill = BLACK
-    state.fill_pattern = None
+def _select_space(painter: _Painter, attribute: str, operands: list[Any], resources: dict[str, Any]) -> None:
+    """``cs``/``CS``: a new colour space, its colour starting at the space's initial value, with no pattern."""
+    state = painter.state
+    space = color_space(painter.objects, resources, operands[-1]) if operands else None
+    setattr(state, f"{attribute}_space", space)
+    setattr(state, attribute, space.read(list(space.initial)) if space is not None else BLACK)
+    if attribute == "fill":
+        state.fill_pattern = None
 
 
 def _paint(op: str) -> Callable[[_Painter, list[Any], dict[str, Any]], None]:
@@ -238,8 +244,8 @@ _HANDLERS: Final[dict[str, Callable[[_Painter, list[Any], dict[str, Any]], objec
     "sc": _set_color("fill", None), "scn": lambda p, o, r: _fill_paint(p, o, r),
     "sh": lambda p, o, r: paint_shading(p, o, r),
     "SC": _set_color("stroke", None), "SCN": _set_color("stroke", None),
-    "cs": lambda p, o, _: _fill_space(p.state),
-    "CS": lambda p, o, _: setattr(p.state, "stroke", BLACK),
+    "cs": lambda p, o, r: _select_space(p, "fill", o, r),
+    "CS": lambda p, o, r: _select_space(p, "stroke", o, r),
     "Do": lambda p, o, r: p.form(p.resource(r, "XObject", o[-1]), r),
     **CONTENT_HANDLERS,
 }

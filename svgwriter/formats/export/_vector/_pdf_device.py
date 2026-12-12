@@ -209,11 +209,13 @@ def _screen_shading(objects: dict[int, Any], value: dict[str, Any], table: Devic
     return {**value, "Shading": converted} if "Shading" in value else converted
 
 
-def device_pdf(data: bytes, table: DeviceTable, *, spot_only: bool = False) -> bytes:
-    """Rewrite a skia PDF so the stand-ins of *table* become device colours.
+def device_pdf(data: bytes, table: DeviceTable | None, *, spot_only: bool = False,
+               kept: dict[bytes, Any] | None = None) -> bytes:
+    """Rewrite a skia PDF so the stand-ins of *table* become device colours, and CMYK images their ink.
 
-    Spot inks are written in a ``Separation`` or ``DeviceN`` space; with *spot_only* the other stand-ins are left
-    for press separation.
+    Spot inks are written in a ``Separation`` or ``DeviceN`` space; with *spot_only* the other stand-ins and the
+    images are left for press separation. Otherwise an image whose *kept* entry (see
+    :func:`~._pdf_cmyk.kept_images`) is CMYK pixels holds that ink: ``DeviceCMYK``, or ``ICCBased`` in its profile.
 
     Examples
     --------
@@ -224,6 +226,7 @@ def device_pdf(data: bytes, table: DeviceTable, *, spot_only: bool = False) -> b
     ...     (pdf := svg.export.export(doc, "pdf"))[pdf.index(b"stream") + 7:])
     True
     """
+    from ._pdf_cmyk import ink_stream, kept_original
     from ._pdf_rewrite import (
         color_edits,
         mask_objects,
@@ -257,8 +260,8 @@ def device_pdf(data: bytes, table: DeviceTable, *, spot_only: bool = False) -> b
             content = _decode(value)
             names: dict[str, Any] = {}
             parts, last, changed = [], 0, False
-            for edit in color_edits(content):
-                color = table.lookup(edit.rgb) if edit.rgb is not None else None
+            for edit in color_edits(content) if table is not None else []:
+                color = table.lookup(edit.rgb) if table is not None and edit.rgb is not None else None
                 if color is None or spot_only and not spot_inks(color):
                     continue
                 parts += [content[last:edit.start], _screen_color(color, edit.suffix[:1].isupper(), spaces, names)]
@@ -271,7 +274,14 @@ def device_pdf(data: bytes, table: DeviceTable, *, spot_only: bool = False) -> b
                 elif names:
                     resources.setdefault(owners[number], {}).update(names)
                 replaced[number] = stream_object(stream_info, b"".join(parts), compress=True)
-        if info.get("ShadingType") is not None or isinstance(info.get("Shading"), dict):
+        if (kept and not spot_only and isinstance(value, Stream) and info.get("Subtype") == "Image"
+                and info.get("ColorSpace") == Name("DeviceRGB")):
+            original = kept_original(value, kept)
+            if original is not None and not isinstance(original, bytes):
+                space = original.color.space
+                target = Name("DeviceCMYK") if space.profile is None else [Name("ICCBased"), spaces.icc(original.color)[1]]
+                replaced[number] = ink_stream(info, original, target)
+        if table is not None and (info.get("ShadingType") is not None or isinstance(info.get("Shading"), dict)):
             if isinstance(value, dict) and (shading := _screen_shading(objects, value, table, spaces, spot_only)) is not None:
                 replaced[number] = serialize(shading)
     for page_number, names in resources.items():

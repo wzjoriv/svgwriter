@@ -39,7 +39,7 @@ if TYPE_CHECKING:
     from ...._internal._color._sentinels import DeviceTable
     from ....document import Document
 
-__all__ = ["kept_images", "to_cmyk"]
+__all__ = ["ink_stream", "kept_images", "kept_original", "to_cmyk"]
 
 _RGB, _CMYK = Name("DeviceRGB"), Name("DeviceCMYK")
 
@@ -88,13 +88,15 @@ class _Separation:
         return [round(v, CMYK_PRECISION) for v in self.colors[rgb]]
 
 
-def kept_images(documents: Iterable[Document]) -> dict[bytes, bytes]:
+def kept_images(documents: Iterable[Document], *, ink_only: bool = False) -> dict[bytes, Any]:
     """The original JPEG files of unedited images, keyed by the pixels skia will embed for them.
 
     Parameters
     ----------
     documents : iterable of Document
         The pages being exported.
+    ink_only : bool, optional
+        Keep only CMYK ink images, not original JPEG files. Defaults to False.
 
     Returns
     -------
@@ -123,7 +125,7 @@ def kept_images(documents: Iterable[Document]) -> dict[bytes, bytes]:
                 continue
             space = pixels.color.space
             ink = space.device and space.size == 4 and (space.profile is None or space.channels[-1] in ("k", "black"))
-            original = pixels if ink else pixels._unedited_source()
+            original = pixels if ink else None if ink_only else pixels._unedited_source()
             if original is not None:
                 rgb = pixels.rgba()[..., :3]
                 kept[_digest(np.clip(np.rint(rgb * 255.0), 0, 255).astype(np.uint8))] = original
@@ -285,17 +287,38 @@ def _cmyk_function(objects: dict[int, Any], function: Any, separation: _Separati
             "Encode": [0, 1] * GRADIENT_SEGMENTS}
 
 
-def _cmyk_image(stream: Stream, separation: _Separation, kept: dict[bytes, Any]) -> bytes | None:
-    """An 8-bit RGB image as CMYK: its own ink, its original JPEG, or separated from sRGB."""
-    from ...._internal._color._icc_output import to_profile
-
+def _embedded_rgb(stream: Stream) -> np.ndarray | None:
+    """The pixels of an 8-bit RGB image stream as an ``(H, W, 3)`` array, or None for other images."""
     info = stream.info
     width, height = info.get("Width"), info.get("Height")
     pixels = _decode(stream)
     if info.get("BitsPerComponent") != 8 or not isinstance(width, int) or not isinstance(height, int) \
             or len(pixels) != width * height * 3 or "DecodeParms" in info:
         return None
-    rgb = np.frombuffer(pixels, np.uint8).reshape(height, width, 3)
+    return np.frombuffer(pixels, np.uint8).reshape(height, width, 3)
+
+
+def kept_original(stream: Stream, kept: dict[bytes, Any]) -> Any:
+    """What :func:`kept_images` holds for the pixels of an RGB image stream, or None."""
+    rgb = _embedded_rgb(stream)
+    return kept.get(_digest(rgb)) if rgb is not None else None
+
+
+def ink_stream(info: dict[str, Any], pixels: Any, space: Any) -> bytes:
+    """An image stream holding CMYK *pixels* as 8-bit ink in colour *space*."""
+    values = np.clip(np.rint(pixels.to_array() * 255.0), 0, 255).astype(np.uint8)
+    plain = {key: value for key, value in info.items() if key not in ("Filter", "Length", "DecodeParms")}
+    return stream_object({**plain, "ColorSpace": space}, np.ascontiguousarray(values).tobytes(), compress=True)
+
+
+def _cmyk_image(stream: Stream, separation: _Separation, kept: dict[bytes, Any]) -> bytes | None:
+    """An 8-bit RGB image as CMYK: its own ink, its original JPEG, or separated from sRGB."""
+    from ...._internal._color._icc_output import to_profile
+
+    info = stream.info
+    rgb = _embedded_rgb(stream)
+    if rgb is None:
+        return None
     original = kept.get(_digest(rgb))
     if original is not None and not isinstance(original, bytes):
         return _ink_image(info, original, separation)
@@ -311,12 +334,9 @@ def _ink_image(info: dict[str, Any], pixels: Any, separation: _Separation) -> by
     from ...._internal._color._transforms import profile_bytes, profile_key
 
     space = pixels.color.space
-    values = np.clip(np.rint(pixels.to_array() * 255.0), 0, 255).astype(np.uint8)
     profile = space.profile
     own = profile is None or space.key == profile_key(separation.target.profile)
-    target = _CMYK if profile is None or own else separation.profile(profile_bytes(profile), 4)
-    plain = {key: value for key, value in info.items() if key not in ("Filter", "Length", "DecodeParms")}
-    return stream_object({**plain, "ColorSpace": target}, np.ascontiguousarray(values).tobytes(), compress=True)
+    return ink_stream(info, pixels, _CMYK if own else separation.profile(profile_bytes(profile), 4))
 
 
 def _kept_jpeg(info: dict[str, Any], jpeg: bytes, separation: _Separation) -> bytes | None:

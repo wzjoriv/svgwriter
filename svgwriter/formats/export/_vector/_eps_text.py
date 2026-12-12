@@ -11,7 +11,7 @@ from ....model.transform.matrix import Matrix
 from ._constants import DEFAULT_FONT, DEFAULT_TEXT_SIZE, STYLE_RE
 from ._eps_syntax import _Font, _Underflow
 from ._pdf_content import _clip
-from ._reading import _hex, _xy
+from ._reading import _svg_paint, _xy
 
 if TYPE_CHECKING:
     from ._eps_machine import _Machine
@@ -74,7 +74,7 @@ def _run(machine: _Machine, text: str) -> tuple[float, float]:
     family = STYLE_RE.sub("", font.name) or DEFAULT_FONT
     bold, italic = "bold" in style, "italic" in style or "oblique" in style
     if text.strip():
-        run = Text(text, x=0, y=0, font_size=size, font_family=family, fill=_hex(machine.state.color),
+        run = Text(text, x=0, y=0, font_size=size, font_family=family, fill=_svg_paint(machine.state.color),
                    font_weight="bold" if bold else None, font_style="italic" if italic else None,
                    xml_space="preserve")
         run.matrix = machine.state.ctm @ Matrix.translate(*current) @ unit @ Matrix.scale(1, -1)
