@@ -8,6 +8,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from ._constants import (
+    BAND_ALPHA,
     BORDER_MIX,
     CARD_BORDER_MIX,
     CARD_RADIUS,
@@ -19,6 +20,7 @@ from ._constants import (
     HEADING_TOP_STEPS,
     LINE_WIDTH,
     MUTED_MIX,
+    RULE_DASH,
     SERIES_TINT,
     SHADOW_ALPHA,
     THIN_LINE_WIDTH,
@@ -132,5 +134,9 @@ STANDARD_ROLES: dict[str, dict[str, object] | Callable[[Theme], object]] = {
                              "stroke-linejoin": "round", "stroke-linecap": "round"},
     "chart.line.dim": {**_stroke("{palette.border}", CHART_LINE_WIDTH),
                        "stroke-linejoin": "round", "stroke-linecap": "round"},
+    "chart.rule": {**_stroke("{palette.muted}", THIN_LINE_WIDTH), "stroke-dasharray": RULE_DASH},
+    "chart.band": _fill(f"=alpha({{palette.muted}}, {BAND_ALPHA})"),
+    "chart.note": _text("{palette.foreground}", "caption"),
+    "chart.arrow": {**_stroke("{palette.muted}", THIN_LINE_WIDTH), "stroke-linecap": "round"},
     "chart.edge": {"stroke": "{palette.background}", "stroke-width": CHART_EDGE_WIDTH},
 }

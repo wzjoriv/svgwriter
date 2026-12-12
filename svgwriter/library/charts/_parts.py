@@ -12,7 +12,16 @@ from ...model.elements import Group
 from ...model.elements.core import Element
 from ...model.elements.shapes import Circle, Line, Rect
 from ...model.pathdata import BBox
-from ._constants import AXIS_GAP, LABEL_GAP, LEGEND_GAP, LEGEND_SWATCH, TICK_ROTATION, TICKS, TITLE_GAP
+from ._constants import (
+    AXIS_GAP,
+    LABEL_GAP,
+    LEGEND_GAP,
+    LEGEND_LINE,
+    LEGEND_SWATCH,
+    TICK_ROTATION,
+    TICKS,
+    TITLE_GAP,
+)
 from ._scale import BandScale, Scale, ScaleName, make_scale
 from ._style import box, font_size, highlighted, role, series_role, text, text_width
 
@@ -198,7 +207,7 @@ class Axis(Group):
 def _swatch(shape: str, index: int, x: float, y: float, highlight: set[int]) -> Element:
     half = LEGEND_SWATCH / 2
     if shape == "line":
-        return role(Line(x, y, x + LEGEND_SWATCH * 1.4, y), series_role(index, "line", highlight))
+        return role(Line(x, y, x + LEGEND_SWATCH * LEGEND_LINE, y), series_role(index, "line", highlight))
     if shape == "dot":
         return role(Circle(x + half, y, half), series_role(index, "series", highlight))
     if shape != "square":
@@ -214,13 +223,15 @@ class Legend(Group):
     ----------
     names : list of str
         The series names, in series order (``chart.legend()`` fills them in).
-    swatch : {"square", "line", "dot"}, optional
-        Swatch shape. Defaults to "square".
+    swatch : {"square", "line", "dot"} or list of them, optional
+        Swatch shape, or one per entry. Defaults to "square".
     direction : {"vertical", "horizontal"}, optional
         Entries in a column or a row. Defaults to "vertical".
     highlight : int, str or list, optional
         Series to show in the accent colour, the rest greyed, as the chart's own ``highlight``.
         Defaults to None.
+    series : list of int, optional
+        Colour slot of each entry (0 is ``chart.series.1``). Defaults to None (entry order).
 
     Examples
     --------
@@ -231,24 +242,39 @@ class Legend(Group):
     """
 
     names: Any
-    swatch: str = "square"
+    swatch: Any = "square"
     direction: str = "vertical"
     highlight: Any = None
+    series: Any = None
+
+    def _shapes(self, count: int) -> list[str]:
+        shapes = [self.swatch] * count if isinstance(self.swatch, str) else [str(shape) for shape in self.swatch]
+        if len(shapes) != count:
+            raise ValueError(f"Legend has {count} names but {len(shapes)} swatches")
+        return shapes
+
+    def _slots(self, count: int) -> list[int]:
+        slots = list(range(count)) if self.series is None else [int(slot) for slot in self.series]
+        if len(slots) != count:
+            raise ValueError(f"Legend has {count} names but {len(slots)} series slots")
+        return slots
+
+    def _room(self, shape: str) -> float:
+        return LEGEND_SWATCH * (LEGEND_LINE if shape == "line" else 1.0) + 6
 
     def _entries(self) -> list[tuple[str, float, float]]:
         names = [str(name) for name in self.names]
         if not names:
             raise ValueError("Legend has no names to show: pass the series names, or use chart.legend()")
         step = font_size("chart.legend") * 1.7
-        room = LEGEND_SWATCH * (1.4 if self.swatch == "line" else 1.0) + 6
         if self.direction == "vertical":
             return [(name, 0.0, index * step) for index, name in enumerate(names)]
         if self.direction != "horizontal":
             raise ValueError(f"unknown legend direction {self.direction!r}: use 'vertical' or 'horizontal'")
         entries, x = [], 0.0
-        for name in names:
+        for name, shape in zip(names, self._shapes(len(names)), strict=True):
             entries.append((name, x, 0.0))
-            x += room + text_width(name, "chart.legend") + LEGEND_GAP
+            x += self._room(shape) + text_width(name, "chart.legend") + LEGEND_GAP
         return entries
 
     def draw(self) -> list[Element]:
@@ -266,19 +292,20 @@ class Legend(Group):
         4
         """
         names = [str(name) for name in self.names]
-        picked = highlighted(self.highlight, names, "Legend")
-        room = LEGEND_SWATCH * (1.4 if self.swatch == "line" else 1.0) + 6
+        picked = {self._slots(len(names))[i] for i in highlighted(self.highlight, names, "Legend")}
         marks: list[Element] = []
-        for index, (name, x, y) in enumerate(self._entries()):
+        entries = zip(self._entries(), self._shapes(len(names)), self._slots(len(names)), strict=True)
+        for (name, x, y), shape, slot in entries:
             middle = y + LEGEND_SWATCH / 2
-            marks.append(_swatch(self.swatch, index, x, middle, picked))
-            marks.append(text(name, x + room, middle, "chart.legend", middle=True))
+            marks.append(_swatch(shape, slot, x, middle, picked))
+            marks.append(text(name, x + self._room(shape), middle, "chart.legend", middle=True))
         return marks
 
     def _layout_box(self) -> BBox:
         entries = self._entries()
-        room = LEGEND_SWATCH * (1.4 if self.swatch == "line" else 1.0) + 6
-        width = max(x + room + text_width(name, "chart.legend") for name, x, _ in entries)
+        shapes = self._shapes(len(entries))
+        width = max(x + self._room(shape) + text_width(name, "chart.legend")
+                    for (name, x, _), shape in zip(entries, shapes, strict=True))
         height = entries[-1][2] + max(LEGEND_SWATCH, font_size("chart.legend") * 1.2)
         return box(self, width, height)
 

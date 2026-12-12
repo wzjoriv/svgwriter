@@ -18,8 +18,15 @@ __all__ = [
     "GROUP_GAP",
     "LABEL_GAP",
     "LEGEND_GAP",
+    "LEGEND_LINE",
     "LEGEND_SWATCH",
     "LINE_MARKER",
+    "MIN_PLOT",
+    "NOTE_ARROW",
+    "NOTE_CLEAR",
+    "NOTE_HEAD",
+    "NOTE_HEAD_ANGLE",
+    "NOTE_OFFSET",
     "NICE_STEPS",
     "PIE_LABEL_GAP",
     "SCATTER_OPACITY",
@@ -31,6 +38,7 @@ __all__ = [
     "TICKS",
     "TICK_ROTATION",
     "TITLE_GAP",
+    "VALUE_ROOM",
 ]
 
 CHART_WIDTH: Final = 360.0
@@ -69,3 +77,19 @@ LEGEND_SWATCH: Final = 10.0
 LEGEND_GAP: Final = 16.0
 """Space between legend entries side by side."""
 TITLE_GAP: Final = 4.0
+MIN_PLOT: Final = 10.0
+"""Smallest plot area side, kept when labels leave no room."""
+NOTE_OFFSET: Final = (0.0, -28.0)
+"""Default offset of a note's text from its data point."""
+NOTE_HEAD: Final = 5.0
+"""Length of the arrowhead strokes of a note."""
+NOTE_ARROW: Final = 4.0
+"""Gap left between a note's arrow and its text and point."""
+VALUE_ROOM: Final = 1.6
+"""Space kept above the plot for value labels, in value font sizes."""
+LEGEND_LINE: Final = 1.4
+"""Length of a line swatch, in swatch sizes."""
+NOTE_HEAD_ANGLE: Final = 26.0
+"""Angle in degrees between a note's arrow and each stroke of its head."""
+NOTE_CLEAR: Final = 0.8
+"""Space kept clear around a note's text before its arrow starts, in note font sizes."""

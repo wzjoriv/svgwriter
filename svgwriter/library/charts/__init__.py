@@ -20,11 +20,15 @@ Examples
 from __future__ import annotations
 
 from ..._internal._component import COMPONENTS, describe_component
-from ._charts import Area, Bar, Donut, Histogram, Line, Pie, Scatter
+from ._charts import Area, Bar, Histogram, Line, Scatter
+from ._layered import Plot
+from ._notes import Annotation, Band, Note, Rule
 from ._parts import Axis, Legend, Title
-from ._plot import Chart
+from ._pie import Donut, Pie
+from ._plot import Chart, Layer
 
-__all__ = ["Area", "Axis", "Bar", "Chart", "Donut", "Histogram", "Legend", "Line", "Pie", "Scatter", "Title"]
+__all__ = ["Annotation", "Area", "Axis", "Band", "Bar", "Chart", "Donut", "Histogram", "Layer", "Legend", "Line",
+           "Note", "Pie", "Plot", "Rule", "Scatter", "Title"]
 
 _MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
 for _cls, _preview in (
@@ -40,6 +44,15 @@ for _cls, _preview in (
                      "height": 140}),
         (Pie, {"data": {"Rent": 12, "Food": 5, "Travel": 3}, "width": 220, "height": 140}),
         (Donut, {"data": {"Done": 7, "Open": 3}, "width": 220, "height": 140, "caption": "70%"}),
+        (Plot, lambda: Plot(Bar({"orders": [4, 7, 5, 8, 6, 9]}, labels=_MONTHS),
+                            Line({"target": [5, 6, 6, 7, 7, 8]}, labels=_MONTHS, markers=True), width=220,
+                            height=140)),
+        (Rule, lambda: Plot(Line([3, 5, 4, 7, 6, 8], labels=_MONTHS), Rule(y=5, label="target"), width=220,
+                            height=140)),
+        (Band, lambda: Plot(Line([3, 5, 4, 7, 6, 8], labels=_MONTHS), Band(y=(4, 6), label="normal"), width=220,
+                            height=140)),
+        (Note, lambda: Plot(Line([3, 5, 4, 9, 6, 8], labels=_MONTHS), Note("peak", x="Apr", y=9), width=220,
+                            height=140)),
         (Axis, {"domain": (0, 100), "size": 200}),
         (Legend, {"names": ["North", "South", "East"]}),
         (Title, {"title": "Revenue", "subtitle": "2026, by quarter"})):
