@@ -21,6 +21,22 @@ _ENTRANCES = frozenset({"fade_in", "appear"})
 _START_HIDDEN = (("visibility", "hidden"), ("opacity", "0"))
 
 
+def _split_windows(root: Element) -> None:
+    """Replace each ``<set>`` of ``visibility`` with several ``begin``/``end`` times by one set per switch."""
+    from ....model.elements.animation import Set
+
+    for animation in [e for e in root.iter() if e.tag == "set" and e.get("attributeName") == "visibility"]:
+        begins, ends = (str(animation.get(name) or "").split(";") for name in ("begin", "end"))
+        if len(begins) < 2 and not animation.get("end") or animation.parent is None:
+            continue
+        other = str(animation.get("to"))
+        back = "hidden" if other == "visible" else "visible"
+        parent = animation.parent
+        for time, value in [*((b, other) for b in begins if b), *((e, back) for e in ends if e)]:
+            parent.append(Set("visibility", value, begin=time.strip()))
+        parent.remove(animation)
+
+
 @dataclass
 class SlideAnimations:
     """One drawing's effects, keyed to the elements of an animation-free copy that is drawn instead.
@@ -124,6 +140,7 @@ def slide_animations(document: Document) -> SlideAnimations:
     copy = Document(root=document.root.clone(), theme=document.theme)
     result = SlideAnimations(copy)
     root = copy.root
+    _split_windows(root)
     with copy._prepared():
         view = view_matrix(copy, *page_size(copy))
     for animation in [e for e in root.iter() if isinstance(e, AnimationElement)]:

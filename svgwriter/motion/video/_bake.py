@@ -70,6 +70,19 @@ class _Baker:
                         key_times=";".join(number(self.times[k] / self.times[-1]) for k in keys),
                         dur=_seconds(self.times[-1]), fill="freeze")]
 
+    def windows(self, name: str, values: Sequence[str]) -> list[Element]:
+        """One ``<set>`` holding *name* at the other of two values over every stretch it has it (all that differs from 0 s)."""
+        other = next(value for value in values if value != values[0])
+        starts, ends = [], []
+        for index in range(len(values)):
+            if values[index] == other and (index == 0 or values[index - 1] != other):
+                starts.append(index)
+            if values[index] != other and index > 0 and values[index - 1] == other:
+                ends.append(index)
+        stop = ";".join(_seconds(self.times[index]) for index in ends) or None
+        return [Set(attribute_name=name, to=other, begin=";".join(_seconds(self.times[index]) for index in starts),
+                    end=stop)]
+
     def attribute(self, name: str, values: Sequence[str], conflict: bool) -> list[Element]:
         if name in BAKE_DISCRETE:
             return self.discrete(name, values, conflict)
@@ -197,7 +210,8 @@ class _Baker:
             if values[0] == BAKE_HIDDEN:
                 _unstyle(copy, BAKE_VISIBILITY, BAKE_HIDDEN)
                 copy.set(BAKE_VISIBILITY, BAKE_HIDDEN)
-            _prepend(copy, self.discrete(BAKE_VISIBILITY, values, conflict))
+            _prepend(copy, self.discrete(BAKE_VISIBILITY, values, conflict) if conflict or len(set(values)) != 2
+                     else self.windows(BAKE_VISIBILITY, values))
 
 
 def _prepend(target: Element, animations: list[Element]) -> None:
