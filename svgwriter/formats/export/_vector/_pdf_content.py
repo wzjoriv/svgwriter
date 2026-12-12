@@ -36,27 +36,40 @@ def _filters(info: dict[str, Any]) -> list[str]:
     return [str(v) for v in value] if isinstance(value, list) else [str(value)] if value else []
 
 
-def _samples(painter: _Painter, stream: Any) -> np.ndarray | None:
-    """An image XObject's pixels as straight RGBA floats, or None for unsupported encodings."""
+def _image_space(painter: _Painter, value: Any) -> tuple[int | None, dict[str, Any]]:
+    """The channel count of an image colour space, and the ``Image`` keywords keeping four-channel ink."""
+    from ._pdf_objects import Stream, _decode, _resolve
+
+    space = _resolve(painter.objects, value)
+    name = str(space[0] if isinstance(space, list) else space)
+    if name == "ICCBased" and len(space) > 1 and isinstance(profile := _resolve(painter.objects, space[1]), Stream):
+        channels = profile.info.get("N")
+        return (channels, {"profile": _decode(profile)}) if channels in (1, 3, 4) else (None, {})
+    channels = COMPONENTS.get(name)
+    return channels, {"space": "cmyk"} if channels == 4 else {}
+
+
+def _samples(painter: _Painter, stream: Any) -> tuple[np.ndarray, dict[str, Any]] | None:
+    """An image XObject's pixels as straight floats with alpha last, and the ``Image`` keywords of their space.
+
+    Gray becomes RGB; CMYK stays ink, in its ICC profile when it has one.
+    """
     from ....model.elements.structure import Pixels
-    from ._pdf_objects import _resolve
 
     info = stream.info
     filters = _filters(info)
     if "DCTDecode" in filters or "JPXDecode" in filters:
         try:
-            return Pixels.decode(stream.raw).rgba()
+            return Pixels.decode(stream.raw).rgba(), {}
         except ValueError:
             return None
     if any(f not in ("FlateDecode",) for f in filters) or int(info.get("BitsPerComponent", 8)) != 8:
         return None
     width, height = int(info.get("Width", 0)), int(info.get("Height", 0))
-    space = _resolve(painter.objects, info.get("ColorSpace"))
-    name = str(space[0] if isinstance(space, list) else space)
-    channels = COMPONENTS.get(name)
+    channels, keywords = _image_space(painter, info.get("ColorSpace"))
     if channels is None or not width or not height:
         return None
-    from ._pdf_objects import _decode
+    from ._pdf_objects import _decode, _resolve
 
     data = _decode(stream) if filters else stream.raw
     raw = np.frombuffer(data[:width * height * channels], np.uint8)
@@ -64,30 +77,26 @@ def _samples(painter: _Painter, stream: Any) -> np.ndarray | None:
         return None
     pixels = raw.reshape(height, width, channels).astype(np.float32) / CHANNEL_MAX
     if channels == 1:
-        rgb = np.repeat(pixels, 3, axis=2)
-    elif channels == 4:
-        c, m, y, k = (pixels[..., i] for i in range(4))
-        rgb = np.dstack([(1 - c) * (1 - k), (1 - m) * (1 - k), (1 - y) * (1 - k)])
-    else:
-        rgb = pixels
+        pixels, keywords = np.repeat(pixels, 3, axis=2), {}
     alpha = np.ones((height, width, 1), np.float32)
     mask = _resolve(painter.objects, info.get("SMask"))
     if mask is not None and hasattr(mask, "info"):
         soft = _samples(painter, mask)
-        if soft is not None and soft.shape[:2] == (height, width):
-            alpha = soft[..., :1]
-    return np.concatenate([rgb, alpha], axis=2)
+        if soft is not None and soft[0].shape[:2] == (height, width):
+            alpha = soft[0][..., :1]
+    return np.concatenate([pixels, alpha], axis=2), keywords
 
 
 def draw_image(painter: _Painter, stream: Any) -> None:
     """``Do`` on an image XObject: an ``<image>`` mapped through the CTM onto the unit square."""
     from ....model.elements.structure import Image
 
-    pixels = _samples(painter, stream)
-    if pixels is None:
+    found = _samples(painter, stream)
+    if found is None:
         return
+    pixels, keywords = found
     rows, columns = pixels.shape[:2]
-    image = Image(pixels, 0, 0, columns, rows, preserve_aspect_ratio="none")
+    image = Image(pixels, 0, 0, columns, rows, preserve_aspect_ratio="none", **keywords)
     image.matrix = painter.state.ctm @ Matrix(1 / columns, 0, 0, -1 / rows, 0, 1)
     if painter.state.clip:
         _clip(image, painter.state.clip)

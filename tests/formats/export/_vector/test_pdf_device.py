@@ -147,3 +147,54 @@ def test_cmyk_tiff_holds_exact_plates_for_ink_fills() -> None:
     assert space == "CMYK"
     assert pixels[5, 3].tolist() == [0, 0, 0, 102]
     assert pixels[5, 15, :3].any()
+
+
+def _ink_image(**profile: bytes) -> tuple[svg.Document, bytes]:
+    import numpy as np
+
+    values = np.zeros((2, 2, 4))
+    values[..., 3] = 1.0
+    values[0, 0] = [0.0, 0.6, 0.9, 0.0]
+    doc = svg.Document(2, 2)
+    doc.add(svg.Image(values, **({"profile": profile["profile"]} if profile else {"space": "cmyk"})))
+    return doc, np.clip(np.rint(values * 255), 0, 255).astype(np.uint8).tobytes()
+
+
+@pytest.mark.parametrize("icc", [None, "srgb"])
+def test_cmyk_image_keeps_its_ink_in_a_screen_pdf(icc: str | None) -> None:
+    doc, expected = _ink_image()
+    pdf = svg.export.export(doc, "pdf", **({"icc": icc} if icc else {}))
+    assert re.search(rb"/Subtype /Image[^>]*?/ColorSpace /DeviceCMYK|/ColorSpace /DeviceCMYK[^>]*?/Subtype /Image", pdf)
+    assert expected in _streams(pdf)
+
+
+def test_profiled_cmyk_image_is_iccbased_in_a_screen_pdf() -> None:
+    press = _press()
+    doc, expected = _ink_image(profile=press)
+    pdf = svg.export.export(doc, "pdf")
+    assert re.search(rb"/ColorSpace \[/ICCBased \d+ 0 R\]", pdf) and b"/DeviceCMYK" not in pdf
+    assert expected in _streams(pdf)
+
+
+def test_rgb_image_stays_rgb_in_a_screen_pdf() -> None:
+    import numpy as np
+
+    doc = svg.Document(2, 2)
+    doc.add(svg.Image(np.full((2, 2, 3), 0.5)))
+    assert b"/DeviceCMYK" not in svg.export.export(doc, "pdf")
+
+
+@pytest.mark.parametrize("profiled", [False, True])
+@pytest.mark.parametrize("icc", [None, "press"])
+def test_cmyk_image_reopens_as_its_ink(profiled: bool, icc: str | None) -> None:
+    import numpy as np
+
+    from svgwriter import formats
+
+    press = _press()
+    doc, expected = _ink_image(**({"profile": press} if profiled else {}))
+    pdf = svg.export.export(doc, "pdf", **({"icc": press} if icc else {}))
+    image = next(e for e in formats.reader("pdf").read(pdf).root.iter() if isinstance(e, svg.Image))
+    assert image.pixels.color.space.size == 4
+    ink = np.clip(np.rint(image.to_array() * 255), 0, 255).astype(np.uint8)
+    assert ink[..., :4].tobytes() == expected
