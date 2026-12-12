@@ -16,6 +16,7 @@ __all__ = [
     "TEXT_CONTROL",
     "OPACITY_NAMES",
     "REQUIRED_START",
+    "FRACTION_SPAN",
     "ZERO_SPAN",
     "ERROR_STYLE",
     "GIF_SUFFIX",
@@ -49,7 +50,9 @@ DEFAULT_COLOR: Final = "#000000"
 REQUIRED_START: Final = 50
 """Where a numeric parameter without a default starts, on a slider from 0 to twice that."""
 ZERO_SPAN: Final = 100
-"""The top of an inferred slider for a whole number that starts at 0."""
+"""The least reach of an inferred slider from 0, so linked edits of a value fit."""
+FRACTION_SPAN: Final = 1
+"""The least reach of an inferred slider for a float below 1 in size."""
 NUMBER_TYPES: Final = frozenset({"int", "float", "Real", "Number", "Length", "LengthLike"})
 """Annotation names that make a parameter without a default numeric, so it gets a starting value."""
 PAINT_NAMES: Final = frozenset({"fill", "stroke", "color", "stop-color", "flood-color", "lighting-color"})

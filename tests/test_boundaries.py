@@ -131,3 +131,14 @@ def test_public_namespaces_hide_implementation_imports(name: str) -> None:
     leaked = [entry for entry in dir(module) if not entry.startswith("_") and entry not in exported
               and (entry == "TYPE_CHECKING" or stray(getattr(module, entry)))]
     assert not leaked, f"dir({name}) shows implementation imports: {leaked}"
+
+
+def test_internal_never_imports_tools() -> None:
+    report = []
+    for importer, path in MODULES.items():
+        if not importer.startswith(SHARED):
+            continue
+        for line, target in _targets(importer, ast.parse(path.read_text(encoding="utf-8"))):
+            if target.startswith("svgwriter.tools"):
+                report.append(f"{path.relative_to(PACKAGE.parent).as_posix()}:{line} -> {target}")
+    assert not report, "svgwriter._internal imports svgwriter.tools:\n" + "\n".join(report)
