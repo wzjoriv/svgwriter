@@ -4,9 +4,23 @@
 private-use code points, kerning pairs, and files in OpenType (`.otf`), TrueType (`.ttf`) and web formats
 (`.woff`, `.woff2`). Compiling needs the `fonts` extra:
 
-```bash
-pip install 'pysvgwriter[fonts]'
+::::{tab-set}
+:sync-group: installer
+:::{tab-item} pip
+:sync: pip
+
+```console
+$ pip install "pysvgwriter[fonts]"
 ```
+:::
+:::{tab-item} uv
+:sync: uv
+
+```console
+$ uv add "pysvgwriter[fonts]"
+```
+:::
+::::
 
 ## Letters
 

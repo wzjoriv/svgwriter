@@ -11,6 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -340,9 +341,23 @@
         <article role="main" id="furo-main-content">
           <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-0">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>pysvgwriter
 </pre></div>
 </div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-1">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>pysvgwriter
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> adds svgwriter to a uv project; outside a project, use <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pysvgwriter</span></code>.</p>
 <p>The package installs as <code class="docutils literal notranslate"><span class="pre">pysvgwriter</span></code> and imports as <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
@@ -355,26 +370,78 @@ Nothing else is needed at runtime.</p>
 <ul>
 <li><p><strong>cli</strong> for arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> (preset, script or notebook, theme, page size) through
 <a class="reference external" href="https://questionary.readthedocs.io/">questionary</a>:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-2">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[cli]"</span>
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-3">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[cli]"</span>
+</pre></div>
+</div>
+</div>
 </div>
 <p>Without it, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> asks for the preset with a numbered menu.</p>
 </li>
 <li><p><strong>geo</strong> for <code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> through <a class="reference external" href="https://shapely.readthedocs.io/">shapely</a> (drawing geometries,
 GeoJSON and WKT need nothing extra):</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-4">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[geo]"</span>
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-5">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[geo]"</span>
+</pre></div>
+</div>
+</div>
 </div>
 </li>
 <li><p><strong>office</strong> for PowerPoint, Word and Excel files (read and write) through python-pptx, python-docx and
 openpyxl:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-6">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[office]"</span>
 </pre></div>
 </div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-7">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[office]"</span>
+</pre></div>
+</div>
+</div>
+</div>
 </li>
 <li><p><strong>widget</strong> for <a class="reference internal" href="../guides/widgets.html"><span class="doc">notebook panels</span></a> (<code class="docutils literal notranslate"><span class="pre">svg.explore</span></code>) through ipywidgets:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-8">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
 </pre></div>
+</div>
+</div>
+<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-9">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
+</pre></div>
+</div>
+</div>
 </div>
 <p>Controls, sweeps and the controls of <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> work without it.</p>
 </li>
@@ -388,6 +455,28 @@ as video raise <code class="docutils literal notranslate"><span class="pre">FFmp
 <li><p><strong>LaTeX</strong> with <strong>dvisvgm</strong> for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> with real TeX (otherwise Ziamath or matplotlib’s mathtext).</p></li>
 <li><p><strong>Graphviz</strong> (<code class="docutils literal notranslate"><span class="pre">dot</span></code>), the <strong>Mermaid CLI</strong> (<code class="docutils literal notranslate"><span class="pre">mmdc</span></code>), <strong>PlantUML</strong> and <strong>D2</strong> for diagram files.</p></li>
 </ul>
+<section id="the-command-line-on-its-own">
+<h2>The command line on its own<a class="headerlink" href="#the-command-line-on-its-own" title="Link to this heading">¶</a></h2>
+<p>To use the <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> command without adding svgwriter to a Python environment, install it as a
+standalone tool:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-10">
+pipx</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pipx<span class="w"> </span>install<span class="w"> </span>pysvgwriter
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-11">
+uvx</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>pysvgwriter
+<span class="gp">$ </span>uvx<span class="w"> </span>--from<span class="w"> </span>pysvgwriter<span class="w"> </span>svgwriter<span class="w"> </span>doctor<span class="w">   </span><span class="c1"># or run once without installing</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 <section id="check-a-machine">
 <h2>Check a machine<a class="headerlink" href="#check-a-machine" title="Link to this heading">¶</a></h2>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>doctor
@@ -403,8 +492,10 @@ plus the installed font families and what <code class="docutils literal notransl
 Devanagari, Arabic or CJK text looks like. Each generic family tries common faces in order (Arial,
 Helvetica, Liberation Sans, Arimo, DejaVu Sans, Noto Sans for <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>), and characters a font
 lacks fall back to any installed font that has them.</p>
-<section id="windows">
-<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading">¶</a></h3>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="os" data-sync-id="windows" for="sd-tab-item-12">
+Windows</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
 <p>Wheels need nothing else; Windows ships Arial, Times New Roman, Consolas, Segoe UI Emoji and fonts for
 most scripts. Optional programs through winget:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">&gt; winget install Gyan.FFmpeg</span>
@@ -413,9 +504,10 @@ most scripts. Optional programs through winget:</p>
 <span class="go">&gt; winget install OpenJS.NodeJS   # then: npm install -g @mermaid-js/mermaid-cli</span>
 </pre></div>
 </div>
-</section>
-<section id="macos">
-<h3>macOS<a class="headerlink" href="#macos" title="Link to this heading">¶</a></h3>
+</div>
+<input id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-13-content" class="sd-tab-label" data-sync-group="os" data-sync-id="macos" for="sd-tab-item-13">
+macOS</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
 <p>Wheels need nothing else; macOS ships Helvetica, Times, Menlo, Apple Color Emoji and fonts for most
 scripts. Optional programs through Homebrew:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>brew<span class="w"> </span>install<span class="w"> </span>ffmpeg<span class="w"> </span>graphviz<span class="w"> </span>node
@@ -423,38 +515,47 @@ scripts. Optional programs through Homebrew:</p>
 <span class="gp">$ </span>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@mermaid-js/mermaid-cli
 </pre></div>
 </div>
-</section>
-<section id="debian-and-ubuntu-apt">
-<h3>Debian and Ubuntu (apt)<a class="headerlink" href="#debian-and-ubuntu-apt" title="Link to this heading">¶</a></h3>
-<p>skia needs EGL, GL and fontconfig; slim images have no fonts at all, so add a baseline:</p>
+</div>
+<input id="sd-tab-item-14" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-14-content" class="sd-tab-label" data-sync-group="os" data-sync-id="linux" for="sd-tab-item-14">
+Linux</label><div class="sd-tab-content docutils" id="sd-tab-item-14-content">
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Debian and Ubuntu (apt)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">skia needs EGL, GL and fontconfig; slim images have no fonts at all, so add a baseline:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libegl1<span class="w"> </span>libgl1<span class="w"> </span>libfontconfig1<span class="w"> </span>fonts-dejavu-core<span class="w"> </span>fonts-noto-color-emoji
 <span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ffmpeg<span class="w"> </span>graphviz<span class="w"> </span>texlive-latex-extra<span class="w"> </span>dvisvgm
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">fonts-noto-core</span></code>, <code class="docutils literal notranslate"><span class="pre">fonts-noto-cjk</span></code> and <code class="docutils literal notranslate"><span class="pre">fonts-liberation2</span></code> add more scripts and metric-compatible
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">fonts-noto-core</span></code>, <code class="docutils literal notranslate"><span class="pre">fonts-noto-cjk</span></code> and <code class="docutils literal notranslate"><span class="pre">fonts-liberation2</span></code> add more scripts and metric-compatible
 Arial and Times faces.</p>
-</section>
-<section id="fedora-rhel-and-derivatives-dnf">
-<h3>Fedora, RHEL and derivatives (dnf)<a class="headerlink" href="#fedora-rhel-and-derivatives-dnf" title="Link to this heading">¶</a></h3>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Fedora, RHEL and derivatives (dnf)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>mesa-libEGL<span class="w"> </span>mesa-libGL<span class="w"> </span>fontconfig<span class="w"> </span>dejavu-sans-fonts<span class="w"> </span>dejavu-serif-fonts<span class="w"> </span>dejavu-sans-mono-fonts<span class="w"> </span>google-noto-color-emoji-fonts
 <span class="gp">$ </span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>ffmpeg-free<span class="w"> </span>graphviz<span class="w"> </span>texlive-scheme-basic<span class="w"> </span>texlive-standalone<span class="w"> </span>texlive-dvisvgm
 </pre></div>
 </div>
-</section>
-<section id="arch-linux-pacman">
-<h3>Arch Linux (pacman)<a class="headerlink" href="#arch-linux-pacman" title="Link to this heading">¶</a></h3>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Arch Linux (pacman)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>pacman<span class="w"> </span>-S<span class="w"> </span>libglvnd<span class="w"> </span>fontconfig<span class="w"> </span>ttf-dejavu<span class="w"> </span>noto-fonts-emoji
 <span class="gp">$ </span>sudo<span class="w"> </span>pacman<span class="w"> </span>-S<span class="w"> </span>ffmpeg<span class="w"> </span>graphviz<span class="w"> </span>texlive-basic<span class="w"> </span>texlive-latexextra<span class="w"> </span>texlive-binextra
 </pre></div>
 </div>
-</section>
-<section id="opensuse-zypper">
-<h3>openSUSE (zypper)<a class="headerlink" href="#opensuse-zypper" title="Link to this heading">¶</a></h3>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">openSUSE (zypper)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>zypper<span class="w"> </span>install<span class="w"> </span>Mesa-libEGL1<span class="w"> </span>Mesa-libGL1<span class="w"> </span>fontconfig<span class="w"> </span>dejavu-fonts<span class="w"> </span>noto-coloremoji-fonts
 <span class="gp">$ </span>sudo<span class="w"> </span>zypper<span class="w"> </span>install<span class="w"> </span>ffmpeg-7<span class="w"> </span>graphviz<span class="w"> </span>texlive-latex<span class="w"> </span>texlive-standalone<span class="w"> </span>texlive-dvisvgm
 </pre></div>
 </div>
-</section>
+</div>
+</details></div>
+</div>
 <section id="alpine-and-other-musl-distributions">
 <h3>Alpine and other musl distributions<a class="headerlink" href="#alpine-and-other-musl-distributions" title="Link to this heading">¶</a></h3>
 <p>Unsupported: skia-python ships no musllinux wheels, so svgwriter cannot be installed there until it
@@ -525,14 +626,9 @@ never available there.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Installation</a><ul>
+<li><a class="reference internal" href="#the-command-line-on-its-own">The command line on its own</a></li>
 <li><a class="reference internal" href="#check-a-machine">Check a machine</a></li>
 <li><a class="reference internal" href="#per-operating-system">Per operating system</a><ul>
-<li><a class="reference internal" href="#windows">Windows</a></li>
-<li><a class="reference internal" href="#macos">macOS</a></li>
-<li><a class="reference internal" href="#debian-and-ubuntu-apt">Debian and Ubuntu (apt)</a></li>
-<li><a class="reference internal" href="#fedora-rhel-and-derivatives-dnf">Fedora, RHEL and derivatives (dnf)</a></li>
-<li><a class="reference internal" href="#arch-linux-pacman">Arch Linux (pacman)</a></li>
-<li><a class="reference internal" href="#opensuse-zypper">openSUSE (zypper)</a></li>
 <li><a class="reference internal" href="#alpine-and-other-musl-distributions">Alpine and other musl distributions</a></li>
 <li><a class="reference internal" href="#pyodide">Pyodide</a></li>
 </ul>
@@ -554,6 +650,7 @@ never available there.</p>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

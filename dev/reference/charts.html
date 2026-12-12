@@ -11,6 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -394,10 +395,10 @@ compose with the layouts:</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Annotation.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/charts/_notes.html#Annotation.draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.Annotation.draw" title="Link to this definition">¶</a></dt>
-<dd><p>Nothing: an annotation is drawn by the plot holding it.</p>
+<dd><p>Its marks in the plot holding it; nothing on its own.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>list of Element</em> – An empty list.</p>
+<dd class="field-odd"><p><em>list of Element</em> – The marks, or an empty list outside a plot.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -1078,7 +1079,7 @@ of columns, its index as the <code class="docutils literal notranslate"><span cl
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Chart.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/charts/_plot.html#Chart.draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.Chart.draw" title="Link to this definition">¶</a></dt>
-<dd><p>The axes, then the marks, on a plot area fitted to the chart’s size.</p>
+<dd><p>The axes, then the marks, on a plot area fitted to the chart’s size (only the marks in a plot).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>list of Element</em> – The axes and marks.</p>
@@ -1395,6 +1396,25 @@ layers and draws each on the shared frame.</p>
 </figure>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.charts.Layer.plot">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">plot</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.library.charts.Layer" title="svgwriter.library.charts._plot.Layer"><span class="pre">Layer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.charts.Layer.plot" title="Link to this definition">¶</a></dt>
+<dd><p>The <code class="xref py py-class docutils literal notranslate"><span class="pre">Plot</span></code> drawing this layer, or None for a layer on its own.</p>
+<p>A layer in a plot is a child of it and holds only its marks on the plot’s axes; changing it
+(<code class="docutils literal notranslate"><span class="pre">line.data</span> <span class="pre">=</span> <span class="pre">new</span></code>) draws the whole plot again.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">line</span><span class="o">.</span><span class="n">plot</span> <span class="ow">is</span> <span class="n">plot</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">([</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">plot</span>
+<span class="go">(True, None)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-charts-29-0-0.svg" />
+</figure>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Layer.series_names">
 <span class="sig-name descname"><span class="pre">series_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/charts/_plot.html#Layer.series_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.Layer.series_names" title="Link to this definition">¶</a></dt>
@@ -1416,7 +1436,7 @@ layers and draws each on the shared frame.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Legend">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Legend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">swatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'square'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'vertical'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">highlight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">series</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/charts/_parts.html#Legend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.Legend" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Legend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">swatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'square'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'vertical'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">highlight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">series</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">highlight_among</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/charts/_parts.html#Legend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.Legend" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Group" title="svgwriter.model.elements.structure._containers.Group"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group</span></code></a></p>
 <p>Swatches and names of chart series, in the same theme colours as the chart.</p>
 <dl class="field-list simple">
@@ -1428,6 +1448,8 @@ layers and draws each on the shared frame.</p>
 <li><p><strong>highlight</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>) – Series to show in the accent colour, the rest greyed, as the chart’s own <code class="docutils literal notranslate"><span class="pre">highlight</span></code>.
 Defaults to None.</p></li>
 <li><p><strong>series</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Colour slot of each entry (0 is <code class="docutils literal notranslate"><span class="pre">chart.series.1</span></code>). Defaults to None (entry order).</p></li>
+<li><p><strong>highlight_among</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Positions of the entries <cite>highlight</cite> acts on: those it does not pick are greyed, the others keep their
+colour (a plot’s legend, where one layer highlights). Defaults to None (every entry).</p></li>
 </ul>
 </dd>
 </dl>
@@ -1439,7 +1461,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-31-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Legend.names">
@@ -1466,6 +1488,11 @@ Defaults to None.</p></li>
 <span class="sig-name descname"><span class="pre">series</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.library.charts.Legend.series" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.charts.Legend.highlight_among">
+<span class="sig-name descname"><span class="pre">highlight_among</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.library.charts.Legend.highlight_among" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Legend.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/charts/_parts.html#Legend.draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.Legend.draw" title="Link to this definition">¶</a></dt>
@@ -1485,12 +1512,12 @@ Defaults to None.</p></li>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Legend.defaults">
-<span class="sig-name descname"><span class="pre">defaults</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'direction':</span> <span class="pre">'vertical',</span> <span class="pre">'highlight':</span> <span class="pre">None,</span> <span class="pre">'series':</span> <span class="pre">None,</span> <span class="pre">'swatch':</span> <span class="pre">'square'}</span></span><a class="headerlink" href="#svgwriter.library.charts.Legend.defaults" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">defaults</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'direction':</span> <span class="pre">'vertical',</span> <span class="pre">'highlight':</span> <span class="pre">None,</span> <span class="pre">'highlight_among':</span> <span class="pre">None,</span> <span class="pre">'series':</span> <span class="pre">None,</span> <span class="pre">'swatch':</span> <span class="pre">'square'}</span></span><a class="headerlink" href="#svgwriter.library.charts.Legend.defaults" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Legend.parameters">
-<span class="sig-name descname"><span class="pre">parameters</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('names',</span> <span class="pre">'swatch',</span> <span class="pre">'direction',</span> <span class="pre">'highlight',</span> <span class="pre">'series')</span></span><a class="headerlink" href="#svgwriter.library.charts.Legend.parameters" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">parameters</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('names',</span> <span class="pre">'swatch',</span> <span class="pre">'direction',</span> <span class="pre">'highlight',</span> <span class="pre">'series',</span> <span class="pre">'highlight_among')</span></span><a class="headerlink" href="#svgwriter.library.charts.Legend.parameters" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
@@ -1517,7 +1544,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-32-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-33-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1554,7 +1581,7 @@ element’s own attributes and returns None.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-34-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1618,7 +1645,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-35-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-36-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Line.data">
@@ -1749,7 +1776,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-37-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-38-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1808,7 +1835,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-39-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-40-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Note.x">
@@ -1866,7 +1893,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-40-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-41-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1932,7 +1959,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-42-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-43-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Pie.plotted">
@@ -2075,7 +2102,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-45-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-46-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -2130,9 +2157,12 @@ are, unless the plot sets them.</p>
 <li><p><strong>x_label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Axis titles. Defaults to None (the first title among the layers).</p></li>
 <li><p><strong>y_label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Axis titles. Defaults to None (the first title among the layers).</p></li>
 <li><p><strong>right_label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Axis titles. Defaults to None (the first title among the layers).</p></li>
-<li><p><strong>x_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> of a value axis, kept as given. Defaults to None (every layer’s values, rounded out).</p></li>
-<li><p><strong>y_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> of a value axis, kept as given. Defaults to None (every layer’s values, rounded out).</p></li>
-<li><p><strong>right_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> of a value axis, kept as given. Defaults to None (every layer’s values, rounded out).</p></li>
+<li><p><strong>x_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> of a value axis, or the categories of a category axis in order, kept as given.
+Defaults to None (every layer’s values, rounded out, or their categories in first-seen order).</p></li>
+<li><p><strong>y_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> of a value axis, or the categories of a category axis in order, kept as given.
+Defaults to None (every layer’s values, rounded out, or their categories in first-seen order).</p></li>
+<li><p><strong>right_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> of a value axis, or the categories of a category axis in order, kept as given.
+Defaults to None (every layer’s values, rounded out, or their categories in first-seen order).</p></li>
 <li><p><strong>log_x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Log axes; a layer with <code class="docutils literal notranslate"><span class="pre">log=True</span></code> also makes its axis log. Defaults to False.</p></li>
 <li><p><strong>log_y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Log axes; a layer with <code class="docutils literal notranslate"><span class="pre">log=True</span></code> also makes its axis log. Defaults to False.</p></li>
 <li><p><strong>x_format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Tick label formats. Defaults to None (the first format among the layers).</p></li>
@@ -2151,12 +2181,12 @@ are, unless the plot sets them.</p>
 <span class="go">['orders', 'target']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">plot</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
 <span class="go">['series', 'x_axis', 'y_axis']</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">plot</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">series</span><span class="p">)</span>   <span class="c1"># one group per layer</span>
-<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plot</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">series</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="n">plot</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>   <span class="c1"># the layers are its children</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-47-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-48-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Plot.layers">
@@ -2256,14 +2286,14 @@ are, unless the plot sets them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-48-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-49-0-0.svg" />
 </figure>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Plot.legend">
 <span class="sig-name descname"><span class="pre">legend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'vertical'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">swatch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.library.charts.Legend" title="svgwriter.library.charts._parts.Legend"><span class="pre">Legend</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/charts/_layered.html#Plot.legend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.Plot.legend" title="Link to this definition">¶</a></dt>
-<dd><p>A legend of every named series, each with its layer’s swatch and colour.</p>
+<dd><p>A legend of every named series, each with its layer’s swatch, colour and highlight.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2288,8 +2318,8 @@ are, unless the plot sets them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-49-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-charts-49-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-50-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-50-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -2297,10 +2327,10 @@ are, unless the plot sets them.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Plot.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/charts/_layered.html#Plot.draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.Plot.draw" title="Link to this definition">¶</a></dt>
-<dd><p>Both axes (and the right one), then one group of marks per layer.</p>
+<dd><p>Both axes (and the right one), then every layer holding its marks on them.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>list of Element</em> – The axes and the layer groups.</p>
+<dd class="field-odd"><p><em>list of Element</em> – The axes and the layers.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -2347,7 +2377,7 @@ are, unless the plot sets them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-51-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-52-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -2404,7 +2434,7 @@ are, unless the plot sets them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-53-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-54-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Rule.x">
@@ -2457,7 +2487,7 @@ are, unless the plot sets them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-54-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-55-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -2529,7 +2559,7 @@ theme’s first series colour).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-56-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-57-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Scatter.x">
@@ -2665,7 +2695,7 @@ theme’s first series colour).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-58-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-59-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -2723,7 +2753,7 @@ theme’s first series colour).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-60-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-61-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.charts.Title.title">
@@ -2796,7 +2826,7 @@ theme’s first series colour).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-62-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-63-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -2833,7 +2863,7 @@ element’s own attributes and returns None.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-63-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-64-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2866,16 +2896,16 @@ element’s own attributes and returns None.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.library.charts.share">
 <span class="sig-name descname"><span class="pre">share</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">charts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.library.charts.Chart" title="svgwriter.library.charts._plot.Chart"><span class="pre">Chart</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.library.charts.Plot" title="svgwriter.library.charts._layered.Plot"><span class="pre">Plot</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/library/charts/_layered.html#share"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.charts.share" title="Link to this definition">¶</a></dt>
-<dd><p>Plots of <em>charts</em> on the same value ranges, for small multiples laid out with a grid or stack.</p>
-<p>Each chart becomes a <a class="reference internal" href="#svgwriter.library.charts.Plot" title="svgwriter.library.charts.Plot"><code class="xref py py-class docutils literal notranslate"><span class="pre">Plot</span></code></a> (a plot stays one, with its options) whose shared axes span every
-chart’s values, rounded out to ticks, so the panels compare at a glance. Category axes are not changed:
-give the panels the same labels.</p>
+<dd><p>Plots of <em>charts</em> on the same axes, for small multiples laid out with a grid or stack.</p>
+<p>Each chart becomes a <a class="reference internal" href="#svgwriter.library.charts.Plot" title="svgwriter.library.charts.Plot"><code class="xref py py-class docutils literal notranslate"><span class="pre">Plot</span></code></a> (a plot stays one, with its options) of copies of its layers. A shared
+value axis spans every chart’s values, rounded out to ticks; a shared category axis shows every chart’s
+categories, in first-seen order, so the same category sits in the same place on every panel.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>*charts</strong> (<a class="reference internal" href="#svgwriter.library.charts.Chart" title="svgwriter.library.charts.Chart"><em>Chart</em></a>) – Charts with axes, or plots.</p></li>
-<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Share the x range, the y range (and the right axis range). Defaults to True.</p></li>
-<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Share the x range, the y range (and the right axis range). Defaults to True.</p></li>
+<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Share the x axis, the y axis (and the right axis). Defaults to True.</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Share the x axis, the y axis (and the right axis). Defaults to True.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -2887,11 +2917,14 @@ give the panels the same labels.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">panels</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">share</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">]),</span> <span class="n">x</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">panel</span><span class="o">.</span><span class="n">y_range</span> <span class="k">for</span> <span class="n">panel</span> <span class="ow">in</span> <span class="n">panels</span><span class="p">]</span>
 <span class="go">[(0.0, 40.0), (0.0, 40.0)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bars</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">share</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]),</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">3</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"c"</span><span class="p">]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bars</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">x_range</span>
+<span class="go">['a', 'b', 'c']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">panels</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-charts-65-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-charts-66-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3056,6 +3089,7 @@ give the panels the same labels.</p>
 <li><a class="reference internal" href="#svgwriter.library.charts.Layer.defaults"><code class="docutils literal notranslate"><span class="pre">Layer.defaults</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.charts.Layer.legend_swatch"><code class="docutils literal notranslate"><span class="pre">Layer.legend_swatch</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.charts.Layer.redraw"><code class="docutils literal notranslate"><span class="pre">Layer.redraw()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.charts.Layer.plot"><code class="docutils literal notranslate"><span class="pre">Layer.plot</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.charts.Layer.series_names"><code class="docutils literal notranslate"><span class="pre">Layer.series_names()</span></code></a></li>
 </ul>
 </li>
@@ -3065,6 +3099,7 @@ give the panels the same labels.</p>
 <li><a class="reference internal" href="#svgwriter.library.charts.Legend.direction"><code class="docutils literal notranslate"><span class="pre">Legend.direction</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.charts.Legend.highlight"><code class="docutils literal notranslate"><span class="pre">Legend.highlight</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.charts.Legend.series"><code class="docutils literal notranslate"><span class="pre">Legend.series</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.charts.Legend.highlight_among"><code class="docutils literal notranslate"><span class="pre">Legend.highlight_among</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.charts.Legend.draw"><code class="docutils literal notranslate"><span class="pre">Legend.draw()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.charts.Legend.defaults"><code class="docutils literal notranslate"><span class="pre">Legend.defaults</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.charts.Legend.parameters"><code class="docutils literal notranslate"><span class="pre">Legend.parameters</span></code></a></li>
@@ -3220,6 +3255,7 @@ give the panels the same labels.</p>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

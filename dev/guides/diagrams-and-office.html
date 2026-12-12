@@ -11,6 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -395,7 +396,11 @@ returning them. <code class="docutils literal notranslate"><span class="pre">see
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">.pptx</span></code> out: one slide per drawing (a list gives a deck), each outline an editable PowerPoint shape
 (curves, solid or gradient fill, outline with dashes, caps and joins, transparency, hyperlink), text
-as editable text boxes, images as pictures and SMIL as slide effects. In: shapes, pictures, text
+as editable text boxes, images as pictures and SMIL as slide effects. Connectors are native connectors
+glued to the shapes at their ends and kept in drawing order; their arrowheads, dots and diamonds become
+PowerPoint line ends (sized small, medium or large, whichever is nearest) when they are the line’s colour,
+and other markers are drawn as shapes. Horizontal and vertical guides become the slide’s guides, with
+their labels and colours. In: shapes, pictures, text
 boxes and effects of a slide (<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;deck.pptx&quot;,</span> <span class="pre">slide=2)</span></code>) as native SVG elements and
 presets, with the same paints and links.
 Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
@@ -608,6 +613,7 @@ state), for example <code class="docutils literal notranslate"><span class="pre"
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>

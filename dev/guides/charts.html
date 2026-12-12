@@ -11,6 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c943d202" />
     
@@ -494,7 +495,11 @@ next theme colours, and <code class="docutils literal notranslate"><span class="
 <code class="docutils literal notranslate"><span class="pre">log_x=</span></code> / <code class="docutils literal notranslate"><span class="pre">log_y=</span></code> make it logarithmic. Category layers merge their labels in first-seen order, so bars
 and a line over the same months share the bands; numeric and category layers can’t share an axis. Setting
 <code class="docutils literal notranslate"><span class="pre">plot.layers</span></code>, or any other parameter, draws the plot again. Its parts are <code class="docutils literal notranslate"><span class="pre">x_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">y_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">series</span></code>
-(one group per layer) and, with a right axis, <code class="docutils literal notranslate"><span class="pre">right_axis</span></code>.</p>
+(holding the layers) and, with a right axis, <code class="docutils literal notranslate"><span class="pre">right_axis</span></code>.</p>
+<p>The layers are the plot’s own children: inside a plot a layer holds only its marks on the shared axes,
+and <code class="docutils literal notranslate"><span class="pre">layer.plot</span></code> is the plot. Changing a layer (<code class="docutils literal notranslate"><span class="pre">line.data</span> <span class="pre">=</span> <span class="pre">new</span></code>) draws the whole plot again, axes
+included, and a saved file keeps each layer once. A layer belongs to one plot; a layer the plot no longer
+lists draws on its own again, and <code class="docutils literal notranslate"><span class="pre">plot.clone()</span></code> copies the layers with it.</p>
 </section>
 <section id="a-second-value-axis">
 <h2>A second value axis<a class="headerlink" href="#a-second-value-axis" title="Link to this heading">¶</a></h2>
@@ -512,9 +517,6 @@ of different size over the same categories or times:</p>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-charts-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-charts-5-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-charts-5-2.svg" />
-</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">right_range=</span></code> fixes its range as <code class="docutils literal notranslate"><span class="pre">y_range=</span></code> does on the left.</p>
 </section>
@@ -545,8 +547,11 @@ lines, fills and text use the <code class="docutils literal notranslate"><span c
 <h2>Time axes<a class="headerlink" href="#time-axes" title="Link to this heading">¶</a></h2>
 <p>Give <code class="docutils literal notranslate"><span class="pre">Line</span></code> or <code class="docutils literal notranslate"><span class="pre">Scatter</span></code> datetimes as <code class="docutils literal notranslate"><span class="pre">x</span></code> (Python <code class="docutils literal notranslate"><span class="pre">date</span></code> or <code class="docutils literal notranslate"><span class="pre">datetime</span></code>, numpy <code class="docutils literal notranslate"><span class="pre">datetime64</span></code>, a pandas
 <code class="docutils literal notranslate"><span class="pre">DatetimeIndex</span></code>) and the axis becomes a time axis, with ticks on whole seconds, minutes, hours, days,
-months or years and labels to match (<code class="docutils literal notranslate"><span class="pre">x_format=&quot;%d</span> <span class="pre">%b&quot;</span></code> sets your own <code class="docutils literal notranslate"><span class="pre">strftime</span></code> pattern). Times are kept
-as numpy <code class="docutils literal notranslate"><span class="pre">datetime64</span></code> arrays, so files save them; annotations take datetimes too:</p>
+months or years and labels to match (<code class="docutils literal notranslate"><span class="pre">x_format=&quot;%d</span> <span class="pre">%b&quot;</span></code> sets your own <code class="docutils literal notranslate"><span class="pre">strftime</span></code> pattern). Ticks fall on
+the calendar of the data’s own wall clock: hourly data from 08:00 to 17:00 ticks at 08:00, 10:00 … 16:00,
+days at midnight, weeks on Mondays, months on the 1st. Times with a time zone keep their local time (08:00
+in Paris stays 08:00). Times are kept as numpy <code class="docutils literal notranslate"><span class="pre">datetime64</span></code> arrays, so files save them; annotations take
+datetimes too:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -565,10 +570,10 @@ as numpy <code class="docutils literal notranslate"><span class="pre">datetime64
 </section>
 <section id="small-multiples">
 <h2>Small multiples<a class="headerlink" href="#small-multiples" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.charts.share(*charts)</span></code> returns plots of the charts on one value range (rounded out to ticks), so
-panels side by side compare at a glance; lay them out with any <a class="reference internal" href="layout.html"><span class="std std-doc">layout</span></a>. <code class="docutils literal notranslate"><span class="pre">x=False</span></code> or
-<code class="docutils literal notranslate"><span class="pre">y=False</span></code> keeps that axis per panel; category axes are left as they are, so give the panels the same
-labels:</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.charts.share(*charts)</span></code> returns plots of copies of the charts on one value range (rounded out to
+ticks), so panels side by side compare at a glance; lay them out with any <a class="reference internal" href="layout.html"><span class="std std-doc">layout</span></a>. A shared
+category axis shows every panel’s labels in first-seen order, so a category sits in the same place on each
+panel. <code class="docutils literal notranslate"><span class="pre">x=False</span></code> or <code class="docutils literal notranslate"><span class="pre">y=False</span></code> keeps that axis per panel:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -793,6 +798,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sidebar.js?v=3954a420"></script>
     </body>
 </html>
