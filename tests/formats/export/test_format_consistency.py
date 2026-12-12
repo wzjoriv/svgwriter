@@ -77,10 +77,10 @@ def test_a_pptx_equation_reads_back_centred_in_its_box_at_its_size():
     formula = doc.add(svg.latex("x+1", engine="mathtext").translate(20, 30))
     box = formula.bbox
     back = svg.formats.reader("pptx").read(svg.export.export(doc, "pptx"))
-    text = next(e for e in back.root.iter() if e.tag == "text")
-    assert float(text.get("x")) == pytest.approx(box.x + box.width / 2, abs=0.5)
-    assert box.y < float(text.get("y")) < box.y + box.height + 2
-    assert float(text.get("font-size")) < 2 * box.height
+    math = back.root[0].bbox
+    assert math.center.x == pytest.approx(box.center.x, abs=0.5)
+    assert math.center.y == pytest.approx(box.center.y, abs=0.5)
+    assert math.height == pytest.approx(box.height, rel=0.1)
 
 
 def test_an_enlarged_image_has_no_dark_fringe_at_transparent_edges():

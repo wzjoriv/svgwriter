@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from ....ops.typeface import Typeface
     from ....types import (
         ColorLike,
+        FontKerning,
         FontVariations,
         LengthLike,
         OpticalSizing,
@@ -93,6 +94,7 @@ def forward_common(
     font_variant: str | None = None,
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing | None = None,
+    font_kerning: FontKerning | None = None,
     glyph_orientation_horizontal: float | str | None = None,
     glyph_orientation_vertical: float | str | None = None,
     image_rendering: str | None = None,
@@ -134,10 +136,10 @@ def forward_common(
     filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule,
     color_interpolation, color_interpolation_filters, color_profile, color_rendering, direction, dominant_baseline,
     enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant,
-    font_variation_settings, font_optical_sizing, glyph_orientation_horizontal, glyph_orientation_vertical,
-    image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start,
-    overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering,
-    unicode_bidi, word_spacing, writing_mode, transform, anchor
+    font_variation_settings, font_optical_sizing, font_kerning, glyph_orientation_horizontal,
+    glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end,
+    marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration,
+    text_rendering, unicode_bidi, word_spacing, writing_mode, transform, anchor
         The keywords of `Element`, `CoreAttributes`, `ConditionalAttributes`, `ExternalResourcesAttribute`, `XLinkAttributes`, `StyleAttributes`, `PresentationAttributes`, `Transformable`, None when not given.
 
     Examples
@@ -266,6 +268,8 @@ def forward_common(
         kwargs["font_variation_settings"] = font_variation_settings
     if font_optical_sizing is not None:
         kwargs["font_optical_sizing"] = font_optical_sizing
+    if font_kerning is not None:
+        kwargs["font_kerning"] = font_kerning
     if glyph_orientation_horizontal is not None:
         kwargs["glyph_orientation_horizontal"] = glyph_orientation_horizontal
     if glyph_orientation_vertical is not None:

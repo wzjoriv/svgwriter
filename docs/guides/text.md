@@ -114,12 +114,12 @@ outlines.
 
 Measurement, outlines and every export apply the font's pair kerning, as browsers do, so `AV` and `To`
 sit closer than their plain advances and measured widths match what a browser draws. The CSS property
-`font-kerning: none` turns it off for an element and what it holds; `text_width`, `text_outline` and
+`font-kerning: none` (`font_kerning="none"` on any element) turns it off for the element and what it holds; `text_width`, `text_outline` and
 `layout_glyphs` take `font_kerning="none"`.
 
 ```python
 tight = svg.text("AVATAR", x=0, y=40, font_size=36)
-loose = svg.text("AVATAR", x=0, y=80, font_size=36, style="font-kerning: none")
+loose = svg.text("AVATAR", x=0, y=80, font_size=36, font_kerning="none")
 print(svg.ops.text_width("AVATAR", size=36) < svg.ops.text_width("AVATAR", size=36, font_kerning="none"))
 ```
 

@@ -19,14 +19,14 @@ def test_a_box_read_twice_in_one_pass_is_measured_once():
     assert len(calls) == 1
 
 
-def test_a_box_from_a_pass_is_measured_again_outside_it():
+def test_a_box_from_a_pass_stays_in_it_and_one_from_outside_serves_every_pass():
     dot = svg.circle(0, 0, 1)
     calls, compute = counter()
     with layout_pass():
         cached_box(dot, "test", compute)
     assert cached_box(dot, "test", compute) == 2
     with layout_pass():
-        assert cached_box(dot, "test", compute) == 3
+        assert cached_box(dot, "test", compute) == 2
 
 
 def test_an_edit_inside_a_pass_measures_again():
