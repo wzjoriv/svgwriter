@@ -24,8 +24,8 @@ from ._drawingml import _a
 
 if TYPE_CHECKING:
     from ._layout import Equation, TextBox
+    from ._pptx_paragraphs import TextParagraph, TextRun
     from ._pptx_shapes import Place
-    from ._pptx_text import TextParagraph, TextRun
 
 
 def textbox(slide: Any, run: Any, place: Place) -> Any:

@@ -1,5 +1,5 @@
 """
-PowerPoint guides out: a drawing's horizontal and vertical guides as the slide's own guides.
+PowerPoint guides out and in: a drawing's horizontal and vertical guides as the slide's own guides.
 """
 
 from __future__ import annotations
@@ -9,7 +9,16 @@ from typing import TYPE_CHECKING, Any
 from xml.sax.saxutils import quoteattr
 
 from ...._internal._losses import lost
-from ._constants import A_NS, GUIDE_EMU, GUIDE_ORIENT, P15_NS, P_NS, SLIDE_GUIDES_URI
+from ._constants import (
+    A_NS,
+    EMU_PER_UNIT,
+    GUIDE_DIGITS,
+    GUIDE_EMU,
+    GUIDE_ORIENT,
+    P15_NS,
+    P_NS,
+    SLIDE_GUIDES_URI,
+)
 
 if TYPE_CHECKING:
     from ...._document.guides import Guide
@@ -101,3 +110,47 @@ def slide_guides(slide: Any, guides: list[SlideGuide], place: Place) -> None:
     extensions.append(parse_xml(
         f'<p:ext xmlns:p="{P_NS}" xmlns:a="{A_NS}" uri="{SLIDE_GUIDES_URI}"><p15:sldGuideLst xmlns:p15="{P15_NS}">'
         f'{"".join(entries)}</p15:sldGuideLst></p:ext>'))
+
+
+def read_slide_guides(slide: Any) -> list[Guide]:
+    """The guides kept in the extension list of a slide's ``<p:sld>``, in slide user units.
+
+    Parameters
+    ----------
+    slide : lxml element
+        The slide's root element.
+
+    Returns
+    -------
+    list of Guide
+        Horizontal and vertical guides with their labels and colours, in the order stored.
+
+    Examples
+    --------
+    >>> import io, pptx
+    >>> import svgwriter as svg
+    >>> from svgwriter.formats.export._office._pptx_guides import read_slide_guides
+    >>> doc = svg.Document(400, 200)
+    >>> doc.guides = [svg.Guide.vertical(30, label="edge", color="#ff0000")]
+    >>> read_slide_guides(pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0]._element)
+    [Guide(x=30.0, y=0.0, angle=90.0, label='edge', color='#ff0000', locked=False)]
+    """
+    from ...._document.guides import Guide
+
+    guides = []
+    for extension in slide.iterfind(f"{{{P_NS}}}extLst/{{{P_NS}}}ext"):
+        if extension.get("uri") != SLIDE_GUIDES_URI:
+            continue
+        for entry in extension.iterfind(f"{{{P15_NS}}}sldGuideLst/{{{P15_NS}}}guide"):
+            try:
+                position = round(int(entry.get("pos", 0)) * GUIDE_EMU / EMU_PER_UNIT, GUIDE_DIGITS)
+            except ValueError:
+                continue
+            value = entry.find(f"{{{P15_NS}}}clr/{{{A_NS}}}srgbClr")
+            color = "#" + value.get("val", "").lower() if value is not None and value.get("val") else None
+            label = entry.get("name") or None
+            if entry.get("orient", GUIDE_ORIENT[0]) == GUIDE_ORIENT[90]:
+                guides.append(Guide.vertical(position, label=label, color=color))
+            else:
+                guides.append(Guide.horizontal(position, label=label, color=color))
+    return guides

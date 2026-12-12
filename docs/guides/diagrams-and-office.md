@@ -108,8 +108,9 @@ The LaTeX goes through MathML (`latex2mathml`) to Office Math: fractions, script
 integrals, accents, bars, limits, `\left`/`\right` delimiters, matrices, text and Greek letters.
 Each equation is centred on the box the formula occupied, in Cambria Math at the drawn size; in Word
 it floats over the shapes, or becomes an equation paragraph when the drawing holds nothing else.
-LaTeX with no Office equivalent stays as outlines. Reading a deck back gives an equation's
-characters as plain text, without its layout.
+LaTeX with no Office equivalent stays as outlines. Reading a deck back typesets each equation again
+from its structure, as a `svg.latex` formula at the same size and place; without a math engine it
+comes back as its characters.
 
 ```python
 import svgwriter as svg

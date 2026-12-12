@@ -32,7 +32,8 @@ from ._constants import (
     WPS,
 )
 from ._drawingml import _a
-from ._pptx_read import outline, read_scheme
+from ._pptx_outline_read import outline
+from ._pptx_read import read_scheme
 
 if TYPE_CHECKING:
     from ....document import Document
