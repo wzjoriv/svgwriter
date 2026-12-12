@@ -35,12 +35,14 @@ label.filter = svg.filters.glow(3, color="#a5b4fc")
 doc
 
 # %% [markdown]
-# Other ready-made filters work the same way: here `long_shadow` on a badge.
+# Other ready-made filters work the same way: here `long_shadow`, the flat-design shadow, on a "NEW" sticker at
+# the button's corner. A short shadow in a see-through dark tint reads as depth on any colour under it.
 
 # %%
-badge = doc.circle(300, 60, 22, fill="#f59e0b")
-badge.filter = svg.filters.long_shadow()
-doc.text("NEW", font_size=11, font_weight="bold", font_family=FONT).center = badge.center
+badge = doc.circle(0, 0, 20, fill="#f59e0b", stroke="white", stroke_width=2.5)
+badge.center = button.top_right + (-12, 2)
+badge.filter = svg.filters.long_shadow(length=8, color="#1e1b4b", opacity=0.25)
+doc.text("NEW", font_size=10, font_weight="bold", font_family=FONT, fill="#451a03").center = badge.center
 doc
 
 # %% [markdown]
