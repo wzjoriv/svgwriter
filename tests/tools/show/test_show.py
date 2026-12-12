@@ -215,6 +215,7 @@ class TestExploreInTheTab:
         assert "Ctrl+C" in said[0]
         live.close()
 
+    @pytest.mark.slow
     def test_explore_without_a_terminal_ends_at_exit(self) -> None:
         said: list[str] = []
         live = LiveTab(port=0, opener=lambda url: True, announce=said.append, reconnect=0, at_exit=False)

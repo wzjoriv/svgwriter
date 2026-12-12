@@ -133,6 +133,8 @@ svgwriter = [
 testpaths = ["tests"]
 markers = [
     "slow: runs the tutorial steps, notebook kernels or full demo and preset builds (deselect with -m 'not slow')",
+    "ffmpeg: needs the ffmpeg program; skipped without it (select with -m ffmpeg)",
+    "xdist_group(name): run these tests on one pytest-xdist worker under --dist loadgroup (also registered by pytest-xdist)",
 ]
 
 [tool.pyright]

@@ -8,7 +8,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.motion.video.animation import animation_duration
 
-needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
+needs_ffmpeg = pytest.mark.ffmpeg
 RED = svg.FeColorMatrix(type="matrix", values="0 0 0 0 1  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0")
 
 

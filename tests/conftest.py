@@ -119,3 +119,19 @@ def _no_browser(monkeypatch: pytest.MonkeyPatch) -> object:
     monkeypatch.setattr(_show, "_window", lambda document: opened.append("window"))
     yield opened
     quiet.close()
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    """Skip ``ffmpeg`` tests without the program; keep each file on one worker under ``--dist loadgroup``.
+
+    Module-scoped fixtures (demo builds, preset catalogues) are expensive, so tests without an explicit
+    ``xdist_group`` join a group named after their module, which makes ``loadgroup`` as safe as ``loadfile``.
+    """
+    import shutil
+
+    missing = shutil.which("ffmpeg") is None
+    for item in items:
+        if missing and item.get_closest_marker("ffmpeg"):
+            item.add_marker(pytest.mark.skip(reason="ffmpeg is not on PATH"))
+        if item.get_closest_marker("xdist_group") is None:
+            item.add_marker(pytest.mark.xdist_group(item.nodeid.split("::", 1)[0]))

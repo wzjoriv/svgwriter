@@ -1,11 +1,10 @@
-import shutil
 
 import numpy as np
 import pytest
 
 import svgwriter as svg
 
-needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
+needs_ffmpeg = pytest.mark.ffmpeg
 
 
 def _ball() -> svg.Document:
