@@ -450,9 +450,10 @@
 <div class="viewcode-block" id="animation_duration">
 <a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.animation_duration">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">animation_duration</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""End of the last SMIL animation (``begin + dur``) in seconds.</span>
+<span class="w">    </span><span class="sd">"""End of the last SMIL animation (``begin + dur``) or playing video in seconds.</span>
 
-<span class="sd">    Only plain clock values count; event or syncbase timings are ignored.</span>
+<span class="sd">    Only plain clock values count; event or syncbase timings are ignored. A video counts when it plays</span>
+<span class="sd">    without looping, until its footage runs out.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -477,12 +478,17 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnimationElement</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.element</span><span class="w"> </span><span class="kn">import</span> <span class="n">Video</span>
 
     <span class="n">ends</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">AnimationElement</span><span class="p">):</span>
         <span class="n">dur</span> <span class="o">=</span> <span class="n">_seconds</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dur"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">dur</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">ends</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_seconds</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"begin"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">dur</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">Video</span><span class="p">):</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">_ends_at</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ends</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">end</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">ends</span><span class="p">)</span> <span class="k">if</span> <span class="n">ends</span> <span class="k">else</span> <span class="kc">None</span></div>
 
 

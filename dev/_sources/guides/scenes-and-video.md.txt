@@ -203,21 +203,50 @@ last moment.
 `footage.at(seconds)` the frame shown at that time, and iterating streams every frame. Slices and
 `footage.span(start, end)` (in seconds) are views of the same frames, so cutting costs nothing until a
 frame is used; `footage.save(path)` writes a view as a new file. `svg.Footage.from_array(frames, fps=)`
-makes footage from a `(count, height, width[, channels])` array or a list of images. `doc.add(footage)`
-places an `svg.Video`, an image showing the first frame (`svg.Video(footage, x, y, time=2.0)` picks
-another; assigning `video.time` shows another frame). Mix footage with vector animation in a scene's `update`:
+makes footage from a `(count, height, width[, channels])` array or a list of images.
+
+## Video in a drawing
+
+`doc.video(source, x, y, width, height)` places an `svg.Video`: footage (or a video file) that plays with
+the document. `doc.add(footage)` does the same at the origin.
+
+```python
+doc = svg.Document(320, 180)
+clip = doc.video("footage.mp4", 0, 0, 320, 180, start=5, controls=True, loop=True)
+doc.text("Live", 16, 32, fill="white")
+doc.save("page.svg")      # plays in a browser
+doc.save("overlay.mp4", duration=3)
+```
+
+`start` is the second of footage shown when the document begins; at document time `t` the frame at
+`start + t` shows, holding the last frame at the end unless `loop=True`. `time` picks the still frame (the
+poster, `start` by default). `controls`, `autoplay` (on by default), `loop` and `muted` (on by default;
+browsers only autoplay muted video) are the playback switches, and `src=` sets the address browsers play,
+such as a URL for a published page.
+
+What each output does with a video:
+
+| Output | The video |
+|--------|-----------|
+| SVG, HTML | a live HTML `<video>` in a `<foreignObject>` over the poster `<image>`, so browsers play it and other viewers show the poster; `to_string(plain=True)` writes the poster alone |
+| PNG, PDF, EPS and other stills | the poster; `doc.at(t)` shows the frame at that moment |
+| `to_video()`, `.mp4`, `.gif`, ... | the footage frame by frame in time with the document, through any filter on the video |
+| PowerPoint | the file embedded as a movie, with the poster |
+| Opening a saved SVG | an `svg.Video` again; a relative path is found next to the SVG file |
+
+A filter on the video applies to every frame in every output, browsers included. Footage made with
+`Footage.from_array` has no file to play, so it is written as its poster. With `autoplay=False` the
+poster stays until `video.time` changes, so a scene's `update` can drive the footage by hand:
 
 ```python
 class Overlay(svg.Scene):
     width, height, duration = 320, 180, 3.0
 
     def build(self, doc):
-        self.clip = svg.Footage("footage.mp4").span(5, 8)
-        self.backdrop = doc.add(self.clip)
-        doc.text("Live", 16, 32, fill="white")
+        self.backdrop = doc.video("footage.mp4", autoplay=False)
 
     def update(self, seconds):
-        self.backdrop.time = seconds
+        self.backdrop.time = 5 + seconds / 2   # half speed
 
 # Overlay().to_video().save("overlay.mp4")
 ```
