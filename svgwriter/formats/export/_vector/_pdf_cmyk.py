@@ -21,6 +21,7 @@ from ._constants import (
     JPEG_FRAMES,
     STITCHING,
 )
+from ._pdf_masks import gray_masks
 from ._pdf_objects import Name, Ref, Stream, _decode
 from ._pdf_rewrite import (
     Edit,
@@ -59,9 +60,13 @@ class _Separation:
     def profile(self, data: bytes, components: int) -> list[Any]:
         """An ``ICCBased`` colour space for profile *data*, its stream added once."""
         if data not in self.profiles:
-            self.profiles[data] = Ref(self.first_new + len(self.added))
-            self.added.append(stream_object({"N": components}, data, compress=True))
+            self.profiles[data] = self.add(stream_object({"N": components}, data, compress=True))
         return [Name("ICCBased"), self.profiles[data]]
+
+    def add(self, body: bytes) -> Ref:
+        """Append a new object to the file and return a reference to it."""
+        self.added.append(body)
+        return Ref(self.first_new + len(self.added) - 1)
 
     def srgb(self) -> list[Any]:
         """The sRGB colour space, for what cannot be separated here and is left to the press."""
@@ -138,7 +143,7 @@ def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
 
     Solid fills and strokes (``rg``/``RG``) become ``k``/``K``, gradient shadings and images
     become ``DeviceCMYK``; the profile itself is declared by the output intent added after this.
-    Soft masks stay as they are, since their luminosity is a mask and not ink. An image listed in
+    Soft masks are written in DeviceGray of the same luminosity, since they are a mask and not ink. An image listed in
     *kept* is replaced by its original JPEG: a CMYK JPEG keeps its exact ink values, an RGB JPEG
     with a profile is separated from that profile directly.
 
@@ -208,6 +213,7 @@ def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
         body = _cmyk_image(objects[number], separation, kept or {})
         if body is not None:
             replaced[number] = body
+    replaced.update(gray_masks(objects, masks & spans.keys(), separation.add))
     return rebuilt(data, spans, replaced, separation.added)
 
 
@@ -251,6 +257,8 @@ def _cmyk_shading(objects: dict[int, Any], value: dict[str, Any], separation: _S
             return {**value, "Shading": shading} if "Shading" in value else shading
     function = _cmyk_function(objects, shading.get("Function"), separation)
     if function is None:
+        function = _sampled_ink(objects, shading.get("Function"), separation)
+    if function is None:
         tagged = {**shading, "ColorSpace": separation.srgb()}
         return {**value, "Shading": tagged} if "Shading" in value else tagged
     converted = {**shading, "ColorSpace": _CMYK, "Function": function}
@@ -285,6 +293,21 @@ def _cmyk_function(objects: dict[int, Any], function: Any, separation: _Separati
     bounds = [low + (high - low) * t for t in steps[1:-1]]
     return {"FunctionType": STITCHING, "Domain": [low, high], "Functions": pieces, "Bounds": bounds,
             "Encode": [0, 1] * GRADIENT_SEGMENTS}
+
+
+def _sampled_ink(objects: dict[int, Any], function: Any, separation: _Separation) -> Ref | None:
+    """Any other RGB function (repeating and reflecting gradients) sampled densely in ink."""
+    from ._pdf_sampled import sampled_function
+
+    def ink(rgb: np.ndarray) -> np.ndarray:
+        colors = [(float(red), float(green), float(blue)) for red, green, blue in rgb]
+        separation.ink(colors)
+        return np.array([separation.numbers(color) for color in colors], float)
+
+    body = sampled_function(objects, function, ink)
+    if body is None:
+        return None
+    return separation.add(body)
 
 
 def _embedded_rgb(stream: Stream) -> np.ndarray | None:

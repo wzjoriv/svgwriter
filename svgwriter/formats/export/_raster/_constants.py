@@ -8,6 +8,9 @@ import struct
 from typing import Final
 
 __all__ = [
+    "CODE_SPAN",
+    "IMAGE_HREF",
+    "IMAGE_RENDERING_NEAREST",
     "APNG_DELAY_DENOMINATOR",
     "BITS_PER_PIXEL",
     "BLEND_SOURCE",
@@ -64,3 +67,7 @@ ICNS_TYPES: Final = {16: (b"icp4",), 32: (b"icp5", b"ic11"), 64: (b"icp6", b"ic1
                      256: (b"ic08", b"ic13"), 512: (b"ic09", b"ic14"), 1024: (b"ic10",)}
 PNG_MAGIC: Final = bytes.fromhex("89504e470d0a1a0a")
 BITS_PER_PIXEL: Final = 32
+CODE_SPAN: Final = 1 << 24
+"""How many image pixels 8-bit RGB codes can number, zero included."""
+IMAGE_HREF: Final = "xlink:href"
+IMAGE_RENDERING_NEAREST: Final = "pixelated"

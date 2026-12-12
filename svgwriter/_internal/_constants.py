@@ -134,6 +134,7 @@ __all__ = [
     "NESTED_VIEWPORT_ID",
     "LINEAR_RGB",
     "LINEAR_STOP_STEPS",
+    "SPREAD_PERIODS_MAX",
     "SRGB_GAMMA",
     "SRGB_LINEAR_SLOPE",
     "SRGB_OFFSET",
@@ -382,6 +383,8 @@ EXTERNAL_ID_PREFIX: Final = "svgwriter-external-"
 NESTED_VIEWPORT_ID: Final = "svgwriter-svg-viewport-"
 LINEAR_RGB: Final = "linearRGB"
 LINEAR_STOP_STEPS: Final = 16
+SPREAD_PERIODS_MAX: Final = 4096
+"""The most periods a reflecting or repeating gradient is unrolled into before it is left to the renderer."""
 SRGB_GAMMA: Final = 2.4
 SRGB_LINEAR_SLOPE: Final = 12.92
 SRGB_OFFSET: Final = 0.055

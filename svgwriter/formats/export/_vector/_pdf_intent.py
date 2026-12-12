@@ -22,15 +22,30 @@ from ._constants import (
 if TYPE_CHECKING:
     from ...._internal._color._icc_output import OutputProfile
 
-__all__ = ["with_output_intent"]
+__all__ = ["append_update", "object_body", "pdf_string", "with_output_intent"]
 
 
-def _string(text: str) -> bytes:
+def pdf_string(text: str) -> bytes:
+    """*text* as a literal PDF string.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._vector._pdf_intent import pdf_string
+    >>> pdf_string("Ada") == b"(Ada)"
+    True
+    """
     return b"(" + text.translate(PDF_STRING_ESCAPES).encode("latin-1", "replace") + b")"
 
 
-def _object_body(data: bytes, number: int) -> bytes:
-    """The text between ``number 0 obj`` and ``endobj`` of the last definition of an object."""
+def object_body(data: bytes, number: int) -> bytes:
+    """The text between ``number 0 obj`` and ``endobj`` of the last definition of an object.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._vector._pdf_intent import object_body
+    >>> object_body(b"1 0 obj <</A 1>> endobj 1 0 obj <</A 2>> endobj", 1)
+    b'<</A 2>>'
+    """
     starts = [m for m in OBJECT_RE.finditer(data) if int(m.group(1)) == number]
     if not starts:
         raise ValueError(f"the PDF has no object {number}")
@@ -82,18 +97,52 @@ def with_output_intent(data: bytes, target: OutputProfile) -> bytes:
     if root_match is None or size_match is None:
         raise ValueError("the PDF trailer has no /Root or /Size")
     root, size = int(root_match.group(1)), int(size_match.group(1))
-    previous = list(STARTXREF_RE.finditer(tail))[-1].group(2)
     subtype, condition = PDF_OUTPUT_INTENTS[target.space]
     profile = zlib.compress(target.data)
-    catalog = re.sub(rb"/OutputIntents\s*\[[^\]]*\]", b"", _object_body(data, root))
+    catalog = re.sub(rb"/OutputIntents\s*\[[^\]]*\]", b"", object_body(data, root))
     catalog = catalog[:catalog.rindex(b">>")] + b"\n/OutputIntents [%d 0 R]>>" % (size + 1)
     objects = {
         size: b"<</N %d\n/Filter /FlateDecode\n/Length %d>> stream\n" % (PDF_ICC_COMPONENTS[target.space], len(profile))
               + profile + b"\nendstream",
         size + 1: b"<</Type /OutputIntent\n/S /" + subtype + b"\n/OutputConditionIdentifier (" + condition
-                  + b")\n/Info " + _string(target.name) + b"\n/DestOutputProfile %d 0 R>>" % size,
+                  + b")\n/Info " + pdf_string(target.name) + b"\n/DestOutputProfile %d 0 R>>" % size,
         root: catalog,
     }
+    return append_update(data, objects)
+
+
+def append_update(data: bytes, objects: dict[int, bytes], trailer: bytes = b"") -> bytes:
+    """*data* with *objects* (new or replacing earlier definitions) appended as an incremental update.
+
+    Parameters
+    ----------
+    data : bytes
+        A PDF with a classic cross-reference table.
+    objects : dict of int to bytes
+        Object bodies by object number.
+    trailer : bytes, optional
+        Extra trailer entries such as ``/ID``. Defaults to none.
+
+    Returns
+    -------
+    bytes
+        The PDF with the objects, a cross-reference section and a trailer pointing back to the
+        previous one appended; the original bytes are untouched.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.formats.export._vector._pdf_intent import append_update
+    >>> data = append_update(svg.export.export(svg.Document(4, 4), "pdf"), {}, b"/Demo true")
+    >>> data.rstrip().endswith(b"%%EOF") and b"/Demo true" in data
+    True
+    """
+    tail = data[data.rindex(b"trailer"):]
+    root_match, size_match = ROOT_RE.search(tail), TRAILER_SIZE_RE.search(tail)
+    if root_match is None or size_match is None:
+        raise ValueError("the PDF trailer has no /Root or /Size")
+    size = max([int(size_match.group(1)), *(number + 1 for number in objects)])
+    previous = list(STARTXREF_RE.finditer(tail))[-1].group(2)
     out = bytearray(data if data.endswith(b"\n") else data + b"\n")
     offsets = {}
     for number, body in objects.items():
@@ -104,6 +153,6 @@ def with_output_intent(data: bytes, target: OutputProfile) -> bytes:
     for number in sorted(offsets):
         out += b"%d 1\n%010d 00000 n \n" % (number, offsets[number])
     info = TRAILER_INFO_RE.search(tail)
-    out += (b"trailer\n<</Size %d\n/Root %d 0 R\n" % (size + 2, root) + (info.group(0) + b"\n" if info else b"")
-            + b"/Prev " + previous + b">>\nstartxref\n%d\n%%%%EOF\n" % xref)
+    out += (b"trailer\n<</Size %d\n" % size + root_match.group(0) + b"\n" + (info.group(0) + b"\n" if info else b"")
+            + trailer + b"\n/Prev " + previous + b">>\nstartxref\n%d\n%%%%EOF\n" % xref)
     return bytes(out)

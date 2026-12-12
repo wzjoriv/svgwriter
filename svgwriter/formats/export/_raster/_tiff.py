@@ -91,7 +91,10 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
 
         image = to_profile(rendered, target, intent)
     if cmyk and target is not None:
+        from ._tiff_images import exact_images
+
         image = _exact_plates(document, options, rendered, image, target)
+        image = exact_images(document, options, rendered, image, target)
     return encode_tiff(image, "CMYK" if cmyk else "RGB", dpi=dpi if dpi is not None else scale * PX_PER_INCH,
                        profile=None if target is None else target.data)
 

@@ -94,6 +94,7 @@ def paint_tree(
     viewport: bool = False,
     view_box: ViewBox | None = None,
     native_text: bool = False,
+    pad_spreads: bool = False,
 ) -> None:
     """Paint the tree under *root* onto any skia canvas (raster, PDF, ...).
 
@@ -120,6 +121,9 @@ def paint_tree(
     native_text : bool, optional
         Draw text that a canvas can reproduce exactly (plain colours, no filter or mask) as real
         glyphs, so a PDF canvas keeps it selectable. Defaults to False.
+    pad_spreads : bool, optional
+        Unroll reflecting and repeating gradients into plain stops, which a PDF canvas writes as
+        functions the CMYK separation converts exactly. Defaults to False.
 
     See Also
     --------
@@ -141,7 +145,7 @@ def paint_tree(
     from ._native_text import native_text as drawable
 
     root = renderable_copy(root, keep_text=drawable if native_text else None, color_glyphs=True,
-                           compact_batches=True)
+                           compact_batches=True, pad_spreads=pad_spreads)
     if viewport:
         root.attributes["width"], root.attributes["height"] = width, height
     if view_box is not None:

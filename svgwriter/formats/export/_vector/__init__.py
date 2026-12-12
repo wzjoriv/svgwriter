@@ -27,11 +27,12 @@ from ._constants import PDF_LINK_KEY
 if TYPE_CHECKING:
     from ...._internal._color._icc_output import IccLike, RenderingIntent
     from ....document import Document
+    from ._pdf_x import PdfStandard
 
 
 def pdf(document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,
         text: bool = True, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
-        intent: RenderingIntent | None = None) -> bytes:
+        intent: RenderingIntent | None = None, standard: PdfStandard | None = None) -> bytes:
     """Vector PDF drawn by skia: shapes stay vector, text stays selectable, images are embedded.
 
     Pages have the document's physical size: a user unit (CSS pixel) is 3/4 of a point, 96 per
@@ -66,6 +67,12 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         How colours the press cannot print are brought into its range, for a CMYK `icc`.
         Defaults to None, relative colorimetric with black point compensation: printable
         colours stay exact and the darkest black becomes the press's darkest ink.
+    standard : {"pdf/x-4"}, optional
+        Write a file that conforms to a print standard; needs a CMYK `icc`. ``"pdf/x-4"`` adds
+        the version keys, XMP metadata, a trim and bleed box on every page (the page itself) and
+        a file identifier, and keeps transparency live, as PDF/X-4 allows. PDF/X requires a
+        title: `title` defaults to ``"Untitled"``. Dates are ``SOURCE_DATE_EPOCH`` when set, so
+        two builds are identical. Defaults to None, a plain PDF.
 
     Returns
     -------
@@ -75,8 +82,8 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     Raises
     ------
     ValueError
-        If `units_per_inch` is not above 0, `icc` is not sRGB or a CMYK profile, or `intent`
-        is unknown.
+        If `units_per_inch` is not above 0, `icc` is not sRGB or a CMYK profile, `intent`
+        is unknown, or `standard` is unknown or given without a CMYK `icc`.
 
     Notes
     -----
@@ -102,10 +109,23 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     >>> _ = doc.rect(0, 0, "50mm", "30mm", fill="teal")
     >>> b"/GTS_PDFX" in svg.export.export(doc, "pdf", icc=press, intent="perceptual")
     True
+
+    The same file as PDF/X-4, the standard most print shops accept:
+
+    >>> data = svg.export.export(doc, "pdf", icc=press, title="Card", standard="pdf/x-4")
+    >>> b"/GTS_PDFXVersion (PDF/X-4)" in data
+    True
     """
+    from ...._internal._color._icc_output import output_profile, print_intent
     from ...._internal._color._sentinels import device_sentinels
     from ._pdf_boxes import exact_media_boxes
 
+    print_intent(intent)
+    target = output_profile(icc) if icc is not None else None
+    if standard is not None:
+        from ._pdf_x import check_standard
+
+        check_standard(standard, target.space if target is not None else None)
     stream = skia.DynamicMemoryWStream()
     metadata = skia.PDF.Metadata()
     if title:
@@ -116,12 +136,8 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     sizes: list[tuple[float, float]] = []
     pages = document if isinstance(document, Sequence) else [document]
     with device_sentinels(page.root for page in pages) as table:
-        _draw_pages(pdf_document, pages, sizes, units_per_inch, text)
+        _draw_pages(pdf_document, pages, sizes, units_per_inch, text, press=target is not None and target.space == "CMYK")
     data = exact_media_boxes(bytes(stream.detachAsData()), sizes)
-    from ...._internal._color._icc_output import output_profile, print_intent
-
-    print_intent(intent)
-    target = output_profile(icc) if icc is not None else None
     from ._pdf_cmyk import kept_images
 
     press = target is not None and target.space == "CMYK"
@@ -138,11 +154,18 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         from ._pdf_cmyk import to_cmyk
 
         data = to_cmyk(data, target, intent=intent, kept=kept, device=table)
-    return with_output_intent(data, target)
+    data = with_output_intent(data, target)
+    if standard is None:
+        return data
+    from .._stamp import build_time
+    from ._pdf_x import with_standard
+
+    return with_standard(data, standard, title=title, author=author,
+                         moment=build_time().strftime("%Y-%m-%dT%H:%M:%SZ"))
 
 
 def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[float, float]],
-                units_per_inch: float, text: bool) -> None:
+                units_per_inch: float, text: bool, *, press: bool) -> None:
     from ...._internal._render._rendering import view_matrix
     from ...._internal._typography._font_match import static_fonts
     from ....ops.render import page_size, paint_tree
@@ -157,7 +180,7 @@ def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[
             canvas = pdf_document.beginPage(*page_points(*sizes[-1]))
             canvas.scale(1 / points, 1 / points)
             paint_tree(canvas, page.root, lambda text: text, width, height,
-                       view=view_matrix(page, width, height), viewport=True, native_text=text)
+                       view=view_matrix(page, width, height), viewport=True, native_text=text, pad_spreads=press)
         _links(canvas, page)
         pdf_document.endPage()
     pdf_document.close()
@@ -395,10 +418,10 @@ def read_eps(data: bytes) -> Document:
 class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=True, priority=PRIORITY_BINARY):
     def write(self, document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,
               text: bool = True, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
-              intent: RenderingIntent | None = None, **options: Any) -> bytes:
+              intent: RenderingIntent | None = None, standard: PdfStandard | None = None, **options: Any) -> bytes:
         """Vector PDF drawn by skia: shapes stay vector, text stays selectable, images are embedded."""
         return pdf(document, title=title, author=author, text=text, units_per_inch=units_per_inch, icc=icc,
-                   intent=intent, **options)
+                   intent=intent, standard=standard, **options)
 
     def read(self, data: bytes, *, page: int | None = 0, **options: Any) -> Document | list[Document]:
         """The paths, images, clips and text of a PDF page as elements."""

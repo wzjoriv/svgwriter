@@ -144,7 +144,9 @@ def primitive_filter(primitive: Element, first: Any, second: Any, scale: tuple[f
                                         first)
     if tag == "feComponentTransfer":
         matrix = _linear_transfer(primitive)
-        made = skia.ColorFilters.Matrix(matrix) if matrix else _table_transfer(primitive)
+        from ._transfer import transfer_filter
+
+        made = skia.ColorFilters.Matrix(matrix) if matrix else transfer_filter(primitive) or _table_transfer(primitive)
         return skia.ImageFilters.ColorFilter(made, first)
     if tag == "feColorMatrix":
         matrix = _color_matrix(primitive)

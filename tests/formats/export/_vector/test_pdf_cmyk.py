@@ -107,13 +107,26 @@ def test_gradients_are_separated(cmyk_press):
     assert patterns and all(p["Shading"]["ColorSpace"] == "DeviceCMYK" for p in patterns)
 
 
-def test_gradients_skia_writes_as_programs_are_tagged_srgb(cmyk_press):
+@pytest.mark.parametrize("spread", ["reflect", "repeat"])
+def test_reflecting_and_repeating_gradients_are_separated(cmyk_press, spread):
+    doc = svg.Document(60, 60)
+    doc.rect(0, 0, 60, 60, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"), x2=0.3,
+                                                   spreadMethod=spread))
+    doc.circle(30, 30, 20, fill=svg.RadialGradient(svg.Stop(0, "gold"), svg.Stop(1, "teal"), r=0.2,
+                                                   spreadMethod=spread))
+    data = doc.export("pdf", icc=cmyk_press)
+    assert b"/DeviceRGB" not in data and b"/ICCBased" not in data
+    assert b"/FunctionType 4" not in data
+    patterns = [v for v in _objects(data).values() if isinstance(v, dict) and v.get("PatternType") == 2]
+    assert len(patterns) == 2 and all(p["Shading"]["ColorSpace"] == "DeviceCMYK" for p in patterns)
+    check_xref(data)
+
+
+def test_screen_pdf_keeps_reflecting_gradients_as_drawn():
     doc = svg.Document(60, 60)
     doc.rect(0, 0, 60, 60, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"), x2=0.3,
                                                    spreadMethod="reflect"))
-    data = doc.export("pdf", icc=cmyk_press)
-    assert b"/DeviceRGB" not in data and b"/ICCBased" in data
-    check_xref(data)
+    assert b"/FunctionType 4" in doc.export("pdf")
 
 
 def test_images_become_four_channel_cmyk(cmyk_press):
@@ -128,7 +141,7 @@ def test_images_become_four_channel_cmyk(cmyk_press):
     assert sum("SMask" in s.info for s in colour) == 1
 
 
-def test_masks_stay_as_drawn(cmyk_press):
+def test_masks_hold_no_ink(cmyk_press):
     doc = svg.Document(100, 100)
     mask = svg.Mask()
     mask.add(svg.Rect(0, 0, 50, 100, fill="white"))
