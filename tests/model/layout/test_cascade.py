@@ -81,6 +81,18 @@ def test_saves_and_reopens_with_its_angles():
     assert _rounded(back.to_string()) == _rounded(text)
 
 
+def test_reopens_whatever_its_seed():
+    doc = svg.Document(200, 200)
+    for seed in (*range(40), 304):
+        doc.add(svg.Cascade(*[card() for _ in range(3)], offset=(8, -6), rotate=(-20, 20), reverse=True, seed=seed))
+    text = doc.to_string()
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        back = svg.Document.from_string(text)
+    assert not [w for w in caught if w.category is svg.errors.ComponentWarning]
+    assert all(type(deck) is svg.Cascade for deck in back)
+
+
 def _rounded(text: str) -> str:
     """The markup with numbers to 2 decimals: reopening may move a turned card by the last saved digit."""
     return re.sub(r"-?\d+\.\d+", lambda found: f"{float(found.group()):.2f}", text)
