@@ -289,17 +289,23 @@
       <feColorMatrix id="feColorMatrix11" in="feGaussianBlur12-out" type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1" result="feColorMatrix11-out"/>
       <feComposite in="SourceGraphic" in2="feColorMatrix11-out" operator="arithmetic" k1="0.6" k2="0.4"/>
     </filter>
-    <filter id="filter43" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <filter id="filter43" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+      <feColorMatrix id="feColorMatrix12" type="matrix" values="0.4745 0.4441 0.1091 0 0.056 0.2015 0.6437 0.097 0 0.056 0.1571 0.3084 0.3232 0 0.056 0 0 0 1 0" result="feColorMatrix12-out"/>
+      <feGaussianBlur id="feGaussianBlur13" in="SourceAlpha" stdDeviation="0.2" result="feGaussianBlur13-out"/>
+      <feColorMatrix id="feColorMatrix13" in="feGaussianBlur13-out" type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1" result="feColorMatrix13-out"/>
+      <feComposite in="feColorMatrix12-out" in2="feColorMatrix13-out" operator="arithmetic" k1="0.35" k2="0.65"/>
+    </filter>
+    <filter id="filter44" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="1.075 0 0 0 0.015 0 1.015 0 0 0.005 0 0 0.9 0 0 0 0 0 1 0"/>
     </filter>
-    <filter id="filter44" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <filter id="filter45" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence6" baseFrequency="0.04" numOctaves="4" seed="0" type="fractalNoise" result="feTurbulence6-out"/>
       <feDisplacementMap id="feDisplacementMap2" in="SourceGraphic" in2="feTurbulence6-out" scale="8" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
-      <feGaussianBlur id="feGaussianBlur13" in="feDisplacementMap2-out" stdDeviation="0.8" result="feGaussianBlur13-out"/>
-      <feComposite id="feComposite18" in="feGaussianBlur13-out" in2="feGaussianBlur13-out" operator="arithmetic" k1="0.6" k2="0.7" result="feComposite18-out"/>
+      <feGaussianBlur id="feGaussianBlur14" in="feDisplacementMap2-out" stdDeviation="0.8" result="feGaussianBlur14-out"/>
+      <feComposite id="feComposite18" in="feGaussianBlur14-out" in2="feGaussianBlur14-out" operator="arithmetic" k1="0.6" k2="0.7" result="feComposite18-out"/>
       <feColorMatrix in="feComposite18-out" type="saturate" values="1.3"/>
     </filter>
-    <filter id="filter45" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <filter id="filter46" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feTurbulence id="feTurbulence7" baseFrequency="0 0.025" numOctaves="1" seed="0" type="fractalNoise" result="feTurbulence7-out"/>
       <feDisplacementMap in="SourceGraphic" in2="feTurbulence7-out" scale="24" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
@@ -347,9 +353,10 @@
   <text x="400" y="894" fill="#475569" font-size="12" text-anchor="middle">spot_light</text>
   <text x="512" y="894" fill="#475569" font-size="12" text-anchor="middle">threshold</text>
   <text x="624" y="894" fill="#475569" font-size="12" text-anchor="middle">vignette</text>
-  <text x="64" y="1022" fill="#475569" font-size="12" text-anchor="middle">warm</text>
-  <text x="176" y="1022" fill="#475569" font-size="12" text-anchor="middle">watercolor</text>
-  <text x="288" y="1022" fill="#475569" font-size="12" text-anchor="middle">wave</text>
+  <text x="64" y="1022" fill="#475569" font-size="12" text-anchor="middle">vintage</text>
+  <text x="176" y="1022" fill="#475569" font-size="12" text-anchor="middle">warm</text>
+  <text x="288" y="1022" fill="#475569" font-size="12" text-anchor="middle">watercolor</text>
+  <text x="400" y="1022" fill="#475569" font-size="12" text-anchor="middle">wave</text>
   <rect x="34" y="34" width="60" height="60" rx="8" fill="#f59e0b" stroke="#78350f" filter="url(#filter1)"/>
   <rect x="146" y="34" width="60" height="60" rx="8" fill="#f59e0b" stroke="#78350f" filter="url(#filter2)"/>
   <rect x="258" y="34" width="60" height="60" rx="8" fill="#f59e0b" stroke="#78350f" filter="url(#filter3)"/>
@@ -399,4 +406,5 @@
   <rect x="34" y="930" width="60" height="60" rx="8" fill="#f59e0b" stroke="#78350f" filter="url(#filter43)"/>
   <rect x="146" y="930" width="60" height="60" rx="8" fill="#f59e0b" stroke="#78350f" filter="url(#filter44)"/>
   <rect x="258" y="930" width="60" height="60" rx="8" fill="#f59e0b" stroke="#78350f" filter="url(#filter45)"/>
+  <rect x="370" y="930" width="60" height="60" rx="8" fill="#f59e0b" stroke="#78350f" filter="url(#filter46)"/>
 </svg>

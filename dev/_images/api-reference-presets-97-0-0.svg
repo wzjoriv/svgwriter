@@ -1,30 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="56.192" viewBox="-19.7692 6.2617 92.6511 26.0312" version="1.1">
-  <style type="text/css">.s8cfe55_filtered-1{filter:url(#s8cfe55_filter1)}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="83.3564" viewBox="-2.7631 4.1364 80.78 33.6676" version="1.1">
+  <style type="text/css">.sbfedad_filtered-1{filter:url(#sbfedad_filter1)}</style>
+  <style id="sbfedad_svgwriter-theme" type="text/css">.sbfedad_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <linearGradient id="s8cfe55_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#e0fbfc"/>
-      <stop offset="0.1" stop-color="#d0f0f4"/>
-      <stop offset="0.2" stop-color="#c1e4ed"/>
-      <stop offset="0.3" stop-color="#b2d9e6"/>
-      <stop offset="0.4" stop-color="#a4cddf"/>
-      <stop offset="0.5" stop-color="#98c1d9"/>
-      <stop offset="0.6" stop-color="#8cb7d1"/>
-      <stop offset="0.7" stop-color="#80adc8"/>
-      <stop offset="0.8" stop-color="#74a3c0"/>
-      <stop offset="0.9" stop-color="#6899b8"/>
-      <stop offset="1" stop-color="#5c8fb0"/>
-    </linearGradient>
-    <filter id="s8cfe55_filter1" x="-0.2976" y="-0.9" width="1.5953" height="2.8" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s8cfe55_feGaussianBlur1" in="SourceGraphic" stdDeviation="5.508 0" result="feGaussianBlur1-out"/>
-      <feOffset id="s8cfe55_feOffset1" in="feGaussianBlur1-out" dx="-6.885" dy="0" result="feOffset1-out">
-        <animate attributeName="dx" values="-4.131;-11.016;-4.131" dur="1.6s" repeatCount="indefinite"/>
-      </feOffset>
-      <feColorMatrix id="s8cfe55_feColorMatrix1" in="feOffset1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.55 0" result="feColorMatrix1-out"/>
+    <filter id="sbfedad_filter1" x="-0.2742" y="-0.9" width="1.5483" height="2.8" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sbfedad_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.612" result="feGaussianBlur1-out"/>
+      <feOffset id="sbfedad_feOffset1" in="feGaussianBlur1-out" dx="1.29" dy="1.29" result="feOffset1-out"/>
+      <feFlood id="sbfedad_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sbfedad_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sbfedad_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
-        <feMergeNode in="feColorMatrix1-out"/>
+        <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" fill="url(#s8cfe55_linearGradient1) #9ac3d7" class="s8cfe55_filtered-1">Wind</text>
+  <text x="0" y="30" font-size="30" fill="#0f766e" stroke="white" stroke-width="2.58" stroke-linejoin="round" paint-order="stroke" class="sbfedad_filtered-1">NEW</text>
 </svg>
