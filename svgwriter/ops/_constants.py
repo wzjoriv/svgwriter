@@ -64,6 +64,9 @@ __all__ = [
     "CONVOLVE_ORDER",
     "EDGE_MODES",
     "PICTURE_BOUNDS",
+    "LAYER_TEXT",
+    "BOX_BLUR_SIGMA",
+    "GAUSSIAN_REACH",
     "SOURCE_GRAPHIC",
     "LIGHT_SOURCES",
     "SPOT_CUTOFF",
@@ -117,6 +120,9 @@ CHANNELS: Final = {"R": skia.ColorChannel.kR, "G": skia.ColorChannel.kG, "B": sk
                    "A": skia.ColorChannel.kA}
 LINEAR_RGB: Final = "linearRGB"
 CONVOLVE_ORDER: Final = 3
+LAYER_TEXT: Final = "_layer_text"
+BOX_BLUR_SIGMA: Final = 4.0
+GAUSSIAN_REACH: Final = 3
 EDGE_MODES: Final = {"duplicate": skia.TileMode.kClamp, "wrap": skia.TileMode.kRepeat, "none": skia.TileMode.kDecal}
 LIGHT_SOURCES: Final = frozenset({"feDistantLight", "fePointLight", "feSpotLight"})
 LIGHTING: Final = frozenset({"feDiffuseLighting", "feSpecularLighting"})
