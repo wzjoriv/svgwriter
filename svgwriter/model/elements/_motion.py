@@ -16,6 +16,7 @@ from ..._internal._typing import P
 from ..theme.theme import motion_defaults
 from ._motion_change import ChangePresets
 from ._motion_events import Triggered
+from ._motion_params import parameter_preset, parameters_of, tween_parameter
 from ._motion_reveal import RevealPresets
 from ._motion_transform import TransformPresets, timing
 from .animation import Animate, Set
@@ -69,6 +70,11 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
     one instant, so they take only the moment. Presets added with
     :data:`@svg.registry.animation <svgwriter.library.registry.animation>` are methods too, and so are per-frame
     animations (``@svg.registry.animation(per_frame=True)``), which attach to the scene owning the element.
+
+    On a component, each parameter is a method too (``gauge.animate.value(70, 1)``; a preset of the same name
+    wins, and ``tween`` reaches the parameter then): the component is redrawn over time. In a scene that owns
+    it, the scene redraws it every frame; anywhere else it is redrawn at 30 samples a second and the changes are
+    written as SMIL on the parts that change, so the animation plays in every format that plays SMIL.
 
     Parameters
     ----------
@@ -178,12 +184,14 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 
     def __getattr__(self, name: str) -> Any:
         function = ANIMATIONS.find(name)
-        if function is None:
-            raise ANIMATIONS.missing(name)
-        return self._preset(name, function)
+        if function is not None:
+            return self._preset(name, function)
+        if name in parameters_of(self.element):
+            return parameter_preset(self, name)
+        raise ANIMATIONS.missing(name)
 
     def __dir__(self) -> list[str]:
-        return sorted({*super().__dir__(), *ANIMATIONS})
+        return sorted({*super().__dir__(), *ANIMATIONS, *parameters_of(self.element)})
 
     def _preset(self, name: str, function: Callable[..., Any]) -> Callable[..., Motion]:
         """The method ``element.animate.<name>`` for a registered *function*, keyframe or per-frame."""
@@ -251,7 +259,28 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 
     def tween(self, attribute: str, start: Any, end: Any, dur: float | None = None, *, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
-        """Change any attribute from *start* to *end* (numbers, lengths, colors, lists)."""
+        """Change any attribute from *start* to *end* (numbers, lengths, colors, lists).
+
+        On a component, a parameter of that name is tweened instead, redrawing the component over time (see
+        the parameter methods above); it does not repeat.
+
+        Raises
+        ------
+        ValueError
+            If *attribute* is a component parameter and *repeat* is given.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dot = svg.circle(10, 10, 5)
+        >>> _ = dot.animate.tween("r", 5, 9, 1)
+        >>> dot.children[-1].get("to")
+        9
+        """
+        if attribute in parameters_of(self.element):
+            tween_parameter(self.element, attribute, end, dur, begin=begin, start=start, freeze=freeze, ease=ease,
+                            repeat=repeat)
+            return self
         dur, ease = motion_defaults(self.element, dur, ease)
         return self._add(Animate(attribute_name=attribute, from_=start, to=end,
                                  **timing(dur, begin, repeat, freeze, ease)))

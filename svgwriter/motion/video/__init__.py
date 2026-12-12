@@ -21,7 +21,7 @@ Example
 
 from __future__ import annotations
 
-from . import per_frame
+from . import _bake_parameters, per_frame  # noqa: F401 - _bake_parameters fills PLAYERS
 from ._cache import clear_cache
 from ._ffmpeg import find_ffmpeg
 from .animation import (

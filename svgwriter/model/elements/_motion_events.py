@@ -12,7 +12,9 @@ from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 
 if TYPE_CHECKING:
-    from ...types import EventLike
+    from collections.abc import Callable
+
+    from ...types import EaseLike, EventLike
     from ._motion import Motion
     from .core import Element
 
@@ -127,6 +129,17 @@ class Triggered:
         self.source.ensure_id()
 
     def __getattr__(self, name: str) -> Any:
+        from ..._internal._presets import ANIMATIONS
+        from ._motion_params import parameter_preset, parameters_of
+
+        if name in parameters_of(self.motion.element) and ANIMATIONS.find(name) is None:
+            tween = parameter_preset(self.motion, name, (self.source, self.event))
+
+            def parameter(*args: Any, **options: Any) -> Triggered:
+                tween(*args, **options)
+                return self
+
+            return parameter
         preset = getattr(self.motion, name)
         if not callable(preset):
             return preset
@@ -144,6 +157,27 @@ class Triggered:
 
     def __dir__(self) -> list[str]:
         return dir(self.motion)
+
+    def tween(self, attribute: str, start: Any, end: Any, dur: float | None = None, *, begin: float = 0.0,
+              repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Triggered:
+        """:meth:`Motion.tween <svgwriter.Motion.tween>` started by the event, a component parameter too.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dot = svg.Document(20, 20).circle(10, 10, 5, id="dot")
+        >>> _ = dot.animate.on("click").tween("r", 5, 8, 0.3)
+        >>> str(dot.children[-1].get("begin"))
+        'dot.click'
+        """
+        from ._motion_params import parameters_of, tween_parameter
+
+        if attribute not in parameters_of(self.motion.element):
+            started: Callable[..., Triggered] = self.__getattr__("tween")
+            return started(attribute, start, end, dur, begin=begin, repeat=repeat, freeze=freeze, ease=ease)
+        tween_parameter(self.motion.element, attribute, end, dur, begin=begin, start=start, freeze=freeze, ease=ease,
+                        repeat=repeat, trigger=(self.source, self.event))
+        return self
 
 
 def play_back(animation: Element, begin: EventStart) -> None:

@@ -242,3 +242,27 @@ def test_looping_scenes_repeat_forever():
     looped = Spin().bake(fps=4).to_string()
     once = Spin().bake(fps=4, loop=False).to_string()
     assert 'repeatCount="indefinite"' in looped and 'repeatCount="indefinite"' not in once
+
+
+def test_a_component_redrawn_by_update_bakes_its_parts_in_place() -> None:
+    @svg.component("test.bake.meter")
+    class Meter(svg.Group):
+        value: float = 0.0
+
+        def draw(self) -> dict[str, svg.Element]:
+            return {"bar": svg.rect(0, 0, 100 * self.value, 8, fill="teal"), "dot": svg.circle(0, 20, 2)}
+
+    def build(scene: svg.Scene, doc: svg.Document) -> None:
+        scene.meter = doc.add(Meter())  # type: ignore[attr-defined]
+
+    def update(scene: svg.Scene, seconds: float) -> None:
+        scene.meter.value = seconds  # type: ignore[attr-defined]
+
+    try:
+        baked = baked_quietly(scene_of(build, update))
+        group = baked[0]
+        assert [child.tag for child in group.children] == ["rect", "circle"]
+        assert [node.get("values") for node in smil(group[0])] == ["0;100"]
+        assert not smil(group[1])
+    finally:
+        svg.registry.component.unregister("test.bake.meter")

@@ -213,6 +213,18 @@ tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=
 svg.registry.interaction.unregister("nudge")
 ```
 
+## Component parameters
+
+A component's parameters animate through the same namespace: `gauge.animate.value(70, 1)` tweens the
+`value` parameter and the component redraws itself along the way, written as SMIL on the parts that
+change (or drawn frame by frame in a scene). Timing options, `animate.on(...)` and `tween("value", ...)`
+work as for the presets above; see [Animating parameters](components.md#animating-parameters).
+
+```python
+bars = svg.charts.Bar([1, 4, 2])
+bars.animate.data([3, 2, 4], 0.6, ease="ease-in-out")
+```
+
 ## Presets of your own
 
 A reusable animation is a typed function decorated with `@svg.registry.animation`. Its first positional
