@@ -13,7 +13,8 @@ import svgwriter as svg
 
 # %% [markdown]
 # The brand is one function of a hue: it makes a theme whose primary colour comes from OKLCH, so every hue
-# gives the same lightness and readable ink.
+# gives the same lightness and readable ink. A row of tiles for six hues shows it: each tile is the primary
+# colour, with "Aa" in the ink chosen for it and a dot of the accent.
 
 # %%
 NAME, FONT = "Crumb & Co.", "Georgia, serif"
@@ -30,7 +31,15 @@ def brand(hue: float) -> svg.Theme:
     )
 
 
-brand(40).palette.primary
+HUES = (20, 40, 90, 150, 220, 300)
+preview = svg.Document(len(HUES) * 70 + 10, 100)
+for index, hue in enumerate(HUES):
+    palette = brand(hue).palette
+    tile = preview.rect(10 + index * 70, 10, 60, 60, rx=12, fill=palette.primary)
+    preview.text("Aa", font_size=22, font_weight="bold", fill=palette.on_primary, font_family=FONT).center = tile.center
+    preview.circle(0, 0, 5, fill=palette.accent).center = tile.top_right + (-11, 11)
+    preview.text(f"{hue}°", font_size=12, fill="#57534e", font_family=FONT).top_center = tile.bottom_center + (0, 8)
+preview
 
 # %% [markdown]
 # The logo: a round loaf cut with three scores, drawn from the theme like the logo in lesson 2.

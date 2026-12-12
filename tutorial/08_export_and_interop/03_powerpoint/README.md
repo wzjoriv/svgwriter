@@ -21,27 +21,30 @@ THEME = svg.themes.get("light").replace(
     fonts={"sizes": {"title": 30, "subtitle": 12, "text": 13}})
 
 
-def slide(title: str, subtitle: str, *, y: float = 64, size: float = 30) -> svg.Document:
-    """An empty slide with a bold title, *size* units tall, and a quiet subtitle under it."""
+def slide(title: str, subtitle: str, *, y: float = 64, size: float = 30,
+          subtitle_size: float = 12) -> svg.Document:
+    """An empty slide with a bold title, *size* units tall, and a quiet subtitle 12 units under it."""
     doc = svg.Document(WIDTH, HEIGHT, theme=THEME)
     doc.rect(0, 0, WIDTH, HEIGHT).as_role("background")
     heading = doc.text(title, x=MARGIN, y=y, font_size=size).as_role("title")
-    doc.text(subtitle).as_role("subtitle").top_left = heading.bottom_left + (0, 8)
+    doc.text(subtitle).as_role("subtitle").update(font_size=subtitle_size).below(heading, gap=12, align="left")
     return doc
 ```
 
 The cover is a product shot, drawn with shapes: a speaker made of a rounded body, a glowing ring and a soft
-shadow, all painted with gradients, on a pale disc. Gradients stay gradients in PowerPoint.
+shadow, all painted with gradients, on a pale disc. Gradients stay gradients in PowerPoint. The words make
+one column beside it: a small orange line above the title, the title, and the tagline as its subtitle.
 
 ```python
-cover = slide("Meet Halo.", "Launch review, spring 2026", y=130, size=40)
+cover = slide("Meet Halo.", "Sound you can see.", y=146, size=44, subtitle_size=18)
+cover.text("LAUNCH REVIEW \N{MIDDLE DOT} SPRING 2026", x=MARGIN, y=96).as_role("text").update(
+    fill="#e04e12", font_size=10, font_weight="bold", letter_spacing=1.5)
 cover.circle(360, 135, 96, fill="#ebe8e1")
 cover.ellipse(360, 234, 70, 9, fill=svg.RadialGradient(svg.Stop(0, "#0b0f19", 0.4), svg.Stop(1, "#0b0f19", 0)))
 cover.rect(310, 66, 100, 168, rx=44, fill=svg.LinearGradient.horizontal("#1b1f29", "#4a5161", "#14171f"))
 cover.rect(320, 96, 10, 110, rx=5, fill=svg.LinearGradient.vertical("white", "#1b1f29"), opacity=0.25)
 cover.ellipse(360, 80, 30, 6, fill="none", stroke="#e04e12", stroke_width=3)
 cover.circle(360, 214, 2.5, fill="#e04e12")
-cover.text("Sound you can see.", x=MARGIN, y=HEIGHT - 32).as_role("text")
 cover
 ```
 

@@ -115,6 +115,10 @@ Save the strip.
 strip.save("03_photo_colours.svg")
 ```
 
+```text
+WindowsPath('03_photo_colours.svg')
+```
+
 ## The photo as colours
 
 `svg.Color` holds one colour or a whole grid of them. `astronaut.color` is the portrait as a `(600, 480)`
@@ -132,17 +136,20 @@ print(one.shape, colors.shape, colors[0, 0], colors.mean())
 
 `astronaut.color` is tied to the picture, so writing into it edits the photo. Work on a copy to keep the
 original: slicing crops, and `to("oklch")` gives channels you can reach by index (`c[..., 0]`) or by name
-(`c["l"]`, `c["c"]`, `c["hue"]`). Here the face is cropped, and its dark pixels get a deep blue.
+(`c["l"]`, `c["c"]`, `c["hue"]`). A comparison of channels gives a mask, True where a pixel matches, and
+indexing with the mask changes only those pixels. Here the portrait is cropped closer, keeping its shape, the
+mask picks the suit (colourful pixels with a hue near orange) and only those turn to a blue hue; the skin,
+hair and backdrop are untouched.
 
 ```python
-face = colors[60:360, 90:390].to("oklch")
-face[face["l"] < 0.35] = svg.Color.parse("#1e3a8a")
-face[..., 0] *= 1.05
-face_picture = svg.Image(face)
-face_picture
+portrait = colors[40:490, 60:420].to("oklch")
+suit = (portrait["c"] > 0.09) & (np.abs((portrait["hue"] - 50 + 180) % 360 - 180) < 25)
+portrait[suit, 2] = 255
+blue_suit = svg.Image(portrait)
+blue_suit
 ```
 
-<p align="center"><img src="outputs/21-1.png" alt="Output of cell 21" width="304"></p>
+<p align="center"><img src="outputs/21-1.png" alt="Output of cell 21" width="364"></p>
 
 `+`, `-`, `*` and `/` work channel by channel in the left colour's space. Brightening can push values past
 what a screen shows, so `clip()` clamps them to the space's range, and `to_gamut()` instead lowers chroma
@@ -185,7 +192,7 @@ meant for print.
 
 ```python
 TILE, MARGIN = svg.mm(np.array([50.0, 4.0]))
-tiles = {"face": face_picture, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
+tiles = {"blue suit": blue_suit, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
          "false colour": false_colour}
 maths = svg.Document(len(tiles) * (TILE + MARGIN) + MARGIN, TILE * ROWS / COLUMNS + 2 * MARGIN + 18)
 maths.rect(0, 0, maths.root.width, maths.root.height, fill="#0f172a")
@@ -204,4 +211,8 @@ Save it. Next: [4.4 Filters](../04_filters/) adds shadows and glows.
 
 ```python
 maths.save("03_colour_maths.svg")
+```
+
+```text
+WindowsPath('03_colour_maths.svg')
 ```

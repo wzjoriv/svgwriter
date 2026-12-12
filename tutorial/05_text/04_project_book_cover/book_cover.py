@@ -41,12 +41,13 @@ FAMILY, HEAVIEST = heavy_family()
 print(FAMILY, HEAVIEST)
 
 # %% [markdown]
-# A deep green cover with a rising moon and a river of three soft waves.
+# A deep green cover with a moon rising just above a river of three soft waves, low enough to leave the top
+# of the cover to the title.
 
 # %%
 cover = svg.Document(WIDTH, HEIGHT)
 cover.rect(0, 0, WIDTH, HEIGHT, fill=svg.LinearGradient.vertical("#064e3b", INK))
-cover.circle(WIDTH * 0.7, 190, 70, fill=GOLD, opacity=0.9)
+cover.circle(WIDTH * 0.66, 244, 52, fill=GOLD, opacity=0.9)
 with cover.group() as river:
     for index in range(3):
         y = 300 + index * 26
