@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, TypedDict
 if TYPE_CHECKING:
     from ...._internal._typing import FillRule, Opacity
     from ....ops.typeface import Typeface
-    from ....types import ColorLike, FontVariations, LengthLike, OpticalSizing
+    from ....types import ColorLike, FontKerning, FontVariations, LengthLike, OpticalSizing
     from ..core import Element
     from ..text import TextDecoration
 
@@ -20,8 +20,8 @@ class PresentationKeywords(TypedDict, total=False):
     """Typed keywords for the presentation attributes without a named parameter in `PresentationAttributes`.
 
     Together with the parameters of :class:`PresentationAttributes` they cover
-    every SVG 1.1 presentation attribute, plus the CSS font variation properties
-    (``font_variation_settings``, ``font_optical_sizing``), which are written to the inline ``style``. The generated element signatures
+    every SVG 1.1 presentation attribute, plus the CSS font properties ``font_variation_settings``,
+    ``font_optical_sizing`` and ``font_kerning``, which are written to the inline ``style``. The generated element signatures
     list them as keyword-only parameters; the values reach the element
     through ``**kwargs`` like any other attribute.
 
@@ -56,6 +56,7 @@ class PresentationKeywords(TypedDict, total=False):
     font_variant: str | None
     font_variation_settings: FontVariations | None
     font_optical_sizing: OpticalSizing | None
+    font_kerning: FontKerning | None
     glyph_orientation_horizontal: float | str | None
     glyph_orientation_vertical: float | str | None
     image_rendering: str | None

@@ -11,13 +11,14 @@ from typing import Any
 from ..._internal._constants import MULTI_ROWS
 from ..._internal._platform import missing
 from ...model.color import parse_color
+from .._assets import asset
 from ._choices import ColorPicker, Dropdown, MultiSelect, Segmented, Swatches, Text, Toggle
 from ._constants import (
     CONTROLS_WIDTH,
     ERROR_STYLE,
     GRID_COLUMNS,
     GRID_GAP,
-    IMAGE_RULE,
+    IMAGE_SHEET,
     IMAGE_STYLE,
     LABEL_WIDTH,
     PANEL_SUMMARY,
@@ -29,6 +30,8 @@ from ._constants import (
 from ._control import Control
 from ._interact import Changed
 from ._numbers import Number, RangeSlider, Slider
+
+_PACKAGE = __name__.rpartition(".")[0]
 
 __all__ = ["NotebookBackend"]
 
@@ -181,7 +184,7 @@ class NotebookBackend:
 
     def draw(self, svg: str) -> None:
         """Replace the drawing."""
-        self._image.value = f'{IMAGE_RULE}<div class="svgwriter-drawing" style="{IMAGE_STYLE}">{svg}</div>'
+        self._image.value = f'<style>{asset(_PACKAGE, IMAGE_SHEET)}</style><div class="svgwriter-drawing" style="{IMAGE_STYLE}">{svg}</div>'
 
     def fail(self, message: str | None) -> None:
         """Show or clear the error."""

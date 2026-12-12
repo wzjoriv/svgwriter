@@ -1,0 +1,178 @@
+"""
+Filter graphs run on half-float pixels, with Gaussian blurs computed directly on the pixels.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable
+from typing import Any
+
+import numpy as np
+import skia
+
+from .._constants import BOX_BLUR_SIGMA, GAUSSIAN_REACH, PICTURE_BOUNDS
+
+__all__ = ["filter_in_float"]
+
+
+def _span(pixels: np.ndarray, axis: int, start: int, stop: int) -> np.ndarray:
+    """The slice ``start:stop`` of *pixels* along *axis*."""
+    return pixels[(slice(None),) * axis + (slice(start, stop),)]
+
+
+def _box(pixels: np.ndarray, axis: int, before: int, after: int) -> np.ndarray:
+    """Sum of each pixel's window from *before* pixels back to *after* ahead along *axis*, zero outside."""
+    size = before + after + 1
+    pad = [(0, 0)] * pixels.ndim
+    pad[axis] = (before + 1, after)
+    sums = np.cumsum(np.pad(pixels, pad), axis=axis)
+    length = pixels.shape[axis]
+    return np.subtract(_span(sums, axis, size, size + length), _span(sums, axis, 0, length))
+
+
+def _gaussian(pixels: np.ndarray, axis: int, sigma: float) -> np.ndarray:
+    """*pixels* blurred along *axis*: the exact kernel below ``BOX_BLUR_SIGMA``, three box passes above, as SVG allows."""
+    if sigma <= 0:
+        return pixels
+    if sigma >= BOX_BLUR_SIGMA:
+        d = math.floor(sigma * 3 * math.sqrt(2 * math.pi) / 4 + 0.5)
+        half = d // 2
+        windows = [(half, half)] * 3 if d % 2 else [(half, half - 1), (half - 1, half), (half, half)]
+        margin = 3 * half
+        pad = [(0, 0)] * pixels.ndim
+        pad[axis] = (margin, margin)
+        spread = np.pad(pixels, pad)
+        for before, after in windows:
+            spread = _box(spread, axis, before, after)
+        return _span(spread, axis, margin, margin + pixels.shape[axis]) / math.prod(
+            before + after + 1 for before, after in windows)
+    reach = math.ceil(GAUSSIAN_REACH * sigma)
+    offsets = np.arange(-reach, reach + 1)
+    weights = np.exp(-offsets ** 2 / (2 * sigma * sigma))
+    weights = (weights / weights.sum()).astype(pixels.dtype)
+    pad = [(0, 0)] * pixels.ndim
+    pad[axis] = (reach, reach)
+    padded = np.pad(pixels, pad)
+    length = pixels.shape[axis]
+    result = np.zeros_like(pixels)
+    for index, weight in enumerate(weights):
+        result += weight * _span(padded, axis, index, index + length)
+    return result
+
+
+def _run(image: skia.Image, graph: Any, local: skia.Matrix, size: tuple[int, int]) -> skia.Image | None:
+    """*graph* (placed by *local*) applied to *image*, kept to the top-left *size*; None when nothing is left."""
+    width, height = size
+    whole, subset, offset = skia.IRect.MakeWH(image.width(), image.height()), skia.IRect(), skia.IPoint(0, 0)
+    made = image.makeWithFilter(None, graph.makeWithLocalMatrix(local), whole, skia.IRect.MakeWH(width, height),
+                                subset, offset)
+    if made is None:
+        return None
+    made = made.makeSubset(subset)
+    if made is None:
+        return None
+    if offset.x() == 0 and offset.y() == 0 and made.width() == width and made.height() == height:
+        return made
+    info = skia.ImageInfo.Make(width, height, skia.kRGBA_F16_ColorType, skia.kPremul_AlphaType)
+    surface = skia.Surface.MakeRaster(info)
+    surface.getCanvas().drawImage(made, offset.x(), offset.y())
+    return surface.makeImageSnapshot()
+
+
+def _pixels(image: skia.Image | None, size: tuple[int, int]) -> np.ndarray:
+    """*image* as premultiplied half floats, transparent when None."""
+    if image is None:
+        return np.zeros((size[1], size[0], 4), np.float16)
+    return image.toarray(colorType=skia.kRGBA_F16_ColorType, alphaType=skia.kPremul_AlphaType)
+
+
+class _Atlas:
+    """The source pixels with each blur result stacked below them (a clear row apart), all read by the graph as
+    offsets of its source.
+
+    Skia keeps half floats only along the source's path: an image node feeding another
+    primitive is drawn in 8 bits. Stacking the blurred pixels under the source and reading them
+    back with an offset keeps every step on that path.
+    """
+
+    def __init__(self, image: skia.Image, local: skia.Matrix, inverse: skia.Matrix) -> None:
+        self.size = image.width(), image.height()
+        self.local = local
+        self.rows: list[np.ndarray] = [_pixels(image, self.size)]
+        self._crop = inverse.mapRect(skia.Rect(-PICTURE_BOUNDS, -1, PICTURE_BOUNDS, self.size[1] + 1))
+        self._step = (self.size[1] + 1) / local.getScaleY()
+        self._scales = abs(local.getScaleX()), abs(local.getScaleY())
+        self.source = self.node(0)
+
+    def node(self, index: int) -> Any:
+        """Rows *index* of the atlas as a graph input, placed over the source."""
+        return skia.ImageFilters.Tile(self._crop, self._crop, skia.ImageFilters.Offset(0, -index * self._step, None))
+
+    def image(self) -> skia.Image:
+        """The atlas as one image."""
+        gap = np.zeros((1, self.size[0], 4), np.float16)
+        stacked = np.ascontiguousarray(np.concatenate([part for rows in self.rows for part in (rows, gap)]))
+        return skia.Image.fromarray(stacked, colorType=skia.kRGBA_F16_ColorType, alphaType=skia.kPremul_AlphaType)
+
+    def run(self, graph: Any) -> skia.Image | None:
+        """*graph* applied to the atlas, as an image the size of the source."""
+        return _run(self.image(), graph, self.local, self.size)
+
+    def blur(self, sigma_x: float, sigma_y: float, first: Any) -> Any:
+        """An ``feGaussianBlur`` of *first* with user-space deviations, blurred here and read from the atlas."""
+        pixels = self.rows[0] if first is self.source else _pixels(self.run(first), self.size)
+        pixels = pixels.astype(np.float32)
+        pixels = _gaussian(_gaussian(pixels, 1, sigma_x * self._scales[0]), 0, sigma_y * self._scales[1])
+        self.rows.append(np.clip(pixels, 0.0, None).astype(np.float16))
+        return self.node(len(self.rows) - 1)
+
+
+def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, float, Any], Any] | None], Any],
+                    paint: skia.Paint, content: Callable[[skia.Canvas], None]) -> None:
+    """Run the filter graph on half-float pixels of the clipped area, so blends and linearRGB steps keep every shade.
+
+    A raster layer would hold each step's result in 8 bits, which turns smooth dark gradients into
+    bands once a filter works in linear light. Skia blurs such pixels slowly, so the graph's
+    Gaussian blurs run on the pixels here unless the element is rotated or skewed.
+
+    Parameters
+    ----------
+    canvas : skia.Canvas
+        Destination raster canvas, clipped to the filter region.
+    build : callable
+        Makes the graph (None for none) from the node standing for the source graphic and a blur
+        builder (None and None leave both to skia).
+    paint : skia.Paint
+        Draws the filtered result (its opacity).
+    content : callable
+        Paints the source graphic onto the canvas it is given.
+    """
+    bounds = canvas.getDeviceClipBounds()
+    if bounds.isEmpty():
+        return
+    device = canvas.getTotalMatrix()
+    info = skia.ImageInfo.Make(bounds.width(), bounds.height(), skia.kRGBA_F16_ColorType, skia.kPremul_AlphaType)
+    surface = skia.Surface.MakeRaster(info)
+    offscreen = surface.getCanvas()
+    offscreen.translate(-bounds.x(), -bounds.y())
+    offscreen.concat(device)
+    content(offscreen)
+    image: skia.Image | None = surface.makeImageSnapshot()
+    local = skia.Matrix.Translate(-bounds.x(), -bounds.y()).preConcat(device)
+    inverse = skia.Matrix()
+    if local.getSkewX() or local.getSkewY() or not local.invert(inverse):
+        graph = build(None, None)
+        if graph is not None:
+            image = _run(image, graph, local, (bounds.width(), bounds.height()))
+    else:
+        atlas = _Atlas(image, local, inverse)
+        graph = build(atlas.source, atlas.blur)
+        if graph is not None:
+            image = atlas.run(graph)
+    if image is None:
+        return
+    canvas.save()
+    canvas.resetMatrix()
+    canvas.drawImage(image, bounds.x(), bounds.y(), skia.SamplingOptions(), paint)
+    canvas.restore()

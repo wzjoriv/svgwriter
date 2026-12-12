@@ -187,7 +187,8 @@ def _text_box(document: Document, block: Any) -> TextBox | None:
     from ...._internal._render._layers import ancestry
     from ...._internal._render._rendering import view_matrix
     from ....ops.render import page_size
-    from ._pptx_text import PptxText, scaled
+    from ._pptx_paragraphs import scaled
+    from ._pptx_text import PptxText
 
     local = block.local_bbox
     width, height = page_size(document)
@@ -213,7 +214,7 @@ def _plain_block(block: Any) -> tuple[tuple[Any, ...], Any]:
     from ...._internal._constants import DEFAULT_FONT_SIZE
     from ...._internal._typography._fonts import font_size, font_weight
     from ....model.color.color import Color
-    from ._pptx_text import BoxSettings, plain_paragraphs
+    from ._pptx_paragraphs import BoxSettings, plain_paragraphs
 
     text = block._text()
     size = font_size(text.computed("font-size", DEFAULT_FONT_SIZE))

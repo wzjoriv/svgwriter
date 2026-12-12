@@ -249,3 +249,52 @@ def test_a_text_block_exports_as_a_wrapping_text_box():
     assert paragraph.find(f"{{{A_NS}}}r/{{{A_NS}}}t").text == "one two three four five six"
     shape = pptx.Presentation(io.BytesIO(svg.export.export(doc, "pptx"))).slides[0].shapes[0]
     assert (shape.left, shape.top, shape.width) == (20 * 9525, 30 * 9525, 120 * 9525)
+
+
+def test_text_kerns_in_powerpoint_as_it_was_measured():
+    doc = svg.Document(width=400, height=200)
+    doc.add(svg.Text("AVATAR", x=10, y=50, font_size=30))
+    doc.add(svg.Text("To Ty", x=10, y=120, font_size=30, style="font-kerning: none"))
+    deck = pptx.Presentation(io.BytesIO(doc.export("pptx")))
+    kerns = {shape.text_frame.text: shape.text_frame.paragraphs[0].runs[0].font._rPr.get("kern")
+             for shape in deck.slides[0].shapes if shape.has_text_frame}
+    assert kerns == {"AVATAR": "0", "To Ty": None}
+
+
+def _line_ends(block):
+    ends, baseline = [], None
+    for span in _spans(block):
+        if span.get("y") != baseline:
+            baseline = span.get("y")
+            ends.append(0.0)
+        if span.get("x") is not None:
+            ends[-1] = float(span.get("x"))
+    return ends
+
+
+@pytest.mark.parametrize("align", [PP_ALIGN.JUSTIFY, PP_ALIGN.DISTRIBUTE])
+def test_justified_lines_reach_the_right_edge(align):
+    def build(slide):
+        shape = _box(slide)
+        shape.text_frame.paragraphs[0].alignment = align
+
+    _, (block,) = _blocks(_deck(build))
+    _, (plain,) = _blocks(_deck(lambda slide: _box(slide)))
+    assert block.lines == plain.lines
+    justified, left = _line_ends(block), _line_ends(plain)
+    assert all(a > b for a, b in zip(justified[:-1], left[:-1], strict=True))
+    assert (justified[-1] > left[-1]) == (align == PP_ALIGN.DISTRIBUTE)
+
+
+def test_theme_font_references_read_as_the_theme_typefaces():
+    def build(slide):
+        shape = _box(slide, "Title")
+        properties = shape.text_frame.paragraphs[0].runs[0]._r.get_or_add_rPr()
+        properties.append(parse_xml(f'<a:latin xmlns:a="{A_NS}" typeface="+mj-lt"/>'))
+
+    data = _deck(build)
+    _, (block,) = _blocks(data)
+    major = pptx.Presentation(io.BytesIO(data)).slide_masters[0].part
+    from svgwriter.formats.export._office._pptx_read import read_theme_fonts
+
+    assert block.paragraphs[0].runs[0].family == read_theme_fonts(major)["+mj-lt"]

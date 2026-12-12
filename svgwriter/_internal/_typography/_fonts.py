@@ -31,6 +31,7 @@ from .._constants import (
 )
 from .._platform import fallback_families, generic_candidates, scans_fallback
 from .._presets import FONTS
+from ._embedded import document_faces
 from ._font_match import FaceStyle, instance, match_rank, static_font
 from ._variations import Axes, varied
 
@@ -86,7 +87,7 @@ def registered_face(family: str, weight: int, italic: bool) -> Any:
 
     Variable faces come back set to the requested weight.
     """
-    faces: list[tuple[Any, FaceStyle]] = FONTS.faces(family)
+    faces: list[tuple[Any, FaceStyle]] = document_faces().families.get(family.lower()) or FONTS.faces(family)
     if not faces:
         return None
     style = "italic" if italic else "normal"
@@ -99,12 +100,16 @@ def resolve_font(font_family: str, size: float, weight: FontWeight, italic: bool
 
     See :func:`_resolve_font`.
     """
-    return static_font(_resolve_font(font_family, size, weight, italic, axes))
+    return static_font(_resolve_font(font_family, size, weight, italic, axes, document_faces().key))
 
 
 @lru_cache(maxsize=FONT_CACHE)
-def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: bool, axes: Axes = ()) -> Any:
-    """The skia font for a CSS family list, weight, slant and axis values; warns when the family is missing."""
+def _resolve_font(font_family: str, size: float, weight: FontWeight, italic: bool, axes: Axes = (),
+                  scope: tuple[str, ...] = ()) -> Any:
+    """The skia font for a CSS family list, weight, slant and axis values; warns when the family is missing.
+
+    *scope* names the document faces in use, so fonts of one document are not cached for another.
+    """
     return varied(_family_font(font_family, size, weight, italic), axes)
 
 
@@ -148,12 +153,12 @@ def _font_hint(families: list[str]) -> str:
 def font_for(char: str, font_family: str, size: float, weight: FontWeight = "normal", italic: bool = False,
              language: str | None = None, axes: Axes = ()) -> Any:
     """The font for *char* (static while writing PDF); see :func:`_font_for`."""
-    return static_font(_font_for(char, font_family, size, weight, italic, language, axes))
+    return static_font(_font_for(char, font_family, size, weight, italic, language, axes, document_faces().key))
 
 
 @lru_cache(maxsize=GLYPH_CACHE)
 def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "normal", italic: bool = False,
-             language: str | None = None, axes: Axes = ()) -> Any:
+             language: str | None = None, axes: Axes = (), scope: tuple[str, ...] = ()) -> Any:
     """The font for *char*: the requested family when it has the glyph, else a system font that does.
 
     Like a browser, layout falls back per character, so Devanagari, Bengali,
@@ -177,6 +182,8 @@ def _font_for(char: str, font_family: str, size: float, weight: FontWeight = "no
     axes : tuple of (str, float), optional
         Variation axis values by tag (``font-variation-settings`` and optical sizing); axes a
         font lacks are ignored. Defaults to none.
+    scope : tuple of str, optional
+        Key of the document faces in use, keeping the cache per document. Defaults to none.
 
     Returns
     -------

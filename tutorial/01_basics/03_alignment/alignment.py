@@ -1,6 +1,7 @@
 """# Alignment
 
-You will build: a product card whose tab, price tag and icon snap to the card's edges and corners.
+You will build: a product card for a desk lamp, placed piece by piece on the card's named points, then a shelf
+of three cards set side by side.
 
 Run it from this folder with ``python alignment.py``, or open ``alignment.ipynb``.
 """
@@ -12,73 +13,97 @@ import svgwriter as svg
 # edges (plain numbers), while `box.center`, `box.top_left` and friends are (x, y) points.
 
 # %%
-FONT = "Arial, Helvetica, sans-serif"
-doc = svg.Document(320, 180)
-doc.rect(0, 0, 320, 180, fill="#f1f5f9")
-card = doc.rect(50, 45, 220, 100, rx=12, fill="white", stroke="#0369a1", stroke_width=2)
+FONT, INK, BLUE, GUIDE = "Arial, Helvetica, sans-serif", "#0f172a", "#0369a1", "#e11d48"
+doc = svg.Document(360, 290)
+doc.rect(0, 0, 360, 290, fill="#eef2f6")
+card = doc.rect(100, 36, 160, 220, rx=14, fill="white", stroke="#cbd5e1")
 box = card.bbox
 print(box.center, box.top_left, box.bottom_right)
 doc
 
 # %% [markdown]
-# `box.point(name)` looks a point up by name; in a name, `"top"` means the middle of the top edge. Dots on a copy
-# of the picture mark all nine points.
+# Every box has nine named points: its corners, the middles of its edges and its centre. On a copy of the
+# picture, a dot and the name mark each one. `box.point(name)` looks a point up by its name.
 
 # %%
-marks = svg.Document(root=doc.root.clone())
-for name in ("top_left", "top", "top_right", "left", "center", "right", "bottom_left", "bottom", "bottom_right"):
-    marks.circle(box.point(name), r=4, fill="#0369a1")
-marks
+points = svg.Document(root=doc.root.clone())
+for name in ("top_left", "top_center", "top_right", "center_left", "center", "center_right",
+             "bottom_left", "bottom_center", "bottom_right"):
+    dot = points.circle(box.point(name), r=4, fill=GUIDE)
+    label = points.text(name, font_size=10, fill=GUIDE, font_family=FONT)
+    if name.startswith("top"):
+        label.above(dot, gap=4)
+    else:
+        label.below(dot, gap=4)
+points
 
 # %% [markdown]
-# `align` puts one point of a shape on a point of another: the tab's bottom goes on the card's top, then
-# `offset` nudges it 6 units down so it overlaps the border.
+# To see where each piece lands, `guide` shows a copy of the drawing with a red ring on the points used.
+
 
 # %%
-tab = svg.rect(70, 22, rx=11, fill="#0369a1")
-doc += tab.align(card, "bottom", to="top", offset=(0, 6))
-doc.text("NEW", font_size=12, font_weight="bold", fill="white", font_family=FONT).center = tab.center
-doc
+def guide(*spots: svg.Point) -> svg.Document:
+    """A copy of the drawing with a ring on each of *spots*."""
+    shown = svg.Document(root=doc.root.clone())
+    for spot in spots:
+        shown.circle(spot, r=6, fill="none", stroke=GUIDE, stroke_width=2)
+    return shown
+
 
 # %% [markdown]
-# With no `to`, both shapes use the same point: the price tag goes in the bottom-right corner, 10 units in.
+# `align` puts one point of a shape on the same point of another: the photo panel's `top_center` goes on the
+# card's `top_center`, moved 8 units down by `offset`. A shape has the same points as its box, and you can set
+# them: the lamp hangs off its shade. The stem's `top_center` goes on the shade's `bottom_center`, and the
+# base's `top_center` on the stem's `bottom_center`.
 
 # %%
-price = svg.rect(64, 26, rx=13, fill="#f59e0b")
-doc += price.align(card, "bottom_right", offset=(-10, -10))
-doc.text("$24", font_size=14, font_weight="bold", fill="#451a03", font_family=FONT).center = price.center
-doc
+photo = doc.rect(width=144, height=110, rx=8, fill="#fef3c7").align(card, "top_center", offset=(0, 8))
+shade = doc.polygon([(0, 30), (52, 30), (38, 0), (14, 0)], fill=BLUE)
+shade.center = photo.center + (0, -22)
+stem = doc.rect(width=5, height=40, fill="#334155")
+stem.top_center = shade.bottom_center
+base = doc.rect(width=48, height=8, rx=4, fill="#334155")
+base.top_center = stem.bottom_center
+doc.circle(7, fill="#fbbf24").center = shade.bottom_center
+guide(card.top_center, shade.bottom_center, stem.bottom_center)
 
 # %% [markdown]
-# A shape has the same points as its box, and you can set them. A point plus `(dx, dy)` is a point moved that
-# far: the icon's `center` goes 34 units in from the middle of the card's left edge. To put one shape next to
-# another, say so: `title.right_of(icon, gap=14)` sets the title 14 units right of the icon, centred on it.
+# To put one shape next to another, say so: `title.below(photo, gap=14, align="left")` sets the title 14 units
+# under the photo with their left edges lined up, and the price goes under the title the same way. The button
+# sits on the card's `bottom_center`, 10 units up, and its label goes on its `center`.
 
 # %%
-icon = doc.circle(20, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
-icon.center = card.center_left + (34, 0)
-doc.text("Desk lamp", font_size=20, fill="#0f172a", font_family=FONT).right_of(icon, gap=14)
-doc
+title = doc.text("Desk lamp", font_size=18, font_weight="bold", fill=INK, font_family=FONT)
+title.below(photo, gap=14, align="left")
+price = doc.text("$24", font_size=16, fill=BLUE, font_family=FONT).below(title, gap=6, align="left")
+button = doc.rect(width=144, height=30, rx=15, fill=BLUE).align(card, "bottom_center", offset=(0, -10))
+doc.text("Add to cart", font_size=13, font_weight="bold", fill="white", font_family=FONT).center = button.center
+guide(photo.bottom_left, card.bottom_center)
 
 # %% [markdown]
-# Shapes can line up with each other directly. `a.center = b.center` puts one centre on another,
-# `a.below(b, gap=8)` puts a shape 8 units below another (`above`, `left_of` and `right_of` do the other sides,
-# and `align="left"` lines up left edges instead of centres), `a.center = b.center + (160, 0)` puts it 160 units
-# to the right, and `doc.line(a.center_right, b.center_left)` joins the right side of one shape to the left side
-# of the next.
+# A point can be set from any other point: the "NEW" sticker's `center` goes right on the card's `top_right`
+# corner, so it hangs half off the card.
 
 # %%
-parts = svg.Document(320, 120)
-parts.rect(0, 0, 320, 120, fill="#f1f5f9")
-bulb = parts.circle(80, 46, 26, fill="#fef3c7", stroke="#b45309", stroke_width=2)
-spark = parts.circle(10, fill="#f59e0b")
-spark.center = bulb.center
-parts.text("Bulb", font_size=14, fill="#0f172a", font_family=FONT).below(bulb, gap=8)
-chip = parts.rect(80, 28, rx=14, fill="#0369a1")
-chip.center = bulb.center + (160, 0)
-parts.text("$4", font_size=14, font_weight="bold", fill="white", font_family=FONT).center = chip.center
-parts.line(bulb.center_right, chip.center_left, stroke="#94a3b8", stroke_width=2, stroke_dasharray=(4, 4))
-parts
+sticker = doc.rect(width=50, height=24, rx=12, fill="#f59e0b")
+sticker.center = card.top_right
+doc.text("NEW", font_size=12, font_weight="bold", fill="#451a03", font_family=FONT).center = sticker.center
+guide(card.top_right)
+
+# %% [markdown]
+# Whole groups line up the same way. `doc.group(...)` gathers everything after the background into one
+# `product`; on a shelf, the first copy goes in 24 units from the left and each next copy goes 20 units
+# right of the one before with `right_of(gap=20)`.
+
+# %%
+product = doc.group(*doc.root.children[1:])
+shelf = svg.Document(620, 280)
+shelf.rect(0, 0, 620, 280, fill="#eef2f6")
+previous = shelf.add(product.clone())
+previous.top_left = (24, 20)
+for _ in range(2):
+    previous = shelf.add(product.clone()).right_of(previous, gap=20)
+shelf
 
 # %% [markdown]
 # Save both. Next: [1.4 Project: name badge](../04_project_name_badge/name_badge.py) puts this module together in a
@@ -86,4 +111,4 @@ parts
 
 # %%
 doc.save("03_alignment.svg")
-parts.save("03_parts.svg")
+shelf.save("03_shelf.svg")

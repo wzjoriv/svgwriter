@@ -4,8 +4,8 @@ A layout's children: the slots it places, adding and moving them, pins and placi
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Sequence
-from typing import TYPE_CHECKING, TypeVar
+from collections.abc import Iterable, Iterator, Sequence
+from typing import TYPE_CHECKING, Any, SupportsIndex, TypeVar
 
 from ..._internal._generation import bump
 from ..._internal._typing import Self
@@ -20,9 +20,51 @@ if TYPE_CHECKING:
     from ...types import Child, LayoutLength
 from ._layout_box import LayoutBox
 
-__all__ = ['LayoutChildren']
+__all__ = ['LayoutChildren', 'SlotList']
 
 C = TypeVar("C", bound="Child")
+
+
+class SlotList(list[Element]):
+    """A layout's slots, answering "is this element here?" in constant time.
+
+    Parameters
+    ----------
+    items : iterable of Element, optional
+        The slots in layout order. Defaults to none.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.layout._layout_children import SlotList
+    >>> dot = svg.circle(0, 0, 1)
+    >>> slots = SlotList([dot])
+    >>> slots.holds(dot), slots.holds(svg.circle(0, 0, 1))
+    (True, False)
+    """
+
+    def __init__(self, items: Iterable[Element] = ()) -> None:
+        super().__init__(items)
+        self._ids = {id(item) for item in self}
+
+    def append(self, item: Element) -> None:
+        super().append(item)
+        self._ids.add(id(item))
+
+    def remove(self, item: Element) -> None:
+        super().remove(item)
+        self._ids = {id(each) for each in self}
+
+    def __setitem__(self, index: Any, value: Any) -> None:
+        super().__setitem__(index, value)
+        self._ids = {id(item) for item in self}
+
+    def __reduce_ex__(self, protocol: SupportsIndex) -> tuple[Any, ...]:
+        return type(self), (list(self),)
+
+    def holds(self, item: Element) -> bool:
+        """Whether *item* itself (not an equal element) is one of the slots."""
+        return id(item) in self._ids
 
 
 class LayoutChildren(LayoutBox):
@@ -52,7 +94,7 @@ class LayoutChildren(LayoutBox):
         child = super().append(child)
         if isinstance(child, Element) and not self._is_frame(child):
             slots = self._slot_list()
-            if any(item is child for item in slots):
+            if slots.holds(child):
                 slots.remove(child)
             slots.append(child)
         return child
@@ -107,8 +149,8 @@ class LayoutChildren(LayoutBox):
     def __len__(self) -> int:
         return len(self.children) - (self.box is not None) - (self._border is not None)
 
-    def _slot_list(self) -> list[Element]:
-        slots: list[Element] = vars(self).setdefault("_slots", [])
+    def _slot_list(self) -> SlotList:
+        slots: SlotList = vars(self).setdefault("_slots", SlotList())
         return slots
 
     @property

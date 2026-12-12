@@ -10,9 +10,12 @@ import warnings
 from collections.abc import Sequence
 from pathlib import Path
 
-from ._constants import GALLERY_STYLE, IMAGE_TYPES, KILOBYTE, VIDEO_TYPES
+from .._assets import asset
+from ._constants import GALLERY_SHEET, IMAGE_TYPES, KILOBYTE, VIDEO_TYPES
 
 __all__ = ["Preview", "gallery"]
+
+_PACKAGE = __name__.rpartition(".")[0]
 
 
 def _data_uri(mime: str, data: bytes) -> str:
@@ -46,7 +49,7 @@ def gallery(paths: Sequence[Path], title: str = "") -> str:
         tiles.append(f'<figure>{"".join(_visuals(path))}<figcaption>{caption}</figcaption></figure>')
     heading = f"<h3>{html.escape(title)}</h3>" if title else ""
     body = "".join(tiles) or "<p>No outputs.</p>"
-    return f'<div class="svgwriter-preview"><style>{GALLERY_STYLE}</style>{heading}{body}</div>'
+    return f'<div class="svgwriter-preview"><style>{asset(_PACKAGE, GALLERY_SHEET)}</style>{heading}{body}</div>'
 
 
 class Preview:

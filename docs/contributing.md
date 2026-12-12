@@ -77,6 +77,11 @@ Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/mo
   inside their own package. Public names are re-exported with an explicit `__all__`.
 - NumPy-style docstrings with type hints, and runnable examples for public functions.
 - Named constants live in `_constants.py` modules.
+- The live page of `explore()`, `show()` and `svgwriter preview` is plain files, not Python strings: edit
+  `svgwriter/tools/_live/assets/page.html`, `page.css` and `page.js`. Python only fills the `{name}`
+  places of `page.html` (title, state, controls). The notebook gallery and drawing styles are
+  `tools/project/assets/gallery.css` and `tools/widgets/assets/drawing.css`. `asset()` in
+  `svgwriter/tools/_assets.py` reads them; `pyproject.toml` ships `tools/**/assets/*`.
 - Each change has tests next to the code it touches. `tests/` mirrors the package tree: the tests of
   `svgwriter/<sub>/<subsub>/_mod.py` live in `tests/<sub>/<subsub>/test_mod.py` (for example
   `tests/model/elements/text/`, `tests/formats/export/_office/`, `tests/_internal/_color/`), and a file
