@@ -110,3 +110,15 @@ def test_frozen_rules_ignore_an_entry_left_by_a_tree_whose_id_was_reused():
         cache = _FROZEN.get()
         cache[id(live)] = (gone, rules_of(gone))
         assert [rule.selector for rule in rules_of(live)] == [".new"]
+
+
+def test_collected_rules_are_kept_until_the_tree_changes():
+    from svgwriter.model.attributes.rules import rules_of
+
+    doc = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style>'
+                    '<rect class="a" width="1" height="1"/></svg>')
+    assert rules_of(doc) is rules_of(doc)
+    assert computed(next(doc.iter("rect")), "fill") == "red"
+    sheet = next(doc.iter("style"))
+    sheet.children[0] = ".a{fill:blue}"
+    assert computed(next(doc.iter("rect")), "fill") == "blue"

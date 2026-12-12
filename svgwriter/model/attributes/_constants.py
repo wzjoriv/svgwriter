@@ -21,6 +21,7 @@ __all__ = [
     "TAG_KEY",
     "UNIVERSAL_KEY",
     "ROOT_RULES",
+    "RULES_KEPT",
     "ANGLE_ATTRIBUTES",
     "LENGTH_ATTRIBUTES",
     "AT_BLOCK_RE",
@@ -56,6 +57,8 @@ COMPOUND_RE: Final = re.compile(r"(\*|[A-Za-z][\w-]*)|#([\w-]+)|\.([\w-]+)|\[([\
 IMPORTANT: Final = "!important"
 ROOT_RULES: Final = "_class_rules"
 """Root attribute holding style rules by class name that apply as if they led the first ``<style>`` (a theme)."""
+RULES_KEPT: Final = "_rules_kept"
+"""Instance field keeping a tree's collected rules: ``(generation, class rules, RuleSet)``."""
 
 CSS_DIMENSION_RE: Final = re.compile(r"^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)([A-Za-z]+)\s*$")
 
