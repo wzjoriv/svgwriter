@@ -56,3 +56,10 @@ def test_sliced_image_is_clipped_to_its_viewport() -> None:
     pixels = doc.rasterize(background="white")
     assert np.allclose(pixels[50, 30], (0, 1, 0, 1), atol=0.02)
     assert np.allclose(pixels[50, 10], (1, 1, 1, 1), atol=0.02)
+
+
+def test_pixelated_images_are_drawn_as_squares():
+    doc = svg.Document(4, 2)
+    doc.add(svg.Image(np.array([[[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]]), 0, 0, 4, 2, image_rendering="pixelated"))
+    row = np.asarray(doc.rasterize(scale=4))[4, :, 0].astype(float)
+    assert set(np.unique(row).tolist()) == {row.min(), row.max()}

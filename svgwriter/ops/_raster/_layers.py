@@ -14,7 +14,7 @@ import skia
 from ..._internal._constants import CONTAINERS, VISIBLE_OVERFLOW
 from ..._internal._render._layers import ancestry, drawable_order, image_matrix, image_viewport
 from ..._internal._tree import clip_outline
-from .._constants import CHANNEL_MAX, CONCEALED
+from .._constants import CHANNEL_MAX, CONCEALED, NEAREST_RENDERING
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
@@ -196,6 +196,7 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     --------
     layers : Decide which images are drawn separately.
     """
+    from ...model.attributes.cascade import computed
     from ...model.elements import Transformable
     from .._filters import paint_mask
     from .._skia import to_skia
@@ -223,7 +224,9 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     canvas.concat(skia.Matrix.MakeAll(m.a, m.c, m.e, m.b, m.d, m.f, 0, 0, 1))
     paint = skia.Paint(AntiAlias=True)
     paint.setAlphaf(opacity)
-    canvas.drawImage(picture, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear), paint)
+    nearest = str(computed(image, "image-rendering", "auto", [])) in NEAREST_RENDERING
+    sampling = skia.SamplingOptions(skia.FilterMode.kNearest if nearest else skia.FilterMode.kLinear)
+    canvas.drawImage(picture, 0, 0, sampling, paint)
     canvas.restore()
     if mask is not None:
         from ._canvas import paint_svg

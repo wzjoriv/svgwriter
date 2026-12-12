@@ -69,6 +69,7 @@ __all__ = [
     "SPOT_CUTOFF",
     "LIGHTING",
     "CONCEALED",
+    "NEAREST_RENDERING",
     "BACKGROUND_IMAGE",
     "BACKGROUND_ALPHA",
     "FILL_PAINT",
@@ -154,6 +155,8 @@ CHANNEL_SCALE: Final = 255.0
 DEFAULT_QUALITY: Final = 90
 DISPLAY: Final = "display"
 OPACITY: Final = "opacity"
+NEAREST_RENDERING: Final = frozenset({"pixelated", "crisp-edges", "optimizeSpeed"})
+"""``image-rendering`` values that draw each image pixel as a hard square instead of blending neighbours."""
 CONCEALED: Final = (DISPLAY, "filter")
 PIXEL_EPSILON: Final = 1e-6
 FORMATS: Final = {"png": skia.kPNG, "jpeg": skia.kJPEG, "jpg": skia.kJPEG, "webp": skia.kWEBP}

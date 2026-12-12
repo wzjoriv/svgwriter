@@ -164,7 +164,7 @@ plates.save("plates-screen.pdf")                       # DeviceCMYK on screen to
 |---|---|
 | PDF with a CMYK `icc=` | `"cmyk"` colours and colours in that press profile are written as ink directly; other profiles are converted to the press keeping black on its plate; spot inks get a `DeviceN` (or `Separation`) space with their profile as the alternate; CMYK images keep their ink |
 | PDF without `icc=` | `"cmyk"` as `DeviceCMYK`, profile colours in an `ICCBased` space holding their profile, spot inks as `DeviceN`; CMYK images keep their ink the same way (`DeviceCMYK`, or `ICCBased` in their profile) |
-| TIFF with a CMYK `icc=` | wherever an ink colour alone covers a pixel, the pixel holds that ink; edges and blends are separated |
+| TIFF with a CMYK `icc=` | wherever an ink colour alone covers a pixel, the pixel holds that ink; a CMYK image placed one image pixel to one page pixel keeps its exact ink wherever nothing covers or fades it; edges, blends and scaled or rotated images are separated |
 | EPS | `setcmykcolor` for ink colours, including gradients whose stops are all ink |
 | TikZ | `\definecolor{...}{cmyk}{...}` for ink colours |
 | SVG | the sRGB fallback in the paint, and `device-cmyk(...)` or `icc-color(...)` in `svgwriter:<paint>-ink`; `plain=True` keeps the fallback |
