@@ -16,6 +16,7 @@ __all__ = [
     "CHART_WIDTH",
     "DONUT_HOLE",
     "GROUP_GAP",
+    "HELD",
     "LABEL_GAP",
     "LEGEND_GAP",
     "LEGEND_LINE",
@@ -28,6 +29,8 @@ __all__ = [
     "NOTE_HEAD_ANGLE",
     "NOTE_OFFSET",
     "NICE_STEPS",
+    "PLACED",
+    "PLOT",
     "PIE_LABEL_GAP",
     "SCATTER_OPACITY",
     "SCATTER_SIZE",
@@ -39,6 +42,7 @@ __all__ = [
     "TICK_ROTATION",
     "TITLE_GAP",
     "VALUE_ROOM",
+    "WEEK_START",
 ]
 
 CHART_WIDTH: Final = 360.0
@@ -96,10 +100,20 @@ NOTE_CLEAR: Final = 0.8
 TIME_UNITS: Final = {"second": 1.0, "minute": 60.0, "hour": 3600.0, "day": 86400.0, "month": 2629746.0,
                      "year": 31556952.0}
 """Length of each calendar unit in seconds (months and years on average), to pick a tick step."""
-TIME_STEPS: Final = (("second", 1), ("second", 5), ("second", 15), ("second", 30), ("minute", 1), ("minute", 5),
-                     ("minute", 15), ("minute", 30), ("hour", 1), ("hour", 3), ("hour", 6), ("hour", 12),
+TIME_STEPS: Final = (("second", 1), ("second", 2), ("second", 5), ("second", 10), ("second", 15), ("second", 30),
+                     ("minute", 1), ("minute", 2), ("minute", 5), ("minute", 10), ("minute", 15), ("minute", 30),
+                     ("hour", 1), ("hour", 2), ("hour", 3), ("hour", 4), ("hour", 6), ("hour", 12),
                      ("day", 1), ("day", 2), ("day", 7), ("month", 1), ("month", 3), ("month", 6), ("year", 1))
-"""Tick steps a time axis picks from, shortest first; past a year it steps by nice numbers of years."""
+"""Tick steps a time axis picks from, shortest first; each divides the next unit, so ticks fall on round
+wall-clock times (08:00, 10:00, 12:00). Past a year it steps by nice numbers of years."""
+WEEK_START: Final = 4
+"""Days from 1970-01-01 (a Thursday) to the first Monday: weekly ticks fall on Mondays."""
 TIME_FORMATS: Final = {"second": "%H:%M:%S", "minute": "%H:%M", "hour": "%H:%M", "day": "%b %d", "month": "%b %Y",
                        "year": "%Y"}
 """Tick label format (``strftime``) for each step unit."""
+PLOT: Final = "_chart_plot"
+"""Instance field of a layer: a weak reference to the plot holding it, which redraws when the layer changes."""
+PLACED: Final = "_chart_placed"
+"""Instance field of a layer while its plot draws it: the shared frame and its first colour slot."""
+HELD: Final = "_chart_held"
+"""Instance field of a plot: the layers it drew last, released to stand alone when they leave it."""

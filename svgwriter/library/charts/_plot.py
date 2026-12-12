@@ -4,6 +4,7 @@ The base classes of charts: ``Layer`` (what a plot draws from: axes wanted and m
 
 from __future__ import annotations
 
+import weakref
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
@@ -13,6 +14,7 @@ from ..._internal._component_behavior import redraw
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
 from ...model.pathdata import BBox
+from ._constants import PLACED, PLOT
 from ._data import is_pandas, plain, times_of, values_of
 from ._frame import Axes, Frame
 from ._parts import Legend
@@ -49,7 +51,7 @@ builtin_format = format
 def paint(element: Element, index: int, kind: str, highlight: set[int] | None, colors: Sequence[Any] | None,
           *, edge: bool = False, start: int = 0) -> Element:
     """Give series *index* its theme role (colour slot ``start + index``), or its colour from *colors* when given."""
-    role(element, series_role(start + index, kind, highlight))
+    role(element, series_role(index, kind, highlight) if highlight else series_role(start + index, kind))
     if edge:
         role(element, "chart.edge")
     if colors:
@@ -100,7 +102,54 @@ class Layer(Group):
             elif is_pandas(value) or (name == "data" and isinstance(value, dict)
                                       and any(is_pandas(item) for item in value.values())):
                 fields[name] = self._absorb(name, value)
+        plot = None if PLACED in fields else self.plot
+        if plot is not None:
+            plot.redraw()
+            return
         redraw(self)
+
+    @property
+    def plot(self) -> Layer | None:
+        """The :class:`~svgwriter.charts.Plot` drawing this layer, or None for a layer on its own.
+
+        A layer in a plot is a child of it and holds only its marks on the plot's axes; changing it
+        (``line.data = new``) draws the whole plot again.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> line = svg.charts.Line([1, 3, 2])
+        >>> plot = svg.charts.Plot(line, svg.charts.Rule(y=2))
+        >>> line.plot is plot, svg.charts.Line([1]).plot
+        (True, None)
+        """
+        ref = cast("dict[str, Any]", self.__dict__).get(PLOT)
+        plot = ref() if ref is not None else None
+        if plot is None or not any(layer is self for layer in plot.layers):
+            return None
+        return cast("Layer", plot)
+
+    def _place(self, plot: Layer, frame: Frame, start: int) -> None:
+        """Join *plot* and draw only the marks on its *frame*, the first series in colour slot *start*."""
+        fields = cast("dict[str, Any]", self.__dict__)
+        fields[PLOT] = weakref.ref(plot)
+        fields[PLACED] = (frame, start)
+        try:
+            self.redraw()
+        finally:
+            del fields[PLACED]
+
+    def _release(self) -> None:
+        """Leave the plot that held the layer and draw it on its own again."""
+        cast("dict[str, Any]", self.__dict__).pop(PLOT, None)
+        if self.parent is not None:
+            self.parent.remove(self)
+        self.redraw()
+
+    def _placed(self) -> list[Element] | None:
+        """The marks on the plot's frame while a plot draws the layer, else None."""
+        placed = cast("dict[str, Any]", self.__dict__).get(PLACED)
+        return None if placed is None else self._marks(*placed)
 
     def _absorb(self, name: str, value: Any) -> Any:
         """A pandas value as plain data; the data's index becomes the labels."""
@@ -165,7 +214,7 @@ class Chart(Layer):
 
     def _name_parts(self, drawn: list[Element]) -> dict[str, Element]:
         """The chart's named parts (see :attr:`parts`): the axes, then every mark in one ``series`` group."""
-        if self.plotted:
+        if self.plotted and PLACED not in self.__dict__:
             x_axis, y_axis, *marks = drawn
             return {"x_axis": x_axis, "y_axis": y_axis, "series": Group(*marks)}
         return {"series": Group(*drawn)}
@@ -210,7 +259,7 @@ class Chart(Layer):
                       highlight=highlight if self._series_highlight() else None)
 
     def draw(self) -> list[Element]:
-        """The axes, then the marks, on a plot area fitted to the chart's size.
+        """The axes, then the marks, on a plot area fitted to the chart's size (only the marks in a plot).
 
         Returns
         -------
@@ -223,6 +272,9 @@ class Chart(Layer):
         >>> len(svg.charts.Line([1, 3, 2]).draw()) > 2
         True
         """
+        placed = self._placed()
+        if placed is not None:
+            return placed
         x, y = self._axes()
         assert x is not None and y is not None
         top, room = self._room()

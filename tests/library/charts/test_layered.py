@@ -125,7 +125,62 @@ def test_share_puts_panels_on_one_range() -> None:
     assert svg.charts.share(small, big, y=False)[0].y_range is None
 
 
-def test_share_leaves_category_axes_alone() -> None:
-    panels = svg.charts.share(svg.charts.Bar([1, 2], labels=["a", "b"]), svg.charts.Bar([5, 1], labels=["a", "b"]))
-    assert panels[0].x_range is None
+def test_share_joins_category_axes_in_first_seen_order() -> None:
+    first = svg.charts.Bar([1, 2], labels=["a", "b"])
+    panels = svg.charts.share(first, svg.charts.Bar([5, 1], labels=["c", "a"]))
+    assert [panel.x_range for panel in panels] == [["a", "b", "c"], ["a", "b", "c"]]
+    assert [_texts(panel.parts.x_axis) for panel in panels] == [["a", "b", "c"]] * 2
     assert panels[0].y_range == panels[1].y_range
+    assert first.plot is None and panels[0].layers[0] is not first
+
+
+def test_layers_are_children_and_redraw_the_plot() -> None:
+    line = svg.charts.Line([1, 3, 2], labels=["a", "b", "c"])
+    plot = svg.charts.Plot(line, svg.charts.Rule(y=2))
+    assert line.plot is plot and line.parent is plot.parts.series
+    assert line.find("text") is None
+    line.data = [1, 30, 2]
+    assert "30" in _texts(plot.parts.y_axis)
+    assert plot.parts.series[0] is line
+
+
+def test_saved_plots_point_at_their_layers() -> None:
+    doc = svg.Document(400, 260)
+    doc.add(_combo())
+    text = doc.to_string()
+    assert text.count("$child") == 2
+    assert "$element" not in text
+
+
+def test_a_layer_left_out_draws_on_its_own_again() -> None:
+    line = svg.charts.Line([1, 3, 2])
+    plot = svg.charts.Plot(line)
+    plot.layers = [svg.charts.Line([2, 2, 2])]
+    assert line.plot is None and line.parent is None
+    assert sorted(line.parts) == ["series", "x_axis", "y_axis"]
+
+
+def test_a_cloned_plot_holds_its_own_layers() -> None:
+    plot = _combo()
+    copy = plot.clone()
+    copy.layers[1].data = {"rate": [9, 9, 9, 9]}
+    assert copy.layers[1].plot is copy and copy.layers[1].parent is copy.parts.series
+    assert plot.layers[1].data == {"rate": [0.1, 0.3, 0.2, 0.4]}
+    assert "9" not in _texts(plot)
+
+
+def test_legend_keeps_a_layers_highlight() -> None:
+    plot = svg.charts.Plot(svg.charts.Bar({"x": [1, 2], "y": [2, 1]}, labels=["a", "b"], highlight="y"),
+                           svg.charts.Line({"fit": [1, 2]}, labels=["a", "b"]))
+    legend = plot.legend()
+    assert (legend.highlight, legend.highlight_among) == ([1], [0, 1])
+    swatches = [mark.classes for mark in legend if mark.tag != "text"]
+    assert swatches == [["role-chart-dim"], ["role-chart-highlight"], ["role-chart-line-3"]]
+    assert plot.parts.series[1].find("path").classes == ["role-chart-line-3"]
+
+
+def test_vertical_axis_titles_read_bottom_to_top() -> None:
+    plot = _combo(right=1, y_label="Orders", right_label="Rate")
+    titles = [plot.parts.y_axis.find_all("text")[-1], plot.parts.right_axis.find_all("text")[-1]]
+    assert [title.text_content for title in titles] == ["Orders", "Rate"]
+    assert all("rotate(-90" in str(title.transform) for title in titles)
