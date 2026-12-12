@@ -1,0 +1,5 @@
+.svgwriter-preview{display:flex;flex-wrap:wrap;gap:16px;font-family:system-ui,sans-serif}
+.svgwriter-preview h3{flex-basis:100%;margin:0}
+.svgwriter-preview figure{margin:0;max-width:100%;display:flex;flex-direction:column;gap:6px}
+.svgwriter-preview img,.svgwriter-preview video{max-width:min(100%,640px);max-height:480px;border:1px solid #d4d4d8;background:repeating-conic-gradient(#f4f4f5 0 25%,#fff 0 50%) 0 0/16px 16px}
+.svgwriter-preview figcaption{font-size:13px;color:#3f3f46}
