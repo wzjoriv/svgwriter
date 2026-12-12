@@ -31,7 +31,18 @@ if TYPE_CHECKING:
     from ._edges import emboss, goo, outline
     from ._lights import point_light, spot_light
     from ._looks import mosaic, noise, posterize, sharpen, solarize, threshold, vignette
-    from ._photo import chromatic_aberration, cool, faded, frosted, neon, noir, sketch, warm, watercolor
+    from ._photo import (
+        chromatic_aberration,
+        cool,
+        faded,
+        frosted,
+        neon,
+        noir,
+        sketch,
+        vintage,
+        warm,
+        watercolor,
+    )
     from ._shadows import blur, drop_shadow, elevation, glow, inner_shadow, long_shadow
     from ._surface import bevel, duotone, grain, relief
 
@@ -81,6 +92,7 @@ __all__ = [
     "spot_light",
     "threshold",
     "vignette",
+    "vintage",
     "warm",
     "watercolor",
     "wave",

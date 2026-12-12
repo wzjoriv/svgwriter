@@ -1,5 +1,5 @@
 """
-Photo and artistic looks: faded, warm, cool, noir, chromatic_aberration, sketch, frosted, neon and watercolor.
+Photo and artistic looks: faded, warm, cool, noir, chromatic_aberration, sketch, frosted, neon, watercolor and vintage.
 """
 
 from __future__ import annotations
@@ -36,6 +36,7 @@ from ._constants import (
     NEON_BLUR,
     SKETCH_STRENGTH,
     TINT_AMOUNT,
+    VINTAGE_AMOUNT,
     WATERCOLOR_SCALE,
     WIDE_EXTENT,
     WIDE_MARGIN,
@@ -45,7 +46,7 @@ from ._parts import flood, region
 if TYPE_CHECKING:
     from ...types import ColorLike
 
-__all__ = ["chromatic_aberration", "cool", "faded", "frosted", "neon", "noir", "sketch", "warm", "watercolor"]
+__all__ = ["chromatic_aberration", "cool", "faded", "frosted", "neon", "noir", "sketch", "vintage", "warm", "watercolor"]
 
 
 def _diagonal(scales: tuple[float, float, float], offsets: tuple[float, float, float],
@@ -342,3 +343,46 @@ def watercolor(scale: float = WATERCOLOR_SCALE, *, seed: int = 0, **kwargs: Any)
     rich = FeColorMatrix(ColorMatrixType.SATURATE, 1.3, in_=pooled)
     return region(paper, bled, soft, pooled, rich, **kwargs)
 
+
+
+@filter
+def vintage(amount: float = VINTAGE_AMOUNT, **kwargs: Any) -> Filter:
+    """An old print: sepia-toned, faded and darkened toward the edges.
+
+    Parameters
+    ----------
+    amount : float, optional
+        How aged, ``0..1``; 0 leaves the element unchanged. Defaults to 0.7.
+    **kwargs
+        Forwarded to :class:`~svgwriter.Filter`.
+
+    Returns
+    -------
+    Filter
+        The vintage filter.
+
+    See Also
+    --------
+    faded : The fade without the sepia or the darker edges.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> [child.tag for child in svg.filters.vintage().children]
+    ['feColorMatrix', 'feGaussianBlur', 'feColorMatrix', 'feComposite']
+    """
+    amount = min(max(amount, 0.0), 1.0)
+    sepia = ((0.393, 0.769, 0.189), (0.349, 0.686, 0.168), (0.272, 0.534, 0.131))
+    scale, lift = 1 - 0.25 * amount, 0.08 * amount
+    rows: list[float] = []
+    for index, weights in enumerate(sepia):
+        row = [round(scale * (amount * weight + (1 - amount) * (column == index)), 6)
+               for column, weight in enumerate(weights)]
+        rows += row + [0.0, round(lift, 6)]
+    tone = FeColorMatrix(ColorMatrixType.MATRIX, rows + list(ALPHA_ROW))
+    edge = FeGaussianBlur(0.2, in_=StandardInput.SOURCE_ALPHA)
+    shade = FeColorMatrix(ColorMatrixType.MATRIX, [0, 0, 0, 1, 0] * 3 + [0, 0, 0, 0, 1], in_=edge)
+    edged = FeComposite(CompositeOperator.ARITHMETIC, in_=tone, in2=shade, k1=round(0.5 * amount, 6),
+                        k2=round(1 - 0.5 * amount, 6))
+    kwargs.setdefault("primitive_units", "objectBoundingBox")
+    return region(tone, edge, shade, edged, margin="0%", extent="100%", **kwargs)
