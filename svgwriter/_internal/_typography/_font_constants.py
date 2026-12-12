@@ -35,6 +35,8 @@ __all__ = [
     "NAME_RECORD",
     "NAME_TABLE",
     "NORMAL_STRETCH",
+    "OUTLINE_CACHE",
+    "PATH_EM",
     "REGULAR_SUBFAMILY",
     "SFNT_CFF",
     "SFNT_CHECKSUM_MASK",
@@ -72,6 +74,10 @@ INSTANCE_DIGEST: Final = 16
 INSTANCE_CACHE_FILES: Final = 256
 """Instances kept on disk; the least recently used beyond this are removed."""
 TAG_BYTES: Final = 4
+PATH_EM: Final = 64.0
+"""Size at which skia makes unhinted glyph paths, which it scales to every other size."""
+OUTLINE_CACHE: Final = 16384
+"""Glyph outlines kept at :data:`PATH_EM`; the cache starts over when it fills."""
 FONT_FILE_SUFFIXES: Final = frozenset({".ttf", ".otf", ".ttc", ".otc"})
 STANDALONE_SUFFIXES: Final = frozenset({".ttf", ".otf"})
 FONT_MIME: Final = {"truetype": "font/ttf", "opentype": "font/otf"}

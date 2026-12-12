@@ -18,6 +18,7 @@ from .._constants import (
 from .._platform import missing
 from ._font_match import axis_tag, variation_axes
 from ._fonts import color_font
+from ._outlines import glyph_outline
 
 if TYPE_CHECKING:
     from ...model.pathdata import PathData
@@ -135,7 +136,6 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ColorGlyphs |
     """
     from ...model.pathdata import PathData
     from ...model.transform import Matrix
-    from ...ops import from_skia
 
     hb = harfbuzz()
     if hb is None:
@@ -152,9 +152,9 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ColorGlyphs |
     pen = 0.0
     for info, position in zip(buffer.glyph_infos, buffer.glyph_positions, strict=True):
         x, y = pen + position.x_offset * scale, -position.y_offset * scale
-        glyph = font.getPath(info.codepoint)
-        if glyph is not None and (glyph.countVerbs() or not colored):
-            outlines.setdefault(info.cluster, []).append(from_skia(glyph).transformed(Matrix.translate(x, y)))
+        glyph = glyph_outline(font, info.codepoint)
+        if glyph is not None and (len(glyph) or not colored):
+            outlines.setdefault(info.cluster, []).append(glyph.transformed(Matrix.translate(x, y)))
         elif colored:
             colors.setdefault(info.cluster, []).append((info.codepoint, x, y))
         pen += position.x_advance * scale

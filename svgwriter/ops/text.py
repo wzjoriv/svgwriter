@@ -10,11 +10,11 @@ from typing import TYPE_CHECKING, Any
 from .._internal._constants import ANCHOR_SHIFT
 from .._internal._presets import FONTS
 from .._internal._typography._fonts import font_for, resolve_font
+from .._internal._typography._outlines import glyph_outline
 from .._internal._typography._variations import Axes, font_axes
 from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Matrix
 from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
-from ._skia import from_skia
 from ._text import GlyphBox, layout_glyphs
 
 if TYPE_CHECKING:
@@ -67,8 +67,8 @@ def glyph_shape(char: str, font_family: str, size: float, weight: FontWeight = "
     glyphs = font.textToGlyphs(char)
     if not len(glyphs):
         return PathData(), 0.0
-    outline = font.getPath(glyphs[0])
-    return (from_skia(outline) if outline is not None else PathData()), float(font.getWidths(glyphs)[0])
+    outline = glyph_outline(font, glyphs[0])
+    return (outline if outline is not None else PathData()), float(font.getWidths(glyphs)[0])
 
 
 FONTS.on_change(glyph_shape.cache_clear)

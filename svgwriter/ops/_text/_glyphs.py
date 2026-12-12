@@ -10,10 +10,10 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import ANCHOR_SHIFT
 from ..._internal._typography._fonts import resolve_font
+from ..._internal._typography._outlines import glyph_outline
 from ...model.pathdata.data import BBox, PathData
 from ...model.transform.matrix import Matrix
 from .._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE
-from .._skia import from_skia
 
 if TYPE_CHECKING:
     from ..._internal._typography._shaping import ColorGlyphs
@@ -175,8 +175,8 @@ def layout_glyphs(
         pen_y += _pick(dy, index) or 0.0
         angle = _pick(rotate, index)
         angle = angle if angle is not None else (rotate[-1] if rotate else 0.0)
-        outline = font.getPath(glyph)
-        data = from_skia(outline) if outline is not None else PathData()
+        outline = glyph_outline(font, glyph)
+        data = outline if outline is not None else PathData()
         boxes.append(GlyphBox(char, data, pen_x, pen_y, angle, float(advance)))
         pen_x += advance
     if boxes and anchor != "start" and len(x) <= 1:
