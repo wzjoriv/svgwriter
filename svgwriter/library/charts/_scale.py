@@ -187,7 +187,8 @@ def _time_ticks(low: float, high: float, count: int) -> tuple[list[float], str]:
     """Ticks on calendar boundaries between *low* and *high* (wall-clock seconds), and the step unit.
 
     Times count from 1970 on the data's own wall clock, so hours, days (at midnight), weeks (Mondays),
-    months (the 1st) and years (January 1st) fall on round local times.
+    months (the 1st) and years (January 1st) fall on round local times. The step is the largest one that
+    keeps within *count* ticks and still gives at least two.
 
     Examples
     --------
@@ -196,12 +197,23 @@ def _time_ticks(low: float, high: float, count: int) -> tuple[list[float], str]:
     (['08', '10', '12', '14', '16'], 'hour')
     """
     span = max(high - low, 1.0)
-    unit, step = next(((unit, step) for unit, step in TIME_STEPS if TIME_UNITS[unit] * step * count >= span),
-                      ("year", 0))
+    fit = next((index for index, (unit, step) in enumerate(TIME_STEPS) if TIME_UNITS[unit] * step * count >= span),
+               len(TIME_STEPS))
+    if fit == len(TIME_STEPS):
+        years = max(1, round(nice_step(span / TIME_UNITS["year"], count)))
+        return _calendar_ticks(low, high, "year", years), "year"
+    for unit, step in reversed(TIME_STEPS[:fit + 1]):
+        ticks = _calendar_ticks(low, high, unit, step)
+        if len(ticks) >= 2:
+            return ticks, unit
+    return ticks, unit
+
+
+def _calendar_ticks(low: float, high: float, unit: str, step: int) -> list[float]:
+    """Ticks every *step* *unit*s on calendar boundaries within ``[low, high]``."""
     if unit == "year":
-        years = step or max(1, round(nice_step(span / TIME_UNITS["year"], count)))
         first, last = _stamp(low).year, _stamp(high).year + 1
-        moments = [datetime(year, 1, 1, tzinfo=timezone.utc) for year in range(first - first % years, last + 1, years)]
+        moments = [datetime(year, 1, 1, tzinfo=timezone.utc) for year in range(first - first % step, last + 1, step)]
     elif unit == "month":
         start = _stamp(low)
         index = start.year * 12 + (start.month - 1) // step * step
@@ -216,8 +228,8 @@ def _time_ticks(low: float, high: float, count: int) -> tuple[list[float], str]:
         size = TIME_UNITS[unit] * step
         origin = WEEK_START * TIME_UNITS["day"] if (unit, step) == ("day", 7) else 0.0
         first = math.ceil((low - origin) / size - 1e-9) * size + origin
-        return np.arange(first, high + 1e-6, size).tolist(), unit
-    return [moment.timestamp() for moment in moments if low - 1e-6 <= moment.timestamp() <= high + 1e-6], unit
+        return np.arange(first, high + 1e-6, size).tolist()
+    return [moment.timestamp() for moment in moments if low - 1e-6 <= moment.timestamp() <= high + 1e-6]
 
 
 class TimeScale(Scale):

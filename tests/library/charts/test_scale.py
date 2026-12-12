@@ -28,6 +28,13 @@ def test_ticks_fall_on_calendar_steps(low: dt.datetime, high: dt.datetime, label
     assert TimeScale(start, end, 0, 100).labels == labels
 
 
+@pytest.mark.parametrize("span", [2, 7, 90, 3600, 86400 * 8, 86400 * 39, 86400 * 45, 86400 * 400, 86400 * 365 * 3,
+                                  86400 * 365 * 25, 86400 * 365 * 90])
+def test_every_span_gets_two_to_ten_ticks(span: int) -> None:
+    low = seconds(np.array([dt.datetime(2026, 3, 9, 7, 13, 5)], dtype="datetime64[us]"))[0]
+    assert 2 <= len(TimeScale(low, low + span, 0, 100).ticks) <= 10
+
+
 def test_ticks_read_the_wall_clock_of_zoned_times() -> None:
     zone = dt.timezone(dt.timedelta(hours=-5))
     hours = [dt.datetime(2026, 3, 2, hour, tzinfo=zone) for hour in range(8, 18)]
