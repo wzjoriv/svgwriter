@@ -15,6 +15,7 @@ from ..._internal._constants import (
     COMPONENT_PREFIX,
     DOCTYPE,
     INKSCAPE_NS,
+    STAND_IN_HOOK,
     XLINK_NS,
 )
 from ..._internal._escape import escape_attribute, escape_text
@@ -88,10 +89,11 @@ class Writer:
         return value.svg_value(self.options.precision, anchor=element.anchor,
                                box=element.local_bbox)  # type: ignore[attr-defined]
 
-    def _open_tag(self, element: Element, extra: dict[str, str], names: dict[str, str], tag: str) -> str:
+    def _open_tag(self, element: Element, extra: dict[str, str], names: dict[str, str], tag: str,
+                  omit: frozenset[str] = frozenset()) -> str:
         attributes = dict(extra)
         for key, value in ordered(element.attributes):
-            if self.options.plain and is_foreign_attribute(key):
+            if key in omit or self.options.plain and is_foreign_attribute(key):
                 continue
             if key.startswith("{"):
                 namespace, _, local = key[1:].partition("}")
@@ -120,6 +122,11 @@ class Writer:
     def _element(self, element: Element, depth: int, extra: dict[str, str], inline: bool,
                  names: dict[str, str]) -> Iterator[str]:
         opts = self.options
+        stand_in = None if opts.plain else getattr(type(element), STAND_IN_HOOK, None)
+        parts = stand_in(element) if stand_in is not None else None
+        if parts is not None:
+            yield from self._stand_in(element, depth, extra, inline, names, *parts)
+            return
         pad = "" if inline else opts.indent * depth
         namespace = getattr(element, "namespace", None)
         tag = f"{names[namespace]}:{element.tag}" if namespace in names else element.tag
@@ -151,6 +158,24 @@ class Writer:
         if not inner_inline:
             yield opts.newline + pad
         yield f"</{tag}>"
+
+    def _stand_in(self, element: Element, depth: int, extra: dict[str, str], inline: bool, names: dict[str, str],
+                  omit: frozenset[str], data: dict[str, str], children: list[Element]) -> Iterator[str]:
+        """*element* written as a group of *children*, carrying its other attributes and its svgwriter *data*."""
+        opts = self.options
+        pad = "" if inline else opts.indent * depth
+        prefix = names.get(COMPONENT_NS)
+        marked = {**extra, **({f"{prefix}:{key}": value for key, value in data.items()} if prefix else {})}
+        yield pad + self._open_tag(element, marked, names, "g", omit) + ">"
+        for child in children:
+            child_ns = getattr(child, "namespace", None)
+            declare = {"xmlns": child_ns} if child_ns and child_ns not in names else {}
+            if not inline:
+                yield opts.newline
+            yield from self._element(child, depth + 1, declare, inline, names)
+        if not inline:
+            yield opts.newline + pad
+        yield "</g>"
 
     def iter_chunks(self, element: Element, *, xml_declaration: bool | MissingType = MISSING) -> Iterator[str]:
         """Yield the document in pieces (useful for streaming).
@@ -193,7 +218,8 @@ class Writer:
         if self._lead and XLINK_NS not in names:
             declared["xmlns:xlink"] = XLINK_NS
             names[XLINK_NS] = "xlink"
-        if not opts.plain and COMPONENT_NS not in names and uses_ink(element):
+        if not opts.plain and COMPONENT_NS not in names and (uses_ink(element) or any(
+                hasattr(type(node), STAND_IN_HOOK) for node in element.iter())):
             declared[f"xmlns:{COMPONENT_PREFIX}"] = COMPONENT_NS
             names[COMPONENT_NS] = COMPONENT_PREFIX
         yield from self._element(element, 0, declared, False, names)

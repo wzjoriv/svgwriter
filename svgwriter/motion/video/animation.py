@@ -118,9 +118,10 @@ def _seconds(value: object) -> float | None:
 
 
 def animation_duration(document: Document) -> float | None:
-    """End of the last SMIL animation (``begin + dur``) in seconds.
+    """End of the last SMIL animation (``begin + dur``) or playing video in seconds.
 
-    Only plain clock values count; event or syncbase timings are ignored.
+    Only plain clock values count; event or syncbase timings are ignored. A video counts when it plays
+    without looping, until its footage runs out.
 
     Parameters
     ----------
@@ -145,12 +146,17 @@ def animation_duration(document: Document) -> float | None:
     True
     """
     from ...model.elements.animation import AnimationElement
+    from .element import Video
 
     ends = []
     for element in document.root.find_all(AnimationElement):
         dur = _seconds(element.get("dur", ""))
         if dur is not None:
             ends.append((_seconds(element.get("begin", 0)) or 0.0) + dur)
+    for video in document.root.find_all(Video):
+        end = video._ends_at()
+        if end is not None:
+            ends.append(end)
     return max(ends) if ends else None
 
 

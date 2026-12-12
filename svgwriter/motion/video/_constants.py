@@ -45,6 +45,11 @@ __all__ = [
     "FRAME_SUFFIX",
     "GIF_FILTER",
     "IMAGE_HREF",
+    "VIDEO_FLAGS",
+    "VIDEO_GEOMETRY",
+    "VIDEO_FIT",
+    "VIDEO_STYLE",
+    "VIDEO_DIGITS",
     "LOOP_SLACK",
     "OUTPUTS",
     "PNG_SIGNATURE",
@@ -132,6 +137,15 @@ SCENE_SVG: Final = ".svg"
 FRAME_SUFFIX: Final = ".png"
 IMAGE_HREF: Final = "xlink:href"
 """The attribute key under which an ``<image>`` holds its embedded pixels."""
+VIDEO_FLAGS: Final = ("controls", "autoplay", "loop", "muted")
+"""The playback switches of a video, in the order they are written."""
+VIDEO_GEOMETRY: Final = frozenset({"x", "y", "width", "height", "preserveAspectRatio", IMAGE_HREF})
+"""The attributes of a video written on its poster and its frame rather than on the group around them."""
+VIDEO_FIT: Final = {"none": "fill", "slice": "cover"}
+"""CSS ``object-fit`` for an image ``preserveAspectRatio`` (its last word, or ``none``); anything else contains."""
+VIDEO_STYLE: Final = "display:block;width:100%;height:100%;object-fit:{fit}"
+VIDEO_DIGITS: Final = 6
+"""Decimal places of the times a video saves."""
 VIDEO_FORMATS: Final = (".mp4", ".m4v", ".mov", ".webm", ".gif", ".apng")
 """Containers ``to_video()`` writes."""
 GIF_SUFFIX: Final = ".gif"

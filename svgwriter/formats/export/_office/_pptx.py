@@ -31,6 +31,7 @@ from ._constants import (
     MARKER_PROPERTIES,
     MATH_FONT,
     MC_NS,
+    MOVIE_TYPES,
     P_NS,
     PAGE_SIZE_NS,
     PAGE_SIZE_URI,
@@ -45,6 +46,8 @@ from ._drawingml import gradient_xml, line_style
 from ._stable import stable_zip, stamp_properties
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from ...._internal._flat._flatten import Item
     from ....document import Document
     from ....model.color.color import Color
@@ -117,8 +120,13 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
         for item in scene.painted():
             if isinstance(item, tuple):
                 image, matrix = item
-                picture = slide.shapes.add_picture(io.BytesIO(image.encode("png")),
-                                                   *place.emu(*pixel_box(image, matrix)))
+                box = place.emu(*pixel_box(image, matrix))
+                movie = _movie_file(image)
+                if movie is not None:
+                    picture = slide.shapes.add_movie(str(movie[0]), *box, poster_frame_image=io.BytesIO(
+                        image.encode("png")), mime_type=movie[1])
+                else:
+                    picture = slide.shapes.add_picture(io.BytesIO(image.encode("png")), *box)
                 animated.attach(picture, image)
                 _glue_targets(glued, picture, image)
             elif _is_wire(item.source):
@@ -146,6 +154,22 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     stamp_properties(deck.core_properties)
     deck.save(buffer)
     return stable_zip(buffer.getvalue())
+
+
+def _movie_file(image: Element) -> tuple[Path, str] | None:
+    """The video file and its media type for a video whose footage is a whole file PowerPoint can play."""
+    from ....motion.video import Video
+
+    if not isinstance(image, Video):
+        return None
+    try:
+        footage = image.footage
+    except FileNotFoundError:
+        return None
+    kind = MOVIE_TYPES.get(footage.path.suffix.lower()) if footage.path is not None else None
+    if kind is None or footage.path is None or not footage._whole_file():
+        return None
+    return footage.path, kind
 
 
 def _record_page_size(deck: Any, width: float, height: float, inset: tuple[float, float] = (0.0, 0.0)) -> None:

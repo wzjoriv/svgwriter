@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import inspect
 
+import numpy as np
 import pytest
 
 import svgwriter as svg
@@ -10,9 +11,11 @@ from svgwriter.model.elements import Element, PresentationAttributes
 from svgwriter.model.elements._behavior._presentation import PresentationKeywords
 
 ELEMENTS = sorted(
-    (cls for cls in Element._registry.values() if cls.__module__.startswith("svgwriter.model.elements.")),
+    [*(cls for cls in Element._registry.values() if cls.__module__.startswith("svgwriter.model.elements.")), svg.Video],
     key=lambda cls: cls.__name__,
 )
+FRAMES_ONLY = {"Video": {"alpha", "space", "profile"}}
+"""Image keywords a video leaves out: its pixels are the footage's frames."""
 KEYWORD_KINDS = (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)
 
 
@@ -35,7 +38,7 @@ def _expected(cls: type) -> set[str]:
 def test_every_element_lists_its_attributes(cls: type) -> None:
     assert "__init__" in cls.__dict__, f"{cls.__name__} has no generated __init__"
     parameters = inspect.signature(cls).parameters
-    missing = _expected(cls) - set(parameters)
+    missing = _expected(cls) - set(parameters) - FRAMES_ONLY.get(cls.__name__, set())
     assert not missing, f"{cls.__name__} does not list {sorted(missing)}"
     assert any(p.kind is inspect.Parameter.VAR_KEYWORD for p in parameters.values())
     assert all(p.annotation is not inspect.Parameter.empty for p in parameters.values())
@@ -58,7 +61,8 @@ def test_lowercase_aliases_share_the_signature() -> None:
     "cls", [c for c in ELEMENTS if issubclass(c, PresentationAttributes)], ids=lambda cls: cls.__name__
 )
 def test_listed_keywords_reach_the_attributes(cls: type) -> None:
-    sizes = {"Rect": (0, 0, 1, 1), "Circle": (0, 0, 1), "Ellipse": (0, 0, 1, 1)}.get(cls.__name__, ())
+    sizes = {"Rect": (0, 0, 1, 1), "Circle": (0, 0, 1), "Ellipse": (0, 0, 1, 1),
+             "Video": (svg.Footage.from_array(np.zeros((1, 2, 2)), fps=1),)}.get(cls.__name__, ())
     element = cls(*sizes, font_style="italic", fill="red", id="e", data_note="kept")
     assert element.get("font-style") == "italic" and element.get("fill") == "red"
     assert element.id == "e" and element.get("data-note") == "kept"

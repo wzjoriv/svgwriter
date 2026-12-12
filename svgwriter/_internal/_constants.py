@@ -237,6 +237,10 @@ __all__ = [
     "USE_NESTING",
     "VISIBLE_OVERFLOW",
     "WRITE_LAG",
+    "XHTML_NS",
+    "MEDIA_DATA",
+    "PLAY_HOOK",
+    "STAND_IN_HOOK",
     "XLINK_NS",
     "XML_NS",
     "ZIAMATH_SIZE",
@@ -248,6 +252,13 @@ XML_NS: Final = "http://www.w3.org/XML/1998/namespace"
 INKSCAPE_NS: Final = "http://www.inkscape.org/namespaces/inkscape"
 INKSCAPE_LABEL: Final = "inkscape:label"
 SODIPODI_NS: Final = "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+XHTML_NS: Final = "http://www.w3.org/1999/xhtml"
+MEDIA_DATA: Final = "video"
+"""The svgwriter-namespace attribute that marks a group written for a live video: the footage's address."""
+PLAY_HOOK: Final = "_play_at"
+"""The method an element defines to show itself at a document time (``element._play_at(seconds)``)."""
+STAND_IN_HOOK: Final = "_stand_in"
+"""The method an element defines to be written as other SVG: ``(attributes left out, svgwriter data, children)``."""
 XML_TRUE: Final = "true"
 XML_FALSE: Final = "false"
 HALF_TURN: Final = 180.0

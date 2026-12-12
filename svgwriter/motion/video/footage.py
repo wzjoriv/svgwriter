@@ -61,9 +61,8 @@ class Footage:
 
     Notes
     -----
-    ``doc.add(footage)`` adds a :class:`~svgwriter.Video` showing its first frame. To combine footage
-    with drawing, set the video's :attr:`~svgwriter.Video.time` in a scene's ``update``:
-    ``self.backdrop.time = seconds``.
+    ``doc.add(footage)`` adds a :class:`~svgwriter.Video` that plays it with the document;
+    ``doc.video(footage, x, y, ...)`` places one with its size and playback switches.
 
     Examples
     --------
@@ -312,7 +311,7 @@ class Footage:
                             target, self.fps, ffmpeg=ffmpeg or self._ffmpeg)
 
     def __svgwriter__(self) -> Video:
-        """A :class:`~svgwriter.Video` of this footage, for ``doc.add(footage)``."""
+        """A :class:`~svgwriter.Video` playing this footage, for ``doc.add(footage)``."""
         from .element import Video
 
         return Video(self)
