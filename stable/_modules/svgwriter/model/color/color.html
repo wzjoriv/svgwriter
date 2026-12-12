@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.color.color - svgwriter 2.29.0</title>
+        <title>svgwriter.model.color.color - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -210,8 +210,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -254,6 +252,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -327,10 +330,9 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -338,11 +340,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">N</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._adjust</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorAdjustments</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._blending</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorBlending</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._channels</span><span class="w"> </span><span class="kn">import</span> <span class="n">Source</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DEVICE_CMYK</span><span class="p">,</span>
+    <span class="n">EQUAL_DECIMALS</span><span class="p">,</span>
     <span class="n">FUNCTION_RE</span><span class="p">,</span>
     <span class="n">HEX_LONG</span><span class="p">,</span>
     <span class="n">HEX_SHORT</span><span class="p">,</span>
+    <span class="n">ICC_FUNCTION</span><span class="p">,</span>
     <span class="n">ICC_RE</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._construct</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorConstructors</span>
@@ -350,13 +354,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._difference</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorDifference</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._maths</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorMaths</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._named</span><span class="w"> </span><span class="kn">import</span> <span class="n">NAMED_COLORS</span><span class="p">,</span> <span class="n">standard_name</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_function</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._parsing</span><span class="w"> </span><span class="kn">import</span> <span class="n">color_function</span><span class="p">,</span> <span class="n">icc_parts</span><span class="p">,</span> <span class="n">profiled_color</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._space</span><span class="w"> </span><span class="kn">import</span> <span class="n">SRGB</span><span class="p">,</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">space_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tones</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorTones</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._vector</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorArrays</span><span class="p">,</span> <span class="n">equal</span><span class="p">,</span> <span class="n">install</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._vector_shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">VectorShapes</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">DTypeLike</span>
-
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaLike</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">ColorSpaceName</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaLike</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">ColorSpaceName</span><span class="p">,</span> <span class="n">ProfileLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Color"</span><span class="p">,</span> <span class="s2">"as_color"</span><span class="p">,</span> <span class="s2">"clamp"</span><span class="p">,</span> <span class="s2">"parse_color"</span><span class="p">]</span>
 
@@ -392,19 +397,16 @@
 
 <div class="viewcode-block" id="Color">
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.Color">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Color</span><span class="p">(</span><span class="n">ColorConstructors</span><span class="p">,</span> <span class="n">ColorMaths</span><span class="p">,</span> <span class="n">ColorText</span><span class="p">,</span> <span class="n">ColorBlending</span><span class="p">,</span> <span class="n">ColorAdjustments</span><span class="p">,</span> <span class="n">ColorTones</span><span class="p">,</span> <span class="n">ColorDifference</span><span class="p">,</span>
-            <span class="n">Drawable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""An sRGB color with straight alpha; every channel is a float in ``0..1``. Also many colours at once.</span>
+            <span class="n">Drawable</span><span class="p">,</span> <span class="n">ColorArrays</span><span class="p">,</span> <span class="n">VectorShapes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A colour, or many at once: channels in one colour space with straight alpha kept apart.</span>
 
-<span class="sd">    A single colour is immutable and iterates as ``r, g, b, a``. ``+ - * /`` work channel by channel in the</span>
-<span class="sd">    colour's own space (:meth:`mix` and :meth:`scale` blend and scale); arrays index, slice and assign like numpy.</span>
-
-<span class="sd">    ``Color(values, space="srgb", *, alpha=None)`` (a single argument, or values and a space name) takes the colour</span>
-<span class="sd">    array form instead: `values` is colour text, a ``Color``, a list of colours, or channels of shape</span>
-<span class="sd">    ``(..., 3)`` in `space` (``(..., 4)`` with alpha last) in the CSS units of</span>
-<span class="sd">    :func:`~svgwriter.color.convert_array`; `alpha` is one float or an array that broadcasts against</span>
-<span class="sd">    the leading shape.</span>
+<span class="sd">    ``Color(r, g, b, a=1.0)`` is one sRGB colour, every channel in ``0..1``. ``Color(values, space="srgb", *,</span>
+<span class="sd">    profile=None, profiles=None, alpha=None)`` (a single argument, or values and a space name) takes the general</span>
+<span class="sd">    form: `values` is colour text, a ``Color``, a list of colours, a dict of channels by name (missing ones 0),</span>
+<span class="sd">    or channels of shape ``(..., C)`` in `space` (``(..., C + 1)`` with alpha last): ``C`` is 3 for the CSS</span>
+<span class="sd">    spaces, in the units of :func:`~svgwriter.color.convert_array`, 4 ink amounts ``0..1`` for ``"cmyk"``, and</span>
+<span class="sd">    one per channel of `profile`. Leading shape ``()`` is one colour. Four positional numbers are always RGBA.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -412,19 +414,22 @@
 <span class="sd">        Red, green and blue in ``0..1``.</span>
 <span class="sd">    a : float, optional</span>
 <span class="sd">        Alpha (opacity) in ``0..1``; 1 is opaque. Defaults to 1.0.</span>
-<span class="sd">    icc : str, optional</span>
-<span class="sd">        An ``icc-color(...)`` specification kept alongside the sRGB value. Defaults to None.</span>
-<span class="sd">    name : str, optional</span>
-<span class="sd">        Keyword written instead of hex (set when parsed from a name); ignored</span>
-<span class="sd">        when comparing. Defaults to None.</span>
-<span class="sd">    source : tuple of (str, tuple of float), optional</span>
-<span class="sd">        The colour space and unclipped channels the color was given in, as set by</span>
-<span class="sd">        :meth:`from_space`, CSS Color 4 text and mixing; None for plain sRGB. Defaults to None.</span>
+<span class="sd">    space : str, optional</span>
+<span class="sd">        The colour space of `values` in the general form: a CSS space or ``"cmyk"`` (ink amounts previewed</span>
+<span class="sd">        through the built-in Coated CMYK press). Defaults to None, sRGB or the space of `profile`.</span>
+<span class="sd">    profile : bytes or path or lcms2.Profile, optional</span>
+<span class="sd">        An ICC profile whose device values `values` are, named by its inks; with `space` too, the two must agree.</span>
+<span class="sd">        Defaults to None.</span>
+<span class="sd">    profiles : mapping of str to profile, optional</span>
+<span class="sd">        Profiles by name, so colour text ending in ``icc-color(name, ...)`` gives that profile's channels.</span>
+<span class="sd">        Defaults to None.</span>
+<span class="sd">    alpha : float or array-like, optional</span>
+<span class="sd">        Opacity in the general form. Defaults to None (opaque).</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If any channel is outside ``0..1``; for arrays, if the last axis is not 3 or 4, a value is</span>
+<span class="sd">        If any channel is outside ``0..1``; for the general form, if the last axis is not 3 or 4, a value is</span>
 <span class="sd">        not finite, or alpha leaves ``0..1``, does not broadcast or is given twice.</span>
 
 <span class="sd">    See Also</span>
@@ -438,22 +443,23 @@
 <span class="sd">    CSS string, a ``Color``, or a 3/4-tuple of floats in ``0..1`` (as in</span>
 <span class="sd">    matplotlib). Use :meth:`from_uint8` for ``0..255`` values.</span>
 
-<span class="sd">    ``r``, ``g`` and ``b`` are always sRGB, clipped to its gamut, and drive :attr:`hex`, :attr:`rgba`</span>
-<span class="sd">    and SVG output. A color given in another space (``oklch(...)``, ``color(display-p3 ...)``)</span>
-<span class="sd">    also keeps that space and its exact values in :attr:`source`: :meth:`coords`, :meth:`mix`,</span>
-<span class="sd">    :meth:`tint`, :meth:`delta` and :meth:`to_css` work from them, so wide-gamut colors are not</span>
-<span class="sd">    clipped before they are mixed. SVG 1.1 has</span>
-<span class="sd">    no alpha in colors, so a translucent ``fill``/``stroke``/``stop-color``/</span>
-<span class="sd">    ``flood-color`` also writes the matching ``*-opacity`` attribute.</span>
+<span class="sd">    A colour keeps the channels of its own :attr:`space`, unclipped: :attr:`channels` is the truth, and</span>
+<span class="sd">    ``oklch(...)`` or ``color(display-p3 ...)`` text keeps exactly what it says. :attr:`r`, :attr:`g`, :attr:`b`,</span>
+<span class="sd">    :attr:`rgb`, :attr:`hex` and SVG output are an sRGB view for display, clipped to its gamut and worked out</span>
+<span class="sd">    once per single colour. ``+ - * /`` act on the channels in the colour's own space (:meth:`mix` and</span>
+<span class="sd">    :meth:`scale` blend and scale). ``==`` and ``hash`` compare the space, the channels (to 9 decimals) and alpha,</span>
+<span class="sd">    so a colour and the same colour converted to another space differ. Iterating one colour, or ``np.asarray``</span>
+<span class="sd">    of it, gives its channels, then alpha only when it is set. SVG 1.1 has no alpha in colors, so a translucent</span>
+<span class="sd">    ``fill``/``stroke``/``stop-color``/``flood-color`` also writes the matching ``*-opacity`` attribute.</span>
 
 <span class="sd">    A colour array has a :attr:`shape` (the leading axes), :attr:`channels` and :attr:`alpha` kept</span>
 <span class="sd">    apart, as image pixels are, so ``alpha=0.5`` stays one float however many colours there are.</span>
 <span class="sd">    :meth:`to`, :meth:`lighten`, :meth:`darken` and :meth:`mix` are vectorised and give what the</span>
 <span class="sd">    single-colour methods give colour by colour; the other adjustments and measures run colour by</span>
 <span class="sd">    colour. Indexing, ``len`` and iteration follow numpy over the leading axes, and an index that</span>
-<span class="sd">    reaches one colour returns a plain ``Color``. ``==`` compares colour by colour into a bool array.</span>
+<span class="sd">    reaches one colour returns a single colour. ``==`` compares colour by colour into a bool array.</span>
 <span class="sd">    Attributes (``fill=``), themes and text output need one colour; batches take colour arrays.</span>
-<span class="sd">    Values are unclipped until output, so colours outside the sRGB gamut keep their values.</span>
+<span class="sd">    A single colour is immutable; an array can be written in place.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -466,8 +472,10 @@
 <span class="sd">    0.5019607843137255</span>
 <span class="sd">    &gt;&gt;&gt; str(Color.parse("red") + "blue"), str(Color.parse("red").mix("blue"))</span>
 <span class="sd">    ('#ff00ff', '#800080')</span>
-<span class="sd">    &gt;&gt;&gt; Color.parse("rgba(0, 0, 255, 0.25)").a</span>
-<span class="sd">    0.25</span>
+<span class="sd">    &gt;&gt;&gt; Color([0.7, 0.1, 30], "oklch")</span>
+<span class="sd">    Color([0.7, 0.1, 30.0], space="oklch")</span>
+<span class="sd">    &gt;&gt;&gt; Color("device-cmyk(0% 80% 100% 0%)")["m"]</span>
+<span class="sd">    0.8</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; ramp = Color(["red"] * 3).mix("blue", np.linspace(0, 1, 3), space="oklch")</span>
 <span class="sd">    &gt;&gt;&gt; ramp.shape, ramp.hex.tolist(), ramp[1].hex</span>
@@ -476,34 +484,53 @@
 <span class="sd">    0.5</span>
 <span class="sd">    """</span>
 
-    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">g</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">b</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
-    <span class="n">icc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">source</span><span class="p">:</span> <span class="n">Source</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_alpha"</span><span class="p">,</span> <span class="s2">"_channels"</span><span class="p">,</span> <span class="s2">"_hex"</span><span class="p">,</span> <span class="s2">"_icc"</span><span class="p">,</span> <span class="s2">"_memo"</span><span class="p">,</span> <span class="s2">"_name"</span><span class="p">,</span> <span class="s2">"_owner"</span><span class="p">,</span> <span class="s2">"_space"</span><span class="p">)</span>
+    <span class="n">__array_ufunc__</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">icc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Source</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpaceName</span> <span class="o">=</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">AlphaLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">g</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">g</span><span class="o">.</span><span class="vm">__class__</span> <span class="ow">is</span> <span class="nb">str</span><span class="p">:</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">._vector</span><span class="w"> </span><span class="kn">import</span> <span class="n">become</span>
+                 <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"cmyk"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">profile</span><span class="p">:</span> <span class="n">ProfileLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">profiles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ProfileLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">alpha</span><span class="p">:</span> <span class="n">AlphaLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">g</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">._vector</span><span class="w"> </span><span class="kn">import</span> <span class="n">colors_of</span>
 
-            <span class="n">become</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">g</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">space</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+            <span class="n">given</span> <span class="o">=</span> <span class="n">profiled_color</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">profiles</span><span class="p">)</span> <span class="k">if</span> <span class="n">profiles</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">r</span>
+            <span class="n">made</span> <span class="o">=</span> <span class="n">colors_of</span><span class="p">(</span><span class="n">given</span><span class="p">,</span> <span class="n">space_of</span><span class="p">(</span><span class="n">g</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">space</span><span class="p">,</span> <span class="n">profile</span><span class="p">),</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="n">Color</span><span class="o">.</span><span class="vm">__slots__</span><span class="p">:</span>
+                <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">slot</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="n">slot</span><span class="p">))</span>
             <span class="k">return</span>
-        <span class="n">setter</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span>
-        <span class="n">setter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
-        <span class="n">setter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
-        <span class="n">setter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
-        <span class="n">setter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
-        <span class="n">setter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"icc"</span><span class="p">,</span> <span class="n">icc</span><span class="p">)</span>
-        <span class="n">setter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
-        <span class="n">setter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="s2">"rgba"</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">g</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>
-                <span class="n">hint</span> <span class="o">=</span> <span class="s2">"; use Color.from_uint8 for 0..255 values"</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="p">(</span><span class="s2">"g"</span><span class="p">,</span> <span class="n">g</span><span class="p">),</span> <span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">a</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>  <span class="c1"># type: ignore[operator]</span>
+                <span class="n">hint</span> <span class="o">=</span> <span class="s2">"; use Color.from_uint8 for 0..255 values"</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span>  <span class="c1"># type: ignore[operator]</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"channel </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2"> is outside 0..1</span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="mf">1.0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_space</span> <span class="o">=</span> <span class="n">SRGB</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_owner</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_icc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_memo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hex</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_single</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">channels</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">icc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""One colour over a read-only copy of *channels*; an alpha of 1 is no alpha."""</span>
+        <span class="n">made</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">made</span><span class="o">.</span><span class="n">_channels</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="n">made</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">alpha</span> <span class="o">==</span> <span class="mf">1.0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="n">made</span><span class="o">.</span><span class="n">_space</span> <span class="o">=</span> <span class="n">space</span>
+        <span class="n">made</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">_icc</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="n">icc</span>
+        <span class="n">made</span><span class="o">.</span><span class="n">_owner</span> <span class="o">=</span> <span class="n">made</span><span class="o">.</span><span class="n">_memo</span> <span class="o">=</span> <span class="n">made</span><span class="o">.</span><span class="n">_hex</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">made</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_of</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">channels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Colours over *channels* as given, no copy."""</span>
+        <span class="n">made</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="n">made</span><span class="o">.</span><span class="n">_channels</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">_space</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">_owner</span> <span class="o">=</span> <span class="n">channels</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">owner</span>
+        <span class="n">made</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">made</span><span class="o">.</span><span class="n">_icc</span> <span class="o">=</span> <span class="n">made</span><span class="o">.</span><span class="n">_memo</span> <span class="o">=</span> <span class="n">made</span><span class="o">.</span><span class="n">_hex</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">made</span>
 
 <div class="viewcode-block" id="Color.parse">
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.Color.parse">[docs]</a>
@@ -539,17 +566,59 @@
         <span class="k">return</span> <span class="n">parse_color</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rgba</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_space</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">EQUAL_DECIMALS</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">tolist</span><span class="p">()),</span>
+                <span class="nb">round</span><span class="p">(</span><span class="mf">1.0</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="n">EQUAL_DECIMALS</span><span class="p">))</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__array__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">DTypeLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">copy</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return ``[r, g, b, a]`` as floats in ``0..1`` for NumPy."""</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rgba</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="n">mine</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">mine</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">other</span> <span class="o">=</span> <span class="n">parse_color</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">NotImplemented</span>
+        <span class="k">if</span> <span class="n">mine</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Color</span><span class="p">)</span> <span class="ow">and</span> <span class="n">other</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">other</span> <span class="ow">is</span> <span class="bp">self</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span> <span class="ow">is</span> <span class="n">other</span><span class="o">.</span><span class="n">_space</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">_alpha</span> <span class="ow">and</span> <span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">tolist</span><span class="p">()):</span>
+                <span class="k">return</span> <span class="kc">True</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">()</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">_key</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">equal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">NotImplemented</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__ne__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="n">same</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="fm">__eq__</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">same</span> <span class="k">if</span> <span class="n">same</span> <span class="ow">is</span> <span class="bp">NotImplemented</span> <span class="k">else</span> <span class="o">~</span><span class="n">same</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">same</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="ow">not</span> <span class="n">same</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unhashable: a colour array of shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_css</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__reduce__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_restore</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_icc</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A swatch of this color over a checkerboard (``doc.add(color)``, notebook display)."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a colour array of shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> has no single swatch; index one colour first"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">color_swatch</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_restore</span><span class="p">(</span><span class="n">channels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">icc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Color</span><span class="o">.</span><span class="n">_single</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">icc</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Color</span><span class="o">.</span><span class="n">_of</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">space</span><span class="p">)</span>
+
+
+<span class="n">install</span><span class="p">(</span><span class="n">Color</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="as_color">
@@ -587,7 +656,7 @@
 <span class="sd">    '#ff0000'</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Color</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected one color, got a color array of shape </span><span class="si">{</span><span class="n">value</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">; index one color first"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">value</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -614,8 +683,10 @@
 <span class="sd">    ``xyz``/``xyz-d65`` or ``xyz-d50``, and ``device-cmyk()``. Both the comma syntax and the modern</span>
 <span class="sd">    space-separated syntax with ``/ alpha`` work; ``none`` stands for a zero channel; hues take</span>
 <span class="sd">    ``deg``, ``rad``, ``grad`` or ``turn``. Colors outside the sRGB gamut are clipped to it.</span>
-<span class="sd">    ``device-cmyk()`` is the naive formula with no profile; real CMYK goes through a trailing</span>
-<span class="sd">    ``icc-color(...)``, which is preserved. Results are cached.</span>
+<span class="sd">    ``device-cmyk()`` keeps its ink amounts in the ``"cmyk"`` space, also after an sRGB fallback</span>
+<span class="sd">    (``"#e57e22 device-cmyk(0 0.6 0.9 0)"``, as :meth:`Color.svg_value` writes). A trailing ``icc-color(...)`` is kept as</span>
+<span class="sd">    text and written back by :meth:`Color.svg_value`; ``Color(text, profiles=)`` reads it as profile channels</span>
+<span class="sd">    instead. Results are cached.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -645,15 +716,23 @@
 <span class="sd">    '#00ff00'</span>
 <span class="sd">    """</span>
     <span class="n">source</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">ICC_FUNCTION</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">icc_parts</span><span class="p">(</span><span class="n">source</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"icc-color names profile </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">, which is not loaded; pass profiles=</span><span class="se">{{</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: ...</span><span class="se">}}</span><span class="s2"> "</span>
+                         <span class="s2">"or give an sRGB fallback before it"</span><span class="p">)</span>
     <span class="n">icc</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">match</span> <span class="o">=</span> <span class="n">ICC_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
         <span class="n">icc</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">source</span> <span class="o">=</span> <span class="n">source</span><span class="p">[:</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span>
     <span class="n">lowered</span> <span class="o">=</span> <span class="n">standard_name</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">fallback</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">device</span> <span class="o">=</span> <span class="n">lowered</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">" "</span> <span class="o">+</span> <span class="n">DEVICE_CMYK</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fallback</span> <span class="ow">and</span> <span class="n">device</span><span class="p">:</span>
+        <span class="n">parse_color</span><span class="p">(</span><span class="n">fallback</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">parse_color</span><span class="p">(</span><span class="n">DEVICE_CMYK</span> <span class="o">+</span> <span class="n">device</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">lowered</span> <span class="ow">in</span> <span class="n">NAMED_COLORS</span><span class="p">:</span>
         <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">NAMED_COLORS</span><span class="p">[</span><span class="n">lowered</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">icc</span><span class="o">=</span><span class="n">icc</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">lowered</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_tagged</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">icc</span><span class="p">,</span> <span class="n">lowered</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">lowered</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
         <span class="n">digits</span> <span class="o">=</span> <span class="n">lowered</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">digits</span><span class="p">)</span> <span class="ow">in</span> <span class="n">HEX_SHORT</span><span class="p">:</span>
@@ -661,12 +740,18 @@
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">digits</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">HEX_LONG</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">d</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">"0123456789abcdef"</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">digits</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid hex color: </span><span class="si">{</span><span class="n">text</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">channels</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">digits</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">16</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">digits</span><span class="p">),</span> <span class="mi">2</span><span class="p">)]</span>
-        <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="o">*</span><span class="n">channels</span><span class="p">),</span> <span class="n">icc</span><span class="o">=</span><span class="n">icc</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_tagged</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_uint8</span><span class="p">(</span><span class="o">*</span><span class="n">channels</span><span class="p">),</span> <span class="n">icc</span><span class="p">)</span>
     <span class="n">function</span> <span class="o">=</span> <span class="n">FUNCTION_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">lowered</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">function</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">color_function</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">function</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">text</span><span class="p">),</span> <span class="n">icc</span><span class="o">=</span><span class="n">icc</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_tagged</span><span class="p">(</span><span class="n">color_function</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">function</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">text</span><span class="p">),</span> <span class="n">icc</span><span class="p">)</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown color: </span><span class="si">{</span><span class="n">text</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tagged</span><span class="p">(</span><span class="n">color</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span> <span class="n">icc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">icc</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">color</span>
+    <span class="k">return</span> <span class="n">Color</span><span class="o">.</span><span class="n">_single</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">_channels</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">_space</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">icc</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>
@@ -699,7 +784,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../../../../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

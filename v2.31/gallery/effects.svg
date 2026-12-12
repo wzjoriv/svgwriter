@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="150" viewBox="0 0 940 150" version="1.1">
+  <defs>
+    <filter id="filter1" x="0.3775" y="-0.6961" width="0.1557" height="2.1658" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence1" baseFrequency="0.0195 0.0812" numOctaves="3" seed="0" type="fractalNoise" result="feTurbulence1-out">
+        <animate attributeName="baseFrequency" values="0.0195 0.0812;0.0292 0.1137;0.0195 0.0812" dur="4s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap id="feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="3.078" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out">
+        <animate attributeName="scale" values="3.078;5.541;3.078" dur="4s" repeatCount="indefinite"/>
+      </feDisplacementMap>
+      <feGaussianBlur id="feGaussianBlur1" in="feDisplacementMap1-out" stdDeviation="0.369" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="feGaussianBlur2" in="feDisplacementMap1-out" stdDeviation="3.078" result="feGaussianBlur2-out"/>
+      <feFlood id="feFlood1" flood-color="#8d939b" flood-opacity="0.45" result="feFlood1-out"/>
+      <feComposite id="feComposite1" in="feFlood1-out" in2="feGaussianBlur2-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feGaussianBlur1-out"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.22" stop-color="#666d78"/>
+      <stop offset="0.45" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#8c939e"/>
+      <stop offset="0.72" stop-color="#dfe1e4"/>
+      <stop offset="1" stop-color="#4e545c"/>
+    </linearGradient>
+    <filter id="filter2" x="0.7756" y="-0.6961" width="0.1386" height="2.1658" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur3" in="SourceAlpha" stdDeviation="0.616" result="feGaussianBlur3-out"/>
+      <feSpecularLighting id="feSpecularLighting1" in="feGaussianBlur3-out" surfaceScale="1.539" lighting-color="white" specularConstant="0.8" specularExponent="18" result="feSpecularLighting1-out">
+        <feDistantLight azimuth="200" elevation="40">
+          <animate attributeName="azimuth" values="200;250;200" dur="3s" repeatCount="indefinite"/>
+        </feDistantLight>
+      </feSpecularLighting>
+      <feComposite id="feComposite2" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
+      <feComposite id="feComposite3" in="SourceGraphic" in2="feComposite2-out" operator="arithmetic" k2="1" k3="1" result="feComposite3-out"/>
+      <feOffset id="feOffset1" in="feGaussianBlur3-out" dx="0.616" dy="0.616" result="feOffset1-out"/>
+      <feFlood id="feFlood2" flood-color="black" flood-opacity="0.4" result="feFlood2-out"/>
+      <feComposite id="feComposite4" in="feFlood2-out" in2="feOffset1-out" operator="in" result="feComposite4-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite4-out"/>
+        <feMergeNode in="feComposite3-out"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="linearGradient2" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#e0fbfc"/>
+      <stop offset="0.1" stop-color="#d0f0f4"/>
+      <stop offset="0.2" stop-color="#c1e4ed"/>
+      <stop offset="0.3" stop-color="#b2d9e6"/>
+      <stop offset="0.4" stop-color="#a4cddf"/>
+      <stop offset="0.5" stop-color="#98c1d9"/>
+      <stop offset="0.6" stop-color="#8cb7d1"/>
+      <stop offset="0.7" stop-color="#80adc8"/>
+      <stop offset="0.8" stop-color="#74a3c0"/>
+      <stop offset="0.9" stop-color="#6899b8"/>
+      <stop offset="1" stop-color="#5c8fb0"/>
+    </linearGradient>
+    <filter id="filter3" x="0.1255" y="-0.7037" width="0.1631" height="2.1893" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur4" in="SourceGraphic" stdDeviation="4.963 0" result="feGaussianBlur4-out"/>
+      <feOffset id="feOffset2" in="feGaussianBlur4-out" dx="-6.204" dy="0" result="feOffset2-out">
+        <animate attributeName="dx" values="-3.722;-9.926;-3.722" dur="1.6s" repeatCount="indefinite"/>
+      </feOffset>
+      <feColorMatrix id="feColorMatrix1" in="feOffset2-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.55 0" result="feColorMatrix1-out"/>
+      <feMerge>
+        <feMergeNode in="feColorMatrix1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="linearGradient3" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.05" stop-color="#fde898"/>
+      <stop offset="0.1" stop-color="#fddd7f"/>
+      <stop offset="0.15" stop-color="#fdd163"/>
+      <stop offset="0.2" stop-color="#fec543"/>
+      <stop offset="0.25" stop-color="#ffb703"/>
+      <stop offset="0.3" stop-color="#ffa500"/>
+      <stop offset="0.35" stop-color="#ff9200"/>
+      <stop offset="0.4" stop-color="#ff7f00"/>
+      <stop offset="0.45" stop-color="#ff6b00"/>
+      <stop offset="0.5" stop-color="#fb5607"/>
+      <stop offset="0.55" stop-color="#f04a11"/>
+      <stop offset="0.6" stop-color="#e43e16"/>
+      <stop offset="0.65" stop-color="#d9311a"/>
+      <stop offset="0.7" stop-color="#cd231d"/>
+      <stop offset="0.75" stop-color="#c1121f"/>
+      <stop offset="0.8" stop-color="#af0f1c"/>
+      <stop offset="0.85" stop-color="#9d0b19"/>
+      <stop offset="0.9" stop-color="#8c0816"/>
+      <stop offset="0.95" stop-color="#7b0612"/>
+      <stop offset="1" stop-color="#6a040f"/>
+    </linearGradient>
+    <filter id="filter4" x="0.3737" y="-0.9" width="0.1917" height="2.8" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence2" baseFrequency="0.0315 0.0882" numOctaves="2" seed="0" type="turbulence" result="feTurbulence2-out">
+        <animate attributeName="baseFrequency" values="0.0315 0.0882;0.0378 0.126;0.0277 0.1071;0.0315 0.0882" dur="1.2s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap id="feDisplacementMap2" in="SourceGraphic" in2="feTurbulence2-out" scale="3.967" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
+      <feGaussianBlur id="feGaussianBlur5" in="feDisplacementMap2-out" stdDeviation="3.174" result="feGaussianBlur5-out"/>
+      <feFlood id="feFlood3" flood-color="#ff7b00" flood-opacity="1" result="feFlood3-out"/>
+      <feComposite id="feComposite5" in="feFlood3-out" in2="feGaussianBlur5-out" operator="in" result="feComposite5-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite5-out"/>
+        <feMergeNode in="feDisplacementMap2-out"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="linearGradient4" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.1" stop-color="#fafcfe"/>
+      <stop offset="0.2" stop-color="#f6f9fd"/>
+      <stop offset="0.3" stop-color="#f1f7fd"/>
+      <stop offset="0.4" stop-color="#edf4fc"/>
+      <stop offset="0.5" stop-color="#e8f1fb"/>
+      <stop offset="0.6" stop-color="#dfebf8"/>
+      <stop offset="0.7" stop-color="#d7e5f4"/>
+      <stop offset="0.8" stop-color="#cedff1"/>
+      <stop offset="0.9" stop-color="#c5daee"/>
+      <stop offset="1" stop-color="#bcd4ea"/>
+    </linearGradient>
+    <filter id="filter5" x="0.7115" y="-0.6319" width="0.161" height="2.0747" color-interpolation-filters="sRGB">
+      <feTurbulence id="feTurbulence3" baseFrequency="0.3062" numOctaves="1" seed="0" type="fractalNoise" result="feTurbulence3-out"/>
+      <feColorMatrix id="feColorMatrix2" in="feTurbulence3-out" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 14 0 0 0 -10" result="feColorMatrix2-out"/>
+      <feOffset id="feOffset3" in="feColorMatrix2-out" dx="0" dy="0" result="feOffset3-out">
+        <animate attributeName="dy" values="0;35.273" dur="3s" repeatCount="indefinite"/>
+      </feOffset>
+      <feGaussianBlur id="feGaussianBlur6" in="SourceAlpha" stdDeviation="0.882" result="feGaussianBlur6-out"/>
+      <feFlood id="feFlood4" flood-color="white" flood-opacity="0.6" result="feFlood4-out"/>
+      <feComposite id="feComposite6" in="feFlood4-out" in2="feGaussianBlur6-out" operator="in" result="feComposite6-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite6-out"/>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="feOffset3-out"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="940" height="150" fill="#0f172a"/>
+  <text x="30" y="62" fill="#e2e8f0" font-family="Georgia, serif" font-size="28">...into the cold night, and <tspan visibility="hidden">Smoke</tspan> curled around his <tspan visibility="hidden">Metal</tspan> scales.</text>
+  <text x="30" y="62" fill="url(#linearGradient1)" font-family="Georgia, serif" font-size="28" stroke="#2f3338" stroke-width="0.369" filter="url(#filter2)"><tspan visibility="hidden">...into the cold night, and Smoke curled around his </tspan>Metal<tspan visibility="hidden"> scales.</tspan></text>
+  <text x="30" y="62" fill="#8d939b" font-family="Georgia, serif" font-size="28" filter="url(#filter1)"><tspan visibility="hidden">...into the cold night, and </tspan>Smoke<tspan visibility="hidden"> curled around his Metal scales.</tspan></text>
+  <text x="30" y="114" fill="#e2e8f0" font-family="Georgia, serif" font-size="28">A bitter <tspan visibility="hidden">Wind</tspan> carried <tspan visibility="hidden">sparks</tspan> across the <tspan visibility="hidden">Snow</tspan> plains...</text>
+  <text x="30" y="114" fill="url(#linearGradient4)" font-family="Georgia, serif" font-size="28" stroke="#bcd4ea" stroke-width="0.588" filter="url(#filter5)"><tspan visibility="hidden">A bitter Wind carried sparks across the </tspan>Snow<tspan visibility="hidden"> plains...</tspan></text>
+  <text x="30" y="114" fill="url(#linearGradient3)" font-family="Georgia, serif" font-size="28" filter="url(#filter4)"><tspan visibility="hidden">A bitter Wind carried </tspan>sparks<tspan visibility="hidden"> across the Snow plains...</tspan></text>
+  <text x="30" y="114" fill="url(#linearGradient2)" font-family="Georgia, serif" font-size="28" filter="url(#filter3)"><tspan visibility="hidden">A bitter </tspan>Wind<tspan visibility="hidden"> carried sparks across the Snow plains...</tspan></text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="7.4375 7.4375 65.125 65.125" version="1.1">
+  <style type="text/css">.s37b236_filtered-1{filter:url(#s37b236_filter1)}</style>
+  <defs>
+    <linearGradient id="s37b236_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#fff3b2"/>
+      <stop offset="0.22" stop-color="#806c00"/>
+      <stop offset="0.45" stop-color="#fffbe5"/>
+      <stop offset="0.5" stop-color="#ccac00"/>
+      <stop offset="0.72" stop-color="#ffe766"/>
+      <stop offset="1" stop-color="#4d4000"/>
+    </linearGradient>
+    <filter id="s37b236_filter1" x="-44" y="-44" width="168" height="168" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="s37b236_feGaussianBlur1" in="SourceAlpha" stdDeviation="2.344" result="feGaussianBlur1-out"/>
+      <feSpecularLighting id="s37b236_feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="4.688" lighting-color="white" specularConstant="0.6" specularExponent="20" result="feSpecularLighting1-out">
+        <feDistantLight azimuth="200" elevation="45"/>
+      </feSpecularLighting>
+      <feComposite id="s37b236_feComposite1" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feComposite id="s37b236_feComposite2" in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k2="1" k3="1" result="feComposite2-out"/>
+      <feColorMatrix result="feComposite138-out-alpha" in="feComposite2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+      <feTurbulence id="s37b236_feTurbulence1" baseFrequency="0.48" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
+      <feColorMatrix id="s37b236_feColorMatrix1" in="feTurbulence1-out" type="saturate" values="0" result="feColorMatrix1-out"/>
+      <feComposite id="s37b236_feComposite3" in="feComposite2-out" in2="feColorMatrix1-out" operator="arithmetic" k2="1" k3="0.12" k4="-0.06" result="feComposite3-out"/>
+      <feComposite in="feComposite3-out" in2="feComposite138-out-alpha" operator="in"/>
+    </filter>
+  </defs>
+  <circle cx="40" cy="40" r="30" fill="url(#s37b236_linearGradient1) #c3b04d" stroke="#806c00" stroke-width="1.125" class="s37b236_filtered-1"/>
+</svg>

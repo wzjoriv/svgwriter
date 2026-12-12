@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.29.0</title>
+        <title>Export and import - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -211,8 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -255,6 +253,11 @@
 <li class="toctree-l2"><a class="reference internal" href="extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -570,11 +573,11 @@
 <td class="text-center"><p>✓</p></td>
 <td><p>formulas as glyph outlines: TeX (<code class="docutils literal notranslate"><span class="pre">latex</span></code> + <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>), else Ziamath (<code class="docutils literal notranslate"><span class="pre">pysvgwriter[math]</span></code>), else matplotlib mathtext</p></td>
 </tr>
-<tr class="row-even"><td><p>Video frames</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code> <code class="docutils literal notranslate"><span class="pre">.webm</span></code> <code class="docutils literal notranslate"><span class="pre">.mov</span></code></p></td>
+<tr class="row-even"><td><p>Video</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code> <code class="docutils literal notranslate"><span class="pre">.webm</span></code> <code class="docutils literal notranslate"><span class="pre">.mov</span></code> <code class="docutils literal notranslate"><span class="pre">.m4v</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>needs ffmpeg: <code class="docutils literal notranslate"><span class="pre">render_animation</span></code> writes frames, <code class="docutils literal notranslate"><span class="pre">svgwriter.motion.video.Video</span></code> reads them</p></td>
+<td><p>needs ffmpeg: <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">to_video()</span></code> render the animation, <code class="docutils literal notranslate"><span class="pre">svg.Footage</span></code> reads frames back; an <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code> in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills (<a class="reference internal" href="scenes-and-video.html#video-in-a-drawing"><span class="std std-ref">Video in a drawing</span></a>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -908,7 +911,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 </table>
 </div>
 <p>“as written” is the drawing without its animation, as <code class="docutils literal notranslate"><span class="pre">rasterize</span></code> draws it; <code class="docutils literal notranslate"><span class="pre">seconds=</span></code> exports the frame at
-that time instead, and <code class="docutils literal notranslate"><span class="pre">render_animation</span></code> writes animated GIF and video.</p>
+that time instead, and <code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code> and <code class="docutils literal notranslate"><span class="pre">.mov</span></code> (or <code class="docutils literal notranslate"><span class="pre">doc.to_video()</span></code>) render it as video.</p>
 <p>Reading back gives each format’s own view of the drawing: SVG, SVGZ and HTML give the same elements;
 PDF, EPS, PowerPoint, Word and Excalidraw give <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> outlines with their paints, <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>,
 gradients and (PDF) clip paths and patterns, on the same page in pixels (a page in millimetres comes back
@@ -1273,7 +1276,7 @@ interaction is attached by the page, by element id:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

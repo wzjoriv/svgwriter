@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="407.2238" height="272.3822" viewBox="-27.832 -24.2151 407.2238 272.3822" version="1.1">
+  <style id="sa20ca6_svgwriter-theme" type="text/css">.sa20ca6_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.sa20ca6_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sa20ca6_role-chart-series-1 { fill:#0f766e;stroke:none }
+.sa20ca6_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.sa20ca6_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
+  <g svgwriter:component="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;conversion&quot;:[0.021,0.024,0.022,0.03,0.028,0.033]},&quot;x&quot;:null,&quot;labels&quot;:[&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;,&quot;Apr&quot;,&quot;May&quot;,&quot;Jun&quot;],&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:true,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="e1272993ab931ed9">
+    <g transform="translate(39 203)">
+      <text x="25.9167" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">Jan</text>
+      <text x="77.75" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">Feb</text>
+      <text x="129.5833" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">Mar</text>
+      <text x="181.4167" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">Apr</text>
+      <text x="233.25" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">May</text>
+      <text x="285.0833" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">Jun</text>
+    </g>
+    <g transform="translate(39 7.7)">
+      <line x1="0" y1="195.3" x2="311" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sa20ca6_role-chart-grid"/>
+      <line x1="0" y1="162.75" x2="311" y2="162.75" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sa20ca6_role-chart-grid"/>
+      <line x1="0" y1="130.2" x2="311" y2="130.2" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sa20ca6_role-chart-grid"/>
+      <line x1="0" y1="97.65" x2="311" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sa20ca6_role-chart-grid"/>
+      <line x1="0" y1="65.1" x2="311" y2="65.1" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sa20ca6_role-chart-grid"/>
+      <line x1="0" y1="32.55" x2="311" y2="32.55" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sa20ca6_role-chart-grid"/>
+      <line x1="0" y1="0" x2="311" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sa20ca6_role-chart-grid"/>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">0.0200</text>
+      <text x="-6" y="166.6" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">0.0225</text>
+      <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">0.0250</text>
+      <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">0.0275</text>
+      <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">0.0300</text>
+      <text x="-6" y="36.4" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">0.0325</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sa20ca6_role-chart-tick">0.0350</text>
+    </g>
+    <g>
+      <path d="M64.92 189.98 L116.75 150.92 L168.58 176.96 L220.42 72.8 L272.25 98.84 L324.08 33.74" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="sa20ca6_role-chart-line-1"/>
+      <circle cx="64.9167" cy="189.98" r="3.5" fill="#0f766e" stroke="#ffffff" class="sa20ca6_role-chart-series-1 sa20ca6_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="116.75" cy="150.92" r="3.5" fill="#0f766e" stroke="#ffffff" class="sa20ca6_role-chart-series-1 sa20ca6_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="168.5833" cy="176.96" r="3.5" fill="#0f766e" stroke="#ffffff" class="sa20ca6_role-chart-series-1 sa20ca6_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="220.4167" cy="72.8" r="3.5" fill="#0f766e" stroke="#ffffff" class="sa20ca6_role-chart-series-1 sa20ca6_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="272.25" cy="98.84" r="3.5" fill="#0f766e" stroke="#ffffff" class="sa20ca6_role-chart-series-1 sa20ca6_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="324.0833" cy="33.74" r="3.5" fill="#0f766e" stroke="#ffffff" class="sa20ca6_role-chart-series-1 sa20ca6_role-chart-edge" stroke-width="1.5px"/>
+    </g>
+  </g>
+</svg>

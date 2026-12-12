@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Key ideas" href="key-ideas.html"><link rel="prev" title="Quickstart" href="quickstart.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Demos" href="../demos.html"><link rel="prev" title="Quickstart" href="quickstart.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Tutorial - svgwriter 2.29.0</title>
+        <title>Tutorial - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -211,8 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -255,6 +253,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -504,74 +507,78 @@ result as a picture, and any sample files it opens. Run a script from its folder
 <td><p>An orbiting planet and a growing bar chart, rendered to video</p></td>
 </tr>
 <tr class="row-even"><td class="text-right"><p>7.4</p></td>
-<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/04_project_animated_title/">Project: animated title</a></p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/04_explainer_video/">Make a short explainer video</a></p></td>
+<td><p>A six-second video on the Pythagorean theorem, a cut of it and a thumbnail</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>7.5</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/05_project_animated_title/">Project: animated title</a></p></td>
 <td><p>The opening title of a video channel</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p><strong>8</strong></p></td>
+<tr class="row-even"><td class="text-right"><p><strong>8</strong></p></td>
 <td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/">Export and interop</a></strong></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>8.1</p></td>
+<tr class="row-odd"><td class="text-right"><p>8.1</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/01_formats/">Formats</a></p></td>
 <td><p>One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>8.2</p></td>
+<tr class="row-even"><td class="text-right"><p>8.2</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/02_print_sizes/">Print sizes and units</a></p></td>
 <td><p>An A6 postcard in millimetres, printed at 300 dpi</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>8.3</p></td>
+<tr class="row-odd"><td class="text-right"><p>8.3</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/03_powerpoint/">PowerPoint</a></p></td>
 <td><p>A product launch deck with a drawn product shot and an editable equation</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>8.4</p></td>
+<tr class="row-even"><td class="text-right"><p>8.4</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/04_math_and_diagrams/">Math and diagrams</a></p></td>
 <td><p>Formulas, a Mermaid flowchart and an Excalidraw sketch</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>8.5</p></td>
+<tr class="row-odd"><td class="text-right"><p>8.5</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/05_charts/">Charts and graphs</a></p></td>
 <td><p>A board with a matplotlib chart and a network graph, and a badge drawn on a plot</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>8.6</p></td>
+<tr class="row-even"><td class="text-right"><p>8.6</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/06_maps/">Maps</a></p></td>
 <td><p>A map of a made-up island from GeoJSON</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>8.7</p></td>
+<tr class="row-odd"><td class="text-right"><p>8.7</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_export_and_interop/07_project_slide_deck/">Project: slide deck</a></p></td>
 <td><p>A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p><strong>9</strong></p></td>
+<tr class="row-even"><td class="text-right"><p><strong>9</strong></p></td>
 <td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/">Capstone</a></strong></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>9.1</p></td>
+<tr class="row-odd"><td class="text-right"><p>9.1</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/01_projects/">Projects</a></p></td>
 <td><p>Social cards for a book club, from svgwriter new to build</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>9.2</p></td>
+<tr class="row-even"><td class="text-right"><p>9.2</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/02_logo/">Logo</a></p></td>
 <td><p>An app logo in three versions, with PNGs, favicon and app icons</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>9.3</p></td>
+<tr class="row-odd"><td class="text-right"><p>9.3</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/03_widgets/">Widgets and explore</a></p></td>
 <td><p>A playing card with sliders and buttons, and an animated sweep</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>9.4</p></td>
+<tr class="row-even"><td class="text-right"><p>9.4</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_capstone/04_project_brand_kit/">Project: brand kit</a></p></td>
 <td><p>A bakery’s logo, palette, business card and banner from one hue</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p><strong>10</strong></p></td>
+<tr class="row-odd"><td class="text-right"><p><strong>10</strong></p></td>
 <td><p><strong><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_advanced/">Advanced (optional)</a></strong></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>10.1</p></td>
+<tr class="row-even"><td class="text-right"><p>10.1</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_advanced/01_batches/">Batches</a></p></td>
 <td><p>A 20,000-point scatter plot and a field of 1,500 arrows</p></td>
 </tr>
-<tr class="row-even"><td class="text-right"><p>10.2</p></td>
+<tr class="row-odd"><td class="text-right"><p>10.2</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_advanced/02_making_fonts/">Making fonts</a></p></td>
 <td><p>A handwritten font and an icon font</p></td>
 </tr>
-<tr class="row-odd"><td class="text-right"><p>10.3</p></td>
+<tr class="row-even"><td class="text-right"><p>10.3</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_advanced/03_path_effects/">Path effects</a></p></td>
 <td><p>A hand-drawn treasure map</p></td>
 </tr>
@@ -585,12 +592,12 @@ result as a picture, and any sample files it opens. Run a script from its folder
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="key-ideas.html">
+          <a class="next-page" href="../demos.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Key ideas</div>
+                <div class="title">Demos</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -629,7 +636,7 @@ result as a picture, and any sample files it opens. Run a script from its folder
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

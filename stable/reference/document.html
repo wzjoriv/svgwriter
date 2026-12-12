@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Document - svgwriter 2.29.0</title>
+        <title>Document - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -211,8 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -255,6 +253,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="current">
@@ -774,7 +777,7 @@ arrays and <code class="docutils literal notranslate"><span class="pre">_repr_pn
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.Document.render_animation" title="svgwriter.Document.render_animation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render_animation</span></code></a></dt><dd><p>Uses this for each frame, so SMIL plays without <code class="docutils literal notranslate"><span class="pre">update</span></code>.</p>
+<dt><a class="reference internal" href="#svgwriter.Document.to_video" title="svgwriter.Document.to_video"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_video</span></code></a></dt><dd><p>Uses this for each frame.</p>
 </dd>
 </dl>
 </div>
@@ -1450,7 +1453,7 @@ content and the extension of <cite>path</cite> (see
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">path</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"a.svg"</span>
-<span class="gp">... </span>    <span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)))</span>
 <span class="go">0</span>
 </pre></div>
@@ -1660,53 +1663,6 @@ uses the document size times <cite>scale</cite>.</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.Document.render_animation">
-<span class="sig-name descname"><span class="pre">render_animation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Renderer" title="svgwriter.types.Renderer"><span class="pre">Renderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Update" title="svgwriter.types.Update"><span class="pre">Update</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ffmpeg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">FilePath</span></span></span><a class="headerlink" href="#svgwriter.Document.render_animation" title="Link to this definition">¶</a></dt>
-<dd><p>Render frames through <em>renderer</em> and encode them with ffmpeg.</p>
-<p>See <a class="reference internal" href="video.html#svgwriter.motion.video.render_animation" title="svgwriter.motion.video.render_animation"><code class="xref py py-func docutils literal notranslate"><span class="pre">svgwriter.motion.video.render_animation()</span></code></a> for the parameters.
-ffmpeg is located before any frame is rendered.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – Output file; the extension picks the encoder.</p></li>
-<li><p><strong>fps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Frames per second. Defaults to 30.0.</p></li>
-<li><p><strong>duration</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Seconds to render. Defaults to the end of the document’s SMIL animations.</p></li>
-<li><p><strong>renderer</strong> (<em>callable</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A renderer, a registered name such as <code class="docutils literal notranslate"><span class="pre">&quot;skia&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;module:function&quot;</span></code>.
-Defaults to None, which raises; there is no default renderer.</p></li>
-<li><p><strong>update</strong> (<em>callable</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">update(document,</span> <span class="pre">seconds)</span></code> called before each frame. Defaults to None.</p></li>
-<li><p><strong>ffmpeg</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The ffmpeg executable. Defaults to <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> found on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>pathlib.Path</em> – The written file.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – When ffmpeg is missing.</p></li>
-<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegError" title="svgwriter.errors.FFmpegError"><strong>FFmpegError</strong></a> – When ffmpeg fails.</p></li>
-</ul>
-</dd>
-</dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="video.html#svgwriter.motion.video.iter_frames" title="svgwriter.motion.video.iter_frames"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.motion.video.iter_frames</span></code></a></dt><dd><p>The frames without encoding.</p>
-</dd>
-</dl>
-</div>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span><span class="p">,</span> <span class="n">Rect</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">render_animation</span><span class="p">(</span><span class="s2">"out.gif"</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">renderer</span><span class="o">=</span><span class="s2">"skia"</span><span class="p">)</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-36-0-0.svg" style="width: 48px;" />
-</a>
-</figure>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.render_png">
 <span class="sig-name descname"><span class="pre">render_png</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></span><a class="headerlink" href="#svgwriter.Document.render_png" title="Link to this definition">¶</a></dt>
 <dd><p>Render to PNG bytes.</p>
@@ -1736,17 +1692,19 @@ Defaults to None, which raises; there is no default renderer.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-37-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-37-0-0.svg" style="width: 48px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-36-0-0.svg" style="width: 48px;" />
 </a>
 </figure>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.save">
-<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="attributes.html#svgwriter.model.attributes.TextSink" title="svgwriter.model.attributes.TextSink"><span class="pre">TextSink</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.Document.save" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="attributes.html#svgwriter.model.attributes.TextSink" title="svgwriter.model.attributes.TextSink"><span class="pre">TextSink</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">FilePath</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.Document.save" title="Link to this definition">¶</a></dt>
 <dd><p>Write to a path or text stream; the format follows <em>format</em> or the file extension.</p>
 <p><code class="docutils literal notranslate"><span class="pre">.svg</span></code> (and text streams) write SVG text with <a class="reference internal" href="io.html#svgwriter.formats.io.SerializeOptions" title="svgwriter.formats.io.SerializeOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">SerializeOptions</span></code></a>;
-other extensions use <a class="reference internal" href="export.html#module-svgwriter.formats.export" title="svgwriter.formats.export"><code class="xref py py-mod docutils literal notranslate"><span class="pre">svgwriter.formats.export</span></code></a> (<code class="docutils literal notranslate"><span class="pre">.png</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdf</span></code>, <code class="docutils literal notranslate"><span class="pre">.tikz</span></code>, …).</p>
+other extensions use <a class="reference internal" href="export.html#module-svgwriter.formats.export" title="svgwriter.formats.export"><code class="xref py py-mod docutils literal notranslate"><span class="pre">svgwriter.formats.export</span></code></a> (<code class="docutils literal notranslate"><span class="pre">.png</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdf</span></code>, <code class="docutils literal notranslate"><span class="pre">.tikz</span></code>, …).
+<code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code>, <code class="docutils literal notranslate"><span class="pre">.mov</span></code> and <code class="docutils literal notranslate"><span class="pre">.m4v</span></code> render the SMIL animation as video through
+<a class="reference internal" href="#svgwriter.Document.to_video" title="svgwriter.Document.to_video"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_video()</span></code></a>, taking its options (<code class="docutils literal notranslate"><span class="pre">fps=</span></code>, <code class="docutils literal notranslate"><span class="pre">duration=</span></code>, …).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1755,6 +1713,9 @@ other extensions use <a class="reference internal" href="export.html#module-svgw
 extension of <cite>target</cite>, or SVG for streams.</p></li>
 <li><p><strong>**options</strong> – Serializer or exporter options.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>pathlib.Path or None</em> – The file written; None for a text stream.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -1770,10 +1731,11 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.pdf"</span><span class="p">)</span>
+<span class="go">PosixPath('figure.pdf')</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-38-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-38-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-37-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-37-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1840,7 +1802,7 @@ extension of <cite>target</cite>, or SVG for streams.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-40-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-40-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-39-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-39-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1880,7 +1842,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-41-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-41-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-40-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-40-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1908,7 +1870,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-42-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-42-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-41-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-41-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1945,7 +1907,7 @@ for the depth). Defaults to None, which compares the elements themselves.</p></l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-43-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-42-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1995,7 +1957,7 @@ axes are drawn on with <a class="reference internal" href="#svgwriter.Document.d
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-44-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-44-0-0.svg" style="width: 24px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-43-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-43-0-0.svg" style="width: 24px;" />
 </a>
 </figure>
 </dd></dl>
@@ -2037,8 +1999,8 @@ a picture is for when pixels are wanted (heavy content, effects to bake, raster-
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-document-45-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-document-45-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-44-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-document-44-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -2071,9 +2033,58 @@ a picture is for when pixels are wanted (heavy content, effects to bake, raster-
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-46-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-46-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-document-45-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-45-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.Document.to_video">
+<span class="sig-name descname"><span class="pre">to_video</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Renderer" title="svgwriter.types.Renderer"><span class="pre">Renderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'skia'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'mp4'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ffmpeg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="video.html#svgwriter.motion.video.Footage" title="svgwriter.motion.video.Footage"><span class="pre">Footage</span></a></span></span><a class="headerlink" href="#svgwriter.Document.to_video" title="Link to this definition">¶</a></dt>
+<dd><p>Render the document’s SMIL animation frame by frame into a video, kept in the video cache.</p>
+<p>For motion written in Python, use a <code class="xref py py-class docutils literal notranslate"><span class="pre">Scene</span></code>, which has the same method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Frames per second. Defaults to 30.0.</p></li>
+<li><p><strong>duration</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Seconds to render. Defaults to the end of the document’s SMIL animations.</p></li>
+<li><p><strong>renderer</strong> (<em>callable</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">renderer(document,</span> <span class="pre">seconds)</span></code> returning PNG bytes or an RGBA array, a registered name or
+<code class="docutils literal notranslate"><span class="pre">&quot;module:function&quot;</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;skia&quot;</span></code>.</p></li>
+<li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;mp4&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;webm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;mov&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;m4v&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gif&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;apng&quot;</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;mp4&quot;</span></code>.</p></li>
+<li><p><strong>ffmpeg</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The ffmpeg executable. Defaults to <code class="docutils literal notranslate"><span class="pre">SVGWRITER_FFMPEG</span></code>, else <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
+<li><p><strong>cache</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Keep the video in the cache, and reuse it when the document and settings are unchanged.
+Defaults to True.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Footage</em> – The video; <code class="docutils literal notranslate"><span class="pre">.save(path)</span></code> copies it out.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegNotFoundError" title="svgwriter.errors.FFmpegNotFoundError"><strong>FFmpegNotFoundError</strong></a> – Before rendering anything, when ffmpeg is missing (a GIF is made without it).</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.FFmpegError" title="svgwriter.errors.FFmpegError"><strong>FFmpegError</strong></a> – When ffmpeg fails.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the format is not a video format, or no duration is given and the document has no SMIL
+    animation with a plain <code class="docutils literal notranslate"><span class="pre">dur</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.Document.save" title="svgwriter.Document.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a></dt><dd><p><code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> renders and saves in one step.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.video.clear_cache</span></code></dt><dd><p>Empty the cache.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="n">dur</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">&lt;...&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">to_video</span><span class="p">(</span><span class="n">fps</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"fade.mp4"</span><span class="p">)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -2499,7 +2510,6 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
 <li><a class="reference internal" href="#svgwriter.Document.proof"><code class="docutils literal notranslate"><span class="pre">Document.proof()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.rasterize"><code class="docutils literal notranslate"><span class="pre">Document.rasterize()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.remove"><code class="docutils literal notranslate"><span class="pre">Document.remove()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.Document.render_animation"><code class="docutils literal notranslate"><span class="pre">Document.render_animation()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.render_png"><code class="docutils literal notranslate"><span class="pre">Document.render_png()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.save"><code class="docutils literal notranslate"><span class="pre">Document.save()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.save_async"><code class="docutils literal notranslate"><span class="pre">Document.save_async()</span></code></a></li>
@@ -2510,6 +2520,7 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
 <li><a class="reference internal" href="#svgwriter.Document.to"><code class="docutils literal notranslate"><span class="pre">Document.to()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.to_image"><code class="docutils literal notranslate"><span class="pre">Document.to_image()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.to_string"><code class="docutils literal notranslate"><span class="pre">Document.to_string()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Document.to_video"><code class="docutils literal notranslate"><span class="pre">Document.to_video()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.used_faces"><code class="docutils literal notranslate"><span class="pre">Document.used_faces()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.width"><code class="docutils literal notranslate"><span class="pre">Document.width</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Document.wireframe"><code class="docutils literal notranslate"><span class="pre">Document.wireframe()</span></code></a></li>
@@ -2554,7 +2565,7 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements._motion - svgwriter 2.29.0</title>
+        <title>svgwriter.model.elements._motion - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -210,8 +210,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -254,6 +252,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -322,7 +325,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.model.elements._motion</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Animation presets: show/hide, fades, draw-on, create/write, wipes, typewriter, color changes, morphs, staggers, and the transform presets.</span>
+<span class="sd">Animation presets: the element.animate entry point, tweens, show/hide and fades; the reveal, change and transform presets mix in.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -330,38 +333,24 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Concatenate</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">cast</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._animation._scenes</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene_of</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">BLINK_VALUES</span><span class="p">,</span>
-    <span class="n">CONTAINERS</span><span class="p">,</span>
-    <span class="n">CREATE_DRAW_SHARE</span><span class="p">,</span>
-    <span class="n">FOLLOWERS</span><span class="p">,</span>
-    <span class="n">FOREVER</span><span class="p">,</span>
-    <span class="n">ISOLATED_LAYERS</span><span class="p">,</span>
-    <span class="n">MOTION_HELPERS</span><span class="p">,</span>
-    <span class="n">PART_LAYER</span><span class="p">,</span>
-    <span class="n">STAGGER_UNITS</span><span class="p">,</span>
-    <span class="n">WIPE_MASK</span><span class="p">,</span>
-    <span class="n">WIPE_PAD</span><span class="p">,</span>
-    <span class="n">WIPE_SIDES</span><span class="p">,</span>
-    <span class="n">WRITE_LAG</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MOTION_HELPERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">ANIMATIONS</span><span class="p">,</span> <span class="n">is_per_frame</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">motion_defaults</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._motion_change</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChangePresets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">Triggered</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._motion_params</span><span class="w"> </span><span class="kn">import</span> <span class="n">parameter_preset</span><span class="p">,</span> <span class="n">parameters_of</span><span class="p">,</span> <span class="n">tween_parameter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._motion_reveal</span><span class="w"> </span><span class="kn">import</span> <span class="n">RevealPresets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformPresets</span><span class="p">,</span> <span class="n">timing</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span><span class="p">,</span> <span class="n">AnimateMotion</span><span class="p">,</span> <span class="n">Ease</span><span class="p">,</span> <span class="n">Set</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span><span class="p">,</span> <span class="n">Set</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...motion.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">per_frame</span> <span class="k">as</span> <span class="n">_per_frame_presets</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">EaseLike</span><span class="p">,</span> <span class="n">EventLike</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Motion"</span><span class="p">]</span>
 
@@ -379,166 +368,24 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_per_frame</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">_PerFrame</span><span class="p">[</span><span class="n">P</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Type a per-frame animation for editors (a function, so stub generators leave these typing-only names out)."""</span>
     <span class="k">return</span> <span class="n">_PerFrame</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_longest_contour</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...ops.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">length</span>
-
-    <span class="n">outline</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">local_outline</span><span class="p">()</span>  <span class="c1"># type: ignore[attr-defined]</span>
-    <span class="k">return</span> <span class="nb">max</span><span class="p">((</span><span class="n">length</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">outline</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()),</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_parts</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-
-    <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">CONTAINERS</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">element</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">element</span><span class="p">]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_ink</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Give *element* a stroke to draw with (its fill, or black) when it has none; return (filled, fill opacity)."""</span>
-    <span class="n">fill</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span>
-    <span class="n">filled</span> <span class="o">=</span> <span class="n">fill</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">fill</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"none"</span>
-    <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">):</span>
-        <span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">,</span> <span class="n">fill</span> <span class="k">if</span> <span class="n">filled</span> <span class="ow">and</span> <span class="n">fill</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"black"</span><span class="p">)</span>
-    <span class="n">opacity</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill-opacity"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">filled</span><span class="p">,</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">opacity</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">opacity</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_texts</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Text</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""The ``&lt;text&gt;`` elements in *element* (itself included), without the layers their character ranges made.</span>
-
-<span class="sd">    Layout groups are arranged first, so a text block has its lines.</span>
-<span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">settle</span>
-
-    <span class="n">settle</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
-    <span class="n">texts</span> <span class="o">=</span><span class="p">[</span><span class="n">node</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">element</span><span class="o">.</span><span class="n">iter</span><span class="p">()</span> <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">]</span>
-    <span class="n">layers</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span> <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">texts</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ISOLATED_LAYERS</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">cast</span><span class="p">(</span><span class="s2">"Text"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span> <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">texts</span> <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">layers</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">text</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">PART_LAYER</span><span class="p">)]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_paths</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""The ``&lt;path&gt;`` elements in *element* (itself included), without the layers a stagger made of them."""</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">node</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">element</span><span class="o">.</span><span class="n">iter</span><span class="p">()</span> <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"path"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">PART_LAYER</span><span class="p">)]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_subpath_layers</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Move each subpath of *path* onto a ``&lt;path&gt;`` of its own with the same style, placed right after it.</span>
-
-<span class="sd">    *path* stays, hidden, so its geometry and id still answer; the layers draw it piece by piece.</span>
-<span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-
-    <span class="n">pieces</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">local_outline</span><span class="p">()</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()</span>  <span class="c1"># type: ignore[attr-defined]</span>
-    <span class="n">keep</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">copy</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">)}</span>
-    <span class="n">layers</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">piece</span> <span class="ow">in</span> <span class="n">pieces</span><span class="p">:</span>
-        <span class="n">layer</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">piece</span><span class="p">),</span> <span class="n">attrs</span><span class="o">=</span><span class="n">keep</span><span class="p">)</span>
-        <span class="nb">vars</span><span class="p">(</span><span class="n">layer</span><span class="p">)[</span><span class="n">PART_LAYER</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
-    <span class="n">path</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"visibility"</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">)</span>
-    <span class="n">parent</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">parent</span>
-    <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">path</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">FOLLOWERS</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">at</span> <span class="o">=</span> <span class="n">parent</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
-        <span class="k">for</span> <span class="n">offset</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layers</span><span class="p">):</span>
-            <span class="n">parent</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">at</span> <span class="o">+</span> <span class="n">offset</span><span class="p">,</span> <span class="n">layer</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">layers</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_accepted</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""How *element* can be staggered, for an error message."""</span>
-    <span class="n">kinds</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"'child'"</span><span class="p">]</span>
-    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="kc">True</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">_paths</span><span class="p">(</span><span class="n">element</span><span class="p">)):</span>
-        <span class="n">kinds</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"'subpath'"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"text"</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">element</span><span class="o">.</span><span class="n">iter</span><span class="p">()):</span>
-        <span class="n">kinds</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"'letter'"</span><span class="p">,</span> <span class="s2">"'word'"</span><span class="p">,</span> <span class="s2">"'line'"</span><span class="p">]</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; staggers by </span><span class="si">{</span><span class="s1">' or '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">kinds</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_soft_window</span><span class="p">(</span><span class="n">box</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">side</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">soft</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">clock</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A ``&lt;mask&gt;`` over *box* whose gradient-painted shape sweeps in from *side* (grows, for the centre).</span>
-
-<span class="sd">    The shape carries an opaque part as large as the box and a fading edge *soft* times the box's size;</span>
-<span class="sd">    its gradient is in its own bounding box, so moving the shape (or growing the circle) moves the edge.</span>
-<span class="sd">    """</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.paint</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearGradient</span><span class="p">,</span> <span class="n">Mask</span><span class="p">,</span> <span class="n">RadialGradient</span><span class="p">,</span> <span class="n">Stop</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Rect</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">stops</span><span class="p">(</span><span class="n">solid</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Stop</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">Stop</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">stop_color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">),</span> <span class="n">Stop</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">solid</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">stop_color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">),</span>
-                <span class="n">Stop</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">stop_color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stop_opacity</span><span class="o">=</span><span class="mi">0</span><span class="p">)]</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">sweep</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span> <span class="k">if</span> <span class="n">out</span> <span class="k">else</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
-        <span class="n">shape</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">first</span><span class="p">)</span>
-        <span class="n">shape</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="n">first</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="n">last</span><span class="p">,</span> <span class="o">**</span><span class="n">clock</span><span class="p">))</span>
-
-    <span class="n">pad</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="o">*</span> <span class="n">WIPE_PAD</span>
-    <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"center"</span><span class="p">:</span>
-        <span class="n">reach</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">pad</span>
-        <span class="n">shape</span><span class="p">:</span> <span class="n">Element</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>
-                                <span class="n">fill</span><span class="o">=</span><span class="n">RadialGradient</span><span class="p">(</span><span class="o">*</span><span class="n">stops</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">soft</span><span class="p">))))</span>
-        <span class="n">sweep</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">reach</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">soft</span><span class="p">))</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">horizontal</span> <span class="o">=</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">)</span>
-        <span class="n">size</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span>
-        <span class="n">span</span><span class="p">,</span> <span class="n">edge</span> <span class="o">=</span> <span class="n">size</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pad</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="n">soft</span>
-        <span class="n">forward</span> <span class="o">=</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">)</span>
-        <span class="n">far</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="p">(</span><span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">)</span> <span class="o">=</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">far</span><span class="p">)</span> <span class="k">if</span> <span class="n">forward</span> <span class="k">else</span> <span class="p">(</span><span class="n">far</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-        <span class="n">paint</span> <span class="o">=</span> <span class="n">LinearGradient</span><span class="p">(</span><span class="o">*</span><span class="n">stops</span><span class="p">(</span><span class="n">span</span> <span class="o">/</span> <span class="p">(</span><span class="n">span</span> <span class="o">+</span> <span class="n">edge</span><span class="p">)),</span> <span class="n">x1</span><span class="o">=</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="n">y2</span><span class="p">)</span>
-        <span class="n">low</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="n">pad</span>
-        <span class="k">if</span> <span class="n">horizontal</span><span class="p">:</span>
-            <span class="n">shape</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">pad</span><span class="p">,</span> <span class="n">span</span> <span class="o">+</span> <span class="n">edge</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pad</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">paint</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">shape</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">pad</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pad</span><span class="p">,</span> <span class="n">span</span> <span class="o">+</span> <span class="n">edge</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">paint</span><span class="p">)</span>
-        <span class="n">hidden</span><span class="p">,</span> <span class="n">shown</span> <span class="o">=</span> <span class="p">(</span><span class="n">low</span> <span class="o">-</span> <span class="n">span</span> <span class="o">-</span> <span class="n">edge</span><span class="p">,</span> <span class="n">low</span><span class="p">)</span> <span class="k">if</span> <span class="n">forward</span> <span class="k">else</span> <span class="p">(</span><span class="n">low</span> <span class="o">+</span> <span class="n">span</span><span class="p">,</span> <span class="n">low</span> <span class="o">-</span> <span class="n">edge</span><span class="p">)</span>
-        <span class="n">sweep</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"x"</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="s2">"y"</span><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">shown</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Mask</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">mask_units</span><span class="o">=</span><span class="s2">"userSpaceOnUse"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">pad</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">pad</span><span class="p">,</span>
-                <span class="n">width</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pad</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pad</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_start</span><span class="p">(</span><span class="n">preset</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">at</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Run *preset* from *at* seconds: through its ``begin``, or ``at`` for ``show`` and ``hide``."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_opacity</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The element's own ``opacity`` as a number from 0 to 1; 1 when it has none."""</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">names</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">preset</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span>
-    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>  <span class="c1"># pragma: no cover - builtins without signatures</span>
-        <span class="n">names</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># type: ignore[assignment]</span>
-    <span class="n">preset</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="s2">"at"</span> <span class="k">if</span> <span class="s2">"at"</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">and</span> <span class="s2">"begin"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">else</span> <span class="s2">"begin"</span><span class="p">:</span> <span class="n">at</span><span class="p">},</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+        <span class="n">number</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="mi">100</span> <span class="k">if</span> <span class="n">text</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"%"</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_create</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">paint</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-            <span class="o">*</span><span class="p">,</span> <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Stroke drawn on (or off) by its dash offset, with the fill faded in after (or out before)."""</span>
-    <span class="n">filled</span><span class="p">,</span> <span class="n">opacity</span> <span class="o">=</span> <span class="n">paint</span>
-    <span class="n">drawing</span> <span class="o">=</span> <span class="n">dur</span> <span class="o">*</span> <span class="n">CREATE_DRAW_SHARE</span> <span class="k">if</span> <span class="n">filled</span> <span class="k">else</span> <span class="n">dur</span>
-    <span class="n">dash</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">length</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span>
-    <span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"stroke-dasharray"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dash</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">dash</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">reverse</span> <span class="ow">or</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke-dashoffset"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"stroke-dashoffset"</span><span class="p">,</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">reverse</span> <span class="k">else</span> <span class="n">dash</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">reverse</span><span class="p">:</span>
-        <span class="n">stroke</span><span class="p">,</span> <span class="n">fade</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dash</span><span class="p">,</span> <span class="n">begin</span> <span class="o">+</span> <span class="n">dur</span> <span class="o">-</span> <span class="n">drawing</span><span class="p">),</span> <span class="p">(</span><span class="n">opacity</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">begin</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">stroke</span><span class="p">,</span> <span class="n">fade</span> <span class="o">=</span> <span class="p">(</span><span class="n">dash</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">begin</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">opacity</span><span class="p">,</span> <span class="n">begin</span> <span class="o">+</span> <span class="n">drawing</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">filled</span><span class="p">:</span>
-            <span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"fill-opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">element</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"stroke-dashoffset"</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="n">stroke</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">to</span><span class="o">=</span><span class="n">stroke</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                           <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">drawing</span><span class="p">,</span> <span class="n">stroke</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span>
-    <span class="k">if</span> <span class="n">filled</span><span class="p">:</span>
-        <span class="n">element</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"fill-opacity"</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="n">fade</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">to</span><span class="o">=</span><span class="n">fade</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                               <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">dur</span> <span class="o">-</span> <span class="n">drawing</span><span class="p">,</span> <span class="n">fade</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span>
 
 
 <div class="viewcode-block" id="Motion">
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Motion</span><span class="p">(</span><span class="n">TransformPresets</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Motion</span><span class="p">(</span><span class="n">RevealPresets</span><span class="p">,</span> <span class="n">ChangePresets</span><span class="p">,</span> <span class="n">TransformPresets</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Animation presets for one element; every method adds SMIL children and returns ``self`` to chain.</span>
 
 <span class="sd">    Reach it as ``element.animate``. The SMIL plays in browsers, and</span>
@@ -551,6 +398,11 @@
 <span class="sd">    one instant, so they take only the moment. Presets added with</span>
 <span class="sd">    :data:`@svg.registry.animation &lt;svgwriter.library.registry.animation&gt;` are methods too, and so are per-frame</span>
 <span class="sd">    animations (``@svg.registry.animation(per_frame=True)``), which attach to the scene owning the element.</span>
+
+<span class="sd">    On a component, each parameter is a method too (``gauge.animate.value(70, 1)``; a preset of the same name</span>
+<span class="sd">    wins, and ``tween`` reaches the parameter then): the component is redrawn over time. In a scene that owns</span>
+<span class="sd">    it, the scene redraws it every frame; anywhere else it is redrawn at 30 samples a second and the changes are</span>
+<span class="sd">    written as SMIL on the parts that change, so the animation plays in every format that plays SMIL.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -663,12 +515,14 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="n">function</span> <span class="o">=</span> <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">function</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preset</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">function</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">function</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preset</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">function</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">parameters_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">parameter_preset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-        <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="o">*</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__dir__</span><span class="p">(),</span> <span class="o">*</span><span class="n">ANIMATIONS</span><span class="p">})</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="o">*</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__dir__</span><span class="p">(),</span> <span class="o">*</span><span class="n">ANIMATIONS</span><span class="p">,</span> <span class="o">*</span><span class="n">parameters_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)})</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_preset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Motion</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The method ``element.animate.&lt;name&gt;`` for a registered *function*, keyframe or per-frame."""</span>
@@ -741,7 +595,28 @@
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.tween">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">tween</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
               <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Change any attribute from *start* to *end* (numbers, lengths, colors, lists)."""</span>
+<span class="w">        </span><span class="sd">"""Change any attribute from *start* to *end* (numbers, lengths, colors, lists).</span>
+
+<span class="sd">        On a component, a parameter of that name is tweened instead, redrawing the component over time (see</span>
+<span class="sd">        the parameter methods above); it does not repeat.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If *attribute* is a component parameter and *repeat* is given.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; dot = svg.circle(10, 10, 5)</span>
+<span class="sd">        &gt;&gt;&gt; _ = dot.animate.tween("r", 5, 9, 1)</span>
+<span class="sd">        &gt;&gt;&gt; dot.children[-1].get("to")</span>
+<span class="sd">        9</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="n">parameters_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">):</span>
+            <span class="n">tween_parameter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">,</span>
+                            <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span>
         <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="n">attribute</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
                                  <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span></div>
@@ -766,11 +641,12 @@
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.fade_in">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fade_in</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Opacity from 0 to 1."""</span>
+<span class="w">        </span><span class="sd">"""Opacity from 0 to the element's own opacity (1 when it has none, or has 0)."""</span>
         <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
+        <span class="n">own</span> <span class="o">=</span> <span class="n">_opacity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">1.0</span>
         <span class="k">if</span> <span class="n">begin</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">own</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
                           <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">)</span></div>
 
 
@@ -778,443 +654,20 @@
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.fade_out">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fade_out</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Opacity from 1 to 0."""</span>
+<span class="w">        </span><span class="sd">"""Opacity from the element's own opacity (1 when it has none) to 0."""</span>
         <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="n">_opacity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
                           <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Motion.draw">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.draw">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-             <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Draw the stroke on from its start, as if by a pen (dash offset from full length to 0)."""</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...ops.measure</span><span class="w"> </span><span class="kn">import</span> <span class="n">length</span>
-
-        <span class="n">total</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">local_outline</span><span class="p">())</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stroke_dasharray</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">stroke_dashoffset</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"stroke-dashoffset"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
-                          <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Motion.create">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.create">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-               <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Draw the outline on, then fade the fill in; a group creates every child at once.</span>
-
-<span class="sd">        A shape without a stroke is drawn with its fill color. Every contour</span>
-<span class="sd">        starts drawing together, at the same pen speed. *ease* shapes the</span>
-<span class="sd">        drawing and the fade each.</span>
-<span class="sd">        """</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">_parts</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">):</span>
-            <span class="n">_create</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">_longest_contour</span><span class="p">(</span><span class="n">part</span><span class="p">),</span> <span class="n">_ink</span><span class="p">(</span><span class="n">part</span><span class="p">),</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-<div class="viewcode-block" id="Motion.uncreate">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.uncreate">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">uncreate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-                 <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The reverse of :meth:`create`: fade the fill out, then draw the outline off."""</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">_parts</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">):</span>
-            <span class="n">_create</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">_longest_contour</span><span class="p">(</span><span class="n">part</span><span class="p">),</span> <span class="n">_ink</span><span class="p">(</span><span class="n">part</span><span class="p">),</span> <span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-<div class="viewcode-block" id="Motion.write">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.write">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-              <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Create a ``&lt;text&gt;`` character by character (a group child by child), each starting before the last ends.</span>
-
-<span class="sd">        *ease* spaces the starts along the curve and shapes each character's drawing.</span>
-<span class="sd">        """</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TSpan</span>
-
-        <span class="n">element</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span>
-        <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">:</span>
-            <span class="n">text</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">text_content</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
-                <span class="k">return</span> <span class="bp">self</span>
-            <span class="n">length</span><span class="p">,</span> <span class="n">paint</span> <span class="o">=</span> <span class="n">_longest_contour</span><span class="p">(</span><span class="n">element</span><span class="p">),</span> <span class="n">_ink</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
-            <span class="n">element</span><span class="o">.</span><span class="n">text_content</span> <span class="o">=</span> <span class="s2">""</span>
-            <span class="n">pieces</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[]</span>
-            <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
-                <span class="n">span</span> <span class="o">=</span> <span class="n">TSpan</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
-                <span class="n">element</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">span</span><span class="p">)</span>
-                <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">span</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">paint</span><span class="p">))</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">pieces</span> <span class="o">=</span> <span class="p">[(</span><span class="n">part</span><span class="p">,</span> <span class="n">_longest_contour</span><span class="p">(</span><span class="n">part</span><span class="p">),</span> <span class="n">_ink</span><span class="p">(</span><span class="n">part</span><span class="p">))</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">_parts</span><span class="p">(</span><span class="n">element</span><span class="p">)]</span>
-        <span class="n">run</span> <span class="o">=</span> <span class="n">dur</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">WRITE_LAG</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pieces</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">pieces</span> <span class="k">else</span> <span class="n">dur</span>
-        <span class="n">curve</span> <span class="o">=</span> <span class="n">Ease</span><span class="p">(</span><span class="s2">"linear"</span> <span class="k">if</span> <span class="n">ease</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">piece</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">paint</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pieces</span><span class="p">):</span>
-            <span class="n">start</span> <span class="o">=</span> <span class="n">begin</span> <span class="o">+</span> <span class="p">(</span><span class="n">dur</span> <span class="o">-</span> <span class="n">run</span><span class="p">)</span> <span class="o">*</span> <span class="n">curve</span><span class="o">.</span><span class="n">time_of</span><span class="p">(</span><span class="n">index</span> <span class="o">*</span> <span class="n">WRITE_LAG</span> <span class="o">*</span> <span class="n">run</span> <span class="o">/</span> <span class="p">(</span><span class="n">dur</span> <span class="o">-</span> <span class="n">run</span><span class="p">))</span> <span class="k">if</span> <span class="n">dur</span> <span class="o">&gt;</span> <span class="n">run</span> <span class="k">else</span> <span class="n">begin</span>
-            <span class="n">_create</span><span class="p">(</span><span class="n">piece</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">paint</span><span class="p">,</span> <span class="n">run</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-<div class="viewcode-block" id="Motion.wipe">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.wipe">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">wipe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">side</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"left"</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">soft</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-             <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-             <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Reveal the element from one side, or from its centre, behind a moving edge.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        side : str, optional</span>
-<span class="sd">            Where the reveal starts: ``"left"``, ``"right"``, ``"top"``, ``"bottom"``, or ``"center"``</span>
-<span class="sd">            for a circle growing from the middle. Defaults to ``"left"``.</span>
-<span class="sd">        dur : float, optional</span>
-<span class="sd">            Seconds the reveal takes. Defaults to None, the theme's motion duration (1 s unless set).</span>
-<span class="sd">        soft : float, optional</span>
-<span class="sd">            Width of a feathered edge, as a share of the element's size: the element fades in across</span>
-<span class="sd">            its pixels behind the edge instead of appearing under a hard one. ``0`` is a hard edge.</span>
-<span class="sd">            Defaults to 0.0.</span>
-<span class="sd">        out : bool, optional</span>
-<span class="sd">            Run backwards, so the element disappears towards *side*. Defaults to False.</span>
-<span class="sd">        begin : float, optional</span>
-<span class="sd">            Seconds before it starts. Defaults to 0.0.</span>
-<span class="sd">        repeat : float or str, optional</span>
-<span class="sd">            ``repeatCount``: a number or ``"indefinite"``. Defaults to None (once).</span>
-<span class="sd">        freeze : bool, optional</span>
-<span class="sd">            Keep the end state. Defaults to True.</span>
-<span class="sd">        ease : str or callable, optional</span>
-<span class="sd">            Easing name or curve. Defaults to None, the theme's motion easing (linear unless set).</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Motion</span>
-<span class="sd">            This object, for chaining.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If *side* is not one of the names above, or *soft* is negative.</span>
-<span class="sd">        TypeError</span>
-<span class="sd">            If the element has no size.</span>
-
-<span class="sd">        Notes</span>
-<span class="sd">        -----</span>
-<span class="sd">        A hard edge is a growing clip. A soft edge, and the centre, are a ``&lt;mask&gt;`` holding a shape</span>
-<span class="sd">        painted with a gradient (white behind the edge, fading to transparent across it); the shape</span>
-<span class="sd">        moves, or the circle grows, by animating its plain position or radius, which every SVG viewer</span>
-<span class="sd">        plays. Equal gradients are written once.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; card = svg.rect(0, 0, 100, 40)</span>
-<span class="sd">        &gt;&gt;&gt; _ = card.animate.wipe("left", 1, soft=0.25)</span>
-<span class="sd">        &gt;&gt;&gt; card.get("mask") is not None, card.get("clip-path") is None</span>
-<span class="sd">        (True, True)</span>
-<span class="sd">        &gt;&gt;&gt; _ = svg.circle(0, 0, 10).animate.wipe("center", 0.5, soft=0.5, out=True)</span>
-<span class="sd">        """</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rect</span>
-
-        <span class="k">if</span> <span class="n">side</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">WIPE_SIDES</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wipe side </span><span class="si">{</span><span class="n">side</span><span class="si">!r}</span><span class="s2">: use one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">WIPE_SIDES</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">soft</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"soft is a share of the element's size, 0 or more; got </span><span class="si">{</span><span class="n">soft</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">local_bbox</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; has no size to wipe"</span><span class="p">)</span>
-        <span class="n">clock</span> <span class="o">=</span> <span class="n">timing</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">soft</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"center"</span><span class="p">:</span>
-            <span class="n">window</span> <span class="o">=</span> <span class="n">_soft_window</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="n">soft</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="n">clock</span><span class="p">)</span>
-            <span class="n">window</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">WIPE_MASK</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="n">earlier</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mask"</span><span class="p">),</span> <span class="s2">"element"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">earlier</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">earlier</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">WIPE_MASK</span><span class="p">):</span>  <span class="c1"># a later wipe narrows the earlier one</span>
-                <span class="kn">from</span><span class="w"> </span><span class="nn">.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
-
-                <span class="n">inner</span> <span class="o">=</span> <span class="n">Group</span><span class="p">()</span>
-                <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">earlier</span><span class="o">.</span><span class="n">children</span><span class="p">):</span>
-                    <span class="n">earlier</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
-                    <span class="n">inner</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
-                <span class="n">inner</span><span class="o">.</span><span class="n">mask</span> <span class="o">=</span> <span class="n">window</span>  <span class="c1"># type: ignore[attr-defined]</span>
-                <span class="n">earlier</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">inner</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">mask</span> <span class="o">=</span> <span class="n">window</span>  <span class="c1"># type: ignore[attr-defined]</span>
-            <span class="k">return</span> <span class="bp">self</span>
-        <span class="n">horizontal</span> <span class="o">=</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">)</span>
-        <span class="n">window</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="n">size_name</span><span class="p">,</span> <span class="n">full</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">)</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
-        <span class="n">window</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">size_name</span><span class="p">,</span> <span class="n">full</span> <span class="k">if</span> <span class="n">out</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="n">window</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="n">size_name</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="n">full</span> <span class="k">if</span> <span class="n">out</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="mi">0</span> <span class="k">if</span> <span class="n">out</span> <span class="k">else</span> <span class="n">full</span><span class="p">,</span> <span class="o">**</span><span class="n">clock</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"right"</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">):</span>
-            <span class="n">position</span><span class="p">,</span> <span class="n">start</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">)</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
-            <span class="n">end</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="k">if</span> <span class="n">horizontal</span> <span class="k">else</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span>
-            <span class="n">window</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">end</span> <span class="k">if</span> <span class="n">out</span> <span class="k">else</span> <span class="n">start</span><span class="p">)</span>
-            <span class="n">window</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="n">end</span> <span class="k">if</span> <span class="n">out</span> <span class="k">else</span> <span class="n">start</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="n">start</span> <span class="k">if</span> <span class="n">out</span> <span class="k">else</span> <span class="n">end</span><span class="p">,</span>
-                                  <span class="o">**</span><span class="n">clock</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">window</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-<div class="viewcode-block" id="Motion.typewriter">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.typewriter">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">typewriter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-                   <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Show a ``&lt;text&gt;`` one character at a time over *dur* seconds, as if typed.</span>
-
-<span class="sd">        Each character appears at once (like ``show``) in turn; spaces take a turn too, like a key</span>
-<span class="sd">        press, and *ease* spaces the turns over *dur*. The text stays as written: each character is</span>
-<span class="sd">        wrapped in place in a hidden ``&lt;tspan&gt;``, so styled ranges and range effects made earlier</span>
-<span class="sd">        keep working and type along. On a group, its texts type one after another. Only text types;</span>
-<span class="sd">        to draw a path piece by piece, use ``stagger("draw", by="subpath")``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        dur : float, optional</span>
-<span class="sd">            Seconds the typing takes. Defaults to None, the theme's motion duration (1 s unless set).</span>
-<span class="sd">        begin : float, optional</span>
-<span class="sd">            Seconds before the first character shows. Defaults to 0.0.</span>
-<span class="sd">        ease : str or callable, optional</span>
-<span class="sd">            Easing name or curve spacing the characters. Defaults to None, the theme's motion easing</span>
-<span class="sd">            (linear unless set).</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Motion</span>
-<span class="sd">            This object, for chaining.</span>
-
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        stagger : Any preset on each letter, word or line in turn (``by="letter"``).</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; line = svg.text("Hi you", x=0, y=20)</span>
-<span class="sd">        &gt;&gt;&gt; line[3:6].fill = "tomato"</span>
-<span class="sd">        &gt;&gt;&gt; _ = line.animate.typewriter(1.2)</span>
-<span class="sd">        &gt;&gt;&gt; [str(span.children[-1].get("begin")) for span in line.iter() if span.get("visibility") == "hidden"]</span>
-<span class="sd">        ['0s', '0.2s', '0.6s', '0.8s', '1s']</span>
-<span class="sd">        &gt;&gt;&gt; line.children[-1].get("fill")</span>
-<span class="sd">        'tomato'</span>
-<span class="sd">        """</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span>
-
-        <span class="n">curve</span> <span class="o">=</span> <span class="n">Ease</span><span class="p">(</span><span class="s2">"linear"</span> <span class="k">if</span> <span class="n">ease</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="n">Text</span><span class="o">.</span><span class="n">_type_out</span><span class="p">(</span><span class="n">_texts</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">fraction</span><span class="p">:</span> <span class="n">begin</span> <span class="o">+</span> <span class="n">dur</span> <span class="o">*</span> <span class="n">curve</span><span class="o">.</span><span class="n">time_of</span><span class="p">(</span><span class="n">fraction</span><span class="p">))</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-<div class="viewcode-block" id="Motion.follow">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.follow">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">follow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="n">PathData</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-               <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rotate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-               <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Travel along *path* (an element or path data), turning with it when *rotate*."""</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="n">outline</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"outline"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">outline</span><span class="p">()</span> <span class="k">if</span> <span class="n">outline</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">path</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">AnimateMotion</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">rotate</span><span class="o">=</span><span class="s2">"auto"</span> <span class="k">if</span> <span class="n">rotate</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-                                       <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span></div>
-
-
-<div class="viewcode-block" id="Motion.blink">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.blink">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">blink</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-              <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">FOREVER</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Switch fully off and on again, by default forever."""</span>
-        <span class="n">dur</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">BLINK_VALUES</span><span class="p">,</span> <span class="n">calc_mode</span><span class="o">=</span><span class="s2">"discrete"</span><span class="p">,</span>
-                                 <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span></div>
-
-
-<div class="viewcode-block" id="Motion.color_cycle">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.color_cycle">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">color_cycle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">colors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fill"</span><span class="p">,</span>
-                    <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">FOREVER</span><span class="p">,</span>
-                    <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Blend through *colors* (and back to the first), by default forever."""</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">..color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_color</span>
-
-        <span class="n">values</span> <span class="o">=</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">as_color</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="n">colors</span><span class="p">,</span> <span class="n">colors</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="n">attribute</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">values</span><span class="p">,</span>
-                                 <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span></div>
-
-
-<div class="viewcode-block" id="Motion.morph">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.morph">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">morph</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">dur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
-              <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Turn this ``&lt;path&gt;``'s outline into *target*'s, matching their segments first.</span>
-
-<span class="sd">        Both outlines are brought to the same commands and segment count, so</span>
-<span class="sd">        the ``d`` attribute can be interpolated; the path's own ``d`` is</span>
-<span class="sd">        rewritten to the matched start shape, which looks the same.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        target : Element</span>
-<span class="sd">            Any shape with an outline (``&lt;rect&gt;``, ``&lt;circle&gt;``, ``&lt;path&gt;``...).</span>
-<span class="sd">        dur : float, optional</span>
-<span class="sd">            Seconds the morph takes. Defaults to None, the theme's motion duration (1 s unless set).</span>
-<span class="sd">        begin : float, optional</span>
-<span class="sd">            Seconds before it starts. Defaults to 0.0.</span>
-<span class="sd">        repeat : float or str, optional</span>
-<span class="sd">            ``repeatCount``: a number or ``"indefinite"``. Defaults to None (once).</span>
-<span class="sd">        freeze : bool, optional</span>
-<span class="sd">            Keep the target shape after the end. Defaults to True.</span>
-<span class="sd">        ease : str or callable, optional</span>
-<span class="sd">            Easing name or curve. Defaults to None, the theme's motion easing (linear unless set).</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Motion</span>
-<span class="sd">            This object, for chaining.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        TypeError</span>
-<span class="sd">            If the element is not a ``&lt;path&gt;``; convert it with ``to_path()`` first.</span>
-
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        svgwriter.interpolate : The segment matching and blending used here.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; shape = svg.rect(0, 0, 20, 20).to_path()</span>
-<span class="sd">        &gt;&gt;&gt; _ = shape.animate.morph(svg.circle(10, 10, 10), 2)</span>
-<span class="sd">        &gt;&gt;&gt; anim = shape.find(svg.Animate)</span>
-<span class="sd">        &gt;&gt;&gt; anim.get("attributeName"), anim.get("dur")</span>
-<span class="sd">        ('d', '2s')</span>
-<span class="sd">        &gt;&gt;&gt; svg.circle(0, 0, 1).animate.morph(shape)</span>
-<span class="sd">        Traceback (most recent call last):</span>
-<span class="sd">        ...</span>
-<span class="sd">        TypeError: morph animates a &lt;path&gt;'s d; convert first with element.to_path()</span>
-<span class="sd">        """</span>
-        <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...ops.interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">interpolate</span>
-
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="s2">"path"</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"morph animates a &lt;path&gt;'s d; convert first with element.to_path()"</span><span class="p">)</span>
-        <span class="n">start</span> <span class="o">=</span> <span class="n">interpolate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">local_outline</span><span class="p">(),</span> <span class="n">target</span><span class="o">.</span><span class="n">outline</span><span class="p">(),</span> <span class="mf">0.0</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="n">end</span> <span class="o">=</span> <span class="n">interpolate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">local_outline</span><span class="p">(),</span> <span class="n">target</span><span class="o">.</span><span class="n">outline</span><span class="p">(),</span> <span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"d"</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">start</span><span class="p">),</span> <span class="n">to</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">end</span><span class="p">),</span>
-                                 <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span></div>
-
-
-<div class="viewcode-block" id="Motion.stagger">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.stagger">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">stagger</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">preset</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"child"</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Run *preset* on each part of the element in turn, each starting *step* seconds after the last.</span>
-
-<span class="sd">        The parts are the child elements, or with *by* the letters, words or lines of the text, or the</span>
-<span class="sd">        subpaths of a path. Each part moves onto a small element of its own placed right after the</span>
-<span class="sd">        original, which stays hidden: text parts stay live text, in their styles and places, and a</span>
-<span class="sd">        subpath keeps the path's style (on its own, so a hole drawn as a subpath fills in). Spaces are</span>
-<span class="sd">        not parts and take no turn.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        preset : str</span>
-<span class="sd">            An animation preset by name: ``"fade_in"``, ``"rise"``, ``"show"`` or one you registered.</span>
-<span class="sd">        step : float, optional</span>
-<span class="sd">            Seconds between the starts of two parts. Defaults to None, the theme's motion ``stagger``</span>
-<span class="sd">            (0.2 s unless set).</span>
-<span class="sd">        by : str, optional</span>
-<span class="sd">            ``"child"`` (each child element), ``"letter"``, ``"word"`` or ``"line"`` (the lines of a</span>
-<span class="sd">            text block: spans placed with their own ``x`` or ``y``), or ``"subpath"`` (each piece of a</span>
-<span class="sd">            ``&lt;path&gt;`` that starts with a move, such as the strokes of a handwritten word). On a group,</span>
-<span class="sd">            every text or path in it takes part, one after another. Defaults to ``"child"``.</span>
-<span class="sd">        **options</span>
-<span class="sd">            The preset's options. ``begin`` (``at`` for ``show`` and ``hide``) is when the first part</span>
-<span class="sd">            starts.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Motion</span>
-<span class="sd">            This object, for chaining.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If *by* is not one of the parts above.</span>
-<span class="sd">        TypeError</span>
-<span class="sd">            If *by* asks for letters, words or lines of an element that holds no text, or subpaths of</span>
-<span class="sd">            one that holds no path; the message names what that element staggers by.</span>
-
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        typewriter : Letters appearing one at a time, in place.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; title = svg.group()</span>
-<span class="sd">        &gt;&gt;&gt; _ = title.text("Hi all", x=0, y=30).animate.stagger("fade_in", 0.1, by="letter", dur=0.3)</span>
-<span class="sd">        &gt;&gt;&gt; [str(layer.children[-1].get("begin")) for layer in title.children[1:]]</span>
-<span class="sd">        ['0s', '0.1s', '0.2s', '0.3s', '0.4s']</span>
-<span class="sd">        &gt;&gt;&gt; words = svg.group()</span>
-<span class="sd">        &gt;&gt;&gt; _ = words.text("one two", x=0, y=10).animate.stagger("show", 0.5, by="word")</span>
-<span class="sd">        &gt;&gt;&gt; [str(layer.children[-1].get("begin")) for layer in words.children[1:]]</span>
-<span class="sd">        ['0s', '0.5s']</span>
-<span class="sd">        &gt;&gt;&gt; strokes = svg.group()</span>
-<span class="sd">        &gt;&gt;&gt; word = strokes.path("M0 0 L10 0 M0 5 L10 5", stroke="black")</span>
-<span class="sd">        &gt;&gt;&gt; _ = word.animate.stagger("draw", 0.5, by="subpath", dur=0.4)</span>
-<span class="sd">        &gt;&gt;&gt; [str(piece.get("d")) for piece in strokes.children[1:]], word.get("visibility")</span>
-<span class="sd">        (['M0 0 L10 0', 'M0 5 L10 5'], 'hidden')</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">by</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">STAGGER_UNITS</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stagger by </span><span class="si">{</span><span class="n">by</span><span class="si">!r}</span><span class="s2">: use one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">STAGGER_UNITS</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">motion_of</span>
-
-            <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">motion_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)[</span><span class="s2">"stagger"</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">gap</span> <span class="o">=</span> <span class="n">step</span>
-        <span class="n">begin</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"at"</span> <span class="k">if</span> <span class="s2">"at"</span> <span class="ow">in</span> <span class="n">options</span> <span class="k">else</span> <span class="s2">"begin"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">by</span> <span class="o">==</span> <span class="s2">"child"</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)):</span>
-                <span class="n">_start</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">Motion</span><span class="p">(</span><span class="n">child</span><span class="p">),</span> <span class="n">preset</span><span class="p">),</span> <span class="n">begin</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="n">gap</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
-            <span class="k">return</span> <span class="bp">self</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">CharacterRange</span>
-
-        <span class="k">if</span> <span class="n">by</span> <span class="o">==</span> <span class="s2">"subpath"</span><span class="p">:</span>
-            <span class="n">paths</span> <span class="o">=</span> <span class="n">_paths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">paths</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stagger by 'subpath' needs a &lt;path&gt;; </span><span class="si">{</span><span class="n">_accepted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="n">layers</span> <span class="o">=</span> <span class="p">[</span><span class="n">layer</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">_subpath_layers</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span>
-            <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layers</span><span class="p">):</span>
-                <span class="n">_start</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">Motion</span><span class="p">(</span><span class="n">layer</span><span class="p">),</span> <span class="n">preset</span><span class="p">),</span> <span class="n">begin</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="n">gap</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
-            <span class="k">return</span> <span class="bp">self</span>
-        <span class="n">texts</span> <span class="o">=</span> <span class="n">_texts</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">texts</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stagger by </span><span class="si">{</span><span class="n">by</span><span class="si">!r}</span><span class="s2"> needs text; </span><span class="si">{</span><span class="n">_accepted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">index</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">texts</span><span class="p">:</span>
-            <span class="n">units</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">_parts</span><span class="p">(</span><span class="n">by</span><span class="p">)</span>
-            <span class="n">layers</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">_part_layers</span><span class="p">(</span><span class="n">units</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">layers</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># text on a path: each part on a full copy of the text</span>
-                <span class="n">layers</span> <span class="o">=</span> <span class="p">[</span><span class="n">CharacterRange</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span><span class="o">.</span><span class="n">isolate</span><span class="p">()</span> <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">units</span><span class="p">)][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-            <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">:</span>
-                <span class="n">_start</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">Motion</span><span class="p">(</span><span class="n">layer</span><span class="p">),</span> <span class="n">preset</span><span class="p">),</span> <span class="n">begin</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="n">gap</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
-                <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
 </div>
 
 
 
-<span class="k">for</span> <span class="n">_name</span><span class="p">,</span> <span class="n">_member</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">Motion</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">MOTION_HELPERS</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">_member</span><span class="p">):</span>
-        <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">add_builtin</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[..., Motion | None]"</span><span class="p">,</span> <span class="n">_member</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">_name</span><span class="p">,</span> <span class="n">_member</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">TransformPresets</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">_member</span><span class="p">):</span>
-        <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">add_builtin</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[..., Motion | None]"</span><span class="p">,</span> <span class="n">_member</span><span class="p">))</span>
+
+
+<span class="k">for</span> <span class="n">_presets</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Motion</span><span class="p">,</span> <span class="n">RevealPresets</span><span class="p">,</span> <span class="n">ChangePresets</span><span class="p">,</span> <span class="n">TransformPresets</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">_name</span><span class="p">,</span> <span class="n">_member</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">_presets</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">MOTION_HELPERS</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">_member</span><span class="p">):</span>
+            <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">add_builtin</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[..., Motion | None]"</span><span class="p">,</span> <span class="n">_member</span><span class="p">))</span>
 </pre></div>
         </article>
       </div>
@@ -1247,7 +700,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../../../../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

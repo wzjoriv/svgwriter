@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.shapes._line - svgwriter 2.29.0</title>
+        <title>svgwriter.model.elements.shapes._line - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -210,8 +210,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -254,6 +252,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -327,6 +330,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">take_points</span>
@@ -355,6 +359,17 @@
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Line"</span><span class="p">]</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_end</span><span class="p">(</span><span class="n">x1</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">y1</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">y2</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The end of a line *length* long from ``(x1, y1)`` at *angle* degrees."""</span>
+    <span class="k">if</span> <span class="n">length</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"line() takes angle= only with length="</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">x2</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">y2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"line() takes an end point or length=, not both"</span><span class="p">)</span>
+    <span class="n">turn</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">user_units</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">),</span> <span class="n">user_units</span><span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">length</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">turn</span><span class="p">),</span> <span class="n">y</span> <span class="o">+</span> <span class="n">length</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">turn</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="Line">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.shapes.Line">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Line</span><span class="p">(</span><span class="n">Shape</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"line"</span><span class="p">):</span>
@@ -366,6 +381,13 @@
 <span class="sd">        Start point; a point (``svg.Line(start, end)``) fills both coordinates. Defaults to 0.</span>
 <span class="sd">    x2, y2 : length or point, optional</span>
 <span class="sd">        End point. Defaults to 0.</span>
+<span class="sd">    length : float, optional</span>
+<span class="sd">        Draw the line this long from the start instead of giving an end;</span>
+<span class="sd">        place it afterwards by its points (``top_left``, ``center``, ...).</span>
+<span class="sd">        Defaults to None.</span>
+<span class="sd">    angle : float, optional</span>
+<span class="sd">        Direction of a `length` line in degrees, clockwise from the +x axis</span>
+<span class="sd">        (screen y points down), as :meth:`rotate` turns. Defaults to 0.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation, core and other SVG attributes in Python spelling.</span>
 
@@ -380,6 +402,12 @@
 <span class="sd">    '&lt;line x1="0" y1="0" x2="3" y2="4"/&gt;'</span>
 <span class="sd">    &gt;&gt;&gt; str(svg.Line((0, 0), svg.Point(3, 4)))</span>
 <span class="sd">    '&lt;line x1="0" y1="0" x2="3" y2="4"/&gt;'</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.line(length=40, angle=90))</span>
+<span class="sd">    '&lt;line x1="0" y1="0" x2="0" y2="40"/&gt;'</span>
+<span class="sd">    &gt;&gt;&gt; rule = svg.line(length=60)</span>
+<span class="sd">    &gt;&gt;&gt; rule.center = (100, 50)</span>
+<span class="sd">    &gt;&gt;&gt; rule.bbox</span>
+<span class="sd">    BBox(x=70.0, y=50.0, width=60.0, height=0.0)</span>
 <span class="sd">    """</span>
 
     <span class="n">geometry_attributes</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"y1"</span><span class="p">,</span> <span class="s2">"x2"</span><span class="p">,</span> <span class="s2">"y2"</span><span class="p">})</span>
@@ -397,6 +425,8 @@
         <span class="n">x2</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="n">PointLike</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="n">y2</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
+        <span class="n">length</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">transform</span><span class="p">:</span> <span class="n">TransformLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">anchor</span><span class="p">:</span> <span class="n">Pivot</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">fill</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -478,7 +508,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        x1, y1, x2, y2</span>
+<span class="sd">        x1, y1, x2, y2, length, angle</span>
 <span class="sd">            See the class docstring.</span>
 <span class="sd">        transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs</span>
 <span class="sd">            The attribute groups of :class:`~svgwriter.Transformable`, :class:`~svgwriter.PresentationAttributes`, :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.ConditionalAttributes`, :class:`~svgwriter.ExternalResourcesAttribute`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).</span>
@@ -505,6 +535,8 @@
         <span class="k">if</span> <span class="n">is_point</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">is_point</span><span class="p">(</span><span class="n">y1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">is_point</span><span class="p">(</span><span class="n">x2</span><span class="p">):</span>
             <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">take_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="p">[</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">])</span>
             <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span> <span class="o">=</span> <span class="n">line_ends</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">length</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">angle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span> <span class="o">=</span> <span class="n">_end</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">angle</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_assign</span><span class="p">(</span><span class="n">x1</span><span class="o">=</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="n">y2</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
@@ -558,7 +590,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="128.5714" viewBox="-2 -2 14 9" version="1.1">
-  <rect x="0" y="0" width="10" height="5" fill="red"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="50" height="10" viewBox="0 0 50 10" version="1.1">
+  <circle id="s32c534_circle1" cx="5" cy="5" r="5"/>
+  <circle id="s32c534_circle2" cx="45" cy="5" r="5"/>
+  <path d="M10 5 L40 5" stroke="red" inkscape:connector-curvature="0" inkscape:connector-type="polyline" inkscape:connection-start="#s32c534_circle1" inkscape:connection-end="#s32c534_circle2"/>
 </svg>

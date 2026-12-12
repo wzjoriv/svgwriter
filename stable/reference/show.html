@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Show - svgwriter 2.29.0</title>
+        <title>Show - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -211,8 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -255,6 +253,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="current">
@@ -424,7 +427,7 @@ in one live browser tab from a script. The guide is <a class="reference internal
 <p>The server starts on the first <a class="reference internal" href="#svgwriter.tools.show.show" title="svgwriter.tools.show.show"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show()</span></code></a>, on <em>port</em> or the next free one, in a daemon thread. A tab
 left open on that port by an earlier run reconnects within a second; otherwise the default browser
 opens one. When the program ends the tab keeps its last picture; a program with controls up keeps
-serving them until Ctrl+C.</p>
+serving them until Ctrl+C when run from a terminal.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -432,7 +435,7 @@ serving them until Ctrl+C.</p>
 <li><p><strong>opener</strong> (<em>callable</em><em>, </em><em>optional</em>) – Opens a URL and says whether it could. Defaults to the default web browser.</p></li>
 <li><p><strong>announce</strong> (<em>callable</em><em>, </em><em>optional</em>) – Says things to the person running the script. Defaults to <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#print" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">print()</span></code></a>.</p></li>
 <li><p><strong>reconnect</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Seconds to wait for a tab of an earlier run before opening one. Defaults to 1.</p></li>
-<li><p><strong>at_exit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Wait at exit for the tab to fetch the last picture (and serve controls until Ctrl+C). Defaults to True.</p></li>
+<li><p><strong>at_exit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Wait at exit for the tab to fetch the last picture (and, from a terminal, serve controls until Ctrl+C). Defaults to True.</p></li>
 </ul>
 </dd>
 </dl>
@@ -624,7 +627,7 @@ of its animation.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Contributing - svgwriter 2.29.0</title>
+        <title>Contributing - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="search.html" role="search">
@@ -211,8 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -255,6 +253,11 @@
 <li class="toctree-l2"><a class="reference internal" href="guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -335,7 +338,7 @@
 <h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading">¶</a></h1>
 <p>How to work on svgwriter itself: the development install, the developer commands, the house
 conventions, the rules every public name follows and how closely svgwriter follows SVG. For how the
-package is organised, see <a class="reference internal" href="start/architecture.html"><span class="doc">Architecture</span></a>.</p>
+package is organised, see <a class="reference internal" href="explanation/architecture.html"><span class="doc">Architecture</span></a>.</p>
 <section id="developer-tools">
 <h2>Developer tools<a class="headerlink" href="#developer-tools" title="Link to this heading">¶</a></h2>
 <p>Every developer command runs through one entry point, <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/dev.py</span></code>, a devkit application
@@ -600,7 +603,7 @@ or <code class="docutils literal notranslate"><span class="pre">_</span></code>.
 register by subclassing <code class="docutils literal notranslate"><span class="pre">Format</span></code>, and components (<code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code>) with <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> on an
 element class or a function (any element subclass still saves and reopens as itself, unlisted). There are no ad-hoc <code class="docutils literal notranslate"><span class="pre">register_x</span></code> functions. The plural catalogues
 (<code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, …) are for browsing, registries for extending. See
-<a class="reference internal" href="start/architecture.html"><span class="doc">Architecture</span></a>.</p>
+<a class="reference internal" href="explanation/architecture.html"><span class="doc">Architecture</span></a>.</p>
 </section>
 <section id="aliases-and-renames">
 <h3>Aliases and renames<a class="headerlink" href="#aliases-and-renames" title="Link to this heading">¶</a></h3>
@@ -824,7 +827,7 @@ and registered OpenType fonts.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=39e936af"></script>
+</div><script src="_static/documentation_options.js?v=d8a0f254"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

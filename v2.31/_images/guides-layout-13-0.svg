@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="82.528" viewBox="-2.6425 -2.4545 136.6425 56.3842" version="1.1">
+  <style type="text/css">.s9fc483_filtered-1{filter:url(#s9fc483_filter1)}</style>
+  <style id="s9fc483_svgwriter-theme" type="text/css">.s9fc483_role-surface { fill:#f4f6f8;stroke:none }
+.s9fc483_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <linearGradient id="s9fc483_linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
+      <stop offset="0" stop-opacity="0.45" stop-color="#f4f6f8"/>
+      <stop offset="0.1" stop-opacity="0.384" stop-color="#f4f6f8"/>
+      <stop offset="0.2" stop-opacity="0.318" stop-color="#f4f6f8"/>
+      <stop offset="0.3" stop-opacity="0.252" stop-color="#f4f6f8"/>
+      <stop offset="0.4" stop-opacity="0.186" stop-color="#f4f6f8"/>
+      <stop offset="0.5" stop-opacity="0.12" stop-color="#f4f6f8">
+        <animate attributeName="offset" values="0.1;0.9;0.1" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="0.6" stop-opacity="0.186" stop-color="#f4f6f8"/>
+      <stop offset="0.7" stop-opacity="0.252" stop-color="#f4f6f8"/>
+      <stop offset="0.8" stop-opacity="0.318" stop-color="#f4f6f8"/>
+      <stop offset="0.9" stop-opacity="0.384" stop-color="#f4f6f8"/>
+      <stop offset="1" stop-opacity="0.45" stop-color="#f4f6f8"/>
+    </linearGradient>
+    <filter id="s9fc483_filter1" x="-0.9" y="-0.9" width="2.8" height="2.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="s9fc483_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.312" result="feGaussianBlur1-out"/>
+      <feOffset id="s9fc483_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.188" result="feOffset1-out"/>
+      <feFlood id="s9fc483_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s9fc483_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s9fc483_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="132" height="51.9297" rx="8" class="s9fc483_role-surface s9fc483_filtered-1" style="stroke:#fafbfc;stroke-dasharray:4 2;fill:url(#s9fc483_linearGradient1);stroke-opacity:0.7;stroke-width:0.037" fill="url(#s9fc483_linearGradient1) #f4f6f8" stroke="#fafbfc" stroke-dasharray="4 2" stroke-opacity="0.7" stroke-width="0.037"/>
+    <text font-size="14" transform="translate(12 24.6738)">Draft</text>
+    <text font-size="11" transform="translate(12 37.5986)">grows, the box follows</text>
+  </g>
+</svg>

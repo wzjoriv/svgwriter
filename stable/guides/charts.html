@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Charts - svgwriter 2.29.0</title>
+        <title>Charts - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -211,8 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -255,6 +253,11 @@
 <li class="toctree-l2"><a class="reference internal" href="extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -334,7 +337,8 @@
           <section id="charts">
 <h1>Charts<a class="headerlink" href="#charts" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">svg.charts</span></code> draws bar, line, area, scatter, histogram, pie and donut charts as ordinary SVG: rectangles,
-paths and real <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, so labels stay selectable and every exporter sees shapes. Each chart is a
+paths and real <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, so labels stay selectable and every exporter sees shapes. A <code class="docutils literal notranslate"><span class="pre">Plot</span></code> puts several
+of them on shared axes, with a second value axis, reference lines and notes. Each chart is a
 <a class="reference internal" href="components.html"><span class="std std-doc">component</span></a>: set a parameter and it draws again, save it and the file opens as the chart.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -376,6 +380,9 @@ paths and real <code class="docutils literal notranslate"><span class="pre">&lt;
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Pie(data,</span> <span class="pre">hole=0)</span></code>, <code class="docutils literal notranslate"><span class="pre">Donut(data,</span> <span class="pre">caption=None)</span></code></p></td>
 <td><p>slices clockwise from the top, named around the outside</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Plot(*layers,</span> <span class="pre">right=None)</span></code></p></td>
+<td><p>several of the charts above, plus <code class="docutils literal notranslate"><span class="pre">Rule</span></code>, <code class="docutils literal notranslate"><span class="pre">Band</span></code> and <code class="docutils literal notranslate"><span class="pre">Note</span></code>, on shared axes</p></td>
 </tr>
 </tbody>
 </table>
@@ -453,6 +460,128 @@ slant, and the plot makes room for them.</p>
 </figcaption>
 </figure>
 </section>
+<section id="several-kinds-on-one-plot">
+<h2>Several kinds on one plot<a class="headerlink" href="#several-kinds-on-one-plot" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.charts.Plot</span></code> draws layers on one pair of axes: bars with a line over them, dots with a fitted line,
+areas behind a line. Pass the charts you already know; the plot takes the union of their values on each
+axis, draws the axes once and every layer on them in order (first at the bottom). Later layers take the
+next theme colours, and <code class="docutils literal notranslate"><span class="pre">plot.legend()</span></code> shows each series with its own swatch:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+
+<span class="n">plot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"trials"</span><span class="p">),</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">({</span><span class="s2">"fit"</span><span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">},</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">),</span>
+    <span class="n">x_label</span><span class="o">=</span><span class="s2">"Dose"</span><span class="p">,</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"Response"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">plot</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">direction</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-charts-4-0.svg" />
+</figure>
+<p>A layer’s own size is not used. Its axis titles and formats are, unless the plot sets <code class="docutils literal notranslate"><span class="pre">x_label=</span></code>,
+<code class="docutils literal notranslate"><span class="pre">y_label=</span></code>, <code class="docutils literal notranslate"><span class="pre">x_format=</span></code> or <code class="docutils literal notranslate"><span class="pre">y_format=</span></code>; <code class="docutils literal notranslate"><span class="pre">x_range=</span></code> and <code class="docutils literal notranslate"><span class="pre">y_range=</span></code> fix a value axis to <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">log_x=</span></code> / <code class="docutils literal notranslate"><span class="pre">log_y=</span></code> make it logarithmic. Category layers merge their labels in first-seen order, so bars
+and a line over the same months share the bands; numeric and category layers can’t share an axis. Setting
+<code class="docutils literal notranslate"><span class="pre">plot.layers</span></code>, or any other parameter, draws the plot again. Its parts are <code class="docutils literal notranslate"><span class="pre">x_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">y_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">series</span></code>
+(one group per layer) and, with a right axis, <code class="docutils literal notranslate"><span class="pre">right_axis</span></code>.</p>
+</section>
+<section id="a-second-value-axis">
+<h2>A second value axis<a class="headerlink" href="#a-second-value-axis" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">right=</span></code> puts layers (the layer itself, or its position) on a value axis at the right, for two measures
+of different size over the same categories or times:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">]</span>
+<span class="n">orders</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">({</span><span class="s2">"orders"</span><span class="p">:</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">510</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">620</span><span class="p">,</span> <span class="mi">590</span><span class="p">,</span> <span class="mi">700</span><span class="p">]},</span> <span class="n">labels</span><span class="o">=</span><span class="n">months</span><span class="p">)</span>
+<span class="n">rate</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">({</span><span class="s2">"conversion"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.021</span><span class="p">,</span> <span class="mf">0.024</span><span class="p">,</span> <span class="mf">0.022</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.028</span><span class="p">,</span> <span class="mf">0.033</span><span class="p">]},</span> <span class="n">labels</span><span class="o">=</span><span class="n">months</span><span class="p">,</span>
+                       <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">rate</span><span class="p">,</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"Orders"</span><span class="p">,</span> <span class="n">right_label</span><span class="o">=</span><span class="s2">"Conversion"</span><span class="p">,</span>
+                       <span class="n">right_format</span><span class="o">=</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-charts-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-5-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-5-2.svg" />
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">right_range=</span></code> fixes its range as <code class="docutils literal notranslate"><span class="pre">y_range=</span></code> does on the left.</p>
+</section>
+<section id="annotations">
+<h2>Annotations<a class="headerlink" href="#annotations" title="Link to this heading">¶</a></h2>
+<p>Three layers point things out: <code class="docutils literal notranslate"><span class="pre">Rule</span></code> is a dashed reference line at an <code class="docutils literal notranslate"><span class="pre">x=</span></code> or <code class="docutils literal notranslate"><span class="pre">y=</span></code> value, <code class="docutils literal notranslate"><span class="pre">Band</span></code> a shaded
+<code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> range, and <code class="docutils literal notranslate"><span class="pre">Note</span></code> text with an arrow to a data point. On a category axis they take a label
+(<code class="docutils literal notranslate"><span class="pre">x=&quot;Mar&quot;</span></code>). Their values join the axis ranges, so a target line above the data stays in view:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">]</span>
+<span class="n">plot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Band</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">),</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">({</span><span class="s2">"visits"</span><span class="p">:</span> <span class="p">[</span><span class="mi">38</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">47</span><span class="p">,</span> <span class="mi">81</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">55</span><span class="p">]},</span> <span class="n">labels</span><span class="o">=</span><span class="n">months</span><span class="p">,</span> <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">75</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"target"</span><span class="p">),</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Note</span><span class="p">(</span><span class="s2">"campaign"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"Apr"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">81</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">)),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-charts-6-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">offset=</span></code> places a note’s text relative to its point, in drawing units (above it by default);
+<code class="docutils literal notranslate"><span class="pre">arrow=False</span></code> leaves the arrow out. Annotations draw only inside a plot and add no legend entries; their
+lines, fills and text use the <code class="docutils literal notranslate"><span class="pre">chart.rule</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.band</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.arrow</span></code> and <code class="docutils literal notranslate"><span class="pre">chart.note</span></code> roles.</p>
+</section>
+<section id="time-axes">
+<h2>Time axes<a class="headerlink" href="#time-axes" title="Link to this heading">¶</a></h2>
+<p>Give <code class="docutils literal notranslate"><span class="pre">Line</span></code> or <code class="docutils literal notranslate"><span class="pre">Scatter</span></code> datetimes as <code class="docutils literal notranslate"><span class="pre">x</span></code> (Python <code class="docutils literal notranslate"><span class="pre">date</span></code> or <code class="docutils literal notranslate"><span class="pre">datetime</span></code>, numpy <code class="docutils literal notranslate"><span class="pre">datetime64</span></code>, a pandas
+<code class="docutils literal notranslate"><span class="pre">DatetimeIndex</span></code>) and the axis becomes a time axis, with ticks on whole seconds, minutes, hours, days,
+months or years and labels to match (<code class="docutils literal notranslate"><span class="pre">x_format=&quot;%d</span> <span class="pre">%b&quot;</span></code> sets your own <code class="docutils literal notranslate"><span class="pre">strftime</span></code> pattern). Times are kept
+as numpy <code class="docutils literal notranslate"><span class="pre">datetime64</span></code> arrays, so files save them; annotations take datetimes too:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">days</span> <span class="o">=</span> <span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="n">week</span><span class="p">)</span> <span class="k">for</span> <span class="n">week</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)]</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<span class="n">plot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">({</span><span class="s2">"price"</span><span class="p">:</span> <span class="n">price</span><span class="p">},</span> <span class="n">x</span><span class="o">=</span><span class="n">days</span><span class="p">),</span>
+                       <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"launch"</span><span class="p">),</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"USD"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-charts-7-0.svg" />
+</figure>
+<p>Log axes work in every chart with axes (<code class="docutils literal notranslate"><span class="pre">log=True</span></code>, <code class="docutils literal notranslate"><span class="pre">log_x=</span></code>, <code class="docutils literal notranslate"><span class="pre">log_y=</span></code>) and in a plot.</p>
+</section>
+<section id="small-multiples">
+<h2>Small multiples<a class="headerlink" href="#small-multiples" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.charts.share(*charts)</span></code> returns plots of the charts on one value range (rounded out to ticks), so
+panels side by side compare at a glance; lay them out with any <a class="reference internal" href="layout.html"><span class="std std-doc">layout</span></a>. <code class="docutils literal notranslate"><span class="pre">x=False</span></code> or
+<code class="docutils literal notranslate"><span class="pre">y=False</span></code> keeps that axis per panel; category axes are left as they are, so give the panels the same
+labels:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">panels</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">share</span><span class="p">(</span><span class="o">*</span><span class="p">(</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="o">*</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">spread</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">))),</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+                    <span class="n">width</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">x_label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">spread</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"North"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"South"</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="s2">"East"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
+<span class="p">))</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">panels</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-charts-8-0.svg" />
+</figure>
+</section>
 <section id="legends-titles-and-layouts">
 <h2>Legends, titles and layouts<a class="headerlink" href="#legends-titles-and-layouts" title="Link to this heading">¶</a></h2>
 <p>A chart has a plain size, so it lines up in stacks and grids. <code class="docutils literal notranslate"><span class="pre">chart.legend()</span></code> returns a legend with the
@@ -468,7 +597,7 @@ chart’s series names in the same colours, and <code class="docutils literal no
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-9-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">legend(direction=&quot;horizontal&quot;)</span></code> puts the entries in a row; a pie’s legend names its slices.</p>
 </section>
@@ -486,8 +615,8 @@ redraw and saved with the file:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-charts-5-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-10-1.svg" />
 </figcaption>
 </figure>
 <p>Other changes (<code class="docutils literal notranslate"><span class="pre">del</span> <span class="pre">chart[0]</span></code>, adding a child, editing a child by position) are undone by the next redraw
@@ -497,7 +626,7 @@ and save the chart as plain SVG. To edit freely, take a plain copy, which no lon
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-11-0.svg" />
 </figure>
 </section>
 <section id="colours-themes-and-highlight">
@@ -527,7 +656,10 @@ the chart:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chart.title</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.subtitle</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Title</span></code> lines</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chart.highlight</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.dim</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.line.highlight</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.line.dim</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chart.rule</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.band</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.note</span></code></p></td>
+<td><p>reference lines, shaded ranges, note arrows and text</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chart.highlight</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.dim</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.line.highlight</span></code>, <code class="docutils literal notranslate"><span class="pre">chart.line.dim</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">highlight=</span></code></p></td>
 </tr>
 </tbody>
@@ -545,7 +677,7 @@ the accent colour and greys the rest; <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-12-0.svg" />
 </figure>
 </section>
 <section id="many-points">
@@ -561,7 +693,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-charts-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-charts-13-0.svg" />
 </figure>
 </section>
 <section id="exporting">
@@ -630,6 +762,11 @@ series, so ten thousand points build in about 25 ms and write in about a third o
 <li><a class="reference internal" href="#the-kinds">The kinds</a></li>
 <li><a class="reference internal" href="#data">Data</a></li>
 <li><a class="reference internal" href="#axes-and-ticks">Axes and ticks</a></li>
+<li><a class="reference internal" href="#several-kinds-on-one-plot">Several kinds on one plot</a></li>
+<li><a class="reference internal" href="#a-second-value-axis">A second value axis</a></li>
+<li><a class="reference internal" href="#annotations">Annotations</a></li>
+<li><a class="reference internal" href="#time-axes">Time axes</a></li>
+<li><a class="reference internal" href="#small-multiples">Small multiples</a></li>
 <li><a class="reference internal" href="#legends-titles-and-layouts">Legends, titles and layouts</a></li>
 <li><a class="reference internal" href="#editing-a-chart">Editing a chart</a></li>
 <li><a class="reference internal" href="#colours-themes-and-highlight">Colours, themes and highlight</a></li>
@@ -646,7 +783,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

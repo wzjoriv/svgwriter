@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.layout._text - svgwriter 2.29.0</title>
+        <title>svgwriter.model.layout._text - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -210,8 +210,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -254,6 +252,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -333,8 +336,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FONT_SIZE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._fonts</span><span class="w"> </span><span class="kn">import</span> <span class="n">font_size</span><span class="p">,</span> <span class="n">font_weight</span><span class="p">,</span> <span class="n">resolve_font</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typography._variations</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_axes</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span><span class="p">,</span> <span class="n">TSpan</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaselinePoints</span><span class="p">,</span> <span class="n">Text</span><span class="p">,</span> <span class="n">TSpan</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CENTER</span><span class="p">,</span> <span class="n">ELLIPSIS</span><span class="p">,</span> <span class="n">END</span><span class="p">,</span> <span class="n">LINE_HEIGHT</span><span class="p">,</span> <span class="n">TEXT_ALIGN</span><span class="p">,</span> <span class="n">TEXT_ALIGNS</span><span class="p">,</span> <span class="n">TOLERANCE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layout</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">edges</span><span class="p">,</span> <span class="n">user_scale</span>
@@ -375,7 +379,7 @@
 <div class="viewcode-block" id="TextBlock">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.TextBlock">[docs]</a>
 <span class="nd">@component</span><span class="p">(</span><span class="s2">"text_block"</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">TextBlock</span><span class="p">(</span><span class="n">Layout</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TextBlock</span><span class="p">(</span><span class="n">Layout</span><span class="p">,</span> <span class="n">BaselinePoints</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Text that breaks into lines to fit the width it is given, as real ``&lt;text&gt;`` with ``&lt;tspan&gt;`` lines.</span>
 
 <span class="sd">    Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it</span>
@@ -407,6 +411,8 @@
 <span class="sd">    -----</span>
 <span class="sd">    A word longer than the width stays whole on its own line. In a crowded :class:`HStack` a</span>
 <span class="sd">    text block narrows down to its longest word before the row overflows.</span>
+<span class="sd">    ``baseline_left``, ``baseline_center`` and ``baseline_right`` sit on the first line's</span>
+<span class="sd">    baseline, so a block lines up with plain text by its baseline.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -608,6 +614,14 @@
         <span class="k">return</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="n">child</span><span class="o">.</span><span class="n">text_content</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">children</span>
                                         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">TSpan</span><span class="p">)]</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_baseline_point</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Start of the first line's baseline in the block's own coordinates."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">settle</span><span class="p">()</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_text</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="o">*</span><span class="n">text</span><span class="o">.</span><span class="n">_baseline_point</span><span class="p">())</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Text</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">slots</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Text</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
 
@@ -719,7 +733,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../../../../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

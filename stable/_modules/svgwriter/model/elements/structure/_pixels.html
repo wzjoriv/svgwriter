@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.structure._pixels - svgwriter 2.29.0</title>
+        <title>svgwriter.model.elements.structure._pixels - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -210,8 +210,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -254,6 +252,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -327,48 +330,27 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">cast</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeAlias</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._codecs._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">skia_rgba</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span><span class="p">,</span> <span class="n">pixels_picture</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHANNEL_MAX</span><span class="p">,</span> <span class="n">DATA_URI_PREFIX</span><span class="p">,</span> <span class="n">JPEG_MAGIC</span><span class="p">,</span> <span class="n">SRGB_SPACE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_arrays</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelArrays</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_compositing</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelCompositing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_files</span><span class="w"> </span><span class="kn">import</span> <span class="n">PixelFiles</span><span class="p">,</span> <span class="n">data_uri_bytes</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaLike</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorSpaceName</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorSpaceName</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span><span class="p">,</span> <span class="n">ColorSpace</span>
 
     <span class="n">PixelSpace</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"cmyk"</span><span class="p">]</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Pixels"</span><span class="p">]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="n">array</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">bounded</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">/</span> <span class="n">CHANNEL_MAX</span>
-    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">"fiub"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pixels must be numeric, got dtype </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">"iu"</span> <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2"> pixels must be 0/1 masks, uint8 (0..255) or floats; "</span>
-                         <span class="s2">"convert with array.astype(np.uint8) or scale to floats"</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pixels must be finite; found NaN or infinity"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">bounded</span> <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.0</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"alpha must be in 0..1; pass uint8 arrays for 0..255 values"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">data</span>
-
-
 <div class="viewcode-block" id="Pixels">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Pixels</span><span class="p">(</span><span class="n">PixelCompositing</span><span class="p">,</span> <span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Pixels</span><span class="p">(</span><span class="n">PixelArrays</span><span class="p">,</span> <span class="n">PixelFiles</span><span class="p">,</span> <span class="n">PixelCompositing</span><span class="p">,</span> <span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Image data: color channels plus a broadcastable alpha.</span>
 
 <span class="sd">    The channels are ``(H, W, C)`` with ``C`` in {1, 3} (:meth:`to_array`) and ``alpha`` broadcasts</span>
@@ -401,346 +383,19 @@
 <span class="sd">    Pixels(2x3, channels=3, opaque=True)</span>
 <span class="sd">    """</span>
 
-    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_alpha"</span><span class="p">,</span> <span class="s2">"_color"</span><span class="p">,</span> <span class="s2">"_digest"</span><span class="p">,</span> <span class="s2">"_embed"</span><span class="p">,</span> <span class="s2">"_original"</span><span class="p">,</span> <span class="s2">"_source"</span><span class="p">)</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_alpha"</span><span class="p">,</span> <span class="s2">"_color"</span><span class="p">,</span> <span class="s2">"_digest"</span><span class="p">,</span> <span class="s2">"_embed"</span><span class="p">,</span> <span class="s2">"_original"</span><span class="p">,</span> <span class="s2">"_source"</span><span class="p">,</span> <span class="s2">"_space"</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                 <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpace</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">SRGB</span>
+
         <span class="bp">self</span><span class="o">.</span><span class="n">_color</span> <span class="o">=</span> <span class="n">color</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_space</span> <span class="o">=</span> <span class="n">SRGB</span> <span class="k">if</span> <span class="n">space</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">space</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">=</span> <span class="n">alpha</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_source</span> <span class="o">=</span> <span class="n">source</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_original</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_digest</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_embed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-
-<div class="viewcode-block" id="Pixels.from_array">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.from_array">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">from_array</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">array</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">AlphaLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">PixelSpace</span> <span class="o">=</span> <span class="s2">"srgb"</span><span class="p">,</span>
-                   <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pixels</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Create pixels from an array, splitting off any embedded alpha channel.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        array : array-like, Color or Pixels</span>
-<span class="sd">            A ``(H, W)`` :class:`~svgwriter.Color` array, which brings its own space and alpha, or</span>
-<span class="sd">            ``(H, W)`` or ``(H, W, 1|2|3|4)`` sRGB values, floats or ``uint8``</span>
-<span class="sd">            (``0..255``). Two and four channels carry alpha last. Floats may</span>
-<span class="sd">            leave ``0..1`` (colours outside the sRGB gamut); they are kept</span>
-<span class="sd">            and only clipped when encoded. Pixels are copied, keeping their</span>
-<span class="sd">            alpha unless `alpha` replaces it. In another `space` the array is</span>
-<span class="sd">            ``(H, W, n)`` or ``(H, W, n + 1)`` with alpha last.</span>
-<span class="sd">        alpha : array-like or float, optional</span>
-<span class="sd">            Separate alpha in ``0..1``: a scalar, an array of up to two</span>
-<span class="sd">            dimensions that broadcasts against ``(H, W)`` (a row ``(W,)``, a</span>
-<span class="sd">            column ``(H, 1)`` or the full grid), or a 3-D array that</span>
-<span class="sd">            broadcasts against ``(H, W, 1)``. Kept in the shape given.</span>
-<span class="sd">            Defaults to None.</span>
-<span class="sd">        space : str, optional</span>
-<span class="sd">            The colour space of the array: a CSS space (``"srgb"``,</span>
-<span class="sd">            ``"srgb-linear"``, ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``,</span>
-<span class="sd">            ``"lab"``, ``"lch"``, ``"oklab"``, ``"oklch"``, ``"hsl"``,</span>
-<span class="sd">            ``"hwb"``, ``"xyz"``, ``"xyz-d65"``, ``"xyz-d50"``) in its CSS</span>
-<span class="sd">            units, or ``"cmyk"`` (four channels, ``1`` is full ink).</span>
-<span class="sd">            Defaults to ``"srgb"``.</span>
-<span class="sd">        profile : bytes, optional</span>
-<span class="sd">            An ICC profile describing the array instead of `space`, such as a</span>
-<span class="sd">            printer's CMYK profile; converted with LittleCMS</span>
-<span class="sd">            (``python-lcms2``). Defaults to None.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Pixels</span>
-<span class="sd">            The color, converted to sRGB, and alpha as ``float32`` arrays.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If the shape does not fit the space, `alpha` does not broadcast</span>
-<span class="sd">            against the pixels, alpha leaves ``0..1``, values are not finite,</span>
-<span class="sd">            the space or profile is unknown, or alpha is given both in</span>
-<span class="sd">            `array` and as `alpha`.</span>
-<span class="sd">        TypeError</span>
-<span class="sd">            If the array is not numeric.</span>
-
-<span class="sd">        Notes</span>
-<span class="sd">        -----</span>
-<span class="sd">        Without a profile, ``"cmyk"`` is ink on the built-in "Coated CMYK"</span>
-<span class="sd">        press (close to ISO 12647-2 PC1) of LittleCMS, converted with</span>
-<span class="sd">        relative colorimetric intent; its first use takes a few seconds.</span>
-<span class="sd">        Pass the printer's profile for its own separations.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; px = svg.Pixels.from_array(np.dstack([np.zeros((1, 2, 3)), [[0.0, 1.0]]]))</span>
-<span class="sd">        &gt;&gt;&gt; px.to_array().shape, px.alpha.shape</span>
-<span class="sd">        ((1, 2, 3), (1, 2, 1))</span>
-<span class="sd">        &gt;&gt;&gt; svg.Pixels.from_array(np.zeros((4, 5, 3)), alpha=np.linspace(0, 1, 5)).alpha.shape</span>
-<span class="sd">        (1, 5, 1)</span>
-<span class="sd">        &gt;&gt;&gt; print(svg.Pixels.from_array([[[0.0, 1.0, 1.0, 0.0]]], space="cmyk").to_array().round(2))</span>
-<span class="sd">        [[[0.89 0.12 0.15]]]</span>
-<span class="sd">        &gt;&gt;&gt; print(svg.Pixels.from_array([[[0.7, 0.1, 40.0]]], space="oklch").to_array().round(2))</span>
-<span class="sd">        [[[0.83 0.54 0.43]]]</span>
-<span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">Color</span><span class="p">)</span> <span class="ow">and</span> <span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">array</span><span class="o">.</span><span class="n">has_alpha</span> <span class="ow">and</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"alpha given twice: in the colors and as alpha="</span><span class="p">)</span>
-            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">channels</span><span class="p">,</span> <span class="n">array</span><span class="o">.</span><span class="n">alpha</span> <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">alpha</span><span class="p">,</span>
-                                  <span class="n">space</span><span class="o">=</span><span class="n">cast</span><span class="p">(</span><span class="s2">"ColorSpaceName"</span><span class="p">,</span> <span class="n">array</span><span class="o">.</span><span class="n">space</span><span class="p">))</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">Pixels</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">space</span> <span class="o">!=</span> <span class="n">SRGB_SPACE</span> <span class="ow">or</span> <span class="n">profile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Pixels are already sRGB; pass an array to convert from another space"</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">array</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span> <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">_raw</span><span class="p">(),</span> <span class="n">alpha</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">space</span> <span class="o">!=</span> <span class="n">SRGB_SPACE</span> <span class="ow">or</span> <span class="n">profile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_space</span><span class="p">,</span> <span class="n">to_srgb</span>
-
-            <span class="n">values</span><span class="p">,</span> <span class="n">embedded</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">parsed</span> <span class="o">=</span> <span class="n">split_space</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">),</span> <span class="n">space</span><span class="p">,</span> <span class="n">profile</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">parsed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">key</span> <span class="o">!=</span> <span class="n">SRGB_SPACE</span><span class="p">:</span>
-                <span class="n">rgb</span> <span class="o">=</span> <span class="n">to_srgb</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">parsed</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">embedded</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="n">rgb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rgb</span><span class="p">,</span> <span class="n">embedded</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-                <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">rgb</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-            <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected (H, W) or (H, W, 1-4) pixels, got shape </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">color</span><span class="p">,</span> <span class="n">embedded</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">:])</span> <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">embedded</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">embedded</span> <span class="o">=</span> <span class="n">_normalize</span><span class="p">(</span><span class="n">embedded</span><span class="p">,</span> <span class="n">bounded</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">embedded</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"alpha given twice: in the array and as alpha="</span><span class="p">)</span>
-            <span class="n">embedded</span> <span class="o">=</span> <span class="n">_shaped_alpha</span><span class="p">(</span><span class="n">_normalize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">alpha</span><span class="p">),</span> <span class="n">bounded</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">color</span><span class="p">),</span> <span class="n">_compact_alpha</span><span class="p">(</span><span class="n">embedded</span><span class="p">))</span></div>
-
-
-<div class="viewcode-block" id="Pixels.to_array">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.to_array">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">to_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">PixelSpace</span> <span class="o">=</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Read the pixels back as an array in a colour space.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        space : str, optional</span>
-<span class="sd">            A CSS colour space or ``"cmyk"``, as in :meth:`from_array`. Defaults to ``"srgb"``,</span>
-<span class="sd">            which returns the stored channels (one for grayscale, else three); other spaces always</span>
-<span class="sd">            give three channels (CMYK four).</span>
-<span class="sd">        alpha : bool, optional</span>
-<span class="sd">            Append alpha as the last channel, spread over the full grid. Defaults to False.</span>
-<span class="sd">        profile : bytes, optional</span>
-<span class="sd">            An ICC profile to convert into instead of `space`. Defaults to None.</span>
-<span class="sd">        channel : str, optional</span>
-<span class="sd">            Return just this channel as an ``(H, W)`` plane, by name and in any case: ``"k"`` for CMYK, ``"l"`` or</span>
-<span class="sd">            ``"lightness"`` for OKLCH, an ink such as ``"PANTONE 185 C"`` for an nCLR `profile`. Defaults to None,</span>
-<span class="sd">            all channels.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        numpy.ndarray</span>
-<span class="sd">            A new ``float32`` ``(H, W, C)`` array in the space's units (``(H, W)`` with `channel`). Nothing is</span>
-<span class="sd">            clipped, so wide-gamut colours survive a round trip through :meth:`from_array`.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If the space or profile is unknown.</span>
-<span class="sd">        KeyError</span>
-<span class="sd">            If `channel` is not a channel of the space; the message lists the names.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; px = svg.Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5)</span>
-<span class="sd">        &gt;&gt;&gt; print(px.to_array("oklch").round(3))</span>
-<span class="sd">        [[[ 0.628  0.258 29.234]]]</span>
-<span class="sd">        &gt;&gt;&gt; print(px.to_array("cmyk", alpha=True).round(1))</span>
-<span class="sd">        [[[0.  1.  1.  0.  0.5]]]</span>
-<span class="sd">        &gt;&gt;&gt; print(px.to_array("cmyk", channel="k").round(2))</span>
-<span class="sd">        [[0.]]</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">space</span> <span class="o">==</span> <span class="n">SRGB_SPACE</span> <span class="ow">and</span> <span class="n">profile</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">channel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">())</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_srgb</span>
-
-            <span class="n">values</span> <span class="o">=</span> <span class="n">from_srgb</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rgba</span><span class="p">()[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">space</span><span class="p">,</span> <span class="n">profile</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">channel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">channel_of</span>
-
-            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">channel_of</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">channel</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">profile</span><span class="p">))</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">alpha</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">values</span>
-        <span class="n">plane</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="p">,))</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">values</span><span class="p">,</span> <span class="n">plane</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Pixels.grayscale">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.grayscale">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">grayscale</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pixels</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The grey of the same perceived lightness, pixel by pixel, as one channel.</span>
-
-<span class="sd">        Each pixel keeps its OKLab lightness and loses its chroma, as in</span>
-<span class="sd">        :meth:`Color.grayscale`; alpha is kept.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Pixels</span>
-<span class="sd">            New ``(H, W, 1)`` pixels; these stay unchanged.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; grey = svg.Pixels.from_array([[[1.0, 1.0, 0.0]]]).grayscale()</span>
-<span class="sd">        &gt;&gt;&gt; grey.to_array().shape, round(float(grey.to_array()[0, 0, 0]), 3)</span>
-<span class="sd">        ((1, 1, 1), 0.958)</span>
-<span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_srgb</span><span class="p">,</span> <span class="n">to_srgb</span>
-
-        <span class="n">oklab</span> <span class="o">=</span> <span class="n">from_srgb</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rgba</span><span class="p">()[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"oklab"</span><span class="p">)</span>
-        <span class="n">oklab</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="mf">0.0</span>
-        <span class="n">alpha</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Pixels</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">to_srgb</span><span class="p">(</span><span class="n">oklab</span><span class="p">,</span> <span class="s2">"oklab"</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">1</span><span class="p">]),</span> <span class="n">alpha</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Pixels.decode">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.decode">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">intent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pixels</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Decode encoded image bytes into sRGB.</span>
-
-<span class="sd">        Embedded colour information (ICC profile, PNG ``gAMA``/``cHRM``) is applied, so the</span>
-<span class="sd">        pixels look as the file intends. ICC profiles go through LittleCMS.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        data : bytes</span>
-<span class="sd">            PNG, JPEG, WebP, GIF, BMP or PNM file contents.</span>
-<span class="sd">        profile : bytes or str, optional</span>
-<span class="sd">            The ``color-profile`` of the image: ICC profile bytes that replace any embedded</span>
-<span class="sd">            profile, ``"sRGB"`` to read the stored values as sRGB, or ``"auto"`` (the default,</span>
-<span class="sd">            also None) to use the embedded profile.</span>
-<span class="sd">        intent : str, optional</span>
-<span class="sd">            SVG ``rendering-intent`` for a profile conversion, such as ``"relative-colorimetric"``.</span>
-<span class="sd">            Defaults to perceptual.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Pixels</span>
-<span class="sd">            The decoded pixels.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If the data is damaged or in an unknown format, or `profile` is an unknown keyword.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; png = svg.Pixels.from_array(np.zeros((2, 2, 3))).encode()</span>
-<span class="sd">        &gt;&gt;&gt; svg.Pixels.decode(png)</span>
-<span class="sd">        Pixels(2x2, channels=3, opaque=True)</span>
-<span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._codecs._pnm</span><span class="w"> </span><span class="kn">import</span> <span class="n">decode_pnm</span><span class="p">,</span> <span class="n">is_pnm</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._codecs._tiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">decode_tiff</span><span class="p">,</span> <span class="n">is_tiff</span>
-
-        <span class="k">if</span> <span class="n">is_pnm</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
-            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">decode_pnm</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">is_tiff</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
-            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">decode_tiff</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">_profiled_rgba</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">profile</span><span class="p">,</span> <span class="n">intent</span><span class="p">))</span></div>
-
-
-<div class="viewcode-block" id="Pixels.keep_source">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.keep_source">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">keep_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pixels</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Remember the JPEG file these pixels were decoded from, to embed it unchanged.</span>
-
-<span class="sd">        While the pixels stay exactly as decoded (and opaque), :meth:`svg_value` writes the</span>
-<span class="sd">        original JPEG bytes instead of re-encoding, so a photo keeps its file size. Any edit to</span>
-<span class="sd">        the color or alpha falls back to PNG. Ignored for other formats and for JPEGs whose</span>
-<span class="sd">        EXIF orientation would make viewers rotate them.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        data : bytes</span>
-<span class="sd">            The file contents the pixels were decoded from.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Pixels</span>
-<span class="sd">            This object.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; jpeg = svg.Pixels.from_array(np.zeros((8, 8, 3))).encode("jpeg")</span>
-<span class="sd">        &gt;&gt;&gt; px = svg.Pixels.decode(jpeg).keep_source(jpeg)</span>
-<span class="sd">        &gt;&gt;&gt; px.svg_value().startswith("data:image/jpeg;base64,")</span>
-<span class="sd">        True</span>
-<span class="sd">        &gt;&gt;&gt; px.color = px.color.lighten(0.5)</span>
-<span class="sd">        &gt;&gt;&gt; px.svg_value().startswith("data:image/png;base64,")</span>
-<span class="sd">        True</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">data</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="n">JPEG_MAGIC</span> <span class="ow">and</span> <span class="n">_jpeg_orientation</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_original</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_digest</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">()</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-<div class="viewcode-block" id="Pixels.embed_as">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.embed_as">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">embed_as</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"png"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">quality</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">90</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pixels</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Choose how :meth:`svg_value` writes the pixels.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        format : {"png", "jpeg"}, optional</span>
-<span class="sd">            ``"jpeg"`` embeds a lossy JPEG at `quality`, much smaller for photos; pixels with</span>
-<span class="sd">            transparency stay PNG because JPEG has no alpha. Defaults to ``"png"``.</span>
-<span class="sd">        quality : int, optional</span>
-<span class="sd">            JPEG quality, 1 to 100. Defaults to 90.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Pixels</span>
-<span class="sd">            This object.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If `format` is not ``"png"`` or ``"jpeg"``, or `quality` is outside 1 to 100.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Pixels.from_array(np.zeros((8, 8, 3))).embed_as("jpeg", quality=80).svg_value()[:23]</span>
-<span class="sd">        'data:image/jpeg;base64,'</span>
-<span class="sd">        """</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"jpg"</span><span class="p">:</span> <span class="s2">"jpeg"</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"png"</span><span class="p">,</span> <span class="s2">"jpeg"</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"embedded images can be 'png' or 'jpeg', got </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">quality</span> <span class="o">&lt;=</span> <span class="mi">100</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"quality must be 1 to 100, got </span><span class="si">{</span><span class="n">quality</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_embed</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"png"</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">quality</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span></div>
-
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_unedited_source</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The JPEG file from :meth:`keep_source` while the pixels are opaque and exactly as decoded."""</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_original</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_opaque</span><span class="p">()</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">()</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_digest</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_original</span>
-        <span class="k">return</span> <span class="kc">None</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_fingerprint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">blake2b</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">())</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">digest_size</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_opaque</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">)</span>
@@ -748,11 +403,11 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_load</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-            <span class="n">loaded</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">_data_uri_bytes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_source</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_color</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span> <span class="o">=</span> <span class="n">loaded</span><span class="o">.</span><span class="n">_color</span><span class="p">,</span> <span class="n">loaded</span><span class="o">.</span><span class="n">_alpha</span>
+            <span class="n">loaded</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">data_uri_bytes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_source</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_color</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span> <span class="o">=</span> <span class="n">loaded</span><span class="o">.</span><span class="n">_color</span><span class="p">,</span> <span class="n">loaded</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="n">loaded</span><span class="o">.</span><span class="n">_space</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_raw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The stored ``float32`` ``(H, W, 1|3)`` sRGB channels, editable in place."""</span>
+<span class="w">        </span><span class="sd">"""The stored ``float32`` ``(H, W, C)`` channels in the pixels' own space, editable in place."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_load</span><span class="p">()</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">_color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_color</span>
@@ -784,14 +439,14 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">bound_colors</span>
 
         <span class="n">raw</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">raw</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span> <span class="o">==</span> <span class="s2">"srgb"</span><span class="p">:</span>
             <span class="n">raw</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_color</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
         <span class="n">alpha</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
             <span class="n">plane</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">alpha</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">plane</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">alpha</span> <span class="o">==</span> <span class="mf">1.0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">bound_colors</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">plane</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">bound_colors</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">plane</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_bind_alpha</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Take *alpha* from a bound :attr:`color` (None, a float, or an array over the leading shape) as the pixels'."""</span>
@@ -862,11 +517,22 @@
 <span class="sd">        &gt;&gt;&gt; svg.Pixels.from_array(np.ones((1, 1))).rgba().tolist()</span>
 <span class="sd">        [[[1.0, 1.0, 1.0, 1.0]]]</span>
 <span class="sd">        """</span>
-        <span class="n">color</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">()</span>
-        <span class="n">rgb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">color</span>
+        <span class="n">rgb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_srgb</span><span class="p">()</span>
         <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">rgb</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="p">,))</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rgb</span><span class="p">,</span> <span class="n">alpha</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span></div>
 
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_srgb</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The pixels as unbounded ``float32`` ``(H, W, 3)`` sRGB, converted from their own space."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...color</span><span class="w"> </span><span class="kn">import</span> <span class="n">SRGB</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._pixel_spaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_srgb</span>
+
+        <span class="n">color</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">()</span>
+        <span class="n">space</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span>
+        <span class="k">if</span> <span class="n">space</span> <span class="ow">is</span> <span class="n">SRGB</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">color</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">color</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="s2">"cmyk"</span> <span class="k">if</span> <span class="n">space</span><span class="o">.</span><span class="n">profile</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">space</span><span class="o">.</span><span class="n">device</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">to_srgb</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">key</span><span class="p">,</span> <span class="n">space</span><span class="o">.</span><span class="n">profile</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Pixels.clone">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.clone">[docs]</a>
@@ -889,43 +555,9 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">Pixels</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_source</span><span class="p">)</span>
         <span class="n">alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_alpha</span><span class="p">)</span>
-        <span class="n">copy</span> <span class="o">=</span> <span class="n">Pixels</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_color</span><span class="p">),</span> <span class="n">alpha</span><span class="p">)</span>
+        <span class="n">copy</span> <span class="o">=</span> <span class="n">Pixels</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_color</span><span class="p">),</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_space</span><span class="p">)</span>
         <span class="n">copy</span><span class="o">.</span><span class="n">_original</span><span class="p">,</span> <span class="n">copy</span><span class="o">.</span><span class="n">_digest</span><span class="p">,</span> <span class="n">copy</span><span class="o">.</span><span class="n">_embed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_original</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_digest</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_embed</span>
         <span class="k">return</span> <span class="n">copy</span></div>
-
-
-<div class="viewcode-block" id="Pixels.encode">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.encode">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"png"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">quality</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">90</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Encode the pixels as an image file.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        format : {"png", "jpeg", "webp", "bmp", "gif", "ppm"}, optional</span>
-<span class="sd">            Output format. Defaults to ``"png"``.</span>
-<span class="sd">        quality : int, optional</span>
-<span class="sd">            Compression quality for lossy formats; ignored by BMP, GIF and PPM. Defaults to 90.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        bytes</span>
-<span class="sd">            The encoded file contents.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Pixels.from_array(np.zeros((2, 2, 3))).encode()[1:4]</span>
-<span class="sd">        b'PNG'</span>
-<span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._codecs._encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">ENCODERS</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._codecs._rgba</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_uint8</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">....ops.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">encode</span>
-
-        <span class="n">encoder</span> <span class="o">=</span> <span class="n">ENCODERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
-        <span class="k">if</span> <span class="n">encoder</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">encoder</span><span class="p">(</span><span class="n">to_uint8</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rgba</span><span class="p">()))</span>
-        <span class="k">return</span> <span class="n">encode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rgba</span><span class="p">(),</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="n">quality</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -933,7 +565,8 @@
             <span class="k">return</span> <span class="bp">NotImplemented</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_color</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">other</span><span class="o">.</span><span class="n">_color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">_source</span>
-        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">(),</span> <span class="n">other</span><span class="o">.</span><span class="n">_raw</span><span class="p">())</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">alpha</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">_raw</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span> <span class="ow">is</span> <span class="n">other</span><span class="o">.</span><span class="n">_space</span>
+                    <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">(),</span> <span class="n">other</span><span class="o">.</span><span class="n">_raw</span><span class="p">())</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">alpha</span><span class="p">))</span>
 
     <span class="fm">__hash__</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore[assignment]</span>
 
@@ -954,123 +587,12 @@
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">pixels_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
-<div class="viewcode-block" id="Pixels.svg_value">
-<a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Pixels.svg_value">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">svg_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">precision</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_PRECISION</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Serialize as a ``data:`` URI.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        precision : int, optional</span>
-<span class="sd">            Unused; present for the attribute-value protocol. Defaults to</span>
-<span class="sd">            the library default.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        str</span>
-<span class="sd">            A base64 ``data:`` URI: the original if never decoded, the original JPEG</span>
-<span class="sd">            bytes for unedited JPEG pixels, a JPEG if requested with :meth:`embed_as`</span>
-<span class="sd">            (opaque pixels only), else a PNG.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Pixels.from_array(np.zeros((1, 1, 3))).svg_value()[:30]</span>
-<span class="sd">        'data:image/png;base64,iVBORw0K'</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_color</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_embed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_opaque</span><span class="p">():</span>
-            <span class="k">return</span> <span class="n">_data_uri</span><span class="p">(</span><span class="s2">"image/jpeg"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"jpeg"</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_embed</span><span class="p">))</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">original</span> <span class="o">:=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unedited_source</span><span class="p">())</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">_data_uri</span><span class="p">(</span><span class="s2">"image/jpeg"</span><span class="p">,</span> <span class="n">original</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">_data_uri</span><span class="p">(</span><span class="s2">"image/png"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"png"</span><span class="p">))</span></div>
-
-
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Pixels(</span><span class="si">{</span><span class="n">rows</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">columns</span><span class="si">}</span><span class="s2">, channels=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">, opaque=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">1.0</span><span class="si">}</span><span class="s2">)"</span></div>
+        <span class="n">space</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_space</span> <span class="o">==</span> <span class="s2">"srgb"</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">", space=</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_space</span><span class="p">)</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"Pixels(</span><span class="si">{</span><span class="n">rows</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">columns</span><span class="si">}</span><span class="s2">, channels=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_raw</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}{</span><span class="n">space</span><span class="si">}</span><span class="s2">, "</span>
+                <span class="sa">f</span><span class="s2">"opaque=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">1.0</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span></div>
 
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_data_uri</span><span class="p">(</span><span class="n">mime</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DATA_URI_PREFIX</span><span class="si">}{</span><span class="n">mime</span><span class="si">}</span><span class="s2">;base64,"</span> <span class="o">+</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_jpeg_orientation</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""EXIF orientation of a JPEG (1 when absent or unreadable): viewers rotate other values, decoded pixels are not."""</span>
-    <span class="n">position</span> <span class="o">=</span> <span class="mi">2</span>
-    <span class="k">while</span> <span class="n">position</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="ow">and</span> <span class="n">data</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="o">==</span> <span class="mh">0xFF</span><span class="p">:</span>
-        <span class="n">marker</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">marker</span> <span class="o">==</span> <span class="mh">0xDA</span><span class="p">:</span>
-            <span class="k">break</span>
-        <span class="n">length</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">"&gt;H"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="mi">2</span><span class="p">:</span><span class="n">position</span> <span class="o">+</span> <span class="mi">4</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">segment</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="mi">4</span><span class="p">:</span><span class="n">position</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">length</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">marker</span> <span class="o">==</span> <span class="mh">0xE1</span> <span class="ow">and</span> <span class="n">segment</span><span class="p">[:</span><span class="mi">6</span><span class="p">]</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">"Exif</span><span class="se">\0\0</span><span class="s2">"</span><span class="p">:</span>
-            <span class="n">tiff</span> <span class="o">=</span> <span class="n">segment</span><span class="p">[</span><span class="mi">6</span><span class="p">:]</span>
-            <span class="n">order</span> <span class="o">=</span> <span class="s2">"&lt;"</span> <span class="k">if</span> <span class="n">tiff</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">"II"</span> <span class="k">else</span> <span class="s2">"&gt;"</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">entries</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">order</span> <span class="o">+</span> <span class="s2">"I"</span><span class="p">,</span> <span class="n">tiff</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">8</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="n">count</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">order</span> <span class="o">+</span> <span class="s2">"H"</span><span class="p">,</span> <span class="n">tiff</span><span class="p">[</span><span class="n">entries</span><span class="p">:</span><span class="n">entries</span> <span class="o">+</span> <span class="mi">2</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
-                <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
-                    <span class="n">start</span> <span class="o">=</span> <span class="n">entries</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">index</span>
-                    <span class="n">tag</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="n">order</span> <span class="o">+</span> <span class="s2">"HHIH2x"</span><span class="p">,</span> <span class="n">tiff</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="mi">12</span><span class="p">])</span>
-                    <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="mh">0x0112</span><span class="p">:</span>
-                        <span class="k">return</span> <span class="n">value</span>
-            <span class="k">except</span> <span class="n">struct</span><span class="o">.</span><span class="n">error</span><span class="p">:</span>
-                <span class="k">return</span> <span class="mi">1</span>
-        <span class="n">position</span> <span class="o">+=</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">length</span>
-    <span class="k">return</span> <span class="mi">1</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_profiled_rgba</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">intent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._color._icc</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_profile</span><span class="p">,</span> <span class="n">pixels_to_srgb</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._color._icc_constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">AUTO_PROFILE</span><span class="p">,</span> <span class="n">SRGB_PROFILE</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._color._icc_embedded</span><span class="w"> </span><span class="kn">import</span> <span class="n">embedded_profile</span>
-
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">profile</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">SRGB_PROFILE</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">skia_rgba</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">managed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">profile</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">AUTO_PROFILE</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"profile must be ICC bytes, 'sRGB' or 'auto', got </span><span class="si">{</span><span class="n">profile</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">profile</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">source</span> <span class="o">=</span> <span class="n">profile</span> <span class="k">if</span> <span class="n">profile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">embedded_profile</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-    <span class="n">parsed</span> <span class="o">=</span> <span class="n">load_profile</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="n">parsed</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">skia_rgba</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">managed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">converted</span> <span class="o">=</span> <span class="n">pixels_to_srgb</span><span class="p">(</span><span class="n">parsed</span><span class="p">,</span> <span class="n">skia_rgba</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">managed</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">intent</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">converted</span> <span class="k">if</span> <span class="n">converted</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">skia_rgba</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">managed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_shaped_alpha</span><span class="p">(</span><span class="n">alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Give *alpha* a trailing axis so it broadcasts with ``(H, W, C)`` color, checking it fits *grid*."""</span>
-    <span class="n">target</span> <span class="o">=</span> <span class="n">grid</span> <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="k">else</span> <span class="p">(</span><span class="o">*</span><span class="n">grid</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">fits</span> <span class="o">=</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_shapes</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span> <span class="o">==</span> <span class="n">target</span>
-    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="n">fits</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">fits</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"alpha of shape </span><span class="si">{</span><span class="n">alpha</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> does not broadcast against the </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> pixels; "</span>
-                         <span class="s2">"pass a scalar, a row (W,), a column (H, 1), (H, W) or (H, W, 1)"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">alpha</span>
-    <span class="k">return</span> <span class="n">alpha</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span><span class="p">)</span> <span class="o">+</span> <span class="n">alpha</span><span class="o">.</span><span class="n">shape</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="p">,))</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_compact_alpha</span><span class="p">(</span><span class="n">alpha</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">alpha</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="mf">1.0</span>
-    <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">==</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">max</span><span class="p">())):</span>
-        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">alpha</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span> <span class="k">if</span> <span class="n">alpha</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mf">1.0</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_data_uri_bytes</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
-    <span class="n">header</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">payload</span> <span class="o">=</span> <span class="n">uri</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
-    <span class="k">if</span> <span class="s2">";base64"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">header</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"only base64 data URIs can be decoded"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>
@@ -1103,7 +625,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

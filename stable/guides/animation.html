@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Animation - svgwriter 2.29.0</title>
+        <title>Animation - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -211,8 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -255,6 +253,11 @@
 <li class="toctree-l2"><a class="reference internal" href="extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -346,7 +349,7 @@ are in <a class="reference internal" href="extending.html"><span class="std std-
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">ball</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
-<span class="n">ball</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"cx"</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="s2">"2s"</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">))</span>
+<span class="n">ball</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"cx"</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="s2">"2s"</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"ball.svg"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>        <span class="c1"># the ball halfway along, as a still</span>
 </pre></div>
@@ -358,6 +361,7 @@ are in <a class="reference internal" href="extending.html"><span class="std std-
 </a>
 </figcaption>
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">+=</span></code> puts an animation inside the shape it animates (<code class="docutils literal notranslate"><span class="pre">ball.append(...)</span></code> does the same).</p>
 </section>
 <section id="presets">
 <h2>Presets<a class="headerlink" href="#presets" title="Link to this heading">¶</a></h2>
@@ -385,7 +389,7 @@ are in <a class="reference internal" href="extending.html"><span class="std std-
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Appear / disappear</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">show(at=)</span></code>, <code class="docutils literal notranslate"><span class="pre">hide(at=)</span></code> (at once), <code class="docutils literal notranslate"><span class="pre">fade_in</span></code>, <code class="docutils literal notranslate"><span class="pre">fade_out</span></code>, <code class="docutils literal notranslate"><span class="pre">draw</span></code> (stroke draws on), <code class="docutils literal notranslate"><span class="pre">wipe(side,</span> <span class="pre">soft=,</span> <span class="pre">out=)</span></code> (a hard or feathered edge, or a circle from the <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">typewriter</span></code> (text)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">show(at=)</span></code>, <code class="docutils literal notranslate"><span class="pre">hide(at=)</span></code> (at once), <code class="docutils literal notranslate"><span class="pre">fade_in</span></code>, <code class="docutils literal notranslate"><span class="pre">fade_out</span></code> (from 0 to the element’s own opacity and back), <code class="docutils literal notranslate"><span class="pre">draw</span></code> (stroke draws on), <code class="docutils literal notranslate"><span class="pre">wipe(side,</span> <span class="pre">soft=,</span> <span class="pre">out=)</span></code> (a hard or feathered edge, or a circle from the <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">typewriter</span></code> (text)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Create</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">create</span></code> (outline draws on, then the fill fades in), <code class="docutils literal notranslate"><span class="pre">uncreate</span></code> (the reverse), <code class="docutils literal notranslate"><span class="pre">write</span></code> (text character by character, a group child by child)</p></td>
@@ -526,35 +530,58 @@ and keeps styled ranges and range effects made before it:</p>
 <section id="started-by-a-click-or-hover">
 <h2>Started by a click or hover<a class="headerlink" href="#started-by-a-click-or-hover" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">element.animate.on(event)</span></code> gives the same presets, started by an event instead of the clock;
-<code class="docutils literal notranslate"><span class="pre">begin</span></code> becomes a delay after the event. Events are <code class="docutils literal notranslate"><span class="pre">&quot;click&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hover&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;leave&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;press&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">begin</span></code> becomes a delay after the event. Events are <code class="docutils literal notranslate"><span class="pre">&quot;click&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;hover&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;enter&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;leave&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;press&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;release&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;focus&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;blur&quot;</span></code>, any SVG 1.1 event name, or one you register; a second argument names
 another element to watch:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">key</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">key</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">)</span><span class="o">.</span><span class="n">pulse</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>            <span class="c1"># the key bounces when clicked</span>
 <span class="n">lamp</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-<span class="n">lamp</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mf">0.4</span><span class="p">)</span>              <span class="c1"># the lamp lights up when the pointer reaches the key</span>
+<span class="n">lamp</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>  <span class="c1"># the lamp lights up when the key is clicked</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" version="1.1">
-  <rect id="sd0ef95_rect1" x="10" y="10" width="40" height="40" rx="6" fill="teal">
-    <animateTransform attributeName="transform" values="30 30;30 30" additive="sum" begin="sd0ef95_rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
-    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="sd0ef95_rect1.click" dur="0.3s" repeatCount="1" type="scale"/>
-    <animateTransform attributeName="transform" values="-30 -30;-30 -30" additive="sum" begin="sd0ef95_rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
+  <rect id="sd3fc0a_rect1" x="10" y="10" width="40" height="40" rx="6" fill="teal">
+    <animateTransform attributeName="transform" values="30 30;30 30" additive="sum" begin="sd3fc0a_rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
+    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="sd3fc0a_rect1.click" dur="0.3s" repeatCount="1" type="scale"/>
+    <animateTransform attributeName="transform" values="-30 -30;-30 -30" additive="sum" begin="sd3fc0a_rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
   </rect>
   <circle cx="150" cy="30" r="12" fill="gold" opacity="0.3">
-    <animate attributeName="opacity" begin="sd0ef95_rect1.mouseover" dur="0.4s" fill="freeze" values="0;1"/>
+    <animate attributeName="opacity" begin="sd3fc0a_rect1.click" dur="0.4s" fill="freeze" values="0.3;1"/>
   </circle>
 </svg>
 </div></figure>
+<p>A <code class="docutils literal notranslate"><span class="pre">&quot;hover&quot;</span></code> effect undoes itself: it plays while the pointer is over the element and plays back, from
+wherever it got to, when the pointer leaves. <code class="docutils literal notranslate"><span class="pre">&quot;enter&quot;</span></code> plays once when the pointer arrives and stays:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"card"</span><span class="p">)</span>
+<span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span>  <span class="c1"># brightens on hover, dims again on leave</span>
+<span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"enter"</span><span class="p">)</span><span class="o">.</span><span class="n">pulse</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>           <span class="c1"># bounces each time the pointer arrives</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
+  <rect id="s61a559_card" x="10" y="10" width="100" height="40" rx="6" fill="teal" opacity="0.6">
+    <animate attributeName="opacity" begin="s61a559_card.mouseover" dur="0.2s" fill="freeze" values="0.6;1"/>
+    <animate attributeName="opacity" to="0.6" begin="s61a559_card.mouseout" dur="0.2s" fill="freeze"/>
+    <animateTransform attributeName="transform" values="60 30;60 30" additive="sum" begin="s61a559_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
+    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="s61a559_card.mouseover" dur="0.3s" repeatCount="1" type="scale"/>
+    <animateTransform attributeName="transform" values="-60 -30;-60 -30" additive="sum" begin="s61a559_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
+  </rect>
+</svg>
+</div></figure>
+<p>In SVG the hover is <code class="docutils literal notranslate"><span class="pre">begin=&quot;card.mouseover&quot;</span></code> plus a second animation with <code class="docutils literal notranslate"><span class="pre">begin=&quot;card.mouseout&quot;</span></code> that
+goes back to the start value; a <code class="docutils literal notranslate"><span class="pre">set</span></code>, a repeating animation or an additive one (<code class="docutils literal notranslate"><span class="pre">move_by</span></code>) stops on
+mouseout instead, the additive one playing its keyframes back from the end.</p>
 <p>No script is involved: the file stays plain SVG 1.1 and plays in browsers and SVG viewers. PowerPoint
 plays click, press and release starts as triggers on the clicked shape (and reading the deck back gives
-click starts again); it has no hover trigger. Still images, PDF, video and other formats without events
-show the resting state.</p>
+click starts again); it has no hover or enter trigger. Still images, PDF, video and other formats without
+events show the resting state.</p>
 <p>Events live in <code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code>. Register one of your own with the SVG 1.1 event it starts on in SVG
-and HTML; formats map the events they support, and one a format can’t express (an event registered
-without <code class="docutils literal notranslate"><span class="pre">svg=</span></code>, a hover in PowerPoint) keeps the resting state and is listed in the export’s loss warning:</p>
+and HTML, and with <code class="docutils literal notranslate"><span class="pre">back=</span></code> the event that plays it back (<code class="docutils literal notranslate"><span class="pre">&quot;hover&quot;</span></code> has <code class="docutils literal notranslate"><span class="pre">back=&quot;mouseout&quot;</span></code>). Formats map
+the events they support, and one a format can’t express (an event registered without <code class="docutils literal notranslate"><span class="pre">svg=</span></code>, a hover in
+PowerPoint) keeps the resting state and is listed in the export’s loss warning:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">,</span> <span class="n">svg</span><span class="o">=</span><span class="s2">"mousedown"</span><span class="p">)</span>      <span class="c1"># SVG and HTML start it on mousedown</span>
 <span class="n">key</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"begin"</span><span class="p">)</span><span class="o">.</span><span class="n">event</span><span class="p">)</span>           <span class="c1"># longpress: your own format can map it</span>
@@ -604,22 +631,34 @@ with <code class="docutils literal notranslate"><span class="pre">&#64;svg.regis
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" version="1.1">
-  <style id="sea2ccc_svgwriter-hover" type="text/css">#sea2ccc_rect1:hover { fill:darkcyan !important;stroke:white !important;stroke-width:2 !important } #sea2ccc_rect2:hover { opacity:0.9 !important }</style>
-  <rect id="sea2ccc_rect1" x="10" y="10" width="40" height="40" rx="6" fill="teal">
-    <animateTransform attributeName="transform" values="30 30;30 30" additive="sum" begin="sea2ccc_rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
-    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="sea2ccc_rect1.click" dur="0.3s" repeatCount="1" type="scale"/>
-    <animateTransform attributeName="transform" values="-30 -30;-30 -30" additive="sum" begin="sea2ccc_rect1.click" dur="0.3s" repeatCount="1" type="translate"/>
-    <animate attributeName="opacity" begin="indefinite" dur="0.5s" fill="freeze" values="1;0"/>
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1">
+  <style id="s354232_svgwriter-hover" type="text/css">#s354232_rect1:hover { opacity:0.9 !important }</style>
+  <rect id="s354232_card" x="10" y="10" width="100" height="40" rx="6" fill="teal" opacity="0.6">
+    <animate attributeName="opacity" begin="s354232_card.mouseover" dur="0.2s" fill="freeze" values="0.6;1"/>
+    <animate attributeName="opacity" to="0.6" begin="s354232_card.mouseout" dur="0.2s" fill="freeze"/>
+    <animateTransform attributeName="transform" values="60 30;60 30" additive="sum" begin="s354232_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
+    <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="s354232_card.mouseover" dur="0.3s" repeatCount="1" type="scale"/>
+    <animateTransform attributeName="transform" values="-60 -30;-60 -30" additive="sum" begin="s354232_card.mouseover" dur="0.3s" repeatCount="1" type="translate"/>
   </rect>
-  <circle cx="150" cy="30" r="12" fill="gold" opacity="0.3">
-    <animate attributeName="opacity" begin="sea2ccc_rect1.mouseover" dur="0.4s" fill="freeze" values="0;1"/>
-  </circle>
-  <rect id="sea2ccc_rect2" x="80" y="10" width="40" height="40" rx="6" fill="slateblue">
-    <animateTransform attributeName="transform" from="0 0" to="0 -6" additive="sum" begin="sea2ccc_rect2.click" dur="0.15s" fill="freeze" type="translate"/>
+  <rect id="s354232_rect1" x="80" y="10" width="40" height="40" rx="6" fill="slateblue">
+    <animateTransform attributeName="transform" from="0 0" to="0 -6" additive="sum" begin="s354232_rect1.click" dur="0.15s" fill="freeze" type="translate"/>
   </rect>
 </svg>
 </div></figure>
+</section>
+<section id="component-parameters">
+<h2>Component parameters<a class="headerlink" href="#component-parameters" title="Link to this heading">¶</a></h2>
+<p>A component’s parameters animate through the same namespace: <code class="docutils literal notranslate"><span class="pre">gauge.animate.value(70,</span> <span class="pre">1)</span></code> tweens the
+<code class="docutils literal notranslate"><span class="pre">value</span></code> parameter and the component redraws itself along the way, written as SMIL on the parts that
+change (or drawn frame by frame in a scene). Timing options, <code class="docutils literal notranslate"><span class="pre">animate.on(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">tween(&quot;value&quot;,</span> <span class="pre">...)</span></code>
+work as for the presets above; see <a class="reference internal" href="components.html#animating-parameters"><span class="std std-ref">Animating parameters</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bars</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">bars</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">data</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="mf">0.6</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-animation-12-0.svg" />
+</figure>
 </section>
 <section id="presets-of-your-own">
 <h2>Presets of your own<a class="headerlink" href="#presets-of-your-own" title="Link to this heading">¶</a></h2>
@@ -648,9 +687,9 @@ default, and it returns the motion so calls chain:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-animation-11-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-11-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-13-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-11-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-11-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-animation-13-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-13-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -715,7 +754,7 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
 </figure>
 <p>Any Python function from time to progress works too, overshoot included:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">back_out</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
@@ -728,8 +767,8 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-13-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-13-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-15-1.svg" />
 </figcaption>
 </figure>
 <p>The curve covers the whole timeline, so a preset with several <code class="docutils literal notranslate"><span class="pre">values</span></code> (<code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code>,
@@ -737,12 +776,22 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 <code class="docutils literal notranslate"><span class="pre">calcMode=&quot;spline&quot;</span></code> with exact <code class="docutils literal notranslate"><span class="pre">keySplines</span></code> (one piece of the curve per value interval), steps as
 <code class="docutils literal notranslate"><span class="pre">calcMode=&quot;discrete&quot;</span></code>, and a function is sampled into 24 to 60 <code class="docutils literal notranslate"><span class="pre">values</span></code> at even times (more where it
 bends more) played linearly; <code class="docutils literal notranslate"><span class="pre">svg.Ease(curve)(t)</span></code> evaluates any of them.</p>
+<p>To give each step its own feel, pass a list with one name or bézier per interval between the values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hop</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">ball</span> <span class="o">=</span> <span class="n">hop</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="n">ball</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"cy"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">dur</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">,</span>
+                        <span class="n">ease</span><span class="o">=</span><span class="p">[</span><span class="s2">"ease-out"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">]))</span>     <span class="c1"># slows at the top, speeds into the floor</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-animation-16-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" style="width: 160px;" />
+</a>
+</figure>
 </section>
 <section id="playing-smil">
 <h2>Playing SMIL<a class="headerlink" href="#playing-smil" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">doc.at(seconds)</span></code> returns a static copy with every animation applied at that moment, so SMIL can be
-inspected, rasterized or exported frame by frame, and <code class="docutils literal notranslate"><span class="pre">render_animation</span></code> plays it without an <code class="docutils literal notranslate"><span class="pre">update</span></code>
-callback. It covers <code class="docutils literal notranslate"><span class="pre">animate</span></code>, <code class="docutils literal notranslate"><span class="pre">set</span></code>, <code class="docutils literal notranslate"><span class="pre">animateColor</span></code>, <code class="docutils literal notranslate"><span class="pre">animateTransform</span></code> and <code class="docutils literal notranslate"><span class="pre">animateMotion</span></code> with clock
+inspected, rasterized or exported frame by frame, and <code class="docutils literal notranslate"><span class="pre">doc.to_video()</span></code> plays it as video. It covers <code class="docutils literal notranslate"><span class="pre">animate</span></code>, <code class="docutils literal notranslate"><span class="pre">set</span></code>, <code class="docutils literal notranslate"><span class="pre">animateColor</span></code>, <code class="docutils literal notranslate"><span class="pre">animateTransform</span></code> and <code class="docutils literal notranslate"><span class="pre">animateMotion</span></code> with clock
 timing, repeats, <code class="docutils literal notranslate"><span class="pre">fill=&quot;freeze&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">values</span></code>/<code class="docutils literal notranslate"><span class="pre">keyTimes</span></code>, every <code class="docutils literal notranslate"><span class="pre">calcMode</span></code> (discrete, linear, paced and
 spline with <code class="docutils literal notranslate"><span class="pre">keySplines</span></code>), <code class="docutils literal notranslate"><span class="pre">keyPoints</span></code> and <code class="docutils literal notranslate"><span class="pre">additive=&quot;sum&quot;</span></code>, so frames match what browsers play. To turn Python-driven motion into video, GIFs or SMIL, see
 <a class="reference internal" href="scenes-and-video.html"><span class="std std-doc">Scenes and video</span></a>.</p>
@@ -750,7 +799,7 @@ spline with <code class="docutils literal notranslate"><span class="pre">keySpli
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
 </figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
 and <code class="docutils literal notranslate"><span class="pre">.gif</span></code> becomes an animated GIF of the whole animation (<code class="docutils literal notranslate"><span class="pre">fps=</span></code>, <code class="docutils literal notranslate"><span class="pre">duration=</span></code>, <code class="docutils literal notranslate"><span class="pre">loop=</span></code>; no ffmpeg
@@ -775,7 +824,7 @@ started where the points have least distance to travel, so the in-between shapes
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" />
 </figure>
 <p>In an <code class="docutils literal notranslate"><span class="pre">update</span></code> callback this gives morphs and tweens per frame, for instance
 <code class="docutils literal notranslate"><span class="pre">doc[0]</span> <span class="pre">=</span> <span class="pre">svg.interpolate(start,</span> <span class="pre">end,</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">duration)</span></code>.</p>
@@ -813,9 +862,9 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-16-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-16-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-16-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-19-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-19-2.svg" />
 </figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see
@@ -886,6 +935,7 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#started-by-a-click-or-hover">Started by a click or hover</a></li>
+<li><a class="reference internal" href="#component-parameters">Component parameters</a></li>
 <li><a class="reference internal" href="#presets-of-your-own">Presets of your own</a></li>
 <li><a class="reference internal" href="#easing">Easing</a></li>
 <li><a class="reference internal" href="#playing-smil">Playing SMIL</a></li>
@@ -901,7 +951,7 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

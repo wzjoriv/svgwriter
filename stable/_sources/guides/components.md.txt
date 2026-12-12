@@ -265,6 +265,70 @@ del flat[0]
 A class with its own `__init__` works too: its arguments are recorded when the object is made and passed
 again when the file opens, so nothing else is needed.
 
+## Animating parameters
+
+On `element.animate`, every parameter of a component is a method too: `meter.animate.value(0.9, 1)` runs
+`value` to 0.9 over one second and the component draws itself along the way. It takes `dur`, `begin`,
+`ease` and `freeze` like the other presets, plus `start=` (by default the value the parameter has when the
+tween begins, so tweens chain), and `animate.tween("value", 0.2, 0.9, 1)` does the same by name.
+Numbers, points, numeric lists and colors blend; an `int` parameter stays whole; text and other values
+switch halfway. A preset of the same name (`scale`, `rotate`...) keeps the name, and `tween` still reaches
+the parameter:
+
+```python
+@svg.component("docs.load", preview={"value": 0.4})
+class Load(svg.Group):
+    value: float = 0.2
+    width: float = 80
+
+    def draw(self):
+        return {"track": svg.rect(0, 0, self.width, 8, rx=4, fill="#e2e8f0"),
+                "bar": svg.rect(0, 0, self.width * self.value, 8, rx=4, fill="teal"),
+                "label": svg.text(f"{self.value:.0%}", x=self.width + 4, y=8, font_size=8)}
+
+
+doc = svg.Document(120, 20)
+load = doc.add(Load(0.2))
+load.parts.bar.fill = "crimson"                      # part edits stay through the animation
+load.animate.value(0.9, 1, ease="ease-out").value(0.5, 0.5, begin=1.5)
+print(doc.at(1.0)[0][1].get("width"))               # 72: the end of the first tween
+chart = svg.charts.Bar([3, 1, 2])
+chart.animate.data([1, 2, 3], 0.8)                   # the bars grow and shrink into place
+```
+
+Outside a scene the component is drawn 30 times a second and only what changes is written as SMIL on
+those parts: a bar's `width` becomes one `<animate>` with as few keyframes as keep it exact, and a label
+whose text changes becomes one copy per text, each shown in turn. So the animation plays wherever SMIL
+plays: `.svg`, `.svgz` and `.html` in browsers, `doc.at(t)`, GIF, APNG, WebP and video. PowerPoint plays
+the visibility switches but not changes of geometry, which the export lists in its loss warning. The
+parameters keep their values at the start (`load.value` is still 0.2), and the file saves as plain SVG
+with SMIL, since the drawing no longer matches one set of parameters. Setting a parameter afterwards
+redraws the component without the animation, and the next tween starts a new one.
+
+`animate.on(event)` starts parameter tweens on a click or hover too, and a hover plays back when the pointer
+leaves. One component animates its parameters either on the clock or after one event:
+
+```python
+card = doc.add(Load(0.3))
+card.animate.on("hover").value(1.0, 0.4)             # fills while the pointer is over it
+```
+
+In a [scene](scenes-and-video.md) that owns the component, the scene redraws it every frame instead, so
+`scene.at(t)` and video are exact and `scene.meter.value` follows the scene's time; saving the scene as
+SVG, HTML or PowerPoint bakes it into SMIL the same way. Setting a parameter in `update` bakes the same:
+
+```python
+class Fill(svg.Scene):
+    width, height, duration = 120, 20, 1.0
+
+    def build(self, doc):
+        self.meter = doc.add(Load(0.0))
+        self.meter.animate.value(1.0, 1)
+
+
+print(Fill().at(0.5)[0][1].get("width"))              # 40.0: drawn at value 0.5
+```
+
 ## Native writers
 
 Exporters that know a native object for a format (a PowerPoint shape, a DXF block) look up a native writer

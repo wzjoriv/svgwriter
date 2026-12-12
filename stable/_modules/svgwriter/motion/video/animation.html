@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.motion.video.animation - svgwriter 2.29.0</title>
+        <title>svgwriter.motion.video.animation - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -210,8 +210,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -254,6 +252,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -322,24 +325,22 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.motion.video.animation</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Rendering a document over time and encoding the frames.</span>
+<span class="sd">Rendering a document over time: renderers, animation length and frames.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalogue</span><span class="p">,</span> <span class="n">Registry</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRAME_PATTERN</span><span class="p">,</span> <span class="n">FRAME_SUFFIX</span><span class="p">,</span> <span class="n">GIF_SUFFIX</span><span class="p">,</span> <span class="n">TIME_SCALE</span><span class="p">,</span> <span class="n">TIMECOUNT_RE</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._ffmpeg</span><span class="w"> </span><span class="kn">import</span> <span class="n">encode</span><span class="p">,</span> <span class="n">find_ffmpeg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">TIME_SCALE</span><span class="p">,</span> <span class="n">TIMECOUNT_RE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">Frame</span><span class="p">,</span> <span class="n">frame_times</span><span class="p">,</span> <span class="n">to_frame</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrameData</span><span class="p">,</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">Renderer</span><span class="p">,</span> <span class="n">Update</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrameData</span><span class="p">,</span> <span class="n">Renderer</span><span class="p">,</span> <span class="n">Update</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"DEFAULT_FPS"</span><span class="p">,</span>
@@ -347,7 +348,6 @@
     <span class="s2">"renderers"</span><span class="p">,</span>
     <span class="s2">"animation_duration"</span><span class="p">,</span>
     <span class="s2">"iter_frames"</span><span class="p">,</span>
-    <span class="s2">"render_animation"</span><span class="p">,</span>
 <span class="p">]</span>
 
 
@@ -446,9 +446,10 @@
 <div class="viewcode-block" id="animation_duration">
 <a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.animation_duration">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">animation_duration</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""End of the last SMIL animation (``begin + dur``) in seconds.</span>
+<span class="w">    </span><span class="sd">"""End of the last SMIL animation (``begin + dur``) or playing video in seconds.</span>
 
-<span class="sd">    Only plain clock values count; event or syncbase timings are ignored.</span>
+<span class="sd">    Only plain clock values count; event or syncbase timings are ignored. A video counts when it plays</span>
+<span class="sd">    without looping, until its footage runs out.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -473,12 +474,17 @@
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnimationElement</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.element</span><span class="w"> </span><span class="kn">import</span> <span class="n">Video</span>
 
     <span class="n">ends</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">AnimationElement</span><span class="p">):</span>
         <span class="n">dur</span> <span class="o">=</span> <span class="n">_seconds</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dur"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">dur</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">ends</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_seconds</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"begin"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">dur</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">Video</span><span class="p">):</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">_ends_at</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ends</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">end</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">ends</span><span class="p">)</span> <span class="k">if</span> <span class="n">ends</span> <span class="k">else</span> <span class="kc">None</span></div>
 
 
@@ -526,7 +532,7 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    render_animation : Encode the frames into a file.</span>
+<span class="sd">    svgwriter.Document.to_video : Encode the frames into a video.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -544,109 +550,6 @@
         <span class="k">if</span> <span class="n">update</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">update</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
         <span class="k">yield</span> <span class="n">to_frame</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">seconds</span><span class="p">,</span> <span class="n">draw</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">))</span></div>
-
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_gif</span><span class="p">(</span><span class="n">frames</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Frame</span><span class="p">],</span> <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Encode *frames* as an animated GIF without ffmpeg."""</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._codecs._gif</span><span class="w"> </span><span class="kn">import</span> <span class="n">encode_gif_animation</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._codecs._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">skia_rgba</span>
-
-    <span class="n">images</span> <span class="o">=</span> <span class="p">[</span><span class="n">skia_rgba</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">managed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">if</span> <span class="n">frame</span><span class="o">.</span><span class="n">png</span>
-              <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">frame</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">encode_gif_animation</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">fps</span><span class="p">)</span>
-
-
-<div class="viewcode-block" id="render_animation">
-<a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.render_animation">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">render_animation</span><span class="p">(</span>
-    <span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">,</span>
-    <span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
-    <span class="n">fps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_FPS</span><span class="p">,</span>
-    <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">renderer</span><span class="p">:</span> <span class="n">Renderer</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">update</span><span class="p">:</span> <span class="n">Update</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">ffmpeg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Render frames and encode them with ffmpeg.</span>
-
-<span class="sd">    ffmpeg is located first, so a missing executable fails before any frame is</span>
-<span class="sd">    rendered. Frames are piped to a single ffmpeg process.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    document : Document</span>
-<span class="sd">        The drawing.</span>
-<span class="sd">    path : str or path-like</span>
-<span class="sd">        Output file; the extension picks the encoder (``.mp4``, ``.gif``,</span>
-<span class="sd">        ``.webm``, ``.mov``, ``.apng``, anything else ffmpeg knows). A</span>
-<span class="sd">        ``.png`` path writes numbered frames beside it instead:</span>
-<span class="sd">        ``intro.png`` becomes ``intro_0000.png``, ``intro_0001.png`` and so on.</span>
-<span class="sd">    fps : float, optional</span>
-<span class="sd">        Frames per second. Defaults to 30.0.</span>
-<span class="sd">    duration : float, optional</span>
-<span class="sd">        Seconds to render. Defaults to the end of the document's SMIL</span>
-<span class="sd">        animations.</span>
-<span class="sd">    renderer : callable, str, optional</span>
-<span class="sd">        ``renderer(document, seconds)`` returning PNG bytes or an</span>
-<span class="sd">        ``(height, width, 4)`` uint8 array; a registered name such as</span>
-<span class="sd">        ``"skia"``; or ``"module:function"``. Defaults to None, which raises;</span>
-<span class="sd">        there is no default renderer.</span>
-<span class="sd">    update : callable, optional</span>
-<span class="sd">        ``update(document, seconds)`` called before each frame, for</span>
-<span class="sd">        procedural animation. Defaults to None.</span>
-<span class="sd">    ffmpeg : str, optional</span>
-<span class="sd">        The ffmpeg executable. Defaults to ``ffmpeg`` found on ``PATH``.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    pathlib.Path</span>
-<span class="sd">        The written file, or the ``%04d`` pattern of the numbered PNG frames.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    FFmpegNotFoundError</span>
-<span class="sd">        Before rendering anything, when ffmpeg is missing.</span>
-<span class="sd">    FFmpegError</span>
-<span class="sd">        When ffmpeg fails.</span>
-<span class="sd">    ValueError</span>
-<span class="sd">        If no renderer or duration can be determined.</span>
-
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    iter_frames : The frames without encoding.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.errors import FFmpegNotFoundError</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video import render_animation</span>
-<span class="sd">    &gt;&gt;&gt; doc = svg.Document(8, 6)</span>
-<span class="sd">    &gt;&gt;&gt; try:</span>
-<span class="sd">    ...     render_animation(doc, "out.gif", duration=1, renderer="skia", ffmpeg="no-such-ffmpeg")</span>
-<span class="sd">    ... except FFmpegNotFoundError:</span>
-<span class="sd">    ...     print("ffmpeg is required")</span>
-<span class="sd">    ffmpeg is required</span>
-<span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FFmpegNotFoundError</span>
-
-    <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">executable</span> <span class="o">=</span> <span class="n">find_ffmpeg</span><span class="p">(</span><span class="n">ffmpeg</span><span class="p">)</span>
-    <span class="k">except</span> <span class="n">FFmpegNotFoundError</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">GIF_SUFFIX</span> <span class="ow">or</span> <span class="n">ffmpeg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span>
-        <span class="n">frames</span> <span class="o">=</span> <span class="n">iter_frames</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">renderer</span><span class="o">=</span><span class="n">renderer</span><span class="p">,</span> <span class="n">update</span><span class="o">=</span><span class="n">update</span><span class="p">)</span>
-        <span class="n">target</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">_gif</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">fps</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">target</span>
-    <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">FRAME_SUFFIX</span><span class="p">:</span>
-        <span class="n">target</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">FRAME_PATTERN</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">stem</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">suffix</span><span class="p">))</span>
-    <span class="n">frames</span> <span class="o">=</span> <span class="n">iter_frames</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">fps</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">renderer</span><span class="o">=</span><span class="n">renderer</span><span class="p">,</span> <span class="n">update</span><span class="o">=</span><span class="n">update</span><span class="p">)</span>
-    <span class="n">encode</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">fps</span><span class="p">,</span> <span class="n">executable</span><span class="o">=</span><span class="n">executable</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">target</span></div>
 
 </pre></div>
         </article>
@@ -680,7 +583,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../../../../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

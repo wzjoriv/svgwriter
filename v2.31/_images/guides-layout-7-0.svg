@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="241.2745" height="135.955" viewBox="0 0 241.2745 135.955" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:12,&quot;gap&quot;:24,&quot;align&quot;:&quot;end&quot;}" svgwriter:hash="bd53413a9c7703dd">
+    <g transform="translate(12 22.8395)" svgwriter:component="cascade" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;turn&quot;:-2.1140068220020516}},{&quot;$child&quot;:[2],&quot;state&quot;:{&quot;turn&quot;:-4.189809912905977}},{&quot;$child&quot;:[3],&quot;state&quot;:{&quot;turn&quot;:1.8112136764782445}},{&quot;$child&quot;:[4],&quot;state&quot;:{&quot;turn&quot;:-5.130764559989487}}],&quot;padding&quot;:10,&quot;fill&quot;:&quot;#166534&quot;,&quot;radius&quot;:8,&quot;offset&quot;:{&quot;$tuple&quot;:[18,2]},&quot;rotate&quot;:{&quot;$tuple&quot;:[-6.0,6.0]},&quot;seed&quot;:7}" svgwriter:hash="387938ed82a7c039">
+      <rect x="0" y="0" width="130.4255" height="101.1155" rx="8" fill="#166534"/>
+      <rect x="0" y="0" width="50" height="70" rx="5" fill="white" stroke="#dc2626" stroke-width="2" transform="translate(12.3103 11.9346) rotate(-2.114 25 35)"/>
+      <rect x="0" y="0" width="50" height="70" rx="5" fill="white" stroke="#1c1917" stroke-width="2" transform="translate(30.3103 13.9346) rotate(-4.1898 25 35)"/>
+      <rect x="0" y="0" width="50" height="70" rx="5" fill="white" stroke="#dc2626" stroke-width="2" transform="translate(48.3103 15.9346) rotate(1.8112 25 35)"/>
+      <rect x="0" y="0" width="50" height="70" rx="5" fill="white" stroke="#1c1917" stroke-width="2" transform="translate(66.3103 17.9346) rotate(-5.1308 25 35)"/>
+    </g>
+    <g transform="translate(166.4255 12)" svgwriter:component="cascade" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0],&quot;state&quot;:{&quot;turn&quot;:3.648274175113995}},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;turn&quot;:3.582619896474795}},{&quot;$child&quot;:[2],&quot;state&quot;:{&quot;turn&quot;:-3.5475890581855305}},{&quot;$child&quot;:[3],&quot;state&quot;:{&quot;turn&quot;:-3.321024038728627}}],&quot;offset&quot;:{&quot;$tuple&quot;:[0,-26]},&quot;rotate&quot;:{&quot;$tuple&quot;:[-4.0,4.0]},&quot;seed&quot;:2}" svgwriter:hash="7d8b5f42911c0459">
+      <rect x="0" y="0" width="60" height="30" rx="2" fill="#d6a46b" stroke="#7c4a1e" transform="translate(1.4245 79.5457) rotate(3.6483 30 15)"/>
+      <rect x="0" y="0" width="52" height="30" rx="2" fill="#d6a46b" stroke="#7c4a1e" transform="translate(5.4245 53.5457) rotate(3.5826 26 15)"/>
+      <rect x="0" y="0" width="44" height="30" rx="2" fill="#d6a46b" stroke="#7c4a1e" transform="translate(9.4245 27.5457) rotate(-3.5476 22 15)"/>
+      <rect x="0" y="0" width="36" height="30" rx="2" fill="#d6a46b" stroke="#7c4a1e" transform="translate(13.4245 1.5457) rotate(-3.321 18 15)"/>
+    </g>
+  </g>
+</svg>

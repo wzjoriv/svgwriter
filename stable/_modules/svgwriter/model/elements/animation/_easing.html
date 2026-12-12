@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements.animation._easing - svgwriter 2.29.0</title>
+        <title>svgwriter.model.elements.animation._easing - svgwriter 2.31.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -169,7 +169,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.29.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.31.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -193,10 +193,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.29.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.31.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.29.0</span>
+  <span class="sidebar-versions-label">2.31.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -210,8 +210,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../start/tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../start/key-ideas.html">Key ideas</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../../start/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
@@ -254,6 +252,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/extensions.html">Write an extension</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../explanation/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../explanation/architecture.html">Architecture</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -403,6 +406,9 @@
 <span class="sd">          free to overshoot (``f(0)`` should be 0 and ``f(1)`` 1);</span>
 <span class="sd">        - another ``Ease``.</span>
 
+<span class="sd">        An animation's ``ease=`` also takes a list with one name or bézier per</span>
+<span class="sd">        interval between its ``values``: ``ease=["ease-out", "linear", "ease-in"]``.</span>
+
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
@@ -423,6 +429,9 @@
 <span class="sd">    &gt;&gt;&gt; slide = svg.Animate(attribute_name="x", from_=0, to=100, dur=1, ease="ease-out")</span>
 <span class="sd">    &gt;&gt;&gt; slide.get("keySplines"), slide.get("calcMode")</span>
 <span class="sd">    ('0 0 0.58 1', 'spline')</span>
+<span class="sd">    &gt;&gt;&gt; hop = svg.Animate(attribute_name="y", values=[0, 40, 0], dur=1, ease=["ease-out", "ease-in"])</span>
+<span class="sd">    &gt;&gt;&gt; hop.get("keySplines")</span>
+<span class="sd">    '0 0 0.58 1;0.42 0 1 1'</span>
 <span class="sd">    &gt;&gt;&gt; svg.Ease(("steps", 4))(0.6)</span>
 <span class="sd">    0.5</span>
 <span class="sd">    &gt;&gt;&gt; svg.Ease(lambda t: t * t)(0.5)</span>
@@ -619,10 +628,13 @@
 <span class="sd">    for motion along a path). Raises ValueError when ``calcMode`` is paced or</span>
 <span class="sd">    spline already, or when a sampled curve has no start value to work from.</span>
 <span class="sd">    """</span>
-    <span class="n">curve</span> <span class="o">=</span> <span class="n">Ease</span><span class="p">(</span><span class="n">ease</span><span class="p">)</span>
     <span class="n">mode</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"calcMode"</span><span class="p">),</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"calcMode"</span><span class="p">)))</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"paced"</span><span class="p">,</span> <span class="s2">"spline"</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ease= replaces calcMode; drop calc_mode=</span><span class="si">{</span><span class="n">mode</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ease</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="n">_apply_per_interval</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">ease</span><span class="p">,</span> <span class="n">values_attribute</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="n">curve</span> <span class="o">=</span> <span class="n">Ease</span><span class="p">(</span><span class="n">ease</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">curve</span><span class="o">.</span><span class="n">linear</span><span class="p">:</span>
         <span class="k">return</span>
     <span class="n">values</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">values_attribute</span><span class="p">))</span>
@@ -648,6 +660,31 @@
         <span class="n">timing</span><span class="p">[</span><span class="s2">"key_splines"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">timing</span><span class="p">[</span><span class="s2">"key_splines"</span><span class="p">])</span>
     <span class="n">timing</span><span class="p">[</span><span class="s2">"key_times"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">timing</span><span class="p">[</span><span class="s2">"key_times"</span><span class="p">])</span>
     <span class="n">element</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="o">**</span><span class="n">timing</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_interval_spline</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+    <span class="n">curve</span> <span class="o">=</span> <span class="n">Ease</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">curve</span><span class="o">.</span><span class="n">linear</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">curve</span><span class="o">.</span><span class="n">_spline_fits</span> <span class="ow">or</span> <span class="n">curve</span><span class="o">.</span><span class="n">_spline</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ease=[...] takes a name or a bézier inside the unit square per interval; got </span><span class="si">{</span><span class="n">item</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span> <span class="o">=</span> <span class="n">curve</span><span class="o">.</span><span class="n">_spline</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_apply_per_interval</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">eases</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">values_attribute</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"discrete"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ease=[...] needs moving values; drop calc_mode='discrete'"</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">values_attribute</span><span class="p">))</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">values</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">eases</span><span class="p">)</span> <span class="o">!=</span> <span class="n">count</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ease=[...] needs one curve per interval: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> here, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">eases</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">splines</span> <span class="o">=</span> <span class="p">[</span><span class="n">_interval_spline</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">eases</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">spline</span> <span class="o">==</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">spline</span> <span class="ow">in</span> <span class="n">splines</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"keyTimes"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"keyTimes"</span><span class="p">,</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_number</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="p">)</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)))</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">calc_mode</span><span class="o">=</span><span class="s2">"spline"</span><span class="p">,</span> <span class="n">key_splines</span><span class="o">=</span><span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">splines</span><span class="p">))</span>
 </pre></div>
         </article>
       </div>
@@ -680,7 +717,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=39e936af"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=d8a0f254"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>

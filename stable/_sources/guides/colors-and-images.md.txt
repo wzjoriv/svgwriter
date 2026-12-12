@@ -2,8 +2,10 @@
 
 ## Colors
 
-Colors are {class}`~svgwriter.Color` values with red, green, blue and alpha as floats in `0..1`
-(as in matplotlib). Anything that takes a color also takes a name, CSS text or a 3/4-tuple or array:
+Colors are {class}`~svgwriter.Color` values. The usual ones are sRGB, with red, green, blue and alpha as
+floats in `0..1` (as in matplotlib); others keep the channels of their own space: CSS spaces such as
+OKLCH, CMYK ink and ICC profile colours (see [Ink and profile colours](#ink-and-profile-colours)).
+Anything that takes a color also takes a name, CSS text or a 3/4-tuple or array:
 
 ```python
 import svgwriter as svg
@@ -61,9 +63,9 @@ mixing, tints, shades, differences and `to_css` start from them:
 ```python
 green = svg.Color.parse("color(display-p3 0 1 0)")
 green.hex, green.space, green.in_gamut            # ('#00ff00', 'display-p3', False)
-green.coords("oklch")                             # exact OKLCH channels, unclipped
+green.to("oklch").channels                        # exact OKLCH channels, unclipped
 green.mix("white", 0.5, space="display-p3").to_css("display-p3")   # 'color(display-p3 0.5 1 0.5)'
-svg.Color.from_space("oklch", (0.7, 0.3, 145))    # build one directly
+svg.Color([0.7, 0.3, 145], space="oklch")         # build one directly
 ```
 
 Spaces are `srgb`, `srgb-linear`, `display-p3`, `a98-rgb`, `rec2020`, `xyz-d65`, `xyz-d50`, `lab`,
@@ -138,6 +140,40 @@ changes lightness and chroma, as in CSS.
 
 `delta` is the Euclidean distance in OKLab (about 0.02 is just noticeable); `delta_e2000` is the
 CIEDE2000 formula on CIE Lab, the standard in print and colour science (about 1 is just noticeable).
+
+### Ink and profile colours
+
+A colour for print is ink, not light: `space="cmyk"` holds cyan, magenta, yellow and black, `1` being
+full ink, and `profile=` holds the values of a press's ICC profile, with the channel names the profile
+gives (a spot ink such as `"PANTONE 185 C"` included). These colours keep their ink values: they are
+converted only when you ask with `to()`, and every output that can carry ink writes them as they are.
+
+```python
+from lcms2 import Profile
+
+ink = svg.Color([0, 0.6, 0.9, 0], space="cmyk")
+black = svg.Color([0, 0, 0, 1], space="cmyk")
+print(ink.space, ink["k"], ink.hex)                    # cmyk 0.0 and the sRGB preview
+press = Profile("Coated CMYK")                          # or open("press.icc", "rb").read()
+proofed = svg.Color([0.1, 0.5, 0.9, 0], profile=press)
+print(proofed.space.channels, proofed.to("cmyk").space)
+print((black * 0.5).channels, black.lighten(0.2).channels)   # tints stay on the black plate
+print(str(ink), ink.svg_value())
+```
+
+- Arithmetic (`*`, `+`) works on the ink values themselves and needs both sides in one space; a colour
+  in another space raises with a hint to convert it first.
+- `lighten`, `darken`, `mix` and the other perceptual operations work in OKLab and bring the result
+  back into the colour's space. A colour that is black ink only stays black ink only.
+- Equality compares the space and the values (to 9 decimals), so ink equal on screen but on different
+  plates is not equal.
+- `hex`, `rgb` and the other sRGB properties are the preview: plain `"cmyk"` is shown through the
+  built-in "Coated CMYK" press of LittleCMS, and a profile colour through its own profile.
+- `str(color)` and `to_css()` write the colour's own space, such as `device-cmyk(0 0.6 0.9 0)`.
+- In SVG the paint holds the sRGB fallback, so every browser draws it, and the ink goes beside it:
+  `fill="#e57e22" svgwriter:fill-ink="device-cmyk(0 0.6 0.9 0)"`, or `icc-color(name, ...)` with the
+  profile embedded once as a `<color-profile>`. Opening the file gives the same colours back. A colour in a
+  `style` keeps the fallback alone. `save(..., plain=True)` writes the fallback alone.
 
 ### Many colours at once
 
@@ -229,11 +265,13 @@ before `icc-color` is drawn:
 ```python
 doc = svg.Document(100, 100)
 doc.add(svg.ColorProfile("print", "press.icc", rendering_intent="relative-colorimetric"))
-ink = svg.Color.parse("#2b6cb0").with_icc("icc-color(print, 0.9, 0.4, 0, 0.1)")
+ink = svg.Color.parse("#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)")
 doc.rect(10, 10, 80, 80, fill=ink)
 ```
 
-`icc-color` works in `fill`, `stroke`, `stop-color`, `flood-color` and `lighting-color`. The profile's
+`icc-color` works in `fill`, `stroke`, `stop-color`, `flood-color` and `lighting-color`. Browsers paint a
+paint value that has `icc-color` text in it black, so a saved document writes the fallback in the paint
+and the `icc-color` in `svgwriter:<paint>-ink`. The profile's
 `xlink:href` may be a path (relative to the document), a `file:` URL or a `data:` URI. Images use the
 `color-profile` property: `auto` (the default) applies the profile embedded in a PNG (`iCCP`) or JPEG
 (`APP2`), `sRGB` reads the stored values as sRGB, and a profile name or `url(#id)` assigns one:
@@ -247,8 +285,9 @@ with a profile (`icc=`), see [Print and colour](print-and-colour.md#colour-profi
 
 ## Images are numpy arrays
 
-`svg.Image(array)` embeds pixels. They are stored as float32 sRGB channels, `(H, W, 3)` (or
-`(H, W, 1)` for grayscale), read with `img.to_array()`, and `alpha`, which is the scalar `1.0` when the
+`svg.Image(array)` embeds pixels. They are stored as float32 channels in their own colour space, sRGB
+`(H, W, 3)` (or `(H, W, 1)` for grayscale) unless another space is given, read with `img.to_array()`, and
+`alpha`, which is the scalar `1.0` when the
 image is opaque, a float when it is uniform, and otherwise a float32 array that broadcasts against the
 pixels, kept in the shape given (a row, column or full grid) with a trailing axis. `img.color` is the
 pixels as a `(H, W)` `svg.Color` with their alpha, for colour maths.
@@ -288,8 +327,9 @@ element was.
 
 ### Colour spaces and channels
 
-Arrays can come in any CSS colour space or as CMYK: `svg.Image(array, space="oklch")` converts them to
-sRGB, and `img.to_array("oklch")` reads them back. Channels use their CSS units (Lab lightness `0..100`,
+Arrays can come in any CSS colour space or as CMYK: `svg.Image(array, space="oklch")` keeps them in that
+space, `img.to_array()` reads them back as stored, and `img.to_array("srgb")` or any other space converts.
+Drawing, encoding and filters use the sRGB view. Channels use their CSS units (Lab lightness `0..100`,
 OKLab/OKLCH lightness `0..1`, hues in degrees, HSL and HWB `0..1`), and an extra last channel is alpha.
 Colours outside the sRGB gamut (a vivid Display P3 red, a boosted chroma) are kept as values below 0 or
 above 1 and only clipped when the image is encoded, so a round trip through another space loses nothing:
@@ -310,7 +350,9 @@ print(vivid.channels, grey.channels, img.to_array("cmyk", alpha=True).shape)
 built-in "Coated CMYK" profile of LittleCMS, close to ISO 12647-2 PC1), so pure black pixels come back as
 `0, 0, 0, 1` and the first conversion takes a few seconds while that profile is built. For the real
 press pass the printer's ICC profile instead, which goes through LittleCMS:
-`svg.Image(ink, profile=open("press.icc", "rb").read())` and `img.to_array(profile=...)`. Add alpha by
+`svg.Image(ink, profile=open("press.icc", "rb").read())` and `img.to_array(profile=...)`. CMYK pixels stay
+ink: `img.color["k"] *= 0.9` changes the black plate alone, `img.encode("tiff")` writes the ink with its
+profile, and a CMYK TIFF opens with its plates and profile. Add alpha by
 assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.
 
@@ -329,8 +371,7 @@ hue = img.to_array("oklch", channel="hue")
 
 With a press profile the names come from the profile: a DeviceN (nCLR) profile that lists its inks
 gives `channel="PANTONE 185 C"`, matched without regard to case. A profile without ink names has
-`ch1`, `ch2` and so on. Colour arrays (`svg.Color`) always hold three channels, so a multi-ink colour
-lives in the pixel arrays, not in a colour object.
+`ch1`, `ch2` and so on. Colour arrays hold the same channels, so `img.color["k"]` is the black plate.
 
 `img.color` (the same as `img.pixels.color`) reads the pixels as a `(H, W)` colour array with their
 alpha, and assigning one in any space writes it back; `np.asarray(img.color)` gives the numbers:

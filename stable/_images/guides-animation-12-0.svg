@@ -1,7 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
-  <rect x="10" y="18" width="180" height="4" fill="#ddd"/>
-  <rect x="10" y="10" width="20" height="20" fill="teal">
-    <animateTransform attributeName="transform" from="0 0" to="160 0" additive="sum" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1" begin="0s" dur="1s" fill="freeze" type="translate"/>
-    <animate attributeName="opacity" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.9 0.3 1" begin="0s" dur="0.5s" fill="freeze" values="0;1"/>
-  </rect>
+<svg xmlns="http://www.w3.org/2000/svg" width="354.2476" height="217.9253" viewBox="-1.7476 1.9821 354.2476 217.9253" version="1.1">
+  <style id="s691bd3_svgwriter-theme" type="text/css">.s691bd3_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s691bd3_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s691bd3_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s691bd3_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
+  <g>
+    <g transform="translate(12 203)">
+      <text x="56.3333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s691bd3_role-chart-tick">1</text>
+      <text x="169" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s691bd3_role-chart-tick">2</text>
+      <text x="281.6667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s691bd3_role-chart-tick">3</text>
+    </g>
+    <g transform="translate(12 7.7)">
+      <line x1="0" y1="195.3" x2="338" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s691bd3_role-chart-grid"/>
+      <line x1="0" y1="146.475" x2="338" y2="146.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s691bd3_role-chart-grid">
+        <animate attributeName="y1" values="146.475;146.475;130.2;146.475;146.475" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>
+        <animate attributeName="y2" values="146.475;146.475;130.2;146.475;146.475" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>
+      </line>
+      <line x1="0" y1="97.65" x2="338" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s691bd3_role-chart-grid">
+        <animate attributeName="y1" values="97.65;97.65;65.1;97.65;97.65" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>
+        <animate attributeName="y2" values="97.65;97.65;65.1;97.65;97.65" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>
+      </line>
+      <line x1="0" y1="48.825" x2="338" y2="48.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s691bd3_role-chart-grid">
+        <animate attributeName="y1" values="48.825;48.825;0;48.825;48.825" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>
+        <animate attributeName="y2" values="48.825;48.825;0;48.825;48.825" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>
+      </line>
+      <line x1="0" y1="0" x2="338" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s691bd3_role-chart-grid">
+        <set attributeName="visibility" begin="0.3s" fill="freeze" to="hidden"/>
+        <set attributeName="visibility" begin="0.333333s" fill="freeze" to="visible"/>
+      </line>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s691bd3_role-chart-tick">0</text>
+      <text x="-6" y="150.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s691bd3_role-chart-tick"><animate attributeName="y" values="150.325;150.325;134.05;150.325;150.325" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>1</text>
+      <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s691bd3_role-chart-tick"><animate attributeName="y" values="101.5;101.5;68.95;101.5;101.5" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>2</text>
+      <text x="-6" y="52.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s691bd3_role-chart-tick"><animate attributeName="y" values="52.675;52.675;3.85;52.675;52.675" keyTimes="0;0.444444;0.5;0.555556;1" begin="0s" dur="0.6s" fill="freeze"/>3</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s691bd3_role-chart-tick"><set attributeName="visibility" begin="0.3s" fill="freeze" to="hidden"/><set attributeName="visibility" begin="0.333333s" fill="freeze" to="visible"/>4</text>
+    </g>
+    <g>
+      <rect x="26.0833" y="154.175" width="84.5" height="48.825" rx="2" fill="#0f766e" stroke="none" class="s691bd3_role-chart-series-1">
+        <animate attributeName="height" values="48.825;49.4086;51.213;54.3062;58.7282;64.4715;71.4578;79.5157;88.3697;130.2;106.93;115.784;123.842;130.828;136.572;140.994;144.087;145.891;146.475" keyTimes="0;0.0555556;0.111111;0.166667;0.222222;0.277778;0.333333;0.388889;0.444444;0.5;0.555556;0.611111;0.666667;0.722222;0.777778;0.833333;0.888889;0.944444;1" begin="0s" dur="0.6s" fill="freeze"/>
+        <animate attributeName="y" values="154.175;153.591;151.787;148.694;144.272;138.529;131.542;123.484;114.63;72.8;96.0697;87.2157;79.1578;72.1715;66.4282;62.0062;58.913;57.1086;56.525" keyTimes="0;0.0555556;0.111111;0.166667;0.222222;0.277778;0.333333;0.388889;0.444444;0.5;0.555556;0.611111;0.666667;0.722222;0.777778;0.833333;0.888889;0.944444;1" begin="0s" dur="0.6s" fill="freeze"/>
+      </rect>
+      <rect x="138.75" y="7.7" width="84.5" height="195.3" rx="2" fill="#0f766e" stroke="none" class="s691bd3_role-chart-series-1">
+        <animate attributeName="height" values="195.3;194.716;192.912;189.819;185.397;179.654;172.667;164.609;155.755;195.3;137.195;128.341;120.283;113.296;107.553;103.131;100.038;98.2336;97.65" keyTimes="0;0.0555556;0.111111;0.166667;0.222222;0.277778;0.333333;0.388889;0.444444;0.5;0.555556;0.611111;0.666667;0.722222;0.777778;0.833333;0.888889;0.944444;1" begin="0s" dur="0.6s" fill="freeze"/>
+        <animate attributeName="y" values="7.7;8.2836;10.088;13.1812;17.6032;23.3465;30.3328;38.3907;47.2447;7.7;65.8053;74.6593;82.7172;89.7035;95.4468;99.8688;102.962;104.766;105.35" keyTimes="0;0.0555556;0.111111;0.166667;0.222222;0.277778;0.333333;0.388889;0.444444;0.5;0.555556;0.611111;0.666667;0.722222;0.777778;0.833333;0.888889;0.944444;1" begin="0s" dur="0.6s" fill="freeze"/>
+      </rect>
+      <rect x="251.4167" y="105.35" width="84.5" height="97.65" rx="2" fill="#0f766e" stroke="none" class="s691bd3_role-chart-series-1">
+        <animate attributeName="height" values="97.65;98.2336;100.038;103.131;107.553;113.296;120.283;128.341;137.195;195.3;155.755;164.609;172.667;179.654;185.397;189.819;192.912;194.716;195.3" keyTimes="0;0.0555556;0.111111;0.166667;0.222222;0.277778;0.333333;0.388889;0.444444;0.5;0.555556;0.611111;0.666667;0.722222;0.777778;0.833333;0.888889;0.944444;1" begin="0s" dur="0.6s" fill="freeze"/>
+        <animate attributeName="y" values="105.35;104.766;102.962;99.8688;95.4468;89.7035;82.7172;74.6593;65.8053;7.7;47.2447;38.3907;30.3328;23.3465;17.6032;13.1812;10.088;8.2836;7.7" keyTimes="0;0.0555556;0.111111;0.166667;0.222222;0.277778;0.333333;0.388889;0.444444;0.5;0.555556;0.611111;0.666667;0.722222;0.777778;0.833333;0.888889;0.944444;1" begin="0s" dur="0.6s" fill="freeze"/>
+      </rect>
+      <line x1="12" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="s691bd3_role-chart-axis"/>
+    </g>
+  </g>
 </svg>

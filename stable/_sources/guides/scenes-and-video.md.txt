@@ -6,7 +6,7 @@ itself (presets, easing, tweening) is in the [Animation guide](animation.md).
 
 ## Python updates and SMIL together
 
-A scene or `render_animation` can drive the same drawing from Python (`update`) and from SMIL. For each
+A scene can drive the same drawing from Python (`update`) and from SMIL. For each
 frame at time `t`:
 
 1. `update(t)` runs first and changes the document;
@@ -39,24 +39,28 @@ frame = Drift().at(1.0)                   # cx 60 from Python, r 20 from SMIL, f
 
 ## Video through ffmpeg
 
-`render_animation` draws frames and pipes them to ffmpeg (mp4, gif, webm, mov, apng; a `.png` path
-writes numbered frames). The `update` callback changes the document for each frame:
+`to_video()` draws every frame and pipes it to ffmpeg, returning the video as `svg.Footage`;
+`footage.save(path)` copies it out. A document plays its SMIL; a scene runs its Python too:
 
 ```python
-import math
-
 doc = svg.Document(100, 100)
-ball = doc.circle(50, 50, 6, fill="tomato")
+doc.circle(50, 50, 20, fill="tomato").animate.fade_in(dur=1)
 
-def update(document, seconds):
-    ball.place(50 + 30 * math.cos(math.pi * seconds), 50 + 30 * math.sin(math.pi * seconds))
-
-# doc.render_animation("orbit.mp4", fps=30, duration=2, renderer="skia", update=update)
+# doc.to_video(fps=30).save("fade.mp4")
+# doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v
+# Pulse().to_video(format="gif")         # a scene (below); also "webm", "mov", "m4v", "apng"
 ```
 
+Videos are kept in a cache by content: rendering the same drawing with the same settings again returns
+the cached file at once, and any change to the drawing at any frame renders anew. The cache holds the 64
+most recently used videos, up to 1 GB, and `svg.video.clear_cache()` empties it (`SVGWRITER_VIDEO_CACHE`
+moves it); `to_video(cache=False)` skips it.
+
 The built-in `"skia"` renderer returns raw RGBA frames. Any callable `renderer(document, seconds)` that
-returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name. Missing ffmpeg
-raises `FFmpegNotFoundError` before any rendering.
+returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name; a custom
+renderer is known to the cache only by its name, so pass `cache=False` while changing one. Missing
+ffmpeg raises `FFmpegNotFoundError` before any rendering, except for GIF, which has a built-in encoder.
+A stalled ffmpeg is stopped, with every process it started, after two minutes without progress.
 
 ## Scenes
 
@@ -81,6 +85,7 @@ pulse = Pulse()
 still = pulse.render_png(1.0)        # PNG bytes of the frame at 1 s
 pulse.at(1.0)                    # the same frame as a Document
 frames = list(pulse.frames())    # 48 frames, not encoded
+# pulse.to_video()               # the video as svg.Footage, cached
 # pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames
 ```
 
@@ -194,15 +199,54 @@ last moment.
 
 ## Video in
 
-`svgwriter.motion.video.Video(path)` reads a video lazily through ffmpeg: `video[i]` is frame `i` as an
-`<image>`, `video.at(seconds)` the frame shown at that time, and iterating streams every frame as a
-numpy array. Mix footage with vector animation in `update`:
+`svg.Footage(path)` reads a video lazily through ffmpeg: `footage[i]` is frame `i` as an `svg.Image`,
+`footage.at(seconds)` the frame shown at that time, and iterating streams every frame. Slices and
+`footage.span(start, end)` (in seconds) are views of the same frames, so cutting costs nothing until a
+frame is used; `footage.save(path)` writes a view as a new file. `svg.Footage.from_array(frames, fps=)`
+makes footage from a `(count, height, width[, channels])` array or a list of images.
+
+## Video in a drawing
+
+`doc.video(source, x, y, width, height)` places an `svg.Video`: footage (or a video file) that plays with
+the document. `doc.add(footage)` does the same at the origin.
 
 ```python
-from svgwriter.motion.video import Video
+doc = svg.Document(320, 180)
+clip = doc.video("footage.mp4", 0, 0, 320, 180, start=5, controls=True, loop=True)
+doc.text("Live", 16, 32, fill="white")
+doc.save("page.svg")      # plays in a browser
+doc.save("overlay.mp4", duration=3)
+```
 
-# clip = Video("footage.mp4")
-# backdrop = doc.add(clip[0])
-# def update(document, seconds):
-#     backdrop.color = clip.at(seconds).color
+`start` is the second of footage shown when the document begins; at document time `t` the frame at
+`start + t` shows, holding the last frame at the end unless `loop=True`. `time` picks the still frame (the
+poster, `start` by default). `controls`, `autoplay` (on by default), `loop` and `muted` (on by default;
+browsers only autoplay muted video) are the playback switches, and `src=` sets the address browsers play,
+such as a URL for a published page.
+
+What each output does with a video:
+
+| Output | The video |
+|--------|-----------|
+| SVG, HTML | a live HTML `<video>` in a `<foreignObject>` over the poster `<image>`, so browsers play it and other viewers show the poster; `to_string(plain=True)` writes the poster alone |
+| PNG, PDF, EPS and other stills | the poster; `doc.at(t)` shows the frame at that moment |
+| `to_video()`, `.mp4`, `.gif`, ... | the footage frame by frame in time with the document, through any filter on the video |
+| PowerPoint | the file embedded as a movie, with the poster |
+| Opening a saved SVG | an `svg.Video` again; a relative path is found next to the SVG file |
+
+A filter on the video applies to every frame in every output, browsers included. Footage made with
+`Footage.from_array` has no file to play, so it is written as its poster. With `autoplay=False` the
+poster stays until `video.time` changes, so a scene's `update` can drive the footage by hand:
+
+```python
+class Overlay(svg.Scene):
+    width, height, duration = 320, 180, 3.0
+
+    def build(self, doc):
+        self.backdrop = doc.video("footage.mp4", autoplay=False)
+
+    def update(self, seconds):
+        self.backdrop.time = 5 + seconds / 2   # half speed
+
+# Overlay().to_video().save("overlay.mp4")
 ```

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="401" height="106.6" viewBox="0 0 401 106.6" version="1.1">
+  <style type="text/css">.sc1b11d_filtered-1{filter:url(#sc1b11d_filter1)}</style>
+  <style id="sc1b11d_svgwriter-theme" type="text/css">.sc1b11d_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.sc1b11d_role-surface { fill:#f4f6f8;stroke:none }
+.sc1b11d_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <filter id="sc1b11d_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sc1b11d_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
+      <feOffset id="sc1b11d_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
+      <feColorMatrix id="sc1b11d_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="sc1b11d_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sc1b11d_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sc1b11d_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="sc1b11d_feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
+      <feOffset id="sc1b11d_feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
+      <feFlood id="sc1b11d_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="sc1b11d_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="sc1b11d_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g>
+    <g font-size="13" transform="translate(16.5 30.5)">
+      <path d="M0 8 A8 8 0 0 1 8 0 L127 0 A8 8 0 0 1 135 8 L135 23.6 A8 8 0 0 1 127 31.6 L20.74 31.6 L16 45.6 L11.26 31.6 L8 31.6 A8 8 0 0 1 0 23.6 Z" class="sc1b11d_role-surface" style="stroke:#334155" fill="#f4f6f8" stroke="#334155"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Where does this go?&quot;}" svgwriter:hash="c46ce85bc4dde66f">
+        <text><tspan x="0" y="12.3068">Where does this go?</tspan></text>
+      </g>
+    </g>
+    <g transform="translate(188.5 16.5)">
+      <path rx="8" d="M0 8 A8 8 0 0 1 8 0 L172 0 A8 8 0 0 1 180 8 L180 25.76 L196 36.8 L180 47.84 L180 65.6 A8 8 0 0 1 172 73.6 L8 73.6 A8 8 0 0 1 0 65.6 Z" class="sc1b11d_role-card sc1b11d_filtered-1" style="fill:#dbeafe;stroke:#1d4ed8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1px"/>
+      <g transform="translate(8 8)">
+        <text><tspan x="0" y="15.1469">Into the layout: the</tspan><tspan x="0" y="34.3469">bubble follows its text,</tspan><tspan x="0" y="53.5469">however long it gets.</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>
