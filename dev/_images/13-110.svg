@@ -1,22 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="960" height="540" viewBox="0 0 960 540" version="1.1">
-  <g transform="translate(57.6 38.4)" svgwriter:component="pptx_text" svgwriter:bases="text_block" svgwriter:params="{&quot;paragraphs&quot;:[{&quot;align&quot;:&quot;l&quot;,&quot;line_spacing&quot;:1.0,&quot;line_points&quot;:null,&quot;space_before&quot;:0.0,&quot;space_after&quot;:0.0,&quot;level&quot;:0,&quot;margin&quot;:0.0,&quot;indent&quot;:0.0,&quot;bullet&quot;:null,&quot;numbering&quot;:null,&quot;start_at&quot;:1,&quot;size&quot;:48.0,&quot;runs&quot;:[{&quot;text&quot;:&quot;Quarterly review&quot;,&quot;size&quot;:48.0,&quot;family&quot;:null,&quot;bold&quot;:true,&quot;italic&quot;:false,&quot;fill&quot;:{&quot;$color&quot;:[0.11764705882352941,0.1607843137254902,0.23137254901960785,1.0],&quot;name&quot;:null}}]}],&quot;settings&quot;:{&quot;insets&quot;:{&quot;$tuple&quot;:[9.6,4.8,9.6,4.8]},&quot;wrap&quot;:false,&quot;anchor&quot;:&quot;t&quot;,&quot;autofit&quot;:&quot;shape&quot;,&quot;font_scale&quot;:null,&quot;line_reduction&quot;:null},&quot;width&quot;:null,&quot;height&quot;:null}" svgwriter:hash="9da8d036139c7ae1">
-    <text xml:space="preserve"><tspan x="9.6" y="48" font-size="48" font-weight="bold" fill="#1e293b">Quarterly review</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="592" height="238.8125" viewBox="0 0 592 238.8125" version="1.1">
+  <defs>
+    <clipPath id="scb7a83_clipPath1">
+      <rect x="0" y="0" width="0" height="60">
+        <animate attributeName="width" begin="0.3s" dur="1s" fill="freeze" values="0;96"/>
+      </rect>
+    </clipPath>
+    <mask id="scb7a83_mask1" x="-0.96" y="-0.96" width="97.92" height="61.92" maskUnits="userSpaceOnUse">
+      <rect x="-0.96" y="-86.88" width="97.92" height="85.92" fill="url(#scb7a83_linearGradient1) #ffffff">
+        <animate attributeName="y" begin="0.3s" dur="1s" fill="freeze" values="-86.88;-0.96"/>
+      </rect>
+    </mask>
+    <linearGradient id="scb7a83_linearGradient1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="0.7207" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="scb7a83_mask2" x="-0.96" y="-0.96" width="97.92" height="61.92" maskUnits="userSpaceOnUse">
+      <circle cx="48" cy="30" r="0" fill="url(#scb7a83_radialGradient1) #ffffff">
+        <animate attributeName="r" begin="0.3s" dur="1s" fill="freeze" values="0;74.8331"/>
+      </circle>
+    </mask>
+    <radialGradient id="scb7a83_radialGradient1">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="0.7692" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="scb7a83_clipPath2">
+      <rect x="0" y="0" width="96" height="60">
+        <animate attributeName="width" begin="1.4s" dur="1s" fill="freeze" values="96;0"/>
+        <animate attributeName="x" begin="1.4s" dur="1s" fill="freeze" values="0;96"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;#14213d&quot;,&quot;measure&quot;:&quot;geometry&quot;,&quot;columns&quot;:5,&quot;gap&quot;:{&quot;$tuple&quot;:[16,24]}}" svgwriter:hash="e835c1ed76f22161">
+    <rect x="0" y="0" width="592" height="238.8125" fill="#14213d"/>
+    <g transform="translate(24 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="14c5840af0e5318f">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" clip-path="url(#scb7a83_clipPath1)"/>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(25.9893 80.8633)">wipe left</text>
+    </g>
+    <g transform="translate(136 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8e5039e3bfea3ee8">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" mask="url(#scb7a83_mask1)"/>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(12.6475 80.8633)">wipe top, soft</text>
+    </g>
+    <g transform="translate(248 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0f51377ffc7949c0">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" mask="url(#scb7a83_mask2)"/>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(17.3174 80.8633)">wipe center</text>
+    </g>
+    <g transform="translate(360 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8d5292b76888fe61">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" clip-path="url(#scb7a83_clipPath2)"/>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(10.6465 80.8633)">wipe right, out</text>
+    </g>
+    <g transform="translate(472 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f66471e9933a92d8">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" opacity="0">
+        <animateTransform attributeName="transform" from="-40 0" to="0 0" additive="sum" begin="0.3s" dur="0.8s" fill="freeze" type="translate"/>
+        <animate attributeName="opacity" begin="0.3s" dur="0.8s" fill="freeze" values="0;1"/>
+      </rect>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(27.6533 80.8633)">slide_in</text>
+    </g>
+    <g transform="translate(24 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="28d70ac451d486cd">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6">
+        <animateTransform attributeName="transform" values="0 -0;0 -12;0 -0;0 -5.4;0 -0;0 -1.8;0 -0" keyTimes="0;0.25;0.5;0.65;0.8;0.9;1" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="translate"/>
+      </rect>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(28.3154 80.8633)">bounce</text>
+    </g>
+    <g transform="translate(136 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bb48fdb749f6ffa0">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6">
+        <animateTransform attributeName="transform" values="48 30;48 30" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="translate"/>
+        <animateTransform attributeName="transform" values="1;1.12;1" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="scale"/>
+        <animateTransform attributeName="transform" values="-48 -30;-48 -30" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="translate"/>
+      </rect>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(33.6562 80.8633)">pulse</text>
+    </g>
+    <g transform="translate(248 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="686250ffd3f83368">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6">
+        <animateTransform attributeName="transform" values="0 0;5 0;-5 0;5 0;-5 0;5 0;-5 0;0 0" additive="sum" begin="0.6s" dur="0.6s" repeatCount="indefinite" type="translate"/>
+      </rect>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(31.9893 80.8633)">shake</text>
+    </g>
+    <g transform="translate(360 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e30088ebe0781b2e">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6">
+        <animate attributeName="fill" values="#2ec4b6;#fca311;#ff6b6b;#2ec4b6;#2ec4b6" begin="0s" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(17.9883 80.8633)">color_cycle</text>
+    </g>
+    <g transform="translate(472 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="12ecd901c6462675">
+      <rect x="0" y="0" width="96" height="60" rx="10" fill="none" stroke="#fca311" stroke-width="4" stroke-dasharray="294.8 294.8" stroke-dashoffset="294.8">
+        <animate attributeName="stroke-dashoffset" begin="0.3s" dur="1.2s" fill="freeze" values="294.8;0"/>
+      </rect>
+      <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(34.9951 80.8633)">draw</text>
+    </g>
   </g>
-  <path d="M115.2004 364.8 H211.1996 A19.2004 19.2004 0 0 1 230.4 384.0004 V460.7996 A19.2004 19.2004 0 0 1 211.1996 480 H115.2004 A19.2004 19.2004 0 0 1 96 460.7996 V384.0004 A19.2004 19.2004 0 0 1 115.2004 364.8 Z" fill="#60a5fa"/>
-  <g transform="translate(96 364.8)" svgwriter:component="pptx_text" svgwriter:bases="text_block" svgwriter:params="{&quot;paragraphs&quot;:[{&quot;align&quot;:&quot;ctr&quot;,&quot;line_spacing&quot;:1.0,&quot;line_points&quot;:null,&quot;space_before&quot;:0.0,&quot;space_after&quot;:0.0,&quot;level&quot;:0,&quot;margin&quot;:0.0,&quot;indent&quot;:0.0,&quot;bullet&quot;:null,&quot;numbering&quot;:null,&quot;start_at&quot;:1,&quot;size&quot;:26.666666666666668,&quot;runs&quot;:[{&quot;text&quot;:&quot;Q1&quot;,&quot;size&quot;:26.666666666666668,&quot;family&quot;:null,&quot;bold&quot;:true,&quot;italic&quot;:false,&quot;fill&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:null}}]}],&quot;settings&quot;:{&quot;insets&quot;:{&quot;$tuple&quot;:[9.6,4.8,9.6,4.8]},&quot;wrap&quot;:true,&quot;anchor&quot;:&quot;ctr&quot;,&quot;autofit&quot;:&quot;none&quot;,&quot;font_scale&quot;:null,&quot;line_reduction&quot;:null},&quot;width&quot;:134.4,&quot;height&quot;:115.2}" svgwriter:hash="27c8712110b229fa">
-    <text xml:space="preserve"><tspan x="49.4135" y="65.6" font-size="26.6667" font-weight="bold" fill="#ffffff">Q1</tspan></text>
-  </g>
-  <path d="M310.4004 297.6 H399.9996 A22.4004 22.4004 0 0 1 422.4 320.0004 V457.5996 A22.4004 22.4004 0 0 1 399.9996 480 H310.4004 A22.4004 22.4004 0 0 1 288 457.5996 V320.0004 A22.4004 22.4004 0 0 1 310.4004 297.6 Z" fill="#34d399"/>
-  <g transform="translate(288 297.6)" svgwriter:component="pptx_text" svgwriter:bases="text_block" svgwriter:params="{&quot;paragraphs&quot;:[{&quot;align&quot;:&quot;ctr&quot;,&quot;line_spacing&quot;:1.0,&quot;line_points&quot;:null,&quot;space_before&quot;:0.0,&quot;space_after&quot;:0.0,&quot;level&quot;:0,&quot;margin&quot;:0.0,&quot;indent&quot;:0.0,&quot;bullet&quot;:null,&quot;numbering&quot;:null,&quot;start_at&quot;:1,&quot;size&quot;:26.666666666666668,&quot;runs&quot;:[{&quot;text&quot;:&quot;Q2&quot;,&quot;size&quot;:26.666666666666668,&quot;family&quot;:null,&quot;bold&quot;:true,&quot;italic&quot;:false,&quot;fill&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:null}}]}],&quot;settings&quot;:{&quot;insets&quot;:{&quot;$tuple&quot;:[9.6,4.8,9.6,4.8]},&quot;wrap&quot;:true,&quot;anchor&quot;:&quot;ctr&quot;,&quot;autofit&quot;:&quot;none&quot;,&quot;font_scale&quot;:null,&quot;line_reduction&quot;:null},&quot;width&quot;:134.4,&quot;height&quot;:182.4}" svgwriter:hash="4f8698b5bec8b89d">
-    <text xml:space="preserve"><tspan x="49.4135" y="99.2" font-size="26.6667" font-weight="bold" fill="#ffffff">Q2</tspan></text>
-  </g>
-  <path d="M502.4004 230.4 H591.9996 A22.4004 22.4004 0 0 1 614.4 252.8004 V457.5996 A22.4004 22.4004 0 0 1 591.9996 480 H502.4004 A22.4004 22.4004 0 0 1 480 457.5996 V252.8004 A22.4004 22.4004 0 0 1 502.4004 230.4 Z" fill="#fbbf24"/>
-  <g transform="translate(480 230.4)" svgwriter:component="pptx_text" svgwriter:bases="text_block" svgwriter:params="{&quot;paragraphs&quot;:[{&quot;align&quot;:&quot;ctr&quot;,&quot;line_spacing&quot;:1.0,&quot;line_points&quot;:null,&quot;space_before&quot;:0.0,&quot;space_after&quot;:0.0,&quot;level&quot;:0,&quot;margin&quot;:0.0,&quot;indent&quot;:0.0,&quot;bullet&quot;:null,&quot;numbering&quot;:null,&quot;start_at&quot;:1,&quot;size&quot;:26.666666666666668,&quot;runs&quot;:[{&quot;text&quot;:&quot;Q3&quot;,&quot;size&quot;:26.666666666666668,&quot;family&quot;:null,&quot;bold&quot;:true,&quot;italic&quot;:false,&quot;fill&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:null}}]}],&quot;settings&quot;:{&quot;insets&quot;:{&quot;$tuple&quot;:[9.6,4.8,9.6,4.8]},&quot;wrap&quot;:true,&quot;anchor&quot;:&quot;ctr&quot;,&quot;autofit&quot;:&quot;none&quot;,&quot;font_scale&quot;:null,&quot;line_reduction&quot;:null},&quot;width&quot;:134.4,&quot;height&quot;:249.6}" svgwriter:hash="685dbb957f2ca197">
-    <text xml:space="preserve"><tspan x="49.4135" y="132.8" font-size="26.6667" font-weight="bold" fill="#ffffff">Q3</tspan></text>
-  </g>
-  <path d="M694.4004 182.4 H783.9996 A22.4004 22.4004 0 0 1 806.4 204.8004 V457.5996 A22.4004 22.4004 0 0 1 783.9996 480 H694.4004 A22.4004 22.4004 0 0 1 672 457.5996 V204.8004 A22.4004 22.4004 0 0 1 694.4004 182.4 Z" fill="#f472b6"/>
-  <g transform="translate(672 182.4)" svgwriter:component="pptx_text" svgwriter:bases="text_block" svgwriter:params="{&quot;paragraphs&quot;:[{&quot;align&quot;:&quot;ctr&quot;,&quot;line_spacing&quot;:1.0,&quot;line_points&quot;:null,&quot;space_before&quot;:0.0,&quot;space_after&quot;:0.0,&quot;level&quot;:0,&quot;margin&quot;:0.0,&quot;indent&quot;:0.0,&quot;bullet&quot;:null,&quot;numbering&quot;:null,&quot;start_at&quot;:1,&quot;size&quot;:26.666666666666668,&quot;runs&quot;:[{&quot;text&quot;:&quot;Q4&quot;,&quot;size&quot;:26.666666666666668,&quot;family&quot;:null,&quot;bold&quot;:true,&quot;italic&quot;:false,&quot;fill&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:null}}]}],&quot;settings&quot;:{&quot;insets&quot;:{&quot;$tuple&quot;:[9.6,4.8,9.6,4.8]},&quot;wrap&quot;:true,&quot;anchor&quot;:&quot;ctr&quot;,&quot;autofit&quot;:&quot;none&quot;,&quot;font_scale&quot;:null,&quot;line_reduction&quot;:null},&quot;width&quot;:134.4,&quot;height&quot;:297.6}" svgwriter:hash="41b2e290c7e74e39">
-    <text xml:space="preserve"><tspan x="49.4135" y="156.8" font-size="26.6667" font-weight="bold" fill="#ffffff">Q4</tspan></text>
-  </g>
-  <path d="M729.6 74.4 L849.6 74.4 L849.6 57.6 L883.2 91.2 L849.6 124.8 L849.6 108 L729.6 108 Z" stroke-width="1.3333" fill="#0ea5e9" stroke="#4f81bd"/>
 </svg>

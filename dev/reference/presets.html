@@ -1841,7 +1841,8 @@ become bridges.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>SVG has no averaging primitive, so each cell takes the color of one sample near its corner, tiled
+<p>SVG has no averaging primitive, so each cell takes the color of one small sample (2 units square, so
+it still covers a whole pixel when the element sits between pixels) near its corner, tiled
 across the element and grown into a square: thin details between samples can disappear, and cells
 on the right and bottom edges may be cut off. The grid starts at the element’s top left corner.</p>
 <p class="rubric">Examples</p>

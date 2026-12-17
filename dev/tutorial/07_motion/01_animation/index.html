@@ -426,7 +426,8 @@
 <span id="71-animation"></span><h1>7.1 Animation<a class="headerlink" href="#animation" title="Link to this heading">¶</a></h1>
 <p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/01_animation/animation.ipynb"><code class="docutils literal notranslate"><span class="pre">animation.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/01_animation/animation.py"><code class="docutils literal notranslate"><span class="pre">animation.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/01_animation">the lesson folder</a></p>
 <p>You will build: an animated title card where a ring draws itself, a star morphs into a circle and the
-caption types itself out, saved as an animated SVG and a GIF.</p>
+caption types itself out, saved as an animated SVG and a GIF, and a sheet of ten more presets: wipes from
+every side, slides, bounces, pulses and colour cycles.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">animation.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">animation.ipynb</span></code>; the SVG plays in the notebook.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
@@ -473,14 +474,61 @@ caption types itself out, saved as an animated SVG and a GIF.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-115.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-115.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/09-116.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-116.svg" style="width: 300px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">doc.at(seconds)</span></code> is a still picture of any moment: here, after three seconds.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-114.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-114.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/11-115.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-115.svg" style="width: 300px;" />
 </a>
+<section id="entrances-and-loops">
+<h2>Entrances and loops<a class="headerlink" href="#entrances-and-loops" title="Link to this heading">¶</a></h2>
+<p>Every preset takes a duration and a <code class="docutils literal notranslate"><span class="pre">begin</span></code>. <code class="docutils literal notranslate"><span class="pre">wipe</span></code> reveals a shape behind a moving edge, from any side:
+<code class="docutils literal notranslate"><span class="pre">soft=</span></code> feathers the edge, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code> grows a circle from the middle and <code class="docutils literal notranslate"><span class="pre">out=True</span></code> runs it backwards so the
+shape leaves. <code class="docutils literal notranslate"><span class="pre">slide_in</span></code> moves a shape in from one side; <code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code> and <code class="docutils literal notranslate"><span class="pre">color_cycle</span></code> keep
+playing. Each sample sits above its name in a <code class="docutils literal notranslate"><span class="pre">Grid</span></code> (module 6).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A card for the preset *name*, animated with it."""</span>
+    <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">TEAL</span><span class="p">)</span>
+    <span class="n">move</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">animate</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"wipe left"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">wipe</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"wipe top, soft"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">wipe</span><span class="p">(</span><span class="s2">"top"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">soft</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"wipe center"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">wipe</span><span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">soft</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"wipe right, out"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">wipe</span><span class="p">(</span><span class="s2">"right"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"slide_in"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">slide_in</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"bounce"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">bounce</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"pulse"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">pulse</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">1.12</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"shake"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">shake</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"color_cycle"</span><span class="p">:</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">color_cycle</span><span class="p">([</span><span class="n">TEAL</span><span class="p">,</span> <span class="n">GOLD</span><span class="p">,</span> <span class="n">CORAL</span><span class="p">,</span> <span class="n">TEAL</span><span class="p">],</span> <span class="mf">3.0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">card</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">GOLD</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+        <span class="n">move</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">card</span>
+
+
+<span class="n">PRESETS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"wipe left"</span><span class="p">,</span> <span class="s2">"wipe top, soft"</span><span class="p">,</span> <span class="s2">"wipe center"</span><span class="p">,</span> <span class="s2">"wipe right, out"</span><span class="p">,</span> <span class="s2">"slide_in"</span><span class="p">,</span>
+           <span class="s2">"bounce"</span><span class="p">,</span> <span class="s2">"pulse"</span><span class="p">,</span> <span class="s2">"shake"</span><span class="p">,</span> <span class="s2">"color_cycle"</span><span class="p">,</span> <span class="s2">"draw"</span><span class="p">)</span>
+<span class="n">LABEL</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"font_size"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"#e5e5e5"</span><span class="p">,</span> <span class="s2">"font_family"</span><span class="p">:</span> <span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">}</span>
+<span class="n">presets</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">presets</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">sample</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">LABEL</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
+                      <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PRESETS</span><span class="p">),</span>
+                    <span class="n">columns</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">NAVY</span><span class="p">)</span>
+<span class="n">presets</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/13-110.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-110.svg" style="width: 480px;" />
+</a>
+</section>
 <section id="building-blocks">
 <h2>Building blocks<a class="headerlink" href="#building-blocks" title="Link to this heading">¶</a></h2>
 <p>For full control, add animation elements to a shape yourself: a blade spins, a dot follows a circle,
@@ -498,13 +546,15 @@ pulses and hides after a while.</p>
 <span class="n">blocks</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-18.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-18.svg" style="width: 200px;" />
+<a class="reference internal image-reference" href="../../../_images/15-14.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-14.svg" style="width: 200px;" />
 </a>
 <p>Save the animated SVG and a small GIF (<code class="docutils literal notranslate"><span class="pre">fps</span></code> and <code class="docutils literal notranslate"><span class="pre">duration</span></code> keep it light).
 Next: <a class="reference internal" href="../02_per_frame/index.html"><span class="std std-doc">7.2 Per-frame animations</span></a> gives shapes motion written in Python.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_animation.svg"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_animation.gif"</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">3.6</span><span class="p">)</span>
 <span class="n">blocks</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_blocks.svg"</span><span class="p">)</span>
+<span class="n">presets</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_presets.svg"</span><span class="p">)</span>
+<span class="n">presets</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_presets.gif"</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -566,6 +616,7 @@ Next: <a class="reference internal" href="../02_per_frame/index.html"><span clas
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">7.1 Animation</a><ul>
+<li><a class="reference internal" href="#entrances-and-loops">Entrances and loops</a></li>
 <li><a class="reference internal" href="#building-blocks">Building blocks</a></li>
 </ul>
 </li>

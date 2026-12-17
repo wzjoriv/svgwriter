@@ -425,8 +425,8 @@
           <section id="transforms">
 <span id="12-transforms"></span><h1>1.2 Transforms<a class="headerlink" href="#transforms" title="Link to this heading">¶</a></h1>
 <p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/01_basics/02_transforms/transforms.ipynb"><code class="docutils literal notranslate"><span class="pre">transforms.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/01_basics/02_transforms/transforms.py"><code class="docutils literal notranslate"><span class="pre">transforms.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/02_transforms">the lesson folder</a></p>
-<p>You will build: a potted flower whose petals are one petal turned round the centre, whose two leaves are one
-leaf and its mirror image, and whose pot is drawn once and moved into place.</p>
+<p>You will build: a potted flower whose petals are one petal and its linked clones turned round the centre,
+whose two leaves are one leaf and its mirror image, and whose pot is drawn once and moved into place.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">transforms.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">transforms.ipynb</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
@@ -462,24 +462,31 @@ gives the other side of the stem.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/07-11.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-11.svg" style="width: 320px;" />
 </a>
-<p>Draw one petal straight above the flower’s centre. <code class="docutils literal notranslate"><span class="pre">svg.ellipse</span></code> makes a shape without drawing it, so it can
-be copied as often as needed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">petal</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">FLOWER</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">FLOWER</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="s2">"#f472b6"</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">))</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">petal</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span>
+<p>Draw one petal straight above the flower’s centre.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">petal</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">FLOWER</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">FLOWER</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="s2">"#f472b6"</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">))</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/09-11.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-11.svg" style="width: 320px;" />
 </a>
-<p>Eleven more copies, each turned a further 30 degrees about the centre, make a ring of twelve. A yellow disc
+<p>Eleven more, each turned a further 30 degrees about the centre, make a ring of twelve. These are linked
+clones, <code class="docutils literal notranslate"><span class="pre">clone(linked=True)</span></code>: each one shows the first petal rather than holding a copy of it. A yellow disc
 covers the middle.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">PETALS</span><span class="p">):</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">petal</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">360</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">PETALS</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="n">FLOWER</span><span class="p">)</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">petal</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="n">linked</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">360</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">PETALS</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="n">FLOWER</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">FLOWER</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fde047"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/11-11.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-11.svg" style="width: 320px;" />
+</a>
+<p>Because the clones are linked, changing the first petal changes all twelve. The leaf’s mirror image, a plain
+<code class="docutils literal notranslate"><span class="pre">clone()</span></code>, is a separate shape, so the leaf would change alone.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">petal</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="s2">"#93c5fd"</span><span class="p">,</span> <span class="s2">"#4338ca"</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/13-1.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-1.svg" style="width: 320px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">place(x,</span> <span class="pre">y)</span></code> moves a shape so its centre lands on a point. The pot is drawn around (0, 0), where it is easy
 to think about, then placed at the foot of the stem.</p>
@@ -488,16 +495,16 @@ to think about, then placed at the foot of the stem.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-1.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-1.svg" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/15-1.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-1.svg" style="width: 320px;" />
 </a>
-<p>A label 8 units under the pot. Setting a shape’s <code class="docutils literal notranslate"><span class="pre">top</span></code> like this is the subject of the next lesson.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">label</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"bloom"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">WIDTH</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#166534"</span><span class="p">,</span>
-                 <span class="n">font_family</span><span class="o">=</span><span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">)</span>
-<span class="n">label</span><span class="o">.</span><span class="n">top</span> <span class="o">=</span> <span class="n">pot</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="mi">8</span>
+<p>A label 8 units under the pot: <code class="docutils literal notranslate"><span class="pre">below</span></code> says where it goes, so no coordinates are needed. Placing shapes
+next to each other like this is the subject of the next lesson.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">label</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"bloom"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#166534"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">)</span>
+<span class="n">label</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">pot</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-1.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-1.svg" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/17-1.svg"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-1.svg" style="width: 320px;" />
 </a>
 <p>Save an SVG and a PNG at twice the size. Next: <a class="reference internal" href="../03_alignment/index.html"><span class="std std-doc">1.3 Alignment and points</span></a> lines shapes
 up with each other.</p>

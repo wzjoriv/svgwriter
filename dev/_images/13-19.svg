@@ -1,13 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="359" height="291.25" viewBox="0 0 359 291.25" version="1.1">
   <defs>
-    <linearGradient id="sace925-linearGradient1" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(320 180)">
-      <stop offset="0" stop-color="#e0f2fe"/>
-      <stop offset="1" stop-color="#bae6fd"/>
+    <linearGradient id="s8c82ce_linearGradient1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0284c7"/>
     </linearGradient>
   </defs>
-  <path d="M0 168 L0 12 C0 10.4087 0.3045 8.878 0.9134 7.4078 C1.5224 5.9376 2.3895 4.6399 3.5147 3.5147 C4.6399 2.3895 5.9376 1.5224 7.4078 0.9134 C8.878 0.3045 10.4087 0 12 0 L308 0 C309.5913 0 311.122 0.3045 312.5922 0.9134 C314.0623 1.5224 315.3601 2.3895 316.4853 3.5147 C317.6105 4.6399 318.4776 5.9376 319.0865 7.4078 C319.6955 8.878 320 10.4087 320 12 L320 168 C320 169.5913 319.6955 171.122 319.0865 172.5922 C318.4776 174.0624 317.6105 175.3601 316.4853 176.4853 C315.3601 177.6105 314.0623 178.4776 312.5922 179.0865 C311.122 179.6955 309.5913 180 308 180 L12 180 C10.4087 180 8.878 179.6955 7.4078 179.0865 C5.9376 178.4776 4.6399 177.6105 3.5147 176.4853 C2.3895 175.36 1.5224 174.0624 0.9134 172.5922 C0.3045 171.122 0 169.5913 0 168 Z" fill="url(#sace925-linearGradient1) #cdecfe"/>
-  <path d="M126 95 C126 98.0204 125.7054 101.0118 125.1161 103.9742 C124.5269 106.9365 123.6543 109.8129 122.4985 112.6034 C121.3426 115.3939 119.9256 118.0449 118.2476 120.5562 C116.5696 123.0676 114.6627 125.3912 112.5269 127.5269 C110.3912 129.6627 108.0676 131.5695 105.5562 133.2476 C103.0448 134.9256 100.3939 136.3426 97.6034 137.4984 C94.8129 138.6543 91.9365 139.5269 88.9742 140.1161 C86.0118 140.7054 83.0204 141 80 141 C76.9796 141 73.9882 140.7054 71.0258 140.1161 C68.0635 139.5269 65.187 138.6543 62.3966 137.4984 C59.6061 136.3426 56.9551 134.9256 54.4438 133.2476 C51.9324 131.5695 49.6088 129.6627 47.4731 127.5269 C45.3373 125.3912 43.4304 123.0676 41.7524 120.5562 C40.0744 118.0449 38.6574 115.3939 37.5015 112.6034 C36.3457 109.8129 35.4731 106.9365 34.8839 103.9742 C34.2946 101.0118 34 98.0204 34 95 C34 91.9796 34.2946 88.9882 34.8839 86.0258 C35.4731 83.0635 36.3457 80.187 37.5015 77.3966 C38.6574 74.6061 40.0743 71.9551 41.7524 69.4438 C43.4304 66.9324 45.3373 64.6088 47.4731 62.4731 C49.6088 60.3373 51.9324 58.4304 54.4438 56.7524 C56.9551 55.0743 59.6061 53.6574 62.3966 52.5015 C65.187 51.3457 68.0635 50.4731 71.0258 49.8839 C73.9882 49.2946 76.9796 49 80 49 C83.0204 49 86.0118 49.2946 88.9742 49.8839 C91.9365 50.4731 94.8129 51.3457 97.6034 52.5015 C100.3939 53.6574 103.0448 55.0743 105.5562 56.7524 C108.0676 58.4304 110.3912 60.3373 112.5269 62.4731 C114.6626 64.6088 116.5695 66.9324 118.2476 69.4438 C119.9256 71.9551 121.3426 74.6061 122.4985 77.3965 C123.6543 80.187 124.5269 83.0635 125.1161 86.0258 C125.7054 88.9882 126 91.9796 126 95 Z" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
-  <path d="M150 140 L210 50 L270 140 L150 140 Z" fill="#10b981" stroke="#065f46" stroke-width="3"/>
-  <path d="M20 160 L90 150 L160 165 L300 150" fill="none" stroke="#1e3a8a" stroke-width="2"/>
-  <text x="0" y="0" xml:space="preserve" fill="#0f172a" font-family="Arial" font-size="24" font-weight="bold" transform="translate(102.6484 32)">export me</text>
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:20,&quot;fill&quot;:&quot;#f1f5f9&quot;,&quot;radius&quot;:20,&quot;gap&quot;:16,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="56b3dc20bac029a5">
+    <rect x="0" y="0" width="359" height="291.25" rx="20" fill="#f1f5f9"/>
+    <g transform="translate(20 20)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="23e1da268b2057aa">
+      <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" transform="translate(0 18.1055)">Station Lakeside</text>
+      <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+      <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(242.2598 15.332)">updated 09:41</text>
+    </g>
+    <g transform="translate(20 58.3438)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;columns&quot;:2,&quot;gap&quot;:20}" svgwriter:hash="446e0dcbe5989252">
+      <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:14,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#e2e8f0&quot;,&quot;radius&quot;:12,&quot;gap&quot;:8}" svgwriter:hash="a94bbd5d5f9807ce">
+        <rect x="0" y="0" width="148.5" height="95.4531" rx="12" fill="white" stroke="#e2e8f0"/>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Temperature</text>
+        <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">21 &#176;C</text>
+        <g transform="translate(14 72.4531)" svgwriter:component="tutorial.meter" svgwriter:params="{&quot;value&quot;:0.55,&quot;width&quot;:120}" svgwriter:hash="171b3abc9249f446">
+          <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="0" y="0" width="66" height="8" rx="4" fill="url(#s8c82ce_linearGradient1) #1da0e0"/>
+        </g>
+      </g>
+      <g transform="translate(170 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:14,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#e2e8f0&quot;,&quot;radius&quot;:12,&quot;gap&quot;:8}" svgwriter:hash="496522bb62cd773c">
+        <rect x="0" y="0" width="148.5" height="95.4531" rx="12" fill="white" stroke="#e2e8f0"/>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Humidity</text>
+        <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">64 %</text>
+        <g transform="translate(14 72.4531)" svgwriter:component="tutorial.meter" svgwriter:params="{&quot;value&quot;:0.64,&quot;width&quot;:120}" svgwriter:hash="23f5b2135d469736">
+          <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="0" y="0" width="76.8" height="8" rx="4" fill="url(#s8c82ce_linearGradient1) #1da0e0"/>
+        </g>
+      </g>
+      <g transform="translate(0.5 116.9531)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4],&quot;state&quot;:{&quot;pin&quot;:[&quot;top_right&quot;,&quot;top_right&quot;,{&quot;$tuple&quot;:[-10,10]}]}}],&quot;padding&quot;:14,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#e2e8f0&quot;,&quot;radius&quot;:12,&quot;gap&quot;:8}" svgwriter:hash="8ca14fe5607d384c">
+        <rect x="0" y="0" width="148.5" height="95.4531" rx="12" fill="white" stroke="#e2e8f0"/>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Wind</text>
+        <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">12 km/h</text>
+        <g transform="translate(14.5 72.9531)" svgwriter:component="tutorial.meter" svgwriter:params="{&quot;value&quot;:0.9,&quot;width&quot;:120,&quot;parts&quot;:{&quot;bar&quot;:{&quot;stroke&quot;:&quot;#dc2626&quot;}}}" svgwriter:hash="52141e9132deee6f">
+          <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="0" y="0" width="108" height="8" rx="4" fill="url(#s8c82ce_linearGradient1) #1da0e0" stroke="#dc2626"/>
+        </g>
+        <g font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(90.2139 10.5)" svgwriter:component="callout" svgwriter:bases="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[4,8]},&quot;fill&quot;:&quot;#fee2e2&quot;,&quot;stroke&quot;:&quot;#dc2626&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[10,8]}}" svgwriter:hash="2460ca2704a6b544">
+          <path d="M0 8 A8 8 0 0 1 8 0 L39.7861 0 A8 8 0 0 1 47.7861 8 L47.7861 13.2 A8 8 0 0 1 39.7861 21.2 L14.36 21.2 L10 29.2 L8 21.2 L8 21.2 A8 8 0 0 1 0 13.2 Z" fill="#fee2e2" stroke="#dc2626"/>
+          <g transform="translate(8 4)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Gusts!&quot;}" svgwriter:hash="20e27483af1f5765">
+            <text><tspan x="0" y="10.4135">Gusts!</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(170 116.9531)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:14,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#e2e8f0&quot;,&quot;radius&quot;:12,&quot;gap&quot;:8}" svgwriter:hash="1913d450d6e99c20">
+        <rect x="0" y="0" width="148.5" height="95.4531" rx="12" fill="white" stroke="#e2e8f0"/>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(14 24.8633)">Sunshine</text>
+        <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" transform="translate(14 58.9434)">7 h</text>
+        <g transform="translate(14 72.4531)" svgwriter:component="tutorial.meter" svgwriter:params="{&quot;value&quot;:0.7,&quot;width&quot;:120}" svgwriter:hash="9173fcb0ad4004a9">
+          <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="0" y="0" width="84" height="8" rx="4" fill="url(#s8c82ce_linearGradient1) #1da0e0"/>
+        </g>
+      </g>
+    </g>
+  </g>
 </svg>

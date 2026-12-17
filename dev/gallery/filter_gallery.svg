@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1332" height="752" viewBox="0 0 1332 752" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1376" height="783.0312" viewBox="0 0 1376 783.0312" version="1.1">
   <style id="svgwriter-theme" type="text/css">.role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
 .role-filter-ink { flood-color:#1f2933 }</style>
   <defs>
@@ -203,12 +203,12 @@
       </feMerge>
     </filter>
     <filter id="filter25" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feFlood id="feFlood8" width="1" height="1" flood-color="black" result="feFlood8-out"/>
+      <feFlood id="feFlood8" width="2" height="2" flood-color="black" result="feFlood8-out"/>
       <feComposite id="feComposite11" width="8" height="8" in="feFlood8-out" in2="feFlood8-out" operator="over" result="feComposite11-out"/>
       <feTile id="feTile1" in="feComposite11-out" result="feTile1-out"/>
       <feComposite id="feComposite12" in="SourceGraphic" in2="feTile1-out" operator="in" result="feComposite12-out"/>
       <feOffset id="feOffset13" in="feComposite12-out" dx="4" dy="4" result="feOffset13-out"/>
-      <feMorphology in="feOffset13-out" operator="dilate" radius="3.5"/>
+      <feMorphology in="feOffset13-out" operator="dilate" radius="3"/>
     </filter>
     <filter id="filter26" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
       <feOffset id="feOffset14" in="SourceGraphic" dx="0" dy="0" result="feOffset14-out"/>
@@ -328,381 +328,477 @@
       <feDisplacementMap in="SourceGraphic" in2="feTurbulence7-out" scale="24" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
-  <rect x="0" y="0" width="1332" height="752" fill="white"/>
-  <g>
-    <rect x="12" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="96" cy="58" r="16" fill="#fde68a"/>
-    <path d="M12 98 Q42 72 72 94 T132 88 V132 H12 Z" fill="#166534"/>
-    <rect x="24" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="26" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]},{&quot;$child&quot;:[24]},{&quot;$child&quot;:[25]},{&quot;$child&quot;:[26]},{&quot;$child&quot;:[27]},{&quot;$child&quot;:[28]},{&quot;$child&quot;:[29]},{&quot;$child&quot;:[30]},{&quot;$child&quot;:[31]},{&quot;$child&quot;:[32]},{&quot;$child&quot;:[33]},{&quot;$child&quot;:[34]},{&quot;$child&quot;:[35]},{&quot;$child&quot;:[36]},{&quot;$child&quot;:[37]},{&quot;$child&quot;:[38]},{&quot;$child&quot;:[39]},{&quot;$child&quot;:[40]},{&quot;$child&quot;:[41]},{&quot;$child&quot;:[42]},{&quot;$child&quot;:[43]},{&quot;$child&quot;:[44]},{&quot;$child&quot;:[45]},{&quot;$child&quot;:[46]},{&quot;$child&quot;:[47]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;white&quot;,&quot;measure&quot;:&quot;geometry&quot;,&quot;columns&quot;:10,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="12f408bba1b34759">
+    <rect x="0" y="0" width="1376" height="783.0312" fill="white"/>
+    <g transform="translate(16 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="944d04f9fd6e5726">
+      <g>
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(46 134.8633)">none</text>
+    </g>
+    <g transform="translate(152 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="359b62a090ff8fd9">
+      <g filter="url(#filter1)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">bevel</text>
+    </g>
+    <g transform="translate(288 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8bd311391ebbdf22">
+      <g filter="url(#filter2)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(49.5 134.8633)">blur</text>
+    </g>
+    <g transform="translate(424 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ae0a66c748bd2357">
+      <g filter="url(#filter3)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(31.5 134.8633)">brightness</text>
+    </g>
+    <g transform="translate(560 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="03af027afb13a523">
+      <g filter="url(#filter4)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(2 134.8633)">chromatic_aberration</text>
+    </g>
+    <g transform="translate(696 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e781d458b76e382f">
+      <g filter="url(#filter5)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38.5 134.8633)">contrast</text>
+    </g>
+    <g transform="translate(832 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="370098947e24b46f">
+      <g filter="url(#filter6)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(48.5 134.8633)">cool</text>
+    </g>
+    <g transform="translate(968 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a5d128c06fb14fb3">
+      <g filter="url(#filter7)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">dilate</text>
+    </g>
+    <g transform="translate(1104 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="67f8626560d9253c">
+      <g filter="url(#filter8)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(37 134.8633)">displace</text>
+    </g>
+    <g transform="translate(1240 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="91f94e7bf4fcaf70">
+      <g filter="url(#filter9)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(22.5 134.8633)">drop_shadow</text>
+    </g>
+    <g transform="translate(16 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f9183044097981c0">
+      <g filter="url(#filter10)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(37.5 134.8633)">duotone</text>
+    </g>
+    <g transform="translate(152 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3e90fe73ac68de61">
+      <g filter="url(#filter11)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(35 134.8633)">elevation</text>
+    </g>
+    <g transform="translate(288 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e5503c1df407d770">
+      <g filter="url(#filter12)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38.5 134.8633)">emboss</text>
+    </g>
+    <g transform="translate(424 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="59ea6ed7a026b93a">
+      <g filter="url(#filter13)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(44 134.8633)">erode</text>
+    </g>
+    <g transform="translate(560 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="68633db8b2372c7c">
+      <g filter="url(#filter14)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(44.5 134.8633)">faded</text>
+    </g>
+    <g transform="translate(696 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8f76c97b1fad495f">
+      <g filter="url(#filter15)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(41.5 134.8633)">frosted</text>
+    </g>
+    <g transform="translate(832 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="83a160a306313332">
+      <g filter="url(#filter16)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45.5 134.8633)">glitch</text>
+    </g>
+    <g transform="translate(968 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e0ea6b45aaee6918">
+      <g filter="url(#filter17)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(47 134.8633)">glow</text>
+    </g>
+    <g transform="translate(1104 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d64392a60860f099">
+      <g filter="url(#filter18)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(49.5 134.8633)">goo</text>
+    </g>
+    <g transform="translate(1240 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d31cd905930ba3d9">
+      <g filter="url(#filter19)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(46 134.8633)">grain</text>
+    </g>
+    <g transform="translate(16 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ac511b6a4f885aa9">
+      <g filter="url(#filter20)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(33.5 134.8633)">grayscale</text>
+    </g>
+    <g transform="translate(152 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6a917390e568d179">
+      <g filter="url(#filter21)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(30.5 134.8633)">hue_rotate</text>
+    </g>
+    <g transform="translate(288 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c4ee67a7fe173603">
+      <g filter="url(#filter22)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(21 134.8633)">inner_shadow</text>
+    </g>
+    <g transform="translate(424 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="39fd44405cb6e57a">
+      <g filter="url(#filter23)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">invert</text>
+    </g>
+    <g transform="translate(560 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3e985681da9184c8">
+      <g filter="url(#filter24)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(23 134.8633)">long_shadow</text>
+    </g>
+    <g transform="translate(696 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2ce046d4b79db3bd">
+      <g filter="url(#filter25)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(40.5 134.8633)">mosaic</text>
+    </g>
+    <g transform="translate(832 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ebd7cbf422752df3">
+      <g filter="url(#filter26)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(46 134.8633)">neon</text>
+    </g>
+    <g transform="translate(968 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fbc9c5de86dd6da2">
+      <g filter="url(#filter27)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(49.5 134.8633)">noir</text>
+    </g>
+    <g transform="translate(1104 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c4d55f90c462f4ab">
+      <g filter="url(#filter28)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">noise</text>
+    </g>
+    <g transform="translate(1240 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="47980be8dbb4f583">
+      <g filter="url(#filter29)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(40.5 134.8633)">opacity</text>
+    </g>
+    <g transform="translate(16 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b4f43382f48bd894">
+      <g filter="url(#filter30)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(41.5 134.8633)">outline</text>
+    </g>
+    <g transform="translate(152 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9044eb66c8609f6e">
+      <g filter="url(#filter31)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(31.5 134.8633)">point_light</text>
+    </g>
+    <g transform="translate(288 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5e764ef0fd9e339b">
+      <g filter="url(#filter32)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(35 134.8633)">posterize</text>
+    </g>
+    <g transform="translate(424 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4111d2e0fb8159c6">
+      <g filter="url(#filter33)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(46.5 134.8633)">relief</text>
+    </g>
+    <g transform="translate(560 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="15ef7944916313ba">
+      <g filter="url(#filter34)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(44.5 134.8633)">ripple</text>
+    </g>
+    <g transform="translate(696 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="321560050f024178">
+      <g filter="url(#filter35)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38 134.8633)">saturate</text>
+    </g>
+    <g transform="translate(832 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a00bed1d3c9f9bda">
+      <g filter="url(#filter36)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">sepia</text>
+    </g>
+    <g transform="translate(968 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ee66db407a61783e">
+      <g filter="url(#filter37)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(37.5 134.8633)">sharpen</text>
+    </g>
+    <g transform="translate(1104 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d7c3379f31b150ce">
+      <g filter="url(#filter38)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(42.5 134.8633)">sketch</text>
+    </g>
+    <g transform="translate(1240 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="dad8c4343593e7eb">
+      <g filter="url(#filter39)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38.5 134.8633)">solarize</text>
+    </g>
+    <g transform="translate(16 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ad922c6686192477">
+      <g filter="url(#filter40)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(33.5 134.8633)">spot_light</text>
+    </g>
+    <g transform="translate(152 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4a6014f8e5963fc2">
+      <g filter="url(#filter41)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(34.5 134.8633)">threshold</text>
+    </g>
+    <g transform="translate(288 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c11b5893e73769c0">
+      <g filter="url(#filter42)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(38.5 134.8633)">vignette</text>
+    </g>
+    <g transform="translate(424 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3a49198539cf99fa">
+      <g filter="url(#filter43)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(40 134.8633)">vintage</text>
+    </g>
+    <g transform="translate(560 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="040612efda148524">
+      <g filter="url(#filter44)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45 134.8633)">warm</text>
+    </g>
+    <g transform="translate(696 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6de8261b8fcbe410">
+      <g filter="url(#filter45)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(31.5 134.8633)">watercolor</text>
+    </g>
+    <g transform="translate(832 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6962fd90596aea1a">
+      <g filter="url(#filter46)">
+        <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
+        <circle cx="84" cy="46" r="16" fill="#fde68a"/>
+        <path d="M0 86 Q30 60 60 82 T120 76 V120 H0 Z" fill="#166534"/>
+        <rect x="12" y="14" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
+        <text x="14" y="112" fill="white" font-size="22" font-weight="bold">Aa</text>
+      </g>
+      <text fill="#475569" font-size="12" transform="translate(45.5 134.8633)">wave</text>
+    </g>
   </g>
-  <text x="72" y="146" fill="#475569" font-size="12" text-anchor="middle">none</text>
-  <g filter="url(#filter1)">
-    <rect x="144" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="228" cy="58" r="16" fill="#fde68a"/>
-    <path d="M144 98 Q174 72 204 94 T264 88 V132 H144 Z" fill="#166534"/>
-    <rect x="156" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="158" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="204" y="146" fill="#475569" font-size="12" text-anchor="middle">bevel</text>
-  <g filter="url(#filter2)">
-    <rect x="276" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="360" cy="58" r="16" fill="#fde68a"/>
-    <path d="M276 98 Q306 72 336 94 T396 88 V132 H276 Z" fill="#166534"/>
-    <rect x="288" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="290" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="336" y="146" fill="#475569" font-size="12" text-anchor="middle">blur</text>
-  <g filter="url(#filter3)">
-    <rect x="408" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="492" cy="58" r="16" fill="#fde68a"/>
-    <path d="M408 98 Q438 72 468 94 T528 88 V132 H408 Z" fill="#166534"/>
-    <rect x="420" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="422" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="468" y="146" fill="#475569" font-size="12" text-anchor="middle">brightness</text>
-  <g filter="url(#filter4)">
-    <rect x="540" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="624" cy="58" r="16" fill="#fde68a"/>
-    <path d="M540 98 Q570 72 600 94 T660 88 V132 H540 Z" fill="#166534"/>
-    <rect x="552" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="554" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="600" y="146" fill="#475569" font-size="12" text-anchor="middle">chromatic_aberration</text>
-  <g filter="url(#filter5)">
-    <rect x="672" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="756" cy="58" r="16" fill="#fde68a"/>
-    <path d="M672 98 Q702 72 732 94 T792 88 V132 H672 Z" fill="#166534"/>
-    <rect x="684" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="686" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="732" y="146" fill="#475569" font-size="12" text-anchor="middle">contrast</text>
-  <g filter="url(#filter6)">
-    <rect x="804" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="888" cy="58" r="16" fill="#fde68a"/>
-    <path d="M804 98 Q834 72 864 94 T924 88 V132 H804 Z" fill="#166534"/>
-    <rect x="816" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="818" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="864" y="146" fill="#475569" font-size="12" text-anchor="middle">cool</text>
-  <g filter="url(#filter7)">
-    <rect x="936" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1020" cy="58" r="16" fill="#fde68a"/>
-    <path d="M936 98 Q966 72 996 94 T1056 88 V132 H936 Z" fill="#166534"/>
-    <rect x="948" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="950" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="996" y="146" fill="#475569" font-size="12" text-anchor="middle">dilate</text>
-  <g filter="url(#filter8)">
-    <rect x="1068" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1152" cy="58" r="16" fill="#fde68a"/>
-    <path d="M1068 98 Q1098 72 1128 94 T1188 88 V132 H1068 Z" fill="#166534"/>
-    <rect x="1080" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="1082" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="1128" y="146" fill="#475569" font-size="12" text-anchor="middle">displace</text>
-  <g filter="url(#filter9)">
-    <rect x="1200" y="12" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1284" cy="58" r="16" fill="#fde68a"/>
-    <path d="M1200 98 Q1230 72 1260 94 T1320 88 V132 H1200 Z" fill="#166534"/>
-    <rect x="1212" y="26" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="1214" y="124" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="1260" y="146" fill="#475569" font-size="12" text-anchor="middle">drop_shadow</text>
-  <g filter="url(#filter10)">
-    <rect x="12" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="96" cy="206" r="16" fill="#fde68a"/>
-    <path d="M12 246 Q42 220 72 242 T132 236 V280 H12 Z" fill="#166534"/>
-    <rect x="24" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="26" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="72" y="294" fill="#475569" font-size="12" text-anchor="middle">duotone</text>
-  <g filter="url(#filter11)">
-    <rect x="144" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="228" cy="206" r="16" fill="#fde68a"/>
-    <path d="M144 246 Q174 220 204 242 T264 236 V280 H144 Z" fill="#166534"/>
-    <rect x="156" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="158" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="204" y="294" fill="#475569" font-size="12" text-anchor="middle">elevation</text>
-  <g filter="url(#filter12)">
-    <rect x="276" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="360" cy="206" r="16" fill="#fde68a"/>
-    <path d="M276 246 Q306 220 336 242 T396 236 V280 H276 Z" fill="#166534"/>
-    <rect x="288" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="290" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="336" y="294" fill="#475569" font-size="12" text-anchor="middle">emboss</text>
-  <g filter="url(#filter13)">
-    <rect x="408" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="492" cy="206" r="16" fill="#fde68a"/>
-    <path d="M408 246 Q438 220 468 242 T528 236 V280 H408 Z" fill="#166534"/>
-    <rect x="420" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="422" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="468" y="294" fill="#475569" font-size="12" text-anchor="middle">erode</text>
-  <g filter="url(#filter14)">
-    <rect x="540" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="624" cy="206" r="16" fill="#fde68a"/>
-    <path d="M540 246 Q570 220 600 242 T660 236 V280 H540 Z" fill="#166534"/>
-    <rect x="552" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="554" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="600" y="294" fill="#475569" font-size="12" text-anchor="middle">faded</text>
-  <g filter="url(#filter15)">
-    <rect x="672" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="756" cy="206" r="16" fill="#fde68a"/>
-    <path d="M672 246 Q702 220 732 242 T792 236 V280 H672 Z" fill="#166534"/>
-    <rect x="684" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="686" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="732" y="294" fill="#475569" font-size="12" text-anchor="middle">frosted</text>
-  <g filter="url(#filter16)">
-    <rect x="804" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="888" cy="206" r="16" fill="#fde68a"/>
-    <path d="M804 246 Q834 220 864 242 T924 236 V280 H804 Z" fill="#166534"/>
-    <rect x="816" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="818" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="864" y="294" fill="#475569" font-size="12" text-anchor="middle">glitch</text>
-  <g filter="url(#filter17)">
-    <rect x="936" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1020" cy="206" r="16" fill="#fde68a"/>
-    <path d="M936 246 Q966 220 996 242 T1056 236 V280 H936 Z" fill="#166534"/>
-    <rect x="948" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="950" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="996" y="294" fill="#475569" font-size="12" text-anchor="middle">glow</text>
-  <g filter="url(#filter18)">
-    <rect x="1068" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1152" cy="206" r="16" fill="#fde68a"/>
-    <path d="M1068 246 Q1098 220 1128 242 T1188 236 V280 H1068 Z" fill="#166534"/>
-    <rect x="1080" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="1082" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="1128" y="294" fill="#475569" font-size="12" text-anchor="middle">goo</text>
-  <g filter="url(#filter19)">
-    <rect x="1200" y="160" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1284" cy="206" r="16" fill="#fde68a"/>
-    <path d="M1200 246 Q1230 220 1260 242 T1320 236 V280 H1200 Z" fill="#166534"/>
-    <rect x="1212" y="174" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="1214" y="272" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="1260" y="294" fill="#475569" font-size="12" text-anchor="middle">grain</text>
-  <g filter="url(#filter20)">
-    <rect x="12" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="96" cy="354" r="16" fill="#fde68a"/>
-    <path d="M12 394 Q42 368 72 390 T132 384 V428 H12 Z" fill="#166534"/>
-    <rect x="24" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="26" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="72" y="442" fill="#475569" font-size="12" text-anchor="middle">grayscale</text>
-  <g filter="url(#filter21)">
-    <rect x="144" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="228" cy="354" r="16" fill="#fde68a"/>
-    <path d="M144 394 Q174 368 204 390 T264 384 V428 H144 Z" fill="#166534"/>
-    <rect x="156" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="158" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="204" y="442" fill="#475569" font-size="12" text-anchor="middle">hue_rotate</text>
-  <g filter="url(#filter22)">
-    <rect x="276" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="360" cy="354" r="16" fill="#fde68a"/>
-    <path d="M276 394 Q306 368 336 390 T396 384 V428 H276 Z" fill="#166534"/>
-    <rect x="288" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="290" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="336" y="442" fill="#475569" font-size="12" text-anchor="middle">inner_shadow</text>
-  <g filter="url(#filter23)">
-    <rect x="408" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="492" cy="354" r="16" fill="#fde68a"/>
-    <path d="M408 394 Q438 368 468 390 T528 384 V428 H408 Z" fill="#166534"/>
-    <rect x="420" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="422" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="468" y="442" fill="#475569" font-size="12" text-anchor="middle">invert</text>
-  <g filter="url(#filter24)">
-    <rect x="540" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="624" cy="354" r="16" fill="#fde68a"/>
-    <path d="M540 394 Q570 368 600 390 T660 384 V428 H540 Z" fill="#166534"/>
-    <rect x="552" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="554" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="600" y="442" fill="#475569" font-size="12" text-anchor="middle">long_shadow</text>
-  <g filter="url(#filter25)">
-    <rect x="672" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="756" cy="354" r="16" fill="#fde68a"/>
-    <path d="M672 394 Q702 368 732 390 T792 384 V428 H672 Z" fill="#166534"/>
-    <rect x="684" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="686" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="732" y="442" fill="#475569" font-size="12" text-anchor="middle">mosaic</text>
-  <g filter="url(#filter26)">
-    <rect x="804" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="888" cy="354" r="16" fill="#fde68a"/>
-    <path d="M804 394 Q834 368 864 390 T924 384 V428 H804 Z" fill="#166534"/>
-    <rect x="816" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="818" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="864" y="442" fill="#475569" font-size="12" text-anchor="middle">neon</text>
-  <g filter="url(#filter27)">
-    <rect x="936" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1020" cy="354" r="16" fill="#fde68a"/>
-    <path d="M936 394 Q966 368 996 390 T1056 384 V428 H936 Z" fill="#166534"/>
-    <rect x="948" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="950" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="996" y="442" fill="#475569" font-size="12" text-anchor="middle">noir</text>
-  <g filter="url(#filter28)">
-    <rect x="1068" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1152" cy="354" r="16" fill="#fde68a"/>
-    <path d="M1068 394 Q1098 368 1128 390 T1188 384 V428 H1068 Z" fill="#166534"/>
-    <rect x="1080" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="1082" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="1128" y="442" fill="#475569" font-size="12" text-anchor="middle">noise</text>
-  <g filter="url(#filter29)">
-    <rect x="1200" y="308" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1284" cy="354" r="16" fill="#fde68a"/>
-    <path d="M1200 394 Q1230 368 1260 390 T1320 384 V428 H1200 Z" fill="#166534"/>
-    <rect x="1212" y="322" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="1214" y="420" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="1260" y="442" fill="#475569" font-size="12" text-anchor="middle">opacity</text>
-  <g filter="url(#filter30)">
-    <rect x="12" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="96" cy="502" r="16" fill="#fde68a"/>
-    <path d="M12 542 Q42 516 72 538 T132 532 V576 H12 Z" fill="#166534"/>
-    <rect x="24" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="26" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="72" y="590" fill="#475569" font-size="12" text-anchor="middle">outline</text>
-  <g filter="url(#filter31)">
-    <rect x="144" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="228" cy="502" r="16" fill="#fde68a"/>
-    <path d="M144 542 Q174 516 204 538 T264 532 V576 H144 Z" fill="#166534"/>
-    <rect x="156" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="158" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="204" y="590" fill="#475569" font-size="12" text-anchor="middle">point_light</text>
-  <g filter="url(#filter32)">
-    <rect x="276" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="360" cy="502" r="16" fill="#fde68a"/>
-    <path d="M276 542 Q306 516 336 538 T396 532 V576 H276 Z" fill="#166534"/>
-    <rect x="288" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="290" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="336" y="590" fill="#475569" font-size="12" text-anchor="middle">posterize</text>
-  <g filter="url(#filter33)">
-    <rect x="408" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="492" cy="502" r="16" fill="#fde68a"/>
-    <path d="M408 542 Q438 516 468 538 T528 532 V576 H408 Z" fill="#166534"/>
-    <rect x="420" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="422" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="468" y="590" fill="#475569" font-size="12" text-anchor="middle">relief</text>
-  <g filter="url(#filter34)">
-    <rect x="540" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="624" cy="502" r="16" fill="#fde68a"/>
-    <path d="M540 542 Q570 516 600 538 T660 532 V576 H540 Z" fill="#166534"/>
-    <rect x="552" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="554" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="600" y="590" fill="#475569" font-size="12" text-anchor="middle">ripple</text>
-  <g filter="url(#filter35)">
-    <rect x="672" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="756" cy="502" r="16" fill="#fde68a"/>
-    <path d="M672 542 Q702 516 732 538 T792 532 V576 H672 Z" fill="#166534"/>
-    <rect x="684" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="686" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="732" y="590" fill="#475569" font-size="12" text-anchor="middle">saturate</text>
-  <g filter="url(#filter36)">
-    <rect x="804" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="888" cy="502" r="16" fill="#fde68a"/>
-    <path d="M804 542 Q834 516 864 538 T924 532 V576 H804 Z" fill="#166534"/>
-    <rect x="816" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="818" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="864" y="590" fill="#475569" font-size="12" text-anchor="middle">sepia</text>
-  <g filter="url(#filter37)">
-    <rect x="936" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1020" cy="502" r="16" fill="#fde68a"/>
-    <path d="M936 542 Q966 516 996 538 T1056 532 V576 H936 Z" fill="#166534"/>
-    <rect x="948" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="950" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="996" y="590" fill="#475569" font-size="12" text-anchor="middle">sharpen</text>
-  <g filter="url(#filter38)">
-    <rect x="1068" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1152" cy="502" r="16" fill="#fde68a"/>
-    <path d="M1068 542 Q1098 516 1128 538 T1188 532 V576 H1068 Z" fill="#166534"/>
-    <rect x="1080" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="1082" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="1128" y="590" fill="#475569" font-size="12" text-anchor="middle">sketch</text>
-  <g filter="url(#filter39)">
-    <rect x="1200" y="456" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="1284" cy="502" r="16" fill="#fde68a"/>
-    <path d="M1200 542 Q1230 516 1260 538 T1320 532 V576 H1200 Z" fill="#166534"/>
-    <rect x="1212" y="470" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="1214" y="568" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="1260" y="590" fill="#475569" font-size="12" text-anchor="middle">solarize</text>
-  <g filter="url(#filter40)">
-    <rect x="12" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="96" cy="650" r="16" fill="#fde68a"/>
-    <path d="M12 690 Q42 664 72 686 T132 680 V724 H12 Z" fill="#166534"/>
-    <rect x="24" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="26" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="72" y="738" fill="#475569" font-size="12" text-anchor="middle">spot_light</text>
-  <g filter="url(#filter41)">
-    <rect x="144" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="228" cy="650" r="16" fill="#fde68a"/>
-    <path d="M144 690 Q174 664 204 686 T264 680 V724 H144 Z" fill="#166534"/>
-    <rect x="156" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="158" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="204" y="738" fill="#475569" font-size="12" text-anchor="middle">threshold</text>
-  <g filter="url(#filter42)">
-    <rect x="276" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="360" cy="650" r="16" fill="#fde68a"/>
-    <path d="M276 690 Q306 664 336 686 T396 680 V724 H276 Z" fill="#166534"/>
-    <rect x="288" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="290" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="336" y="738" fill="#475569" font-size="12" text-anchor="middle">vignette</text>
-  <g filter="url(#filter43)">
-    <rect x="408" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="492" cy="650" r="16" fill="#fde68a"/>
-    <path d="M408 690 Q438 664 468 686 T528 680 V724 H408 Z" fill="#166534"/>
-    <rect x="420" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="422" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="468" y="738" fill="#475569" font-size="12" text-anchor="middle">vintage</text>
-  <g filter="url(#filter44)">
-    <rect x="540" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="624" cy="650" r="16" fill="#fde68a"/>
-    <path d="M540 690 Q570 664 600 686 T660 680 V724 H540 Z" fill="#166534"/>
-    <rect x="552" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="554" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="600" y="738" fill="#475569" font-size="12" text-anchor="middle">warm</text>
-  <g filter="url(#filter45)">
-    <rect x="672" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="756" cy="650" r="16" fill="#fde68a"/>
-    <path d="M672 690 Q702 664 732 686 T792 680 V724 H672 Z" fill="#166534"/>
-    <rect x="684" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="686" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="732" y="738" fill="#475569" font-size="12" text-anchor="middle">watercolor</text>
-  <g filter="url(#filter46)">
-    <rect x="804" y="604" width="120" height="120" fill="url(#linearGradient1)"/>
-    <circle cx="888" cy="650" r="16" fill="#fde68a"/>
-    <path d="M804 690 Q834 664 864 686 T924 680 V724 H804 Z" fill="#166534"/>
-    <rect x="816" y="618" width="34" height="34" rx="6" fill="#2563eb" stroke="white" stroke-width="2"/>
-    <text x="818" y="716" fill="white" font-size="22" font-weight="bold">Aa</text>
-  </g>
-  <text x="864" y="738" fill="#475569" font-size="12" text-anchor="middle">wave</text>
 </svg>

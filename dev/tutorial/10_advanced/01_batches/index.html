@@ -451,7 +451,8 @@ every dot, so dense regions come out darker.</p>
 </pre></div>
 </div>
 <p>Axes and labels are ordinary elements; a batch of lines draws the ticks and a batch of texts their labels.
-The plot is large, so it is shown here as a small picture.</p>
+Twenty thousand points make an SVG of several hundred KiB, too much for a notebook preview, so it is shown
+here as a small picture with <code class="docutils literal notranslate"><span class="pre">rasterize</span></code>; the saved files hold the real points.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ticks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="n">plot</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">370</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">370</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#333"</span><span class="p">)</span>
 <span class="n">plot</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">lines</span><span class="p">(</span><span class="n">ticks</span><span class="p">,</span> <span class="mi">370</span><span class="p">,</span> <span class="n">ticks</span><span class="p">,</span> <span class="mi">376</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#333"</span><span class="p">))</span>
@@ -473,10 +474,10 @@ turns along it and takes a colour from the plasma map.</p>
 <span class="n">field</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#101018"</span><span class="p">)</span>
 <span class="n">particles</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">instances</span><span class="p">(</span><span class="n">arrow</span><span class="p">,</span> <span class="mi">250</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">turn</span><span class="p">),</span> <span class="mi">250</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">turn</span><span class="p">),</span>
                                           <span class="n">angle</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">turn</span><span class="p">)</span> <span class="o">+</span> <span class="mi">90</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">turn</span><span class="p">)))</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.4</span><span class="p">))</span>
+<span class="n">field</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-111.png"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-111.png" style="width: 204px;" />
+<a class="reference internal image-reference" href="../../../_images/07-129.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-129.svg" style="width: 480px;" />
 </a>
 <p>Vectorized transforms move every particle by its own amount: a radial push that grows outwards, a
 random turn and a size that shrinks towards the centre. <code class="docutils literal notranslate"><span class="pre">set</span></code> fades the inner particles.</p>
@@ -486,10 +487,10 @@ random turn and a size that shrinks towards the centre. <code class="docutils li
 <span class="n">particles</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="n">count</span><span class="p">))</span>
 <span class="n">particles</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">radius</span> <span class="o">/</span> <span class="n">radius</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
 <span class="n">field</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_field.png"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.4</span><span class="p">))</span>
+<span class="n">field</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-110.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-110.png" style="width: 204px;" />
+<a class="reference internal image-reference" href="../../../_images/09-126.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-126.svg" style="width: 480px;" />
 </a>
 <p>Reading an item turns the batch into real elements, which then edit and animate like any other. Here
 30 large particles on the outer turn fade in one after another with a staggered preset, and the first
@@ -509,7 +510,7 @@ Next: <a class="reference internal" href="../02_making_fonts/index.html"><span c
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>30 arrows; the first is gold
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-120.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-120.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-123.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-123.svg" style="width: 480px;" />
 </a>
 </section>
 

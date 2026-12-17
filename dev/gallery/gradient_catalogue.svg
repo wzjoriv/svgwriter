@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="144" viewBox="0 0 800 144" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="800" height="145.4062" viewBox="0 0 800 145.4062" version="1.1">
   <defs>
     <linearGradient id="linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5">
       <stop offset="0" stop-color="#0f766e"/>
@@ -109,19 +109,35 @@
       <stop offset="1" stop-color="#fbbf24"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="800" height="144" fill="white"/>
-  <text x="64" y="126" fill="#475569" font-size="12" text-anchor="middle">blend</text>
-  <text x="176" y="126" fill="#475569" font-size="12" text-anchor="middle">iridescent</text>
-  <text x="288" y="126" fill="#475569" font-size="12" text-anchor="middle">mesh</text>
-  <text x="400" y="126" fill="#475569" font-size="12" text-anchor="middle">metallic</text>
-  <text x="512" y="126" fill="#475569" font-size="12" text-anchor="middle">ocean</text>
-  <text x="624" y="126" fill="#475569" font-size="12" text-anchor="middle">sunset</text>
-  <text x="736" y="126" fill="#475569" font-size="12" text-anchor="middle">theme</text>
-  <rect x="16" y="16" width="96" height="96" rx="10" fill="url(#linearGradient1)"/>
-  <rect x="128" y="16" width="96" height="96" rx="10" fill="url(#linearGradient2)"/>
-  <rect x="240" y="16" width="96" height="96" rx="10" fill="url(#pattern1)"/>
-  <rect x="352" y="16" width="96" height="96" rx="10" fill="url(#linearGradient3)"/>
-  <rect x="464" y="16" width="96" height="96" rx="10" fill="url(#linearGradient4)"/>
-  <rect x="576" y="16" width="96" height="96" rx="10" fill="url(#linearGradient5)"/>
-  <rect x="688" y="16" width="96" height="96" rx="10" fill="url(#linearGradient6)"/>
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;white&quot;,&quot;measure&quot;:&quot;geometry&quot;,&quot;columns&quot;:7,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="5a1245fa8a1a20c1">
+    <rect x="0" y="0" width="800" height="145.4062" fill="white"/>
+    <g transform="translate(16 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c5b5fc2a586912d3">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient1)"/>
+      <text fill="#475569" font-size="12" transform="translate(32.5 110.8633)">blend</text>
+    </g>
+    <g transform="translate(128 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cc7ac72bb4b952c5">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient2)"/>
+      <text fill="#475569" font-size="12" transform="translate(21.5 110.8633)">iridescent</text>
+    </g>
+    <g transform="translate(240 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="92328ca4cef5b4be">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern1)"/>
+      <text fill="#475569" font-size="12" transform="translate(33 110.8633)">mesh</text>
+    </g>
+    <g transform="translate(352 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8dcf4039f54268cd">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient3)"/>
+      <text fill="#475569" font-size="12" transform="translate(27 110.8633)">metallic</text>
+    </g>
+    <g transform="translate(464 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0ca7392a0b8efc03">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient4)"/>
+      <text fill="#475569" font-size="12" transform="translate(31 110.8633)">ocean</text>
+    </g>
+    <g transform="translate(576 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5acf3e1c58370d41">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient5)"/>
+      <text fill="#475569" font-size="12" transform="translate(30 110.8633)">sunset</text>
+    </g>
+    <g transform="translate(688 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="965fbea689b230ca">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient6)"/>
+      <text fill="#475569" font-size="12" transform="translate(31 110.8633)">theme</text>
+    </g>
+  </g>
 </svg>

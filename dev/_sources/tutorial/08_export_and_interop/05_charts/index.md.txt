@@ -194,7 +194,3 @@ doc.save("05_dashboard.svg")
 graph_doc.save("05_graph.svg")
 figure_doc.save("05_matplotlib.svg")
 ```
-
-```text
-WindowsPath('05_matplotlib.svg')
-```
