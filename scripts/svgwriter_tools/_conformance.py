@@ -29,6 +29,8 @@ SVG_FONT_RE = re.compile(rb"<font-face-uri[^>]*href=\"(?![^\"]*Free(?:Sans|Serif
 nearest installed face."""
 WRONG_REFERENCES = {
     "animate-elem-85-t": "the reference is of revision 1.3, with yellow and red where the file now animates to cyan",
+    "struct-use-09-b": "the reference shows thin red squares; the pass criteria ask for five coloured ones",
+    "types-basic-02-f": "the reference shows red rings the pass criteria forbid",
     "struct-use-06-b": "the reference shows three red squares; the file draws two green ones and forbids red",
     # Draft tests whose reference PNG contradicts the test file: it misses shapes the file's style rules paint,
     # or shows another colour than its pass criteria ask for.
