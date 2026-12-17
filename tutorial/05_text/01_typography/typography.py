@@ -19,7 +19,7 @@ SERIF = "Georgia, Times New Roman, serif"
 SANS = "Arial, Helvetica, sans-serif"
 
 doc = svg.Document(WIDTH, HEIGHT)
-doc.rect(0, 0, WIDTH, HEIGHT, fill="#fffbeb")
+doc.rect(0, 0, WIDTH, HEIGHT, fill="#f8fafc")
 
 title = doc.text("Typography in SVG", x=20, y=50, font_size=34, font_family=SERIF, fill="#1c1917")
 title[0:10].wrap(fill="#be123c", font_style="italic")
@@ -73,7 +73,7 @@ LINES = (
     ("Chinese", "你好，世界", {"xml_lang": "zh"}),
 )
 world = svg.Document(WIDTH, 40 + 44 * len(LINES))
-world.rect(0, 0, WIDTH, 40 + 44 * len(LINES), fill="#fffbeb")
+world.rect(0, 0, WIDTH, 40 + 44 * len(LINES), fill="#f8fafc")
 for row, (name, line, options) in enumerate(LINES):
     baseline = 50 + 44 * row
     world.text(name, x=20, y=baseline, font_size=13, font_family=SANS, fill="#78716c")
@@ -90,7 +90,7 @@ world
 # %%
 sans = svg.Typeface("sans-serif")
 faces = svg.Document(WIDTH, 130)
-faces.rect(0, 0, WIDTH, 130, fill="#fffbeb")
+faces.rect(0, 0, WIDTH, 130, fill="#f8fafc")
 x = 20
 for weight in (300, 400, 700, 900):
     label = f"Aa {weight}"
