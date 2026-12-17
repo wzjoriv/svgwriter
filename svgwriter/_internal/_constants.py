@@ -92,7 +92,11 @@ __all__ = [
     "KNOWN_NAMESPACES",
     "LATEX",
     "LAYER_SEPARATOR",
-    "LATEX_SIZE",
+    "MATH_SIZE",
+    "MATHML_SOURCE",
+    "MATH_FAMILY",
+    "MATH_FONT_FORMAT",
+    "MATH_ROLE",
     "LATEX_SOURCE",
     "LATEX_TEMPLATE",
     "LATIN_EXTENDED_ADDITIONAL",
@@ -506,7 +510,13 @@ LATEX_TEMPLATE: Final = (r"\documentclass[preview,border=0pt]{{standalone}}" "\n
 ZIAMATH_SIZE: Final = 10.0
 TEX_SIZE: Final = 10.0
 LATEX_SOURCE: Final = "data-latex"
-LATEX_SIZE: Final = "data-latex-size"
+MATH_SIZE: Final = "data-math-size"
+MATHML_SOURCE: Final = "data-mathml"
+MATH_FAMILY: Final = "svgwriter-math-{digest}"
+"""The ``@font-face`` family of an embedded math font subset, named by a digest of its bytes."""
+MATH_FONT_FORMAT: Final = "truetype"
+MATH_ROLE: Final = "img"
+"""The ARIA role of an equation group, read as one image labelled by its source."""
 MATHTEXT_SIZE: Final = 10.0
 DISPLAY_SCALE: Final = 1.2
 MPL_MOVETO: Final = 1

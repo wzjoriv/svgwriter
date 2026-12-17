@@ -4,8 +4,8 @@ import pytest
 from lxml import etree
 
 pytest.importorskip("latex2mathml")
-from svgwriter.formats.export._office._omml import latex_to_omml  # noqa: E402
-from svgwriter.formats.export._office._omml_read import omml_to_latex  # noqa: E402
+from svgwriter._internal._math._omml import latex_to_omml  # noqa: E402
+from svgwriter._internal._math._omml_read import omml_to_latex  # noqa: E402
 
 
 @pytest.mark.parametrize(("source", "expected"), [

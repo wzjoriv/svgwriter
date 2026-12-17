@@ -97,7 +97,7 @@ TOOL_CAPABILITIES: Final = {
         "url": "https://ffmpeg.org/download.html",
     },
     "latex": {
-        "tools": ("latex", "dvisvgm"), "version": ("--version",), "purpose": "svg.latex with real TeX",
+        "tools": ("latex", "dvisvgm"), "version": ("--version",), "purpose": "svg.math.latex with real TeX",
         "packages": {APT: "texlive-latex-extra dvisvgm",
                      DNF: "texlive-scheme-basic texlive-standalone texlive-dvisvgm",
                      PACMAN: "texlive-basic texlive-latexextra texlive-binextra",
@@ -153,7 +153,7 @@ PYTHON_CAPABILITIES: Final = {
     "shapely": {"module": "shapely", "distribution": "shapely", "purpose": "shapely geometries (doc.to('shapely'))",
                 "pip": "'pysvgwriter[geo]'"},
     "pillow": {"module": "PIL", "distribution": "pillow", "purpose": "PIL images (doc.to('pil'))", "pip": "pillow"},
-    "ziamath": {"module": "ziamath", "distribution": "ziamath", "purpose": "svg.latex without TeX",
+    "ziamath": {"module": "ziamath", "distribution": "ziamath", "purpose": "svg.math without TeX",
                 "pip": "'pysvgwriter[math]'"},
     "office": {"module": "pptx", "distribution": "python-pptx", "purpose": "PowerPoint, Word and Excel export",
                "pip": "'pysvgwriter[office]'"},

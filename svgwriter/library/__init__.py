@@ -7,6 +7,8 @@ paths
     Composite shapes (star, gear, arrow) and the ``drawing`` decorator.
 geo
     Maps and geometry: GeoJSON and shapely geometries in and out (``svg.geo.draw``).
+math
+    Equations from LaTeX and MathML, as outlines or embedded-font text (``svg.math.latex``).
 graphs
     Node-link diagrams from networkx, igraph and rustworkx graphs (``svg.graphs.draw``).
 patterns, gradients, filters, markers, effects

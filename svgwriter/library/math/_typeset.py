@@ -1,0 +1,285 @@
+"""
+Equations typeset by TeX, Ziamath or matplotlib mathtext, as glyph outlines or as text in an embedded math font.
+"""
+
+from __future__ import annotations
+
+import tempfile
+import xml.etree.ElementTree as ElementTree
+from importlib.util import find_spec
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from ..._internal._constants import (
+    DISPLAY_SCALE,
+    DVISVGM,
+    ENGINES,
+    LATEX,
+    LATEX_SOURCE,
+    LATEX_TEMPLATE,
+    MATH_ROLE,
+    MATH_SIZE,
+    MATHML_SOURCE,
+    MATHTEXT_SIZE,
+    MPL_CLOSE,
+    MPL_CURVE3,
+    MPL_CURVE4,
+    MPL_LINETO,
+    MPL_MOVETO,
+    TEX_SIZE,
+    ZIAMATH_SIZE,
+)
+from ..._internal._errors import DiagramToolError
+from ..._internal._platform import available, missing
+from ..._internal._tools import find_tool, run_tool, svg_document
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from ...model.elements.structure import Group
+
+__all__ = ["available_engines", "latex", "mathml"]
+
+
+def latex(source: str, *, display: bool = False, preamble: str = "", engine: str = "auto",
+          as_text: bool = False) -> Group:
+    r"""A LaTeX formula or snippet as an equation group.
+
+    With ``engine="auto"`` the first available engine typesets it: real TeX
+    (``latex`` + ``dvisvgm``, exact and with every package), then Ziamath
+    (pure Python, the ``pysvgwriter[math]`` extra), then matplotlib's mathtext.
+    Also available at the top level as ``svg.latex``.
+
+    Parameters
+    ----------
+    source : str
+        Math without delimiters (``r"e^{i\pi} + 1 = 0"``), or any LaTeX body
+        when it already contains ``$`` or ``\begin``.
+    display : bool, optional
+        Typeset math in display style. Defaults to False.
+    preamble : str, optional
+        Extra preamble lines (``\usepackage{...}``), TeX only. Defaults to "".
+    engine : {"auto", "tex", "ziamath", "mathtext"}, optional
+        Which typesetter to use. Defaults to "auto"; ``svg.math.engines``
+        lists the ones usable now.
+    as_text : bool, optional
+        Write real ``<text>`` in the math font instead of outlines: every
+        glyph sits exactly where the typesetter put it, stretched delimiters
+        and radicals are the font's own size variants and assembly pieces,
+        and the used glyphs are embedded as an ``@font-face`` subset, so the
+        equation stays selectable and searchable. Needs Ziamath and fontTools
+        (``engine`` "auto" or "ziamath"). Defaults to False.
+
+    Returns
+    -------
+    Group
+        The equation in points with the baseline near y = 0; place it with
+        ``place`` or ``align``. Its ``data-latex`` and ``data-math-size``
+        attributes keep the source and font size, so PowerPoint and Word
+        exports write an editable equation instead; a ``<title>`` and an
+        ``aria-label`` carry the source for screen readers.
+
+    Raises
+    ------
+    DiagramToolError
+        If ``latex`` or ``dvisvgm`` is missing or the source does not compile.
+    ValueError
+        For an unknown engine, or ``as_text`` with an engine other than Ziamath.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> formula = svg.math.latex(r"\int_0^1 x^2\,dx = \frac{1}{3}", engine="mathtext")
+    >>> formula.get("data-latex"), formula.get("aria-label")
+    ('\\int_0^1 x^2\\,dx = \\frac{1}{3}', '\\int_0^1 x^2\\,dx = \\frac{1}{3}')
+    """
+    if engine not in ENGINES:
+        raise ValueError(f"unknown engine {engine!r}; use one of {', '.join(ENGINES)}")
+    if as_text:
+        if engine not in ("auto", "ziamath"):
+            raise ValueError(f"as_text typesets with Ziamath; use engine='ziamath' or 'auto', not {engine!r}")
+        return _remember(_ziamath_group(_ziamath_latex(source, display), as_text=True),
+                         LATEX_SOURCE, source, ZIAMATH_SIZE, source)
+    has_tex = available("latex")
+    if engine in ("ziamath", "mathtext") or (engine == "auto" and not has_tex):
+        if engine in ("ziamath", "auto") and find_spec("ziamath") is not None:
+            group = _ziamath_group(_ziamath_latex(source, display), as_text=False)
+            return _remember(group, LATEX_SOURCE, source, ZIAMATH_SIZE, source)
+        if engine in ("mathtext", "auto"):
+            result = _mathtext(source, display)
+            if result is not None:
+                return _remember(result, LATEX_SOURCE, source, MATHTEXT_SIZE * (DISPLAY_SCALE if display else 1.0),
+                                 source)
+        raise missing("ziamath" if engine == "ziamath" else "matplotlib", f"the {engine} engine", DiagramToolError)
+    return _remember(_tex(source, display, preamble), LATEX_SOURCE, source, TEX_SIZE, source)
+
+
+def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Group:
+    """A MathML formula as an equation group, typeset by Ziamath.
+
+    Parameters
+    ----------
+    source : str
+        A ``<math>`` element, with or without the MathML namespace.
+    display : bool, optional
+        Typeset in display style (``display="block"``). Defaults to False,
+        which keeps the element's own ``display``.
+    as_text : bool, optional
+        Write real ``<text>`` in the embedded math font instead of outlines,
+        as in :func:`latex`. Defaults to False.
+
+    Returns
+    -------
+    Group
+        The equation in points with the baseline near y = 0. Its
+        ``data-mathml`` and ``data-math-size`` attributes keep the source and
+        font size for PowerPoint and Word exports; the ``<title>`` and
+        ``aria-label`` hold the ``alttext`` attribute when given, else the
+        formula's characters.
+
+    Raises
+    ------
+    ImportError
+        If Ziamath is not installed.
+    ValueError
+        If *source* is not a ``<math>`` element.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> formula = svg.math.mathml("<math><msup><mi>x</mi><mn>2</mn></msup></math>")
+    >>> formula.get("aria-label")
+    'x 2'
+    """
+    try:
+        root = ElementTree.fromstring(source.strip())
+    except ElementTree.ParseError as error:
+        raise ValueError(f"cannot read MathML: {error}") from error
+    if root.tag.rpartition("}")[2] != "math":
+        raise ValueError(f"MathML must be a <math> element, not <{root.tag.rpartition('}')[2]}>")
+    label = root.get("alttext") or " ".join(part.strip() for part in root.itertext() if part.strip())
+    if display:
+        root.set("display", "block")
+    ziamath = _import_ziamath("svg.math.mathml")
+    rendered = ziamath.Math(ElementTree.tostring(root, encoding="unicode"), size=ZIAMATH_SIZE)
+    return _remember(_ziamath_group(rendered, as_text=as_text), MATHML_SOURCE, source.strip(), ZIAMATH_SIZE, label)
+
+
+def available_engines() -> tuple[str, ...]:
+    """The typesetters usable now, in the order ``engine="auto"`` tries them.
+
+    Returns
+    -------
+    tuple of str
+        Some of ``"tex"``, ``"ziamath"`` and ``"mathtext"``.
+
+    Examples
+    --------
+    >>> set(available_engines()) <= {"tex", "ziamath", "mathtext"}
+    True
+    """
+    found = (("tex", available("latex")), ("ziamath", find_spec("ziamath") is not None),
+             ("mathtext", find_spec("matplotlib") is not None))
+    return tuple(name for name, usable in found if usable)
+
+
+def _remember(group: Group, key: str, source: str, size: float, label: str) -> Group:
+    """Record the source and font size on *group* for native-equation exports, and label it for screen readers."""
+    from ...model.elements.structure import Title
+
+    group.set(key, source)
+    group.set(MATH_SIZE, size)
+    group.set("role", MATH_ROLE)
+    group.set("aria-label", label)
+    group.insert(0, Title(label))
+    return group
+
+
+def _tex(source: str, display: bool, preamble: str) -> Group:
+    """The formula through ``latex`` and ``dvisvgm`` as outlines."""
+    from ...model.elements.structure import Group
+
+    body = source if ("$" in source or r"\begin" in source) else (
+        rf"$\displaystyle {source}$" if display else f"${source}$")
+    latex_tool, svg_tool = find_tool(LATEX), find_tool(DVISVGM)
+    with tempfile.TemporaryDirectory() as folder:
+        tex = Path(folder) / "formula.tex"
+        text = LATEX_TEMPLATE.format(body=body)
+        if preamble:
+            text = text.replace(r"\begin{document}", preamble + "\n" + r"\begin{document}", 1)
+        tex.write_text(text, encoding="utf-8")
+        run_tool([latex_tool, "-interaction=nonstopmode", "-halt-on-error", f"-output-directory={folder}", str(tex)])
+        output = run_tool([svg_tool, "--no-fonts", "--exact-bbox", "--stdout", str(tex.with_suffix(".dvi"))])
+    drawing = svg_document(output)
+    group = Group()
+    for element in list(drawing.root):
+        if element.tag not in ("title", "desc", "metadata"):
+            drawing.root.remove(element)
+            group.add(element)
+    return group
+
+
+def _import_ziamath(action: str) -> Any:
+    """The ``ziamath`` module, or the install hint for *action*."""
+    try:
+        import ziamath
+    except ImportError:
+        raise missing("ziamath", action) from None
+    return ziamath
+
+
+def _ziamath_latex(source: str, display: bool) -> Any:
+    """A Ziamath expression of the LaTeX *source*."""
+    ziamath = _import_ziamath("svg.math.latex with Ziamath")
+    if "$" in source:
+        return ziamath.Latex(source, size=ZIAMATH_SIZE)
+    return ziamath.Math.fromlatex(source, size=ZIAMATH_SIZE, mathstyle="display" if display else "text")
+
+
+def _ziamath_group(expression: Any, *, as_text: bool) -> Group:
+    """The Ziamath *expression* as outlines, or as text in an embedded subset of its math font."""
+    from ._glyphs import outline_group, text_group, typeset
+
+    rendered, placed = typeset(expression)
+    return text_group(rendered, placed) if as_text else outline_group(rendered)
+
+
+def _mathtext(source: str, display: bool) -> Group | None:
+    """The formula through matplotlib's mathtext (no TeX needed; a large subset of TeX math), or None."""
+    try:
+        from matplotlib.font_manager import FontProperties
+        from matplotlib.textpath import TextPath
+    except ImportError:
+        return None
+    from ..._internal._pathbuilder import PathBuilder
+    from ...model.elements.shapes import Path
+    from ...model.elements.structure import Group
+
+    text = source if "$" in source else f"${source}$"
+    try:
+        outline = TextPath((0, 0), text, size=MATHTEXT_SIZE * (DISPLAY_SCALE if display else 1.0),
+                           prop=FontProperties(math_fontfamily="cm"))
+    except ValueError as error:
+        raise DiagramToolError(f"mathtext could not typeset {source!r}: {error}") from error
+    builder = PathBuilder()
+    vertices, codes = outline.vertices, outline.codes
+    index = 0
+    while index < len(codes):
+        code = codes[index]
+        x, y = float(vertices[index][0]), -float(vertices[index][1])
+        if code == MPL_MOVETO:
+            builder.move_to(x, y)
+        elif code == MPL_LINETO:
+            builder.line_to(x, y)
+        elif code == MPL_CURVE3:
+            end = vertices[index + 1]
+            builder.quad_to(x, y, float(end[0]), -float(end[1]))
+            index += 1
+        elif code == MPL_CURVE4:
+            second, end = vertices[index + 1], vertices[index + 2]
+            builder.curve_to(x, y, float(second[0]), -float(second[1]), float(end[0]), -float(end[1]))
+            index += 2
+        elif code == MPL_CLOSE:
+            builder.close()
+        index += 1
+    return Group(Path(builder.build()))

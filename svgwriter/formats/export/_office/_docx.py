@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import io
 from typing import TYPE_CHECKING, Any
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 from . import require
 from ._constants import (
@@ -74,7 +74,7 @@ def write_docx(document: Document, *, effect_scale: float | None = None) -> byte
         start = len(runs) + 1
         runs.extend(_text_run(start + number, run) for number, run in enumerate(scene.texts))
         runs.extend(_anchor(EQUATION_ID + number, "Equation", equation.x, equation.y, equation.width, equation.height, 0.0,
-                            _equation_shape(equation)) for number, equation in enumerate(equations))
+                            _equation_shape(equation), equation.alt_text) for number, equation in enumerate(equations))
         for run in runs:
             paragraph.append(parse_xml(run))
     buffer = io.BytesIO()
@@ -83,20 +83,22 @@ def write_docx(document: Document, *, effect_scale: float | None = None) -> byte
     return stable_zip(buffer.getvalue())
 
 
-def _anchor(number: int, name: str, x: float, y: float, width: float, height: float, angle: float, shape: str) -> str:
-    """A run holding a floating, unwrapped drawing at *x*, *y* (from the paragraph's top left)."""
+def _anchor(number: int, name: str, x: float, y: float, width: float, height: float, angle: float, shape: str,
+            alt_text: str = "") -> str:
+    """A run holding a floating, unwrapped drawing at *x*, *y* (from the paragraph's top left), with optional alt text."""
     left, top = round(x * EMU_PER_UNIT), round(y * EMU_PER_UNIT)
     cx, cy = max(round(width * EMU_PER_UNIT), 1), max(round(height * EMU_PER_UNIT), 1)
     rotation = f' rot="{round(angle * ANGLE_UNIT)}"' if angle else ""
     graphic = shape.replace("{xfrm}", f'<a:xfrm{rotation}><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>')
     uri = PIC if graphic.startswith("<pic:") else WPS
+    description = f" descr={quoteattr(alt_text)}" if alt_text else ""
     drawing = (
         f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{number}" '
         f'behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
         f'<wp:positionH relativeFrom="column"><wp:posOffset>{left}</wp:posOffset></wp:positionH>'
         f'<wp:positionV relativeFrom="paragraph"><wp:posOffset>{top}</wp:posOffset></wp:positionV>'
         f'<wp:extent cx="{cx}" cy="{cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>'
-        f'<wp:docPr id="{number}" name="{name} {number}"/><wp:cNvGraphicFramePr/>'
+        f'<wp:docPr id="{number}" name="{name} {number}"{description}/><wp:cNvGraphicFramePr/>'
         f'<a:graphic><a:graphicData uri="{uri}">{graphic}</a:graphicData></a:graphic></wp:anchor></w:drawing>')
     if uri == WPS:
         drawing = f'<mc:AlternateContent><mc:Choice Requires="wps">{drawing}</mc:Choice></mc:AlternateContent>'
@@ -176,12 +178,10 @@ def _text_shape(content: str, anchor: str) -> str:
 
 def _math(equation: Equation) -> str:
     """The ``<m:oMathPara>`` of *equation* in Cambria Math at its drawn size."""
-    from ._omml import latex_to_omml
-
     size = max(round(equation.size * HALF_POINTS_PER_UNIT), 1)
     properties = (f'<w:rPr xmlns:w="{W_NS}"><w:rFonts w:ascii="{MATH_FONT}" w:hAnsi="{MATH_FONT}"/>'
                   f'<w:sz w:val="{size}"/></w:rPr>')
-    return latex_to_omml(equation.source, properties)
+    return equation.omml(properties)
 
 
 def _equation_shape(equation: Equation) -> str:
