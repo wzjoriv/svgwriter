@@ -36,15 +36,11 @@ hand.save("02_hand.otf")
 hand.save("02_hand.ttf")
 ```
 
-```text
-WindowsPath('02_hand.ttf')
-```
-
 `typeface()` lets text use the new font right away, no install needed; `embed_fonts()` packs it into the SVG.
 
 ```python
 written = svg.Document(520, 110)
-written.rect(0, 0, 520, 110, fill="#fffbeb")
+written.rect(0, 0, 520, 110, fill="#f8fafc")
 written.text("hello world", x=24, y=78, font_family=hand.typeface(), font_size=72, fill="#1e3a8a")
 written.embed_fonts()
 written.save("02_hand.svg")
@@ -93,8 +89,8 @@ row
 
 <p align="center"><img src="outputs/08-1.svg" alt="Output of cell 8" width="360"></p>
 
-The cheatsheet lists every icon with its name. A picture of the handwriting above it makes one wide sheet
-of both fonts. Next: [10.3 Path effects](../03_path_effects/) makes outlines wobble, dash and taper.
+The cheatsheet lists every icon with its name. The handwriting above it, in a `VStack`, makes one sheet of
+both fonts. Next: [10.3 Path effects](../03_path_effects/) makes outlines wobble, dash and taper.
 
 ```python
 sheet = icons.cheatsheet(columns=4)
@@ -105,16 +101,10 @@ sheet
 <p align="center"><img src="outputs/10-1.svg" alt="Output of cell 10" width="480"></p>
 
 ```python
-def picture(page: svg.Document) -> svg.Image:
-    """*page* as a sharp picture at its own size (rendered at twice the pixels, shown at half)."""
-    pixels = page.rasterize(scale=2)
-    return svg.Image(pixels, width=pixels.shape[1] / 2, height=pixels.shape[0] / 2)
-
-
 both = svg.Document()
-both += svg.VStack(picture(written), picture(sheet), gap=8, align="center")
+both += svg.VStack(written, sheet, gap=8, align="center")
 both.save("02_fonts.svg")
 both
 ```
 
-<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>

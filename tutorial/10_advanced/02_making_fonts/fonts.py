@@ -40,7 +40,7 @@ hand.save("02_hand.ttf")
 
 # %%
 written = svg.Document(520, 110)
-written.rect(0, 0, 520, 110, fill="#fffbeb")
+written.rect(0, 0, 520, 110, fill="#f8fafc")
 written.text("hello world", x=24, y=78, font_family=hand.typeface(), font_size=72, fill="#1e3a8a")
 written.embed_fonts()
 written.save("02_hand.svg")
@@ -80,8 +80,8 @@ row.save("02_icons.svg")
 row
 
 # %% [markdown]
-# The cheatsheet lists every icon with its name. A picture of the handwriting above it makes one wide sheet
-# of both fonts. Next: [10.3 Path effects](../03_path_effects/path_effects.py) makes outlines wobble, dash and taper.
+# The cheatsheet lists every icon with its name. The handwriting above it, in a `VStack`, makes one sheet of
+# both fonts. Next: [10.3 Path effects](../03_path_effects/path_effects.py) makes outlines wobble, dash and taper.
 
 # %%
 sheet = icons.cheatsheet(columns=4)
@@ -89,13 +89,7 @@ sheet.save("02_cheatsheet.svg")
 sheet
 
 # %%
-def picture(page: svg.Document) -> svg.Image:
-    """*page* as a sharp picture at its own size (rendered at twice the pixels, shown at half)."""
-    pixels = page.rasterize(scale=2)
-    return svg.Image(pixels, width=pixels.shape[1] / 2, height=pixels.shape[0] / 2)
-
-
 both = svg.Document()
-both += svg.VStack(picture(written), picture(sheet), gap=8, align="center")
+both += svg.VStack(written, sheet, gap=8, align="center")
 both.save("02_fonts.svg")
 both
