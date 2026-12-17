@@ -109,7 +109,8 @@ option, with a `ValueError` naming the problem.
 
 `svg.explore(fn)` shows the controls next to the drawing `fn(**values)` returns, a `Document` or an
 element, and redraws it as they change. In a notebook the panel appears below the cell and needs the
-`widget` extra:
+`widget` extra. In a script's browser tab each `explore` gets its own tab with its own controls: selecting a
+tab swaps the panel to its controls, and moving a control redraws that tab only:
 
 ::::{tab-set}
 :sync-group: installer

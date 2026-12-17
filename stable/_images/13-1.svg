@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360" version="1.1">
+  <defs>
+    <linearGradient id="s29e9ff-linearGradient1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="360" rx="24" fill="#f0fdf4"/>
+  <line x1="160" y1="110" x2="160" y2="290" stroke="#15803d" stroke-width="6"/>
+  <ellipse cx="190" cy="230" rx="30" ry="11" fill="#22c55e" transform="translate(-4.0192 -15) rotate(-30 190 230)"/>
+  <ellipse cx="190" cy="230" rx="30" ry="11" fill="#22c55e" transform="matrix(-0.866 -0.5 -0.5 0.866 413.5641 110.8142)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(22.5 6.0289) rotate(30 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(38.9711 22.5) rotate(60 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(45 45) rotate(90 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(38.9711 67.5) rotate(120 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(22.5 83.9711) rotate(150 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(0 90) rotate(180 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(-22.5 83.9711) rotate(-150 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(-38.9711 67.5) rotate(-120 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(-45 45) rotate(-90 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(-38.9711 22.5) rotate(-60 160 65)"/>
+  <ellipse cx="160" cy="65" rx="14" ry="38" fill="url(#s29e9ff-linearGradient1) #b856d2" transform="translate(-22.5 6.0289) rotate(-30 160 65)"/>
+  <circle cx="160" cy="110" r="24" fill="#fde047"/>
+  <polygon points="-40,-25 40,-25 30,25 -30,25" fill="#c2410c" transform="translate(160 295)"/>
+</svg>

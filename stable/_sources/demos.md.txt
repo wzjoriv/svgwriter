@@ -15,14 +15,9 @@ cell. See {doc}`guides/projects` for how projects work.
 :alt: An animal trading card
 ```
 
-```{svg-figure} animal-card-sweep
-:alt: The card sweeping through the animals
-```
+A trading card drawn from flat shapes, with a menu of ten animals, accent swatches, stat bars and a fun fact.
 
-A trading card for an animal drawn from flat shapes, with a menu of ten animals, swatches for the accent
-colour, a corner radius slider, stat bars and a fun fact, and a sweep through the animals as a GIF.
-Outputs: SVG, PNG, PDF and GIF.
-[Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/animal-card/animal-card.ipynb).
+Outputs: SVG, PNG, PDF and a GIF sweep · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/animal-card/animal-card.ipynb)
 :::
 
 :::{container} demo-card
@@ -32,10 +27,9 @@ Outputs: SVG, PNG, PDF and GIF.
 :alt: A mechanical keyboard; its keys type the badge's word
 ```
 
-A mechanical keyboard built from `VStack`, `HStack` and `Grid`, with key layouts (60% to full-size, numpad,
-ortholinear) read from CSV files, three themes and controls for the layout, keycaps, legends, sizes and
-backlight. Outputs: SVG (the keys type the badge's word) and PNG.
-[Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/keyboard-kit/keyboard-kit.ipynb).
+A mechanical keyboard laid out with stacks and grids from CSV key layouts, in three themes, with controls for keycaps and backlight.
+
+Outputs: SVG (the keys type a word) and PNG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/keyboard-kit/keyboard-kit.ipynb)
 :::
 
 :::{container} demo-card
@@ -45,9 +39,9 @@ backlight. Outputs: SVG (the keys type the badge's word) and PNG.
 :alt: A retro game title screen with fire and metal title words and glowing menu buttons
 ```
 
-A retro title screen whose two title words carry their own effects (still selectable text), a blinking
-"Press start" and menu buttons that glow and respond to hover and click. Outputs: animated SVG and GIF.
-[Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb).
+A retro title screen with fire and metal title words that stay selectable text, a blinking "Press start" and menu buttons that glow on hover.
+
+Outputs: animated SVG and GIF · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/game-title-screen/game-title-screen.ipynb)
 :::
 
 :::{container} demo-card
@@ -57,10 +51,9 @@ A retro title screen whose two title words carry their own effects (still select
 :alt: The eight planets with their orbits to scale
 ```
 
-A four-slide classroom lesson written as `Scene` classes: goals, the orbits to scale, the Sun beside
-Betelgeuse, and a quiz whose answers appear on click. Outputs: an animated SVG and a GIF per slide, and one
-PowerPoint deck with slide effects and click triggers.
-[Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/solar-system-lesson/solar-system-lesson.ipynb).
+A four-slide classroom lesson written as scenes: goals, the orbits to scale, the Sun beside Betelgeuse, and a quiz answered on click.
+
+Outputs: animated SVG, GIF and PowerPoint · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/solar-system-lesson/solar-system-lesson.ipynb)
 :::
 
 :::{container} demo-card
@@ -70,9 +63,9 @@ PowerPoint deck with slide effects and click triggers.
 :alt: A website hero banner with gooey blobs
 ```
 
-A website banner: a headline and a "Get started" button beside blobs that merge and split under a goo
-filter on a seamless loop, with controls for the blobs, speed and text. Outputs: GIF and animated SVG.
-[Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb).
+A website banner with a headline and a button beside blobs that merge and split under a goo filter, on a seamless loop.
+
+Outputs: GIF and animated SVG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/hero-banner/hero-banner.ipynb)
 :::
 
 :::{container} demo-card
@@ -82,9 +75,9 @@ filter on a seamless loop, with controls for the blobs, speed and text. Outputs:
 :alt: An A4 poster inviting people to a beach clean-up
 ```
 
-An A4 print poster drawn in millimetres, with gradients, patterns, a route with markers, drawn icons and a
-schedule read from CSV. Outputs: a true-size PDF, a 300 dpi PNG and an SVG.
-[Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/beach-cleanup-poster/beach-cleanup-poster.ipynb).
+An A4 print poster in millimetres with gradients, patterns, a marked route, drawn icons and a schedule read from CSV.
+
+Outputs: true-size PDF, 300 dpi PNG and SVG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/beach-cleanup-poster/beach-cleanup-poster.ipynb)
 :::
 
 ::::

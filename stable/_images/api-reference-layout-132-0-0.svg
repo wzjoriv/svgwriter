@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="12.1178" height="15.3538" viewBox="-1.0589 -1.0589 12.1178 15.3538" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" svgwriter:hash="16272c7071e8df17">
-    <rect x="0" y="0" width="10" height="4"/>
-    <path d="M5 1 L6.1756 3.382 L8.8042 3.7639 L6.9021 5.618 L7.3511 8.2361 L5 7 L2.6489 8.2361 L3.0979 5.618 L1.1958 3.7639 L3.8244 3.382 Z" sodipodi:type="star" sodipodi:sides="5" sodipodi:cx="5" sodipodi:cy="5" sodipodi:r1="4" sodipodi:r2="2" sodipodi:arg1="-1.570796327" sodipodi:arg2="-0.942477796" inkscape:flatsided="false" inkscape:rounded="0" inkscape:randomized="0" transform="translate(-1.1958 5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="155.0085" height="200" viewBox="9.6978 -2 80.6044 104" version="1.1">
+  <g data-transform-3d="matrix3d(0.8731757114,0.1071312683,-0.6427876097,0.002142625366,0,1,0,0,0.5151135358,-0.1276740739,0.7660444431,-0.002553481477,6.34121443,-5.356563414,32.13938048,0.8928687317)">
+    <path d="M7.1021 -5.9993 L84.5959 4.8382 L84.5959 95.1618 L7.1021 105.9993 Z"/>
   </g>
 </svg>
