@@ -20,28 +20,7 @@ if TYPE_CHECKING:
     from .angles import Angle
     from .lengths import Length, Unit
 
-__all__ = ["Quantity", "ambiguous_number", "dimension_name", "relative_error"]
-
-
-def ambiguous_number(number: object) -> str:
-    """The message for a plain number added to or compared with an angle.
-
-    Parameters
-    ----------
-    number : float or str
-        The number as written.
-
-    Returns
-    -------
-    str
-        The message, with ways to write the unit.
-
-    Examples
-    --------
-    >>> ambiguous_number(5)
-    "5 has an ambiguous unit: write svg.deg(5), 5 * svg.rad, or '5deg'"
-    """
-    return f"{number} has an ambiguous unit: write svg.deg({number}), {number} * svg.rad, or '{number}deg'"
+__all__ = ["Quantity", "dimension_name", "relative_error"]
 
 
 def relative_error(length: Length) -> Exception:

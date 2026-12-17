@@ -1,5 +1,5 @@
 """
-The unit plain numbers mean in length arithmetic: ``svg.units.default("mm")``.
+The units plain numbers mean next to lengths and angles: ``svg.units.default("mm", "rad")``.
 """
 
 from __future__ import annotations
@@ -8,17 +8,18 @@ from contextvars import ContextVar, Token
 from types import TracebackType
 from typing import TYPE_CHECKING
 
-from ._constants import DEFAULT_LENGTH_UNIT
+from ._constants import ANGLE_SPELLINGS, ANGLE_UNITS, DEFAULT_ANGLE_UNIT, DEFAULT_LENGTH_UNIT
 
 if TYPE_CHECKING:
     from .lengths import Unit
 
-__all__ = ["default", "default_unit"]
+__all__ = ["default", "default_angle_unit", "default_unit"]
 
-_global: list[Unit | None] = [None]
-"""The process-wide unit set by a plain ``default(...)`` call; None until the first call."""
-_scoped: ContextVar[Unit | None] = ContextVar("svgwriter_default_length_unit", default=None)
-"""The unit set by ``with default(...)`` in this thread or task; None outside any ``with`` block."""
+_LENGTH, _ANGLE = 0, 1
+_global: list[object] = [None, None]
+"""Process-wide (length unit, angle unit) set by plain ``default(...)`` calls; None until set."""
+_scoped: ContextVar[tuple[object, object]] = ContextVar("svgwriter_default_units", default=(None, None))
+"""(length unit, angle unit) set by ``with default(...)`` in this thread or task; None where unset."""
 
 
 def default_unit() -> Unit:
@@ -27,8 +28,8 @@ def default_unit() -> Unit:
     Returns
     -------
     Unit
-        The innermost ``with svg.units.default(...)`` unit in this thread or task, else the unit set
-        process-wide, else user units.
+        The innermost ``with svg.units.default(...)`` length unit in this thread or task, else the
+        one set process-wide, else user units.
 
     Examples
     --------
@@ -36,77 +37,139 @@ def default_unit() -> Unit:
     >>> default_unit().value
     ''
     """
-    scoped = _scoped.get()
-    if scoped is not None:
-        return scoped
-    chosen = _global[0]
+    chosen = _pick(_LENGTH)
     if chosen is None:
         from .lengths import Unit
 
         return Unit(DEFAULT_LENGTH_UNIT)
-    return chosen
+    return chosen  # type: ignore[return-value]
 
 
-class default:  # noqa: N801 - reads as a function: svg.units.default("mm")
-    """Set the unit plain numbers mean in length arithmetic and comparisons.
+def default_angle_unit() -> str:
+    """The unit plain numbers mean next to an angle right now.
 
-    Called on its own, it sets the unit process-wide, for every thread. Used as a context manager it
-    sets the unit only inside the block, in the current thread or async task, and restores the previous
-    unit on exit; blocks nest. It affects ``Length`` arithmetic and ordering only (``mm(10) + 5``,
-    ``mm(10) > 5``, ``"5"``). ``==`` keeps reading plain numbers as user units so hashes stay
-    consistent; element coordinates and attributes keep reading plain numbers as user
-    units.
-
-    Parameters
-    ----------
-    unit : Unit or str
-        Any length unit or spelling: ``"mm"``, ``"in"``, ``"px"``, ``""`` for user units, ...
-
-    Raises
-    ------
-    ValueError
-        If `unit` is not a length unit.
-
-    Notes
-    -----
-    The result of ``length + number`` keeps the length's unit whichever side the number is on, so
-    ``mm(10) + 5`` and ``5 + mm(10)`` are both millimetres; the number is converted from the default
-    unit. Relative lengths (``em``, ``ex``, ``%``) only combine with plain numbers when the default unit
-    is the same relative unit.
-
-    ``with default(...)`` first sets the process-wide unit when the object is built, then puts it back
-    in ``__enter__``; another thread reading the default in that instant can see the new unit.
+    Returns
+    -------
+    str
+        ``"deg"``, ``"rad"``, ``"grad"`` or ``"turn"``: the innermost ``with svg.units.default(...)``
+        angle unit, else the one set process-wide, else degrees.
 
     Examples
     --------
-    >>> import svgwriter as svg
-    >>> str(svg.mm(10) + 96)               # plain numbers are user units: 96 px is 1 inch
-    '35.4mm'
-    >>> with svg.units.default("mm"):
-    ...     str(svg.mm(10) + 5), str(5 + svg.cm(1)), svg.inch(1) > 25
-    ('15mm', '1.5cm', True)
-    >>> str(svg.mm(10) + 96)
-    '35.4mm'
+    >>> from svgwriter.model.units._default import default_angle_unit
+    >>> default_angle_unit()
+    'deg'
     """
+    chosen = _pick(_ANGLE)
+    return DEFAULT_ANGLE_UNIT if chosen is None else str(chosen)
 
-    __slots__ = ("_previous", "_token", "unit")
 
-    def __init__(self, unit: Unit | str) -> None:
-        from .lengths import Length
+def _pick(slot: int) -> object:
+    """The scoped unit for *slot*, else the process-wide one, else None."""
+    scoped = _scoped.get()[slot]
+    return _global[slot] if scoped is None else scoped
 
-        self.unit = Length(0, unit).unit
-        self._token: Token[Unit | None] | None = None
-        self._previous = _global[0]
-        _global[0] = self.unit
 
-    def __enter__(self) -> Unit:
-        if _global[0] is self.unit:
-            _global[0] = self._previous  # a with block is scoped: undo the process-wide set from __init__
-        self._token = _scoped.set(self.unit)
-        return self.unit
+def _kind(unit: object) -> tuple[int, object]:
+    """(slot, canonical unit) for a length or angle unit spelling."""
+    from .lengths import Length, Unit
+
+    if isinstance(unit, str) and not isinstance(unit, Unit):
+        spelling = ANGLE_SPELLINGS.get(unit.strip().lower())
+        if spelling is not None and ANGLE_UNITS[spelling][1] == 1.0:
+            return _ANGLE, ANGLE_UNITS[spelling][0]
+    try:
+        return _LENGTH, Length(0, unit).unit  # type: ignore[arg-type]
+    except (ValueError, TypeError):
+        raise ValueError(f"unknown unit {unit!r}: give a length unit (\"mm\", \"in\", \"\", ...) "
+                         "or an angle unit (\"deg\", \"rad\", ...)") from None
+
+
+class _Default:
+    """The result of `default`: already applied process-wide, or scoped when used in ``with``."""
+
+    __slots__ = ("_previous", "_token", "units")
+
+    def __init__(self, units: tuple[object, object]) -> None:
+        self.units = units
+        self._previous = tuple(_global)
+        self._token: Token[tuple[object, object]] | None = None
+        for slot, unit in enumerate(units):
+            if unit is not None:
+                _global[slot] = unit
+
+    def __enter__(self) -> _Default:
+        _global[:] = self._previous  # a with block is scoped: undo the process-wide set
+        outer = _scoped.get()
+        self._token = _scoped.set(tuple(outer[slot] if unit is None else unit  # type: ignore[arg-type]
+                                        for slot, unit in enumerate(self.units)))
+        return self
 
     def __exit__(self, kind: type[BaseException] | None, error: BaseException | None,
                  traceback: TracebackType | None) -> None:
         if self._token is not None:
             _scoped.reset(self._token)
             self._token = None
+
+    def __repr__(self) -> str:
+        length, angle = self.units
+        named = [repr(str(getattr(unit, "value", unit))) for unit in (length, angle) if unit is not None]
+        return f"svg.units.default({', '.join(named)})"
+
+
+def default(*units: Unit | str) -> _Default:
+    """Set the units plain numbers mean next to lengths and angles.
+
+    Each unit sets the default for its kind: a length unit (``"mm"``, ``"in"``, ``""`` for user units,
+    ...) for lengths, an angle unit (``"deg"``, ``"rad"``, ``"grad"``, ``"turn"``) for angles. Give
+    one of each to set both. Called on its own it applies process-wide, in every thread; used as a
+    context manager it applies inside the block only, in the current thread or async task, and the
+    previous units come back on exit. Blocks nest.
+
+    Parameters
+    ----------
+    *units : Unit or str
+        One length unit, one angle unit, or one of each.
+
+    Returns
+    -------
+    _Default
+        A context manager; ignore it to keep the units set.
+
+    Raises
+    ------
+    ValueError
+        If a unit is neither a length nor an angle unit, or two units are of the same kind.
+
+    Notes
+    -----
+    The default covers arithmetic, ordering and equality with plain numbers and unitless text:
+    ``mm(10) + 5``, ``5 + mm(10)``, ``mm(10) > 5``, ``mm(5) == 5``, ``deg(10) + "5"``. The result keeps
+    the length's or angle's unit whichever side the number is on. Element coordinates and attributes
+    keep reading plain numbers as user units, and rotations as degrees. A length and an angle never
+    add. Relative lengths (``em``, ``ex``, ``%``) take plain numbers only when the default is that unit.
+
+    Because equality depends on the default, `Length` and `Angle` are unhashable: use ``.to("px")``
+    values or ``.degrees`` as dict keys and set members.
+
+    ``with default(...)`` first sets the process-wide units when called, then puts them back in
+    ``__enter__``; another thread reading the defaults in that instant can see the new units.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> str(svg.mm(10) + 96), str(svg.deg(10) + 5)   # user units and degrees by default
+    ('35.4mm', '15deg')
+    >>> with svg.units.default("mm", "turn"):
+    ...     str(5 + svg.cm(1)), svg.mm(5) == 5, str(svg.deg(0) + 0.25)
+    ('1.5cm', True, '90deg')
+    """
+    chosen: list[object] = [None, None]
+    for unit in units:
+        slot, canonical = _kind(unit)
+        if chosen[slot] is not None:
+            raise ValueError(f"two {'angle' if slot else 'length'} units given: {chosen[slot]} and {canonical}")
+        chosen[slot] = canonical
+    if not units:
+        raise ValueError("give a length unit, an angle unit, or one of each")
+    return _Default((chosen[0], chosen[1]))

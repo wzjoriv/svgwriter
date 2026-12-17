@@ -464,20 +464,18 @@ class Length(Drawable):
         return Length(abs(self.value), self.unit)
 
     def __eq__(self, other: object) -> bool:
-        """Equal physical lengths; relative units only equal themselves.
+        """Equal physical lengths; plain numbers are in the default unit, and relative units only equal themselves.
 
-        A plain number is always user units here, whatever `svg.units.default` says, so equal lengths
-        keep equal hashes: ``svg.px(5) == 5``. Compare with a length to mean another unit.
+        Lengths are unhashable, since equality follows `svg.units.default`; key by ``length.to("px").value``.
         """
         if isinstance(other, bool) or not isinstance(other, (Length, int, float)):
             return NotImplemented
-        right = other if isinstance(other, Length) else Length(float(other))
+        right = other if isinstance(other, Length) else Length(float(other), default_unit())
         if self.absolute and right.absolute:
             return round(self.to_user_units(), EQUAL_DIGITS) == round(right.to_user_units(), EQUAL_DIGITS)
         return self.value == right.value and self.unit is right.unit
 
-    def __hash__(self) -> int:
-        return hash(round(self.to_user_units(), EQUAL_DIGITS)) if self.absolute else hash((self.value, self.unit))
+    __hash__ = None  # type: ignore[assignment]
 
     def __lt__(self, other: Length | float) -> bool:
         return self.value < self._other(other, "compare").value

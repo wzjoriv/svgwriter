@@ -20,7 +20,8 @@ from ._constants import (
     FULL_TURN_DEGREES,
     HALF_TURN_DEGREES,
 )
-from .quantities import Quantity, ambiguous_number
+from ._default import default_angle_unit
+from .quantities import Quantity
 
 if TYPE_CHECKING:
     from ...types import AngleLike
@@ -37,9 +38,9 @@ def _number(value: object) -> bool:
 class Angle(Drawable):
     """An angle with a unit; ``float(angle)`` is degrees, as every svgwriter rotation expects.
 
-    Any two angles add, subtract and compare whatever their units; a plain
-    number other than 0 is ambiguous there and raises (rotations given a bare number still read degrees,
-    as in SVG). Positive angles turn from +x towards
+    Any two angles add, subtract and compare whatever their units; a plain number there is in the
+    default angle unit, degrees unless `svg.units.default` changes it (rotations given a bare number
+    always read degrees, as in SVG). Angles are unhashable. Positive angles turn from +x towards
     +y, which is clockwise on screen. Multiplying or dividing by lengths and
     angles gives a `~svgwriter.model.units.quantities.Quantity`.
 
@@ -279,11 +280,17 @@ class Angle(Drawable):
         return Length.parse(radius) * abs(self.radians)
 
     def _value(self, other: object) -> float:
+        """*other* in this angle's unit; plain numbers and unitless text are in the default angle unit."""
         if isinstance(other, bool) or not isinstance(other, (Angle, int, float, str)):
             raise TypeError(f"cannot combine an angle and {type(other).__name__}")
-        parsed = Angle.parse(other)
-        if parsed.value != 0 and (_number(other) or (isinstance(other, str) and ANGLE_RE.match(other).group(2) is None)):  # type: ignore[union-attr]
-            raise TypeError(ambiguous_number(other.strip() if isinstance(other, str) else other))
+        if _number(other):
+            if other == 0:
+                return 0.0
+            parsed = Angle(float(other), default_angle_unit())  # type: ignore[arg-type]
+        else:
+            parsed = Angle.parse(other)
+            if isinstance(other, str) and ANGLE_RE.match(other).group(2) is None:  # type: ignore[union-attr]
+                parsed = Angle(parsed.value, default_angle_unit())
         return parsed.degrees / DEGREES_PER[self.unit]
 
     def __add__(self, other: AngleLike) -> Angle:
@@ -387,13 +394,15 @@ class Angle(Drawable):
         return self.degrees
 
     def __eq__(self, other: object) -> bool:
-        """Equal turns of any unit; plain numbers are degrees."""
+        """Equal turns of any unit; plain numbers are in the default angle unit (degrees).
+
+        Angles are unhashable, since equality follows `svg.units.default`; key by ``angle.degrees``.
+        """
         if isinstance(other, bool) or not isinstance(other, (Angle, int, float)):
             return NotImplemented
-        return round(self.degrees, EQUAL_DIGITS) == round(other.degrees if isinstance(other, Angle) else float(other), EQUAL_DIGITS)
+        return round(self.degrees, EQUAL_DIGITS) == round(self._value(other) * DEGREES_PER[self.unit], EQUAL_DIGITS)
 
-    def __hash__(self) -> int:
-        return hash(round(self.degrees, EQUAL_DIGITS))
+    __hash__ = None  # type: ignore[assignment]
 
     def __lt__(self, other: AngleLike) -> bool:
         return self.value < self._value(other)
