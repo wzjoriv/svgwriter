@@ -791,6 +791,43 @@ when it is written. A gradient made outside any <code class="docutils literal no
 <img alt="What the code above draws" src="../_images/guides-themes-9-0.svg" />
 </figure>
 </section>
+<section id="nested-roles-and-inheritance">
+<h2>Nested roles and inheritance<a class="headerlink" href="#nested-roles-and-inheritance" title="Link to this heading">¶</a></h2>
+<p>Roles can be written nested. In a role’s mapping, a key whose value is itself a mapping is a child role
+(<code class="docutils literal notranslate"><span class="pre">man.head</span></code> below); every other key is style. <code class="docutils literal notranslate"><span class="pre">effect</span></code>, <code class="docutils literal notranslate"><span class="pre">path_effect</span></code> and a <code class="docutils literal notranslate"><span class="pre">fill</span></code> or <code class="docutils literal notranslate"><span class="pre">stroke</span></code> gradient or
+pattern are style even though their values are mappings.</p>
+<p>A dotted role inherits from each parent the theme has: <code class="docutils literal notranslate"><span class="pre">man.head</span></code> takes <code class="docutils literal notranslate"><span class="pre">man</span></code>’s style, then its own on top,
+and <code class="docutils literal notranslate"><span class="pre">man.head.smile</span></code> takes both, so the nearest value wins at any depth. A parent written with only child
+roles adds no role of its own. The dotted spelling (<code class="docutils literal notranslate"><span class="pre">&quot;man.head&quot;:</span> <span class="pre">{...}</span></code>) means the same and inherits the same
+way, and so do theme files (<code class="docutils literal notranslate"><span class="pre">[roles.man.head]</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">people</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">roles</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"man"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.foreground}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"stroke-width"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span>
+        <span class="s2">"head"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.surface}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"smile"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.error}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">}},</span>
+    <span class="p">},</span>
+<span class="p">})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">people</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"man.head"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M 48 46 Q 60 56 72 46"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"man.head.smile"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"man"</span><span class="p">)</span>
+
+<span class="n">found</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="s2">"man.head.smile"</span><span class="p">)</span>      <span class="c1"># where each value comes from</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">chain</span><span class="p">)</span>                            <span class="c1"># ('man', 'man.head', 'man.head.smile')</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">origins</span><span class="p">))</span>                    <span class="c1"># {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head.smile'}</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-themes-10-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-10-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>Each role’s rule in the output holds its whole merged style, so an element needs only its own class and
+every renderer and exporter sees the same look. <code class="docutils literal notranslate"><span class="pre">theme.resolve(role)</span></code> gives the merged style, the role each
+property came from and the chain of roles merged, for finding where a value is set. The effect a parent
+names is inherited too; <code class="docutils literal notranslate"><span class="pre">&quot;effect&quot;:</span> <span class="pre">&quot;none&quot;</span></code> on the child drops it. State roles (below) do not inherit: their
+rules apply over the role’s own rule.</p>
+</section>
 <section id="role-states">
 <h2>Role states<a class="headerlink" href="#role-states" title="Link to this heading">¶</a></h2>
 <p>A role named <code class="docutils literal notranslate"><span class="pre">&lt;role&gt;.hover</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;role&gt;.active</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;role&gt;.focus</span></code> styles the elements of <code class="docutils literal notranslate"><span class="pre">&lt;role&gt;</span></code> in that state, as a
@@ -799,9 +836,11 @@ Viewers that are not interactive (images, PDF, video, office formats) show the r
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">ui</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">roles</span><span class="o">=</span><span class="p">{</span>
-    <span class="s2">"button"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.primary}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"rx"</span><span class="p">:</span> <span class="s2">"6"</span><span class="p">},</span>
-    <span class="s2">"button.hover"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"=lighten(</span><span class="si">{palette.primary}</span><span class="s2">, 0.1)"</span><span class="p">},</span>
-    <span class="s2">"button.active"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"=darken(</span><span class="si">{palette.primary}</span><span class="s2">, 0.1)"</span><span class="p">},</span>
+    <span class="s2">"button"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.primary}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"rx"</span><span class="p">:</span> <span class="s2">"6"</span><span class="p">,</span>
+        <span class="s2">"hover"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"=lighten(</span><span class="si">{palette.primary}</span><span class="s2">, 0.1)"</span><span class="p">},</span>
+        <span class="s2">"active"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"=darken(</span><span class="si">{palette.primary}</span><span class="s2">, 0.1)"</span><span class="p">},</span>
+    <span class="p">},</span>
 <span class="p">})</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">ui</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">)</span>
@@ -841,7 +880,7 @@ is the element’s document theme, else a <code class="docutils literal notransl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-12-0.svg" />
 </figure>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[motion]</span>
 <span class="n">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4</span>
@@ -965,7 +1004,7 @@ follow their sources:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-themes-12-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-12-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-themes-13-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-13-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>A role value may also be a reference, <code class="docutils literal notranslate"><span class="pre">&quot;{palette.primary}&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;{fonts.sizes.title}&quot;</span></code>, alone or inside
@@ -995,7 +1034,7 @@ follow the light side’s own changes:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-14-0.svg" />
 </figure>
 <p>SVG and HTML output write the dark side’s rules under <code class="docutils literal notranslate"><span class="pre">&#64;media</span> <span class="pre">(prefers-color-scheme:</span> <span class="pre">dark)</span></code>, so one file shows
 the right side in any browser. In notebooks the drawing follows the notebook’s own theme in VS Code and
@@ -1045,7 +1084,7 @@ Derived values follow their sources: replacing <code class="docutils literal not
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-themes-14-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-14-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-themes-15-0.svg"><img alt="What the code above draws" src="../_images/guides-themes-15-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -1171,7 +1210,7 @@ elsewhere they convert at 96 per inch. <code class="docutils literal notranslate
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-16-0.svg" />
 </figure>
 </section>
 <section id="fonts">
@@ -1266,7 +1305,7 @@ so threads and async tasks each keep their own; outside any block the default is
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-themes-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-themes-17-0.svg" />
 </figure>
 </section>
 <section id="theme-files">
@@ -1407,6 +1446,7 @@ new keys change. A theme built directly with <code class="docutils literal notra
 </li>
 <li><a class="reference internal" href="#hand-drawn-roles-path-effects">Hand-drawn roles: path effects</a></li>
 <li><a class="reference internal" href="#gradient-and-pattern-roles">Gradient and pattern roles</a></li>
+<li><a class="reference internal" href="#nested-roles-and-inheritance">Nested roles and inheritance</a></li>
 <li><a class="reference internal" href="#role-states">Role states</a></li>
 <li><a class="reference internal" href="#motion">Motion</a></li>
 <li><a class="reference internal" href="#built-in-themes">Built-in themes</a></li>

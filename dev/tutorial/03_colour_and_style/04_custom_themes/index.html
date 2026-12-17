@@ -464,7 +464,8 @@ theme kept in a TOML file.</p>
 <p><code class="docutils literal notranslate"><span class="pre">replace</span></code> makes a new theme from an existing one: here the dark theme with a pink main colour and a serif font.
 A value starting with <code class="docutils literal notranslate"><span class="pre">=</span></code> works like a spreadsheet formula, so <code class="docutils literal notranslate"><span class="pre">&quot;=readable({palette.primary})&quot;</span></code> picks a text
 colour that stays readable on the pink. A role can carry an <code class="docutils literal notranslate"><span class="pre">effect</span></code> too: the title gets a short long shadow
-and the cards float higher, with a pink edge.</p>
+and the cards float higher, with a pink edge. Roles nest: inside <code class="docutils literal notranslate"><span class="pre">&quot;arrow&quot;</span></code>, the mappings <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;head&quot;</span></code> are
+the roles <code class="docutils literal notranslate"><span class="pre">arrow.line</span></code> and <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code>, and both inherit the <code class="docutils literal notranslate"><span class="pre">opacity</span></code> set on <code class="docutils literal notranslate"><span class="pre">arrow</span></code> itself.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"brand"</span><span class="p">,</span>
     <span class="n">palette</span><span class="o">=</span><span class="p">{</span>
@@ -477,6 +478,7 @@ and the cards float higher, with a pink edge.</p>
     <span class="n">roles</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"card"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.primary}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"effect"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"elevation"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}},</span>
         <span class="s2">"title"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"effect"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"long_shadow"</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.accent}</span><span class="s2">"</span><span class="p">}},</span>
+        <span class="s2">"arrow"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.accent}</span><span class="s2">"</span><span class="p">},</span> <span class="s2">"head"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.accent}</span><span class="s2">"</span><span class="p">}},</span>
     <span class="p">},</span>
 <span class="p">)</span>
 <span class="n">card</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
@@ -543,6 +545,9 @@ card</span></a> puts this module together in a themed card.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_brand.toml"</span><span class="p">)</span>
 <span class="n">card</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_brand.svg"</span><span class="p">)</span>
 <span class="n">card</span><span class="p">(</span><span class="n">dusk</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_dusk.svg"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WindowsPath('04_dusk.svg')
 </pre></div>
 </div>
 </section>
