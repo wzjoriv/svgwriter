@@ -47,6 +47,14 @@ T = TypeVar("T")
 C = TypeVar("C", bound="Element | str")
 
 AttrValue = Any
+"""A value for ``attrs=``, written as the attribute's SVG text.
+
+Examples
+--------
+>>> import svgwriter as svg
+>>> svg.rect(0, 0, 4, 4, attrs={"data-kind": "key", "rx": 1}).get("data-kind")
+'key'
+"""
 _ABSENT: Any = object()
 
 

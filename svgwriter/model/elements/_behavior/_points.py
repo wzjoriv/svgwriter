@@ -324,7 +324,16 @@ class Points(_Host):
 
 
 class BaselinePoints(_Host):
-    """Points on the first baseline of a text, at the left, centre and right of its box."""
+    """Points on the first baseline of a text, at the left, centre and right of its box.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> label = svg.text("Total", font_size=12)
+    >>> label.baseline_center = (50, 20)
+    >>> label.baseline_center
+    Point(x=50.0, y=20.0)
+    """
 
     __slots__ = ()
 
