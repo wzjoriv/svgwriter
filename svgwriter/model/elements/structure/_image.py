@@ -52,7 +52,9 @@ class Image(
     x, y : length or point, optional
         Top-left corner; a point (``svg.Image(pixels, corner)``) fills both. Defaults to None.
     width, height : length, optional
-        Display size; defaults to the pixel size for embedded images.
+        Display size; defaults to the pixel size for embedded images. Giving only one derives the
+        other from the pixel aspect ratio, so the image is not letterboxed (a percentage on its own
+        cannot be scaled, so the other side keeps the pixel count).
     alpha : array or float, optional
         Separate alpha, broadcastable to ``(H, W)``. Defaults to None.
     space : str, optional
@@ -96,6 +98,9 @@ class Image(
     >>> img = svg.Image(np.zeros((2, 3, 3)), x=10)
     >>> img.shape, img.width, img.alpha
     ((2, 3), 3.0, 1.0)
+    >>> wide = svg.Image(np.zeros((2, 4, 3)), width=100)
+    >>> wide.width, wide.height
+    (100.0, 50.0)
     >>> img.color = img.color.mix("red", 1.0)
     >>> img.rgba()[0, 0].tolist()
     [1.0, 0.0, 0.0, 1.0]
@@ -296,10 +301,21 @@ class Image(
 
     def _default_size(self) -> None:
         rows, columns = self.pixels.shape  # type: ignore[union-attr]
-        if self.get("width") is None:
+        width, height = self.get("width"), self.get("height")
+        if width is None and height is None:
             self.set("width", columns)
-        if self.get("height") is None:
             self.set("height", rows)
+        elif width is None:
+            self.set("width", self._scaled(height, columns / rows, columns))
+        elif height is None:
+            self.set("height", self._scaled(width, rows / columns, rows))
+
+    @staticmethod
+    def _scaled(side: Any, ratio: float, fallback: int) -> Any:
+        """The other side from one given, keeping the pixel aspect; a percentage cannot be scaled, so it gets the pixel count."""
+        if isinstance(side, str):
+            return fallback
+        return side * ratio
 
     @property
     def pixels(self) -> Pixels | None:

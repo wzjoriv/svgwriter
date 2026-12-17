@@ -68,18 +68,17 @@ def poster(doc: svg.Document, *, theme: str = "project", hue: float = 0, title: 
     doc.text("We meet at the flag and walk the beach together", x=MARGIN, y=SHORE - 4,
              font_family=TEXT).as_role("caption", "on_photo")
 
-    doc.text("What to bring", x=MARGIN, y=SHORE + 13, font_family=DISPLAY).as_role("subtitle")
-    items = bring(width - 2 * MARGIN, family=TEXT, gap=6)
-    items.top_left = (MARGIN, SHORE + 18)
+    bring_title = doc.text("What to bring", font_family=DISPLAY).as_role("subtitle")
+    bring_title.place(MARGIN, SHORE + 13, at="bottom_left")
+    items = bring(width - 2 * MARGIN, family=TEXT, gap=6).below(bring_title, gap=5, align="left")
     doc += items
 
-    doc.text("The morning", x=MARGIN, y=SHORE + 60, font_family=DISPLAY).as_role("subtitle")
-    plan = schedule(width - 2 * MARGIN, family=TEXT, gap=2)
-    plan.matrix = svg.Matrix.translate(MARGIN, SHORE + 66)
+    plan_title = doc.text("The morning", font_family=DISPLAY).as_role("subtitle").below(items, gap=8, align="left")
+    plan = schedule(width - 2 * MARGIN, family=TEXT, gap=2).below(plan_title, gap=6, align="left")
     doc += plan
 
-    doc.text("Gloves, bags and tea are provided.", x=MARGIN, y=height - 30, font_family=TEXT,
-             font_weight="bold").as_role("text")
+    doc.text("Gloves, bags and tea are provided.", font_family=TEXT, font_weight="bold").as_role("text").below(
+        plan, gap=10, align="left")
     doc += footer(ORGANISER, signup=SIGNUP_URL, credit=PROJECT_URL, width=width, y=height - 20, margin=MARGIN,
                   family=TEXT)
     return doc

@@ -38,6 +38,7 @@ htmlcov/
 docs/_build/
 docs/_snippets/
 docs/_gallery/
+docs/tutorial/
 
 # ---- Environments ----
 .env

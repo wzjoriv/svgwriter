@@ -4,7 +4,7 @@ This page covers SMIL: animations written into the SVG for browsers, PowerPoint 
 things from Python instead, with `update(t)`, reusable per-frame animations and baking into SMIL (and combining the
 two), see [Scenes and video](scenes-and-video.md). `svg.interpolate` and the easing curves are at the end
 of this page ([Easing](#easing), [Tweening and morphing](#tweening-and-morphing)); your own interpolators
-are in [Extending](extending.md).
+are in [Extending: motion](extending/motion.md).
 
 ## SMIL in the document
 
@@ -392,4 +392,4 @@ svg.registry.interpolator.unregister("whole_widths")
 ```
 
 Packages ship interpolators through the `svgwriter.interpolator` entry-point group (see
-[Extending svgwriter](extending.md)).
+[Write an extension](extending/packages.md)).

@@ -31,6 +31,7 @@ extensions = [
     "sphinx_design",
     "snippet_images",
     "gallery_svgs",
+    "tutorial_pages",
 ]
 
 autodoc_default_options = {
@@ -70,7 +71,7 @@ html_logo = "_static/logo/logo.svg"
 html_favicon = "_static/logo/favicon.ico"
 html_extra_path = ["_gallery"]
 html_css_files = ["custom.css"]
-html_js_files = ["sidebar.js"]
+html_js_files = ["replay.js"]
 templates_path = ["_templates"]
 html_context = {
     "docs_channel": DOCS_CHANNEL,
