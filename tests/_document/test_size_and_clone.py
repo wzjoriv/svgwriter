@@ -42,3 +42,9 @@ def test_clone_is_deep():
     twin.width = 99
     assert len(twin.root) == len(doc.root) + 1 and doc.width == 60
     assert copy.deepcopy(doc).to_string() == doc.to_string() and doc.copy().to_string() == doc.to_string()
+
+
+def test_size_reads_back_width_and_height():
+    assert svg.Document(100, 50).size == (100.0, 50.0)
+    assert svg.Document(size="a4").size == (svg.mm(210), svg.mm(297))
+    assert svg.Document().size == (None, None)
