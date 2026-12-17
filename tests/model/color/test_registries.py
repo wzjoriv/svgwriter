@@ -136,7 +136,9 @@ def test_profile_name_in_exports(press):
     svg.registry.profile("wide", Profile.builtin("Display P3"))
     try:
         png = svg.export.export(doc, "png", icc="wide")
-        assert png == svg.export.export(doc, "png", icc="display-p3")
+        stored = svg.Pixels.decode(png, profile="srgb").to_array()
+        assert b"iCCP" in png
+        assert np.array_equal(stored, svg.Pixels.decode(svg.export.export(doc, "png", icc="display-p3"), profile="srgb").to_array())
     finally:
         svg.registry.profile.unregister("wide")
 

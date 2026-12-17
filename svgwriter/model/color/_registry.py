@@ -14,10 +14,11 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from os import PathLike
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..._internal._drawable import Drawable
 from ..._internal._registry import Registry
 from ._constants import (
     BUILTIN_PROFILES,
@@ -26,17 +27,22 @@ from ._constants import (
     COLOR_SPACE_NAMES,
     CSS_FALLBACK_SPACE,
     PROFILE_SPACE_INTENT,
+    SPACE_PREVIEW_CELL,
+    SPACE_PREVIEW_STEPS,
     WHITE_POINT_ROOT,
 )
 
 __all__ = ["PROFILES", "SPACES", "ProfileRegistry", "Space", "SpaceRegistry"]
+
+if TYPE_CHECKING:
+    from ...types import ProfileLike
 
 ArrayConvert = Callable[[np.ndarray], Any]
 Range = tuple[float | None, float | None]
 
 
 @dataclass(frozen=True)
-class Space:
+class Space(Drawable):
     """A colour space: how its three channels convert to and from CIE XYZ (D65), and what they are called.
 
     Parameters
@@ -76,6 +82,25 @@ class Space:
     hue: int | None = None
     css: str = CSS_FALLBACK_SPACE
 
+    def __svgwriter__(self) -> Any:
+        """A strip per channel: the channel swept across its range, the others at their middle, in sRGB."""
+        from ..elements import Group
+        from ._space_arrays import convert_array
+
+        ranges = [(0.0 if low is None else low, 1.0 if high is None else high)
+                  for low, high in (self.ranges or ((None, None),) * len(self.channels))]
+        steps = np.linspace(0.0, 1.0, SPACE_PREVIEW_STEPS)
+        middle = np.array([(low + high) / 2 for low, high in ranges])
+        group = Group()
+        for row, (low, high) in enumerate(ranges):
+            values = np.tile(middle, (SPACE_PREVIEW_STEPS, 1))
+            values[:, row] = low + (high - low) * steps
+            rgb = np.clip(convert_array(np.asarray(self.to_xyz(values), dtype=float), WHITE_POINT_ROOT, "srgb"), 0, 1)
+            for column, color in enumerate(rgb):
+                group.rect(column * SPACE_PREVIEW_CELL, row * SPACE_PREVIEW_CELL, SPACE_PREVIEW_CELL,
+                           SPACE_PREVIEW_CELL, fill=tuple(color.tolist()))
+        return group
+
     def __post_init__(self) -> None:
         object.__setattr__(self, "channels", tuple(str(c).lower() for c in self.channels))
         if self.ranges is not None:
@@ -109,7 +134,7 @@ class SpaceRegistry(Registry[Space]):
     def __call__(self, name: str, *, to_xyz: ArrayConvert | None = None,  # type: ignore[override]
                  from_xyz: ArrayConvert | None = None, channels: Sequence[str] | None = None,
                  ranges: Sequence[Range] | None = None, hue: int | None = None, css: str = CSS_FALLBACK_SPACE,
-                 profile: Any = None, replace: bool = False) -> Space:
+                 profile: ProfileLike | None = None, replace: bool = False) -> Space:
         """Register the space *name* and return it: from its conversions, or from a 3-channel ICC profile.
 
         Parameters

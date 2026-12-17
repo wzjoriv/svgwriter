@@ -105,7 +105,7 @@ def test_raster_formats_refuse_what_they_cannot_hold(cmyk_profile):
         red().export("webp", icc="srgb")
     with pytest.raises(ValueError, match="RGB profiles, not CMYK"):
         red().export("png", icc=cmyk_profile)
-    with pytest.raises(ValueError, match="unknown ICC profile 'adobe'"):
+    with pytest.raises(ValueError, match="unknown profile 'adobe'"):
         red().export("png", icc="adobe")
     with pytest.raises(ValueError, match="not a readable ICC profile"):
         red().export("png", icc=b"nonsense")
