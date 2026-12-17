@@ -259,6 +259,13 @@ class Output:
         See Also
         --------
         render_png : Encode the result as PNG bytes.
+        to_image : The page as an ``<image>`` element that can be added and saved.
+        svgwriter.Image : Wrap an array (``svg.Image(arr)``) to place or save the pixels.
+
+        Notes
+        -----
+        The result is a plain array, so it has no ``.save``; use :meth:`to_image` or
+        ``svg.Image(arr)`` for an element, or :meth:`render_png` for PNG bytes.
 
         Examples
         --------
