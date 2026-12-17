@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="540" viewBox="0 0 960 540" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="960" height="540" viewBox="0 0 960 540" version="1.1">
   <style id="svgwriter-hover" type="text/css">#g1:hover { opacity:0.85 !important } #g2:hover { opacity:0.85 !important } #g3:hover { opacity:0.85 !important }</style>
   <style id="svgwriter-theme" type="text/css">.role-background { fill:#070b14;stroke:none }
 .role-box { fill:#0f172a;stroke:#1e293b;stroke-width:1px }
@@ -220,7 +220,7 @@
       <text x="924" y="508" style="text-anchor:end" class="role-caption">made with svgwriter</text>
     </a>
   </g>
-  <g transform="translate(227.9062 110)">
+  <g transform="translate(227.9062 110)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:28,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="db5743995509f267">
     <g transform="translate(250.875 72.5625)">
       <text style="letter-spacing:4;font-size:96;font-weight:bold;text-anchor:middle" class="role-text"><tspan visibility="hidden">Star</tspan> <tspan visibility="hidden">Drift</tspan></text>
       <text style="letter-spacing:4;font-size:96;font-weight:bold;text-anchor:middle;fill:url(#linearGradient1);stroke:#2f3338;stroke-width:1.332;filter:url(#filter1)" class="role-text"><tspan visibility="hidden">Star </tspan>Drift</text>
@@ -228,7 +228,7 @@
     </g>
     <text style="font-size:20;text-anchor:middle" class="role-caption" transform="translate(252.0938 120.7305)">A journey past the last lighthouse</text>
     <text style="letter-spacing:6;font-size:22;font-weight:bold;text-anchor:middle;filter:url(#filter3)" class="role-prompt" transform="translate(252.0938 173.0312)">PRESS START<animate attributeName="opacity" values="1;0;1" begin="0s" dur="1.2s" repeatCount="indefinite"/></text>
-    <g transform="translate(142.0938 205.6934)">
+    <g transform="translate(142.0938 205.6934)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;measure&quot;:&quot;geometry&quot;,&quot;gap&quot;:12}" svgwriter:hash="29228f512c39411c">
       <g id="g1">
         <rect x="0" y="0" width="220" height="36" rx="18" stroke-width="1.125" fill="#ecd4c2" stroke="#b45309" filter="url(#filter4)">
           <animate attributeName="opacity" values="1;1;0.55;1;0.8;1;1" calcMode="discrete" dur="2.5s" repeatCount="indefinite"/>

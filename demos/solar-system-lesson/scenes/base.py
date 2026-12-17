@@ -3,8 +3,6 @@
 import svgwriter as svg
 
 MARGIN = 80
-TITLE_BASELINE = 62      # below the heading's top, for the theme's 64 px title
-SUBTITLE_BASELINE = 112  # and its 26 px subtitle, 10 px under the title
 
 
 class LessonSlide(svg.Scene):
@@ -35,12 +33,9 @@ class LessonSlide(svg.Scene):
 
     @staticmethod
     def heading(title: str, subtitle: str, *, x: float = MARGIN, y: float = MARGIN) -> svg.Group:
-        """A title over a subtitle, the block's top-left corner at (x, y), fading in.
-
-        The lines sit on explicit baselines rather than in a `VStack`: the frame renderer drops a transform
-        on a text element, so stacked text would overlap in the GIF and video.
-        """
-        block = svg.Group(svg.text(title, x=x, y=y + TITLE_BASELINE).as_role("title"),
-                          svg.text(subtitle, x=x, y=y + SUBTITLE_BASELINE).as_role("subtitle"))
+        """A title over a subtitle, the block's top-left corner at (x, y), fading in."""
+        block = svg.VStack(svg.text(title).as_role("title"), svg.text(subtitle).as_role("subtitle"), gap=10,
+                           align="start")
+        block.place(x, y, at="top_left")
         block.animate.fade_in(0.8)
         return block

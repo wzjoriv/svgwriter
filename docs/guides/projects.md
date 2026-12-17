@@ -310,13 +310,15 @@ styled by theme roles so they follow `theme.toml`.
 
 `svgwriter preview` serves `http://127.0.0.1:8000/` and opens it in a browser (`--port` and
 `--open/--no-open` override the manifest). The page shows the drawing large at the top, with a tab per
-page or scene when there are several, and the controls the entry declares with `@svg.widgets.controls` in
-a panel: on the right in wide windows, below the drawing in narrow or portrait ones. It uses only the
+page or scene when there are several, and the controls its page or scene declares with
+`@svg.widgets.controls` (a scene class declares them for its `__init__` parameters) in a panel: on the right in
+wide windows, below the drawing in narrow or portrait ones. Selecting another tab swaps the panel to that
+tab's controls, and a tab with none hides it; a control name several pages declare is one shared value. It uses only the
 standard library and plain HTML, follows the system's light or dark mode, and every control works from the
 keyboard.
 
-Moving a control redraws only what the page shows, in memory: each page as SVG, each scene as animated SVG
-with its per-frame animations baked into SMIL. No output file is written, so a slider tick costs one drawing, not a
+Moving a control redraws, in memory, only the pages and scenes that declare it: each page as SVG, each scene
+as animated SVG with its per-frame animations baked into SMIL. No output file is written, so a slider tick costs one drawing, not a
 build. The page waits for a short pause in the input (`debounce_ms`) and keeps only the newest request:
 values that arrive while a drawing runs are merged, the latest win, and a stale answer is dropped. The
 status line under the drawing gives the time each drawing took; an error shows its traceback there too,

@@ -61,8 +61,9 @@ class HeroBanner(svg.Scene):
             if rx or ry:
                 self.attach(circle, drift, rx=rx, ry=ry, turns=turns, phase=phase, period=self.duration)
         doc += glint(cx - 14, cy - 18)
-        doc += headline_block(self.headline, TAGLINE, x=PAD, y=150)
-        doc += cta_button(self.action, x=PAD, y=228)
+        copy = headline_block(self.headline, TAGLINE, x=PAD, y=150)
+        doc += copy
+        doc += cta_button(self.action, x=PAD, y=0).below(copy, gap=32, align="left")
 
 
 # %% [markdown]

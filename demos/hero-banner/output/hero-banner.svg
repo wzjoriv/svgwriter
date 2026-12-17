@@ -43,9 +43,9 @@
     <text x="64" y="150" style="font-size:44;font-weight:bold" class="role-title">Ideas that flow</text>
     <text x="64" y="192" style="font-size:18" class="role-subtitle">Sketch, iterate and ship drawings from plain Python.</text>
   </g>
-  <g id="g1">
-    <rect x="64" y="228" width="168" height="52" rx="26" class="role-button"/>
-    <text x="148" y="260" style="font-size:18;font-weight:bold;text-anchor:middle" class="role-button-label">Get started</text>
+  <g id="g1" transform="translate(0.8701 227.9814)">
+    <rect x="64" y="0" width="168" height="52" rx="26" class="role-button"/>
+    <text x="148" y="32" style="font-size:18;font-weight:bold;text-anchor:middle" class="role-button-label">Get started</text>
     <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
   </g>
 </svg>
