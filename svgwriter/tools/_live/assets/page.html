@@ -1,11 +1,52 @@
-<!doctype html><html lang='en'><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'><title>{title}</title><style>{style}</style>
-<header><h1>{title}</h1><nav id='svgwriter-tabs' role='tablist' aria-label='Pages and scenes'></nav>
-<button type='button' id='svgwriter-build'{build_hidden} title='Write the output files into the output folder'>
-Export</button></header>
-<main class='layout-{layout}'><section class='stage' aria-label='Drawing'>
-<div id='svgwriter-canvas' class='canvas fit-{fit} backdrop-{backdrop}'{backdrop_style}></div>
-<p id='svgwriter-status' class='status' role='status' aria-live='polite'></p>
-<pre id='svgwriter-error' class='error' role='alert' hidden></pre></section>
-<aside id='svgwriter-panel' class='panel' aria-label='Controls'{panel_hidden}>{form}</aside></main>
-<script id='svgwriter-state' type='application/json'>{state}</script><script>{script}</script></html>
+<!--
+  The live preview page, served by `svgwriter show` and `svgwriter project`.
+
+  Places filled in when the page is served (see _live/_page.py, render_page):
+    {{ title }}          page title, already HTML-escaped
+    {{ style }}          the contents of page.css
+    {{ script }}         the contents of page.js
+    {{ layout }}         "auto" or "right": where the controls panel sits (class layout-...)
+    {{ fit }}            "contain" or "actual": how the drawing is sized (class fit-...)
+    {{ backdrop }}       "checker", "light", "dark" or "custom": the canvas backdrop (class backdrop-...)
+    {{ backdrop_style }} a ready-made style attribute (with a leading space) for a custom backdrop, or empty
+    {{ build_hidden }}   " hidden" to hide the Export button, or empty
+    {{ panel_hidden }}   " hidden" to hide the controls panel, or empty
+    {{ form }}           the controls' HTML (built in _form.py)
+    {{ state }}          the page's first state as JSON; page.js reads it
+
+  Comments and layout are removed when the file is loaded, so write it for people.
+  Keep an attribute that is followed by a place on the same line, as in id='x'{{ build_hidden }}.
+-->
+<!doctype html>
+<html lang='en'>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>{{ title }}</title>
+<style>{{ style }}</style>
+
+<!-- Top bar: title, one tab per page or scene, export button -->
+<header>
+  <h1>{{ title }}</h1>
+  <nav id='svgwriter-tabs' role='tablist' aria-label='Pages and scenes'></nav>
+  <button type='button' id='svgwriter-build'{{ build_hidden }}
+    title='Write the output files into the output folder'>
+    Export
+  </button>
+</header>
+
+<main class='layout-{{ layout }}'>
+  <!-- The drawing, a status line and the error text (hidden until there is an error) -->
+  <section class='stage' aria-label='Drawing'>
+    <div id='svgwriter-canvas' class='canvas fit-{{ fit }} backdrop-{{ backdrop }}'{{ backdrop_style }}></div>
+    <p id='svgwriter-status' class='status' role='status' aria-live='polite'></p>
+    <pre id='svgwriter-error' class='error' role='alert' hidden></pre>
+  </section>
+
+  <!-- The controls -->
+  <aside id='svgwriter-panel' class='panel' aria-label='Controls'{{ panel_hidden }}>{{ form }}</aside>
+</main>
+
+<!-- First state, then the script that uses it -->
+<script id='svgwriter-state' type='application/json'>{{ state }}</script>
+<script>{{ script }}</script>
+</html>

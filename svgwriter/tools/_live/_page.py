@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .._assets import asset
+from .._assets import asset, fill
 
 __all__ = ["page_style", "render_page"]
 
@@ -19,7 +19,7 @@ def page_style() -> str:
 
 
 def render_page(**fields: Any) -> str:
-    """The live page: ``assets/page.html`` with *fields* in its ``{name}`` places, and its style and script.
+    """The live page: ``assets/page.html`` with *fields* in its ``{{ name }}`` places, and its style and script.
 
     Parameters
     ----------
@@ -33,4 +33,4 @@ def render_page(**fields: Any) -> str:
     str
         The whole HTML page.
     """
-    return asset(_PACKAGE, "page.html").format(style=page_style(), script=asset(_PACKAGE, "page.js"), **fields)
+    return fill(asset(_PACKAGE, "page.html"), style=page_style(), script=asset(_PACKAGE, "page.js"), **fields)
