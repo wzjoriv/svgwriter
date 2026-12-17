@@ -13,21 +13,21 @@ import svgwriter as svg
 ```
 
 `Image.open` reads a JPEG or PNG into pixels. Both photos are 800 pixels wide, so their pixel grids line up
-with an 800-unit document. Photos make large SVGs, so each result is shown here as a half-size picture.
+with an 800-unit document. An image shows itself, like any element.
 
 ```python
 city = svg.Image.open("assets/tokyo.jpg")
 mountain = svg.Image.open("assets/fuji.jpg")
 ROWS, COLUMNS = city.shape
 print(city.shape, mountain.shape)
-svg.Image(city.rasterize(scale=0.5))
+city
 ```
 
 ```text
 (471, 800) (533, 800)
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="404"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="480"></p>
 
 ## A word filled with a photo
 
@@ -42,10 +42,10 @@ word.center = city.center
 filled = svg.Document(COLUMNS, ROWS)
 filled.rect(0, 0, COLUMNS, ROWS, fill="#0b1020")
 filled += svg.Image(city.pixels & word)
-svg.Image(filled.rasterize(scale=0.5))
+filled
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="404"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="480"></p>
 
 ## A knockout poster
 
@@ -58,28 +58,27 @@ title = svg.text("FUJI", font_size=210, **BOLD)
 title.bottom_center = city.bottom_center - (0, 36)
 poster = svg.Document(COLUMNS, ROWS)
 poster += svg.Image((sky - title) | city.pixels)
-svg.Image(poster.rasterize(scale=0.5))
+poster
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="404"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="480"></p>
 
 ## Duotone
 
 Turn the mountain grey and stretch it to the full range, then `composite` it with two colours: `"multiply"`
-tints the light parts coral and `"screen"` lifts the shadows to deep violet.
+tints the light parts coral and `"screen"` lifts the shadows to deep violet. A colour goes in as it is, by
+name or hex, and lies under every pixel.
 
 ```python
 grey = mountain.to_array().mean(axis=2, keepdims=True)
 grey = (grey - grey.min()) / np.ptp(grey)
-coral = np.array([[[1.0, 0.55, 0.45, 1.0]]])
-violet = np.array([[[0.12, 0.1, 0.35, 1.0]]])
-duotone = svg.Image(np.repeat(grey, 3, axis=2)).pixels.composite(coral, "multiply").composite(violet, "screen")
+duotone = svg.Image(np.repeat(grey, 3, axis=2)).pixels.composite("#ff8c73", "multiply").composite("#1f1a59", "screen")
 print_ = svg.Document(*mountain.shape[::-1])
 print_ += svg.Image(duotone)
-svg.Image(print_.rasterize(scale=0.5))
+print_
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="404"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="480"></p>
 
 ## Halftone
 
@@ -97,17 +96,17 @@ rows, columns = dark.shape
 y, x = (np.mgrid[0:rows, 0:columns] + 0.5) * STEP
 
 halftone = svg.Document(columns * STEP, rows * STEP)
-halftone.rect(0, 0, columns * STEP, rows * STEP, fill="#f8f4ec")
+halftone.rect(0, 0, columns * STEP, rows * STEP, fill="white")
 halftone.add(svg.batch.circles(x.ravel(), y.ravel(), 0.6 * STEP * np.sqrt(dark).ravel(), fill="#1e293b"))
 print(len(halftone[-1]), "circles")
-svg.Image(halftone.rasterize(scale=0.5))
+halftone
 ```
 
 ```text
 6700 circles
 ```
 
-<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="404"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
 
 Save them. Next: [4.3 Photo colours](../03_photo_colours/) changes a photo's colours in OKLCH.
 
@@ -116,4 +115,8 @@ filled.save("02_filled.svg")
 poster.save("02_poster.svg")
 print_.save("02_duotone.svg")
 halftone.save("02_halftone.svg")
+```
+
+```text
+WindowsPath('02_halftone.svg')
 ```
