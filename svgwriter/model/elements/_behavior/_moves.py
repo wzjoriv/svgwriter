@@ -7,12 +7,15 @@ from __future__ import annotations
 from numbers import Real
 from typing import TYPE_CHECKING, Any, Literal
 
+from ...._internal._constants import MATRIX_3D
 from ...._internal._page import split_length
 from ...transform.matrix import Matrix, Point
+from ...transform.matrix3d import Matrix3D
 from ...transform.ops import TransformOp
 from ...transform.transform import Transform, as_transform
 from ...units.angles import Angle
 from ...units.lengths import Length
+from ._space import SpaceMethods
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
@@ -52,7 +55,7 @@ def fitted_box(box: Any, current: Any, mode: str, at: str) -> Any:
     return BBox(goal.x - here.x, goal.y - here.y, width, height)
 
 
-_TRANSFORMS = (Transform, TransformOp, Matrix)
+_TRANSFORMS = (Transform, TransformOp, Matrix, Matrix3D)
 
 
 def _as_matrix(value: TransformLike) -> Matrix:
@@ -71,8 +74,8 @@ else:
     _Host = object
 
 
-class TransformMethods(_Host):
-    """Translate, rotate, scale, skew and operators; mixed into :class:`~svgwriter.model.elements.Transformable`."""
+class TransformMethods(SpaceMethods, _Host):
+    """Translate, rotate, scale, skew, the 3D transforms and operators; mixed into :class:`~svgwriter.model.elements.Transformable`."""
 
     __slots__ = ()
 
@@ -114,7 +117,10 @@ class TransformMethods(_Host):
             op = Matrix.translate(p.x, p.y) @ op @ Matrix.translate(-p.x, -p.y)
         before = self.matrix
         sx, sy = self._page_shift()
+        space = self.__dict__.get(MATRIX_3D)
         self.matrix = before @ op if local else op @ before
+        if space is not None:
+            self._store_3d(space @ op if local else Matrix3D.from_matrix(op) @ space)
         if local:
             lx, ly = before.a * lx + before.c * ly, before.b * lx + before.d * ly
         else:
@@ -310,8 +316,8 @@ class TransformMethods(_Host):
 
         Parameters
         ----------
-        transform : Transform, Matrix or str
-            The transform to compose.
+        transform : Transform, Matrix, Matrix3D or str
+            The transform to compose; a :class:`~svgwriter.Matrix3D` composes in 3D (CSS ``matrix3d``).
         local : bool, optional
             Apply in the element's own frame. Defaults to False.
 
@@ -326,6 +332,8 @@ class TransformMethods(_Host):
         >>> svg.rect(0, 0, 1, 1).apply("translate(4 5)").position
         Point(x=4.5, y=5.5)
         """
+        if isinstance(transform, Matrix3D):
+            return self._compose_3d(transform, local, None, pivot=False)
         return self._compose(_as_matrix(transform), local, pivot=False)
 
     def fit(self, box: BBox | Element | tuple[float, float], *, mode: FitMode = "contain",

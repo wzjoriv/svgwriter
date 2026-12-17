@@ -113,7 +113,7 @@ from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, T
 from .model.pathdata import BBox, PathData
 from .model.theme import Theme
 from .model.theme.theme import themes
-from .model.transform import Matrix, Point, Transform
+from .model.transform import Matrix, Matrix3D, Point, Transform
 from .model.units import (
     Angle,
     Length,
@@ -151,7 +151,7 @@ if TYPE_CHECKING:
     from .library.math import latex
     from .model.elements.structure import Pixels
 
-__version__ = "2.32.0"
+__version__ = "2.33.0"
 __author__ = "Josue N Rivera"
 
 _LAZY = {
@@ -205,6 +205,7 @@ __all__ = [
     "FuncIRI",
     "Length",
     "Matrix",
+    "Matrix3D",
     "MeetOrSlice",
     "PageSize",
     "PaintKeyword",

@@ -17,8 +17,8 @@ from typing import Any
 from ..._internal import _platform
 from ...document import Document
 from ..widgets import Control
-from ._constants import EXIT_SECONDS, PORT, PORT_TRIES, RECONNECT_SECONDS, TEMP_PREFIX, WAIT_STEP
-from ._server import ShowServer
+from ._constants import BLANK, EXIT_SECONDS, PORT, PORT_TRIES, RECONNECT_SECONDS, TEMP_PREFIX, WAIT_STEP
+from ._server import Panel, ShowServer
 
 __all__ = ["BrowserBackend", "LiveTab", "save_temporary", "tab"]
 
@@ -114,7 +114,6 @@ class LiveTab:
         """
         with self._lock:
             server = self._start()
-            server.panel({}, {}, None)
             server.push(document._repr_svg_())
             self._open(server)
 
@@ -138,7 +137,7 @@ class LiveTab:
         server = self.server
         if server is None or not self.opened:
             return
-        if server.controls and _interactive():
+        if server.panels and _interactive():
             self.announce(f"svgwriter: controls at {server.url}; press Ctrl+C to stop")
             try:
                 while True:
@@ -179,25 +178,32 @@ class BrowserBackend:
 
     def __init__(self, live: LiveTab) -> None:
         self.live = live
-        self._fresh = True
+        self._panel: Panel | None = None
+        self._key: str | None = None
 
     def panel(self, controls: Mapping[str, Control], values: Mapping[str, Any], changed: Changed) -> None:
         with self.live._lock:
-            self.live._start().panel(controls, values, changed)
-        self._fresh = True
+            self.live._start()
+        self._panel, self._key = Panel(controls, values, changed), None
 
     def sync(self, values: Mapping[str, Any]) -> None:
-        if self.live.server is not None:
-            self.live.server.sync(values)
+        if self._key is None:
+            if self._panel is not None:
+                self._panel.values.update(values)
+        elif self.live.server is not None:
+            self.live.server.sync(self._key, values)
 
     def draw(self, svg: str) -> None:
         server = self.live._start()
-        server.push(svg, replace=not self._fresh)
-        self._fresh = False
+        self._key = server.push(svg, key=self._key, panel=self._panel if self._key is None else None)
 
     def fail(self, message: str | None) -> None:
-        if self.live.server is not None:
-            self.live.server.fail(message)
+        if self._key is None:
+            if not message:
+                return
+            self.draw(BLANK)
+        if self.live.server is not None and self._key is not None:
+            self.live.server.fail(self._key, message)
 
     def show(self) -> None:
         with self.live._lock:

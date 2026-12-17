@@ -16,23 +16,34 @@ doc += svg.paths.star(0, 0, 10, fill="navy").place(30, 30).rotate(15)
 doc.save("badge.png", scale=3)
 ```
 
-New here? Start with {doc}`start/installation` and {doc}`start/quickstart`, then the {doc}`start/tutorial`; {doc}`explanation/key-ideas` explains the ideas the API is built on.
+New here? Start with {doc}`start/installation` and {doc}`start/quickstart`, then the {doc}`tutorial/index`; {doc}`development/key-ideas` explains the ideas the API is built on.
 Looking for something specific:
 
 - reusable drawings that save and reopen as themselves: {doc}`guides/components` (`@svg.component`)
 - bar, line, pie and other charts: {doc}`guides/charts` (`svg.charts`)
 - millimetres, inches, angles and relative lengths such as `"50%"` and `em`: {doc}`guides/units`
 - adding, moving and removing elements (`el.remove()`): {doc}`guides/documents`
-- every class and function: {doc}`reference/index`; the command line: {doc}`reference/cli`
+- every class and function: {doc}`reference/index`; the command line: {doc}`development/cli`;
+  everything you can register: {doc}`development/registries`
 
 ```{toctree}
 :caption: Start
 :maxdepth: 1
 
 start/installation
+start/extras
 start/quickstart
 start/tutorial
 demos
+```
+
+```{toctree}
+:caption: Tutorial
+:maxdepth: 2
+:glob:
+
+tutorial/index
+tutorial/*/index
 ```
 
 ```{toctree}
@@ -42,23 +53,18 @@ demos
 sections/drawing
 sections/output
 sections/motion
-sections/extending
+guides/extending/index
 ```
 
 ```{toctree}
-:caption: Explanation
+:caption: Development
 :maxdepth: 1
 
-explanation/key-ideas
-explanation/architecture
-```
-
-```{toctree}
-:caption: Reference
-:maxdepth: 1
-
-API <reference/index>
-Command line <reference/cli>
+development/key-ideas
+development/architecture
+development/registries
+development/cli
+API reference <reference/index>
 ```
 
 ```{toctree}

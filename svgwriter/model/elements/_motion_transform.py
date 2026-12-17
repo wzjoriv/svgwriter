@@ -1,5 +1,5 @@
 """
-Transform animation presets: rotate, scale, skew, move, spin, grow, shrink, pulse, slide, shake, bounce and press.
+Transform animation presets: rotate, scale, skew, the 3D turns, move, spin, grow, shrink, pulse, slide, shake, bounce and press.
 """
 
 from __future__ import annotations
@@ -278,6 +278,227 @@ class TransformPresets:
         if not steps:
             raise ValueError("skew needs an angle: animate.skew(x=20) or animate.skew(y=-10)")
         return self._about(steps, self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
+
+    def _space(self, kind: str, amount: tuple[float, ...], about: Pivot | None, local: bool, dur: float | None,
+               begin: float, repeat: float | str | None, freeze: bool, ease: EaseLike | None) -> Motion:
+        """Keep a 3D track on the element (see :mod:`svgwriter._internal._animation._space`)."""
+        from ..._internal._animation._space import Track3D, add_track
+        from .animation import Ease
+
+        if not hasattr(self.element, "matrix_3d"):
+            raise TypeError(f"<{self.element.tag}> has no transform to animate in 3D")
+        dur, ease = motion_defaults(self.element, dur, ease)
+        pivot = self._pivot(about, local) if kind != "translate_3d" else (0.0, 0.0)
+        count = math.inf if repeat in (math.inf, FOREVER) else 1.0 if repeat is None else float(repeat)
+        add_track(self.element, Track3D(kind, amount, pivot, begin, dur, Ease(ease if ease is not None else "linear"),
+                                        freeze, count))
+        return self  # type: ignore[return-value]
+
+    def rotate_x(self, angle: float, dur: float | None = None, *, about: Pivot | None = None, local: bool = False,
+                 begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
+                 ease: EaseLike | None = None) -> Motion:
+        """Turn by *angle* degrees about the horizontal line through the anchor, in 3D (see ``rotate_x``).
+
+        Parameters
+        ----------
+        angle : float
+            Degrees; positive tips the top away from the viewer, as
+            :meth:`Transformable.rotate_x <svgwriter.model.elements.Transformable.rotate_x>`.
+        dur : float, optional
+            Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
+        about : str or (float, float), optional
+            Pivot, as for :meth:`rotate`. Defaults to the element's anchor.
+        local : bool, optional
+            Read *about* in the element's own coordinates. Defaults to False.
+        begin, repeat, freeze, ease : optional
+            Timing, as for :meth:`rotate`.
+
+        Returns
+        -------
+        Motion
+            The presets, for chaining.
+
+        See Also
+        --------
+        rotate_y, rotate_3d, perspective
+
+        Notes
+        -----
+        SMIL has no 3D transforms, so the turn is kept on the element and written sampled
+        (30 samples a second): as additive ``animateTransform`` steps while there is no
+        perspective, else as the projected outlines' ``d`` values. ``Document.at``, video and
+        animated raster export play the exact turn. A 3D animation that repeats for ever must
+        share its timing with the element's other 3D animations.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(40, 40)
+        >>> lid = doc.add(svg.rect(10, 10, 20, 20))
+        >>> _ = lid.animate.rotate_x(60, 2)
+        >>> round(doc.at(2).root.children[0].bbox.height, 3)
+        10.0
+        """
+        return self._space("rotate_3d", (1.0, 0.0, 0.0, angle), about, local, dur, begin, repeat, freeze, ease)
+
+    def rotate_y(self, angle: float, dur: float | None = None, *, about: Pivot | None = None, local: bool = False,
+                 begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
+                 ease: EaseLike | None = None) -> Motion:
+        """Turn by *angle* degrees about the vertical line through the anchor, in 3D: a card flip.
+
+        Parameters
+        ----------
+        angle : float
+            Degrees; positive swings the right side away from the viewer.
+        dur : float, optional
+            Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
+        about : str or (float, float), optional
+            Pivot, as for :meth:`rotate`. Defaults to the element's anchor.
+        local : bool, optional
+            Read *about* in the element's own coordinates. Defaults to False.
+        begin, repeat, freeze, ease : optional
+            Timing, as for :meth:`rotate`.
+
+        Returns
+        -------
+        Motion
+            The presets, for chaining.
+
+        See Also
+        --------
+        rotate_x : Written and played the same way.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(40, 40)
+        >>> card = doc.add(svg.rect(10, 10, 20, 20).perspective(80))
+        >>> _ = card.animate.rotate_y(180, 1)
+        >>> "<animate" in doc.to_string()
+        True
+        """
+        return self._space("rotate_3d", (0.0, 1.0, 0.0, angle), about, local, dur, begin, repeat, freeze, ease)
+
+    def rotate_3d(self, x: float, y: float, z: float, angle: float, dur: float | None = None, *,
+                  about: Pivot | None = None, local: bool = False, begin: float = 0.0,
+                  repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
+        """Turn by *angle* degrees about the axis ``(x, y, z)`` through the anchor, in 3D.
+
+        Parameters
+        ----------
+        x, y, z : float
+            Axis direction, as for ``Transformable.rotate_3d``.
+        angle : float
+            Degrees.
+        dur : float, optional
+            Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
+        about : str or (float, float), optional
+            Pivot, as for :meth:`rotate`. Defaults to the element's anchor.
+        local : bool, optional
+            Read *about* in the element's own coordinates. Defaults to False.
+        begin, repeat, freeze, ease : optional
+            Timing, as for :meth:`rotate`.
+
+        Returns
+        -------
+        Motion
+            The presets, for chaining.
+
+        Raises
+        ------
+        ValueError
+            If the axis is ``(0, 0, 0)``.
+
+        See Also
+        --------
+        rotate_x : Written and played the same way.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> tile = svg.rect(0, 0, 10, 10)
+        >>> tile.animate.rotate_3d(1, 1, 0, 180, 2) is not None
+        True
+        """
+        if not (x or y or z):
+            raise ValueError("rotate_3d needs a non-zero axis")
+        return self._space("rotate_3d", (x, y, z, angle), about, local, dur, begin, repeat, freeze, ease)
+
+    def translate_z(self, dz: float, dur: float | None = None, *, begin: float = 0.0,
+                    repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
+        """Glide *dz* units towards the viewer (away when negative); shows with perspective.
+
+        Parameters
+        ----------
+        dz : float
+            Distance along the element's own z axis.
+        dur : float, optional
+            Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
+        begin, repeat, freeze, ease : optional
+            Timing, as for :meth:`rotate`.
+
+        Returns
+        -------
+        Motion
+            The presets, for chaining.
+
+        See Also
+        --------
+        rotate_x : Written and played the same way.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(40, 40)
+        >>> dot = doc.add(svg.rect(10, 10, 20, 20).perspective(100))
+        >>> _ = dot.animate.translate_z(50, 1)
+        >>> round(doc.at(1).root.children[0].bbox.width, 3)
+        40.0
+        """
+        return self._space("translate_3d", (0.0, 0.0, dz), None, False, dur, begin, repeat, freeze, ease)
+
+    def perspective(self, distance: float, dur: float | None = None, *, about: Pivot | None = None,
+                    local: bool = False, begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
+                    ease: EaseLike | None = None) -> Motion:
+        """Fade in perspective from none to an eye *distance* units away, after the element's own transform.
+
+        Parameters
+        ----------
+        distance : float
+            Final eye distance in user units; must be positive.
+        dur : float, optional
+            Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
+        about : str or (float, float), optional
+            Perspective origin, as for :meth:`rotate`. Defaults to the element's anchor.
+        local : bool, optional
+            Read *about* in the element's own coordinates. Defaults to False.
+        begin, repeat, freeze, ease : optional
+            Timing, as for :meth:`rotate`.
+
+        Returns
+        -------
+        Motion
+            The presets, for chaining.
+
+        Raises
+        ------
+        ValueError
+            If *distance* is not positive.
+
+        See Also
+        --------
+        rotate_x : Written and played the same way.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> card = svg.rect(0, 0, 10, 10).rotate_y(50)
+        >>> card.animate.perspective(40, 1) is not None
+        True
+        """
+        if not distance > 0:
+            raise ValueError(f"perspective distance must be positive, got {distance}")
+        return self._space("perspective", (float(distance),), about, local, dur, begin, repeat, freeze, ease)
 
     def move_by(self, dx: float, dy: float = 0.0, dur: float | None = None, *, local: bool = False,
                 begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
