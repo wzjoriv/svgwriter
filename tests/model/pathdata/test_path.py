@@ -173,3 +173,13 @@ class TestNodes:
 
     def test_empty(self) -> None:
         assert svg.Path().nodes.shape == (0, 2)
+
+
+def test_a_parsed_path_in_error_keeps_the_commands_before_the_error():
+    doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 h25 a25,25 0 6 0 -25,25 z"/>'
+                                   '<path d="M0 0 a25,25 0 1125,25 z"/></svg>')
+    bad, compact = doc.root[0], doc.root[1]
+    assert str(bad.d) == "M0 0 h25" and len(compact.d) == 3
+    doc.rasterize()  # draws instead of raising
+    with pytest.raises(PathSyntaxError):
+        svg.Path("M0 0 a25,25 0 6 0 -25,25")

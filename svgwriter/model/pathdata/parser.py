@@ -147,13 +147,16 @@ def iter_commands(text: str) -> Iterator[PathCommand]:
             yield _build(code, relative, _arguments(scanner, code))
 
 
-def parse_path(text: str) -> list[PathCommand]:
+def parse_path(text: str, *, partial: bool = False) -> list[PathCommand]:
     """Parse path data text into a list of commands.
 
     Parameters
     ----------
     text : str
         Path data, as in the ``d`` attribute.
+    partial : bool, optional
+        Keep the commands before the first error instead of raising, as SVG viewers draw a path in error up
+        to the bad command. Defaults to False.
 
     Returns
     -------
@@ -174,5 +177,14 @@ def parse_path(text: str) -> list[PathCommand]:
     >>> from svgwriter.model.pathdata import parse_path
     >>> [str(c) for c in parse_path("M0 0 L1 1 z")]
     ['M0 0', 'L1 1', 'z']
+    >>> [str(c) for c in parse_path("M0 0 L1 1 a2 2 0 6 0 3 3", partial=True)]
+    ['M0 0', 'L1 1']
     """
-    return list(iter_commands(text))
+    if not partial:
+        return list(iter_commands(text))
+    commands: list[PathCommand] = []
+    try:
+        commands.extend(iter_commands(text))
+    except PathSyntaxError:
+        pass
+    return commands

@@ -11,8 +11,10 @@ from typing import TYPE_CHECKING, Any, ClassVar, overload
 import numpy as np
 
 from ...._internal._typing import Self
+from ....errors import PathSyntaxError
 from ...attributes.descriptors import Attr
 from ...pathdata.data import BBox, PathData
+from ...pathdata.parser import parse_path
 from .._behavior import offset
 from ..core import Element
 from ._base import Shape
@@ -221,6 +223,8 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
     def d(self) -> PathData:
         """The path data; assign a string, :class:`PathData` or commands.
 
+        Data read from a file that has an error keeps the commands before it, which is what viewers draw.
+
         Examples
         --------
         >>> import svgwriter as svg
@@ -230,7 +234,12 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
         '<path d="M5 5 H20"/>'
         """
         raw = self.attributes.get("d", "")
-        return raw if isinstance(raw, PathData) else PathData(raw)
+        if isinstance(raw, PathData):
+            return raw
+        try:
+            return PathData(raw)
+        except PathSyntaxError:
+            return PathData(parse_path(str(raw), partial=True))
 
     @d.setter
     def d(self, value: PathDataLike) -> None:
