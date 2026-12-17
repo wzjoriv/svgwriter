@@ -167,6 +167,10 @@ _LAZY = {
 
 _TYPING_NAMES = frozenset({"Any", "TYPE_CHECKING", "annotations"})
 
+_OPEN_HINT = "use svg.Document.open(path)"
+_INSTEAD = {"load": _OPEN_HINT, "open": _OPEN_HINT, "read": _OPEN_HINT, "save": "use doc.save(path)"}
+"""Natural guesses that are not top-level names, with what to write instead."""
+
 
 def __getattr__(name: str) -> Any:
     """Import the parser and async helpers on first use."""
@@ -177,6 +181,8 @@ def __getattr__(name: str) -> Any:
         value = getattr(importlib.import_module(f".{module_name}", __name__), attribute)
         globals()[name] = value
         return value
+    if name in _INSTEAD:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}; {_INSTEAD[name]}")
     import difflib
 
     close = difflib.get_close_matches(name, __dir__(), n=_SUGGESTIONS)
