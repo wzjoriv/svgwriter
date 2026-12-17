@@ -23,6 +23,7 @@ from ._constants import (
     POINTS_PER_UNIT,
     PPTX_SIZE_SCALE,
     THEME_RELATIONSHIP,
+    TITLE_PLACEHOLDERS,
 )
 from ._drawingml import _a
 from ._omml_read import omml_to_latex
@@ -265,7 +266,13 @@ def _text(shape: Any, left: float, top: float) -> Any:
     if not frame.text.strip():
         return _equation(shape, left, top, Group())
     return read_text_body(frame._txBody, left, top, (shape.width or 0) / EMU_PER_UNIT,  # noqa: SLF001
-                          (shape.height or 0) / EMU_PER_UNIT, _scheme(shape), _fonts(shape))
+                          (shape.height or 0) / EMU_PER_UNIT, _scheme(shape), _fonts(shape), heading=_title(shape))
+
+
+def _title(shape: Any) -> bool:
+    """Whether *shape* is a title placeholder, whose text is set in the theme's heading font."""
+    found = shape.element.find(f".//{{{P_NS}}}ph")
+    return found is not None and found.get("type") in TITLE_PLACEHOLDERS
 
 
 def _equation(shape: Any, left: float, top: float, group: Any) -> Any:
