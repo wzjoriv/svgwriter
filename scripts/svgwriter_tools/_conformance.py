@@ -27,6 +27,15 @@ EVENT_ATTRIBUTE_RE = re.compile(rb"\son[a-z]+\s*=")
 SVG_FONT_RE = re.compile(rb"<font-face-uri[^>]*href=\"(?![^\"]*Free(?:Sans|Serif))[^\"]*\.svg#")
 """An external SVG font other than the suite's copies of the GNU FreeFont faces, which svgwriter draws with the
 nearest installed face."""
+WRONG_REFERENCES = {
+    # Draft tests whose reference PNG contradicts the test file: it misses shapes the file's style rules paint,
+    # or shows another colour than its pass criteria ask for.
+    "styling-css-09-f": "the reference is blank; the pass criteria ask for seven blue shapes",
+    "styling-css-10-f": "the reference shows green; the pass criteria ask for four orange circles",
+    "styling-pres-03-f": "the reference is blank; the file's inline style paints a green rectangle",
+    "styling-pres-04-f": "the reference is blank; the file's style rules paint seven green shapes",
+    "styling-pres-05-f": "the reference is blank; the imported style rules paint seven green shapes",
+}
 CHANNEL_TOLERANCE = 64
 PASS_MISMATCH = 0.01
 NEIGHBOURHOOD = 1
@@ -191,7 +200,9 @@ def run_test(path: Path, reference: Path) -> Outcome:
             except Exception as exc:  # noqa: BLE001
                 outcome.results["roundtrip"] = ("error", 1.0, f"{type(exc).__name__}: {exc}")
         try:
-            if reference.exists():
+            if name in WRONG_REFERENCES:
+                outcome.results["render"] = ("skipped", 1.0, WRONG_REFERENCES[name])
+            elif reference.exists():
                 expected = Pixels.decode(reference.read_bytes()).rgba()
                 events = OPERATOR_EVENTS.get(name, [])
                 timed = events or doc.root.find(AnimationElement) is not None
