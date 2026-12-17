@@ -49,18 +49,19 @@ written
 
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
 
-An icon font holds small drawings instead of letters. `save_css` writes a stylesheet so a web page can
-show each icon by name.
+An icon font holds small drawings instead of letters. The rocket's fins start inside the body's
+bottom corners and `|` joins them into one outline, so they stay attached at any size.
+`save_css` writes a stylesheet so a web page can show each icon by name.
 
 ```python
+body = svg.path("M12 2 C16 5 17 10 16 16 H8 C7 10 8 5 12 2 Z")
+left, right, bottom = body.bbox.left, body.bbox.right, body.bbox.bottom
+fins = svg.polygon([(left + 1.5, bottom - 6), (left - 3.5, bottom + 1), (left + 1.5, bottom)])
+fins |= svg.polygon([(right - 1.5, bottom - 6), (right + 3.5, bottom + 1), (right - 1.5, bottom)])
+flame = svg.polygon([(10, bottom - 0.5), (14, bottom - 0.5), (12, bottom + 6)])
 window = svg.circle(12, 9, 2.2)
 icons = svg.FontBuilder(family="Example Icons")
-icons.icon("rocket", svg.group(
-    svg.path("M12 2 C16 5 17 10 16 16 H8 C7 10 8 5 12 2 Z") - window,
-    svg.path("M8 11 L4 17 L8 16 Z"),
-    svg.path("M16 11 L20 17 L16 16 Z"),
-    svg.path("M10 17 H14 L12 22 Z"),
-))
+icons.icon("rocket", (body | fins | flame) - window)
 icons.icon("star", svg.paths.star(12, 12, 10))
 icons.icon("home", svg.path("M2 11 L12 2 L22 11 V22 H15 V15 H9 V22 H2 Z"))
 icons.icon("bell", svg.group(
