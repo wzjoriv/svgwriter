@@ -14,7 +14,7 @@ from ..._internal._component import CHILD_STATES, component
 from ..._internal._generation import bump
 from ..elements.core import Element
 from ..pathdata.data import BBox
-from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, TRACKS
+from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, TRACKS, VISUAL
 from ._layout import Layout
 from ._lengths import pair
 from ._measure import _child_bbox, move, resizable, resize
@@ -23,7 +23,7 @@ from ._stack import Spacer, check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
 if TYPE_CHECKING:
-    from ...types import Child, LayoutLength, TracksLike
+    from ...types import Child, LayoutLength, LayoutMeasure, TracksLike
 
 __all__ = ["Grid"]
 
@@ -81,6 +81,9 @@ class Grid(Layout):
         Vertical placement in each cell, like CSS ``align-items``. Defaults to ``"stretch"``.
     justify : {"start", "center", "end", "stretch"}, optional
         Horizontal placement in each cell, like CSS ``justify-items``. Defaults to ``"stretch"``.
+    measure : {"visual", "geometry"}, optional
+        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbours
+        keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.
     **kwargs
         `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
 
@@ -111,6 +114,7 @@ class Grid(Layout):
         gap: LayoutLength | tuple[LayoutLength, LayoutLength] = 0,
         align: str = GRID_ALIGN,
         justify: str = GRID_ALIGN,
+        measure: LayoutMeasure = VISUAL,
         **kwargs: Any,
     ) -> None:
         self.columns = columns
@@ -118,7 +122,7 @@ class Grid(Layout):
         self.gap = gap
         self.align_items = align
         self.justify_items = justify
-        super().__init__(*children, **kwargs)
+        super().__init__(*children, measure=measure, **kwargs)
 
     @property
     def columns(self) -> TracksLike:
