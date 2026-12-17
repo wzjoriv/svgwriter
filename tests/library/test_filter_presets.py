@@ -140,6 +140,13 @@ def test_mosaic_makes_flat_cells(plain: np.ndarray) -> None:
     assert len(np.unique(np.round(row, 2))) < len(np.unique(np.round(plain[16, :, 0], 2))) / 2
 
 
+@pytest.mark.parametrize("shift", [0.0, 0.25, 0.5, 0.9])
+def test_mosaic_shows_off_the_pixel_grid(shift: float) -> None:
+    doc = svg.Document(100, 100)
+    doc.add(svg.rect(0, 0, 80, 80, fill="red", filter=svg.filters.mosaic())).translate(shift, shift)
+    assert doc.rasterize()[..., 3].mean() > 0.5
+
+
 def test_vignette_darkens_the_edges_more_than_the_middle() -> None:
     shaded = tile(svg.filters.vignette(), fill="#cccccc")
     assert shaded[18, 28].mean() > shaded[0, 0].mean() + 0.1

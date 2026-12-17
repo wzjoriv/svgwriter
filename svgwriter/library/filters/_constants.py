@@ -44,6 +44,7 @@ __all__ = [
     "LONG_SHADOW_LENGTH",
     "LUMA",
     "MORPHOLOGY_RADIUS",
+    "MOSAIC_DOT",
     "MOSAIC_SIZE",
     "MOTION_LENGTH",
     "NEON_BLUR",
@@ -127,6 +128,8 @@ OPACITY_AMOUNT: Final = 0.5
 SHARPEN_AMOUNT: Final = 1.0
 POSTERIZE_LEVELS: Final = 4
 MOSAIC_SIZE: Final = 8.0
+MOSAIC_DOT: Final = 2.0
+"""Side of the mosaic's sample square: 2 units still covers a whole pixel when the element is off the pixel grid."""
 VIGNETTE_AMOUNT: Final = 0.6
 VIGNETTE_SPREAD: Final = 0.35
 NOISE_AMOUNT: Final = 0.35
