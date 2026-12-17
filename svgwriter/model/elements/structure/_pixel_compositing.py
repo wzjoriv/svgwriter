@@ -12,7 +12,7 @@ import numpy as np
 if TYPE_CHECKING:
     from numpy.typing import ArrayLike
 
-    from ....types import AlphaLike, Operator
+    from ....types import AlphaLike, ColorLike, Operator
     from ._pixels import Pixels
 
 __all__ = ["PixelCompositing"]
@@ -30,7 +30,8 @@ class PixelCompositing:
         def shape(self) -> tuple[int, int]: ...
         def rgba(self) -> np.ndarray: ...
 
-    def composite(self, backdrop: Pixels | np.ndarray, operator: Operator = "over", *, k: Sequence[float] = ()) -> Pixels:
+    def composite(self, backdrop: Pixels | np.ndarray | ColorLike, operator: Operator = "over", *,
+                  k: Sequence[float] = ()) -> Pixels:
         """Composite these pixels onto *backdrop*, pixel for pixel.
 
         ``a | b``, ``a & b``, ``a - b`` and ``a ^ b`` are ``over``, ``in``,
@@ -39,9 +40,11 @@ class PixelCompositing:
 
         Parameters
         ----------
-        backdrop : Pixels or numpy.ndarray
-            Pixels underneath, or a straight RGBA array; it broadcasts, so
-            ``(1, 1, 4)`` is a solid color.
+        backdrop : Pixels, numpy.ndarray or ColorLike
+            Pixels underneath, a straight RGBA array, or one color under every
+            pixel: a :class:`~svgwriter.Color`, a color string such as
+            ``"orange"`` or an RGB(A) sequence of floats in ``0..1``. Arrays
+            broadcast, so ``(1, 1, 4)`` is a solid color too.
         operator : CompositeOperator, BlendMode or str, optional
             An ``feComposite`` operator or ``feBlend`` mode. Defaults to ``"over"``.
         k : sequence of float, optional
@@ -55,7 +58,8 @@ class PixelCompositing:
         Raises
         ------
         ValueError
-            If the operator is unknown or the pixel shapes do not broadcast.
+            If the operator is unknown, the pixel shapes do not broadcast or a
+            color sequence does not hold 3 or 4 values.
 
         See Also
         --------
@@ -68,10 +72,16 @@ class PixelCompositing:
         >>> glass = svg.Pixels.from_array(np.full((2, 2, 3), 1.0), alpha=0.25)
         >>> (glass | np.array([[[0, 0, 0, 1.0]]])).rgba()[0, 0].tolist()
         [0.25, 0.25, 0.25, 1.0]
+
+        A color tints every pixel, here a multiply with orange:
+
+        >>> grey = svg.Pixels.from_array(np.full((2, 2, 3), 0.5))
+        >>> [round(v, 3) for v in grey.composite("orange", "multiply").rgba()[0, 0].tolist()]
+        [0.5, 0.324, 0.0, 1.0]
         """
         from ....ops.composite import composite_rgba
 
-        under = backdrop.rgba() if isinstance(backdrop, PixelCompositing) else np.asarray(backdrop, dtype=np.float32)
+        under = backdrop.rgba() if isinstance(backdrop, PixelCompositing) else _backdrop_array(backdrop)
         try:
             return type(self).from_array(composite_rgba(self.rgba(), under, operator, k=k))
         except ValueError as error:
@@ -151,3 +161,22 @@ class PixelCompositing:
 
     def __mul__(self, other: object) -> Pixels:
         return self._pair(other, "multiply")
+
+
+def _backdrop_array(backdrop: object) -> np.ndarray:
+    """A straight RGBA float array for *backdrop*: an array as given, a color as one ``(1, 1, 4)`` pixel."""
+    from ...color import Color
+
+    if isinstance(backdrop, str):
+        backdrop = Color.parse(backdrop)
+    if isinstance(backdrop, Color):
+        rgba = np.asarray(backdrop.rgba, dtype=np.float32)
+        return rgba.reshape(1, 1, 4) if rgba.ndim == 1 else rgba
+    array = np.asarray(backdrop, dtype=np.float32)
+    if array.ndim != 1:
+        return array
+    if array.size == 3:
+        array = np.append(array, np.float32(1.0))
+    if array.size != 4:
+        raise ValueError(f"a color sequence needs 3 or 4 values in 0..1, not {array.size}")
+    return array.reshape(1, 1, 4)

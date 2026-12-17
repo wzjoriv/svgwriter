@@ -95,18 +95,19 @@ svg.Document.open(next(path for path in cards if path.name.endswith("link.svg"))
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
 
 Both cards, the wide link preview and the square post, come from one component that lays itself out from
-the page size. Here they are side by side in an `HStack`, each shown 315 units tall.
+the page size. Here they are side by side, each scaled to 315 units tall, the square 20 units right of the
+wide one.
 
 ```python
 wide = svg.Document.open(next(path for path in cards if path.name.endswith("link.svg")))
 square = svg.Document.open(next(path for path in cards if path.name.endswith("square.svg")))
 both = svg.Document()
-both += svg.HStack(svg.Image(wide.rasterize(scale=0.5), width=600, height=315),
-                   svg.Image(square.rasterize(scale=315 / 1080), width=315, height=315), gap=20)
+left = both.add(wide).scale(0.5)
+both.add(square).scale(315 / 1080).right_of(left, gap=20)
 both
 ```
 
-<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
 
 Save the picture. Open `01_book_club` in your editor and run `svgwriter preview` inside it to keep going.
 Next: [9.2 Logo](../02_logo/) makes an app logo and every icon file it needs.

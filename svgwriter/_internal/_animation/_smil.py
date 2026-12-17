@@ -316,13 +316,23 @@ def snapshot(document: Document, time: float,
     pointer events. An event reaches its element, the ancestors and what a ``<use>`` shows. An
     element under the pointer (a ``mouseover`` not yet followed by a ``mouseout``) takes its hover style.
     ``indefinite`` and events that do not happen never occur, so animations waiting only on them stay idle.
+
+    The frame keeps the page and the layout of the drawing at rest, as a browser playing the file does: an
+    auto-sized document is sized to its content before anything moves, and layout groups become plain groups,
+    so a pulsing or bouncing child neither re-lays out its stack nor resizes the page.
     """
     from ...document import Document
     from ...model.elements.animation import AnimationElement
     from ...model.elements.core import refresh_shared
+    from ...model.layout import settle
+    from .._render._rendering import fixed_layouts
 
     refresh_shared(document.root)
     root = document.root.clone()
+    if Document(root=root, theme=document.theme).auto_size:
+        Document(root=root, theme=document.theme).fit()
+    settle(root)
+    fixed_layouts(root)
     # A moment is frozen: its copies of shared definitions keep their animated values instead of
     # being rewritten from the (unanimated) originals before output.
     vars(root).pop("_foreign_definitions", None)

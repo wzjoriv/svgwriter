@@ -38,9 +38,14 @@ lines as a multiple of the font size.
 ```python
 QUOTE = "The river does not hurry, yet it always arrives."
 quotes = svg.Document(540, 120)
-quotes.rect(0, 0, 540, 120, fill="white")
-for column, align in enumerate(("start", "center", "end")):
-    box = quotes.rect(20 + column * 175, 16, 150, 88, fill="none", stroke="#d6d3d1", stroke_dasharray=(3, 3))
+page = quotes.rect(0, 0, 540, 120, fill="white")
+box = None
+for align in ("start", "center", "end"):
+    previous, box = box, quotes.rect(width=150, height=88, fill="none", stroke="#d6d3d1", stroke_dasharray=(3, 3))
+    if previous is None:
+        box.align(page, "top_left", offset=(20, 16))
+    else:
+        box.right_of(previous, gap=25)
     quote = svg.TextBlock(QUOTE, width=150, align=align, line_height=1.5, font_size=14, font_style="italic",
                           font_family=FONT, text_fill="#78350f")
     quotes.add(quote).top_left = box.top_left + (0, 8)

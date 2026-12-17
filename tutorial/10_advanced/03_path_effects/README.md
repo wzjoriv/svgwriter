@@ -17,7 +17,7 @@ import svgwriter as svg
 same wobble.
 
 ```python
-PAPER, INK = "#fef3c7", "#78350f"
+PAPER, INK = "#f8fafc", "#78350f"
 doc = svg.Document(420, 260)
 doc.rect(0, 0, 420, 260, fill=PAPER)
 island = svg.ellipse(200, 130, 150, 90, fill="#fde68a", stroke=INK, stroke_width=2.5)

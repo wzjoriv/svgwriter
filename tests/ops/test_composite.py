@@ -158,3 +158,17 @@ def test_images_from_colour_data_take_filters(make, effect):
     doc.add(svg.Image(make(rgb), filter=getattr(svg.filters, effect)()))
     assert "filter=" in str(doc) and "<image" in str(doc)
     assert doc.rasterize() == pytest.approx(plain.rasterize(), abs=2)
+
+
+@pytest.mark.parametrize("color", ["orange", svg.Color.parse("orange"), (1.0, 0.6470588, 0.0), (1.0, 0.6470588, 0.0, 1.0)])
+def test_pixels_composite_onto_a_color(color) -> None:
+    grey = Pixels.from_array(np.full((3, 2, 3), 0.5))
+    expected = grey.composite(np.array([[[1.0, 0.6470588, 0.0, 1.0]]]), "multiply")
+    tinted = grey.composite(color, "multiply")
+    assert tinted.shape == (3, 2)
+    np.testing.assert_allclose(tinted.rgba(), expected.rgba(), atol=1e-6)
+
+
+def test_pixels_composite_rejects_a_short_color_sequence() -> None:
+    with pytest.raises(ValueError, match="3 or 4 values"):
+        Pixels.from_array(np.zeros((2, 2, 3))).composite((0.5, 0.5), "multiply")

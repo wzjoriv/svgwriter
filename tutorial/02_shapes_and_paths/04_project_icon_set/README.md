@@ -75,8 +75,8 @@ show(cloud)
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="96"></p>
 
-The sheet: each icon in its own tile with its name underneath. The first tile starts `GAP` in from the
-sheet's corner and each next one starts `GAP` right of the one before.
+The sheet: each icon in its own tile with its name underneath. The first tile sits `GAP` in from the
+sheet's top-left corner and each next one goes `GAP` right of the one before.
 
 ```python
 ICONS = {"home": house, "pin": pin, "route": stops, "cloud": cloud}
@@ -84,13 +84,15 @@ TILE, GAP = 96, 16
 SHEET_WIDTH, SHEET_HEIGHT = len(ICONS) * (TILE + GAP) + GAP, TILE + 2 * GAP + 20
 sheet = svg.Document(SHEET_WIDTH, SHEET_HEIGHT)
 frame = sheet.rect(width=SHEET_WIDTH, height=SHEET_HEIGHT, rx=18, fill="white", stroke="#bfdbfe")
-spot = frame.top_left + (GAP, GAP)
+tile = None
 for name, icon in ICONS.items():
-    tile = sheet.rect(width=TILE, height=TILE, rx=16, fill="#eff6ff")
-    tile.top_left = spot
+    previous, tile = tile, sheet.rect(width=TILE, height=TILE, rx=16, fill="#eff6ff")
+    if previous is None:
+        tile.align(frame, "top_left", offset=(GAP, GAP))
+    else:
+        tile.right_of(previous, gap=GAP)
     sheet.add(icon.clone()).scale(1.5).place(tile.center)
     sheet.text(name, font_size=13, fill=INK, font_family=FONT).below(tile, gap=6)
-    spot = tile.top_right + (GAP, 0)
 sheet
 ```
 

@@ -54,7 +54,7 @@ card = svg.VStack(display, keypad, gap=12, padding=16, align="stretch",
 doc = svg.Document(theme="dark")
 doc += card
 doc.save("01_calculator.svg")
-states = [doc.rasterize(scale=2)]
+states = [doc.clone()]
 doc
 ```
 
@@ -66,7 +66,7 @@ One setting re-lays out everything: a wider gap moves the keys and grows the key
 keypad.gap = 14
 card.padding = 24
 doc.save("01_calculator_roomy.svg")
-states.append(doc.rasterize(scale=2))
+states.append(doc.clone())
 doc
 ```
 
@@ -82,20 +82,19 @@ doc
 
 <p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="352"></p>
 
-Put the three states side by side. The row is itself an `HStack`: each picture of the card becomes an
-`Image`, shown at half the pixel size because it was rendered at twice the size.
+Put the three states side by side. Each `doc.clone()` above kept a copy of the drawing as it was then, and
+the row is itself an `HStack` of those copies: a whole document lays out like any element.
 
 ```python
-states.append(doc.rasterize(scale=2))
-row = svg.HStack(*(svg.Image(state, width=state.shape[1] / 2, height=state.shape[0] / 2) for state in states),
-                 gap=24, padding=48, align="center", fill="#e2e8f0")
+states.append(doc.clone())
+row = svg.HStack(*states, gap=24, padding=48, align="center", fill="#e2e8f0")
 both = svg.Document()
 both += row
 both.save("01_layout.svg")
 both
 ```
 
-<p align="center"><img src="outputs/13-1.png" alt="Output of cell 13" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>
 
 Every layout draws its own box: `padding` inside, then `fill`, `stroke`, `radius` and a theme `shadow`
 (`"card"`, `"raised"` or `"overlay"`). A `Box` layers its children in that box, so a `Box` around one
@@ -119,7 +118,7 @@ def barcode(seed: int) -> svg.HStack:
 
 def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str, colour: str,
         seed: int) -> svg.Box:
-    """One shelf tag on warm paper, with its ribbon on the top-left corner."""
+    """One shelf tag on coloured paper, with its ribbon on the top-left corner."""
     body = svg.VStack(
         svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),
                    svg.TextBlock(name.upper(), max_lines=2, align="center", font_size=12, font_weight="700",
@@ -140,9 +139,9 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
 
 shelf = svg.Document(theme="light")
 shelf += svg.HStack(
-    tag("Honeycrisp apples", 2, 49, "$0.16 / oz", "LOCAL", "#fde68a", "#15803d", 1),
-    tag("Sourdough loaf", 5, 99, "$0.25 / oz", "FRESH", "#e7d3b1", "#9a3412", 2),
-    tag("Oat milk", 3, 99, "$0.06 / fl oz", "SALE", "#fef08a", "#dc2626", 3),
+    tag("Honeycrisp apples", 2, 49, "$0.16 / oz", "LOCAL", "#dcfce7", "#15803d", 1),
+    tag("Sourdough loaf", 5, 99, "$0.25 / oz", "FRESH", "#e0f2fe", "#1d4ed8", 2),
+    tag("Oat milk", 3, 99, "$0.06 / fl oz", "SALE", "#fef9c3", "#dc2626", 3),
     gap=18, padding=24, fill="#f5f5f4",
 )
 shelf.save("01_shelf_tags.svg")

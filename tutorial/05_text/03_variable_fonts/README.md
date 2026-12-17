@@ -91,15 +91,15 @@ print(f"'River' at 28 is {face.measure('River', 28):.1f} units wide")
 ```
 
 ```text
-'River' at 28 is 66.2 units wide
+'River' at 28 is 65.7 units wide
 ```
 
-The specimen: the font's name, its axes and the three pictures above, each turned into an image with
-`rasterize` and stacked on one page, every piece a few units under the one before.
+The specimen: the font's name, its axes and the three drawings above stacked on one page, every piece a few
+units under the one before. A whole document can be added to another, like any element.
 
 ```python
 specimen = svg.Document(460, 520)
-sheet = specimen.rect(width=460, height=520, rx=16, fill="#fff7ed")
+sheet = specimen.rect(width=460, height=520, rx=16, fill="#f8fafc")
 above = specimen.text(FAMILY, font_size=28, font_family=FAMILY, font_variation_settings={"wght": high})
 above.top_left = sheet.top_left + (20, 20)
 axes = specimen.text(", ".join(f"{tag} {lo:.0f}-{hi:.0f}" for tag, (lo, _, hi) in AXES.items()) or "no axes",
@@ -107,12 +107,11 @@ axes = specimen.text(", ".join(f"{tag} {lo:.0f}-{hi:.0f}" for tag, (lo, _, hi) i
 axes.below(above, gap=6, align="left")
 above = axes
 for picture in (weights, widths, ramp):
-    image = specimen.add(svg.Image(picture.rasterize(scale=2), width=picture.width, height=picture.height))
-    above = image.below(above, gap=8, align="left")
+    above = specimen.add(picture).below(above, gap=8, align="left")
 specimen
 ```
 
-<p align="center"><img src="outputs/13-1.png" alt="Output of cell 13" width="460"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="460"></p>
 
 Save the specimen. Next: [5.4 Project: book cover](../04_project_book_cover/) puts this module together
 in a book cover.

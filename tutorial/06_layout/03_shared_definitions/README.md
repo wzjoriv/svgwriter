@@ -43,22 +43,27 @@ fan
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="300"></p>
 
 The same goes for gradients: every box below gets its own `LinearGradient`, made fresh each time, but
-equal gradients are written once.
+equal gradients are written once. The boxes are placed as you would say it: Sketch right of Idea, Draw right
+of Sketch, Review under Sketch and Ship under Draw.
 
 ```python
-def box(label: str, x: float, y: float) -> svg.Group:
+def box(label: str) -> svg.Group:
     """A rounded box with a soft gradient and a centred label."""
-    shape = svg.rect(x, y, 100, 44, rx=10, stroke="#0369a1", stroke_width=1.5,
+    shape = svg.rect(width=100, height=44, rx=10, stroke="#0369a1", stroke_width=1.5,
                      fill=svg.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
     words = svg.text(label, font_size=14, fill="#0c4a6e", font_family=FONT)
     words.center = shape.center
     return svg.group(shape, words)
 
 
-STEPS = [("Idea", 20, 20), ("Sketch", 180, 20), ("Draw", 340, 20), ("Review", 180, 110), ("Ship", 340, 110)]
 chart = svg.Document(460, 180)
-chart.rect(0, 0, 460, 180, fill="#f8fafc")
-boxes = {label: chart.add(box(label, x, y))[0] for label, x, y in STEPS}
+page = chart.rect(0, 0, 460, 180, fill="#f8fafc")
+boxes = {name: chart.add(box(name)) for name in ("Idea", "Sketch", "Draw", "Review", "Ship")}
+boxes["Idea"].align(page, "top_left", offset=(20, 20))
+boxes["Sketch"].right_of(boxes["Idea"], gap=60)
+boxes["Draw"].right_of(boxes["Sketch"], gap=60)
+boxes["Review"].below(boxes["Sketch"], gap=46)
+boxes["Ship"].below(boxes["Draw"], gap=46)
 chart
 ```
 

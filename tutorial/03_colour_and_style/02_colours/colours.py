@@ -77,19 +77,30 @@ print(palette.primary, palette.on_primary, palette.background)
 
 # %% [markdown]
 # Everything together on one card: the theme's primary colour, its tints, an OKLCH blend and readable labels.
+# Each piece is placed by what it sits next to: the header 16 units inside the card, its title 16 units in
+# from the header's left, a row of chips 12 units under the header with 8 units between them, and the blend
+# 16 units under the chips.
 
 # %%
 card = svg.Document(360, 200)
-card.rect(0, 0, 360, 200, rx=16, fill=palette.background, stroke=palette.primary.tint(0.6))
-header = card.rect(16, 16, 328, 56, rx=10, fill=palette.primary)
+frame = card.rect(0, 0, 360, 200, rx=16, fill=palette.background, stroke=palette.primary.tint(0.6))
+header = card.rect(width=328, height=56, rx=10, fill=palette.primary).align(frame, "top_left", offset=(16, 16))
 title = card.text("Palette", font_size=22, font_weight="bold", fill=palette.on_primary, font_family=FONT)
-title.center_left = header.center_left + (16, 0)
+title.align(header, "center_left", offset=(16, 0))
+tones = []
 for index in range(6):
     tone = palette.primary.tint(0.15 * index)
-    chip = card.rect(16 + index * 56, 84, 48, 40, rx=8, fill=tone)
+    chip = card.rect(width=48, height=40, rx=8, fill=tone)
+    if tones:
+        chip.right_of(tones[-1], gap=8)
+    else:
+        chip.below(header, gap=12, align="left")
+    tones.append(chip)
     card.text(tone.hex, font_size=9, fill=tone.readable(), font_family=FONT).center = chip.center
+blend = card.group()
 for column in range(41):
-    card.rect(16 + column * 8, 140, 8, 40, fill=palette.primary.mix(svg.colors.gold, column / 40, space="oklch"))
+    blend.rect(column * 8, 0, 8, 40, fill=palette.primary.mix(svg.colors.gold, column / 40, space="oklch"))
+blend.below(tones[0], gap=16, align="left")
 card
 
 # %% [markdown]
