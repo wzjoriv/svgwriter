@@ -6,10 +6,11 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, overload
+from typing import TYPE_CHECKING, Any, cast, overload
 
 import numpy as np
 
+from ..._internal._drawable import Drawable, matrix_picture
 from ._constants import EPSILON
 from .matrix import Matrix, Point
 
@@ -322,6 +323,12 @@ class Matrix3D:
             return NotImplemented
         return Matrix3D.from_matrix(other) @ self
 
+    def __svgwriter__(self) -> Any:
+        """A unit grid before and after this transform (``doc.add(matrix)``, notebook display)."""
+        return matrix_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+
     def __str__(self) -> str:
         """CSS ``matrix3d(...)`` text (entries column by column, as CSS lists them)."""
         columns = np.asarray(self).T.ravel()
@@ -448,7 +455,7 @@ class Matrix3D:
     def map(self, x: float, y: float) -> Point: ...
     @overload
     def map(self, x: PointsLike) -> np.ndarray: ...
-    def map(self, x: Any, y: float | None = None) -> Point | np.ndarray:
+    def map(self, x: float | PointsLike, y: float | None = None) -> Point | np.ndarray:
         """Where page point(s) land after the transform and projection.
 
         Parameters
@@ -470,7 +477,7 @@ class Matrix3D:
         [[0.0, 5.0], [10.0, 0.0]]
         """
         if y is not None:
-            px, py = project(self.homography, np.array([[float(x), float(y)]]))[0]
+            px, py = project(self.homography, np.array([[float(cast("float", x)), float(y)]]))[0]
             return Point(_clean(float(px)), _clean(float(py)))
         return project(self.homography, np.asarray(x, dtype=float).reshape(-1, 2))
 
