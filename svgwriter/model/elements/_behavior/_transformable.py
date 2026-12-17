@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 import numpy as np
 
 from ...._internal._boxes import cached_box
+from ...._internal._constants import MATRIX_3D
 from ...pathdata.data import BBox
 from ...transform.matrix import IDENTITY, Matrix, Point
 from ...transform.transform import as_transform
@@ -164,6 +165,7 @@ class Transformable(Placement, TransformMethods, Element):
     def matrix(self, value: TransformLike | None) -> None:
         matrix = None if value is None else _as_matrix(value)
         self.__dict__.pop("_page_late", None)
+        self.__dict__.pop(MATRIX_3D, None)
         if matrix is None or matrix.is_identity:
             self.attributes.pop(self.transform_attribute, None)
         else:

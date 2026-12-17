@@ -163,6 +163,9 @@ def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matr
         a, b, fraction = _segment(animation, _values(animation, "0"), p)
         moved = _transform_matrix(kind, _numbers(blend(a, b, fraction)))
         sum_mode = str(animation.get("additive", "replace")) == "sum"
+        if sum_mode and "_matrix_3d" in target.__dict__:
+            target.apply(moved, local=True)  # type: ignore[attr-defined]  # keeps the 3D transform
+            return
         target.matrix = (target.matrix @ moved) if sum_mode else moved  # type: ignore[attr-defined]
         return
     base = target.get(name)
@@ -325,6 +328,9 @@ def snapshot(document: Document, time: float,
     for animation in animations:
         if animation.parent is not None:
             animation.parent.remove(animation)
+    from ._space import play_tracks
+
+    play_tracks(root, time)
     for node in root.iter():
         play = getattr(type(node), PLAY_HOOK, None)
         if play is not None:
@@ -335,6 +341,7 @@ def snapshot(document: Document, time: float,
 def is_timed(document: Document) -> bool:
     """Whether *document* changes over time: it holds SMIL animation or something that plays, such as a video."""
     from ...model.elements.animation import AnimationElement
+    from .._constants import MOTION_3D
 
     return document.root.find(AnimationElement) is not None or any(
-        hasattr(type(node), PLAY_HOOK) for node in document.root.iter())
+        hasattr(type(node), PLAY_HOOK) or MOTION_3D in node.__dict__ for node in document.root.iter())

@@ -253,6 +253,7 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     """
     from ...model.attributes.cascade import resolve_styles
     from ...model.elements import Text
+    from ._perspective import bake_tree
 
     copy = root.clone()
     expand_batches(copy, keep_shapes=compact_batches)
@@ -270,6 +271,7 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
     flatten_viewports(copy)
     clip_images(copy)
     resolve_links(copy)
+    bake_tree(copy)
     shapes_as_paths(copy)
     unfiltered_masks(copy)
     leaf_visibility(copy)

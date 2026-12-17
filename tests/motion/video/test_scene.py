@@ -100,3 +100,33 @@ def test_render_settles_layout_like_rasterize():
     assert rows.min() >= 10 and rows.max() > 30
     expected = np.rint(scene.at(0.5).rasterize() * 255)
     assert np.abs(png[..., 3].astype(float) - expected[..., 3]).max() <= 1
+
+
+def test_frames_keep_the_transform_of_placed_text() -> None:
+    import numpy as np
+    import skia
+
+    class Placed(svg.Scene):
+        width, height, fps, duration = 120, 60, 2, 1.0
+
+        def build(self, doc: svg.Document) -> None:
+            doc.rect(0, 0, 120, 60, fill="white")
+            top = doc.text("Top", font_size=16)
+            top.place(10, 20, at="bottom_left")
+            top.animate.fade_in(0.1)
+            doc.text("Under", font_size=16).below(top, gap=6, align="left")
+            stack = svg.VStack(svg.text("One", font_size=12), svg.text("Two", font_size=12), gap=2)
+            stack.place(70, 10, at="top_left")
+            doc += stack
+
+    scene = Placed()
+    frame = list(scene.frames())[-1]
+    pixels = np.frombuffer(frame.data, np.uint8).reshape(frame.height, frame.width, 4)
+    still = Placed()
+    still.build(document := svg.Document(120, 60))
+    expected = document.rasterize(background="white", snapshot=True)
+    info = skia.ImageInfo.MakeN32Premul(expected.width(), expected.height())
+    reference = np.empty((expected.height(), expected.width(), 4), np.uint8)
+    expected.readPixels(info, reference, info.minRowBytes())
+    assert (reference[..., :3] < 128).any(axis=2).sum() > 100   # the text is drawn
+    assert np.array_equal(pixels[..., :3], reference[..., :3])

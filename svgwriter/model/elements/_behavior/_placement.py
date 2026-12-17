@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar, overload
 
 from ...._internal._boxes import cached_box
+from ...._internal._constants import MATRIX_3D
 from ...._internal._frames import convert, convert_edge, space_of, spaced, spaced_box
 from ...._internal._page import split_length
 from ...._internal._points import is_point
@@ -460,7 +461,9 @@ class Placement(Points, _Host):
         box = self.local_bbox
         if box is None:
             return None
-        m = self.matrix
         corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                    (box.x + box.width, box.y + box.height)]
+        space = self.__dict__.get(MATRIX_3D)
+        # a projective map keeps convex shapes convex, so the projected corners enclose the projected element
+        m = space if space is not None and not space.is_affine else self.matrix
         return BBox.from_points(m.map(*p) for p in corners)

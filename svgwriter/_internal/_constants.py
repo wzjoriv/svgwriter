@@ -252,6 +252,18 @@ __all__ = [
     "MEDIA_DATA",
     "PLAY_HOOK",
     "STAND_IN_HOOK",
+    "TRANSFORM_3D_DATA",
+    "EYE_MARGIN",
+    "PROJECTION_TOLERANCE",
+    "PROJECTION_RATE",
+    "PROJECTED_IMAGE_SIDE",
+    "MATRIX_3D",
+    "BACKFACE",
+    "MOTION_3D",
+    "PROJECTED_CONTAINERS",
+    "PROJECTED_IMAGE_DROPS",
+    "PROJECTED_SHAPE_DROPS",
+    "TRANSFORM_ANIMATIONS",
     "XLINK_NS",
     "XML_NS",
     "ZIAMATH_SIZE",
@@ -270,6 +282,31 @@ PLAY_HOOK: Final = "_play_at"
 """The method an element defines to show itself at a document time (``element._play_at(seconds)``)."""
 STAND_IN_HOOK: Final = "_stand_in"
 """The method an element defines to be written as other SVG: ``(attributes left out, svgwriter data, children)``."""
+MATRIX_3D: Final = "_matrix_3d"
+"""Where an element keeps its 3D transform (in ``__dict__``), when it has one."""
+BACKFACE: Final = "_backface_visible"
+"""Where an element keeps ``backface_visible`` when it is False."""
+MOTION_3D: Final = "_motion_3d"
+"""Where an element keeps its 3D animation tracks (in ``__dict__``)."""
+EYE_MARGIN: Final = 1e-3
+"""Smallest ``w`` a projected point keeps: points at or behind the eye are held just in front of it."""
+PROJECTION_TOLERANCE: Final = 0.02
+"""Largest distance, in output user units, between a projected curve and its cubic stand-in."""
+PROJECTION_RATE: Final = 30.0
+"""Samples per second when a 3D animation is written as SMIL values."""
+PROJECTED_IMAGE_SIDE: Final = 4096
+"""Largest side, in pixels, of an image resampled through a perspective transform."""
+PROJECTED_CONTAINERS: Final = frozenset({"g", "a", "switch"})
+"""Tags whose children are projected one by one instead of being merged into one outline."""
+PROJECTED_SHAPE_DROPS: Final = frozenset({"id", "transform", "clip-path"})
+"""Attributes a shape's projected outline does not take over (the clip is baked into the outline)."""
+PROJECTED_IMAGE_DROPS: Final = frozenset({"x", "y", "width", "height", "href", "xlink:href", f"{{{XLINK_NS}}}href",
+                                          "preserveAspectRatio", "transform", "clip-path", "id"})
+"""Attributes a resampled image does not take over from the original."""
+TRANSFORM_ANIMATIONS: Final = frozenset({"animateTransform", "animateMotion"})
+"""SMIL elements that move their target (they lose their meaning once a transform is baked)."""
+TRANSFORM_3D_DATA: Final = "data-transform-3d"
+"""The attribute on the group written for an element in perspective: its 3D transform as CSS ``matrix3d``."""
 XML_TRUE: Final = "true"
 XML_FALSE: Final = "false"
 HALF_TURN: Final = 180.0
