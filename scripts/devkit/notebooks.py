@@ -185,7 +185,8 @@ def _execute(notebook: dict[str, Any], workdir: Path, timeout: int, kernel: str,
              drop: list[str], hook: OutputHook | None = None) -> dict[str, Any]:
     """Run *notebook* in *workdir* and return it with outputs, stripped of run-specific metadata.
 
-    *hook*, when given, rewrites each rich output's mimetype bundle before *drop* applies.
+    *hook*, when given, rewrites each rich output's mimetype bundle before *drop* applies; an output whose
+    bundle it empties is removed.
     """
     try:
         import nbformat
@@ -202,6 +203,7 @@ def _execute(notebook: dict[str, Any], workdir: Path, timeout: int, kernel: str,
             for output in cell.get("outputs", []):
                 if output.get("data"):
                     output["data"] = hook(output["data"])
+            cell["outputs"] = [output for output in cell.get("outputs", []) if output.get("data", True)]
         _drop(cell.get("outputs", []), drop)
     result["metadata"] = notebook["metadata"]
     return result
