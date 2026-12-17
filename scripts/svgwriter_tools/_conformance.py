@@ -186,6 +186,18 @@ def _scope(name: str, data: bytes) -> str | None:
     return next((reason for marker, reason in OUT_OF_SCOPE_MARKERS.items() if marker in data), None)
 
 
+FONT_SOURCE_RE = re.compile(rb"src:\s*url\(\s*[\"']?([^\"')#]+)")
+
+
+def _missing_font(path: Path, data: bytes) -> str | None:
+    """A web font the test loads that the suite archive does not ship (its ``woffs`` folder is missing)."""
+    for url in FONT_SOURCE_RE.findall(data):
+        name = url.decode("utf-8", "replace")
+        if "://" not in name and not (path.parent / name).exists():
+            return f"web font {name} is missing from the suite archive"
+    return None
+
+
 def _grade(frac: float) -> tuple[str, float, str]:
     return ("pass" if frac <= PASS_MISMATCH else "fail", frac, "")
 
@@ -197,7 +209,7 @@ def run_test(path: Path, reference: Path) -> Outcome:
     data = path.read_bytes()
     if data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
-    reason = _scope(name, data)
+    reason = _scope(name, data) or _missing_font(path, data)
     if reason:
         outcome.results = {"roundtrip": ("skipped", 1.0, reason), "render": ("skipped", 1.0, reason)}
         return outcome
