@@ -174,6 +174,10 @@ reveal_type(space)
 reveal_type(svg.Color.parse("red").mix("blue", space="hsl", hue="longer"))
 paint: svg.types.PaintLike = "red"
 reveal_type(paint)
+doc = svg.Document(100, 100)
+reveal_type(doc.paths.star(50, 50, 20))
+reveal_type(doc.paths.polygon(50, 50, 20, 6))
+reveal_type(doc.paths.arrow(0, 0, 10, 10))
 """
 
 
@@ -196,7 +200,7 @@ def test_editors_see_each_form(tmp_path):
     )
     report = json.loads(result.stdout)
     revealed = [d["message"] for d in report["generalDiagnostics"] if "Type of" in d["message"]]
-    assert len(revealed) == 10, report["generalDiagnostics"]
+    assert len(revealed) == 13, report["generalDiagnostics"]
     assert '"bool"' in revealed[0]
     assert '"bool"' in revealed[1]
     assert "ndarray" in revealed[2]
@@ -207,6 +211,9 @@ def test_editors_see_each_form(tmp_path):
     assert "oklch" in revealed[7]
     assert '"Color"' in revealed[8]
     assert '"str"' in revealed[9] or "Literal['red']" in revealed[9]
+    assert '"Polygon | Path"' in revealed[10]
+    assert '"Polygon"' in revealed[11]
+    assert '"Path"' in revealed[12]
     errors = [d["message"] for d in report["generalDiagnostics"] if d["severity"] == "error"]
     assert not errors, errors
 
