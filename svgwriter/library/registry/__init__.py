@@ -3,7 +3,9 @@
 Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
 effects, interactions, path effects, interpolators, converters and renderers register by
 decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
-the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), events by a call
+the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), colour spaces by a call
+(``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), ICC profiles by a call
+(``svg.registry.profile(name, path)``), events by a call
 (``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
 components (``svg.registry.component``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
 taken name raises an error naming its owner, built-in presets included; ``replace=True`` replaces one on
@@ -32,6 +34,9 @@ from typing import TYPE_CHECKING, Any, Final
 from ..._internal import _presets
 from ..._internal._component import COMPONENTS as _COMPONENTS
 from ..._internal._presets import Event
+from ...model.color import PROFILES as _PROFILES
+from ...model.color import SPACES as _SPACES
+from ...model.color import Space
 
 animation: Final = _presets.ANIMATIONS
 shape: Final = _presets.SHAPES
@@ -48,6 +53,8 @@ font: Final = _presets.FONTS
 event: Final = _presets.EVENTS
 converter: Final = _presets.CONVERTERS
 component: Final = _COMPONENTS
+color_space: Final = _SPACES
+profile: Final = _PROFILES
 
 if TYPE_CHECKING:
     from ...formats import FormatRegistry
@@ -69,8 +76,10 @@ _LAZY: Final = {
 
 __all__ = [
     "Event",
+    "Space",
     "animation",
     "callout",
+    "color_space",
     "component",
     "converter",
     "effect",
@@ -84,6 +93,7 @@ __all__ = [
     "marker",
     "path_effect",
     "pattern",
+    "profile",
     "project_preset",
     "renderer",
     "shape",

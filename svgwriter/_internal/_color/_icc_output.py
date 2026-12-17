@@ -15,7 +15,6 @@ from ._icc_constants import (
     INK_PRECISION,
     OUTPUT_INTENT,
     OUTPUT_INTENTS,
-    OUTPUT_PROFILES,
     PROFILE_CACHE,
 )
 from ._transforms import profile_bytes
@@ -23,8 +22,9 @@ from ._transforms import profile_bytes
 __all__ = ["press_values", "IccLike", "OutputProfile", "RenderingIntent", "colors_to_profile", "keep_black", "output_profile",
            "print_intent", "to_profile"]
 
-IccLike: TypeAlias = "Literal['srgb', 'display-p3'] | bytes"
-"""An output profile: ``"srgb"``, ``"display-p3"`` or the bytes of an ICC profile."""
+IccLike: TypeAlias = "Literal['srgb', 'display-p3', 'coated-cmyk'] | str | bytes"
+"""An output profile: a name from ``svg.colors.profiles`` (``"srgb"``, ``"display-p3"``, ``"coated-cmyk"`` or
+one you registered) or the bytes of an ICC profile."""
 
 RenderingIntent: TypeAlias = Literal["relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric",
                                      "relative_colorimetric", "absolute_colorimetric"]
@@ -65,8 +65,8 @@ def output_profile(icc: str | bytes) -> OutputProfile:
 
     Parameters
     ----------
-    icc : {"srgb", "display-p3"} or bytes
-        A built-in profile keyword or the contents of an ICC profile.
+    icc : str or bytes
+        A profile name from ``svg.colors.profiles`` or the contents of an ICC profile.
 
     Returns
     -------
@@ -76,7 +76,7 @@ def output_profile(icc: str | bytes) -> OutputProfile:
     Raises
     ------
     ValueError
-        For an unknown keyword or bytes that are not an ICC profile.
+        For an unknown name (an :class:`UnknownNameError` suggesting the closest) or bytes that are not an ICC profile.
 
     Examples
     --------
@@ -87,10 +87,10 @@ def output_profile(icc: str | bytes) -> OutputProfile:
     from lcms2 import Profile
 
     if isinstance(icc, str):
-        key = icc.strip().lower()
-        if key not in OUTPUT_PROFILES:
-            raise ValueError(f"unknown ICC profile {icc!r}; expected one of {sorted(OUTPUT_PROFILES)} or profile bytes")
-        profile = Profile.srgb() if key == "srgb" else Profile.builtin(OUTPUT_PROFILES[key])
+        from ...model.color import PROFILES
+
+        key = icc.strip()
+        profile = PROFILES.get(key)
         data = profile_bytes(profile)
     else:
         key = None

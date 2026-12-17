@@ -8,6 +8,7 @@ import colorsys
 import math
 from collections.abc import Callable, Sequence
 from functools import lru_cache
+from typing import Any
 
 import numpy as np
 
@@ -42,10 +43,12 @@ from ._constants import (
 )
 
 __all__ = [
+    "REGISTERED",
     "RGB_SPACES",
-    "SPACES",
     "color_space",
     "convert",
+    "install",
+    "uninstall",
     "lab_to_xyz_d50",
     "xyz_d50_to_lab",
     "Triple",
@@ -264,13 +267,13 @@ TREE: dict[str, tuple[str, Convert, Convert]] = {
 }
 """Each space's parent on the way to XYZ (D65), with the conversions up to it and back down."""
 
-SPACES: frozenset[str] = frozenset({*TREE, WHITE_POINT_ROOT})
-"""Every colour space :func:`convert` knows."""
+REGISTERED: dict[str, Any] = {}
+"""The spaces registered in ``svg.registry.color_space`` beyond the CSS ones, by name (each a ``Space``)."""
 
 
 def _lineage(space: str) -> list[str]:
-    if space not in SPACES:
-        raise ValueError(f"unknown colour space {space!r}; expected one of {sorted(SPACES)}")
+    if space not in TREE and space != WHITE_POINT_ROOT:
+        raise ValueError(f"unknown colour space {space!r}; expected one of {sorted({*TREE, WHITE_POINT_ROOT})}")
     chain = [space]
     while chain[-1] in TREE:
         chain.append(TREE[chain[-1]][0])
@@ -278,11 +281,67 @@ def _lineage(space: str) -> list[str]:
 
 
 def color_space(name: str) -> str:
-    """The colour space a CSS ``color-mix()`` space name (``-`` or ``_``) means; ValueError if unknown."""
+    """The colour space a CSS ``color-mix()`` space name (``-`` or ``_``) or a registered one means.
+
+    Raises
+    ------
+    ValueError
+        If the name is unknown (an ``UnknownNameError`` suggesting the closest names), or is ``"cmyk"``, which
+        holds inks rather than CSS maths.
+    """
     key = name.replace("_", "-") if isinstance(name, str) else name
-    if key not in COLOR_SPACE_NAMES:
+    found = COLOR_SPACE_NAMES.get(key)
+    if found is not None:
+        return found
+    if key in REGISTERED:
+        return key
+    if not isinstance(key, str):
         raise ValueError(f"unknown colour space {name!r}; expected one of {sorted(COLOR_SPACE_NAMES)}")
-    return COLOR_SPACE_NAMES[key]
+    from ._registry import SPACES
+
+    entry = SPACES.find(key.lower())
+    if key.lower() in REGISTERED:
+        return key.lower()
+    if entry is not None:
+        raise ValueError(f"colour space {name!r} holds device values; this takes a CSS or registered space")
+    raise SPACES.missing(name)
+
+
+def install(name: str, space: Any) -> None:
+    """Join the registered *space* to the conversion tree under CIE XYZ (D65) as *name*."""
+    from . import _space_arrays, _space_info
+    from ._space import forget
+
+    def up(values: Sequence[float]) -> Triple:
+        a, b, c = np.asarray(space.to_xyz(np.asarray(values, dtype=float)), dtype=float).tolist()
+        return (a, b, c)
+
+    def down(values: Sequence[float]) -> Triple:
+        a, b, c = np.asarray(space.from_xyz(np.asarray(values, dtype=float)), dtype=float).tolist()
+        return (a, b, c)
+
+    def array(function: Callable[[Any], Any]) -> Callable[[np.ndarray], np.ndarray]:
+        return lambda values: np.asarray(function(values), dtype=values.dtype)
+
+    REGISTERED[name] = space
+    TREE[name] = (WHITE_POINT_ROOT, up, down)
+    _space_arrays.TREE[name] = (array(space.to_xyz), array(space.from_xyz))
+    _space_info.forget(name)
+    forget(name)
+    convert.cache_clear()
+
+
+def uninstall(name: str) -> None:
+    """Remove the registered space *name* from the conversion tree."""
+    from . import _space_arrays, _space_info
+    from ._space import forget
+
+    REGISTERED.pop(name, None)
+    TREE.pop(name, None)
+    _space_arrays.TREE.pop(name, None)
+    _space_info.forget(name)
+    forget(name)
+    convert.cache_clear()
 
 
 @lru_cache(maxsize=CONVERT_CACHE)
@@ -294,7 +353,7 @@ def convert(values: Triple, source: str, target: str) -> Triple:
     values : tuple of float
         The three channels in `source`.
     source, target : str
-        Names from :data:`SPACES`, such as ``"srgb"``, ``"display-p3"``, ``"lab"`` or ``"oklch"``.
+        Space names, CSS or registered, such as ``"srgb"``, ``"display-p3"``, ``"lab"`` or ``"oklch"``.
 
     Returns
     -------
