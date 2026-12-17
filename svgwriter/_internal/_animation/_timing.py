@@ -18,6 +18,7 @@ from .._constants import (
     INDEFINITE,
     SECONDS_PER_HOUR,
     SECONDS_PER_MINUTE,
+    INTERVAL_LIMIT,
     SYNC_DEPTH,
     SYNCBASE_RE,
     TIME_SCALE,
@@ -27,7 +28,7 @@ from .._constants import (
 if TYPE_CHECKING:
     from ...model.elements.core import Element
 
-__all__ = ["Fired", "Timing", "bubbling", "clock", "expand", "iteration", "timing"]
+__all__ = ["Fired", "Timing", "bubbling", "clock", "expand", "intervals", "iteration", "timing"]
 
 
 def clock(value: object) -> float | None:
@@ -163,10 +164,17 @@ def timing(animation: Element, time: float, depth: int = 0, events: Sequence[Fir
     >>> timing(second, 10.0).begin
     4.0
     """
-    begins = _instants(animation, "begin", depth, events) if animation.get("begin") is not None else [0.0]
-    begins += _activations(animation, events)
-    started = [b for b in begins if b <= time + EPSILON]
-    begin = max(started) if started else min(begins, default=math.inf)
+    found = intervals(animation, time, depth, events)
+    started = [interval for interval in found if interval[0] <= time + EPSILON]
+    dur, active, freeze = _durations(animation)
+    if started:
+        begin, end = started[-1]
+        return Timing(begin, dur, end - begin, freeze)
+    return Timing(found[0][0] if found else math.inf, dur, active, freeze)
+
+
+def _durations(animation: Element) -> tuple[float | None, float, bool]:
+    """The simple duration (None when indefinite), the active duration before ``end`` and the fill."""
     raw_dur = str(animation.get("dur", ""))
     dur = clock(raw_dur) if raw_dur != INDEFINITE else None
     count, repeat_dur = animation.get("repeatCount"), animation.get("repeatDur")
@@ -176,15 +184,40 @@ def timing(animation: Element, time: float, depth: int = 0, events: Sequence[Fir
     if repeat_dur is not None:
         limit = math.inf if str(repeat_dur) == INDEFINITE else clock(repeat_dur) or math.inf
         active = limit if count is None else min(active, limit)
-    if animation.get("end") is not None and math.isfinite(begin):
-        ends = [e for e in _instants(animation, "end", depth, events) if e >= begin]
-        if ends:
-            active = min(active, min(ends) - begin)
-    freeze = str(animation.get("fill", "remove")) == "freeze"
-    return Timing(begin, dur if dur else None, active, freeze)
+    return (dur if dur else None), active, str(animation.get("fill", "remove")) == "freeze"
 
 
-def _instants(animation: Element, name: str, depth: int, events: Sequence[Fired] = ()) -> list[float]:
+def intervals(animation: Element, until: float, depth: int = 0,
+              events: Sequence[Fired] = ()) -> list[tuple[float, float]]:
+    """The ``(begin, end)`` intervals *animation* plays, in order, up to the first that begins after *until*.
+
+    Each interval begins at the first begin instant at or after the previous end, so a begin list that
+    refers back to the animation's own end (``begin="0s; fade.end+1s"``) repeats it.
+    """
+    _, active, _ = _durations(animation)
+    found: list[tuple[float, float]] = []
+    while len(found) < INTERVAL_LIMIT:
+        floor = found[-1][1] if found else -math.inf
+        begins = (_instants(animation, "begin", depth, events, found, until) if animation.get("begin") is not None
+                  else [0.0]) + _activations(animation, events)
+        later = [b for b in begins if b >= floor - EPSILON and (not found or b > found[-1][0] + EPSILON)]
+        if not later:
+            break
+        begin = min(later)
+        end = begin + active
+        if animation.get("end") is not None:
+            ends = [e for e in _instants(animation, "end", depth, events, [*found, (begin, end)], until) if e >= begin]
+            if ends:
+                end = min(end, min(ends))
+        found.append((begin, end))
+        if begin > until or not math.isfinite(end):
+            break
+    return found
+
+
+def _instants(animation: Element, name: str, depth: int, events: Sequence[Fired] = (),
+              own: list[tuple[float, float]] | None = None, until: float = math.inf) -> list[float]:
+    """The instants of the *name* (``begin`` or ``end``) list; sync bases on the animation itself read *own*."""
     times = []
     for token in str(animation.get(name)).split(";"):
         token = token.strip()
@@ -202,10 +235,13 @@ def _instants(animation: Element, name: str, depth: int, events: Sequence[Fired]
         if base is None:
             continue
         offset = _offset(match.group(3), match.group(4))
-        interval = timing(base, math.inf, depth + 1, events)
-        moment = interval.begin if match.group(2) == "begin" else interval.begin + interval.active
-        if offset is not None and math.isfinite(moment):
-            times.append(moment + offset)
+        if offset is None:
+            continue
+        played = (own or []) if base is animation else intervals(base, until, depth + 1, events)
+        for begin, end in played:
+            moment = begin if match.group(2) == "begin" else end
+            if math.isfinite(moment):
+                times.append(moment + offset)
     return times
 
 

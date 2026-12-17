@@ -138,3 +138,12 @@ def test_motion_goes_on_top_of_an_animated_transform():
     box.append(svg.AnimateMotion(values="0,0;0,100", dur=1, fill="freeze"))
     box.append(svg.AnimateTransform(attribute_name="transform", type="scale", from_=1, to=2, dur=1, fill="freeze"))
     assert doc.at(5)[0].matrix.map(10, 10) == pytest.approx((20, 120))
+
+
+def test_a_begin_that_loops_on_its_own_end_repeats():
+    doc = svg.Document.from_string(
+        '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="red"><set id="blink" attributeName="fill" to="blue" '
+        'begin="0s; blink.end + 1s" dur="1s"/></rect><rect fill="red"><set attributeName="fill" to="green" '
+        'begin="blink.end" dur="0.5s"/></rect></svg>')
+    assert [doc.at(t)[0].get("fill") for t in (0.5, 1.5, 2.5, 3.5, 100.5)] == ["blue", "red", "blue", "red", "blue"]
+    assert [doc.at(t)[1].get("fill") for t in (3.2, 3.7, 99.2)] == ["green", "red", "green"]
