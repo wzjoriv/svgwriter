@@ -7,7 +7,7 @@
         <link rel="prefetch" href="_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Contributing - svgwriter 2.33.0</title>
+        <title>Contributing - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -718,13 +719,14 @@ problem, a bug in the API shape) and is listed in the release notes. Bigger resh
 <span class="gp">$ </span>python<span class="w"> </span>scripts/dev.py<span class="w"> </span>svgwriter<span class="w"> </span>conformance<span class="w"> </span>--report<span class="w"> </span>build/conformance/report.md
 </pre></div>
 </div>
-<p><strong>Round-trip fidelity: 429 / 430.</strong> Each file is parsed, written back, and both versions are rendered
+<p><strong>Round-trip fidelity: 388 / 389.</strong> Each file is parsed, written back, and both versions are rendered
 by skia; the pictures must match. The one difference is a namespace test where skia ignores XML
-namespaces and svgwriter’s output is the correct one. Four files skia cannot read are excluded.</p>
-<p><strong>Rendering: 346 / 434 (80 %)</strong> against the reference PNGs. A test passes when at most 1 % of its
+namespaces and svgwriter’s output is the correct one. Files skia cannot read and out-of-scope files are excluded.</p>
+<p><strong>Rendering: 360 / 381 (94 %)</strong> against the reference PNGs. A test passes when at most 1 % of its
 pixels differ. The suite’s <code class="docutils literal notranslate"><span class="pre">$Revision$</span></code> label and <code class="docutils literal notranslate"><span class="pre">DRAFT</span></code> watermark are bookkeeping, often newer than
 the reference PNG, so they are not compared; animated tests are drawn once their animations have
-settled, the state the references show.</p>
+settled, the state the references show. Tests whose reference shows the state after a user action
+are driven with <code class="docutils literal notranslate"><span class="pre">Document.at(seconds,</span> <span class="pre">events=[...])</span></code> (clicks, pointer moves), link follows and zooms.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -735,11 +737,11 @@ settled, the state the references show.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>animate</p></td>
-<td class="text-right"><p>56</p></td>
-<td class="text-right"><p>74</p></td>
+<td class="text-right"><p>67</p></td>
+<td class="text-right"><p>68</p></td>
 </tr>
 <tr class="row-odd"><td><p>color</p></td>
-<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>6</p></td>
 <td class="text-right"><p>6</p></td>
 </tr>
 <tr class="row-even"><td><p>conform</p></td>
@@ -752,23 +754,23 @@ settled, the state the references show.</p>
 </tr>
 <tr class="row-even"><td><p>filters</p></td>
 <td class="text-right"><p>39</p></td>
-<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>40</p></td>
 </tr>
-<tr class="row-odd"><td><p>fonts</p></td>
+<tr class="row-odd"><td><p>imp</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>interact</p></td>
 <td class="text-right"><p>3</p></td>
-<td class="text-right"><p>17</p></td>
-</tr>
-<tr class="row-even"><td><p>imp</p></td>
-<td class="text-right"><p>1</p></td>
-<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>4</p></td>
 </tr>
 <tr class="row-odd"><td><p>linking</p></td>
-<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>12</p></td>
 <td class="text-right"><p>12</p></td>
 </tr>
 <tr class="row-even"><td><p>masking</p></td>
 <td class="text-right"><p>15</p></td>
-<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>16</p></td>
 </tr>
 <tr class="row-odd"><td><p>metadata</p></td>
 <td class="text-right"><p>1</p></td>
@@ -784,31 +786,31 @@ settled, the state the references show.</p>
 </tr>
 <tr class="row-even"><td><p>pservers</p></td>
 <td class="text-right"><p>31</p></td>
-<td class="text-right"><p>33</p></td>
+<td class="text-right"><p>32</p></td>
 </tr>
 <tr class="row-odd"><td><p>render</p></td>
 <td class="text-right"><p>3</p></td>
-<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>3</p></td>
 </tr>
 <tr class="row-even"><td><p>shapes</p></td>
 <td class="text-right"><p>22</p></td>
 <td class="text-right"><p>22</p></td>
 </tr>
 <tr class="row-odd"><td><p>struct</p></td>
-<td class="text-right"><p>43</p></td>
-<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>45</p></td>
+<td class="text-right"><p>45</p></td>
 </tr>
 <tr class="row-even"><td><p>styling</p></td>
-<td class="text-right"><p>8</p></td>
-<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>11</p></td>
 </tr>
 <tr class="row-odd"><td><p>text</p></td>
-<td class="text-right"><p>28</p></td>
-<td class="text-right"><p>54</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>39</p></td>
 </tr>
 <tr class="row-even"><td><p>types</p></td>
 <td class="text-right"><p>1</p></td>
-<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>1</p></td>
 </tr>
 </tbody>
 </table>
@@ -821,12 +823,12 @@ which svgwriter draws with the nearest installed sans-serif face.</p>
 <h3>Out of scope<a class="headerlink" href="#out-of-scope" title="Link to this heading">¶</a></h3>
 <p>These parts of SVG 1.1 are not supported, so their tests are skipped or expected to fail:</p>
 <ul class="simple">
-<li><p><strong>Scripting and the SVG DOM</strong>: <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code>, event attributes and the <code class="docutils literal notranslate"><span class="pre">svgdom</span></code> tests.</p></li>
-<li><p><strong>Interactivity</strong>: event-based animation begins (<code class="docutils literal notranslate"><span class="pre">click</span></code>, <code class="docutils literal notranslate"><span class="pre">mouseover</span></code>), <code class="docutils literal notranslate"><span class="pre">cursor</span></code>, links followed by a
-viewer, and tests whose reference shows the state after a user action.</p></li>
+<li><p><strong>Scripting and the SVG DOM</strong>: <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code>, event attributes (<code class="docutils literal notranslate"><span class="pre">onclick</span></code>, …) and the <code class="docutils literal notranslate"><span class="pre">svgdom</span></code> tests.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">foreignObject</span></code></strong> and the <code class="docutils literal notranslate"><span class="pre">extend</span></code> chapter.</p></li>
 <li><p><strong>SVG fonts</strong> (<code class="docutils literal notranslate"><span class="pre">&lt;font&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;glyph&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;font-face&gt;</span></code> with an SVG source, <code class="docutils literal notranslate"><span class="pre">altGlyph</span></code>): text uses installed
-and registered OpenType fonts.</p></li>
+and registered OpenType fonts. Tests needing a web font missing from the suite archive are skipped too.</p></li>
+<li><p><strong>Wrong references</strong>: a few tests whose reference PNG contradicts the test’s own pass criteria are
+skipped with the reason in the report.</p></li>
 </ul>
 </section>
 </section>
@@ -916,7 +918,7 @@ and registered OpenType fonts.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="_static/documentation_options.js?v=f4216541"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

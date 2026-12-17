@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>4.1 Pixels - svgwriter 2.33.0</title>
+        <title>4.1 Pixels - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -459,7 +460,7 @@ pixels, which can be moved and scaled like any element. Here a small copy of the
 <span class="n">vector</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
 <span class="n">vector</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">gear</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">teeth</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"none"</span><span class="p">))</span>
 <span class="n">snapshot</span> <span class="o">=</span> <span class="n">vector</span><span class="o">.</span><span class="n">to_image</span><span class="p">()</span>
-<span class="n">doc</span> <span class="o">+=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">0.4</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">345</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">snapshot</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">0.4</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">vector</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -480,24 +481,35 @@ label is text turned into pixels on the tile’s grid with <code class="docutils
 <span class="n">label</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="p">(</span><span class="n">TILE</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">labelled</span> <span class="o">=</span> <span class="n">tile</span><span class="o">.</span><span class="n">on_grid</span><span class="p">(</span><span class="n">label</span><span class="p">)</span> <span class="o">|</span> <span class="n">tile</span>
 
-<span class="n">board</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">24</span><span class="p">)</span>
-<span class="n">board</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">60</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">24</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#111827"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="n">tile</span><span class="p">,</span> <span class="n">masked</span><span class="p">,</span> <span class="n">cut</span><span class="p">,</span> <span class="n">labelled</span><span class="p">)):</span>
-    <span class="n">board</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">rgba</span><span class="p">(),</span> <span class="mi">12</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="p">(</span><span class="n">TILE</span> <span class="o">+</span> <span class="mi">12</span><span class="p">),</span> <span class="mi">12</span><span class="p">,</span> <span class="n">TILE</span><span class="p">,</span> <span class="n">TILE</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">row</span><span class="p">(</span><span class="o">*</span><span class="n">results</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Pixels</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Pixel results in a row on a dark strip: the first 12 units in from its corner, each next 12 units right."""</span>
+    <span class="n">strip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">TILE</span> <span class="o">+</span> <span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="mi">12</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">24</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">strip</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#111827"</span><span class="p">)</span>
+    <span class="n">previous</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+        <span class="n">shown</span> <span class="o">=</span> <span class="n">strip</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">shown</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">shown</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="n">shown</span>
+    <span class="k">return</span> <span class="n">strip</span>
+
+
+<span class="n">board</span> <span class="o">=</span> <span class="n">row</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="n">masked</span><span class="p">,</span> <span class="n">cut</span><span class="p">,</span> <span class="n">labelled</span><span class="p">)</span>
 <span class="n">board</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-11.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-11.png" style="width: 444px;" />
+<a class="reference internal image-reference" href="../../../_images/09-1.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-1.png" style="width: 444px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">composite</span></code> mixes a colour into every pixel with a blend mode: <code class="docutils literal notranslate"><span class="pre">&quot;multiply&quot;</span></code> darkens the tile towards amber,
-<code class="docutils literal notranslate"><span class="pre">&quot;screen&quot;</span></code> lightens it towards amber. The colour is a 1 by 1 pixel array (red, green, blue, opacity).</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">amber</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.65</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]])</span>
+<code class="docutils literal notranslate"><span class="pre">&quot;screen&quot;</span></code> lightens it towards amber. The colour can be a name, a hex string or an <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">amber</span> <span class="o">=</span> <span class="s2">"#ffa633"</span>
 <span class="n">tinted</span> <span class="o">=</span> <span class="n">tile</span><span class="o">.</span><span class="n">composite</span><span class="p">(</span><span class="n">amber</span><span class="p">,</span> <span class="s2">"multiply"</span><span class="p">)</span>
 <span class="n">screened</span> <span class="o">=</span> <span class="n">tile</span><span class="o">.</span><span class="n">composite</span><span class="p">(</span><span class="n">amber</span><span class="p">,</span> <span class="s2">"screen"</span><span class="p">)</span>
-<span class="n">blends</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">36</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">24</span><span class="p">)</span>
-<span class="n">blends</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">36</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">24</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#111827"</span><span class="p">)</span>
-<span class="n">blends</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">tinted</span><span class="o">.</span><span class="n">rgba</span><span class="p">(),</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">TILE</span><span class="p">,</span> <span class="n">TILE</span><span class="p">)</span>
-<span class="n">blends</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">screened</span><span class="o">.</span><span class="n">rgba</span><span class="p">(),</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">TILE</span><span class="p">,</span> <span class="n">TILE</span><span class="p">)</span>
+<span class="n">blends</span> <span class="o">=</span> <span class="n">row</span><span class="p">(</span><span class="n">tinted</span><span class="p">,</span> <span class="n">screened</span><span class="p">)</span>
 <span class="n">blends</span>
 </pre></div>
 </div>
@@ -580,7 +592,7 @@ label is text turned into pixels on the tile’s grid with <code class="docutils
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Animation - svgwriter 2.33.0</title>
+        <title>Animation - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logos.html">Logos and icons</a></li>
 </ul>
@@ -885,6 +886,29 @@ spline with <code class="docutils literal notranslate"><span class="pre">keySpli
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-animation-17-0.svg" />
 </figure>
+<p>Animations started by events play in <code class="docutils literal notranslate"><span class="pre">doc.at</span></code> too once you say what the viewer did: <code class="docutils literal notranslate"><span class="pre">events=</span></code> lists
+<code class="docutils literal notranslate"><span class="pre">(where,</span> <span class="pre">event,</span> <span class="pre">seconds)</span></code>, where <em>where</em> is an element, its id or a page point. A point goes to the topmost
+element there that takes pointer events (as <code class="docutils literal notranslate"><span class="pre">pointer-events</span></code> and <code class="docutils literal notranslate"><span class="pre">visibility</span></code> allow) and moves the pointer,
+so the element it leaves gets <code class="docutils literal notranslate"><span class="pre">mouseout</span></code> and the new one <code class="docutils literal notranslate"><span class="pre">mouseover</span></code>; an element under the pointer shows its
+<code class="docutils literal notranslate"><span class="pre">interact.hover</span></code> style. Events bubble to ancestors, and a <code class="docutils literal notranslate"><span class="pre">&quot;click&quot;</span></code> also presses and releases:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">key</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"key"</span><span class="p">)</span>
+<span class="n">lamp</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">lamp</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>
+<span class="n">lit</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[((</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)])</span>   <span class="c1"># clicked at 1 s: the lamp is on</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lit</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" version="1.1">
+  <rect id="s5d5064_key" x="10" y="10" width="40" height="40" rx="6" fill="teal"/>
+  <circle cx="150" cy="30" r="12" fill="gold" opacity="0.3">
+    <animate attributeName="opacity" begin="s5d5064_key.click" dur="0.4s" fill="freeze" values="0.3;1"/>
+  </circle>
+</svg>
+</div><img alt="What the code above draws" src="../_images/guides-animation-18-1.svg" />
+</figcaption>
+</figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
 and <code class="docutils literal notranslate"><span class="pre">.gif</span></code> becomes an animated GIF of the whole animation (<code class="docutils literal notranslate"><span class="pre">fps=</span></code>, <code class="docutils literal notranslate"><span class="pre">duration=</span></code>, <code class="docutils literal notranslate"><span class="pre">loop=</span></code>; no ffmpeg
 needed); <code class="docutils literal notranslate"><span class="pre">.png</span></code> and <code class="docutils literal notranslate"><span class="pre">.webp</span></code> become APNG and animated WebP with <code class="docutils literal notranslate"><span class="pre">animate=True</span></code>. Other still formats show one moment, chosen with <code class="docutils literal notranslate"><span class="pre">seconds=</span></code>:
@@ -908,7 +932,7 @@ started where the points have least distance to travel, so the in-between shapes
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-19-0.svg" />
 </figure>
 <p>In an <code class="docutils literal notranslate"><span class="pre">update</span></code> callback this gives morphs and tweens per frame, for instance
 <code class="docutils literal notranslate"><span class="pre">doc[0]</span> <span class="pre">=</span> <span class="pre">svg.interpolate(start,</span> <span class="pre">end,</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">duration)</span></code>.</p>
@@ -946,9 +970,9 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-animation-19-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-19-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-19-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-20-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-20-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-animation-20-2.svg" />
 </figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see
@@ -1035,7 +1059,7 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../_static/documentation_options.js?v=f4216541"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>1.4 Project: a name badge - svgwriter 2.33.0</title>
+        <title>1.4 Project: a name badge - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -424,7 +425,7 @@
 <p>You will build: a conference name badge with a coloured header, a round photo spot with initials, a name and
 role lined up under it, and a ring of little stars round the photo, using only what this module taught.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">name_badge.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">name_badge.ipynb</span></code>.</p>
-<p>Skills from this module: shapes and text (lesson 1), <code class="docutils literal notranslate"><span class="pre">rotate</span></code> and <code class="docutils literal notranslate"><span class="pre">place</span></code> (lesson 2), and lining shapes up with
+<p>Skills from this module: shapes and text (lesson 1), <code class="docutils literal notranslate"><span class="pre">rotate</span></code>, <code class="docutils literal notranslate"><span class="pre">place</span></code> and linked clones (lesson 2), and lining shapes up with
 <code class="docutils literal notranslate"><span class="pre">center</span></code>, <code class="docutils literal notranslate"><span class="pre">top</span></code> and friends (lesson 3).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
@@ -471,21 +472,20 @@ The initials go in its centre.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/09-13.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-13.svg" style="width: 240px;" />
 </a>
-<p>A ring of stars round the photo: each star is placed 60 units straight above the photo’s centre and turned
-about that centre with <code class="docutils literal notranslate"><span class="pre">rotate</span></code>, a further 30 degrees each time.</p>
+<p>A ring of stars round the photo: one star, drawn once, and twelve linked clones of it. Each clone is placed
+60 units straight above the photo’s centre and turned about that centre with <code class="docutils literal notranslate"><span class="pre">rotate</span></code>, a further 30 degrees
+each time.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">STARS</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">STARS</span><span class="p">):</span>
-    <span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">)</span>
-    <span class="n">doc</span> <span class="o">+=</span> <span class="n">star</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">photo</span><span class="o">.</span><span class="n">center</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">index</span> <span class="o">*</span> <span class="mi">360</span> <span class="o">/</span> <span class="n">STARS</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="n">photo</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">+=</span> <span class="n">star</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="n">linked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">photo</span><span class="o">.</span><span class="n">center</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">index</span> <span class="o">*</span> <span class="mi">360</span> <span class="o">/</span> <span class="n">STARS</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="n">photo</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/11-13.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-13.svg" style="width: 240px;" />
 </a>
 <p>A pill 18 units under the role says where to go, with a thin line on each side of it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pill</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">96</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">LIGHT</span><span class="p">)</span>
-<span class="n">pill</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">role</span><span class="o">.</span><span class="n">center</span>
-<span class="n">pill</span><span class="o">.</span><span class="n">top</span> <span class="o">=</span> <span class="n">role</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="mi">18</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pill</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">96</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">LIGHT</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Room 3"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">MAIN</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">pill</span><span class="o">.</span><span class="n">center</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">((</span><span class="n">card</span><span class="o">.</span><span class="n">left</span> <span class="o">+</span> <span class="mi">24</span><span class="p">,</span> <span class="n">pill</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">pill</span><span class="o">.</span><span class="n">center_left</span> <span class="o">-</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#cbd5e1"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">pill</span><span class="o">.</span><span class="n">center_right</span> <span class="o">+</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">right</span> <span class="o">-</span> <span class="mi">24</span><span class="p">,</span> <span class="n">pill</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#cbd5e1"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
@@ -552,7 +552,7 @@ curve.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

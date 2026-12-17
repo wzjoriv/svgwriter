@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Colors and images - svgwriter 2.33.0</title>
+        <title>Colors and images - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logos.html">Logos and icons</a></li>
 </ul>
@@ -687,6 +688,64 @@ with <code class="docutils literal notranslate"><span class="pre">k=</span></cod
 <code class="docutils literal notranslate"><span class="pre">svg.colors.red.over(img.color,</span> <span class="pre">opacity=0.25)</span></code>. Raw arrays are not colours here; wrap them with
 <code class="docutils literal notranslate"><span class="pre">svg.Color(array,</span> <span class="pre">space=&quot;srgb&quot;)</span></code> first.</p>
 </section>
+<section id="your-own-colour-spaces-and-profiles">
+<h3>Your own colour spaces and profiles<a class="headerlink" href="#your-own-colour-spaces-and-profiles" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code> holds every colour space by name: the CSS ones and <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> are built in, and you
+add your own by saying how its three channels convert to and from CIE XYZ with the D65 white. Both
+functions take and return numpy arrays with the channels on the last axis, so one call converts a whole
+image. The name then works wherever a space is taken: <code class="docutils literal notranslate"><span class="pre">Color(values,</span> <span class="pre">space=)</span></code>, <code class="docutils literal notranslate"><span class="pre">to()</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code>,
+<code class="docutils literal notranslate"><span class="pre">shade</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.color.convert_array</span></code> and colour arrays used as gradient stops.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">YCC</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.299</span><span class="p">,</span> <span class="mf">0.587</span><span class="p">,</span> <span class="mf">0.114</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.169</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.331</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.419</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.081</span><span class="p">]])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ycc_to_xyz</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">values</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">YCC</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">xyz_to_ycc</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">)</span> <span class="o">@</span> <span class="n">YCC</span><span class="o">.</span><span class="n">T</span>
+
+
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="p">(</span><span class="s2">"ycc"</span><span class="p">,</span> <span class="n">to_xyz</span><span class="o">=</span><span class="n">ycc_to_xyz</span><span class="p">,</span> <span class="n">from_xyz</span><span class="o">=</span><span class="n">xyz_to_ycc</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"cb"</span><span class="p">,</span> <span class="s2">"cr"</span><span class="p">),</span>
+                  <span class="n">ranges</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)])</span>
+<span class="n">skin</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"ycc"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">skin</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">skin</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>                     <span class="c1"># to_css() writes oklch(...): CSS cannot name "ycc"</span>
+<span class="n">softer</span> <span class="o">=</span> <span class="n">skin</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"white"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"ycc"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A space can also come from a 3-channel ICC profile (RGB, Lab, …): <code class="docutils literal notranslate"><span class="pre">profile=</span></code> takes a path, the bytes,
+an <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code> or a registered profile name, and LittleCMS converts it, with the channel names and
+ranges the profile gives. Ink profiles such as CMYK are not spaces; register those with
+<code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="p">(</span><span class="s2">"p3-icc"</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>     <span class="c1"># or a path such as "camera.icc"</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"p3-icc"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">hue=</span></code> names a channel in degrees, which mixing takes round the wheel, and <code class="docutils literal notranslate"><span class="pre">css=</span></code> the CSS space
+<code class="docutils literal notranslate"><span class="pre">to_css()</span></code> writes such a colour in (OKLCH unless you choose another). Built-in spaces cannot be
+replaced; the <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code> catalogue browses them: <code class="docutils literal notranslate"><span class="pre">list()</span></code> shows them all and <code class="docutils literal notranslate"><span class="pre">get(name)</span></code> gives any space as an
+<code class="docutils literal notranslate"><span class="pre">svg.registry.Space</span></code> with its <code class="docutils literal notranslate"><span class="pre">to_xyz</span></code>, <code class="docutils literal notranslate"><span class="pre">from_xyz</span></code> and channel names.</p>
+<p><code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code> does the same for ICC profiles, browsed as <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code> are built in; <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(name,</span> <span class="pre">profile)</span></code> takes a path, the profile bytes or an <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>, and a file is read
+the first time the name is used. The name then works for every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> and <code class="docutils literal notranslate"><span class="pre">icc=</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lcms2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span>
+
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">Profile</span><span class="p">(</span><span class="s2">"Coated CMYK"</span><span class="p">))</span>      <span class="c1"># or a path such as "press.icc"</span>
+<span class="n">ink</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="s2">"press"</span><span class="p">)</span>
+<span class="n">poster</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">poster</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span>
+<span class="n">pdf</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">export</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">poster</span><span class="p">,</span> <span class="s2">"pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"press"</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="s2">"pdf/x-4"</span><span class="p">)</span>   <span class="c1"># the press is the output intent</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-14-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-14-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>Packages ship spaces and profiles through the <code class="docutils literal notranslate"><span class="pre">svgwriter.color_space</span></code> and <code class="docutils literal notranslate"><span class="pre">svgwriter.profile</span></code> entry
+points, as every <a class="reference internal" href="../development/registries.html"><span class="std std-doc">registry</span></a> does.</p>
+</section>
 </section>
 <section id="colour-profiles">
 <h2>Colour profiles<a class="headerlink" href="#colour-profiles" title="Link to this heading">¶</a></h2>
@@ -700,7 +759,7 @@ before <code class="docutils literal notranslate"><span class="pre">icc-color</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-12-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-12-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-15-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-15-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">icc-color</span></code> works in <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stop-color</span></code>, <code class="docutils literal notranslate"><span class="pre">flood-color</span></code> and <code class="docutils literal notranslate"><span class="pre">lighting-color</span></code>. Browsers paint a
@@ -713,7 +772,7 @@ and the <code class="docutils literal notranslate"><span class="pre">icc-color</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-13-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-13-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-16-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-16-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.Pixels.decode(data,</span> <span class="pre">profile=...,</span> <span class="pre">intent=...)</span></code> does the same for raw image bytes. To tag the files you export
@@ -738,7 +797,7 @@ pixels as a <code class="docutils literal notranslate"><span class="pre">(H,</sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-17-0.svg" />
 </figure>
 <p>Alpha is any shape that broadcasts against the pixel grid: a row <code class="docutils literal notranslate"><span class="pre">(W,)</span></code> fades left to right, a column
 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">1)</span></code> fades top to bottom, and only that row or column is stored:</p>
@@ -755,7 +814,7 @@ pixels as a <code class="docutils literal notranslate"><span class="pre">(H,</sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-18-0.svg" />
 </figure>
 <p>uint8 arrays are divided by 255. <code class="docutils literal notranslate"><span class="pre">Image.open(&quot;photo.jpg&quot;)</span></code> decodes a file; <code class="docutils literal notranslate"><span class="pre">Image(&quot;photo.jpg&quot;,</span> <span class="pre">...)</span></code>
 links to it instead (linked local files are drawn when rendering). Images are written as PNG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URIs.</p>
@@ -781,11 +840,11 @@ above 1 and only clipped when the image is encoded, so a round trip through anot
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-16-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-16-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-19-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-19-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-16-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-16-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-19-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-19-1.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-16-2.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-16-2.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-19-2.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-19-2.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -819,9 +878,9 @@ alpha, and assigning one in any space writes it back; <code class="docutils lite
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-18-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-18-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-21-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-21-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-18-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-18-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-21-1.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-21-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -842,10 +901,10 @@ alpha, and assigning one in any space writes it back; <code class="docutils lite
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-19-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-19-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-19-2.svg" />
-<img alt="What the code above draws" src="../_images/guides-colors-and-images-19-3.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-22-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-22-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-22-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-colors-and-images-22-3.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">expand_pattern()</span></code> is for targets without pattern support (plotters, cutters, some editors);
@@ -871,7 +930,7 @@ keeps whatever is not shared. <code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-colors-and-images-20-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-20-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-colors-and-images-23-0.svg"><img alt="What the code above draws" src="../_images/guides-colors-and-images-23-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Two pixel grids combine pixel for pixel, so their shapes must broadcast. An element or a whole document
@@ -950,6 +1009,7 @@ composites onto a whole image.</p>
 <li><a class="reference internal" href="#many-colours-at-once">Many colours at once</a></li>
 <li><a class="reference internal" href="#shapes-channels-and-alpha">Shapes, channels and alpha</a></li>
 <li><a class="reference internal" href="#arithmetic-and-compositing">Arithmetic and compositing</a></li>
+<li><a class="reference internal" href="#your-own-colour-spaces-and-profiles">Your own colour spaces and profiles</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#colour-profiles">Colour profiles</a></li>
@@ -973,7 +1033,7 @@ composites onto a whole image.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../_static/documentation_options.js?v=f4216541"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>5.2 Text blocks - svgwriter 2.33.0</title>
+        <title>5.2 Text blocks - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -451,9 +452,14 @@ text you can select and search. <code class="docutils literal notranslate"><span
 lines as a multiple of the font size.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">QUOTE</span> <span class="o">=</span> <span class="s2">"The river does not hurry, yet it always arrives."</span>
 <span class="n">quotes</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">540</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-<span class="n">quotes</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">align</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">)):</span>
-    <span class="n">box</span> <span class="o">=</span> <span class="n">quotes</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="n">column</span> <span class="o">*</span> <span class="mi">175</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#d6d3d1"</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">page</span> <span class="o">=</span> <span class="n">quotes</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">box</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">for</span> <span class="n">align</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">):</span>
+    <span class="n">previous</span><span class="p">,</span> <span class="n">box</span> <span class="o">=</span> <span class="n">box</span><span class="p">,</span> <span class="n">quotes</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">88</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#d6d3d1"</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">box</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">16</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">box</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
     <span class="n">quote</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="n">QUOTE</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="n">align</span><span class="p">,</span> <span class="n">line_height</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">font_style</span><span class="o">=</span><span class="s2">"italic"</span><span class="p">,</span>
                           <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">text_fill</span><span class="o">=</span><span class="s2">"#78350f"</span><span class="p">)</span>
     <span class="n">quotes</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">quote</span><span class="p">)</span><span class="o">.</span><span class="n">top_left</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">top_left</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
@@ -489,7 +495,7 @@ runs out of its box.</p>
 <span class="n">preview</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-18.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-18.png" style="width: 210px;" />
+<a class="reference internal image-reference" href="../../../_images/09-17.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-17.png" style="width: 210px;" />
 </a>
 <p>The whole page: the headline across the top, the story in two columns under it with the photo card beside
 them, and the quote under a rule. Each piece is placed from the one before it with <code class="docutils literal notranslate"><span class="pre">below</span></code> and <code class="docutils literal notranslate"><span class="pre">right_of</span></code>
@@ -515,7 +521,7 @@ along. <code class="docutils literal notranslate"><span class="pre">svg.line(len
 <span class="n">magazine</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-15.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-15.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-14.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-14.png" style="width: 480px;" />
 </a>
 <p>Save the page. Next: <a class="reference internal" href="../03_variable_fonts/index.html"><span class="std std-doc">5.3 Fonts and variable fonts</span></a> bends one font from thin
 to bold and from narrow to wide.</p>
@@ -573,7 +579,7 @@ to bold and from narrow to wide.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -91,6 +91,13 @@ A package adds entries for everyone who installs it through entry points in the 
 | `svg.registry.converter` | an `svg.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to(name)`, `doc.draw_on(target)` | {doc}`../guides/extending/formats` |
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | {doc}`../guides/extending/formats` |
 
+**Colour**: spaces and ICC profiles, browsed as `svg.colors.spaces` and `svg.colors.profiles`.
+
+| Registry | An entry is | Shows up in | Guide |
+| --- | --- | --- | --- |
+| `svg.registry.color_space` | an `svg.registry.Space`: conversions to and from CIE XYZ (D65) and channel names (`svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)`), or a 3-channel ICC profile (`profile=`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array`; `svg.colors.spaces` | {doc}`../guides/colors-and-images` |
+| `svg.registry.profile` | an ICC profile: a path, bytes or `lcms2.Profile`, read on first use (`svg.registry.profile(name, profile)`) | every `profile=` and `icc=`: `Color(..., profile=)`, `color.to(profile=)`, `doc.save(..., icc=)`, PDF/X output intents; `svg.colors.profiles` | {doc}`../guides/colors-and-images` |
+
 **Tools**
 
 | Registry | An entry is | Shows up in | Guide |

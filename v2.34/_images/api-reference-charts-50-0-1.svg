@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="414.3381" height="275.0575" viewBox="-28.575 -28.575 414.3381 275.0575" version="1.1">
+  <style id="s93782a_svgwriter-theme" type="text/css">.s93782a_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s93782a_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s93782a_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }</style>
+  <g svgwriter:component="charts.legend" svgwriter:params="{&quot;names&quot;:[&quot;trials&quot;,&quot;fit&quot;],&quot;swatch&quot;:[&quot;dot&quot;,&quot;line&quot;],&quot;direction&quot;:&quot;vertical&quot;,&quot;highlight&quot;:null,&quot;series&quot;:[0,1],&quot;highlight_among&quot;:null}" svgwriter:hash="997bcd1d4b7ecda3">
+    <circle cx="5" cy="5" r="5" fill="#0f766e" stroke="none" class="s93782a_role-chart-series-1"/>
+    <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s93782a_role-chart-legend">trials</text>
+    <line x1="0" y1="23.7" x2="14" y2="23.7" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s93782a_role-chart-line-2"/>
+    <text x="20" y="27.55" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s93782a_role-chart-legend">fit</text>
+  </g>
+</svg>

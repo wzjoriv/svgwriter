@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.attributes.names - svgwriter 2.33.0</title>
+        <title>svgwriter.model.attributes.names - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -320,6 +320,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -469,7 +470,7 @@
         <span class="s2">"stroke"</span><span class="p">,</span> <span class="s2">"stroke-dasharray"</span><span class="p">,</span> <span class="s2">"stroke-dashoffset"</span><span class="p">,</span> <span class="s2">"stroke-linecap"</span><span class="p">,</span>
         <span class="s2">"stroke-linejoin"</span><span class="p">,</span> <span class="s2">"stroke-miterlimit"</span><span class="p">,</span> <span class="s2">"stroke-opacity"</span><span class="p">,</span>
         <span class="s2">"stroke-width"</span><span class="p">,</span> <span class="s2">"text-anchor"</span><span class="p">,</span> <span class="s2">"text-decoration"</span><span class="p">,</span> <span class="s2">"text-rendering"</span><span class="p">,</span>
-        <span class="s2">"unicode-bidi"</span><span class="p">,</span> <span class="s2">"visibility"</span><span class="p">,</span> <span class="s2">"word-spacing"</span><span class="p">,</span> <span class="s2">"writing-mode"</span><span class="p">,</span>
+        <span class="s2">"unicode-bidi"</span><span class="p">,</span> <span class="s2">"visibility"</span><span class="p">,</span> <span class="s2">"word-spacing"</span><span class="p">,</span> <span class="s2">"writing-mode"</span><span class="p">,</span> <span class="s2">"cursor"</span><span class="p">,</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
@@ -486,7 +487,7 @@
 <span class="n">CSS_PROPERTIES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"font-variation-settings"</span><span class="p">,</span> <span class="s2">"font-optical-sizing"</span><span class="p">,</span> <span class="s2">"font-kerning"</span><span class="p">})</span>
 <span class="sd">"""CSS properties beyond SVG 1.1 that svgwriter honours; elements keep them in the inline ``style``."""</span>
 
-<span class="n">UNSUPPORTED_ATTRIBUTES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">EVENT_ATTRIBUTES</span> <span class="o">|</span> <span class="p">{</span><span class="s2">"cursor"</span><span class="p">,</span> <span class="s2">"contentScriptType"</span><span class="p">}</span>
+<span class="n">UNSUPPORTED_ATTRIBUTES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">EVENT_ATTRIBUTES</span> <span class="o">|</span> <span class="p">{</span><span class="s2">"contentScriptType"</span><span class="p">}</span>
 <span class="n">KNOWN_ATTRIBUTES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">CAMEL_CASE_ATTRIBUTES</span> <span class="o">|</span> <span class="n">PRESENTATION_ATTRIBUTES</span> <span class="o">|</span> <span class="n">PLAIN_ATTRIBUTES</span> <span class="o">|</span> <span class="n">CSS_PROPERTIES</span>
 <span class="sd">"""Every SVG 1.1 attribute name svgwriter writes (web-only ones excluded), plus :data:`CSS_PROPERTIES`."""</span>
 
@@ -611,7 +612,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

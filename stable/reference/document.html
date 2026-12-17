@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Document - svgwriter 2.33.0</title>
+        <title>Document - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -848,11 +849,21 @@ arrays and <code class="docutils literal notranslate"><span class="pre">_repr_pn
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.at">
-<span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></span><a class="headerlink" href="#svgwriter.Document.at" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">events</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.PointLike" title="svgwriter.types.PointLike"><span class="pre">PointLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.EventLike" title="svgwriter.types.EventLike"><span class="pre">EventLike</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></span><a class="headerlink" href="#svgwriter.Document.at" title="Link to this definition">¶</a></dt>
 <dd><p>A static copy with every SMIL animation applied at <em>seconds</em> (and removed).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>seconds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Seconds since the document began.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seconds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Seconds since the document began.</p></li>
+<li><p><strong>events</strong> (<em>iterable</em><em> of </em><em>(</em><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>) or </em><em>None</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference internal" href="registry.html#svgwriter.library.registry.Event" title="svgwriter.library.registry.Event"><em>Event</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – What a viewer did before <em>seconds</em>, each <code class="docutils literal notranslate"><span class="pre">(where,</span> <span class="pre">event,</span> <span class="pre">seconds)</span></code>: animations started by those
+events (<code class="docutils literal notranslate"><span class="pre">el.animate.on(&quot;click&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">begin=&quot;go.click&quot;</span></code>) play from then, and an element the pointer
+is over shows its <code class="docutils literal notranslate"><span class="pre">interact.hover</span></code> style. <em>where</em> is an element, its id, a page point (the
+topmost element there that takes pointer events, as <code class="docutils literal notranslate"><span class="pre">pointer-events</span></code> and <code class="docutils literal notranslate"><span class="pre">visibility</span></code> allow)
+or None for the whole document. Events bubble to ancestors, and an event on a <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> reaches
+the element it shows. A <code class="docutils literal notranslate"><span class="pre">&quot;click&quot;</span></code> also presses, releases and activates, and activating a link
+to an animation (<code class="docutils literal notranslate"><span class="pre">&lt;a</span> <span class="pre">xlink:href=&quot;#fade&quot;&gt;</span></code>) begins it. Defaults to none, the state before anyone
+interacts.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Document</em> – The frame at that moment; this document is unchanged.</p>
@@ -867,10 +878,10 @@ arrays and <code class="docutils literal notranslate"><span class="pre">_repr_pn
 </div>
 <p class="rubric">Notes</p>
 <p>Supports <code class="docutils literal notranslate"><span class="pre">animate</span></code>, <code class="docutils literal notranslate"><span class="pre">set</span></code>, <code class="docutils literal notranslate"><span class="pre">animateColor</span></code>, <code class="docutils literal notranslate"><span class="pre">animateTransform</span></code>
-and <code class="docutils literal notranslate"><span class="pre">animateMotion</span></code> with clock timing, <code class="docutils literal notranslate"><span class="pre">repeatCount</span></code>,
-<code class="docutils literal notranslate"><span class="pre">repeatDur</span></code>, <code class="docutils literal notranslate"><span class="pre">fill=&quot;freeze&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">values</span></code>/<code class="docutils literal notranslate"><span class="pre">from</span></code>/<code class="docutils literal notranslate"><span class="pre">to</span></code>/<code class="docutils literal notranslate"><span class="pre">by</span></code>,
-<code class="docutils literal notranslate"><span class="pre">keyTimes</span></code>, discrete mode and <code class="docutils literal notranslate"><span class="pre">additive=&quot;sum&quot;</span></code>. Event-based begins
-and spline timing are treated as their clock-based, linear equivalents.</p>
+and <code class="docutils literal notranslate"><span class="pre">animateMotion</span></code> with clock, sync-base and event timing,
+<code class="docutils literal notranslate"><span class="pre">repeatCount</span></code>, <code class="docutils literal notranslate"><span class="pre">repeatDur</span></code>, <code class="docutils literal notranslate"><span class="pre">fill=&quot;freeze&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">values</span></code>/<code class="docutils literal notranslate"><span class="pre">from</span></code>/<code class="docutils literal notranslate"><span class="pre">to</span></code>/<code class="docutils literal notranslate"><span class="pre">by</span></code>, <code class="docutils literal notranslate"><span class="pre">keyTimes</span></code>, every <code class="docutils literal notranslate"><span class="pre">calcMode</span></code>
+and <code class="docutils literal notranslate"><span class="pre">additive=&quot;sum&quot;</span></code>.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
@@ -878,12 +889,21 @@ and spline timing are treated as their clock-based, linear equivalents.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">ball</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"cx"</span><span class="p">,</span> <span class="n">from_</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cx"</span><span class="p">)</span>
 <span class="go">'50'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">button</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"go"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">ball</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span> <span class="n">button</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[(</span><span class="s2">"go"</span><span class="p">,</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">)])[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">)</span>
+<span class="go">'0.5'</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-document-10-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-document-10-0-0.svg" style="width: 160px;" />
-</a>
-</figure>
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="100" height="20" viewBox="0 0 100 20" version="1.1">
+  <circle cx="10" cy="10" r="5">
+    <animate attributeName="cx" dur="2s" values="10;90"/>
+    <animate attributeName="opacity" begin="s9b87c9_go.click" dur="1s" fill="freeze" values="1;0"/>
+  </circle>
+  <rect id="s9b87c9_go" x="0" y="0" width="10" height="10"/>
+</svg>
+</div></figure>
 </dd></dl>
 
 <dl class="py property">
@@ -1506,10 +1526,13 @@ finds or adds a sublayer.</p>
 <dt class="sig sig-object py" id="svgwriter.Document.open">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a></span></span><a class="headerlink" href="#svgwriter.Document.open" title="Link to this definition">¶</a></dt>
 <dd><p>Read any registered input format (SVG, SVGZ, PNG, JPEG, …), chosen by content and extension.</p>
+<p>An SVG path may end in a view fragment, as a link would: <code class="docutils literal notranslate"><span class="pre">&quot;map.svg#north&quot;</span></code> shows the <code class="docutils literal notranslate"><span class="pre">&lt;view</span>
+<span class="pre">id=&quot;north&quot;&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;map.svg#svgView(viewBox(0,0,50,50))&quot;</span></code> the given <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>,
+<code class="docutils literal notranslate"><span class="pre">preserveAspectRatio</span></code> and <code class="docutils literal notranslate"><span class="pre">transform</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – The file to read.</p></li>
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><em>os.PathLike</em></a>) – The file to read, with an optional <code class="docutils literal notranslate"><span class="pre">#fragment</span></code>.</p></li>
 <li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Format name or extension. Defaults to None, which follows the
 content and the extension of <cite>path</cite> (see
 <a class="reference internal" href="export.html#svgwriter.formats.export.load" title="svgwriter.formats.export.load"><code class="xref py py-func docutils literal notranslate"><span class="pre">svgwriter.formats.export.load()</span></code></a>).</p></li>
@@ -2650,7 +2673,7 @@ name is also an attribute, turned into an identifier (<code class="docutils lite
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../_static/documentation_options.js?v=f4216541"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

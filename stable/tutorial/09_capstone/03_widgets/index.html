@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>9.3 Widgets - svgwriter 2.33.0</title>
+        <title>9.3 Widgets - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -444,19 +445,21 @@ switch, plus a still per suit and an animation that sweeps through the settings.
 <span class="w">    </span><span class="sd">"""A playing card on a tinted face with a border in *hue*."""</span>
     <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">MARGIN</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">MARGIN</span><span class="p">)</span>
     <span class="n">accent</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_hsl</span><span class="p">(</span><span class="n">hue</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">)</span>
-    <span class="n">face</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">MARGIN</span><span class="p">,</span> <span class="n">MARGIN</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">radius</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_hsl</span><span class="p">(</span><span class="n">hue</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.96</span><span class="p">),</span>
-                    <span class="n">stroke</span><span class="o">=</span><span class="n">accent</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">face</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">MARGIN</span><span class="p">,</span> <span class="n">MARGIN</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">radius</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">accent</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+                    <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_hsl</span><span class="p">(</span><span class="n">hue</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">),</span>
+                                                     <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_hsl</span><span class="p">(</span><span class="n">hue</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)))</span>
     <span class="k">if</span> <span class="n">glow</span><span class="p">:</span>
         <span class="n">face</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">MARGIN</span> <span class="o">+</span> <span class="mi">8</span><span class="p">,</span> <span class="n">MARGIN</span> <span class="o">+</span> <span class="mi">8</span><span class="p">,</span> <span class="n">WIDTH</span> <span class="o">-</span> <span class="mi">16</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">-</span> <span class="mi">16</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">radius</span> <span class="o">-</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
-             <span class="n">stroke</span><span class="o">=</span><span class="n">accent</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="s2">"4 3"</span><span class="p">)</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">WIDTH</span> <span class="o">-</span> <span class="mi">16</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">HEIGHT</span> <span class="o">-</span> <span class="mi">16</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">radius</span> <span class="o">-</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">accent</span><span class="p">,</span>
+             <span class="n">stroke_width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">face</span><span class="p">)</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">44</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_hsl</span><span class="p">(</span><span class="n">hue</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.86</span><span class="p">))</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">face</span><span class="p">)</span>
     <span class="n">ink</span> <span class="o">=</span> <span class="n">SUITS</span><span class="p">[</span><span class="n">suit</span><span class="p">]</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">suit</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">76</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">face</span><span class="o">.</span><span class="n">center</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">suit</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">face</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">turn</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">180</span><span class="p">):</span>
         <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span> <span class="k">as</span> <span class="n">corner</span><span class="p">:</span>
             <span class="n">letter</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
-            <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">suit</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span><span class="o">.</span><span class="n">top_center</span> <span class="o">=</span> <span class="n">letter</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-        <span class="n">corner</span><span class="o">.</span><span class="n">top_left</span> <span class="o">=</span> <span class="n">face</span><span class="o">.</span><span class="n">top_left</span> <span class="o">+</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+            <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">suit</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">letter</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+        <span class="n">corner</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">14</span><span class="p">))</span>
         <span class="n">corner</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">turn</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="n">face</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">doc</span>
 
@@ -480,13 +483,11 @@ switch, plus a still per suit and an animation that sweeps through the settings.
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>"card(rank='K', suit='♦', hue=40.0, radius=4.0, glow=False)"
 </pre></div>
 </div>
-<p>One still per suit: the controls are only parameters, so the states are plain calls.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">step</span> <span class="o">=</span> <span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">MARGIN</span>
-<span class="n">suits</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">SUITS</span><span class="p">)</span> <span class="o">*</span> <span class="n">step</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">MARGIN</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">suit</span><span class="p">,</span> <span class="n">hue</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="s2">"AKQJ"</span><span class="p">,</span> <span class="n">SUITS</span><span class="p">,</span> <span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
-    <span class="n">face</span> <span class="o">=</span> <span class="n">card</span><span class="p">(</span><span class="n">rank</span><span class="o">=</span><span class="n">rank</span><span class="p">,</span> <span class="n">suit</span><span class="o">=</span><span class="n">suit</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="n">hue</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">6</span> <span class="o">*</span> <span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">root</span>
-    <span class="n">face</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">index</span> <span class="o">*</span> <span class="n">step</span>
-    <span class="n">suits</span> <span class="o">+=</span> <span class="n">face</span>
+<p>One still per suit, side by side in an <code class="docutils literal notranslate"><span class="pre">HStack</span></code>: the controls are only parameters, so the states are plain
+calls.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">suits</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">suits</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">card</span><span class="p">(</span><span class="n">rank</span><span class="o">=</span><span class="n">rank</span><span class="p">,</span> <span class="n">suit</span><span class="o">=</span><span class="n">suit</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="n">hue</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">6</span> <span class="o">*</span> <span class="n">index</span><span class="p">)</span>
+                      <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">suit</span><span class="p">,</span> <span class="n">hue</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="s2">"AKQJ"</span><span class="p">,</span> <span class="n">SUITS</span><span class="p">,</span> <span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))))</span>
 <span class="n">suits</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_suits.svg"</span><span class="p">)</span>
 <span class="n">suits</span>
 </pre></div>
@@ -501,7 +502,7 @@ It saves as an animated SVG or a GIF.</p>
 <span class="n">sweep</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-123.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-123.svg" style="width: 174px;" />
+<a class="reference internal image-reference" href="../../../_images/09-124.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-124.svg" style="width: 174px;" />
 </a>
 <p><strong>Explore the layout from lesson 6.1.</strong> The calculator there is a stack of stacks, so it too is a function of
 its settings: the card width, the padding, the gap between keys and the display text. The controls change
@@ -539,7 +540,7 @@ kit</span></a> puts the whole course together in a brand kit.</p>
 <span class="n">calculator</span><span class="p">()</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-110.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-110.png" style="width: 260px;" />
+<a class="reference internal image-reference" href="../../../_images/11-17.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-17.png" style="width: 260px;" />
 </a>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">calculator</span><span class="p">)</span>
 </pre></div>
@@ -598,7 +599,7 @@ kit</span></a> puts the whole course together in a brand kit.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

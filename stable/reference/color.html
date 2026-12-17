@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Colors - svgwriter 2.33.0</title>
+        <title>Colors - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -1906,7 +1907,8 @@ amounts on the built-in Coated CMYK press. Defaults to None: sRGB, or the space 
 sRGB gamut. <code class="docutils literal notranslate"><span class="pre">&quot;hsl&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;hwb&quot;</span></code> write those sRGB functions. <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lch&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;oklab&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code> write their own functions and <code class="docutils literal notranslate"><span class="pre">&quot;srgb-linear&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;a98-rgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rec2020&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;xyz-d65&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;xyz-d50&quot;</span></code> write
-<code class="docutils literal notranslate"><span class="pre">color(&lt;space&gt;</span> <span class="pre">...)</span></code>; these keep colours outside the sRGB gamut. Defaults to None, the
+<code class="docutils literal notranslate"><span class="pre">color(&lt;space&gt;</span> <span class="pre">...)</span></code>; these keep colours outside the sRGB gamut. A space registered in
+<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code> writes its <code class="docutils literal notranslate"><span class="pre">css</span></code> fallback (<code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code> unless it names another). Defaults to None, the
 colour’s own <a class="reference internal" href="#svgwriter.model.color.Color.space" title="svgwriter.model.color.Color.space"><code class="xref py py-attr docutils literal notranslate"><span class="pre">space</span></code></a>: a <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code> colour writes <code class="docutils literal notranslate"><span class="pre">device-cmyk(...)</span></code> and a profile colour
 its sRGB fallback and <code class="docutils literal notranslate"><span class="pre">icc-color(name,</span> <span class="pre">...)</span></code>, as <a class="reference internal" href="#svgwriter.model.color.Color.svg_value" title="svgwriter.model.color.Color.svg_value"><code class="xref py py-meth docutils literal notranslate"><span class="pre">svg_value()</span></code></a> does.</p></li>
 <li><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Decimals of each channel. Defaults to the library default precision.</p></li>
@@ -2178,7 +2180,7 @@ its sRGB fallback and <code class="docutils literal notranslate"><span class="pr
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../_static/documentation_options.js?v=f4216541"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

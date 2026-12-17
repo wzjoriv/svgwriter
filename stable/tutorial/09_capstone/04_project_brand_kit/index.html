@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>9.4 Project: a brand kit - svgwriter 2.33.0</title>
+        <title>9.4 Project: a brand kit - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -448,12 +449,17 @@ colour, with “Aa” in the ink chosen for it and a dot of the accent.</p>
 
 <span class="n">HUES</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
 <span class="n">preview</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">HUES</span><span class="p">)</span> <span class="o">*</span> <span class="mi">70</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">hue</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">HUES</span><span class="p">):</span>
+<span class="n">tile</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">for</span> <span class="n">hue</span> <span class="ow">in</span> <span class="n">HUES</span><span class="p">:</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="n">brand</span><span class="p">(</span><span class="n">hue</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span>
-    <span class="n">tile</span> <span class="o">=</span> <span class="n">preview</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
+    <span class="n">previous</span><span class="p">,</span> <span class="n">tile</span> <span class="o">=</span> <span class="n">tile</span><span class="p">,</span> <span class="n">preview</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">tile</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="s2">"top_left"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">tile</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
     <span class="n">preview</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Aa"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">tile</span><span class="o">.</span><span class="n">center</span>
-    <span class="n">preview</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">accent</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">tile</span><span class="o">.</span><span class="n">top_right</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mi">11</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
-    <span class="n">preview</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hue</span><span class="si">}</span><span class="s2">°"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#57534e"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span><span class="o">.</span><span class="n">top_center</span> <span class="o">=</span> <span class="n">tile</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="n">preview</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">accent</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"top_right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">11</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
+    <span class="n">preview</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hue</span><span class="si">}</span><span class="s2">°"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#57534e"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
 <span class="n">preview</span>
 </pre></div>
 </div>
@@ -533,7 +539,7 @@ swatches under it, the business card under the swatches and the banner beside th
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Controls for hue; they appear while the notebook runs.
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-124.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-124.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/09-125.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-125.svg" style="width: 480px;" />
 </a>
 <p>Save the sheet, an animation that sweeps through the hues, and the app icons of the logo.
 Next: <a class="reference internal" href="../../10_advanced/01_batches/index.html"><span class="std std-doc">10.1 Batches</span></a> draws thousands of shapes fast.</p>
@@ -597,7 +603,7 @@ Next: <a class="reference internal" href="../../10_advanced/01_batches/index.htm
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

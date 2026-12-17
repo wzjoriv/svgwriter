@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>8.4 Math and diagrams - svgwriter 2.33.0</title>
+        <title>8.4 Math and diagrams - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -428,19 +429,18 @@ from Excalidraw.</p>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> turns a LaTeX formula into shapes you can colour, scale and place. For the best results
-install the math extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[math]&quot;</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">=</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">260</span>
+install the math extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[math]&quot;</span></code>. A <code class="docutils literal notranslate"><span class="pre">VStack</span></code> (module 6) centres the formulas in a
+column on a card 420 units wide.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span> <span class="o">=</span> <span class="mi">420</span>
 <span class="n">FORMULAS</span> <span class="o">=</span> <span class="p">(</span>
     <span class="p">(</span><span class="sa">r</span><span class="s2">"e^{i\pi} + 1 = 0"</span><span class="p">,</span> <span class="s2">"#be123c"</span><span class="p">),</span>
     <span class="p">(</span><span class="sa">r</span><span class="s2">"\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}</span><span class="si">{2}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"#0f766e"</span><span class="p">),</span>
     <span class="p">(</span><span class="sa">r</span><span class="s2">"\sum_{n=1}^{\infty} \frac</span><span class="si">{1}</span><span class="s2">{n^2} = \frac{\pi^2}</span><span class="si">{6}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"#1d4ed8"</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="n">formulas</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
-<span class="n">formulas</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fffbeb"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">FORMULAS</span><span class="p">):</span>
-    <span class="n">formula</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
-    <span class="n">formulas</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">formula</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">2.1</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">WIDTH</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">52</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">76</span><span class="p">))</span>
+<span class="n">formulas</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">formulas</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">2.1</span><span class="p">)</span> <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">FORMULAS</span><span class="p">),</span>
+                       <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 <span class="n">formulas</span>
 </pre></div>
 </div>
@@ -540,7 +540,7 @@ restyle and save in any format.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

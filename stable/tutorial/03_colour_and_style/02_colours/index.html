@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>3.2 Colours - svgwriter 2.33.0</title>
+        <title>3.2 Colours - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -502,18 +503,29 @@ and <code class="docutils literal notranslate"><span class="pre">contrast</span>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#0f766e #ffffff #ffffff
 </pre></div>
 </div>
-<p>Everything together on one card: the theme’s primary colour, its tints, an OKLCH blend and readable labels.</p>
+<p>Everything together on one card: the theme’s primary colour, its tints, an OKLCH blend and readable labels.
+Each piece is placed by what it sits next to: the header 16 units inside the card, its title 16 units in
+from the header’s left, a row of chips 12 units under the header with 8 units between them, and the blend
+16 units under the chips.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
-<span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">background</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.6</span><span class="p">))</span>
-<span class="n">header</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">328</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">background</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.6</span><span class="p">))</span>
+<span class="n">header</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">328</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">))</span>
 <span class="n">title</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Palette"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
-<span class="n">title</span><span class="o">.</span><span class="n">center_left</span> <span class="o">=</span> <span class="n">header</span><span class="o">.</span><span class="n">center_left</span> <span class="o">+</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">title</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">header</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">tones</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
     <span class="n">tone</span> <span class="o">=</span> <span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.15</span> <span class="o">*</span> <span class="n">index</span><span class="p">)</span>
-    <span class="n">chip</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">84</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">tone</span><span class="p">)</span>
+    <span class="n">chip</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">tone</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">tones</span><span class="p">:</span>
+        <span class="n">chip</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">tones</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">chip</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">header</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">tones</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chip</span><span class="p">)</span>
     <span class="n">card</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">tone</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">tone</span><span class="o">.</span><span class="n">readable</span><span class="p">(),</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">chip</span><span class="o">.</span><span class="n">center</span>
+<span class="n">blend</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">41</span><span class="p">):</span>
-    <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span> <span class="o">+</span> <span class="n">column</span> <span class="o">*</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">gold</span><span class="p">,</span> <span class="n">column</span> <span class="o">/</span> <span class="mi">40</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">))</span>
+    <span class="n">blend</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">column</span> <span class="o">*</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">gold</span><span class="p">,</span> <span class="n">column</span> <span class="o">/</span> <span class="mi">40</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">))</span>
+<span class="n">blend</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">tones</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
 <span class="n">card</span>
 </pre></div>
 </div>
@@ -574,7 +586,7 @@ and <code class="docutils literal notranslate"><span class="pre">contrast</span>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

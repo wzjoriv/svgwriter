@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>4.3 Photo colours - svgwriter 2.33.0</title>
+        <title>4.3 Photo colours - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -475,7 +476,7 @@ numbers back into a picture. Lightness is untouched, so nothing gets darker or b
 <span class="n">bold</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-13.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-13.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/09-12.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-12.png" style="width: 480px;" />
 </a>
 <p>Adding to the hue turns every colour round the wheel: the orange suit becomes green-blue.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">turned</span> <span class="o">=</span> <span class="n">lch</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -484,7 +485,7 @@ numbers back into a picture. Lightness is untouched, so nothing gets darker or b
 <span class="n">turned</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-12.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-12.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-11.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-11.png" style="width: 480px;" />
 </a>
 <p>Keep one colour: pixels whose hue is near orange keep their chroma, all others lose it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">orange</span> <span class="o">=</span> <span class="n">lch</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -496,16 +497,22 @@ numbers back into a picture. Lightness is untouched, so nothing gets darker or b
 </div>
 <a class="reference internal image-reference" href="../../../_images/13-1.png"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-1.png" style="width: 480px;" />
 </a>
-<p>All five side by side, each with its name centred 5 units under it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SCALE</span><span class="p">,</span> <span class="n">GAP</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">10</span>
-<span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">COLUMNS</span> <span class="o">*</span> <span class="n">SCALE</span><span class="p">,</span> <span class="n">ROWS</span> <span class="o">*</span> <span class="n">SCALE</span>
+<p>All five side by side, 192 units wide each, with its name 5 units under it. A <code class="docutils literal notranslate"><span class="pre">VStack</span></code> (module 6) puts a
+picture above its name, and an <code class="docutils literal notranslate"><span class="pre">HStack</span></code> lines the five up on a dark strip, 10 units apart.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LABEL</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"font_size"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"#e2e8f0"</span><span class="p">,</span> <span class="s2">"font_family"</span><span class="p">:</span> <span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">strip_of</span><span class="p">(</span><span class="n">pictures</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">],</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The pictures in a row, each scaled to *width* and named underneath, *gap* apart."""</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+    <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">picture</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">width</span> <span class="o">/</span> <span class="n">picture</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">LABEL</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                                   <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">picture</span> <span class="ow">in</span> <span class="n">pictures</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span>
+                      <span class="n">gap</span><span class="o">=</span><span class="n">gap</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">gap</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">doc</span>
+
+
 <span class="n">versions</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"grey"</span><span class="p">:</span> <span class="n">grey</span><span class="p">,</span> <span class="s2">"bold"</span><span class="p">:</span> <span class="n">bold</span><span class="p">,</span> <span class="s2">"soft"</span><span class="p">:</span> <span class="n">soft</span><span class="p">,</span> <span class="s2">"hue +150"</span><span class="p">:</span> <span class="n">turned</span><span class="p">,</span> <span class="s2">"only orange"</span><span class="p">:</span> <span class="n">only_orange</span><span class="p">}</span>
-<span class="n">strip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">versions</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">width</span> <span class="o">+</span> <span class="n">GAP</span><span class="p">)</span> <span class="o">+</span> <span class="n">GAP</span><span class="p">,</span> <span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">GAP</span> <span class="o">+</span> <span class="mi">18</span><span class="p">)</span>
-<span class="n">strip</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">versions</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-    <span class="n">shown</span> <span class="o">=</span> <span class="n">strip</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">picture</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="n">SCALE</span><span class="p">),</span> <span class="n">GAP</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="p">(</span><span class="n">width</span> <span class="o">+</span> <span class="n">GAP</span><span class="p">),</span> <span class="n">GAP</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">))</span>
-    <span class="n">strip</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">,</span>
-               <span class="n">font_family</span><span class="o">=</span><span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">)</span><span class="o">.</span><span class="n">top_center</span> <span class="o">=</span> <span class="n">shown</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">strip</span> <span class="o">=</span> <span class="n">strip_of</span><span class="p">(</span><span class="n">versions</span><span class="p">,</span> <span class="mi">192</span><span class="p">)</span>
 <span class="n">strip</span>
 </pre></div>
 </div>
@@ -513,9 +520,6 @@ numbers back into a picture. Lightness is untouched, so nothing gets darker or b
 </a>
 <p>Save the strip.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">strip</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_photo_colours.svg"</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WindowsPath('03_photo_colours.svg')
 </pre></div>
 </div>
 <section id="the-photo-as-colours">
@@ -574,19 +578,12 @@ as a colour map: each pixel’s lightness picks a colour along the ramp.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/27-1.png"><img alt="Output of cell 27" class="align-center" src="../../../_images/27-1.png" style="width: 480px;" />
 </a>
-<p>Units take arrays too: <code class="docutils literal notranslate"><span class="pre">svg.mm(...)</span></code> turns millimetres into pixels, here the tile size and gap of a strip
+<p>Units take arrays too: <code class="docutils literal notranslate"><span class="pre">svg.mm(...)</span></code> turns millimetres into pixels, here the tile width and gap of a strip
 meant for print.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">TILE</span><span class="p">,</span> <span class="n">MARGIN</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]))</span>
 <span class="n">tiles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"blue suit"</span><span class="p">:</span> <span class="n">blue_suit</span><span class="p">,</span> <span class="s2">"brighter"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">brighter</span><span class="p">),</span> <span class="s2">"washed"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">inked</span><span class="p">),</span>
          <span class="s2">"false colour"</span><span class="p">:</span> <span class="n">false_colour</span><span class="p">}</span>
-<span class="n">maths</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tiles</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">TILE</span> <span class="o">+</span> <span class="n">MARGIN</span><span class="p">)</span> <span class="o">+</span> <span class="n">MARGIN</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">*</span> <span class="n">ROWS</span> <span class="o">/</span> <span class="n">COLUMNS</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">MARGIN</span> <span class="o">+</span> <span class="mi">18</span><span class="p">)</span>
-<span class="n">maths</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">maths</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">maths</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tiles</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-    <span class="n">tall</span> <span class="o">=</span> <span class="n">TILE</span> <span class="o">*</span> <span class="n">picture</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">picture</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">shown</span> <span class="o">=</span> <span class="n">maths</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">picture</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="n">TILE</span> <span class="o">/</span> <span class="n">picture</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">MARGIN</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="p">(</span><span class="n">TILE</span> <span class="o">+</span> <span class="n">MARGIN</span><span class="p">),</span>
-                                <span class="n">MARGIN</span><span class="p">,</span> <span class="n">TILE</span><span class="p">,</span> <span class="n">tall</span><span class="p">))</span>
-    <span class="n">label</span> <span class="o">=</span> <span class="n">maths</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">)</span>
-    <span class="n">label</span><span class="o">.</span><span class="n">top_center</span> <span class="o">=</span> <span class="p">(</span><span class="n">shown</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">*</span> <span class="n">ROWS</span> <span class="o">/</span> <span class="n">COLUMNS</span> <span class="o">+</span> <span class="n">MARGIN</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">maths</span> <span class="o">=</span> <span class="n">strip_of</span><span class="p">(</span><span class="n">tiles</span><span class="p">,</span> <span class="n">TILE</span><span class="p">,</span> <span class="n">MARGIN</span><span class="p">)</span>
 <span class="n">maths</span>
 </pre></div>
 </div>
@@ -594,9 +591,6 @@ meant for print.</p>
 </a>
 <p>Save it. Next: <a class="reference internal" href="../04_filters/index.html"><span class="std std-doc">4.4 Filters</span></a> adds shadows and glows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">maths</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_colour_maths.svg"</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WindowsPath('03_colour_maths.svg')
 </pre></div>
 </div>
 </section>
@@ -670,7 +664,7 @@ meant for print.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

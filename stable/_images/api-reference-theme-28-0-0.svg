@@ -1,8 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-3.5 -3.5 7 7" version="1.1">
-  <style id="s06e93d-svgwriter-theme" type="text/css">.s06e93d-role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.s06e93d-role-dot { fill:#fbbf24;stroke:#0f766e;stroke-width:1px }</style>
-  <g>
-    <circle cx="0" cy="0" r="1" class="s06e93d-role-dot" fill="#fbbf24" stroke="#0f766e" stroke-width="1px"/>
-    <rect x="0" y="0" width="1" height="1" class="s06e93d-role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" version="1.1">
+  <style id="se3ce2e_svgwriter-theme" type="text/css">.se3ce2e_role-dot { fill:#b45309;stroke:#99f6e4;stroke-width:1px }</style>
+  <circle cx="5" cy="5" r="2" class="se3ce2e_role-dot" fill="#b45309" stroke="#99f6e4" stroke-width="1px"/>
 </svg>

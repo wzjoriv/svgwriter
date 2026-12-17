@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>2.4 Project: an icon set - svgwriter 2.33.0</title>
+        <title>2.4 Project: an icon set - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -482,20 +483,22 @@ a filled shape with <code class="docutils literal notranslate"><span class="pre"
 </div>
 <a class="reference internal image-reference" href="../../../_images/11-16.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-16.svg" style="width: 96px;" />
 </a>
-<p>The sheet: each icon in its own tile with its name underneath. The first tile starts <code class="docutils literal notranslate"><span class="pre">GAP</span></code> in from the
-sheet’s corner and each next one starts <code class="docutils literal notranslate"><span class="pre">GAP</span></code> right of the one before.</p>
+<p>The sheet: each icon in its own tile with its name underneath. The first tile sits <code class="docutils literal notranslate"><span class="pre">GAP</span></code> in from the
+sheet’s top-left corner and each next one goes <code class="docutils literal notranslate"><span class="pre">GAP</span></code> right of the one before.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ICONS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"home"</span><span class="p">:</span> <span class="n">house</span><span class="p">,</span> <span class="s2">"pin"</span><span class="p">:</span> <span class="n">pin</span><span class="p">,</span> <span class="s2">"route"</span><span class="p">:</span> <span class="n">stops</span><span class="p">,</span> <span class="s2">"cloud"</span><span class="p">:</span> <span class="n">cloud</span><span class="p">}</span>
 <span class="n">TILE</span><span class="p">,</span> <span class="n">GAP</span> <span class="o">=</span> <span class="mi">96</span><span class="p">,</span> <span class="mi">16</span>
 <span class="n">SHEET_WIDTH</span><span class="p">,</span> <span class="n">SHEET_HEIGHT</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ICONS</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">TILE</span> <span class="o">+</span> <span class="n">GAP</span><span class="p">)</span> <span class="o">+</span> <span class="n">GAP</span><span class="p">,</span> <span class="n">TILE</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">GAP</span> <span class="o">+</span> <span class="mi">20</span>
 <span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">SHEET_WIDTH</span><span class="p">,</span> <span class="n">SHEET_HEIGHT</span><span class="p">)</span>
 <span class="n">frame</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">SHEET_WIDTH</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">SHEET_HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#bfdbfe"</span><span class="p">)</span>
-<span class="n">spot</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">top_left</span> <span class="o">+</span> <span class="p">(</span><span class="n">GAP</span><span class="p">,</span> <span class="n">GAP</span><span class="p">)</span>
+<span class="n">tile</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">icon</span> <span class="ow">in</span> <span class="n">ICONS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">tile</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">TILE</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">TILE</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#eff6ff"</span><span class="p">)</span>
-    <span class="n">tile</span><span class="o">.</span><span class="n">top_left</span> <span class="o">=</span> <span class="n">spot</span>
+    <span class="n">previous</span><span class="p">,</span> <span class="n">tile</span> <span class="o">=</span> <span class="n">tile</span><span class="p">,</span> <span class="n">sheet</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">TILE</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">TILE</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#eff6ff"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">tile</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="n">GAP</span><span class="p">,</span> <span class="n">GAP</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">tile</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">)</span>
     <span class="n">sheet</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">icon</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">tile</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
     <span class="n">sheet</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
-    <span class="n">spot</span> <span class="o">=</span> <span class="n">tile</span><span class="o">.</span><span class="n">top_right</span> <span class="o">+</span> <span class="p">(</span><span class="n">GAP</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">sheet</span>
 </pre></div>
 </div>
@@ -561,7 +564,7 @@ Next: <a class="reference internal" href="../../03_colour_and_style/01_paint/ind
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

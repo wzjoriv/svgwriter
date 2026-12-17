@@ -114,18 +114,24 @@ only_orange
 :align: center
 ```
 
-All five side by side, each with its name centred 5 units under it.
+All five side by side, 192 units wide each, with its name 5 units under it. A `VStack` (module 6) puts a
+picture above its name, and an `HStack` lines the five up on a dark strip, 10 units apart.
 
 ```python
-SCALE, GAP = 0.4, 10
-width, height = COLUMNS * SCALE, ROWS * SCALE
+LABEL = {"font_size": 12, "fill": "#e2e8f0", "font_family": "Arial, Helvetica, sans-serif"}
+
+
+def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> svg.Document:
+    """The pictures in a row, each scaled to *width* and named underneath, *gap* apart."""
+    doc = svg.Document()
+    doc += svg.HStack(*(svg.VStack(picture.clone().scale(width / picture.shape[1]), svg.text(name, **LABEL), gap=5,
+                                   align="center") for name, picture in pictures.items()),
+                      gap=gap, padding=gap, fill="#0f172a")
+    return doc
+
+
 versions = {"grey": grey, "bold": bold, "soft": soft, "hue +150": turned, "only orange": only_orange}
-strip = svg.Document(len(versions) * (width + GAP) + GAP, height + 2 * GAP + 18)
-strip.rect(0, 0, strip.root.width, strip.root.height, fill="#0f172a")
-for index, (name, picture) in enumerate(versions.items()):
-    shown = strip.add(svg.Image(picture.rasterize(scale=SCALE), GAP + index * (width + GAP), GAP, width, height))
-    strip.text(name, font_size=12, fill="#e2e8f0",
-               font_family="Arial, Helvetica, sans-serif").top_center = shown.bottom_center + (0, 5)
+strip = strip_of(versions, 192)
 strip
 ```
 
@@ -139,10 +145,6 @@ Save the strip.
 
 ```python
 strip.save("03_photo_colours.svg")
-```
-
-```text
-WindowsPath('03_photo_colours.svg')
 ```
 
 ## The photo as colours
@@ -225,21 +227,14 @@ false_colour
 :align: center
 ```
 
-Units take arrays too: `svg.mm(...)` turns millimetres into pixels, here the tile size and gap of a strip
+Units take arrays too: `svg.mm(...)` turns millimetres into pixels, here the tile width and gap of a strip
 meant for print.
 
 ```python
 TILE, MARGIN = svg.mm(np.array([50.0, 4.0]))
 tiles = {"blue suit": blue_suit, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
          "false colour": false_colour}
-maths = svg.Document(len(tiles) * (TILE + MARGIN) + MARGIN, TILE * ROWS / COLUMNS + 2 * MARGIN + 18)
-maths.rect(0, 0, maths.root.width, maths.root.height, fill="#0f172a")
-for index, (name, picture) in enumerate(tiles.items()):
-    tall = TILE * picture.shape[0] / picture.shape[1]
-    shown = maths.add(svg.Image(picture.rasterize(scale=TILE / picture.shape[1]), MARGIN + index * (TILE + MARGIN),
-                                MARGIN, TILE, tall))
-    label = maths.text(name, font_size=12, fill="#e2e8f0", font_family="Arial, Helvetica, sans-serif")
-    label.top_center = (shown.center.x, TILE * ROWS / COLUMNS + MARGIN + 5)
+maths = strip_of(tiles, TILE, MARGIN)
 maths
 ```
 
@@ -253,8 +248,4 @@ Save it. Next: [4.4 Filters](../04_filters/index.md) adds shadows and glows.
 
 ```python
 maths.save("03_colour_maths.svg")
-```
-
-```text
-WindowsPath('03_colour_maths.svg')
 ```

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>4.4 Filters - svgwriter 2.33.0</title>
+        <title>4.4 Filters - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -426,12 +427,12 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
 </div>
-<p>A plain button to start with.</p>
+<p>A plain button to start with, in the middle of the page and 8 units above it, with its label centred on it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">=</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">220</span>
 <span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
 <span class="n">background</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f1f5f9"</span><span class="p">)</span>
-<span class="n">button</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#4f46e5"</span><span class="p">)</span>
+<span class="n">button</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#4f46e5"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">))</span>
 <span class="n">label</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Play"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="n">label</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">button</span><span class="o">.</span><span class="n">center</span>
 <span class="n">doc</span>
@@ -455,14 +456,14 @@
 </a>
 <p>Other ready-made filters work the same way: here <code class="docutils literal notranslate"><span class="pre">long_shadow</span></code>, the flat-design shadow, on a “NEW” sticker at
 the button’s corner. A short shadow in a see-through dark tint reads as depth on any colour under it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
-<span class="n">badge</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">button</span><span class="o">.</span><span class="n">top_right</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="n">badge</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">button</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"top_right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">long_shadow</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1e1b4b"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"NEW"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#451a03"</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">center</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-14.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-14.png" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/09-13.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-13.png" style="width: 360px;" />
 </a>
 <section id="building-your-own">
 <h2>Building your own<a class="headerlink" href="#building-your-own" title="Link to this heading">¶</a></h2>
@@ -474,7 +475,7 @@ for the background.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-13.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-13.png" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/11-12.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-12.png" style="width: 360px;" />
 </a>
 <p>Each step can take an earlier step as its input (<code class="docutils literal notranslate"><span class="pre">in_</span></code>). Here the shape’s blurred outline is lit like a bump
 (<code class="docutils literal notranslate"><span class="pre">FeSpecularLighting</span></code>), the light is kept inside the shape and added to its colour: a shiny ball.</p>
@@ -492,9 +493,6 @@ for the background.</p>
 </a>
 <p>Save it. Next: <a class="reference internal" href="../05_presets/index.html"><span class="std std-doc">4.5 Presets</span></a> shows every ready-made pattern, gradient, filter and marker.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_filters.svg"</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WindowsPath('04_filters.svg')
 </pre></div>
 </div>
 </section>
@@ -568,7 +566,7 @@ for the background.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

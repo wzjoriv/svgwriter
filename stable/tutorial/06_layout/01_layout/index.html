@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>6.1 Layout - svgwriter 2.33.0</title>
+        <title>6.1 Layout - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -466,7 +467,7 @@ edge, and <code class="docutils literal notranslate"><span class="pre">align=&qu
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">card</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_calculator.svg"</span><span class="p">)</span>
-<span class="n">states</span> <span class="o">=</span> <span class="p">[</span><span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)]</span>
+<span class="n">states</span> <span class="o">=</span> <span class="p">[</span><span class="n">doc</span><span class="o">.</span><span class="n">clone</span><span class="p">()]</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -476,11 +477,11 @@ edge, and <code class="docutils literal notranslate"><span class="pre">align=&qu
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">keypad</span><span class="o">.</span><span class="n">gap</span> <span class="o">=</span> <span class="mi">14</span>
 <span class="n">card</span><span class="o">.</span><span class="n">padding</span> <span class="o">=</span> <span class="mi">24</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_calculator_roomy.svg"</span><span class="p">)</span>
-<span class="n">states</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">states</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-19.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-19.png" style="width: 294px;" />
+<a class="reference internal image-reference" href="../../../_images/09-18.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-18.png" style="width: 294px;" />
 </a>
 <p>Changing content works the same way: a longer number widens the display and the card follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text_content</span> <span class="o">=</span> <span class="s2">"3.14159265358979"</span>
@@ -488,20 +489,19 @@ edge, and <code class="docutils literal notranslate"><span class="pre">align=&qu
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-16.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-16.png" style="width: 352px;" />
+<a class="reference internal image-reference" href="../../../_images/11-15.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-15.png" style="width: 352px;" />
 </a>
-<p>Put the three states side by side. The row is itself an <code class="docutils literal notranslate"><span class="pre">HStack</span></code>: each picture of the card becomes an
-<code class="docutils literal notranslate"><span class="pre">Image</span></code>, shown at half the pixel size because it was rendered at twice the size.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">states</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
-<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">state</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">state</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">states</span><span class="p">),</span>
-                 <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">)</span>
+<p>Put the three states side by side. Each <code class="docutils literal notranslate"><span class="pre">doc.clone()</span></code> above kept a copy of the drawing as it was then, and
+the row is itself an <code class="docutils literal notranslate"><span class="pre">HStack</span></code> of those copies: a whole document lays out like any element.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">states</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="n">states</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">)</span>
 <span class="n">both</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">both</span> <span class="o">+=</span> <span class="n">row</span>
 <span class="n">both</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_layout.svg"</span><span class="p">)</span>
 <span class="n">both</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-15.png"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-15.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/13-17.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-17.svg" style="width: 480px;" />
 </a>
 <p>Every layout draws its own box: <code class="docutils literal notranslate"><span class="pre">padding</span></code> inside, then <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code> and a theme <code class="docutils literal notranslate"><span class="pre">shadow</span></code>
 (<code class="docutils literal notranslate"><span class="pre">&quot;card&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raised&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;overlay&quot;</span></code>). A <code class="docutils literal notranslate"><span class="pre">Box</span></code> layers its children in that box, so a <code class="docutils literal notranslate"><span class="pre">Box</span></code> around one
@@ -523,7 +523,7 @@ of thin rects, and a ribbon pinned on each tag’s corner with <code class="docu
 
 <span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dollars</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cents</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ribbon</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">paper</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">colour</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Box</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""One shelf tag on warm paper, with its ribbon on the top-left corner."""</span>
+<span class="w">    </span><span class="sd">"""One shelf tag on coloured paper, with its ribbon on the top-left corner."""</span>
     <span class="n">body</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span>
         <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#78716c"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
                    <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="n">max_lines</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"700"</span><span class="p">,</span>
@@ -544,9 +544,9 @@ of thin rects, and a ribbon pinned on each tag’s corner with <code class="docu
 
 <span class="n">shelf</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"light"</span><span class="p">)</span>
 <span class="n">shelf</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span>
-    <span class="n">tag</span><span class="p">(</span><span class="s2">"Honeycrisp apples"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="s2">"$0.16 / oz"</span><span class="p">,</span> <span class="s2">"LOCAL"</span><span class="p">,</span> <span class="s2">"#fde68a"</span><span class="p">,</span> <span class="s2">"#15803d"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
-    <span class="n">tag</span><span class="p">(</span><span class="s2">"Sourdough loaf"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="s2">"$0.25 / oz"</span><span class="p">,</span> <span class="s2">"FRESH"</span><span class="p">,</span> <span class="s2">"#e7d3b1"</span><span class="p">,</span> <span class="s2">"#9a3412"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
-    <span class="n">tag</span><span class="p">(</span><span class="s2">"Oat milk"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="s2">"$0.06 / fl oz"</span><span class="p">,</span> <span class="s2">"SALE"</span><span class="p">,</span> <span class="s2">"#fef08a"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="n">tag</span><span class="p">(</span><span class="s2">"Honeycrisp apples"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="s2">"$0.16 / oz"</span><span class="p">,</span> <span class="s2">"LOCAL"</span><span class="p">,</span> <span class="s2">"#dcfce7"</span><span class="p">,</span> <span class="s2">"#15803d"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">tag</span><span class="p">(</span><span class="s2">"Sourdough loaf"</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="s2">"$0.25 / oz"</span><span class="p">,</span> <span class="s2">"FRESH"</span><span class="p">,</span> <span class="s2">"#e0f2fe"</span><span class="p">,</span> <span class="s2">"#1d4ed8"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">tag</span><span class="p">(</span><span class="s2">"Oat milk"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="s2">"$0.06 / fl oz"</span><span class="p">,</span> <span class="s2">"SALE"</span><span class="p">,</span> <span class="s2">"#fef9c3"</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
     <span class="n">gap</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f5f5f4"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">shelf</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_shelf_tags.svg"</span><span class="p">)</span>
@@ -655,7 +655,7 @@ that survive saving.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

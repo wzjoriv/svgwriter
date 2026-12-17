@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.pathdata.parser - svgwriter 2.33.0</title>
+        <title>svgwriter.model.pathdata.parser - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -320,6 +320,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -562,13 +563,16 @@
 
 <div class="viewcode-block" id="parse_path">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.parse_path">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_path</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathCommand</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_path</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">partial</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathCommand</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Parse path data text into a list of commands.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    text : str</span>
 <span class="sd">        Path data, as in the ``d`` attribute.</span>
+<span class="sd">    partial : bool, optional</span>
+<span class="sd">        Keep the commands before the first error instead of raising, as SVG viewers draw a path in error up</span>
+<span class="sd">        to the bad command. Defaults to False.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -589,8 +593,17 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.pathdata import parse_path</span>
 <span class="sd">    &gt;&gt;&gt; [str(c) for c in parse_path("M0 0 L1 1 z")]</span>
 <span class="sd">    ['M0 0', 'L1 1', 'z']</span>
+<span class="sd">    &gt;&gt;&gt; [str(c) for c in parse_path("M0 0 L1 1 a2 2 0 6 0 3 3", partial=True)]</span>
+<span class="sd">    ['M0 0', 'L1 1']</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">iter_commands</span><span class="p">(</span><span class="n">text</span><span class="p">))</span></div>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">partial</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">iter_commands</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="n">commands</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathCommand</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">commands</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">iter_commands</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="k">except</span> <span class="n">PathSyntaxError</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">commands</span></div>
 
 </pre></div>
         </article>
@@ -624,7 +637,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

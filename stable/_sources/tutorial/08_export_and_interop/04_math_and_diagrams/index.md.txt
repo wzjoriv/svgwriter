@@ -12,21 +12,20 @@ import svgwriter as svg
 ```
 
 `svg.latex` turns a LaTeX formula into shapes you can colour, scale and place. For the best results
-install the math extra: `pip install "pysvgwriter[math]"`.
+install the math extra: `pip install "pysvgwriter[math]"`. A `VStack` (module 6) centres the formulas in a
+column on a card 420 units wide.
 
 ```python
-WIDTH, HEIGHT = 420, 260
+WIDTH = 420
 FORMULAS = (
     (r"e^{i\pi} + 1 = 0", "#be123c"),
     (r"\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}", "#0f766e"),
     (r"\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}", "#1d4ed8"),
 )
 
-formulas = svg.Document(WIDTH, HEIGHT)
-formulas.rect(0, 0, WIDTH, HEIGHT, rx=14, fill="#fffbeb")
-for index, (source, color) in enumerate(FORMULAS):
-    formula = svg.latex(source, display=True).update(fill=color)
-    formulas.add(formula.scale(2.1).place(WIDTH / 2, 52 + index * 76))
+formulas = svg.Document()
+formulas += svg.VStack(*(svg.latex(source, display=True).update(fill=color).scale(2.1) for source, color in FORMULAS),
+                       gap=30, padding=(24, 40), align="center", width=WIDTH, fill="#f8fafc", radius=14)
 formulas
 ```
 

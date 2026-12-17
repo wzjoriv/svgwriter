@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Registries - svgwriter 2.33.0</title>
+        <title>Registries - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -637,6 +638,30 @@ walk through writing entries of each kind; this page is the map.</p>
 </tbody>
 </table>
 </div>
+<p><strong>Colour</strong>: spaces and ICC profiles, browsed as <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Registry</p></th>
+<th class="head"><p>An entry is</p></th>
+<th class="head"><p>Shows up in</p></th>
+<th class="head"><p>Guide</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.registry.Space</span></code>: conversions to and from CIE XYZ (D65) and channel names (<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space(name,</span> <span class="pre">to_xyz=,</span> <span class="pre">from_xyz=,</span> <span class="pre">channels=)</span></code>), or a 3-channel ICC profile (<code class="docutils literal notranslate"><span class="pre">profile=</span></code>)</p></td>
+<td><p>every <code class="docutils literal notranslate"><span class="pre">space=</span></code>: <code class="docutils literal notranslate"><span class="pre">Color(...,</span> <span class="pre">space=)</span></code>, <code class="docutils literal notranslate"><span class="pre">color.to(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code>, <code class="docutils literal notranslate"><span class="pre">shade</span></code>, <code class="docutils literal notranslate"><span class="pre">convert_array</span></code>; <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/colors-and-images.html"><span class="doc">Colors and images</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code></p></td>
+<td><p>an ICC profile: a path, bytes or <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>, read on first use (<code class="docutils literal notranslate"><span class="pre">svg.registry.profile(name,</span> <span class="pre">profile)</span></code>)</p></td>
+<td><p>every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> and <code class="docutils literal notranslate"><span class="pre">icc=</span></code>: <code class="docutils literal notranslate"><span class="pre">Color(...,</span> <span class="pre">profile=)</span></code>, <code class="docutils literal notranslate"><span class="pre">color.to(profile=)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.save(...,</span> <span class="pre">icc=)</span></code>, PDF/X output intents; <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/colors-and-images.html"><span class="doc">Colors and images</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p><strong>Tools</strong></p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -733,7 +758,7 @@ and every decorator.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../_static/documentation_options.js?v=f4216541"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

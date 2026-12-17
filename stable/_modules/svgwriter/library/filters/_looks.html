@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.filters._looks - svgwriter 2.33.0</title>
+        <title>svgwriter.library.filters._looks - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -320,6 +320,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -442,6 +443,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ALPHA_ROW</span><span class="p">,</span>
     <span class="n">LUMA</span><span class="p">,</span>
+    <span class="n">MOSAIC_DOT</span><span class="p">,</span>
     <span class="n">MOSAIC_SIZE</span><span class="p">,</span>
     <span class="n">NOISE_AMOUNT</span><span class="p">,</span>
     <span class="n">NOISE_FREQUENCY</span><span class="p">,</span>
@@ -619,7 +621,8 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    SVG has no averaging primitive, so each cell takes the color of one sample near its corner, tiled</span>
+<span class="sd">    SVG has no averaging primitive, so each cell takes the color of one small sample (2 units square, so</span>
+<span class="sd">    it still covers a whole pixel when the element sits between pixels) near its corner, tiled</span>
 <span class="sd">    across the element and grown into a square: thin details between samples can disappear, and cells</span>
 <span class="sd">    on the right and bottom edges may be cut off. The grid starts at the element's top left corner.</span>
 
@@ -629,12 +632,12 @@
 <span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.mosaic().children]</span>
 <span class="sd">    ['feFlood', 'feComposite', 'feTile', 'feComposite', 'feOffset', 'feMorphology']</span>
 <span class="sd">    """</span>
-    <span class="n">dot</span> <span class="o">=</span> <span class="n">FeFlood</span><span class="p">(</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">dot</span> <span class="o">=</span> <span class="n">FeFlood</span><span class="p">(</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">MOSAIC_DOT</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">MOSAIC_DOT</span><span class="p">)</span>
     <span class="n">cell</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">in_</span><span class="o">=</span><span class="n">dot</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">dot</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">size</span><span class="p">)</span>
     <span class="n">grid</span> <span class="o">=</span> <span class="n">FeTile</span><span class="p">(</span><span class="n">in_</span><span class="o">=</span><span class="n">cell</span><span class="p">)</span>
     <span class="n">samples</span> <span class="o">=</span> <span class="n">FeComposite</span><span class="p">(</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
     <span class="n">centred</span> <span class="o">=</span> <span class="n">FeOffset</span><span class="p">(</span><span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">samples</span><span class="p">)</span>
-    <span class="n">cells</span> <span class="o">=</span> <span class="n">FeMorphology</span><span class="p">(</span><span class="n">MorphologyOperator</span><span class="o">.</span><span class="n">DILATE</span><span class="p">,</span> <span class="p">(</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">centred</span><span class="p">)</span>
+    <span class="n">cells</span> <span class="o">=</span> <span class="n">FeMorphology</span><span class="p">(</span><span class="n">MorphologyOperator</span><span class="o">.</span><span class="n">DILATE</span><span class="p">,</span> <span class="p">(</span><span class="n">size</span> <span class="o">-</span> <span class="n">MOSAIC_DOT</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">centred</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">dot</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">samples</span><span class="p">,</span> <span class="n">centred</span><span class="p">,</span> <span class="n">cells</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
@@ -747,7 +750,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

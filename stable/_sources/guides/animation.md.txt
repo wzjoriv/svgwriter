@@ -328,6 +328,21 @@ spline with `keySplines`), `keyPoints` and `additive="sum"`, so frames match wha
 frame = race.at(0.5)         # the box halfway along
 ```
 
+Animations started by events play in `doc.at` too once you say what the viewer did: `events=` lists
+`(where, event, seconds)`, where *where* is an element, its id or a page point. A point goes to the topmost
+element there that takes pointer events (as `pointer-events` and `visibility` allow) and moves the pointer,
+so the element it leaves gets `mouseout` and the new one `mouseover`; an element under the pointer shows its
+`interact.hover` style. Events bubble to ancestors, and a `"click"` also presses and releases:
+
+```python
+doc = svg.Document(width=200, height=60)
+key = doc.rect(10, 10, 40, 40, rx=6, fill="teal", id="key")
+lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
+lamp.animate.on("click", key).tween("opacity", 0.3, 1, 0.4)
+lit = doc.at(2.0, events=[((30, 30), "click", 1.0)])   # clicked at 1 s: the lamp is on
+print(lit[1].get("opacity"))
+```
+
 Saving keeps the animation where the format can play it: `.svg` and `.svgz` keep the SMIL elements,
 and `.gif` becomes an animated GIF of the whole animation (`fps=`, `duration=`, `loop=`; no ffmpeg
 needed); `.png` and `.webp` become APNG and animated WebP with `animate=True`. Other still formats show one moment, chosen with `seconds=`:

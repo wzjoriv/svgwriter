@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>4.2 Photos - svgwriter 2.33.0</title>
+        <title>4.2 Photos - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -431,18 +432,18 @@ public domain (CC0); see <code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Image.open</span></code> reads a JPEG or PNG into pixels. Both photos are 800 pixels wide, so their pixel grids line up
-with an 800-unit document. Photos make large SVGs, so each result is shown here as a half-size picture.</p>
+with an 800-unit document. An image shows itself, like any element.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">city</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"assets/tokyo.jpg"</span><span class="p">)</span>
 <span class="n">mountain</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"assets/fuji.jpg"</span><span class="p">)</span>
 <span class="n">ROWS</span><span class="p">,</span> <span class="n">COLUMNS</span> <span class="o">=</span> <span class="n">city</span><span class="o">.</span><span class="n">shape</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">city</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">mountain</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">city</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+<span class="n">city</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(471, 800) (533, 800)
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-13.png"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-13.png" style="width: 404px;" />
+<a class="reference internal image-reference" href="../../../_images/03-13.png"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-13.png" style="width: 480px;" />
 </a>
 <section id="a-word-filled-with-a-photo">
 <h2>A word filled with a photo<a class="headerlink" href="#a-word-filled-with-a-photo" title="Link to this heading">¶</a></h2>
@@ -455,10 +456,10 @@ text, centred on the photo, so the city shows only through the letters.</p>
 <span class="n">filled</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="n">ROWS</span><span class="p">)</span>
 <span class="n">filled</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">COLUMNS</span><span class="p">,</span> <span class="n">ROWS</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0b1020"</span><span class="p">)</span>
 <span class="n">filled</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">city</span><span class="o">.</span><span class="n">pixels</span> <span class="o">&amp;</span> <span class="n">word</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">filled</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+<span class="n">filled</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-13.png"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-13.png" style="width: 404px;" />
+<a class="reference internal image-reference" href="../../../_images/05-13.png"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-13.png" style="width: 480px;" />
 </a>
 </section>
 <section id="a-knockout-poster">
@@ -470,27 +471,26 @@ the holes. The mountain photo is a little taller, so only its top rows, as many 
 <span class="n">title</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">=</span> <span class="n">city</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">36</span><span class="p">)</span>
 <span class="n">poster</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="n">ROWS</span><span class="p">)</span>
 <span class="n">poster</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">((</span><span class="n">sky</span> <span class="o">-</span> <span class="n">title</span><span class="p">)</span> <span class="o">|</span> <span class="n">city</span><span class="o">.</span><span class="n">pixels</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">poster</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+<span class="n">poster</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-13.png"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-13.png" style="width: 404px;" />
+<a class="reference internal image-reference" href="../../../_images/07-13.png"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-13.png" style="width: 480px;" />
 </a>
 </section>
 <section id="duotone">
 <h2>Duotone<a class="headerlink" href="#duotone" title="Link to this heading">¶</a></h2>
 <p>Turn the mountain grey and stretch it to the full range, then <code class="docutils literal notranslate"><span class="pre">composite</span></code> it with two colours: <code class="docutils literal notranslate"><span class="pre">&quot;multiply&quot;</span></code>
-tints the light parts coral and <code class="docutils literal notranslate"><span class="pre">&quot;screen&quot;</span></code> lifts the shadows to deep violet.</p>
+tints the light parts coral and <code class="docutils literal notranslate"><span class="pre">&quot;screen&quot;</span></code> lifts the shadows to deep violet. A colour goes in as it is, by
+name or hex, and lies under every pixel.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grey</span> <span class="o">=</span> <span class="n">mountain</span><span class="o">.</span><span class="n">to_array</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">grey</span> <span class="o">=</span> <span class="p">(</span><span class="n">grey</span> <span class="o">-</span> <span class="n">grey</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">grey</span><span class="p">)</span>
-<span class="n">coral</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]])</span>
-<span class="n">violet</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mf">0.12</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]])</span>
-<span class="n">duotone</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">grey</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">pixels</span><span class="o">.</span><span class="n">composite</span><span class="p">(</span><span class="n">coral</span><span class="p">,</span> <span class="s2">"multiply"</span><span class="p">)</span><span class="o">.</span><span class="n">composite</span><span class="p">(</span><span class="n">violet</span><span class="p">,</span> <span class="s2">"screen"</span><span class="p">)</span>
+<span class="n">duotone</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">grey</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">pixels</span><span class="o">.</span><span class="n">composite</span><span class="p">(</span><span class="s2">"#ff8c73"</span><span class="p">,</span> <span class="s2">"multiply"</span><span class="p">)</span><span class="o">.</span><span class="n">composite</span><span class="p">(</span><span class="s2">"#1f1a59"</span><span class="p">,</span> <span class="s2">"screen"</span><span class="p">)</span>
 <span class="n">print_</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="o">*</span><span class="n">mountain</span><span class="o">.</span><span class="n">shape</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 <span class="n">print_</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">duotone</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">print_</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+<span class="n">print_</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-12.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-12.png" style="width: 404px;" />
+<a class="reference internal image-reference" href="../../../_images/09-11.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-11.png" style="width: 480px;" />
 </a>
 </section>
 <section id="halftone">
@@ -507,16 +507,16 @@ single batch.</p>
 <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">rows</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="n">columns</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">STEP</span>
 
 <span class="n">halftone</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">columns</span> <span class="o">*</span> <span class="n">STEP</span><span class="p">,</span> <span class="n">rows</span> <span class="o">*</span> <span class="n">STEP</span><span class="p">)</span>
-<span class="n">halftone</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">columns</span> <span class="o">*</span> <span class="n">STEP</span><span class="p">,</span> <span class="n">rows</span> <span class="o">*</span> <span class="n">STEP</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8f4ec"</span><span class="p">)</span>
+<span class="n">halftone</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">columns</span> <span class="o">*</span> <span class="n">STEP</span><span class="p">,</span> <span class="n">rows</span> <span class="o">*</span> <span class="n">STEP</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="n">halftone</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">y</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="mf">0.6</span> <span class="o">*</span> <span class="n">STEP</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">dark</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#1e293b"</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">halftone</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"circles"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">halftone</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+<span class="n">halftone</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>6700 circles
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-11.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-11.png" style="width: 404px;" />
+<a class="reference internal image-reference" href="../../../_images/11-19.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-19.svg" style="width: 480px;" />
 </a>
 <p>Save them. Next: <a class="reference internal" href="../03_photo_colours/index.html"><span class="std std-doc">4.3 Photo colours</span></a> changes a photo’s colours in OKLCH.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">filled</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_filled.svg"</span><span class="p">)</span>
@@ -599,7 +599,7 @@ single batch.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

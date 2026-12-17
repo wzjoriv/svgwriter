@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>10.2 Making fonts - svgwriter 2.33.0</title>
+        <title>10.2 Making fonts - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -452,12 +453,9 @@ extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <
 <span class="n">hand</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_hand.ttf"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WindowsPath('02_hand.ttf')
-</pre></div>
-</div>
 <p><code class="docutils literal notranslate"><span class="pre">typeface()</span></code> lets text use the new font right away, no install needed; <code class="docutils literal notranslate"><span class="pre">embed_fonts()</span></code> packs it into the SVG.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">written</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">520</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span>
-<span class="n">written</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fffbeb"</span><span class="p">)</span>
+<span class="n">written</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="n">written</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"hello world"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">78</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">hand</span><span class="o">.</span><span class="n">typeface</span><span class="p">(),</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#1e3a8a"</span><span class="p">)</span>
 <span class="n">written</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">()</span>
 <span class="n">written</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_hand.svg"</span><span class="p">)</span>
@@ -466,16 +464,17 @@ extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-129.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-129.svg" style="width: 480px;" />
 </a>
-<p>An icon font holds small drawings instead of letters. <code class="docutils literal notranslate"><span class="pre">save_css</span></code> writes a stylesheet so a web page can
-show each icon by name.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">window</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">)</span>
+<p>An icon font holds small drawings instead of letters. The rocket’s fins start inside the body’s
+bottom corners and <code class="docutils literal notranslate"><span class="pre">|</span></code> joins them into one outline, so they stay attached at any size.
+<code class="docutils literal notranslate"><span class="pre">save_css</span></code> writes a stylesheet so a web page can show each icon by name.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">body</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M12 2 C16 5 17 10 16 16 H8 C7 10 8 5 12 2 Z"</span><span class="p">)</span>
+<span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">body</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">body</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">bottom</span>
+<span class="n">fins</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="n">left</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="n">left</span> <span class="o">-</span> <span class="mf">3.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)])</span>
+<span class="n">fins</span> <span class="o">|=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="n">right</span> <span class="o">-</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="n">right</span> <span class="o">+</span> <span class="mf">3.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)])</span>
+<span class="n">flame</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="mi">10</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">6</span><span class="p">)])</span>
+<span class="n">window</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">)</span>
 <span class="n">icons</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">FontBuilder</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"Example Icons"</span><span class="p">)</span>
-<span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"rocket"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M12 2 C16 5 17 10 16 16 H8 C7 10 8 5 12 2 Z"</span><span class="p">)</span> <span class="o">-</span> <span class="n">window</span><span class="p">,</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M8 11 L4 17 L8 16 Z"</span><span class="p">),</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M16 11 L20 17 L16 16 Z"</span><span class="p">),</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M10 17 H14 L12 22 Z"</span><span class="p">),</span>
-<span class="p">))</span>
+<span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"rocket"</span><span class="p">,</span> <span class="p">(</span><span class="n">body</span> <span class="o">|</span> <span class="n">fins</span> <span class="o">|</span> <span class="n">flame</span><span class="p">)</span> <span class="o">-</span> <span class="n">window</span><span class="p">)</span>
 <span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"star"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
 <span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"home"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M2 11 L12 2 L22 11 V22 H15 V15 H9 V22 H2 Z"</span><span class="p">))</span>
 <span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"bell"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
@@ -502,8 +501,8 @@ show each icon by name.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/08-1.svg"><img alt="Output of cell 8" class="align-center" src="../../../_images/08-1.svg" style="width: 360px;" />
 </a>
-<p>The cheatsheet lists every icon with its name. A picture of the handwriting above it makes one wide sheet
-of both fonts. Next: <a class="reference internal" href="../03_path_effects/index.html"><span class="std std-doc">10.3 Path effects</span></a> makes outlines wobble, dash and taper.</p>
+<p>The cheatsheet lists every icon with its name. The handwriting above it, in a <code class="docutils literal notranslate"><span class="pre">VStack</span></code>, makes one sheet of
+both fonts. Next: <a class="reference internal" href="../03_path_effects/index.html"><span class="std std-doc">10.3 Path effects</span></a> makes outlines wobble, dash and taper.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">icons</span><span class="o">.</span><span class="n">cheatsheet</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="n">sheet</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_cheatsheet.svg"</span><span class="p">)</span>
 <span class="n">sheet</span>
@@ -511,19 +510,13 @@ of both fonts. Next: <a class="reference internal" href="../03_path_effects/inde
 </div>
 <a class="reference internal image-reference" href="../../../_images/10-1.svg"><img alt="Output of cell 10" class="align-center" src="../../../_images/10-1.svg" style="width: 480px;" />
 </a>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">picture</span><span class="p">(</span><span class="n">page</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""*page* as a sharp picture at its own size (rendered at twice the pixels, shown at half)."""</span>
-    <span class="n">pixels</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">pixels</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">pixels</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">pixels</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
-
-
-<span class="n">both</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">both</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">picture</span><span class="p">(</span><span class="n">written</span><span class="p">),</span> <span class="n">picture</span><span class="p">(</span><span class="n">sheet</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">both</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">both</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">written</span><span class="p">,</span> <span class="n">sheet</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 <span class="n">both</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_fonts.svg"</span><span class="p">)</span>
 <span class="n">both</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-111.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-111.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-124.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-124.svg" style="width: 480px;" />
 </a>
 </section>
 
@@ -576,7 +569,7 @@ of both fonts. Next: <a class="reference internal" href="../03_path_effects/inde
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

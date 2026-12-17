@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>10.3 Path effects - svgwriter 2.33.0</title>
+        <title>10.3 Path effects - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -432,7 +433,7 @@ stroke river and a compass made with an effect of your own.</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">roughen</span></code> breaks an outline into short wobbly pieces, as if drawn by hand. The same <code class="docutils literal notranslate"><span class="pre">seed</span></code> always gives the
 same wobble.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PAPER</span><span class="p">,</span> <span class="n">INK</span> <span class="o">=</span> <span class="s2">"#fef3c7"</span><span class="p">,</span> <span class="s2">"#78350f"</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PAPER</span><span class="p">,</span> <span class="n">INK</span> <span class="o">=</span> <span class="s2">"#f8fafc"</span><span class="p">,</span> <span class="s2">"#78350f"</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">PAPER</span><span class="p">)</span>
 <span class="n">island</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
@@ -459,7 +460,7 @@ arrow head every 40 units shows the way.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-129.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-129.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/07-130.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-130.svg" style="width: 420px;" />
 </a>
 <p>Make your own path effect with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.path_effect</span></code>: a function from path data to new path data.
 This one turns any outline into a star of spikes round its centre; <code class="docutils literal notranslate"><span class="pre">fills=True</span></code> says the result is a shape
@@ -484,7 +485,7 @@ to fill.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-125.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-125.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/09-127.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-127.svg" style="width: 420px;" />
 </a>
 <p>Mark the treasure with an X, roughened like the rest so it looks drawn with the same pen.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">dx</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
@@ -492,7 +493,7 @@ to fill.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-121.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-121.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/11-125.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-125.svg" style="width: 420px;" />
 </a>
 <p>Save the map. This is the last lesson of the course: the
 <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos">demos</a> show whole projects to explore next.</p>
@@ -554,7 +555,7 @@ to fill.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>3.5 Project: a themed card - svgwriter 2.33.0</title>
+        <title>3.5 Project: a themed card - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -432,8 +433,9 @@ themes (lesson 3) and a theme of your own (lesson 4).</p>
 <p>The card asks the theme for its colours instead of naming them. Shapes that only need a look take a role;
 the header gradient is made from the palette’s <code class="docutils literal notranslate"><span class="pre">primary</span></code> colour, so it changes with the theme too, and a
 <code class="docutils literal notranslate"><span class="pre">ClipPath</span></code> rounds its top corners to match the card. Everything after the title is placed from what it sits
-by: the subtitle under the title, each step’s number bubble just inside its box, the step’s name beside the
-bubble and the detail under the name.</p>
+by: the subtitle under the title, the first step’s box 30 units under the header and each next box 12 units
+under the one before, each step’s number bubble just inside its box, the step’s name beside the bubble and
+the detail under the name.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">=</span> <span class="mi">260</span><span class="p">,</span> <span class="mi">320</span>
 <span class="n">STEPS</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Chop"</span><span class="p">,</span> <span class="s2">"2 tomatoes, 1 onion"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Fry"</span><span class="p">,</span> <span class="s2">"5 minutes in olive oil"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Simmer"</span><span class="p">,</span> <span class="s2">"20 minutes, then salt"</span><span class="p">)]</span>
 
@@ -445,15 +447,19 @@ bubble and the detail under the name.</p>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
     <span class="n">header</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">,</span> <span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="mf">0.35</span><span class="p">))</span>
     <span class="n">corners</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ClipPath</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">18</span><span class="p">)))</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">header</span><span class="p">,</span> <span class="n">clip_path</span><span class="o">=</span><span class="n">corners</span><span class="p">)</span>
+    <span class="n">band</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">header</span><span class="p">,</span> <span class="n">clip_path</span><span class="o">=</span><span class="n">corners</span><span class="p">)</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Tomato soup"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="p">,</span>
                     <span class="n">font_family</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">fonts</span><span class="o">.</span><span class="n">family</span><span class="p">)</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Serves 4  ·  30 min"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="p">,</span>
              <span class="n">font_family</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">fonts</span><span class="o">.</span><span class="n">family</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">box</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">detail</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">STEPS</span><span class="p">):</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">140</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">56</span><span class="p">,</span> <span class="n">WIDTH</span> <span class="o">-</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
-        <span class="n">bubble</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.6</span><span class="p">))</span>
-        <span class="n">bubble</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">center_left</span> <span class="o">+</span> <span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">previous</span><span class="p">,</span> <span class="n">box</span> <span class="o">=</span> <span class="n">box</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">WIDTH</span> <span class="o">-</span> <span class="mi">40</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">44</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">box</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">band</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">box</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+        <span class="n">bubble</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.6</span><span class="p">))</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.6</span><span class="p">)</span><span class="o">.</span><span class="n">readable</span><span class="p">(),</span>
                  <span class="n">font_family</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">fonts</span><span class="o">.</span><span class="n">family</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">bubble</span><span class="o">.</span><span class="n">center</span>
         <span class="n">heading</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)</span>
@@ -480,7 +486,7 @@ OKLCH and a serif font.</p>
     <span class="n">palette</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"primary"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">tomato</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span>
         <span class="s2">"on_primary"</span><span class="p">:</span> <span class="s2">"=readable(</span><span class="si">{palette.primary}</span><span class="s2">)"</span><span class="p">,</span>
-        <span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#fff7ed"</span><span class="p">,</span>
+        <span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#f5f5f4"</span><span class="p">,</span>
         <span class="s2">"accent"</span><span class="p">:</span> <span class="s2">"=mix(</span><span class="si">{palette.primary}</span><span class="s2">, gold, 0.5, 'oklch')"</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">fonts</span><span class="o">=</span><span class="p">{</span><span class="s2">"family"</span><span class="p">:</span> <span class="s2">"Georgia, serif"</span><span class="p">},</span>
@@ -491,16 +497,16 @@ OKLCH and a serif font.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/07-19.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-19.svg" style="width: 260px;" />
 </a>
-<p>All three side by side on one sheet.</p>
+<p>All three side by side on a grey sheet, in an <code class="docutils literal notranslate"><span class="pre">HStack</span></code> (module 6) with 16 units between them. Each card is a
+whole document and keeps its own theme on the sheet.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">GAP</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">THEMES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"light"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">,</span> <span class="n">tomato</span><span class="p">]</span>
-<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">THEMES</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="n">GAP</span><span class="p">)</span> <span class="o">+</span> <span class="n">GAP</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">GAP</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">theme</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">THEMES</span><span class="p">):</span>
-    <span class="n">sheet</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">GAP</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="p">(</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="n">GAP</span><span class="p">),</span> <span class="n">GAP</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
+<span class="n">sheet</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span> <span class="k">for</span> <span class="n">theme</span> <span class="ow">in</span> <span class="n">THEMES</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">)</span>
 <span class="n">sheet</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-1.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-1.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/09-110.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-110.svg" style="width: 480px;" />
 </a>
 <p>Save the sheet, each card and your theme as TOML for later.
 Next: <a class="reference internal" href="../../04_images_and_effects/01_pixels/index.html"><span class="std std-doc">4.1 Pixels</span></a> mixes pictures made of pixels with shapes.</p>
@@ -562,7 +568,7 @@ Next: <a class="reference internal" href="../../04_images_and_effects/01_pixels/
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

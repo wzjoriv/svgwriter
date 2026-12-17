@@ -20,21 +20,29 @@ WIDTH, HEIGHT = 320, 190
 def card(theme: svg.Theme | str = "light") -> svg.Document:
     """A small diagram drawn only with roles."""
     doc = svg.Document(WIDTH, HEIGHT, theme=theme)
-    doc.rect(0, 0, WIDTH, HEIGHT, rx=12).as_role("background")
-    doc.text("Pipeline", x=20, y=38).as_role("title")
-    doc.text(f"theme: {doc.theme.name}", x=20, y=60).as_role("caption")
+    frame = doc.rect(0, 0, WIDTH, HEIGHT, rx=12).as_role("background")
+    title = doc.text("Pipeline", x=20, y=38).as_role("title")
+    caption = doc.text(f"theme: {doc.theme.name}").as_role("caption").below(title, gap=6, align="left")
     previous = None
-    for index, label in enumerate(("read", "draw", "save")):
-        box = doc.rect(20 + index * 100, 90, 80, 50).as_role("card")
-        doc.text(label).as_role("text").center = box.center
-        if previous is not None:
+    for label in ("read", "draw", "save"):
+        box = doc.rect(width=80, height=50).as_role("card")
+        if previous is None:
+            box.below(caption, gap=24, align="left")
+        else:
+            box.right_of(previous, gap=20)
             doc += svg.paths.arrow(previous.center_right + (2, 0), box.center_left - (2, 0), head=6)
+        doc.text(label).as_role("text").center = box.center
         previous = box
+    dot = frame
     for index in range(3):
-        doc += svg.paths.dot(26 + index * 16, 166, 5)
-    pill = doc.rect(220, 154, 80, 24, rx=12).as_role("shape")
+        previous, dot = dot, doc.add(svg.paths.dot(0, 0, 5))
+        if index == 0:
+            dot.align(frame, "bottom_left", offset=(21, -19))
+        else:
+            dot.right_of(previous, gap=6)
+    pill = doc.rect(width=80, height=24, rx=12).as_role("shape").align(frame, "bottom_right", offset=(-20, -12))
     doc.text("done").as_role("label").center = pill.center
-    doc += svg.paths.star(290, 34, 14, 6)
+    doc.add(svg.paths.star(0, 0, 14, 6)).align(frame, "top_right", offset=(-16, 20))
     return doc
 
 
@@ -50,7 +58,8 @@ card("dark")
 `replace` makes a new theme from an existing one: here the dark theme with a pink main colour and a serif font.
 A value starting with `=` works like a spreadsheet formula, so `"=readable({palette.primary})"` picks a text
 colour that stays readable on the pink. A role can carry an `effect` too: the title gets a short long shadow
-and the cards float higher, with a pink edge.
+and the cards float higher, with a pink edge. Roles nest: inside `"arrow"`, the mappings `"line"` and `"head"` are
+the roles `arrow.line` and `arrow.head`, and both inherit the `opacity` set on `arrow` itself.
 
 ```python
 brand = svg.themes.get("dark").replace(
@@ -65,6 +74,7 @@ brand = svg.themes.get("dark").replace(
     roles={
         "card": {"stroke": "{palette.primary}", "effect": {"name": "elevation", "level": 2}},
         "title": {"effect": {"name": "long_shadow", "length": 3, "color": "{palette.accent}"}},
+        "arrow": {"opacity": 0.8, "line": {"stroke": "{palette.accent}"}, "head": {"fill": "{palette.accent}"}},
     },
 )
 card(brand)
@@ -98,7 +108,7 @@ effect = {name = "glow", radius = 4, color = "{palette.primary}", opacity = 0.4}
 effect = "none"       # flat cards: no elevation shadow
 """
 night = svg.Theme.from_toml(NIGHT)
-dusk = night.replace(name="dusk", palette={"primary": "#f59e0b"})
+dusk = night.replace(name="dusk", palette={"primary": "#a78bfa"})
 print(dusk.to_toml())
 card(dusk)
 ```
@@ -109,7 +119,7 @@ name = "dusk"
 extends = "dark"
 
 [palette]
-primary = "#f59e0b"   # sky
+primary = "#a78bfa"   # sky
 on_primary = "=readable({palette.primary})"
 accent = "{palette.primary}"
 

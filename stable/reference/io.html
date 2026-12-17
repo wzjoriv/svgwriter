@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Reading and writing SVG - svgwriter 2.33.0</title>
+        <title>Reading and writing SVG - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -780,12 +781,14 @@ classes, so the result can be edited and written back out. Attributes in
 other namespaces keep the prefix the source declared (<code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>),
 and those declarations stay on the root, so writing the tree again uses the
 same prefixes. Inkscape rotation centres (<code class="docutils literal notranslate"><span class="pre">inkscape:transform-center-x</span></code> and
-<code class="docutils literal notranslate"><span class="pre">-y</span></code>) become the element’s <a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>. Inkscape layers open
+<code class="docutils literal notranslate"><span class="pre">-y</span></code>) become the element’s <a class="reference internal" href="elements.html#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>. Equation groups (<code class="docutils literal notranslate"><span class="pre">data-latex</span></code>, <code class="docutils literal notranslate"><span class="pre">data-mathml</span></code>,
+<code class="docutils literal notranslate"><span class="pre">data-asciimath</span></code>) open as <code class="xref py py-class docutils literal notranslate"><span class="pre">Equation</span></code>. Inkscape layers open
 as <code class="xref py py-class docutils literal notranslate"><span class="pre">Layer</span></code>, connectors as <code class="xref py py-class docutils literal notranslate"><span class="pre">Connector</span></code>, and stars, polygons and
 ellipses drawn with Inkscape’s tools as <code class="xref py py-class docutils literal notranslate"><span class="pre">Star</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">Arc</span></code>.
 Components saved by svgwriter come back as their classes when those are loaded (see the Components
 objects guide); anything else opens as the plain SVG it draws, with a
-<a class="reference internal" href="errors.html#svgwriter.errors.ComponentWarning" title="svgwriter.errors.ComponentWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a> saying why.</p>
+<a class="reference internal" href="errors.html#svgwriter.errors.ComponentWarning" title="svgwriter.errors.ComponentWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a> saying why. A CSS <code class="docutils literal notranslate"><span class="pre">&lt;?xml-stylesheet?&gt;</span></code> link becomes a
+first <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> that imports the same sheet.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1110,7 +1113,7 @@ Defaults to False, which rebuilds them.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../_static/documentation_options.js?v=f4216541"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

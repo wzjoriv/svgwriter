@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>8.5 Charts and graphs - svgwriter 2.33.0</title>
+        <title>8.5 Charts and graphs - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -470,7 +471,7 @@ copy: ordinary shapes that no longer redraw.</p>
 <span class="n">flat</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-119.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-119.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/09-120.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-120.svg" style="width: 313px;" />
 </a>
 <p>A dict of lists is several series. A line chart over months, with a legend that uses the same colours,
 and a title, put together with the layouts.</p>
@@ -490,14 +491,14 @@ and a title, put together with the layouts.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-117.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-117.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-119.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-119.svg" style="width: 480px;" />
 </a>
 <p>Colours come from the document’s theme, so one line switches the whole board to dark.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-111.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-111.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/13-113.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-113.svg" style="width: 480px;" />
 </a>
 <p>Charts with axes are also layers: <code class="docutils literal notranslate"><span class="pre">svg.charts.Plot</span></code> draws several on one pair of axes. Here daily orders
 as dots, their average over the last seven days as a line, and a <code class="docutils literal notranslate"><span class="pre">Rule</span></code> marking the target. The layers stay
@@ -513,7 +514,7 @@ axes included, follows.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">plot</span><span class="o">.</span><span class="n">legend</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-14.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-14.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/15-15.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-15.svg" style="width: 480px;" />
 </a>
 <p>A networkx graph is drawn as circles, lines and labels; a node’s <code class="docutils literal notranslate"><span class="pre">fill</span></code> attribute colours it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">graph_doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">190</span><span class="p">)</span>
@@ -527,7 +528,7 @@ axes included, follows.</p>
 <span class="n">graph_doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/17-1.svg"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-1.svg" style="width: 260px;" />
+<a class="reference internal image-reference" href="../../../_images/17-11.svg"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-11.svg" style="width: 260px;" />
 </a>
 <p>A matplotlib figure still goes straight into <code class="docutils literal notranslate"><span class="pre">add</span></code>, and becomes shapes and text like the rest of the
 drawing: handy for a plot type <code class="docutils literal notranslate"><span class="pre">svg.charts</span></code> does not draw.</p>
@@ -552,9 +553,6 @@ drawing: handy for a plot type <code class="docutils literal notranslate"><span 
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"05_dashboard.svg"</span><span class="p">)</span>
 <span class="n">graph_doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"05_graph.svg"</span><span class="p">)</span>
 <span class="n">figure_doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"05_matplotlib.svg"</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WindowsPath('05_matplotlib.svg')
 </pre></div>
 </div>
 </section>
@@ -608,7 +606,7 @@ drawing: handy for a plot type <code class="docutils literal notranslate"><span 
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

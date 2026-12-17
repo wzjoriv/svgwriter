@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>5.1 Typography - svgwriter 2.33.0</title>
+        <title>5.1 Typography - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -435,7 +436,7 @@ and <code class="docutils literal notranslate"><span class="pre">wrap(...)</span
 <span class="n">SANS</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fffbeb"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 
 <span class="n">title</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Typography in SVG"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">34</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">SERIF</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#1c1917"</span><span class="p">)</span>
 <span class="n">title</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">10</span><span class="p">]</span><span class="o">.</span><span class="n">wrap</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#be123c"</span><span class="p">,</span> <span class="n">font_style</span><span class="o">=</span><span class="s2">"italic"</span><span class="p">)</span>
@@ -475,7 +476,7 @@ like any shape: each letter here is a little bigger than the one before.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-110.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-110.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/09-111.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-111.svg" style="width: 420px;" />
 </a>
 <section id="many-languages">
 <h2>Many languages<a class="headerlink" href="#many-languages" title="Link to this heading">¶</a></h2>
@@ -489,7 +490,7 @@ like any shape: each letter here is a little bigger than the one before.</p>
     <span class="p">(</span><span class="s2">"Chinese"</span><span class="p">,</span> <span class="s2">"你好，世界"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"xml_lang"</span><span class="p">:</span> <span class="s2">"zh"</span><span class="p">}),</span>
 <span class="p">)</span>
 <span class="n">world</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="mi">40</span> <span class="o">+</span> <span class="mi">44</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">LINES</span><span class="p">))</span>
-<span class="n">world</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">40</span> <span class="o">+</span> <span class="mi">44</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">LINES</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fffbeb"</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">40</span> <span class="o">+</span> <span class="mi">44</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">LINES</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">LINES</span><span class="p">):</span>
     <span class="n">baseline</span> <span class="o">=</span> <span class="mi">50</span> <span class="o">+</span> <span class="mi">44</span> <span class="o">*</span> <span class="n">row</span>
     <span class="n">world</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">baseline</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">SANS</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#78716c"</span><span class="p">)</span>
@@ -498,7 +499,7 @@ like any shape: each letter here is a little bigger than the one before.</p>
 <span class="n">world</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-111.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-111.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/11-112.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-112.svg" style="width: 420px;" />
 </a>
 </section>
 <section id="font-weights-and-sizes">
@@ -507,7 +508,7 @@ like any shape: each letter here is a little bigger than the one before.</p>
 and its metrics give the heights of small and capital letters (the lines behind “Hxg”).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sans</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"sans-serif"</span><span class="p">)</span>
 <span class="n">faces</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
-<span class="n">faces</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fffbeb"</span><span class="p">)</span>
+<span class="n">faces</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="n">x</span> <span class="o">=</span> <span class="mi">20</span>
 <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="mi">900</span><span class="p">):</span>
     <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Aa </span><span class="si">{</span><span class="n">weight</span><span class="si">}</span><span class="s2">"</span>
@@ -601,7 +602,7 @@ and its metrics give the heights of small and capital letters (the lines behind 
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

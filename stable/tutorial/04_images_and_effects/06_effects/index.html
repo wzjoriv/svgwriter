@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>4.6 Effects - svgwriter 2.33.0</title>
+        <title>4.6 Effects - svgwriter 2.34.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.33.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.33.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.33.0</span>
+  <span class="sidebar-versions-label">2.34.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -321,6 +321,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -434,8 +435,13 @@ blobs, hand-drawn outlines and an effect of your own.</p>
 
 <span class="n">sentence</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">940</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
 <span class="n">sentence</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">940</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">words</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">LINES</span><span class="p">):</span>
-    <span class="n">line</span> <span class="o">=</span> <span class="n">sentence</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">62</span> <span class="o">+</span> <span class="n">row</span> <span class="o">*</span> <span class="mi">52</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Georgia, serif"</span><span class="p">)</span>
+<span class="n">line</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">for</span> <span class="n">words</span> <span class="ow">in</span> <span class="n">LINES</span><span class="p">:</span>
+    <span class="n">previous</span><span class="p">,</span> <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Georgia, serif"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">line</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">62</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">line</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">word</span><span class="p">,</span> <span class="n">effect</span> <span class="ow">in</span> <span class="n">WORDS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
             <span class="n">start</span> <span class="o">=</span> <span class="n">words</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
@@ -447,11 +453,17 @@ blobs, hand-drawn outlines and an effect of your own.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/03-15.png"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-15.png" style="width: 480px;" />
 </a>
-<p>The same effects work on shapes.</p>
+<p>The same effects work on shapes: a row of stars, each 32 units right of the one before.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">shapes</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span>
-<span class="n">shapes</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">effect</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="s2">"fire"</span><span class="p">,</span> <span class="s2">"ice"</span><span class="p">,</span> <span class="s2">"metal"</span><span class="p">,</span> <span class="s2">"neon"</span><span class="p">,</span> <span class="s2">"glitch"</span><span class="p">)):</span>
-    <span class="n">shapes</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">50</span> <span class="o">+</span> <span class="n">column</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="n">effect</span><span class="p">)</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">shapes</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">)</span>
+<span class="n">star</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">for</span> <span class="n">effect</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"fire"</span><span class="p">,</span> <span class="s2">"ice"</span><span class="p">,</span> <span class="s2">"metal"</span><span class="p">,</span> <span class="s2">"neon"</span><span class="p">,</span> <span class="s2">"glitch"</span><span class="p">):</span>
+    <span class="n">previous</span><span class="p">,</span> <span class="n">star</span> <span class="o">=</span> <span class="n">star</span><span class="p">,</span> <span class="n">shapes</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">star</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">star</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+    <span class="n">star</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="n">effect</span><span class="p">)</span>
 <span class="n">shapes</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"06_shapes.svg"</span><span class="p">)</span>
 <span class="n">shapes</span>
 </pre></div>
@@ -462,17 +474,22 @@ blobs, hand-drawn outlines and an effect of your own.</p>
 <code class="docutils literal notranslate"><span class="pre">spotlight</span></code> each set a gradient or pattern, a stroke, a filter made of filter presets and a small animation.
 Any filter also works as an effect of the same name: <code class="docutils literal notranslate"><span class="pre">el.effect.glow(4)</span></code> is <code class="docutils literal notranslate"><span class="pre">el.filter</span> <span class="pre">=</span> <span class="pre">svg.filters.glow(4)</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LOOKS</span> <span class="o">=</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"glass"</span><span class="p">,</span> <span class="s2">"embossed"</span><span class="p">,</span> <span class="s2">"sticker"</span><span class="p">,</span> <span class="s2">"retro_print"</span><span class="p">,</span> <span class="s2">"spotlight"</span><span class="p">)</span>
-<span class="n">COLUMNS</span><span class="p">,</span> <span class="n">CELL_W</span><span class="p">,</span> <span class="n">CELL_H</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">160</span>
-<span class="n">looks</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="n">COLUMNS</span> <span class="o">*</span> <span class="n">CELL_W</span><span class="p">,</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">CELL_H</span><span class="p">)</span>
-<span class="n">looks</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"100%"</span><span class="p">,</span> <span class="s2">"100%"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="s2">"#db2777"</span><span class="p">,</span> <span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">look</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">LOOKS</span><span class="p">):</span>
-    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="n">index</span> <span class="o">%</span> <span class="n">COLUMNS</span> <span class="o">*</span> <span class="n">CELL_W</span><span class="p">,</span> <span class="mi">20</span> <span class="o">+</span> <span class="n">index</span> <span class="o">//</span> <span class="n">COLUMNS</span> <span class="o">*</span> <span class="n">CELL_H</span>
-    <span class="n">card</span> <span class="o">=</span> <span class="n">looks</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">look</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A card wearing *look*, with the look's name 14 units under it."""</span>
+    <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">look</span><span class="p">:</span>
         <span class="n">card</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="n">look</span><span class="p">)</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="n">look</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span> <span class="k">if</span> <span class="n">look</span> <span class="k">else</span> <span class="s2">"plain"</span>
-    <span class="n">label</span> <span class="o">=</span> <span class="n">looks</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">look</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span> <span class="k">if</span> <span class="n">look</span> <span class="k">else</span> <span class="s2">"plain"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
     <span class="n">label</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">blur</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
+
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">sample</span><span class="p">(</span><span class="n">look</span><span class="p">)</span> <span class="k">for</span> <span class="n">look</span> <span class="ow">in</span> <span class="n">LOOKS</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">,</span>
+                <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="s2">"#1e1b4b"</span><span class="p">,</span> <span class="s2">"#4c1d95"</span><span class="p">,</span> <span class="s2">"#0e7490"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
+<span class="n">looks</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>  <span class="c1"># the grid's size: glows may spill, the page does not grow</span>
+<span class="n">looks</span> <span class="o">+=</span> <span class="n">grid</span>
 <span class="n">looks</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"06_looks.svg"</span><span class="p">)</span>
 <span class="n">looks</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"06_looks.gif"</span><span class="p">)</span>
 <span class="n">looks</span>
@@ -494,13 +511,13 @@ Any filter also works as an effect of the same name: <code class="docutils liter
 <span class="n">goo</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-16.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-16.png" style="width: 240px;" />
+<a class="reference internal image-reference" href="../../../_images/09-15.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-15.png" style="width: 240px;" />
 </a>
 <p>Path effects reshape an outline into a new path: <code class="docutils literal notranslate"><span class="pre">roughen(6,</span> <span class="pre">2)</span></code> redraws it in 6-unit pieces that wobble up
 to 2 units, <code class="docutils literal notranslate"><span class="pre">dash(6,</span> <span class="pre">4)</span></code> cuts it into 6-unit dashes with 4-unit gaps, and <code class="docutils literal notranslate"><span class="pre">taper(1,</span> <span class="pre">8,</span> <span class="pre">1)</span></code> makes a brush
 stroke 1 unit wide at the ends and 8 in the middle.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">strokes</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span>
-<span class="n">strokes</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fffbeb"</span><span class="p">)</span>
+<span class="n">strokes</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#1e3a8a"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">strokes</span> <span class="o">+=</span> <span class="n">star</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">strokes</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">heart</span><span class="p">(</span><span class="mi">210</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#be123c"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">dash</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
@@ -510,7 +527,7 @@ stroke 1 unit wide at the ends and 8 in the middle.</p>
 <span class="n">strokes</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-110.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-110.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/11-111.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-111.svg" style="width: 420px;" />
 </a>
 <p>Make your own: <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.effect</span></code> registers a function by name, and it works like the built-in ones.
 (<code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">gradient</span></code> and <code class="docutils literal notranslate"><span class="pre">marker</span></code> do the same.)</p>
@@ -584,7 +601,7 @@ poster.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=113f52dc"></script>
+</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
