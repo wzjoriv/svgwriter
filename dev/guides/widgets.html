@@ -509,7 +509,8 @@ option, with a <code class="docutils literal notranslate"><span class="pre">Valu
 <h2>Exploring a function<a class="headerlink" href="#exploring-a-function" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.explore(fn)</span></code> shows the controls next to the drawing <code class="docutils literal notranslate"><span class="pre">fn(**values)</span></code> returns, a <code class="docutils literal notranslate"><span class="pre">Document</span></code> or an
 element, and redraws it as they change. In a notebook the panel appears below the cell and needs the
-<code class="docutils literal notranslate"><span class="pre">widget</span></code> extra:</p>
+<code class="docutils literal notranslate"><span class="pre">widget</span></code> extra. In a script’s browser tab each <code class="docutils literal notranslate"><span class="pre">explore</span></code> gets its own tab with its own controls: selecting a
+tab swaps the panel to its controls, and moving a control redraws that tab only:</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-0">

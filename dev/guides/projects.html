@@ -725,12 +725,14 @@ styled by theme roles so they follow <code class="docutils literal notranslate">
 <h2>Live preview<a class="headerlink" href="#live-preview" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> serves <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/</span></code> and opens it in a browser (<code class="docutils literal notranslate"><span class="pre">--port</span></code> and
 <code class="docutils literal notranslate"><span class="pre">--open/--no-open</span></code> override the manifest). The page shows the drawing large at the top, with a tab per
-page or scene when there are several, and the controls the entry declares with <code class="docutils literal notranslate"><span class="pre">&#64;svg.widgets.controls</span></code> in
-a panel: on the right in wide windows, below the drawing in narrow or portrait ones. It uses only the
+page or scene when there are several, and the controls its page or scene declares with
+<code class="docutils literal notranslate"><span class="pre">&#64;svg.widgets.controls</span></code> (a scene class declares them for its <code class="docutils literal notranslate"><span class="pre">__init__</span></code> parameters) in a panel: on the right in
+wide windows, below the drawing in narrow or portrait ones. Selecting another tab swaps the panel to that
+tab’s controls, and a tab with none hides it; a control name several pages declare is one shared value. It uses only the
 standard library and plain HTML, follows the system’s light or dark mode, and every control works from the
 keyboard.</p>
-<p>Moving a control redraws only what the page shows, in memory: each page as SVG, each scene as animated SVG
-with its per-frame animations baked into SMIL. No output file is written, so a slider tick costs one drawing, not a
+<p>Moving a control redraws, in memory, only the pages and scenes that declare it: each page as SVG, each scene
+as animated SVG with its per-frame animations baked into SMIL. No output file is written, so a slider tick costs one drawing, not a
 build. The page waits for a short pause in the input (<code class="docutils literal notranslate"><span class="pre">debounce_ms</span></code>) and keeps only the newest request:
 values that arrive while a drawing runs are merged, the latest win, and a stale answer is dropped. The
 status line under the drawing gives the time each drawing took; an error shows its traceback there too,
