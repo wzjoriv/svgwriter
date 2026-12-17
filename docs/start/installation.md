@@ -31,94 +31,20 @@ dependencies are skia-python for drawing and text, numpy, uharfbuzz for text sha
 python-lcms2 for colour profiles.)
 Nothing else is needed at runtime.
 
-Optional extras:
+Optional extras add libraries for one area each (`pip install "pysvgwriter[office]"`); {doc}`extras` has
+the install commands and what works in the browser:
 
-- **cli** for arrow-key prompts in `svgwriter new` (preset, script or notebook, theme, page size) through
-  [questionary](https://questionary.readthedocs.io/):
-
-  ::::{tab-set}
-  :sync-group: installer
-  :::{tab-item} pip
-  :sync: pip
-
-  ```console
-  $ pip install "pysvgwriter[cli]"
-  ```
-  :::
-  :::{tab-item} uv
-  :sync: uv
-
-  ```console
-  $ uv add "pysvgwriter[cli]"
-  ```
-  :::
-  ::::
-
-  Without it, `svgwriter new` asks for the preset with a numbered menu.
-
-- **geo** for `doc.to("shapely")` through [shapely](https://shapely.readthedocs.io/) (drawing geometries,
-  GeoJSON and WKT need nothing extra):
-
-  ::::{tab-set}
-  :sync-group: installer
-  :::{tab-item} pip
-  :sync: pip
-
-  ```console
-  $ pip install "pysvgwriter[geo]"
-  ```
-  :::
-  :::{tab-item} uv
-  :sync: uv
-
-  ```console
-  $ uv add "pysvgwriter[geo]"
-  ```
-  :::
-  ::::
-
-- **office** for PowerPoint, Word and Excel files (read and write) through python-pptx, python-docx and
-  openpyxl:
-
-  ::::{tab-set}
-  :sync-group: installer
-  :::{tab-item} pip
-  :sync: pip
-
-  ```console
-  $ pip install "pysvgwriter[office]"
-  ```
-  :::
-  :::{tab-item} uv
-  :sync: uv
-
-  ```console
-  $ uv add "pysvgwriter[office]"
-  ```
-  :::
-  ::::
-
-- **widget** for {doc}`notebook panels <../guides/widgets>` (`svg.explore`) through ipywidgets:
-
-  ::::{tab-set}
-  :sync-group: installer
-  :::{tab-item} pip
-  :sync: pip
-
-  ```console
-  $ pip install "pysvgwriter[widget]"
-  ```
-  :::
-  :::{tab-item} uv
-  :sync: uv
-
-  ```console
-  $ uv add "pysvgwriter[widget]"
-  ```
-  :::
-  ::::
-
-  Controls, sweeps and the controls of `svgwriter preview` work without it.
+| Extra | Enables |
+|---|---|
+| `cli` | arrow-key prompts in `svgwriter new` |
+| `fonts` | making and subsetting fonts, WOFF2 |
+| `geo` | shapely geometries in and out |
+| `graph` | networkx, igraph and rustworkx graphs |
+| `math` | `svg.latex` without TeX |
+| `notebook` | notebook projects |
+| `office` | PowerPoint, Word and Excel files |
+| `plot` | matplotlib figures and mathtext |
+| `widget` | notebook panels (`svg.explore`) |
 
 Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for example
 `SVGWRITER_FFMPEG=/opt/ffmpeg/bin/ffmpeg`). Inkscape is also found in its standard install folder
@@ -161,7 +87,7 @@ $ svgwriter doctor
 
 prints what is installed, what is missing and the command that adds each missing piece on this OS,
 plus the installed font families and what `sans-serif`, `serif`, `monospace` and emoji resolve to
-(see {doc}`../reference/cli`). Every "needs X" error names the same command.
+(see {doc}`../development/cli`). Every "needs X" error names the same command.
 
 ## Per operating system
 
@@ -247,6 +173,6 @@ does. Use a glibc-based image (`debian:stable-slim`, `python:3.13-slim`).
 ### Pyodide
 
 skia-python has no Pyodide build yet, so svgwriter does not run in the browser; external programs are
-never available there.
+never available there. {doc}`extras` marks the extras that need more than a browser offers.
 
 For a development install, see {doc}`../contributing`.

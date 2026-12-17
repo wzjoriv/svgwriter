@@ -7,15 +7,17 @@ it the first time the name is needed.
 
 ## Layout
 
+The package folder sits at the top of the project, next to `pyproject.toml`, the way svgwriter itself is
+laid out:
+
 ```text
-avatar/
+svgwriter-avatar/
 ├── pyproject.toml
-├── src/
-│   └── avatar/
-│       ├── __init__.py
-│       ├── parts.py        # components
-│       ├── looks.py        # a theme and an effect
-│       └── formats.py      # a file format
+├── avatar/
+│   ├── __init__.py
+│   ├── parts.py        # components
+│   ├── looks.py        # a theme and an effect
+│   └── formats.py      # a file format
 └── tests/
     └── test_plugin.py
 ```
@@ -23,7 +25,7 @@ avatar/
 ## The code
 
 ```python
-# src/avatar/parts.py
+# avatar/parts.py
 import svgwriter as svg
 
 
@@ -45,7 +47,7 @@ class Badge(svg.Group):
 ```
 
 ```python
-# src/avatar/looks.py
+# avatar/looks.py
 import svgwriter as svg
 
 theme = svg.themes.get("light").replace(name="avatar", palette={"primary": "#f59e0b"})
@@ -56,7 +58,7 @@ def blush(element: svg.Element, *, color: str = "#fda4af") -> None:
 ```
 
 ```python
-# src/avatar/formats.py
+# avatar/formats.py
 import svgwriter as svg
 
 
@@ -79,6 +81,13 @@ name = "svgwriter-avatar"
 version = "0.1.0"
 dependencies = ["pysvgwriter"]
 
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["avatar*"]
+
 [project.entry-points."svgwriter.component"]
 "avatar.face" = "avatar.parts:face"
 "avatar.badge" = "avatar.parts:Badge"
@@ -96,7 +105,18 @@ faces = "avatar.formats"
 A function or object an entry point names is registered under the entry point's name when loading it
 registered nothing; a module that registers its own entries (decorated components, `Format` classes) is
 just imported. The other kinds (`shape`, `pattern`, `filter`, `animation`, `renderer`, ...) work the same
-way; [Extending svgwriter](extending.md) lists every group.
+way; {doc}`../../development/registries` lists every registry, and each one's group is
+`svgwriter.<kind>`.
+
+## When entries load
+
+Entry points load the first time a registry is listed or asked for a name it does not have, so they
+cost nothing until then, and a built-in lookup such as `svg.themes.get("dark")` never loads them. A plugin
+that fails to import is reported once as a `RuntimeWarning` naming the entry point, and the rest of
+svgwriter keeps working.
+
+A package with a command line of its own ships it as its own console script
+(`[project.scripts]`); the `svgwriter` command keeps to svgwriter's commands.
 
 ## A test
 

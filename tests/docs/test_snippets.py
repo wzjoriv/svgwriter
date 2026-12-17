@@ -10,9 +10,12 @@ ROOT = Path(__file__).resolve().parents[2]
 BLOCK = re.compile(r"```python\n(.*?)```", re.S)
 OPTIONAL_EXTRA = "pip install pysvgwriter["
 """Error text of a feature whose optional extra is missing; such blocks are skipped, not failed."""
+GENERATED = ("_build", "tutorial")
+"""Docs folders that are not guide pages: the build output and the course pages copied from ``tutorial/``."""
 PAGES = sorted(
     page for page in [*(ROOT / "docs").rglob("*.md"), ROOT / "README.md"]
-    if "_build" not in page.parts and BLOCK.search(page.read_text(encoding="utf-8"))
+    if not set(page.relative_to(ROOT).parts[1:2]) & set(GENERATED) and "_build" not in page.parts
+    and BLOCK.search(page.read_text(encoding="utf-8"))
 )
 
 
