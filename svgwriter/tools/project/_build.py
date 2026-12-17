@@ -14,7 +14,7 @@ import os
 import shutil
 import struct
 import tempfile
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from contextlib import nullcontext
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -43,7 +43,7 @@ from ._constants import (
 )
 from ._entry import Item, NamedPage
 
-__all__ = ["View", "blank_page", "control_arguments", "draw_page", "page_views", "scene_views", "write_outputs"]
+__all__ = ["View", "blank_page", "control_arguments", "draw_page", "page_views", "scene_names", "scene_views", "view_items", "write_outputs"]
 
 
 class View(NamedTuple):
@@ -211,8 +211,9 @@ def _write_pages(pages: Sequence[Document], targets: list[Path], format: str, op
     return [save(page, target, format, **options) for page, target in zip(pages, targets, strict=True)]
 
 
-def _scenes(items: Sequence[Item]) -> list[Scene]:
-    return [item if isinstance(item, Scene) else item() for item in items
+def _scenes(items: Sequence[Item], values: Mapping[str, Any] | None = None) -> list[Scene]:
+    """The scenes among *items*; a scene class is made with the controls it declares, at *values* or their start."""
+    return [item if isinstance(item, Scene) else item(**control_arguments(item, values or {})) for item in items
             if isinstance(item, Scene) or isinstance(item, type) and issubclass(item, Scene)]
 
 
@@ -225,31 +226,64 @@ def _scene_stem(config: ProjectConfig, scene: Scene, scenes: int, pages: int) ->
 
 
 def page_views(config: ProjectConfig, items: Sequence[Item], theme: Theme | None,
-               values: Mapping[str, Any]) -> list[View]:
+               values: Mapping[str, Any], only: Collection[str] | None = None) -> list[View]:
     """Draw the page functions of *items* with *values* and return their SVG, without writing a file.
 
-    Pages are named as :func:`write_outputs` names their SVG files; animations stay in the SVG.
+    Pages are named as :func:`write_outputs` names their SVG files; animations stay in the SVG. With *only*,
+    just the pages of those names are drawn.
     """
+    pages = [item for item in items if not isinstance(item, (Scene, type))]
+    chosen = [(name, page) for name, page in zip(_page_names(config.name, items, ""), pages, strict=True)
+              if only is None or name in only]
     with theme if theme is not None else nullcontext():
-        pages = _pages(config, items, values)
-        return [View(name, page.to_string()) for name, page in zip(_page_names(config.name, items, ""), pages,
-                                                                     strict=True)]
+        return [View(name, _page(config, page, values).to_string()) for name, page in chosen]
 
 
-def scene_views(config: ProjectConfig, items: Sequence[Item], theme: Theme | None) -> list[View]:
-    """Each scene of *items* as animated SVG (its per-frame animations baked into SMIL), without writing a file."""
+def scene_names(config: ProjectConfig, items: Sequence[Item]) -> list[str]:
+    """The names of the scenes among *items*, as their SVG outputs are named."""
+    pages = sum(1 for item in items if not isinstance(item, (Scene, type)))
+    scenes = [item for item in items if isinstance(item, Scene) or isinstance(item, type) and issubclass(item, Scene)]
+    return [config.name if len(scenes) == 1 and not pages else f"{config.name}-{_scene_name(item)}"
+            for item in scenes]
+
+
+def view_items(config: ProjectConfig, items: Sequence[Item]) -> list[tuple[str, Item]]:
+    """Each page, then each scene, of *items* with the name its SVG output (and so its preview tab) goes by."""
+    pages = [item for item in items if not isinstance(item, (Scene, type))]
+    return [*zip(_page_names(config.name, items, ""), pages, strict=True),
+            *zip(scene_names(config, items), _scene_items(items), strict=True)]
+
+
+def _scene_name(item: Scene | type) -> str:
+    """The name a scene (or the class of one) gives its outputs."""
+    return item.name if isinstance(item, Scene) else item.__name__
+
+
+def scene_views(config: ProjectConfig, items: Sequence[Item], theme: Theme | None,
+                values: Mapping[str, Any] | None = None, only: Collection[str] | None = None) -> list[View]:
+    """Each scene of *items* as animated SVG (its per-frame animations baked into SMIL), without writing a file.
+
+    A scene class is made with the controls it declares, at *values* or their start. With *only*, just the
+    scenes of those names are drawn.
+    """
     options = config.options.get("svg", {})
     pages = sum(1 for item in items if not isinstance(item, (Scene, type)))
+    names = scene_names(config, items)
     with theme if theme is not None else nullcontext():
-        scenes = _scenes(items)
+        scenes = _scenes([item for item, name in zip(_scene_items(items), names, strict=True)
+                          if only is None or name in only], values)
         views = []
         for scene in scenes:
             baked = _baked(scene, options)
             if baked is None:
                 scene._advance(scene.document, 0.0)
-            views.append(View(_scene_stem(config, scene, len(scenes), pages),
+            views.append(View(_scene_stem(config, scene, len(names), pages),
                               (baked if baked is not None else scene.document).to_string()))
     return views
+
+
+def _scene_items(items: Sequence[Item]) -> list[Item]:
+    return [item for item in items if isinstance(item, Scene) or isinstance(item, type) and issubclass(item, Scene)]
 
 
 def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | None,
@@ -263,11 +297,11 @@ def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | N
     folder = config.root / config.output
     folder.mkdir(parents=True, exist_ok=True)
     with theme if theme is not None else nullcontext():
-        return _write_formats(config, items, theme, formats, folder, _pages(config, items, values or {}))
+        return _write_formats(config, items, theme, formats, folder, _pages(config, items, values or {}), values)
 
 
 def _write_formats(config: ProjectConfig, items: Sequence[Item], theme: Theme | None, formats: Sequence[str],
-                   folder: Path, pages: list[Document]) -> list[Path]:
+                   folder: Path, pages: list[Document], values: Mapping[str, Any] | None = None) -> list[Path]:
     """Write each format inside the project's theme: scenes draw their frames while they are written.
 
     Files are written into a hidden staging folder inside *folder* and then moved into place one by one, so a
@@ -282,7 +316,7 @@ def _write_formats(config: ProjectConfig, items: Sequence[Item], theme: Theme | 
                 continue
             options = dict(config.options.get(format, {}))
             with expecting(options.pop(EXPECTED_LOSSES, ())):
-                staged += _write_format(config, items, format, stage, pages, options)
+                staged += _write_format(config, items, format, stage, pages, options, values)
         written = [_publish(path, stage, folder) for path in staged]
         if "webmanifest" in formats:
             written.append(_write_manifest(config, theme, written))
@@ -300,10 +334,10 @@ def _publish(path: Path, stage: Path, folder: Path) -> Path:
 
 
 def _write_format(config: ProjectConfig, items: Sequence[Item], format: str, folder: Path, pages: list[Document],
-                  options: Mapping[str, Any]) -> list[Path]:
+                  options: Mapping[str, Any], values: Mapping[str, Any] | None = None) -> list[Path]:
     """Write one format's files: the pages, then each scene (or one deck of them)."""
     written: list[Path] = []
-    scenes = _scenes(items)
+    scenes = _scenes(items, values)
     extension = _extension(format)
     if pages:
         exporter = find_format(format)
