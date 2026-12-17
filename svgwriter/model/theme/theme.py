@@ -110,7 +110,7 @@ def role_chain(role: str, roles: Mapping[str, object]) -> tuple[str, ...]:
 
 
 @dataclass(frozen=True)
-class ResolvedRole:
+class ResolvedRole(Drawable):
     """A role's style after inheritance, with the role each value came from (:meth:`Theme.resolve`).
 
     Attributes
@@ -137,6 +137,12 @@ class ResolvedRole:
     style: Style
     origins: Mapping[str, str]
     chain: tuple[str, ...]
+
+    def __svgwriter__(self) -> Any:
+        """A sample in the merged style, the chain and a table of each property, its value and its role (notebook display)."""
+        from ..._internal._previews import resolved_role_picture
+
+        return resolved_role_picture(self)
 
 
 def _merged_role(base: Callable[[Theme], StyleLike], properties: Mapping[str, Any]) -> Callable[[Theme], Style]:

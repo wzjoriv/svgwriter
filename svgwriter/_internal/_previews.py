@@ -313,6 +313,32 @@ def theme_picture(theme: Any) -> Any:
     return group
 
 
+def resolved_role_picture(found: Any) -> Any:
+    """A sample styled with the merged style, the chain (``arrow → arrow.head``) and a property, value, origin table."""
+    group = _group()
+    style = found.style
+    _label(group, " → ".join(found.chain), 0, 0, size=HEADING_SIZE)
+    top = LABEL_SIZE
+    if "font-size" in style or "font-family" in style:
+        sample = group.text("Sample", x=0, y=top + CHIP)
+    elif str(style.get("fill", "")) == "none":
+        sample = group.line(0, top + CHIP, CHIP * 3, top)
+    else:
+        sample = group.rect(0, top, CHIP * 3, CHIP)
+    if str(style):
+        sample.set("style", str(style))
+    y = top + CHIP + LABEL_SIZE * 2
+    columns = (0, SHEET_CELL * 1.4, SHEET_CELL * 3)
+    for x, heading in zip(columns, ("property", "value", "from"), strict=True):
+        _label(group, heading, x, y, font_weight="bold")
+    for prop, value in style.items():
+        y += LABEL_SIZE * 1.4
+        text = value.svg_value() if hasattr(value, "svg_value") else str(value)
+        for x, cell in zip(columns, (prop, text, found.origins.get(prop, found.role)), strict=True):
+            _label(group, cell, x, y)
+    return group
+
+
 def face_picture(face: Any, size: float = HEADING_SIZE) -> Any:
     """A line of sample text in the face, labelled with its family, weight and style."""
     group = _group()
