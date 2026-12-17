@@ -1,3 +1,5 @@
+import threading
+
 import pytest
 
 import svgwriter as svg
@@ -110,18 +112,14 @@ class TestPointLengths:
 
 class TestBareNumbers:
     @pytest.mark.parametrize("make", [
-        lambda: svg.mm(10) + 5, lambda: 5 + svg.mm(10), lambda: svg.mm(10) - 5, lambda: 5 - svg.mm(10),
-        lambda: svg.mm(10) > 5, lambda: 5 > svg.mm(10), lambda: svg.mm(10) <= 5, lambda: 5 <= svg.mm(10),
-        lambda: svg.mm(10) + "5", lambda: svg.deg(10) + 5, lambda: 5 + svg.deg(10), lambda: svg.deg(10) - 5,
+        lambda: svg.deg(10) + 5, lambda: 5 + svg.deg(10), lambda: svg.deg(10) - 5,
         lambda: 5 - svg.deg(10), lambda: svg.deg(10) < 5, lambda: 5 < svg.deg(10), lambda: svg.deg(10) + "5",
     ])
-    def test_nonzero_number_is_ambiguous(self, make):
+    def test_nonzero_number_is_ambiguous_for_angles(self, make):
         with pytest.raises(TypeError, match="ambiguous unit"):
             make()
 
     def test_message_says_how_to_write_it(self):
-        with pytest.raises(TypeError, match=r"5 has an ambiguous unit: write svg.mm\(5\), 5 \* svg.px, or '5mm'"):
-            svg.mm(10) + 5
         with pytest.raises(TypeError, match=r"svg.deg\(5\)"):
             svg.deg(10) + 5
 
@@ -139,3 +137,77 @@ class TestBareNumbers:
     def test_numbers_where_a_unit_is_implied_still_work(self):
         assert svg.rect(0, 0, 4, 2).rotate(30).matrix == svg.rect(0, 0, 4, 2).rotate(svg.deg(30)).matrix
         assert svg.Length(5) + svg.px(1) == 6 and svg.mm(10) == svg.Length(10, "mm")
+
+
+class TestDefaultUnit:
+    def test_plain_numbers_are_user_units(self):
+        assert str(svg.inch(1) + 96) == "2in" and str(96 + svg.inch(1)) == "2in"
+        assert str(svg.inch(2) - 96) == "1in" and str(192 - svg.inch(1)) == "1in"
+        assert str(svg.inch(1) + "96") == "2in"
+        assert svg.inch(1) > 95 and 97 > svg.inch(1) and svg.inch(1) <= 96 and 96 >= svg.inch(1)
+        assert svg.inch(1) == 96 and 96 == svg.inch(1)
+
+    def test_default_changes_arithmetic_both_orders(self):
+        with svg.units.default("mm") as unit:
+            assert unit is svg.units.Unit.MM
+            assert svg.mm(10) + 5 == svg.mm(15) and str(5 + svg.cm(1)) == "1.5cm"
+            assert str(svg.cm(1) - 5) == "0.5cm" and str(15 - svg.cm(1)) == "0.5cm"
+            assert svg.inch(1) > 25 and 26 > svg.inch(1) and svg.mm(5) == 5 and svg.mm(5) + "5" == svg.mm(10)
+        assert svg.mm(5) != 5
+
+    def test_nested_blocks_restore(self):
+        with svg.units.default("mm"):
+            with svg.units.default("in"):
+                assert svg.mm(0) + 1 == svg.inch(1)
+            assert svg.mm(0) + 1 == svg.mm(1)
+        assert svg.px(0) + 1 == svg.px(1)
+
+    def test_restores_after_error(self):
+        with pytest.raises(RuntimeError), svg.units.default("cm"):
+            raise RuntimeError
+        assert svg.px(0) + 1 == svg.px(1)
+
+    def test_process_wide_call(self):
+        try:
+            svg.units.default("mm")
+            assert svg.mm(1) + 1 == svg.mm(2)
+            with svg.units.default("cm"):
+                assert svg.mm(1) + 1 == svg.mm(11)
+            assert svg.mm(1) + 1 == svg.mm(2)
+            seen = []
+            thread = threading.Thread(target=lambda: seen.append(svg.mm(1) + 1))
+            thread.start()
+            thread.join()
+            assert seen == [svg.mm(2)]
+        finally:
+            svg.units.default("")
+        assert svg.px(1) + 1 == svg.px(2)
+
+    def test_blocks_are_per_thread(self):
+        seen = {}
+        inside = threading.Event()
+        done = threading.Event()
+
+        def scoped():
+            with svg.units.default("in"):
+                inside.set()
+                done.wait(5)
+                seen["scoped"] = svg.px(0) + 1
+
+        thread = threading.Thread(target=scoped)
+        thread.start()
+        inside.wait(5)
+        seen["main"] = svg.px(0) + 1
+        done.set()
+        thread.join()
+        assert seen == {"scoped": svg.px(96), "main": svg.px(1)}
+
+    def test_relative_lengths_need_matching_default(self):
+        with pytest.raises(Exception, match="em"):
+            svg.em(1) + 5
+        with svg.units.default("em"):
+            assert svg.em(1) + 1 == svg.em(2)
+
+    def test_bad_unit_raises(self):
+        with pytest.raises(ValueError):
+            svg.units.default("furlongs per fortnight")

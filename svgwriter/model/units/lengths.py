@@ -24,7 +24,8 @@ from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
 from ._constants import EQUAL_DIGITS, LENGTH_RE, LENGTH_SPELLINGS, LENGTH_UNITS
-from .quantities import Quantity, ambiguous_number, relative_error
+from ._default import default_unit
+from .quantities import Quantity, relative_error
 
 if TYPE_CHECKING:
     from ...types import AngleLike
@@ -315,16 +316,20 @@ class Length(Drawable):
         return Length(pixels if per_inch is None else pixels / PX_PER_INCH * per_inch, target)
 
     def _other(self, other: object, operation: str) -> Length:
-        """*other* as a length in this length's unit, for addition and comparison."""
+        """*other* as a length in this length's unit, for addition and comparison.
+
+        Plain numbers and unitless text are in the default unit (`svg.units.default`, user units unless set).
+        """
         if not isinstance(other, (Length, int, float, str)) or isinstance(other, bool):
             raise TypeError(f"cannot {operation} {_dimension(other)} and a length")
         if isinstance(other, (int, float)):
-            if other != 0:
-                raise TypeError(ambiguous_number(other))
-            return Length(0.0, self.unit)
-        value = Length.parse(other)
-        if value.unit is Unit.NONE and value.value != 0 and isinstance(other, str):
-            raise TypeError(ambiguous_number(other.strip()))
+            if other == 0:
+                return Length(0.0, self.unit)
+            value = Length(float(other), default_unit())
+        else:
+            value = Length.parse(other)
+            if value.unit is Unit.NONE and isinstance(other, str):
+                value = Length(value.value, default_unit())
         if value.unit is self.unit:
             return value
         if self.absolute and value.absolute:
@@ -332,7 +337,16 @@ class Length(Drawable):
         raise relative_error(self if not self.absolute else value)
 
     def __add__(self, other: Length | float | str) -> Length:
-        """``5mm + 1in``; the result keeps this unit. A plain number other than 0 is ambiguous and raises."""
+        """``5mm + 1in``; the result keeps this unit, and a plain number is in the default unit (user units).
+
+        The number may be on either side: ``5 + mm(10)`` is millimetres too. See `svg.units.default`.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> str(svg.mm(5) + "1in"), str(svg.inch(1) + 96), str(96 + svg.inch(1))
+        ('30.4mm', '2in', '2in')
+        """
         return Length(self.value + self._other(other, "add").value, self.unit)
 
     def __radd__(self, other: float) -> Length:
@@ -450,10 +464,10 @@ class Length(Drawable):
         return Length(abs(self.value), self.unit)
 
     def __eq__(self, other: object) -> bool:
-        """Equal physical lengths; plain numbers are user units, and relative units only equal themselves."""
+        """Equal physical lengths; plain numbers are in the default unit, and relative units only equal themselves."""
         if isinstance(other, bool) or not isinstance(other, (Length, int, float)):
             return NotImplemented
-        right = other if isinstance(other, Length) else Length(float(other))
+        right = other if isinstance(other, Length) else Length(float(other), default_unit())
         if self.absolute and right.absolute:
             return round(self.to_user_units(), EQUAL_DIGITS) == round(right.to_user_units(), EQUAL_DIGITS)
         return self.value == right.value and self.unit is right.unit

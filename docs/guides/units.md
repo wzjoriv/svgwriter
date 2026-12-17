@@ -6,11 +6,25 @@
 | Angle | `deg`, `rad`, `turn` | `grad` |
 
 Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute takes one. Lengths carry
-units and combine across them; the result keeps the left side's unit. Next to a length or angle, a
-plain number is ambiguous: `svg.mm(10) + 5` and `svg.mm(10) > 5` raise `TypeError`, so write
-`svg.mm(5)`, `5 * svg.px` or `"5mm"`. Zero is fine (`sum(lengths)`, `length > 0`), and so is scaling:
-`svg.mm(10) * 3`, `svg.mm(10) / 4`. Before this rule a bare number added to a length counted as pixels
-(and to an angle as degrees), so old code that relied on that must now name the unit. Units also size pages and set print resolution; see
+units and combine across them; the result keeps the length's unit. Next to a length, a plain number
+(or unitless text such as `"5"`) is in user units too, and the result still keeps the length's unit
+whichever side the number is on: `svg.inch(1) + 96` and `96 + svg.inch(1)` are both `2in`, and
+`svg.inch(1) == 96`. Scaling stays scaling: `svg.mm(10) * 3`, `svg.mm(10) / 4`.
+
+`svg.units.default("mm")` changes the unit of those plain numbers. Called on its own it applies to the
+whole process; as a context manager it applies inside the block only, in the current thread or async
+task, and restores the previous unit on exit (blocks nest):
+
+```python
+with svg.units.default("mm"):
+    gap = svg.cm(1) + 5          # 1.5cm
+    assert svg.inch(1) > 25
+```
+
+The default only covers length arithmetic and comparisons. Element coordinates and attributes keep
+reading plain numbers as user units, which on a millimetre page (below) already means millimetres. Relative
+lengths (`em`, `ex`, `%`) take a plain number only when the default is the same unit, and angles still
+reject plain numbers other than 0 (`svg.deg(10) + 5` raises; write `svg.deg(5)`). Units also size pages and set print resolution; see
 [Print and colour](print-and-colour.md).
 
 ```python
