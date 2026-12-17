@@ -184,3 +184,43 @@ def test_register_forms(tmp_path):
     finally:
         svg.registry.color_space.unregister("tripled")
         svg.registry.profile.unregister("plates")
+
+
+PROFILE_TOLERANCE = 2e-3
+"""How far LittleCMS's profile maths may sit from svgwriter's own maths for the same space (channel units)."""
+
+
+@pytest.mark.parametrize("profile", ["display-p3", Profile.builtin("Display P3")], ids=["name", "profile"])
+def test_space_from_a_profile_matches_the_built_in(profile):
+    svg.registry.color_space("p3-icc", profile=profile)
+    try:
+        values = np.random.default_rng(3).random((500, 3))
+        ours = svg.color.convert_array(values, "display-p3", "srgb")
+        assert np.abs(svg.color.convert_array(values, "p3-icc", "srgb") - ours).max() < PROFILE_TOLERANCE
+        assert svg.colors.spaces.get("p3-icc").channels == ("r", "g", "b")
+        red = svg.Color("red")
+        assert red.to("p3-icc").channels == pytest.approx(red.to("display-p3").channels, abs=PROFILE_TOLERANCE)
+        assert red.mix("blue", space="p3-icc").hex == red.mix("blue", space="display-p3").hex
+    finally:
+        svg.registry.color_space.unregister("p3-icc")
+
+
+def test_space_from_a_lab_profile_file(tmp_path):
+    path = tmp_path / "lab.icc"
+    path.write_bytes(Profile.lab().to_bytes())
+    svg.registry.color_space("lab-icc", profile=path)
+    try:
+        space = svg.colors.spaces.get("lab-icc")
+        assert space.channels == ("l", "a", "b") and space.ranges[0] == (0.0, 100.0)
+        assert svg.Color("red").to("lab-icc").channels == pytest.approx(svg.Color("red").to("lab").channels, abs=0.05)
+    finally:
+        svg.registry.color_space.unregister("lab-icc")
+
+
+def test_ink_profiles_do_not_become_spaces():
+    with pytest.raises(ValueError, match="4 channels .*svg.registry.profile"):
+        svg.registry.color_space("press-space", profile="coated-cmyk")
+    with pytest.raises(ValueError, match="not both"):
+        svg.registry.color_space("both", profile="srgb", to_xyz=abs, from_xyz=abs)
+    with pytest.raises(TypeError, match="profile="):
+        svg.registry.color_space("nothing")

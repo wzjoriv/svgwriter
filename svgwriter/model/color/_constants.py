@@ -66,6 +66,7 @@ __all__ = [
     "COLOR_SPACE_NAMES",
     "BUILTIN_PROFILES",
     "CSS_FALLBACK_SPACE",
+    "PROFILE_SPACE_INTENT",
     "REC2020_ALPHA",
     "REC2020_BETA",
     "REC2020_GAMMA",
@@ -287,6 +288,8 @@ COLOR_SPACE_NAMES: Final = {"srgb": "srgb", "srgb-linear": "srgb-linear", "displ
 """Each CSS ``color-mix()`` space name and the colour space it means."""
 CSS_FALLBACK_SPACE: Final = "oklch"
 """Where ``to_css()`` writes a colour of a registered space CSS cannot name: it has no gamut, so nothing is lost."""
+PROFILE_SPACE_INTENT: Final = "relative"
+"""The LittleCMS intent of a colour space made from an ICC profile: colorimetric, so values round-trip."""
 BUILTIN_PROFILES: Final = {"srgb": "sRGB", "display-p3": "Display P3"}
 """The built-in ICC profiles named after a LittleCMS built-in (``"coated-cmyk"`` is built separately)."""
 POLAR_SPACES: Final = frozenset({"lch", "oklch"})

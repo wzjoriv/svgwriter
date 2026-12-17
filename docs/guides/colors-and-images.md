@@ -285,6 +285,16 @@ print(skin.hex, skin.to_css())                     # to_css() writes oklch(...):
 softer = skin.mix("white", 0.3, space="ycc")
 ```
 
+A space can also come from a 3-channel ICC profile (RGB, Lab, ...): `profile=` takes a path, the bytes,
+an `lcms2.Profile` or a registered profile name, and LittleCMS converts it, with the channel names and
+ranges the profile gives. Ink profiles such as CMYK are not spaces; register those with
+`svg.registry.profile`.
+
+```python
+svg.registry.color_space("camera", profile="camera-rgb.icc")
+raw = svg.Color([0.8, 0.4, 0.2], space="camera")
+```
+
 `hue=` names a channel in degrees, which mixing takes round the wheel, and `css=` the CSS space
 `to_css()` writes such a colour in (OKLCH unless you choose another). Built-in spaces cannot be
 replaced; the `svg.colors.spaces` catalogue browses them: `list()` shows them all and `get(name)` gives any space as an
