@@ -27,7 +27,7 @@ model
     ``svg.batch.circles``).
 library
     Ready-made content: ``paths``, ``charts``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
-    ``markers``, ``colors``, ``effects``, ``interactions``, ``registry`` and ``fonts``
+    ``markers``, ``colors``, ``math``, ``effects``, ``interactions``, ``registry`` and ``fonts``
     (``fill=svg.patterns.stripes()``, ``svg.colors.tomato``, ``svg.FontBuilder``).
 formats
     Files: ``export`` (format registry by name or extension), ``io``
@@ -83,6 +83,7 @@ from .library import (
 )
 from .library import geo as geo
 from .library import graphs as graphs
+from .library import math as math
 from .library import paths as paths
 from .library.components import component
 from .library.fonts import FontBuilder
@@ -144,10 +145,10 @@ from .tools.show import show
 from .tools.widgets import control, controls, explore, sweep
 
 if TYPE_CHECKING:
-    from ._internal._latex import latex
     from ._internal._platform import capabilities
     from .formats.io import write_async
     from .formats.io.parser import Strictness, parse, parse_file
+    from .library.math import latex
     from .model.elements.structure import Pixels
 
 __version__ = "2.33.0"
@@ -155,7 +156,7 @@ __author__ = "Josue N Rivera"
 
 _LAZY = {
     "capabilities": ("_internal._platform", "capabilities"),
-    "latex": ("_internal._latex", "latex"),
+    "latex": ("library.math", "latex"),
     "parse": ("formats.io.parser", "parse"),
     "parse_file": ("formats.io.parser", "parse_file"),
     "Pixels": ("model.elements.structure", "Pixels"),
@@ -240,6 +241,7 @@ __all__ = [
     "distribute",
     "interpolate",
     "latex",
+    "math",
     "parse",
     "parse_color",
     "parse_file",

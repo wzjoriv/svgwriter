@@ -8,16 +8,17 @@ import re
 from typing import Final
 
 from ...._internal._constants import PT_PER_INCH, PX_PER_INCH, PX_PER_PT
+from ...._internal._math._constants import M_NS
 
 __all__ = [
     "JUSTIFIED",
-    "ACCENT_COMMANDS", "FUNCTION_NAMES", "LATEX_ESCAPES",
+
     "GUIDE_DIGITS", "TEXT_INSETS", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
     "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "TITLE_PLACEHOLDERS", "HEADING_FONT", "BODY_FONT", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
-    "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BAR_CHARS", "BLANK_LAYOUT", "CAPS",
+    "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "GENERIC_FONTS",
-    "GROUP_CHARS", "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "LINE_HEIGHT", "LIST_STYLE", "MARGIN", "MATHML_NS",
-    "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NARY_CHARS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT", "QUOTE_STYLES",
+    "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "LINE_HEIGHT", "LIST_STYLE", "MARGIN",
+    "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT", "QUOTE_STYLES",
     "PPTX_SIZE_SCALE", "REL",
     "MARKER_PROPERTIES", "GUIDE_EMU", "GUIDE_ORIENT", "HEAD_ENDS", "HEAD_OUTLINES", "HEAD_SIZES", "HEAD_TOLERANCE", "LINE_END_TAGS", "P15_NS", "SLIDE_GUIDES_URI", "ROUND_RECT_ADJUST", "SITE_BOTTOM", "SITE_LEFT", "SITE_RIGHT", "SITE_TOP", "SLIDE_MAX_EMU", "SLIDE_MIN_EMU", "TITLE_STYLE", "TWIPS_PER_UNIT", "WP", "WPS", "W_NS"
 ]
@@ -74,18 +75,12 @@ ASCENT: Final = 0.9
 GENERIC_FONTS: Final = {"sans-serif": "Arial", "serif": "Times New Roman", "monospace": "Courier New",
                         "system-ui": "Segoe UI", "cursive": "Comic Sans MS"}
 A_NS: Final = "http://schemas.openxmlformats.org/drawingml/2006/main"
-M_NS: Final = "http://schemas.openxmlformats.org/officeDocument/2006/math"
-MATHML_NS: Final = "http://www.w3.org/1998/Math/MathML"
 A14_NS: Final = "http://schemas.microsoft.com/office/drawing/2010/main"
 MC_NS: Final = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 W_NS: Final = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 MATH_FONT: Final = "Cambria Math"
 HALF_POINTS_PER_UNIT: Final = 1.5
 EQUATION_ID: Final = 1000
-NARY_CHARS: Final = frozenset("∑∏∐∫∬∭∮∯∰⋃⋂⋁⋀"
-                              "⨀⨁⨂⨄⨆")
-BAR_CHARS: Final = frozenset("―¯‾_̲")
-GROUP_CHARS: Final = frozenset("⏞⏟")
 ANGLE_UNIT: Final = 60000
 MITER_SCALE: Final = 100000
 CAPS: Final = {"butt": "flat", "round": "rnd", "square": "sq"}
@@ -165,16 +160,3 @@ TEXT_DIGITS: Final = 4
 ROMAN_NUMERALS: Final = ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"),
                          (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
 """Roman numeral letters by value, largest first, for automatic numbering."""
-ACCENT_COMMANDS: Final = {"^": r"\hat", "\u0302": r"\hat", "\u02c6": r"\hat", "~": r"\tilde", "\u0303": r"\tilde",
-                          "\u02dc": r"\tilde", "\u00af": r"\bar", "\u0304": r"\bar", "\u02d9": r"\dot",
-                          "\u0307": r"\dot", "\u00a8": r"\ddot", "\u0308": r"\ddot", "\u2192": r"\vec",
-                          "\u20d7": r"\vec", "\u02c7": r"\check", "\u030c": r"\check", "\u00b4": r"\acute",
-                          "\u0301": r"\acute", "`": r"\grave", "\u0300": r"\grave", "\u02d8": r"\breve", "\u0306": r"\breve"}
-"""LaTeX accent commands by the accent character of an Office equation."""
-FUNCTION_NAMES: Final = frozenset({"sin", "cos", "tan", "cot", "sec", "csc", "sinh", "cosh", "tanh", "coth", "arcsin",
-                                   "arccos", "arctan", "log", "ln", "lg", "exp", "lim", "max", "min", "sup", "inf",
-                                   "det", "dim", "gcd", "deg", "arg", "ker", "Pr", "hom"})
-"""Function names LaTeX writes upright with a command of their own."""
-LATEX_ESCAPES: Final = {"{": r"\{", "}": r"\}", "%": r"\%", "#": r"\#", "&": r"\&", "$": r"\$", "_": r"\_",
-                        "\\": r"\backslash "}
-"""Characters of equation text that LaTeX reads as markup, written as themselves."""

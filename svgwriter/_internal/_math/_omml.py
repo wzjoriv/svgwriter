@@ -8,10 +8,11 @@ import xml.etree.ElementTree as ElementTree
 from typing import Any
 from xml.sax.saxutils import escape, quoteattr
 
-from . import require
+from .._errors import OfficeExtraError
+from .._platform import missing
 from ._constants import BAR_CHARS, GROUP_CHARS, M_NS, MATHML_NS, NARY_CHARS
 
-__all__ = ["latex_to_omml"]
+__all__ = ["latex_to_mathml", "latex_to_omml", "mathml_to_omml"]
 
 
 def latex_to_omml(source: str, run_properties: str = "") -> str:
@@ -47,23 +48,88 @@ def latex_to_omml(source: str, run_properties: str = "") -> str:
 
     Examples
     --------
-    >>> from svgwriter.formats.export._office._omml import latex_to_omml
+    >>> from svgwriter._internal._math._omml import latex_to_omml
     >>> xml = latex_to_omml(r"\frac{a}{b}")
     >>> "<m:f>" in xml and xml.startswith("<m:oMathPara")
     True
     """
-    converter = require("latex2mathml.converter")
+    return mathml_to_omml(latex_to_mathml(source), run_properties)
+
+
+def latex_to_mathml(source: str) -> str:
+    r"""The MathML ``<math>`` element (as XML text) for the LaTeX math *source*, through ``latex2mathml``.
+
+    Parameters
+    ----------
+    source : str
+        Math without delimiters, or wrapped in ``$...$``.
+
+    Returns
+    -------
+    str
+        The ``<math>`` element.
+
+    Raises
+    ------
+    ValueError
+        If the source cannot be parsed.
+    OfficeExtraError
+        If ``latex2mathml`` is not installed.
+
+    Examples
+    --------
+    >>> "<mfrac>" in latex_to_mathml(r"\frac{a}{b}")
+    True
+    """
+    try:
+        from latex2mathml import converter
+    except ImportError as error:
+        raise missing("office", "latex2mathml for LaTeX equations", OfficeExtraError) from error
     text = source.strip()
     if len(text) > 1 and text.startswith("$") and text.endswith("$"):
         text = text.strip("$")
     try:
-        mathml = converter.convert(text)
+        return str(converter.convert(text))
     except Exception as error:
         raise ValueError(f"cannot read {source!r} as LaTeX math: {error}") from error
+
+
+def mathml_to_omml(mathml: str, run_properties: str = "") -> str:
+    """A ``<m:oMathPara>`` element (as XML text) for a MathML ``<math>`` element.
+
+    Parameters
+    ----------
+    mathml : str
+        A ``<math>`` element, with or without the MathML namespace.
+    run_properties : str, optional
+        XML inserted in every run after ``<m:rPr>``, as in :func:`latex_to_omml`.
+        Defaults to "".
+
+    Returns
+    -------
+    str
+        The equation, with the ``m`` namespace declared on the root.
+
+    Raises
+    ------
+    ValueError
+        If *mathml* is not well-formed, incomplete, or uses MathML this converter does not map.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._math._omml import mathml_to_omml
+    >>> xml = mathml_to_omml("<math><msup><mi>x</mi><mn>2</mn></msup></math>")
+    >>> "<m:sSup>" in xml
+    True
+    """
     try:
-        body = _Writer(run_properties).row(list(ElementTree.fromstring(mathml)))
+        root = ElementTree.fromstring(mathml.strip())
+    except ElementTree.ParseError as error:
+        raise ValueError(f"cannot read MathML: {error}") from error
+    try:
+        body = _Writer(run_properties).row(list(root))
     except IndexError as error:
-        raise ValueError(f"incomplete LaTeX math in {source!r}") from error
+        raise ValueError(f"incomplete math in {mathml!r}") from error
     return f'<m:oMathPara xmlns:m="{M_NS}"><m:oMath>{body}</m:oMath></m:oMathPara>'
 
 

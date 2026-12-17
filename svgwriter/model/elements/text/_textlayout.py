@@ -230,6 +230,16 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
     >>> len(layout(svg.text("abc", x=0, y=20)))
     3
     """
+    from ...._internal._typography._embedded import DOCUMENT_FACES, document_fonts
+
+    if DOCUMENT_FACES.get() is None:
+        with document_fonts(text.root):
+            return _layout(text, rules)
+    return _layout(text, rules)
+
+
+def _layout(text: Element, rules: list[Rule] | None) -> list[GlyphBox]:
+    """:func:`layout` with the document's own fonts resolvable."""
     from ...._internal._constants import ANCHOR_SHIFT, RTL_ANCHORS
     from ....ops.text import GlyphBox, glyph_shape
     from ._textfit import fit_lengths

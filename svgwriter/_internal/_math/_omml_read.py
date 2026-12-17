@@ -35,7 +35,7 @@ def omml_to_latex(element: Any) -> str:
     Examples
     --------
     >>> from lxml import etree
-    >>> from svgwriter.formats.export._office._omml_read import omml_to_latex
+    >>> from svgwriter._internal._math._omml_read import omml_to_latex
     >>> xml = ('<m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:f><m:num>'
     ...        '<m:r><m:t>a</m:t></m:r></m:num><m:den><m:r><m:t>b</m:t></m:r></m:den></m:f></m:oMath>')
     >>> omml_to_latex(etree.fromstring(xml))

@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._constants import LATEX_SIZE, LATEX_SOURCE
+from ...._internal._constants import ASCIIMATH_SOURCE, LATEX_SOURCE, MATH_SIZE, MATHML_SOURCE
 from ...._internal._tree import ancestors
 from ._constants import LINE_HEIGHT
 
@@ -24,22 +24,28 @@ BOLD_WEIGHT = 600
 
 @dataclass(frozen=True)
 class Equation:
-    """A LaTeX group to write as an Office equation, placed on the page.
+    """An equation group to write as an Office equation, placed on the page.
 
     Attributes
     ----------
     source : str
-        The LaTeX math, known to convert to Office math.
+        The LaTeX or MathML math, known to convert to Office math.
     x, y, width, height : float
         The group's box on the page, in user units.
     size : float
         Font size on the page, in user units.
+    mathml : bool
+        Whether *source* is MathML rather than LaTeX. Defaults to False.
+    label : str
+        The alternative text (the group's ``aria-label``); defaults to *source*.
 
     Examples
     --------
     >>> from svgwriter.formats.export._office._layout import Equation
     >>> Equation("x", 0, 0, 10, 10, 12).size
     12
+    >>> "<m:r>" in Equation("<math><mi>x</mi></math>", 0, 0, 1, 1, 12, mathml=True).omml()
+    True
     """
 
     source: str
@@ -48,12 +54,25 @@ class Equation:
     width: float
     height: float
     size: float
+    mathml: bool = False
+    label: str = ""
+
+    @property
+    def alt_text(self) -> str:
+        """The text read out for the equation: :attr:`label`, else :attr:`source`."""
+        return self.label or self.source
+
+    def omml(self, run_properties: str = "") -> str:
+        """The ``<m:oMathPara>`` of the equation; see :func:`~svgwriter._internal._math._omml.latex_to_omml`."""
+        from ...._internal._math._omml import latex_to_omml, mathml_to_omml
+
+        return (mathml_to_omml if self.mathml else latex_to_omml)(self.source, run_properties)
 
 
 def split_equations(document: Document) -> tuple[Document, list[Equation]]:
     """A copy of *document* without the LaTeX groups that convert to Office math, and those equations.
 
-    Groups made by :func:`svgwriter.latex` carry their source; each one whose
+    Groups made by :mod:`svgwriter.math` carry their source; each one whose
     source converts is taken out of the copy and returned as an
     :class:`Equation`. Groups that do not convert stay in the copy as outlines.
 
@@ -79,23 +98,26 @@ def split_equations(document: Document) -> tuple[Document, list[Equation]]:
     """
     from ...._internal._render._rendering import page_box
     from ....document import Document
-    from ._omml import latex_to_omml
-
     copy = Document(root=document.root.clone(), theme=document.theme)
     equations: list[Equation] = []
-    for group in [element for element in copy.root.iter() if element.get(LATEX_SOURCE) is not None]:
-        if any(ancestor.get(LATEX_SOURCE) is not None for ancestor in ancestors(group)):
+    for group in [element for element in copy.root.iter() if _source(element) is not None]:
+        if any(_source(ancestor) is not None for ancestor in ancestors(group)):
             continue
-        source = str(group.get(LATEX_SOURCE))
+        source = str(_source(group))
         box, scale = page_box(copy, group)
-        try:
-            latex_to_omml(source)
-        except (ValueError, ImportError):
-            continue
         if box is None or group.parent is None:
             continue
-        equations.append(Equation(source, box.x, box.y, box.width, box.height,
-                                  float(group.get(LATEX_SIZE) or 0) * scale))
+        if group.get(ASCIIMATH_SOURCE) is not None:
+            from ...._internal._math._asciimath import asciimath_to_mathml
+
+            source = asciimath_to_mathml(source)
+        equation = Equation(source, box.x, box.y, box.width, box.height, float(group.get(MATH_SIZE) or 0) * scale,
+                            mathml=group.get(LATEX_SOURCE) is None, label=str(group.get("aria-label") or ""))
+        try:
+            equation.omml()
+        except (ValueError, ImportError):
+            continue
+        equations.append(equation)
         group.parent.remove(group)
     return copy, equations
 
@@ -235,3 +257,9 @@ def _plain_block(block: Any) -> tuple[tuple[Any, ...], Any]:
     if spacing != 1.0:
         paragraphs = tuple(replace(paragraph, line_spacing=spacing) for paragraph in paragraphs)
     return paragraphs, BoxSettings((pad.left, pad.top, pad.right, pad.bottom))
+
+
+def _source(element: Element) -> object:
+    """The LaTeX, MathML or AsciiMath source an equation group keeps, or None."""
+    return next((found for key in (LATEX_SOURCE, MATHML_SOURCE, ASCIIMATH_SOURCE)
+                 if (found := element.get(key)) is not None), None)

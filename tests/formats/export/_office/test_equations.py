@@ -7,7 +7,7 @@ from lxml import etree
 import svgwriter as svg
 
 pytest.importorskip("latex2mathml")
-from svgwriter.formats.export._office._omml import latex_to_omml  # noqa: E402
+from svgwriter._internal._math._omml import latex_to_omml  # noqa: E402
 
 M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 ORDER = {
@@ -107,7 +107,7 @@ def _formula_doc():
 
 def test_latex_remembers_its_source():
     group = svg.latex("x^2", engine="mathtext", display=True)
-    assert group.get("data-latex") == "x^2" and float(group.get("data-latex-size")) == pytest.approx(12)
+    assert group.get("data-latex") == "x^2" and float(group.get("data-math-size")) == pytest.approx(12)
     doc = svg.Document(10, 10)
     doc.add(group)
     again = svg.Document.from_string(doc.to_string())
@@ -141,7 +141,7 @@ def test_pptx_equations_fall_back_to_their_characters(monkeypatch):
     def fail(*args, **kwargs):
         raise svg.errors.DiagramToolError("no engine")
 
-    monkeypatch.setattr("svgwriter._internal._latex.latex", fail)
+    monkeypatch.setattr("svgwriter.library.math.latex", fail)
     back = svg.formats.reader("pptx").read(data)
     assert back[1][0].tag == "text" and back[1][0].text_content == "ab+x2"
 

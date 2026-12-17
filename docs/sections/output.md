@@ -10,6 +10,7 @@ Documents, themes, and getting drawings out as files.
 - {doc}`/guides/batches`: thousands of elements, fast
 - {doc}`/guides/print-and-colour`: real sizes on paper and colour for print
 - {doc}`/guides/diagrams-and-office`: diagrams, PowerPoint and Word
+- {doc}`/guides/equations`: LaTeX, MathML and AsciiMath equations
 - {doc}`/guides/inkscape`: open and save Inkscape files
 - {doc}`/guides/logos`: a logo as code, every asset generated
 
@@ -25,6 +26,7 @@ Documents, themes, and getting drawings out as files.
 /guides/batches
 /guides/print-and-colour
 /guides/diagrams-and-office
+/guides/equations
 /guides/inkscape
 /guides/logos
 ```

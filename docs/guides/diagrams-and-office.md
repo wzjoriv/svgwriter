@@ -18,7 +18,8 @@ groups, subgraphs) are parsed and laid out by svgwriter itself, so they need no 
 PlantUML (`.puml`) and D2 (`.d2`) load the same way through `plantuml` and `d2`. Math comes from LaTeX
 itself: `svg.latex(r"\int_0^1 x^2\,dx = \frac{1}{3}", display=True)` returns the typeset formula as
 outlines. Without TeX it falls back to Ziamath (pure Python, `pysvgwriter[math]`) and then to matplotlib's
-mathtext; `engine="tex"`, `"ziamath"` or `"mathtext"` picks one.
+mathtext; `engine="tex"`, `"ziamath"` or `"mathtext"` picks one. MathML, AsciiMath, text equations and
+conversions are in [Equations](equations.md).
 
 ## Graphs
 
@@ -102,7 +103,7 @@ doc.add(svg.TextBlock("Reef fish gather where the current brings plankton past t
 svg.export.export(doc, "pptx")   # one wrapping text box, 8 px insets
 ```
 
-Formulas made with `svg.latex` remember their source (the group's `data-latex` attribute), so the
+Formulas made with `svg.math` (LaTeX, MathML or AsciiMath) remember their source, so the
 PowerPoint and Word exports write them as native, editable Office equations instead of outlines.
 The LaTeX goes through MathML (`latex2mathml`) to Office Math: fractions, scripts, roots, sums and
 integrals, accents, bars, limits, `\left`/`\right` delimiters, matrices, text and Greek letters.

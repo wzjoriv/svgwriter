@@ -178,15 +178,14 @@ def text_box(run: Any) -> tuple[float, float, float, float, float, float]:
 
 
 def equation_box(slide: Any, equation: Equation, place: Place) -> None:
-    """An editable PowerPoint equation centred in the box of the LaTeX group it replaces."""
+    """An editable PowerPoint equation centred in the box of the equation group it replaces, its source as alt text."""
     from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
     from pptx.oxml import parse_xml
-
-    from ._omml import latex_to_omml
 
     size = round(equation.size * place.scale / EMU_PER_POINT * 100)
     box = slide.shapes.add_textbox(*place.emu(equation.x, equation.y, equation.width, equation.height))
     box.name = "Equation"
+    box._element.nvSpPr.cNvPr.set("descr", equation.alt_text)  # noqa: SLF001 - alt text is not exposed by python-pptx
     frame = box.text_frame
     frame.margin_left = frame.margin_right = frame.margin_top = frame.margin_bottom = 0
     frame.word_wrap = False
@@ -195,11 +194,11 @@ def equation_box(slide: Any, equation: Equation, place: Place) -> None:
     paragraph = frame.paragraphs[0]
     paragraph.alignment = PP_ALIGN.CENTER
     properties = f'<a:rPr xmlns:a="{A_NS}" lang="en-US" sz="{size}"><a:latin typeface="{MATH_FONT}"/></a:rPr>'
-    math = latex_to_omml(equation.source, properties)
+    math = equation.omml(properties)
     paragraph._p.append(parse_xml(
         f'<mc:AlternateContent xmlns:mc="{MC_NS}" xmlns:a14="{A14_NS}"><mc:Choice Requires="a14"><a14:m>{math}'
         f'</a14:m></mc:Choice><mc:Fallback><a:r xmlns:a="{A_NS}"><a:rPr lang="en-US" sz="{size}"/>'
-        f"<a:t>{escape(equation.source)}</a:t></a:r></mc:Fallback></mc:AlternateContent>"))
+        f"<a:t>{escape(equation.alt_text)}</a:t></a:r></mc:Fallback></mc:AlternateContent>"))
 
 
 def office_family(family: str) -> str:
