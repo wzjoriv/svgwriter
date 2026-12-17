@@ -44,8 +44,7 @@ trail
 path.marker_end = "arrow"
 trail.circle(30, 200, 7, fill="#b45309")
 summit = trail.add(svg.paths.star(306, 124, 12, points=5, fill="#dc2626"))
-label = trail.text("Summit", font_size=13, font_family=FONT, fill="#7f1d1d")
-label.bottom_center = summit.top_center - (0, 4)
+trail.text("Summit", font_size=13, font_family=FONT, fill="#7f1d1d").above(summit, gap=4)
 trail
 
 # %% [markdown]
@@ -69,22 +68,28 @@ def rim(fraction: float) -> tuple[float, float]:
 
 pie = svg.Document(360, 240)
 pie.rect(0, 0, 360, 240, rx=16, fill="white")
+slices = pie.group()
 start = 0.0
 for share, color in SHARES.values():
-    slice_ = pie.path(fill=color, stroke="white", stroke_width=3).move_to((CX, CY)).line_to(rim(start))
+    slice_ = slices.path(fill=color, stroke="white", stroke_width=3).move_to((CX, CY)).line_to(rim(start))
     slice_.arc_to(R, R, rim(start + share), large=share > 0.5).close()
     start += share
 pie
 
 # %% [markdown]
-# A legend finishes the chart: a swatch per slice, 34 units apart, with its name lined up beside it (lesson
-# 1.3).
+# A legend finishes the chart, placed as you would describe it (lesson 1.3): a column of swatches 30 units right
+# of the pie, each 18 units under the one before, with its name 8 units to its right.
 
 # %%
-for row, (name, (share, color)) in enumerate(SHARES.items()):
-    swatch = pie.rect(240, 48 + row * 34, 16, 16, rx=4, fill=color)
-    label = pie.text(f"{name}  {share:.0%}", font_size=15, font_family=FONT, fill="#334155")
-    label.center_left = swatch.center_right + (8, 0)
+previous = None
+for name, (share, color) in SHARES.items():
+    swatch = pie.rect(width=16, height=16, rx=4, fill=color)
+    if previous is None:
+        swatch.align(slices, "top_left", to="top_right", offset=(30, 24))
+    else:
+        swatch.below(previous, gap=18, align="left")
+    pie.text(f"{name}  {share:.0%}", font_size=15, font_family=FONT, fill="#334155").right_of(swatch, gap=8)
+    previous = swatch
 pie
 
 # %% [markdown]

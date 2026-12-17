@@ -251,7 +251,8 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
     _report_group_opacity(scene.items)
     lost("gradient reduced to a TikZ shading (two or three evenly spaced colours)",
          "gradients reduced to TikZ shadings (two or three evenly spaced colours)", simplified)
-    definitions = [f"\\definecolor{{{name}}}{{{model}}}{{{','.join(map(str, values))}}}"
+    # each line ends in % so \input-ing the picture adds no stray spaces before it
+    definitions = [f"\\definecolor{{{name}}}{{{model}}}{{{','.join(map(str, values))}}}%"
                    for (model, values), name in colors.items()]
     picture = "\n".join([
         *definitions,

@@ -63,7 +63,7 @@ them: the lamp hangs off its shade. The stem's `top_center` goes on the shade's 
 base's `top_center` on the stem's `bottom_center`.
 
 ```python
-photo = doc.rect(width=144, height=110, rx=8, fill="#fef3c7").align(card, "top_center", offset=(0, 8))
+photo = doc.rect(width=144, height=110, rx=8, fill="#e0f2fe").align(card, "top_center", offset=(0, 8))
 shade = doc.polygon([(0, 30), (52, 30), (38, 0), (14, 0)], fill=BLUE)
 shade.center = photo.center + (0, -22)
 stem = doc.rect(width=5, height=40, fill="#334155")
@@ -126,8 +126,4 @@ name badge.
 ```python
 doc.save("03_alignment.svg")
 shelf.save("03_shelf.svg")
-```
-
-```text
-WindowsPath('03_shelf.svg')
 ```

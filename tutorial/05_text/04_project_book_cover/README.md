@@ -117,7 +117,3 @@ Save the cover. Next: [6.1 Layout](../../06_layout/01_layout/) builds designs th
 cover.save("04_book_cover.svg")
 cover.save("04_book_cover.png", scale=2)
 ```
-
-```text
-WindowsPath('04_book_cover.png')
-```

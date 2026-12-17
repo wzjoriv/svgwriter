@@ -106,6 +106,30 @@ def test_documents_embed_as_a_placeable_nested_svg_copy():
     assert outer.rasterize()[50, 100].round(2).tolist() == [1, 0, 0, 1]
 
 
+def test_nested_documents_keep_their_own_theme():
+    import svgwriter as svg
+
+    def card(theme: str) -> svg.Document:
+        doc = svg.Document(20, 10, theme=theme)
+        doc.rect(0, 0, 20, 10).as_role("background")
+        return doc
+
+    sheet = svg.Document(theme="light")
+    sheet += svg.HStack(card("dark"), card("light"))
+    pixels = sheet.rasterize()
+    assert pixels[5, 5, :3].sum() < 0.5 and pixels[5, 25, :3].sum() > 2.9
+    assert "role-" not in sheet.to_string().split("</style>")[-1]
+
+
+def test_nested_document_role_keeps_its_own_overrides():
+    import svgwriter as svg
+
+    inner = svg.Document(20, 10, theme="dark")
+    inner.text("hi", x=0, y=8).as_role("title").update(fill="red")
+    copy = svg.Document().add(inner).find(svg.Text)
+    assert copy.style["fill"] == "red" and copy.style["font-weight"] == "700"
+
+
 def test_id_lookup_stays_correct_after_edits():
     import svgwriter as svg
 

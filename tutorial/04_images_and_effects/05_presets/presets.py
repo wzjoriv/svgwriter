@@ -9,31 +9,29 @@ import svgwriter as svg
 
 # %% [markdown]
 # `svg.patterns`, `svg.gradients`, `svg.filters` and `svg.markers` hold ready-made looks; `list()` gives the
-# names in each. `sheet` lays out one labelled cell per name. Patterns are fills, such as
-# `fill=svg.patterns.stripes(angle=45, gap=6)`; without a `color=` they follow the theme.
+# names in each. `sheet` lays out one sample per name in a `Grid` (module 6), each with its name under it.
+# `measure="geometry"` sizes the cells by the shapes alone, so a shadow or glow spills over its cell instead of
+# pushing the others aside.
+# Patterns are fills, such as `fill=svg.patterns.stripes(angle=45, gap=6)`; without a `color=` they follow the
+# theme.
 
 # %%
-CELL, GAP, LABEL = 96, 16, 16
+CELL, GAP = 96, 16
 
 
-def sheet(names: list[str], columns: int, background: str = "white") -> tuple[svg.Document, list[tuple[float, float]]]:
-    """A document with a labelled cell per name, and the top-left corner of each cell."""
-    rows = -(-len(names) // columns)
-    width, height = columns * (CELL + GAP) + GAP, rows * (CELL + GAP + LABEL) + GAP
-    doc = svg.Document(width, height)
-    doc.rect(0, 0, width, height, fill=background)
-    corners = []
-    for index, name in enumerate(names):
-        x = GAP + index % columns * (CELL + GAP)
-        y = GAP + index // columns * (CELL + GAP + LABEL)
-        doc.text(name, x=x + CELL / 2, y=y + CELL + LABEL - 2, font_size=12, text_anchor="middle", fill="#475569")
-        corners.append((x, y))
-    return doc, corners
+def sheet(samples: dict[str, svg.Element], columns: int, background: str = "white") -> svg.Document:
+    """A document with each sample above its name, in a grid of *columns*."""
+    doc = svg.Document()
+    doc += svg.Grid(*(svg.VStack(sample, svg.text(name, font_size=12, fill="#475569"), gap=4, align="center",
+                                 measure="geometry")
+                      for name, sample in samples.items()),
+                    columns=columns, gap=GAP, padding=GAP, align="start", justify="center", fill=background,
+                    measure="geometry")
+    return doc
 
 
-patterns, corners = sheet(svg.patterns.list(), 5)
-for name, (x, y) in zip(svg.patterns.list(), corners, strict=True):
-    patterns.rect(x, y, CELL, CELL, rx=10, fill=svg.patterns.get(name)(), stroke="#cbd5e1")
+patterns = sheet({name: svg.rect(width=CELL, height=CELL, rx=10, fill=svg.patterns.get(name)(), stroke="#cbd5e1")
+                  for name in svg.patterns.list()}, 5)
 patterns.save("05_patterns.svg")
 patterns
 
@@ -41,62 +39,59 @@ patterns
 # Gradients blend colours smoothly, so `blend("red", "blue")` stays vivid through the middle.
 
 # %%
-gradients, corners = sheet(svg.gradients.list(), 7)
-for name, (x, y) in zip(svg.gradients.list(), corners, strict=True):
-    gradients.rect(x, y, CELL, CELL, rx=10, fill=svg.gradients.get(name)())
+gradients = sheet({name: svg.rect(width=CELL, height=CELL, rx=10, fill=svg.gradients.get(name)())
+                   for name in svg.gradients.list()}, 7)
 gradients.save("05_gradients.svg")
 gradients
 
 # %% [markdown]
-# Filters go straight onto a shape: `card.filter = svg.filters.long_shadow()`.
+# Filters go straight onto a shape: `card.filter = svg.filters.long_shadow()`. Each sample is a square 18
+# units inside a clear cell, so shadows and glows have room; `goo` gets three blobs, as it melts shapes
+# together.
+
 
 # %%
-filters, corners = sheet(svg.filters.list(), 6, background="#eef2ff")
-for name, (x, y) in zip(svg.filters.list(), corners, strict=True):
+def filtered(name: str) -> svg.Group:
+    """A *CELL*-square sample of the filter *name*."""
+    cell = svg.group(svg.rect(width=CELL, height=CELL, fill="none"))
     if name == "goo":
-        with filters.group() as blobs:
-            for cx in (x + 30, x + 52, x + 70):
-                filters.circle(cx, y + CELL / 2, 15, fill="#0f766e")
+        blobs = cell.add(svg.group(*(svg.circle(cx, CELL / 2, 15, fill="#0f766e") for cx in (30, 52, 70))))
         blobs.filter = svg.filters.goo()
-        continue
-    card = filters.rect(x + 18, y + 18, CELL - 36, CELL - 36, rx=8, fill="#f59e0b", stroke="#78350f")
-    card.filter = svg.filters.get(name)()
+    else:
+        card = cell.add(svg.rect(18, 18, CELL - 36, CELL - 36, rx=8, fill="#6366f1", stroke="#312e81"))
+        card.filter = svg.filters.get(name)()
+    return cell
+
+
+filters = sheet({name: filtered(name) for name in svg.filters.list()}, 6, background="#eef2ff")
 filters.save("05_filters.svg")
 filters
 
 # %% [markdown]
 # The same sample under every filter, to compare looks: a little landscape (a photo stand-in), a shape and text.
+# The sample is drawn once in its own coordinates, from (0, 0) to (`TILE`, `TILE`), and every cell gets a copy.
 
 # %%
-TILE, TILE_GAP = 120, 12
+TILE = 120
 
 
-def sample(doc: svg.Document, x: float, y: float) -> svg.Group:
-    """A sunset landscape with a badge and a word on it, *TILE* units square, at (*x*, *y*)."""
-    with doc.group() as tile:
-        doc.rect(x, y, TILE, TILE, fill=svg.gradients.sunset())
-        doc.circle(x + 84, y + 46, 16, fill="#fde68a")
-        doc.path(f"M{x} {y + 86} Q{x + 30} {y + 60} {x + 60} {y + 82} T{x + TILE} {y + 76} V{y + TILE} H{x} Z",
-                 fill="#166534")
-        doc.rect(x + 12, y + 14, 34, 34, rx=6, fill="#2563eb", stroke="white", stroke_width=2)
-        doc.text("Aa", x=x + 14, y=y + 112, font_size=22, font_weight="bold", fill="white")
-    return tile
+def sample() -> svg.Group:
+    """A sunset landscape with a badge and a word on it, *TILE* units square."""
+    return svg.group(
+        svg.rect(0, 0, TILE, TILE, fill=svg.gradients.sunset()),
+        svg.circle(84, 46, 16, fill="#fde68a"),
+        svg.path(f"M0 86 Q30 60 60 82 T{TILE} 76 V{TILE} H0 Z", fill="#166534"),
+        svg.rect(12, 14, 34, 34, rx=6, fill="#2563eb", stroke="white", stroke_width=2),
+        svg.text("Aa", x=14, y=112, font_size=22, font_weight="bold", fill="white"),
+    )
 
 
-names = ["none", *svg.filters.list()]
 options = {"long_shadow": {"length": 8}}  # a short sweep, so the shadow stays beside its tile
-columns = 10
-width = columns * (TILE + TILE_GAP) + TILE_GAP
-height = -(-len(names) // columns) * (TILE + TILE_GAP + LABEL) + TILE_GAP
-gallery = svg.Document(width, height)
-gallery.rect(0, 0, width, height, fill="white")
-for index, name in enumerate(names):
-    x = TILE_GAP + index % columns * (TILE + TILE_GAP)
-    y = TILE_GAP + index // columns * (TILE + TILE_GAP + LABEL)
-    tile = sample(gallery, x, y)
-    if name != "none":
-        tile.filter = svg.filters.get(name)(**options.get(name, {}))
-    gallery.text(name, x=x + TILE / 2, y=y + TILE + LABEL - 2, font_size=12, text_anchor="middle", fill="#475569")
+looks = {"none": sample()}
+for name in svg.filters.list():
+    looks[name] = sample()
+    looks[name].filter = svg.filters.get(name)(**options.get(name, {}))
+gallery = sheet(looks, 10)
 gallery.save("05_filter_gallery.svg")
 gallery
 

@@ -69,14 +69,15 @@ svg.Document.open(next(path for path in cards if path.name.endswith("link.svg"))
 
 # %% [markdown]
 # Both cards, the wide link preview and the square post, come from one component that lays itself out from
-# the page size. Here they are side by side in an `HStack`, each shown 315 units tall.
+# the page size. Here they are side by side, each scaled to 315 units tall, the square 20 units right of the
+# wide one.
 
 # %%
 wide = svg.Document.open(next(path for path in cards if path.name.endswith("link.svg")))
 square = svg.Document.open(next(path for path in cards if path.name.endswith("square.svg")))
 both = svg.Document()
-both += svg.HStack(svg.Image(wide.rasterize(scale=0.5), width=600, height=315),
-                   svg.Image(square.rasterize(scale=315 / 1080), width=315, height=315), gap=20)
+left = both.add(wide).scale(0.5)
+both.add(square).scale(315 / 1080).right_of(left, gap=20)
 both
 
 # %% [markdown]
