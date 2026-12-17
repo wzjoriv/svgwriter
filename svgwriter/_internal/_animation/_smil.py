@@ -237,7 +237,7 @@ def snapshot(document: Document, time: float) -> Document:
     from ...document import Document
     from ...model.elements.animation import AnimationElement
     from ...model.elements.core import refresh_shared
-    from ...model.layout._pass import settle
+    from ...model.layout import settle
     from .._render._rendering import fixed_layouts
 
     refresh_shared(document.root)
