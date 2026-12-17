@@ -130,3 +130,11 @@ def test_accumulate_sum_builds_on_each_repeat(time, height):
     bar.append(svg.Animate(attribute_name="height", from_=10, to=20, dur=2, repeat_count=2, fill="freeze",
                            accumulate="sum"))
     assert doc.at(time)[0].get("height") == height
+
+
+def test_motion_goes_on_top_of_an_animated_transform():
+    doc = svg.Document(200, 200)
+    box = doc.rect(0, 0, 10, 10)
+    box.append(svg.AnimateMotion(values="0,0;0,100", dur=1, fill="freeze"))
+    box.append(svg.AnimateTransform(attribute_name="transform", type="scale", from_=1, to=2, dur=1, fill="freeze"))
+    assert doc.at(5)[0].matrix.map(10, 10) == pytest.approx((20, 120))

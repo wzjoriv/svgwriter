@@ -28,6 +28,7 @@ SVG_FONT_RE = re.compile(rb"<font-face-uri[^>]*href=\"(?![^\"]*Free(?:Sans|Serif
 """An external SVG font other than the suite's copies of the GNU FreeFont faces, which svgwriter draws with the
 nearest installed face."""
 WRONG_REFERENCES = {
+    "animate-elem-53-t": "the reference is of an older revision whose red squares do not match, as its criteria ask",
     "animate-elem-85-t": "the reference is of revision 1.3, with yellow and red where the file now animates to cyan",
     "struct-use-09-b": "the reference shows thin red squares; the pass criteria ask for five coloured ones",
     "types-basic-02-f": "the reference shows red rings the pass criteria forbid",

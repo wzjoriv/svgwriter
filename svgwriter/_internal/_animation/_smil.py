@@ -160,12 +160,13 @@ def _accumulated(animation: Element, value: str, values: list[str], repeats: int
     return add_values(value, " ".join(f"{repeats * number:g}" for number in last))
 
 
-def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matrix], repeats: int = 0) -> None:
+def _apply(animation: Element, target: Element, p: float, motions: dict[int, tuple[Element, Matrix]],
+           repeats: int = 0) -> None:
     from ...model.attributes.names import svg_name
 
     tag = animation.tag
     if tag == "animateMotion":
-        _motion(animation, target, p, base_t)
+        _motion(animation, target, p, motions)
         return
     name = svg_name(str(animation.get("attributeName", "")))
     if tag == "animateTransform":
@@ -195,8 +196,9 @@ def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matr
     target.set(name, value)
 
 
-def _motion(animation: Element, target: Element, p: float, base_t: dict[int, Matrix]) -> None:
-    from ...model.transform.matrix import IDENTITY, Matrix
+def _motion(animation: Element, target: Element, p: float, motions: dict[int, tuple[Element, Matrix]]) -> None:
+    """Record *animation*'s supplemental motion for *target*; it goes on top of every other transform."""
+    from ...model.transform.matrix import Matrix
     from ...ops.measure import at_length, length, tangent_at_length
 
     data = _motion_path(animation)
@@ -215,8 +217,7 @@ def _motion(animation: Element, target: Element, p: float, base_t: dict[int, Mat
         angle = math.degrees(math.atan2(tangent.y, tangent.x)) + (180.0 if rotate == "auto-reverse" else 0.0)
     elif _numbers(rotate):
         angle = _numbers(rotate)[0]
-    start = base_t.setdefault(id(target), getattr(target, "matrix", IDENTITY))
-    target.matrix = Matrix.translate(point.x, point.y) @ Matrix.rotate(angle) @ start  # type: ignore[attr-defined]
+    motions[id(target)] = (target, Matrix.translate(point.x, point.y) @ Matrix.rotate(angle))
 
 
 def _motion_path(animation: Element) -> Any:
@@ -329,13 +330,15 @@ def snapshot(document: Document, time: float,
     copy = Document(root=root, theme=document.theme)
     fired = _fired(events, document.root, root)
     animations = list(root.find_all(AnimationElement))
-    base_t: dict[int, Matrix] = {}
+    motions: dict[int, tuple[Element, Matrix]] = {}
     for animation in animations:
         target = _target(animation, root)
         interval = timing(animation, time, events=fired)
         progress = interval.progress(time)
         if target is not None and progress is not None:
-            _apply(animation, target, progress, base_t, iteration(interval, time))
+            _apply(animation, target, progress, motions, iteration(interval, time))
+    for target, motion in motions.values():
+        target.matrix = motion @ target.matrix  # type: ignore[attr-defined]
     if fired:
         _hover(root, fired, time)
     for animation in animations:
