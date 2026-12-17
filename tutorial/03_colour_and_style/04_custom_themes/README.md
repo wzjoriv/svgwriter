@@ -44,7 +44,8 @@ card("dark")
 `replace` makes a new theme from an existing one: here the dark theme with a pink main colour and a serif font.
 A value starting with `=` works like a spreadsheet formula, so `"=readable({palette.primary})"` picks a text
 colour that stays readable on the pink. A role can carry an `effect` too: the title gets a short long shadow
-and the cards float higher, with a pink edge.
+and the cards float higher, with a pink edge. Roles nest: inside `"arrow"`, the mappings `"line"` and `"head"` are
+the roles `arrow.line` and `arrow.head`, and both inherit the `opacity` set on `arrow` itself.
 
 ```python
 brand = svg.themes.get("dark").replace(
@@ -59,6 +60,7 @@ brand = svg.themes.get("dark").replace(
     roles={
         "card": {"stroke": "{palette.primary}", "effect": {"name": "elevation", "level": 2}},
         "title": {"effect": {"name": "long_shadow", "length": 3, "color": "{palette.accent}"}},
+        "arrow": {"opacity": 0.8, "line": {"stroke": "{palette.accent}"}, "head": {"fill": "{palette.accent}"}},
     },
 )
 card(brand)
@@ -133,4 +135,8 @@ card](../05_project_themed_card/) puts this module together in a themed card.
 brand.save("04_brand.toml")
 card(brand).save("04_brand.svg")
 card(dusk).save("04_dusk.svg")
+```
+
+```text
+WindowsPath('04_dusk.svg')
 ```

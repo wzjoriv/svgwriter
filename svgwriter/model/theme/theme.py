@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping
 from contextvars import ContextVar, Token
+from dataclasses import dataclass
 from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Any, Final
 
@@ -28,7 +29,7 @@ from ._constants import (
 from ._files import ThemeFiles
 from ._motion import check_motion, motion_defaults, motion_of
 from ._recipes import note_theme_read, remember_definition, remember_effect, theme_probe
-from ._resolve import PAINTS, check_role_name, resolve_role
+from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._roles import DERIVED_PALETTE, STANDARD_ROLES
 from ._validate import suggest
 from .fonts import Fonts
@@ -39,7 +40,7 @@ if TYPE_CHECKING:
     from ..elements.core import Element
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
-__all__ = ["THEMES", "themes", "Theme", "active_theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
+__all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "check_roles", "motion_defaults", "motion_of", "remember_definition",
            "remember_effect", "role_state", "set_document_theme", "theme_probe"]
 
 
@@ -96,6 +97,54 @@ def _check_state(name: str, roles: Mapping[str, object], specials: dict[str, Any
             raise ThemeError(f"roles.{name}.{key}: a {kind} state cannot add an effect; set it on {parent!r}")
 
 
+def role_chain(role: str, roles: Mapping[str, object]) -> tuple[str, ...]:
+    """The roles *role* inherits from, outermost first and *role* last: each dotted prefix the theme has.
+
+    A state role (``button.hover``) is its own chain: CSS applies it over its parent's rule.
+    """
+    if role_state(role) is not None:
+        return (role,)
+    parts = role.split(".")
+    found = (".".join(parts[:end]) for end in range(1, len(parts)))
+    return (*(name for name in found if name in roles and role_state(name) is None), role)
+
+
+@dataclass(frozen=True)
+class ResolvedRole(Drawable):
+    """A role's style after inheritance, with the role each value came from (:meth:`Theme.resolve`).
+
+    Attributes
+    ----------
+    role : str
+        The role name.
+    style : Style
+        The resolved style, as :meth:`Theme.style` gives it.
+    origins : mapping of str to str
+        Each property (``effect`` and ``path-effect`` included) to the role that set it.
+    chain : tuple of str
+        The roles merged, outermost first and *role* last.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> theme = svg.themes.get("light").replace(roles={"badge": {"stroke": "red", "icon": {"fill": "blue"}}})
+    >>> found = theme.resolve("badge.icon")
+    >>> found.chain, dict(found.origins)
+    (('badge', 'badge.icon'), {'stroke': 'badge', 'fill': 'badge.icon'})
+    """
+
+    role: str
+    style: Style
+    origins: Mapping[str, str]
+    chain: tuple[str, ...]
+
+    def __svgwriter__(self) -> Any:
+        """A sample in the merged style, the chain and a table of each property, its value and its role (notebook display)."""
+        from ..._internal._previews import resolved_role_picture
+
+        return resolved_role_picture(self)
+
+
 def _merged_role(base: Callable[[Theme], StyleLike], properties: Mapping[str, Any]) -> Callable[[Theme], Style]:
     """A function role: what *base* returns for the theme, with *properties* merged over it."""
     extra = Style(properties)
@@ -127,7 +176,10 @@ class Theme(ThemeFiles, Drawable):
         ``path_effect`` (``"roughen"`` or ``{"name": "roughen", "deviation": 2}``) that redraws its shapes, and
         paint ``fill`` or ``stroke`` with a gradient or pattern (``{"gradient": "theme", "angle": 90}`` or a
         paint element). A role named ``<role>.hover``, ``.active`` or ``.focus`` styles ``<role>`` in that
-        state. Defaults to None.
+        state. Roles may nest: in ``{"arrow": {"stroke": "red", "head": {"fill": "red"}}}`` a key whose
+        value is a mapping is a child role (``arrow.head``), other keys are style. A dotted role inherits
+        the style of each parent the theme has, nearest last (``arrow.head`` gets ``arrow``'s style, then
+        its own). Defaults to None.
     motion : mapping, optional
         Animation defaults: ``duration`` and ``stagger`` in seconds and an ``easing`` name, used by
         ``element.animate`` presets when the caller gives none. Defaults to None (1 s, linear, 0.2 s).
@@ -165,7 +217,7 @@ class Theme(ThemeFiles, Drawable):
     'brand'
     """
 
-    __slots__ = ("_class_rules", "_dark", "_dark_source", "_document", "_effects", "_extends", "_extends_theme", "_fonts", "_motion", "_name", "_paints",
+    __slots__ = ("_class_rules", "_dark", "_dark_source", "_document", "_effects", "_extends", "_extends_theme", "_fonts", "_motion", "_name", "_origins", "_paints",
                  "_palette", "_path_effects", "_roles", "_styles")
 
     def __svgwriter__(self) -> Any:
@@ -182,14 +234,26 @@ class Theme(ThemeFiles, Drawable):
         object.__setattr__(self, "_palette", Palette({**DERIVED_PALETTE, **sources}))
         object.__setattr__(self, "_fonts", fonts if fonts is not None else Fonts())
         object.__setattr__(self, "_motion", MappingProxyType({**MOTION_DEFAULTS, **check_motion(motion or {})}))
-        merged = {check_role_name(k): v for k, v in {**STANDARD_ROLES, **(roles or {})}.items()}
+        # Roles resolve once here, inheritance included; a theme never changes, so lookups need no invalidation.
+        merged = {check_role_name(k): v for k, v in {**STANDARD_ROLES, **flatten_roles(roles or {})}.items()}
         object.__setattr__(self, "_roles", MappingProxyType(merged))
         styles: dict[str, Style] = {}
         effects: dict[str, RoleEffect] = {}
         path_effects: dict[str, RolePathEffect] = {}
         paints: dict[str, dict[str, RolePaint]] = {}
+        origins: dict[str, dict[str, str]] = {}
         for role, source in merged.items():
             specials: dict[str, Any] = {}
+            chain = role_chain(role, merged)
+            if len(chain) > 1:
+                flat: dict[str, object] = {}
+                found: dict[str, str] = {}
+                for link in chain:
+                    for prop, raw in role_source(self, f"roles.{link}", merged[link]).items():
+                        flat[prop] = raw
+                        found[prop] = link
+                source = flat
+                origins[role] = found
             styles[role] = resolve_role(self, role, source, specials=specials)
             _check_state(role, merged, specials)
             if specials.get(EFFECT_KEY) is not None:
@@ -204,6 +268,7 @@ class Theme(ThemeFiles, Drawable):
         object.__setattr__(self, "_effects", effects)
         object.__setattr__(self, "_path_effects", path_effects)
         object.__setattr__(self, "_paints", paints)
+        object.__setattr__(self, "_origins", origins)
         object.__setattr__(self, "_extends", None)
         object.__setattr__(self, "_extends_theme", None)
         object.__setattr__(self, "_document", None)
@@ -407,6 +472,48 @@ class Theme(ThemeFiles, Drawable):
             raise ThemeError(f"theme {self._name!r} has no role {role!r}{suggest(role, self._styles)}")
         return Style(self._styles[role])
 
+    def resolve(self, role: str) -> ResolvedRole:
+        """*role*'s style after inheritance and the role each value came from, for finding where a value is set.
+
+        Parameters
+        ----------
+        role : str
+            The role name, such as ``"arrow.head"``.
+
+        Returns
+        -------
+        ResolvedRole
+            The style, each property's source role and the chain of roles merged.
+
+        Raises
+        ------
+        ThemeError
+            If the theme has no such role.
+
+        Notes
+        -----
+        A dotted role inherits from each dotted prefix the theme has as a role, outermost first, so
+        the nearest value wins. State roles (``.hover``, ``.active``, ``.focus``) do not inherit: CSS
+        applies them over their parent's rule.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> man = svg.themes.get("light").replace(roles={
+        ...     "man": {"stroke": "black", "stroke-width": 2, "head": {"fill": "tan", "smile": {"stroke": "red"}}}})
+        >>> found = man.resolve("man.head.smile")
+        >>> str(found.style)
+        'stroke:red;stroke-width:2px;fill:tan'
+        >>> dict(found.origins)
+        {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head'}
+        """
+        style = self.style(role)
+        origins = self._origins.get(role)
+        if origins is None:
+            origins = dict.fromkeys(role_source(self, f"roles.{role}", self._roles[role]), role)
+            self._origins[role] = origins
+        return ResolvedRole(role, style, MappingProxyType(dict(origins)), role_chain(role, self._roles))
+
     @staticmethod
     def class_name(role: str) -> str:
         """The CSS class that marks elements of *role*: ``role-`` plus the name with dots as dashes.
@@ -533,7 +640,7 @@ class Theme(ThemeFiles, Drawable):
         fonts : Fonts or mapping, optional
             A whole :class:`Fonts`, or keywords of :meth:`Fonts.replace`. Defaults to None.
         roles : mapping, optional
-            Role sources; a mapping merges property by property into the existing role (over what
+            Role sources, flat or nested (see :class:`Theme`); a mapping merges property by property into the existing role (over what
             a function role returns), a function replaces it. ``"effect": "none"`` drops an effect.
             Defaults to None.
         motion : mapping, optional
@@ -558,7 +665,7 @@ class Theme(ThemeFiles, Drawable):
         ('fill:none;stroke:#0f766e;stroke-width:4px', 16)
         """
         merged = dict(self._roles)
-        for role, source in (roles or {}).items():
+        for role, source in flatten_roles(roles or {}).items():
             base = merged.get(role)
             if isinstance(source, Mapping) and isinstance(base, Mapping):
                 merged[role] = {**Style(base), **Style(source)}
