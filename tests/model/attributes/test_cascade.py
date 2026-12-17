@@ -113,3 +113,14 @@ def test_style_import_reads_a_local_sheet_next_to_the_file(tmp_path):
                     '@import "missing.css";</style><rect id="a" fill="red"/><rect id="b"/></svg>', encoding="utf-8")
     doc = svg.Document.open(page)
     assert [str(computed(doc.get_element_by_id(name), "fill")).lower() for name in "ab"] == ["green", "orange"]
+
+
+def test_xml_stylesheet_links_a_sheet_like_an_import(tmp_path):
+    (tmp_path / "look.css").write_text("rect { fill: fuchsia }", encoding="utf-8")
+    page = tmp_path / "page.svg"
+    page.write_text('<?xml version="1.0"?>\n<?xml-stylesheet type="text/css" href="look.css"?>\n'
+                    "<?xml-stylesheet href='other.css' alternate='yes'?>\n"
+                    '<svg xmlns="http://www.w3.org/2000/svg"><rect id="a"/></svg>', encoding="utf-8")
+    doc = svg.Document.open(page)
+    assert str(computed(doc.get_element_by_id("a"), "fill")) == "fuchsia"
+    assert '@import url("look.css");' in doc.to_string() and "other.css" not in doc.to_string()
