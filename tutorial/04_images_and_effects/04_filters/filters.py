@@ -8,14 +8,14 @@ Run it from this folder with ``python filters.py``, or open ``filters.ipynb``.
 import svgwriter as svg
 
 # %% [markdown]
-# A plain button to start with.
+# A plain button to start with, in the middle of the page and 8 units above it, with its label centred on it.
 
 # %%
 WIDTH, HEIGHT = 360, 220
 FONT = "Arial, Helvetica, sans-serif"
 doc = svg.Document(WIDTH, HEIGHT)
 background = doc.rect(0, 0, WIDTH, HEIGHT, fill="#f1f5f9")
-button = doc.rect(90, 70, 180, 64, rx=32, fill="#4f46e5")
+button = doc.rect(width=180, height=64, rx=32, fill="#4f46e5").align(background, offset=(0, -8))
 label = doc.text("Play", font_size=26, font_weight="bold", font_family=FONT, fill="white")
 label.center = button.center
 doc
@@ -39,8 +39,8 @@ doc
 # the button's corner. A short shadow in a see-through dark tint reads as depth on any colour under it.
 
 # %%
-badge = doc.circle(0, 0, 20, fill="#f59e0b", stroke="white", stroke_width=2.5)
-badge.center = button.top_right + (-12, 2)
+badge = doc.circle(20, fill="#f59e0b", stroke="white", stroke_width=2.5)
+badge.align(button, "center", to="top_right", offset=(-12, 2))
 badge.filter = svg.filters.long_shadow(length=8, color="#1e1b4b", opacity=0.25)
 doc.text("NEW", font_size=10, font_weight="bold", font_family=FONT, fill="#451a03").center = badge.center
 doc
