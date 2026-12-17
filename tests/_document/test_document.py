@@ -255,3 +255,16 @@ def test_root_svg_bbox_is_content_and_nested_svg_is_viewport():
     inner.rect(0, 0, 500, 500)
     assert inner.bbox == svg.BBox(50, 60, 10, 10)
     assert doc.root.bbox == svg.BBox(10, 20, 50, 50)
+
+
+def test_open_with_a_view_fragment_shows_that_view(tmp_path):
+    page = tmp_path / "map.svg"
+    page.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><view id="north" '
+                    'viewBox="0 0 50 20" preserveAspectRatio="none"/><rect id="r" width="10" height="10"/></svg>',
+                    encoding="utf-8")
+    north = svg.Document.open(f"{page}#north")
+    assert (str(north.root.get("viewBox")), str(north.root.get("preserveAspectRatio"))) == ("0 0 50 20", "none")
+    spec = svg.Document.open(f"{page}#svgView(viewBox(10,10,30,30);transform(rotate(20)))")
+    assert str(spec.root.get("viewBox")) == "10 10 30 30"
+    assert spec.root[-1].tag == "g" and "rotate(20" in str(spec.root[-1].get("transform"))
+    assert str(svg.Document.open(f"{page}#r").root.get("viewBox")) == "0 0 100 100"  # an element: the whole page

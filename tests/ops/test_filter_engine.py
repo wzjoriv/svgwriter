@@ -150,3 +150,12 @@ def test_filters_built_in_python_read_their_enum_keywords() -> None:
     doc.circle(50, 50, 20, fill="red", filter=effect)
     pixels = doc.rasterize(background="white")
     assert np.allclose(pixels[50, 50], LIME, atol=0.02) and np.allclose(pixels[5, 5], WHITE, atol=0.02)
+
+
+def test_an_offset_brings_in_what_lies_off_the_canvas():
+    doc = svg.Document.from_string(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><filter id="f" primitiveUnits="objectBoundingBox" '
+        'x="-100%" width="200%"><feOffset dx="-1"/></filter>'
+        '<rect x="40" width="20" height="20" fill="lime" filter="url(#f)"/></svg>')
+    pixels = doc.rasterize()
+    assert pixels[10, 25, 1] > 0.9 and pixels[10, 35, 1] > 0.9  # the whole moved rect, not only its visible half

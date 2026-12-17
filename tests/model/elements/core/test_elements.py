@@ -307,12 +307,12 @@ class TestStructure:
 
     def test_web_only_content_is_gone(self) -> None:
         assert not hasattr(svg, "Script") and not hasattr(svg, "ForeignObject") and not hasattr(svg, "Cursor")
-        for name in ("onclick", "onload", "cursor"):
+        for name in ("onclick", "onload"):
             with pytest.raises(ValueError, match="static graphics"):
                 svg.Rect(**{name: "x"})
-        parsed = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/><rect onclick="go()" cursor="hand"/></svg>')
+        parsed = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/><rect onclick="go()" cursor="help"/></svg>')
         assert isinstance(parsed.children[0], UnknownElement)
-        assert parsed.find(svg.Rect).attributes == {}  # type: ignore[union-attr]
+        assert parsed.find(svg.Rect).attributes == {"cursor": "help"}  # type: ignore[union-attr]
         with pytest.raises(svg.errors.SVGParseError):
             svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect onclick="go()"/></svg>', strictness=svg.Strictness.STRICT)
 

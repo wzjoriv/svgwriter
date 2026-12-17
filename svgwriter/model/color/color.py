@@ -22,6 +22,7 @@ from ._constants import (
     HEX_SHORT,
     ICC_FUNCTION,
     ICC_RE,
+    SYSTEM_COLORS,
 )
 from ._construct import ColorConstructors
 from ._css import ColorText
@@ -393,6 +394,9 @@ def parse_color(text: str) -> Color:
     if lowered in NAMED_COLORS:
         r, g, b = NAMED_COLORS[lowered]
         return _tagged(Color.from_uint8(r, g, b), icc, lowered)
+    if lowered in SYSTEM_COLORS:
+        r, g, b = SYSTEM_COLORS[lowered]
+        return _tagged(Color.from_uint8(r, g, b), icc, source)
     if lowered.startswith("#"):
         digits = lowered[1:]
         if len(digits) in HEX_SHORT:

@@ -129,7 +129,7 @@ class _Atlas:
 
 
 def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, float, Any], Any] | None], Any],
-                    paint: skia.Paint, content: Callable[[skia.Canvas], None]) -> None:
+                    paint: skia.Paint, content: Callable[[skia.Canvas], None], region: skia.Rect | None = None) -> None:
     """Run the filter graph on half-float pixels of the clipped area, so blends and linearRGB steps keep every shade.
 
     A raster layer would hold each step's result in 8 bits, which turns smooth dark gradients into
@@ -147,11 +147,23 @@ def filter_in_float(canvas: skia.Canvas, build: Callable[[Any, Callable[[float, 
         Draws the filtered result (its opacity).
     content : callable
         Paints the source graphic onto the canvas it is given.
+    region : skia.Rect, optional
+        The filter region in the canvas's current coordinates. The source is drawn over all of it (up to one
+        canvas size beyond the visible part), so an offset or a blur can bring in what lies off the canvas.
+        Defaults to None, the visible part only.
     """
-    bounds = canvas.getDeviceClipBounds()
-    if bounds.isEmpty():
+    visible = canvas.getDeviceClipBounds()
+    if visible.isEmpty():
         return
     device = canvas.getTotalMatrix()
+    bounds = visible
+    if region is not None and not (device.getSkewX() or device.getSkewY()):
+        reach = canvas.imageInfo().bounds()
+        limit = skia.IRect.MakeLTRB(reach.left() - reach.width(), reach.top() - reach.height(),
+                                    reach.right() + reach.width(), reach.bottom() + reach.height())
+        whole = device.mapRect(region).roundOut()
+        if whole.intersect(limit):
+            bounds = whole
     info = skia.ImageInfo.Make(bounds.width(), bounds.height(), skia.kRGBA_F16_ColorType, skia.kPremul_AlphaType)
     surface = skia.Surface.MakeRaster(info)
     offscreen = surface.getCanvas()

@@ -5,16 +5,21 @@ SMIL evaluation: a static copy of a document with every animation applied at one
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
-from .._constants import ANIMATED_DEFAULTS, EPSILON, NUMBER_RE, PLAY_HOOK
+from .._constants import ANIMATED_DEFAULTS, EPSILON, HOVER_STYLE, MOUSE_OUT, MOUSE_OVER, NUMBER_RE, PLAY_HOOK
 from ._easing import spline_progress
-from ._timing import timing
+from ._pointer import hit
+from ._timing import Fired, bubbling, expand, iteration, timing
 
 if TYPE_CHECKING:
     from ...document import Document
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
+    from ...types import EventLike, PointLike
+
+    EventPlace = Element | str | PointLike | None
 
 __all__ = ["add_values", "blend", "is_timed", "snapshot"]
 
@@ -145,18 +150,30 @@ def _transform_matrix(kind: str, numbers: list[float]) -> Matrix:
     return IDENTITY
 
 
-def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matrix]) -> None:
+def _accumulated(animation: Element, value: str, values: list[str], repeats: int) -> str:
+    """*value* plus *repeats* times the last value, for ``accumulate="sum"``."""
+    if not repeats or str(animation.get("accumulate", "none")) != "sum" or not values:
+        return value
+    last = _numbers(values[-1])
+    if not last:
+        return value
+    return add_values(value, " ".join(f"{repeats * number:g}" for number in last))
+
+
+def _apply(animation: Element, target: Element, p: float, motions: dict[int, tuple[Element, Matrix]],
+           repeats: int = 0) -> None:
     from ...model.attributes.names import svg_name
 
     tag = animation.tag
     if tag == "animateMotion":
-        _motion(animation, target, p, base_t)
+        _motion(animation, target, p, motions)
         return
     name = svg_name(str(animation.get("attributeName", "")))
     if tag == "animateTransform":
         kind = str(animation.get("type", "translate"))
-        a, b, fraction = _segment(animation, _values(animation, "0"), p)
-        moved = _transform_matrix(kind, _numbers(blend(a, b, fraction)))
+        values = _values(animation, "0")
+        a, b, fraction = _segment(animation, values, p)
+        moved = _transform_matrix(kind, _numbers(_accumulated(animation, blend(a, b, fraction), values, repeats)))
         sum_mode = str(animation.get("additive", "replace")) == "sum"
         if sum_mode and "_matrix_3d" in target.__dict__:
             target.apply(moved, local=True)  # type: ignore[attr-defined]  # keeps the 3D transform
@@ -171,15 +188,17 @@ def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matr
     if tag == "set":
         target.set(name, str(animation.get("to", base)))
         return
-    a, b, fraction = _segment(animation, _values(animation, base), p)
-    value = blend(a, b, fraction)
+    values = _values(animation, base)
+    a, b, fraction = _segment(animation, values, p)
+    value = _accumulated(animation, blend(a, b, fraction), values, repeats)
     if str(animation.get("additive", "replace")) == "sum" and base is not None:
         value = add_values(str(base), value)
     target.set(name, value)
 
 
-def _motion(animation: Element, target: Element, p: float, base_t: dict[int, Matrix]) -> None:
-    from ...model.transform.matrix import IDENTITY, Matrix
+def _motion(animation: Element, target: Element, p: float, motions: dict[int, tuple[Element, Matrix]]) -> None:
+    """Record *animation*'s supplemental motion for *target*; it goes on top of every other transform."""
+    from ...model.transform.matrix import Matrix
     from ...ops.measure import at_length, length, tangent_at_length
 
     data = _motion_path(animation)
@@ -198,8 +217,7 @@ def _motion(animation: Element, target: Element, p: float, base_t: dict[int, Mat
         angle = math.degrees(math.atan2(tangent.y, tangent.x)) + (180.0 if rotate == "auto-reverse" else 0.0)
     elif _numbers(rotate):
         angle = _numbers(rotate)[0]
-    start = base_t.setdefault(id(target), getattr(target, "matrix", IDENTITY))
-    target.matrix = Matrix.translate(point.x, point.y) @ Matrix.rotate(angle) @ start  # type: ignore[attr-defined]
+    motions[id(target)] = (target, Matrix.translate(point.x, point.y) @ Matrix.rotate(angle))
 
 
 def _motion_path(animation: Element) -> Any:
@@ -221,7 +239,69 @@ def _motion_path(animation: Element) -> Any:
     return PathData("M" + " L".join(f"{x:g} {y:g}" for x, y, *_ in pairs))
 
 
-def snapshot(document: Document, time: float) -> Document:
+def _fired(events: Iterable[tuple[EventPlace, EventLike, float]], original: Element, root: Element) -> list[Fired]:
+    """*events* as :class:`Fired` on the copy *root* of *original*, with registered names turned into SVG events."""
+    from ...model.elements.core import Element
+    from .._errors import UnknownNameError
+    from .._presets import EVENTS
+
+    copies: dict[int, Element] = {}
+    found = []
+    pointer: tuple[Element, ...] = ()
+    for where, event, moment in sorted(events, key=lambda item: float(item[2])):
+        name = str(getattr(event, "name", event))
+        try:
+            token = EVENTS.get(name).svg
+        except UnknownNameError:
+            if not name.startswith("accessKey("):
+                raise
+            token = name
+        path: tuple[Element, ...] | None
+        if where is None:
+            path = None
+        elif isinstance(where, str):
+            element = root.get_element_by_id(where.lstrip("#"))
+            if element is None:
+                raise KeyError(f"no element with id {where!r} for event {name!r}")
+            path = bubbling(element)
+        elif isinstance(where, Element):
+            if not copies:
+                copies = {id(a): b for a, b in zip(original.iter(), root.iter(), strict=True)}
+            element = copies.get(id(where))
+            if element is None:
+                raise ValueError(f"event {name!r} happens on an element that is not in this document")
+            path = bubbling(element)
+        else:
+            x, y = where
+            path = hit(root, float(x), float(y))
+            if path[0] is not (pointer[0] if pointer else None):
+                # The pointer moved onto another element: the old one sees it leave, the new one enter.
+                if pointer:
+                    found.append(Fired(pointer, MOUSE_OUT, float(moment)))
+                found.append(Fired(path, MOUSE_OVER, float(moment)))
+                pointer = path
+            if token in (MOUSE_OVER, MOUSE_OUT):
+                continue
+        if token:
+            found.append(Fired(path, token, float(moment)))
+    return expand(found)
+
+
+def _hover(root: Element, events: list[Fired], time: float) -> None:
+    """Give each element under the pointer at *time* its ``interact.hover`` style."""
+    for node in root.iter():
+        style = node.__dict__.get(HOVER_STYLE)
+        if not style:
+            continue
+        over = [f.time for f in events if f.event == MOUSE_OVER and f.time <= time and f.reaches(node)]
+        out = [f.time for f in events if f.event == MOUSE_OUT and f.time <= time and f.reaches(node)]
+        if over and max(over) > max(out, default=-math.inf):
+            for name, value in style.items():
+                node.set(name, value)
+
+
+def snapshot(document: Document, time: float,
+             events: Iterable[tuple[EventPlace, EventLike, float]] = ()) -> Document:
     """A copy of *document* with every SMIL animation applied at *time* seconds and then removed.
 
     Supports ``<animate>``, ``<set>``, ``<animateColor>``, ``<animateTransform>``
@@ -230,8 +310,12 @@ def snapshot(document: Document, time: float) -> Document:
     ``fill="freeze"``, ``values``/``from``/``to``/``by``, ``keyTimes``,
     every ``calcMode`` (``discrete``, ``linear``, ``paced`` with distances
     between numbers or colors, ``spline`` with ``keySplines``), ``keyPoints``
-    and ``additive="sum"``. Videos show their frame at *time*. ``begin`` and ``end`` lists may hold sync bases (``other.end + 1s``);
-    event-based and ``indefinite`` times never occur, so animations waiting only on them stay idle.
+    and ``additive="sum"``. Videos show their frame at *time*. ``begin`` and ``end`` lists may hold sync bases
+    (``other.end + 1s``) and event bases (``button.click``), which start at the matching *events*: each is
+    ``(element, id or page point, event, seconds)``; a point goes to the topmost element there that takes
+    pointer events. An event reaches its element, the ancestors and what a ``<use>`` shows. An
+    element under the pointer (a ``mouseover`` not yet followed by a ``mouseout``) takes its hover style.
+    ``indefinite`` and events that do not happen never occur, so animations waiting only on them stay idle.
 
     The frame keeps the page and the layout of the drawing at rest, as a browser playing the file does: an
     auto-sized document is sized to its content before anything moves, and layout groups become plain groups,
@@ -254,13 +338,19 @@ def snapshot(document: Document, time: float) -> Document:
     vars(root).pop("_foreign_definitions", None)
     vars(root)["_source_path"] = document.root.__dict__.get("_source_path")
     copy = Document(root=root, theme=document.theme)
+    fired = _fired(events, document.root, root)
     animations = list(root.find_all(AnimationElement))
-    base_t: dict[int, Matrix] = {}
+    motions: dict[int, tuple[Element, Matrix]] = {}
     for animation in animations:
         target = _target(animation, root)
-        progress = timing(animation, time).progress(time)
+        interval = timing(animation, time, events=fired)
+        progress = interval.progress(time)
         if target is not None and progress is not None:
-            _apply(animation, target, progress, base_t)
+            _apply(animation, target, progress, motions, iteration(interval, time))
+    for target, motion in motions.values():
+        target.matrix = motion @ target.matrix  # type: ignore[attr-defined]
+    if fired:
+        _hover(root, fired, time)
     for animation in animations:
         if animation.parent is not None:
             animation.parent.remove(animation)
