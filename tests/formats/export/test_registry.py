@@ -93,6 +93,11 @@ class TestFormats:
         assert text.startswith(r"\documentclass[tikz]{standalone}")
         assert r"\definecolor{svgc0}{RGB}{255,0,0}" in text and "-- cycle" in text and ".. controls" in text
 
+    def test_tikz_colour_lines_add_no_spaces_when_input(self) -> None:
+        lines = drawing().export("tikz").splitlines()
+        colours = [line for line in lines if line.startswith(r"\definecolor")]
+        assert colours and all(line.endswith("%") for line in colours)
+
     def test_eps_header_and_flip(self) -> None:
         text = drawing().export("eps").decode()
         assert text.startswith("%!PS-Adobe-3.0 EPSF-3.0") and "%%BoundingBox: 0 0 30 15" in text
