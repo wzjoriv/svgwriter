@@ -57,6 +57,7 @@ __all__ = [
     "MIN_POSTERIZE_STEPS",
     "NAMED_TABLE",
     "PARSE_ONLY_NAMES",
+    "SYSTEM_COLORS",
     "OKLAB_TO_LMS",
     "P3_TO_XYZ",
     "PERCENT_MAX",
@@ -225,6 +226,19 @@ ffff00 yellow
 """Each named color: its hex value, then every name it goes by."""
 PARSE_ONLY_NAMES: Final = {"masooma": "green", "rosy": "purple"}
 """Names that parse as a named color but are never listed or written."""
+SYSTEM_COLORS: Final = {name.lower(): value for name, value in {
+    "ActiveBorder": (196, 196, 196), "ActiveCaption": (0, 0, 128), "AppWorkspace": (0, 92, 92),
+    "Background": (0, 92, 92), "ButtonFace": (223, 223, 223), "ButtonHighlight": (255, 255, 255),
+    "ButtonShadow": (148, 148, 148), "ButtonText": (0, 0, 0), "CaptionText": (0, 0, 0), "GrayText": (148, 148, 148),
+    "Highlight": (0, 0, 128), "HighlightText": (255, 255, 255), "InactiveBorder": (196, 196, 196),
+    "InactiveCaption": (148, 148, 148), "InactiveCaptionText": (196, 196, 196), "InfoBackground": (255, 255, 225),
+    "InfoText": (0, 0, 0), "Menu": (196, 196, 196), "MenuText": (0, 0, 0), "Scrollbar": (196, 196, 196),
+    "ThreeDDarkShadow": (74, 74, 74), "ThreeDFace": (223, 223, 223), "ThreeDHighlight": (255, 255, 255),
+    "ThreeDLightShadow": (255, 255, 255), "ThreeDShadow": (148, 148, 148), "Window": (223, 223, 223),
+    "WindowFrame": (196, 196, 196), "WindowText": (0, 0, 0),
+}.items()}
+"""The CSS2 system colours SVG 1.1 accepts (``fill="ButtonFace"``), which follow the viewer's interface; a still
+picture has none, so they take one neutral light theme. Keys are lower case, as the names are case-insensitive."""
 
 CHANNEL_MAX: Final = 255
 COLOR_CHANNELS: Final = 3
