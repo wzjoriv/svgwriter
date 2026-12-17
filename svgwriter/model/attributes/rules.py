@@ -4,6 +4,7 @@ Style rules: parsing CSS sheets and collecting the rules a tree's ``<style>`` el
 
 from __future__ import annotations
 
+import re
 from collections.abc import Generator, Iterable
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -17,6 +18,8 @@ from ._constants import (
     CLASS_KEY,
     COMMENT_RE,
     ID_KEY,
+    IMPORT_DEPTH,
+    IMPORT_RE,
     IMPORTANT,
     ROOT_RULES,
     RULE_RE,
@@ -310,13 +313,41 @@ def _collect(root: Element, by_class: dict[str, list[Rule]]) -> RuleSet:
     used: set[str] = set()
     for element in root.iter():
         if element.tag == "style":
-            sheets.append("".join(c for c in element.children if isinstance(c, str)))
+            sheets.append(_imported("".join(c for c in element.children if isinstance(c, str)),
+                                    root.__dict__.get("_source_path")))
         if by_class:
             used.update(str(element.attributes.get("class", "")).split())
     rules = [rule for name in sorted(used & by_class.keys()) for rule in by_class[name]]
     for css in sheets:
         rules.extend(_parse_css(css, len(rules)))
     return rule_set(rules)
+
+
+def _imported(css: str, source: str | None, depth: int = 0) -> str:
+    """*css* with each ``@import`` of a local sheet replaced by its text, resolved against the document's file.
+
+    A sheet that can't be read is left out, as browsers do.
+    """
+    if "@import" not in css:
+        return css
+
+    def load(match: re.Match[str]) -> str:
+        from pathlib import Path
+        from urllib.parse import unquote, urlparse
+
+        url = urlparse(match.group(1))
+        if url.scheme not in ("", "file") or depth >= IMPORT_DEPTH:
+            return ""
+        path = Path(unquote(url.path.lstrip("/") if url.scheme == "file" and url.path[2:3] == ":" else url.path))
+        if not path.is_absolute():
+            path = (Path(source).parent if source else Path.cwd()) / path
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            return ""
+        return _imported(text, str(path), depth + 1)
+
+    return IMPORT_RE.sub(load, css)
 
 
 def set_class_rules(root: Element, rules: dict[str, list[Rule]]) -> None:

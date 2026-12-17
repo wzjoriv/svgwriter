@@ -25,6 +25,8 @@ __all__ = [
     "ANGLE_ATTRIBUTES",
     "LENGTH_ATTRIBUTES",
     "AT_BLOCK_RE",
+    "IMPORT_DEPTH",
+    "IMPORT_RE",
     "COMBINATORS",
     "COMMENT_RE",
     "COMPOUND_RE",
@@ -52,6 +54,10 @@ PLAIN_VALUE_TYPES: Final = frozenset({str, int, float, bool})
 
 COMMENT_RE: Final = re.compile(r"/\*.*?\*/", re.S)
 RULE_RE: Final = re.compile(r"([^{}@]+)\{([^}]*)\}")
+IMPORT_RE: Final = re.compile(r"""@import\s+(?:url\(\s*)?["']?([^"')\s;]+)["']?\s*\)?[^;]*;""")
+"""A CSS ``@import`` rule; group 1 is the sheet's URL."""
+IMPORT_DEPTH: Final = 8
+"""How deep imported sheets may import further sheets."""
 AT_BLOCK_RE: Final = re.compile(r"@[^{;]+(\{(?:[^{}]|\{[^{}]*\})*\}|;)")
 COMPOUND_RE: Final = re.compile(r"(\*|[A-Za-z][\w-]*)|#([\w-]+)|\.([\w-]+)|\[([\w:-]+)(?:([~|]?=)\"?([^\"\]]*)\"?)?\]|(:[\w-]+(?:\([^)]*\))?)")
 IMPORTANT: Final = "!important"
