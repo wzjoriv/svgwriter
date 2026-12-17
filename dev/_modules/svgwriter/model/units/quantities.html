@@ -434,32 +434,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span><span class="p">,</span> <span class="n">Unit</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Quantity"</span><span class="p">,</span> <span class="s2">"ambiguous_number"</span><span class="p">,</span> <span class="s2">"dimension_name"</span><span class="p">,</span> <span class="s2">"relative_error"</span><span class="p">]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">ambiguous_number</span><span class="p">(</span><span class="n">number</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The message for a plain number added to or compared with a length or angle.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    number : float or str</span>
-<span class="sd">        The number as written.</span>
-<span class="sd">    angle : bool, optional</span>
-<span class="sd">        Whether it met an angle rather than a length. Defaults to False.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    str</span>
-<span class="sd">        The message, with ways to write the unit.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; ambiguous_number(5)</span>
-<span class="sd">    "5 has an ambiguous unit: write svg.mm(5), 5 * svg.px, or '5mm'"</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">angle</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2"> has an ambiguous unit: write svg.deg(</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">), </span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2"> * svg.rad, or '</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">deg'"</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2"> has an ambiguous unit: write svg.mm(</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">), </span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2"> * svg.px, or '</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">mm'"</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Quantity"</span><span class="p">,</span> <span class="s2">"dimension_name"</span><span class="p">,</span> <span class="s2">"relative_error"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">relative_error</span><span class="p">(</span><span class="n">length</span><span class="p">:</span> <span class="n">Length</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="ne">Exception</span><span class="p">:</span>

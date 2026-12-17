@@ -435,9 +435,9 @@ converts back to SVG.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'deg'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/units/angles.html#Angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.units.Angle" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
 <p>An angle with a unit; <code class="docutils literal notranslate"><span class="pre">float(angle)</span></code> is degrees, as every svgwriter rotation expects.</p>
-<p>Any two angles add, subtract and compare whatever their units; a plain
-number other than 0 is ambiguous there and raises (rotations given a bare number still read degrees,
-as in SVG). Positive angles turn from +x towards
+<p>Any two angles add, subtract and compare whatever their units; a plain number there is in the
+default angle unit, degrees unless <cite>svg.units.default</cite> changes it (rotations given a bare number
+always read degrees, as in SVG). Angles are unhashable. Positive angles turn from +x towards
 +y, which is clockwise on screen. Multiplying or dividing by lengths and
 angles gives a <cite>~svgwriter.model.units.quantities.Quantity</cite>.</p>
 <dl class="field-list simple">
@@ -1119,6 +1119,47 @@ aliases of <code class="docutils literal notranslate"><span class="pre">PX</span
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.model.units.default">
+<span class="sig-name descname"><span class="pre">default</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.units.Unit" title="svgwriter.model.units.Unit"><span class="pre">Unit</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">_Default</span></span></span><a class="reference internal" href="../_modules/svgwriter/model/units/_default.html#default"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.units.default" title="Link to this definition">¶</a></dt>
+<dd><p>Set the units plain numbers mean next to lengths and angles.</p>
+<p>Each unit sets the default for its kind: a length unit (<code class="docutils literal notranslate"><span class="pre">&quot;mm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;in&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> for user units,
+…) for lengths, an angle unit (<code class="docutils literal notranslate"><span class="pre">&quot;deg&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rad&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;grad&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;turn&quot;</span></code>) for angles. Give
+one of each to set both. Called on its own it applies process-wide, in every thread; used as a
+context manager it applies inside the block only, in the current thread or async task, and the
+previous units come back on exit. Blocks nest.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*units</strong> (<a class="reference internal" href="#svgwriter.model.units.Unit" title="svgwriter.model.units.Unit"><em>Unit</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – One length unit, one angle unit, or one of each.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>_Default</em> – A context manager; ignore it to keep the units set.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a unit is neither a length nor an angle unit, or two units are of the same kind.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The default covers arithmetic, ordering and equality with plain numbers and unitless text:
+<code class="docutils literal notranslate"><span class="pre">mm(10)</span> <span class="pre">+</span> <span class="pre">5</span></code>, <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">+</span> <span class="pre">mm(10)</span></code>, <code class="docutils literal notranslate"><span class="pre">mm(10)</span> <span class="pre">&gt;</span> <span class="pre">5</span></code>, <code class="docutils literal notranslate"><span class="pre">mm(5)</span> <span class="pre">==</span> <span class="pre">5</span></code>, <code class="docutils literal notranslate"><span class="pre">deg(10)</span> <span class="pre">+</span> <span class="pre">&quot;5&quot;</span></code>. The result keeps
+the length’s or angle’s unit whichever side the number is on. Element coordinates and attributes
+keep reading plain numbers as user units, and rotations as degrees. A length and an angle never
+add. Relative lengths (<code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">ex</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span></code>) take plain numbers only when the default is that unit.</p>
+<p>Because equality depends on the default, <cite>Length</cite> and <cite>Angle</cite> are unhashable: use <code class="docutils literal notranslate"><span class="pre">.to(&quot;px&quot;)</span></code>
+values or <code class="docutils literal notranslate"><span class="pre">.degrees</span></code> as dict keys and set members.</p>
+<p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">default(...)</span></code> first sets the process-wide units when called, then puts them back in
+<code class="docutils literal notranslate"><span class="pre">__enter__</span></code>; another thread reading the defaults in that instant can see the new units.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">+</span> <span class="mi">96</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>   <span class="c1"># user units and degrees by default</span>
+<span class="go">('35.4mm', '15deg')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">,</span> <span class="s2">"turn"</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">str</span><span class="p">(</span><span class="mi">5</span> <span class="o">+</span> <span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.25</span><span class="p">)</span>
+<span class="go">('1.5cm', True, '90deg')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.model.units.length">
 <span class="sig-name descname"><span class="pre">length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.units.Unit" title="svgwriter.model.units.lengths.Unit"><span class="pre">Unit</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Unit.NONE</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.units.Length" title="svgwriter.model.units.lengths.Length"><span class="pre">Length</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/units/_factories.html#length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.units.length" title="Link to this definition">¶</a></dt>
 <dd><p>A length from a number and a unit, which may be spelled out.</p>
@@ -1286,6 +1327,7 @@ metres and feet are stored as millimetres and inches. Defaults to user units.</p
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.units.angle"><code class="docutils literal notranslate"><span class="pre">angle()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.units.default"><code class="docutils literal notranslate"><span class="pre">default()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.units.length"><code class="docutils literal notranslate"><span class="pre">length()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.units.quantities.dimension_name"><code class="docutils literal notranslate"><span class="pre">dimension_name()</span></code></a></li>
 </ul>

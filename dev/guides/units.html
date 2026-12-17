@@ -444,12 +444,10 @@
 </tbody>
 </table>
 </div>
-<p>Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute takes one. Lengths carry
-units and combine across them; the result keeps the left side’s unit. Next to a length or angle, a
-plain number is ambiguous: <code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">+</span> <span class="pre">5</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">&gt;</span> <span class="pre">5</span></code> raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, so write
-<code class="docutils literal notranslate"><span class="pre">svg.mm(5)</span></code>, <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">*</span> <span class="pre">svg.px</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;5mm&quot;</span></code>. Zero is fine (<code class="docutils literal notranslate"><span class="pre">sum(lengths)</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>), and so is scaling:
-<code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">*</span> <span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">/</span> <span class="pre">4</span></code>. Before this rule a bare number added to a length counted as pixels
-(and to an angle as degrees), so old code that relied on that must now name the unit. Units also size pages and set print resolution; see
+<p>Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute takes one, and
+rotations read them as degrees. Lengths carry units and combine across them; the result keeps the
+length’s unit. A plain number next to a length or angle has a default unit, user units and degrees
+unless you change it; see <a class="reference internal" href="#default-units">Default units</a>. Units also size pages and set print resolution; see
 <a class="reference internal" href="print-and-colour.html"><span class="std std-doc">Print and colour</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -478,6 +476,50 @@ convert when it is added; attribute text read from an SVG file keeps its SVG mea
 by physical size, and a user-unit length equals the plain number: <code class="docutils literal notranslate"><span class="pre">svg.Length(5)</span> <span class="pre">==</span> <span class="pre">5</span></code> and
 <code class="docutils literal notranslate"><span class="pre">svg.inch(1)</span> <span class="pre">==</span> <span class="pre">svg.mm(25.4)</span></code>. A size given as text works the same way: <code class="docutils literal notranslate"><span class="pre">svg.Document(&quot;60mm&quot;,</span> <span class="pre">&quot;40mm&quot;)</span></code>
 gets <code class="docutils literal notranslate"><span class="pre">viewBox=&quot;0</span> <span class="pre">0</span> <span class="pre">60</span> <span class="pre">40&quot;</span></code> and counts in millimetres, like <code class="docutils literal notranslate"><span class="pre">svg.Document(60</span> <span class="pre">*</span> <span class="pre">svg.mm,</span> <span class="pre">40</span> <span class="pre">*</span> <span class="pre">svg.mm)</span></code>.</p>
+<section id="default-units">
+<h2>Default units<a class="headerlink" href="#default-units" title="Link to this heading">¶</a></h2>
+<p>Next to a length, a plain number (or unitless text such as <code class="docutils literal notranslate"><span class="pre">&quot;5&quot;</span></code>) is in user units; next to an
+angle, it is in degrees. The result keeps the length’s or angle’s unit whichever side the number is
+on, and comparisons and <code class="docutils literal notranslate"><span class="pre">==</span></code> read the number the same way:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">svg</span><span class="o">.</span><span class="n">inch</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">96</span>          <span class="c1"># 2in, and 96 + svg.inch(1) is 2in too</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">5</span>            <span class="c1"># True: 10 mm is about 38 px</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">inch</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">96</span>         <span class="c1"># True</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span>           <span class="c1"># 15deg; svg.rad(1) + 90 is 2.5708rad</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">180</span>      <span class="c1"># True</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">svg.units.default(...)</span></code> changes those units. A length unit sets the length default, an angle unit
+the angle default, and one of each sets both. Called on its own it applies to the whole process, in
+every thread:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">)</span>           <span class="c1"># plain numbers next to lengths are millimetres</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"rad"</span><span class="p">)</span>          <span class="c1"># ... next to angles, radians</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">,</span> <span class="s2">"rad"</span><span class="p">)</span>    <span class="c1"># both at once</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"deg"</span><span class="p">)</span>      <span class="c1"># back to user units and degrees</span>
+</pre></div>
+</div>
+<p>As a context manager it applies inside the block only, in the current thread or async task, and the
+previous units come back on exit, even after an error. Blocks nest, and an inner block that sets only
+one kind keeps the outer block’s other one:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">,</span> <span class="s2">"turn"</span><span class="p">):</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span>         <span class="c1"># 1.5cm</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span>        <span class="c1"># True</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.25</span>     <span class="c1"># 90deg</span>
+    <span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"in"</span><span class="p">):</span>
+        <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>     <span class="c1"># 25.4mm; angles still count turns</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span>            <span class="c1"># False again: 5 is user units</span>
+</pre></div>
+</div>
+<p>Scaling is unchanged (<code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">*</span> <span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">/</span> <span class="pre">4</span></code>), a length and an angle never add, and
+relative lengths (<code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">ex</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span></code>) take a plain number only when the default is that same unit. The
+default covers arithmetic, ordering and <code class="docutils literal notranslate"><span class="pre">==</span></code> only: element coordinates and attributes keep reading
+plain numbers as user units (which on a millimetre page, above, already means millimetres), and
+rotations keep reading degrees.</p>
+<p>Because <code class="docutils literal notranslate"><span class="pre">==</span></code> follows the default, lengths and angles cannot be dict keys or set members (hashing
+them raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>). Key by a plain number instead: <code class="docutils literal notranslate"><span class="pre">length.to(&quot;px&quot;).value</span></code> for a length,
+<code class="docutils literal notranslate"><span class="pre">angle.degrees</span></code> for an angle.</p>
+</section>
 <section id="relative-lengths">
 <h2>Relative lengths<a class="headerlink" href="#relative-lengths" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">%</span></code>, <code class="docutils literal notranslate"><span class="pre">em</span></code> and <code class="docutils literal notranslate"><span class="pre">ex</span></code> resolve the way browsers resolve them. <code class="docutils literal notranslate"><span class="pre">em</span></code> and <code class="docutils literal notranslate"><span class="pre">ex</span></code> use the element’s font size,
@@ -504,9 +546,9 @@ give absolute lengths.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-units-1-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-units-1-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-units-1-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-4-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-4-2.svg" />
 </figcaption>
 </figure>
 </section>
@@ -526,7 +568,7 @@ give absolute lengths.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-units-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-5-0.svg" />
 </figure>
 <p>The everyday units are on <code class="docutils literal notranslate"><span class="pre">svg</span></code> itself: <code class="docutils literal notranslate"><span class="pre">px</span></code>, <code class="docutils literal notranslate"><span class="pre">pt</span></code>, <code class="docutils literal notranslate"><span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">cm</span></code>, <code class="docutils literal notranslate"><span class="pre">inch</span></code>, <code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">percent</span></code>, <code class="docutils literal notranslate"><span class="pre">deg</span></code>, <code class="docutils literal notranslate"><span class="pre">rad</span></code> and
 <code class="docutils literal notranslate"><span class="pre">turn</span></code>. Every unit, the rarer ones included, is in <code class="docutils literal notranslate"><span class="pre">svg.units</span></code>: <code class="docutils literal notranslate"><span class="pre">pc</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> (quarter millimetres, written <code class="docutils literal notranslate"><span class="pre">Q</span></code>),
@@ -570,7 +612,7 @@ accepts the dimension it needs, so mistakes surface where the value is used:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-units-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-8-0.svg" />
 </figure>
 <p>Quantities keep the unit of the first length and angle in them, with the number in that unit:
 <code class="docutils literal notranslate"><span class="pre">svg.mm(2)</span> <span class="pre">**</span> <span class="pre">2</span></code> is <code class="docutils literal notranslate"><span class="pre">4mm²</span></code> (<code class="docutils literal notranslate"><span class="pre">.value</span> <span class="pre">==</span> <span class="pre">4</span></code>), and <code class="docutils literal notranslate"><span class="pre">svg.mm(3)</span> <span class="pre">*</span> <span class="pre">svg.cm(2)</span></code> is <code class="docutils literal notranslate"><span class="pre">60mm²</span></code>. Mixing a relative
@@ -611,8 +653,8 @@ angle argument takes, so the result goes straight into points, polylines and bat
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-units-8-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-units-8-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-units-11-1.svg" />
 </figcaption>
 </figure>
 <p>Single numbers still give a <code class="docutils literal notranslate"><span class="pre">Length</span></code> or <code class="docutils literal notranslate"><span class="pre">Angle</span></code>. <code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">ex</span></code> and <code class="docutils literal notranslate"><span class="pre">percent</span></code> raise
@@ -676,6 +718,7 @@ angle argument takes, so the result goes straight into points, polylines and bat
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Units and angles</a><ul>
+<li><a class="reference internal" href="#default-units">Default units</a></li>
 <li><a class="reference internal" href="#relative-lengths">Relative lengths</a></li>
 <li><a class="reference internal" href="#units-in-transforms-and-motion">Units in transforms and motion</a></li>
 <li><a class="reference internal" href="#calculating-with-units">Calculating with units</a></li>
