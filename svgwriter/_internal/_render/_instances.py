@@ -220,8 +220,9 @@ def _viewport(use: Element, target: Element, root: Element, serial: int) -> list
     content.matrix = matrix  # type: ignore[attr-defined]
     holder = Group(content)
     if target.tag == "svg":
-        holder.attributes["transform"] = (f"translate({_size(use, target, 'x', view.width if view else 0.0, own=True)} "
-                                          f"{_size(use, target, 'y', view.height if view else 0.0, own=True)})")
+        x = _size(use, target, "x", view.width if view else 0.0, own=True, missing=0.0)
+        y = _size(use, target, "y", view.height if view else 0.0, own=True, missing=0.0)
+        holder.attributes["transform"] = f"translate({x} {y})"
     if str(target.get("overflow", "hidden")) in VISIBLE_OVERFLOW or not (width and height):
         return [holder]
     clip = ClipPath(Rect(0, 0, width, height), id=f"svgwriter-use-viewport-{serial}")
@@ -229,13 +230,17 @@ def _viewport(use: Element, target: Element, root: Element, serial: int) -> list
     return [clip, holder]
 
 
-def _size(use: Element, target: Element, name: str, viewport: float, *, own: bool = False) -> float:
-    """A ``<use>`` viewport length, the ``<use>``'s value winning unless *own* asks for the target's."""
+def _size(use: Element, target: Element, name: str, viewport: float, *, own: bool = False,
+          missing: float | None = None) -> float:
+    """A ``<use>`` viewport length, the ``<use>``'s value winning unless *own* asks for the target's.
+
+    An unset length is *missing* when given (``x`` and ``y`` default to 0), else the whole *viewport*.
+    """
     from ...model.units.lengths import Length, Unit
 
     value = None if own else use.get(name)
     value = target.get(name) if value is None else value
     if value is None:
-        return viewport
+        return viewport if missing is None else missing
     length = Length.parse(value)
     return length.value * viewport / PERCENT if length.unit is Unit.PERCENT else length.to_user_units()
