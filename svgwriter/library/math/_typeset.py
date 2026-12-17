@@ -140,7 +140,9 @@ def _engine(engine: str, environments: list[str], as_text: bool) -> str:
                 raise missing("ziamath", "the ziamath engine", DiagramToolError)
             return name
     if not environments:
-        raise missing("ziamath" if as_text else "matplotlib", "svg.math.latex", DiagramToolError)
+        if as_text:
+            raise missing("ziamath", "svg.math.latex with as_text=True", DiagramToolError)
+        return "tex"  # nothing else is installed: TeX's own error says how to get it
     shown = ", ".join(rf"\begin{{{name}}}" for name in environments)
     able = [name for name in ("tex", "ziamath") if _handles(name, environments) and not (as_text and name == "tex")]
     hints = {"tex": "real TeX (latex and dvisvgm, engine='tex')", "ziamath": "Ziamath (pip install 'pysvgwriter[math]')"}
@@ -256,9 +258,16 @@ def available_engines() -> tuple[str, ...]:
     >>> set(available_engines()) <= {"tex", "ziamath", "mathtext"}
     True
     """
-    found = (("tex", available("latex")), ("ziamath", find_spec("ziamath") is not None),
-             ("mathtext", find_spec("matplotlib") is not None))
+    found = (("tex", available("latex")), ("ziamath", _importable("ziamath")), ("mathtext", _importable("matplotlib")))
     return tuple(name for name, usable in found if usable)
+
+
+def _importable(module: str) -> bool:
+    """Whether *module* can be imported (False also when it is blocked in ``sys.modules``)."""
+    try:
+        return find_spec(module) is not None
+    except ValueError:
+        return False
 
 
 def _remember(typeset: Group, key: str, source: str, size: float, label: str) -> Equation:
