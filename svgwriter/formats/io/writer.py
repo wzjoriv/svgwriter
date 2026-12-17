@@ -19,6 +19,7 @@ from ..._internal._constants import (
     XLINK_NS,
 )
 from ..._internal._escape import escape_attribute, escape_text
+from ..._internal._render._perspective import baked_stand_in, needs_baking
 from ..._internal._sentinels import MISSING, MissingType
 from ...model.attributes.protocols import TextSink
 from ...model.attributes.rules import frozen_rules
@@ -124,6 +125,12 @@ class Writer:
         opts = self.options
         stand_in = None if opts.plain else getattr(type(element), STAND_IN_HOOK, None)
         parts = stand_in(element) if stand_in is not None else None
+        if parts is None and needs_baking(element):
+            baked = baked_stand_in(element)
+            if baked is not None:
+                omit, marks, children = baked
+                yield from self._stand_in(element, depth, {**extra, **marks}, inline, names, omit, {}, children)
+                return
         if parts is not None:
             yield from self._stand_in(element, depth, extra, inline, names, *parts)
             return

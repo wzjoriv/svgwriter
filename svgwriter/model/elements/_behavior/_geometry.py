@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from ...._internal._constants import MATRIX_3D
 from ...._internal._tree import clip_outline, settle_parent
 from ...pathdata.data import PathData
 from ...transform.transform import as_transform
@@ -93,6 +94,11 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
             from ....ops.boolean import BooleanOp, combine
 
             data = combine(data, clip, BooleanOp.INTERSECTION)
+        space = self.__dict__.get(MATRIX_3D)
+        if space is not None and not space.is_affine:
+            from ...._internal._projection import project_data
+
+            return project_data(data, space.homography)
         raw = self.attributes.get(self.transform_attribute)  # type: ignore[attr-defined]
         return data if raw is None else data.transformed(as_transform(raw))
 
