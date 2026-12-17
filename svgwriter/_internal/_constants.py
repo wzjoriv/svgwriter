@@ -94,6 +94,7 @@ __all__ = [
     "LAYER_SEPARATOR",
     "MATH_SIZE",
     "MATHML_SOURCE",
+    "ASCIIMATH_SOURCE",
     "MATH_FAMILY",
     "MATH_FONT_FORMAT",
     "MATH_ROLE",
@@ -512,6 +513,7 @@ TEX_SIZE: Final = 10.0
 LATEX_SOURCE: Final = "data-latex"
 MATH_SIZE: Final = "data-math-size"
 MATHML_SOURCE: Final = "data-mathml"
+ASCIIMATH_SOURCE: Final = "data-asciimath"
 MATH_FAMILY: Final = "svgwriter-math-{digest}"
 """The ``@font-face`` family of an embedded math font subset, named by a digest of its bytes."""
 MATH_FONT_FORMAT: Final = "truetype"

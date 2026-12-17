@@ -112,3 +112,20 @@ def test_office_exports_write_editable_equations_with_alt_text(fmt, make):
     archive = zipfile.ZipFile(io.BytesIO(svg.export.export(doc, fmt)))
     xml = "".join(archive.read(name).decode("utf-8") for name in archive.namelist() if name.endswith(".xml"))
     assert "<m:f>" in xml and f'descr="{group.get("aria-label")}"' in xml.replace("\\\\", "\\")
+
+
+@pytest.mark.parametrize("as_text", [False, True])
+def test_asciimath_typesets_like_its_latex(as_text):
+    group = svg.math.asciimath("sum_(i=1)^n i^3=((n(n+1))/2)^2", display=True, as_text=as_text)
+    assert group.get("data-asciimath") == "sum_(i=1)^n i^3=((n(n+1))/2)^2" and group.bbox.width > 30
+    latex = svg.math.latex(r"\sum_{i=1}^n i^3=\left(\frac{n(n+1)}{2}\right)^2", engine="ziamath", display=True)
+    assert group.bbox.width == pytest.approx(latex.bbox.width, rel=0.15)
+
+
+def test_asciimath_exports_as_an_office_equation():
+    pytest.importorskip("pptx")
+    doc = svg.Document(120, 60)
+    doc.add(svg.math.asciimath("a/b")).place(60, 30)
+    archive = zipfile.ZipFile(io.BytesIO(svg.export.export(doc, "pptx")))
+    xml = "".join(archive.read(name).decode("utf-8") for name in archive.namelist() if name.endswith(".xml"))
+    assert "<m:f>" in xml and 'descr="a/b"' in xml

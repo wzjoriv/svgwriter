@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._constants import LATEX_SOURCE, MATH_SIZE, MATHML_SOURCE
+from ...._internal._constants import ASCIIMATH_SOURCE, LATEX_SOURCE, MATH_SIZE, MATHML_SOURCE
 from ...._internal._tree import ancestors
 from ._constants import LINE_HEIGHT
 
@@ -107,6 +107,10 @@ def split_equations(document: Document) -> tuple[Document, list[Equation]]:
         box, scale = page_box(copy, group)
         if box is None or group.parent is None:
             continue
+        if group.get(ASCIIMATH_SOURCE) is not None:
+            from ...._internal._math._asciimath import asciimath_to_mathml
+
+            source = asciimath_to_mathml(source)
         equation = Equation(source, box.x, box.y, box.width, box.height, float(group.get(MATH_SIZE) or 0) * scale,
                             mathml=group.get(LATEX_SOURCE) is None, label=str(group.get("aria-label") or ""))
         try:
@@ -256,6 +260,6 @@ def _plain_block(block: Any) -> tuple[tuple[Any, ...], Any]:
 
 
 def _source(element: Element) -> object:
-    """The LaTeX or MathML source an equation group keeps, or None."""
-    found = element.get(LATEX_SOURCE)
-    return found if found is not None else element.get(MATHML_SOURCE)
+    """The LaTeX, MathML or AsciiMath source an equation group keeps, or None."""
+    return next((found for key in (LATEX_SOURCE, MATHML_SOURCE, ASCIIMATH_SOURCE)
+                 if (found := element.get(key)) is not None), None)

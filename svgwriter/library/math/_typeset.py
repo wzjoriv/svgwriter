@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..._internal._constants import (
+    ASCIIMATH_SOURCE,
     DISPLAY_SCALE,
     DVISVGM,
     ENGINES,
@@ -38,7 +39,7 @@ if TYPE_CHECKING:
 
     from ...model.elements.structure import Group
 
-__all__ = ["available_engines", "latex", "mathml"]
+__all__ = ["asciimath", "available_engines", "latex", "mathml"]
 
 
 def latex(source: str, *, display: bool = False, preamble: str = "", engine: str = "auto",
@@ -160,9 +161,52 @@ def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Grou
     label = root.get("alttext") or " ".join(part.strip() for part in root.itertext() if part.strip())
     if display:
         root.set("display", "block")
+    return _remember(_mathml_group(root, as_text), MATHML_SOURCE, source.strip(), ZIAMATH_SIZE, label)
+
+
+def _mathml_group(root: ElementTree.Element, as_text: bool) -> Group:
+    """The MathML *root* typeset by Ziamath."""
     ziamath = _import_ziamath("svg.math.mathml")
     rendered = ziamath.Math(ElementTree.tostring(root, encoding="unicode"), size=ZIAMATH_SIZE)
-    return _remember(_ziamath_group(rendered, as_text=as_text), MATHML_SOURCE, source.strip(), ZIAMATH_SIZE, label)
+    return _ziamath_group(rendered, as_text=as_text)
+
+
+def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> Group:
+    """An AsciiMath formula as an equation group, through MathML and Ziamath.
+
+    Parameters
+    ----------
+    source : str
+        AsciiMath, such as ``"sum_(i=1)^n i^3=((n(n+1))/2)^2"``.
+    display : bool, optional
+        Typeset in display style. Defaults to False.
+    as_text : bool, optional
+        Write real ``<text>`` in the embedded math font instead of outlines,
+        as in :func:`latex`. Defaults to False.
+
+    Returns
+    -------
+    Group
+        The equation in points with the baseline near y = 0. Its
+        ``data-asciimath`` and ``data-math-size`` attributes keep the source and
+        font size; the ``<title>`` and ``aria-label`` hold the source.
+
+    Raises
+    ------
+    ImportError
+        If Ziamath is not installed.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> formula = svg.math.asciimath("x^2 + y^2 = r^2")
+    >>> formula.get("data-asciimath"), formula.get("aria-label")
+    ('x^2 + y^2 = r^2', 'x^2 + y^2 = r^2')
+    """
+    from ..._internal._math._asciimath import asciimath_to_mathml
+
+    root = ElementTree.fromstring(asciimath_to_mathml(source, display=display))
+    return _remember(_mathml_group(root, as_text), ASCIIMATH_SOURCE, source, ZIAMATH_SIZE, source)
 
 
 def available_engines() -> tuple[str, ...]:

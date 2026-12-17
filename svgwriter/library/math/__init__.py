@@ -7,6 +7,8 @@ latex
     A LaTeX formula as an equation group (also ``svg.latex``).
 mathml
     A MathML formula as an equation group.
+asciimath
+    An AsciiMath formula as an equation group.
 
 Attributes
 ----------
@@ -16,7 +18,8 @@ engines
 
 Notes
 -----
-Every equation group keeps its source (``data-latex`` or ``data-mathml``)
+Every equation group keeps its source (``data-latex``, ``data-mathml`` or
+``data-asciimath``)
 and font size (``data-math-size``), carries a ``<title>`` and an
 ``aria-label`` with the source for screen readers, and is written as an
 editable equation by the PowerPoint and Word exports.
@@ -35,16 +38,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from ._typeset import latex, mathml
+    from ._typeset import asciimath, latex, mathml
 
     engines: tuple[str, ...]
 
-__all__ = ["engines", "latex", "mathml"]
+__all__ = ["asciimath", "engines", "latex", "mathml"]
 
 
 def __getattr__(name: str) -> Any:
     """Import the typesetters on first use; ``engines`` is computed on every read."""
-    if name in ("latex", "mathml"):
+    if name in ("asciimath", "latex", "mathml"):
         from . import _typeset
 
         value = getattr(_typeset, name)
