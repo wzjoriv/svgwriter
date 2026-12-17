@@ -269,6 +269,8 @@ def _line_ends(block):
             ends.append(0.0)
         if span.get("x") is not None:
             ends[-1] = float(span.get("x"))
+        if span.get("letter-spacing") is not None:
+            ends[-1] += float(span.get("letter-spacing"))
     return ends
 
 
@@ -284,6 +286,16 @@ def test_justified_lines_reach_the_right_edge(align):
     justified, left = _line_ends(block), _line_ends(plain)
     assert all(a > b for a, b in zip(justified[:-1], left[:-1], strict=True))
     assert (justified[-1] > left[-1]) == (align == PP_ALIGN.DISTRIBUTE)
+
+
+def test_a_one_word_distributed_line_spreads_its_letters():
+    def build(slide):
+        shape = _box(slide, "Unbelievably")
+        shape.text_frame.paragraphs[0].alignment = PP_ALIGN.DISTRIBUTE
+
+    _, (block,) = _blocks(_deck(build))
+    (span,) = _spans(block)
+    assert float(span.get("letter-spacing")) > 0
 
 
 def test_theme_font_references_read_as_the_theme_typefaces():
