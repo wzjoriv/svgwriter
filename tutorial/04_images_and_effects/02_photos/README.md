@@ -116,7 +116,3 @@ poster.save("02_poster.svg")
 print_.save("02_duotone.svg")
 halftone.save("02_halftone.svg")
 ```
-
-```text
-WindowsPath('02_halftone.svg')
-```

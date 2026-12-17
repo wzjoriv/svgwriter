@@ -102,7 +102,3 @@ doc.save("01_pixels.svg")
 board.save("01_compositing.svg")
 blends.save("01_blend.svg")
 ```
-
-```text
-WindowsPath('01_blend.svg')
-```

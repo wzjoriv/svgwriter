@@ -203,7 +203,8 @@ def _execute(notebook: dict[str, Any], workdir: Path, timeout: int, kernel: str,
             for output in cell.get("outputs", []):
                 if output.get("data"):
                     output["data"] = hook(output["data"])
-            cell["outputs"] = [output for output in cell.get("outputs", []) if output.get("data", True)]
+            if "outputs" in cell:
+                cell["outputs"] = [output for output in cell["outputs"] if output.get("data", True)]
         _drop(cell.get("outputs", []), drop)
     result["metadata"] = notebook["metadata"]
     return result
