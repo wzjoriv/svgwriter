@@ -42,8 +42,7 @@ def test_relative_units_refuse_arrays(unit):
 def test_scalars_stay_quantities():
     assert type(svg.mm(2)) is Length and type(2 * svg.mm) is Length and type(np.float64(2) * svg.mm) is Length
     assert type(svg.deg(30)) is Angle and type(svg.deg(np.float64(30))) is Angle
-    with pytest.raises(TypeError):
-        svg.mm(2) + 1
+    assert svg.mm(2) + np.float64(96) == svg.mm(27.4) and type(svg.mm(2) + np.float64(96)) is Length
 
 
 def test_arrays_drive_points_batches_and_placement():
