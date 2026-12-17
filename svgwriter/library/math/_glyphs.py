@@ -8,6 +8,8 @@ import base64
 import hashlib
 import io
 import threading
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
@@ -61,16 +63,18 @@ class PlacedGlyph:
     color: str | None
 
 
-def typeset(expression: Any) -> tuple[Element, list[PlacedGlyph]]:
-    """Lay out a Ziamath *expression*: its SVG and every glyph it drew.
+def typeset(make: Callable[[], Any]) -> tuple[Element, list[PlacedGlyph]]:
+    """Build a Ziamath expression with *make* and lay it out: its SVG and every glyph it drew.
 
     Size variants are glyphs of their own; an assembled delimiter or radical
-    gives one entry per piece, offset as the font's assembly places it.
+    gives one entry per piece, offset as the font's assembly places it. The
+    expression is built and drawn with Ziamath's default settings, whatever
+    other code set globally (ziaplot switches identifiers to sans-serif on import).
 
     Parameters
     ----------
-    expression : ziamath.Math
-        The formula.
+    make : callable
+        Returns the formula (a ``ziamath.Math``); called while the defaults hold.
 
     Returns
     -------
@@ -80,7 +84,7 @@ def typeset(expression: Any) -> tuple[Element, list[PlacedGlyph]]:
     Examples
     --------
     >>> import ziamath
-    >>> root, glyphs = typeset(ziamath.Math.fromlatex("x^2", size=10))
+    >>> root, glyphs = typeset(lambda: ziamath.Math.fromlatex("x^2", size=10))
     >>> [g.char for g in glyphs]
     ['x', '2']
     """
@@ -96,13 +100,33 @@ def typeset(expression: Any) -> tuple[Element, list[PlacedGlyph]]:
             placed.extend(_pieces(node, x, y))
         return original(node, x, y, svg)
 
-    with _DRAWING:
+    with _DRAWING, _ziamath_defaults():
         drawable.Glyph.draw = draw  # type: ignore[method-assign]
         try:
-            rendered = expression.svg()
+            rendered = make().svg()
         finally:
             drawable.Glyph.draw = original  # type: ignore[method-assign]
     return parse(rendered), placed
+
+
+@contextmanager
+def _ziamath_defaults() -> Iterator[None]:
+    """Ziamath's global settings at their defaults for the block, then as they were."""
+    from ziamath.config import Config, config
+
+    defaults = Config()
+    names = ("math", "text", "debug", "numbering", "minsizefraction")
+    saved = {name: getattr(config, name) for name in names}
+    svg2 = config.svg2
+    try:
+        for name in names:
+            setattr(config, name, getattr(defaults, name))
+        config.svg2 = True
+        yield
+    finally:
+        for name, value in saved.items():
+            setattr(config, name, value)
+        config.svg2 = svg2
 
 
 def _pieces(node: Any, x: float, y: float) -> list[PlacedGlyph]:

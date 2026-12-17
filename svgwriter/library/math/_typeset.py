@@ -40,6 +40,7 @@ from ..._internal._platform import available, missing
 from ..._internal._tools import find_tool, run_tool, svg_document
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from typing import Any
 
     from ...model.elements.structure import Group
@@ -203,8 +204,8 @@ def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equa
 def _mathml_group(root: ElementTree.Element, as_text: bool) -> Group:
     """The MathML *root* typeset by Ziamath."""
     ziamath = _import_ziamath("svg.math.mathml")
-    rendered = ziamath.Math(ElementTree.tostring(root, encoding="unicode"), size=ZIAMATH_SIZE)
-    return _ziamath_group(rendered, as_text=as_text)
+    text = ElementTree.tostring(root, encoding="unicode")
+    return _ziamath_group(lambda: ziamath.Math(text, size=ZIAMATH_SIZE), as_text=as_text)
 
 
 def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> Equation:
@@ -343,19 +344,19 @@ def _import_ziamath(action: str) -> Any:
     return ziamath
 
 
-def _ziamath_latex(source: str, display: bool) -> Any:
-    """A Ziamath expression of the LaTeX *source*."""
+def _ziamath_latex(source: str, display: bool) -> Callable[[], Any]:
+    """What builds the Ziamath expression of the LaTeX *source*."""
     ziamath = _import_ziamath("svg.math.latex with Ziamath")
     if "$" in source:
-        return ziamath.Latex(source, size=ZIAMATH_SIZE)
-    return ziamath.Math.fromlatex(source, size=ZIAMATH_SIZE, mathstyle="display" if display else "text")
+        return lambda: ziamath.Latex(source, size=ZIAMATH_SIZE)
+    return lambda: ziamath.Math.fromlatex(source, size=ZIAMATH_SIZE, mathstyle="display" if display else "text")
 
 
-def _ziamath_group(expression: Any, *, as_text: bool) -> Group:
-    """The Ziamath *expression* as outlines, or as text in an embedded subset of its math font."""
+def _ziamath_group(make: Callable[[], Any], *, as_text: bool) -> Group:
+    """The Ziamath expression *make* builds, as outlines or as text in an embedded subset of its math font."""
     from ._glyphs import outline_group, text_group, typeset
 
-    rendered, placed = typeset(expression)
+    rendered, placed = typeset(make)
     return text_group(rendered, placed) if as_text else outline_group(rendered)
 
 

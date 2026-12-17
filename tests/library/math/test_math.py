@@ -237,3 +237,15 @@ def test_tex_formulas_in_one_document_keep_their_own_glyphs():
     second = r"\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}"
     alone, after = drawn(second), drawn(r"\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}", second)
     assert np.abs(alone - after).mean() < PIXEL_TOLERANCE
+
+
+@pytest.mark.parametrize("as_text", [False, True])
+def test_ziamath_settings_made_elsewhere_do_not_change_equations(monkeypatch, as_text):
+    """ziaplot sets Ziamath's identifiers to sans-serif on import; equations keep the default look."""
+    from ziamath import config
+
+    before = svg.math.latex("a+b", engine="ziamath", as_text=as_text).to_string()
+    monkeypatch.setattr(config.math, "variant", "sans")
+    monkeypatch.setattr(config, "svg2", False)
+    assert svg.math.latex("a+b", engine="ziamath", as_text=as_text).to_string() == before
+    assert config.math.variant == "sans" and not config.svg2
