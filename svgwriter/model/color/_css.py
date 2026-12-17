@@ -12,7 +12,7 @@ from ..._internal._numbers import format_number
 from ._channels import ColorChannels
 from ._constants import CSS_FUNCTIONS, DEGREES
 from ._space import SRGB
-from ._spaces import color_space
+from ._spaces import REGISTERED, color_space
 from ._svg_text import device_text
 
 if TYPE_CHECKING:
@@ -37,7 +37,8 @@ class ColorText(ColorChannels):
             sRGB gamut. ``"hsl"`` and ``"hwb"`` write those sRGB functions. ``"lab"``, ``"lch"``,
             ``"oklab"`` and ``"oklch"`` write their own functions and ``"srgb-linear"``,
             ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz"``, ``"xyz-d65"`` and ``"xyz-d50"`` write
-            ``color(<space> ...)``; these keep colours outside the sRGB gamut. Defaults to None, the
+            ``color(<space> ...)``; these keep colours outside the sRGB gamut. A space registered in
+            ``svg.registry.color_space`` writes its ``css`` fallback (``"oklch"`` unless it names another). Defaults to None, the
             colour's own :attr:`space`: a ``"cmyk"`` colour writes ``device-cmyk(...)`` and a profile colour
             its sRGB fallback and ``icc-color(name, ...)``, as :meth:`svg_value` does.
         precision : int, optional
@@ -83,6 +84,8 @@ class ColorText(ColorChannels):
             return f"{device[:-1]}{alpha})"  # type: ignore[index]
         space = space or str(self._space)  # type: ignore[assignment]
         target = color_space(str(space))
+        if target in REGISTERED:
+            space = target = REGISTERED[target].css
         name = str(space).replace("_", "-")
         if target == "srgb":
             if self.a == 1.0:

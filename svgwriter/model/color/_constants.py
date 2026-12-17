@@ -64,6 +64,11 @@ __all__ = [
     "POLAR_SPACES",
     "HUE_METHODS",
     "COLOR_SPACE_NAMES",
+    "BUILTIN_PROFILES",
+    "CSS_FALLBACK_SPACE",
+    "PROFILE_SPACE_INTENT",
+    "SPACE_PREVIEW_CELL",
+    "SPACE_PREVIEW_STEPS",
     "REC2020_ALPHA",
     "REC2020_BETA",
     "REC2020_GAMMA",
@@ -283,6 +288,16 @@ COLOR_SPACE_NAMES: Final = {"srgb": "srgb", "srgb-linear": "srgb-linear", "displ
                             "xyz": "xyz-d65", "xyz-d65": "xyz-d65", "xyz-d50": "xyz-d50", "hsl": "hsl", "hwb": "hwb",
                             "lch": "lch", "oklch": "oklch"}
 """Each CSS ``color-mix()`` space name and the colour space it means."""
+CSS_FALLBACK_SPACE: Final = "oklch"
+"""Where ``to_css()`` writes a colour of a registered space CSS cannot name: it has no gamut, so nothing is lost."""
+PROFILE_SPACE_INTENT: Final = "relative"
+"""The LittleCMS intent of a colour space made from an ICC profile: colorimetric, so values round-trip."""
+SPACE_PREVIEW_STEPS: Final = 16
+"""Swatches per channel in a colour space's preview."""
+SPACE_PREVIEW_CELL: Final = 10
+"""The side of one preview swatch, in px."""
+BUILTIN_PROFILES: Final = {"srgb": "sRGB", "display-p3": "Display P3"}
+"""The built-in ICC profiles named after a LittleCMS built-in (``"coated-cmyk"`` is built separately)."""
 POLAR_SPACES: Final = frozenset({"lch", "oklch"})
 """The lab-like spaces whose third channel is a hue in degrees."""
 HUE_METHODS: Final = frozenset({"shorter", "longer", "increasing", "decreasing"})

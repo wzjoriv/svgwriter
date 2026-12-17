@@ -169,10 +169,12 @@ PaintLike: TypeAlias = Paint | str | Element | Sequence[float] | None
 ColorSpaceName: TypeAlias = Literal[
     "srgb", "srgb-linear", "display-p3", "a98-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d65", "xyz-d50",
     "hsl", "hwb", "lch", "oklch",
-]
-"""A colour space by its CSS ``color-mix()`` name (``-`` or ``_``), for ``Color.mix(space=)`` and ``to_css()``."""
+] | str
+"""A colour space by its CSS ``color-mix()`` name (``-`` or ``_``) or a name registered in ``svg.registry.color_space``,
+for ``Color.mix(space=)``, ``color.to()`` and ``to_css()``."""
 ProfileLike: TypeAlias = "bytes | str | os.PathLike[str] | lcms2.Profile"
-"""An ICC profile: its bytes, a path to the file, or a loaded ``lcms2.Profile`` (``Color(..., profile=)``)."""
+"""An ICC profile: a name from ``svg.colors.profiles``, its bytes, a path to the file, or a loaded ``lcms2.Profile``
+(``Color(..., profile=)``)."""
 HueMethod: TypeAlias = Literal["shorter", "longer", "increasing", "decreasing"]
 """A CSS hue interpolation method: which way a hue travels round the wheel when mixing in a polar space."""
 FillRule: TypeAlias = _FillRule

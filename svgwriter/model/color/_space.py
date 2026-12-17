@@ -12,7 +12,7 @@ from typing import Any
 from ._constants import CMYK_CHANNELS, COLOR_CHANNELS
 from ._spaces import color_space
 
-__all__ = ["CMYK", "SRGB", "ColorSpace", "css_space", "profile_space", "space_of"]
+__all__ = ["CMYK", "SRGB", "ColorSpace", "css_space", "forget", "profile_space", "space_of"]
 
 
 class ColorSpace(str):
@@ -119,6 +119,12 @@ def css_space(name: str) -> ColorSpace:
     return found
 
 
+def forget(name: str) -> None:
+    """Drop the interned space *name* (a registered space that was replaced or removed)."""
+    for key in [key for key, space in _INTERNED.items() if isinstance(key, str) and str(space) == name and space.profile is None]:
+        del _INTERNED[key]
+
+
 def profile_space(profile: Any) -> ColorSpace:
     """The interned space of an ``lcms2.Profile``: the same profile bytes always give the same space.
 
@@ -139,7 +145,8 @@ def profile_space(profile: Any) -> ColorSpace:
 
 
 def space_of(space: str | None = None, profile: Any = None) -> ColorSpace:
-    """The space ``space=`` and ``profile=`` name together; *profile* is bytes, a path or an ``lcms2.Profile``.
+    """The space ``space=`` and ``profile=`` name together; *profile* is a name from ``svg.colors.profiles``,
+    bytes, a path or an ``lcms2.Profile``.
 
     Raises
     ------
@@ -168,6 +175,14 @@ def space_of(space: str | None = None, profile: Any = None) -> ColorSpace:
 def _profile(profile: Any) -> Any:
     from ..._internal._color._icc import load_profile
 
+    if isinstance(profile, str):
+        from ._registry import PROFILES
+
+        found = PROFILES.find(profile)
+        if found is not None:
+            return found
+        if not Path(profile).is_file():
+            raise PROFILES.missing(profile)
     if isinstance(profile, (bytes, bytearray, memoryview)):
         data = bytes(profile)
     elif isinstance(profile, (str, PathLike)):

@@ -14,9 +14,9 @@ from dataclasses import dataclass
 from typing import Final
 
 from ._space import ColorSpace
-from ._spaces import color_space
+from ._spaces import REGISTERED, color_space
 
-__all__ = ["SPACE_INFO", "SpaceInfo", "space_channel", "space_channel_names", "space_info"]
+__all__ = ["SPACE_INFO", "SpaceInfo", "forget", "space_channel", "space_channel_names", "space_info"]
 
 Range = tuple[float | None, float | None]
 
@@ -108,6 +108,13 @@ def _device(space: ColorSpace) -> SpaceInfo:
     return SpaceInfo(str(space), names, ((0.0, 1.0),) * len(names))
 
 
+def _registered(name: str) -> SpaceInfo:
+    """A space registered in ``svg.registry.color_space``: its own channel names, ranges and hue."""
+    space = REGISTERED[name]
+    ranges = space.ranges or ((None, None),) * len(space.channels)
+    return SpaceInfo(name, tuple((channel,) for channel in space.channels), ranges, space.hue)
+
+
 class _Table(Mapping[str, SpaceInfo]):
     """The spaces by canonical name; each :class:`SpaceInfo` is built from lcms2 on first lookup and kept."""
 
@@ -120,19 +127,26 @@ class _Table(Mapping[str, SpaceInfo]):
         except KeyError:
             if isinstance(name, ColorSpace) and name.device:
                 return self._built.setdefault(name, _device(name))
+            if name in REGISTERED:
+                return self._built.setdefault(name, _registered(name))
             if name not in _ROWS:
                 raise
             return self._built.setdefault(name, _build(name))
 
     def __iter__(self) -> Iterator[str]:
-        return iter(_ROWS)
+        return iter([*_ROWS, *REGISTERED])
 
     def __len__(self) -> int:
-        return len(_ROWS)
+        return len(_ROWS) + len(REGISTERED)
 
 
 SPACE_INFO: Final[Mapping[str, SpaceInfo]] = _Table()
 """Every colour space by canonical name."""
+
+
+def forget(name: str) -> None:
+    """Drop the kept :class:`SpaceInfo` of *name* (a registered space that was replaced or removed)."""
+    SPACE_INFO._built.pop(name, None)  # type: ignore[attr-defined]
 
 
 def space_info(space: str) -> SpaceInfo:

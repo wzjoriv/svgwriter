@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-from svgwriter.model.color._spaces import SPACES, convert, lab_to_srgb, oklab_to_srgb, srgb_to_oklab
+from svgwriter.model.color._constants import WHITE_POINT_ROOT
+from svgwriter.model.color._spaces import TREE, convert, lab_to_srgb, oklab_to_srgb, srgb_to_oklab
 
 SAMPLE = (0.3, 0.6, 0.9)
 
 
-@pytest.mark.parametrize("space", sorted(SPACES))
+@pytest.mark.parametrize("space", sorted({*TREE, WHITE_POINT_ROOT}))
 def test_every_space_round_trips_through_srgb(space):
     there = convert(SAMPLE, "srgb", space)
     assert convert(there, space, "srgb") == pytest.approx(SAMPLE, abs=1e-6)
