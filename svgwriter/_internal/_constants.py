@@ -213,6 +213,8 @@ __all__ = [
     "STROKE",
     "SVG_NS",
     "SYNCBASE_RE",
+    "SVG_VIEW_PART_RE",
+    "SVG_VIEW_RE",
     "SYNC_DEPTH",
     "SVG_VERSION",
     "SWATCH",
@@ -524,6 +526,10 @@ USE_NESTING: Final = 16
 VISIBLE_OVERFLOW: Final = frozenset({"visible", "auto"})
 SYNCBASE_RE: Final = re.compile(r"^\s*([^\s.;+-][^;]*?)\.(begin|end)\s*(?:([+-])\s*(\S.*?))?\s*$")
 SYNC_DEPTH: Final = 32
+SVG_VIEW_RE: Final = re.compile(r"svgView\((.*)\)")
+"""An SVG view specification fragment (``#svgView(viewBox(0,0,10,10))``); group 1 holds its parts."""
+SVG_VIEW_PART_RE: Final = re.compile(r"(\w+)\(((?:[^()]|\([^()]*\))*)\)")
+"""One part of an SVG view specification (``viewBox(0,0,10,10)``, ``transform(rotate(20))``)."""
 EVENTBASE_RE: Final = re.compile(
     r"^\s*(?:([^\s;+-][^;]*?)\.)?(accessKey\(.\)|[A-Za-z][\w-]*)\s*(?:([+-])\s*(\S.*?))?\s*$")
 """A SMIL event begin: ``click``, ``button.mouseover+1s`` or ``accessKey(a)``; groups are the source id, the event,

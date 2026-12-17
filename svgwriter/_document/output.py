@@ -656,10 +656,14 @@ class Output:
     def open(cls, path: PathLike, *, format: str | None = None, **options: Any) -> Document:
         """Read any registered input format (SVG, SVGZ, PNG, JPEG, ...), chosen by content and extension.
 
+        An SVG path may end in a view fragment, as a link would: ``"map.svg#north"`` shows the ``<view
+        id="north">`` and ``"map.svg#svgView(viewBox(0,0,50,50))"`` the given ``viewBox``,
+        ``preserveAspectRatio`` and ``transform``.
+
         Parameters
         ----------
         path : str or os.PathLike
-            The file to read.
+            The file to read, with an optional ``#fragment``.
         format : str, optional
             Format name or extension. Defaults to None, which follows the
             content and the extension of `path` (see
@@ -692,11 +696,15 @@ class Output:
         ...     print(len(Document.open(path)))
         0
         """
+        from .._internal._views import apply_view, split_fragment
         from ..formats.export import load
 
+        path, fragment = split_fragment(path)
         result = load(path, format, **options)
         if isinstance(result, list):
             raise ValueError("these options read every page; use Document.open_all for a list of documents")
+        if fragment:
+            apply_view(result, fragment)
         return result
 
     @classmethod

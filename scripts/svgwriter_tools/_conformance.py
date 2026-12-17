@@ -28,6 +28,8 @@ SVG_FONT_RE = re.compile(rb"<font-face-uri[^>]*href=\"(?![^\"]*Free(?:Sans|Serif
 """An external SVG font other than the suite's copies of the GNU FreeFont faces, which svgwriter draws with the
 nearest installed face."""
 WRONG_REFERENCES = {
+    "animate-elem-85-t": "the reference is of revision 1.3, with yellow and red where the file now animates to cyan",
+    "struct-use-06-b": "the reference shows three red squares; the file draws two green ones and forbids red",
     # Draft tests whose reference PNG contradicts the test file: it misses shapes the file's style rules paint,
     # or shows another colour than its pass criteria ask for.
     "styling-css-09-f": "the reference is blank; the pass criteria ask for seven blue shapes",
@@ -69,11 +71,25 @@ OPERATOR_EVENTS: dict[str, list[tuple[tuple[float, float], str, float]]] = {
                                      ((55.0, 265.0), "click", 5.0)],
     "animate-interact-pevents-01-t": [event for row in range(4) for event in _sweep(75.0 + 60 * row, 92.0, 388.0, 1.0 + row)],
 }
+OPERATOR_LINKS: dict[str, int] = {
+    # Tests whose reference shows the document a link leads to, once the operator follows it: which <a> it is.
+    "linking-a-01-b": 0,
+    "linking-a-03-b": 0,
+}
 OPERATOR_ZOOMS: dict[str, tuple[float, float, float]] = {
     # Tests whose reference shows the viewer zoomed in by hand: the magnification and the pan in pixels.
     "interact-zoom-01-t": (4.0, 80.0, 80.0),
     "interact-zoom-02-t": (4.0, 80.0, 80.0),
 }
+
+
+def _follow(doc: svg.Document, path: Path, name: str) -> svg.Document:
+    """The document the operator's link leads to, opened as a viewer would (with its view fragment)."""
+    if name not in OPERATOR_LINKS:
+        return doc
+    link = [element for element in doc.root.iter() if element.tag == "a"][OPERATOR_LINKS[name]]
+    href = str(link.get("xlink:href") or link.get("href"))
+    return svg.Document.open(f"{(path.parent / href.split('#')[0]).resolve()}#{href.partition('#')[2]}")
 
 
 def _zoom(doc: svg.Document, name: str) -> svg.Document:
@@ -209,7 +225,7 @@ def run_test(path: Path, reference: Path) -> Outcome:
                 expected = Pixels.decode(reference.read_bytes()).rgba()
                 events = OPERATOR_EVENTS.get(name, [])
                 timed = events or doc.root.find(AnimationElement) is not None
-                shown = _zoom(doc.at(SETTLED_TIME, events=events) if timed else doc, name)
+                shown = _zoom(doc.at(SETTLED_TIME, events=events) if timed else _follow(doc, path, name), name)
                 drawn = _rgb(svg.ops.rasterize(shown, pixels=(expected.shape[1], expected.shape[0]), background=BACKGROUND))
                 expected = _rgb(expected)
                 for label in label_boxes(doc, expected.shape):
