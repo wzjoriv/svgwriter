@@ -1,7 +1,10 @@
 // Script of the live preview page (page.html). No places are filled in here.
 //
-// It reads the first state from <script id='svgwriter-state'>, then
-//   - posts the controls' values to /values when one changes, and shows the new drawing,
+// It reads the first state from <script id='svgwriter-state'>. The state lists the views (the tabs): each has
+// a name, its drawing (svg), and optionally the controls it declares itself (form, readouts, error).
+// The script
+//   - shows the controls of the selected tab only, and swaps them when another tab is selected,
+//   - posts a tab's control values to /values?view=<name> when one changes, and shows the tab's new drawing,
 //   - posts to /build when Export is clicked,
 //   - polls /version and refetches /state when the project changed on disk.
 // Element ids starting with svgwriter- are set in page.html.
@@ -20,18 +23,21 @@
   const problem = $('error');
   const build = $('build');
 
-  // state: the latest answer of the server (views, readouts, error, form, version, ...)
-  // tab: index of the shown view; urls: one object URL per view
-  // sent / applied: numbers of the last request sent and of the last answer shown
-  // ctl: aborts the request in flight; timer: the debounce timer
+  // state: the latest answer of the server (views, error, version, ...)
+  // tab: index of the shown view
+  // urls: view name -> object URL of its drawing
+  // groups: view name -> {form: the form's HTML, node: its element in the panel}
+  // flights: view name -> {sent, applied, ctl}: numbers of the last request sent and the last answer shown,
+  //   and the controller that aborts the request in flight
+  // changed: names of the views whose controls moved since the last request
+  // timer: the debounce timer
   let state = JSON.parse($('state').textContent);
-  let form = state.form;
   let tab = 0;
-  let urls = [];
-  let sent = 0;
-  let applied = 0;
-  let ctl = null;
   let timer = 0;
+  const urls = new Map();
+  const groups = new Map();
+  const flights = new Map();
+  const changed = new Set();
 
 
   // ---- Messages ----
@@ -43,6 +49,12 @@
   const fail = t => {
     problem.textContent = t || '';
     problem.hidden = !t;
+  };
+
+  // The error to show: the shown view's own, else the project's
+  const currentError = () => {
+    const v = state.views[tab];
+    return v && v.error !== undefined ? v.error : state.error;
   };
 
 
@@ -61,19 +73,67 @@
     return Number(s ? s.value : f.querySelector('input:checked').value);
   };
 
-  // All values, by field name
-  const values = () => {
+  // All values of one view's controls, by field name
+  const values = name => {
     const v = {};
-    panel.querySelectorAll('.field').forEach(f => {
+    groups.get(name).node.querySelectorAll('.field').forEach(f => {
       v[f.dataset.name] = read(f);
     });
     return v;
   };
 
 
+  // ---- The controls panel: one group per view, only the shown view's group visible ----
+
+  // Make a group for each view that has a form, and rewrite the ones whose form changed
+  const buildGroups = () => {
+    const names = new Set(state.views.map(v => v.name));
+    for (const [name, g] of groups) {
+      if (!names.has(name)) {
+        g.node.remove();
+        groups.delete(name);
+      }
+    }
+    for (const v of state.views) {
+      if (v.form === undefined) continue;
+      let g = groups.get(v.name);
+      if (g && g.form === v.form) continue;
+      if (!g) {
+        g = {node: document.createElement('div')};
+        g.node.className = 'view-controls';
+        g.node.dataset.view = v.name;
+        panel.append(g.node);
+        groups.set(v.name, g);
+      }
+      g.form = v.form;
+      g.node.innerHTML = v.form;
+    }
+  };
+
+  // Show the shown view's group; the panel hides when that view has no controls
+  const showGroup = () => {
+    const v = state.views[tab];
+    for (const [name, g] of groups) g.node.hidden = !v || name !== v.name;
+    const g = v && groups.get(v.name);
+    panel.hidden = !(g && g.form);
+  };
+
+  // Write the readout texts the views carry
+  const writeReadouts = views => {
+    for (const v of views) {
+      const g = groups.get(v.name);
+      if (!g) continue;
+      for (const [n, t] of Object.entries(v.readouts || {})) {
+        const o = g.node.querySelector(`.field[data-name="${CSS.escape(n)}"] output`);
+        if (o) o.textContent = t;
+      }
+    }
+  };
+
+
   // ---- Showing the drawing ----
 
-  // Mark the selected tab and show its drawing (or nothing when there is none)
+  // Mark the selected tab, show its controls and its drawing (or nothing when there is none)
   const show = () => {
     const v = state.views[tab];
     [...tabs.children].forEach((b, i) => {
@@ -81,6 +141,8 @@
       b.tabIndex = i === tab ? 0 : -1;
       if (i === tab) b.scrollIntoView({inline: 'nearest', block: 'nearest'});
     });
+    showGroup();
+    fail(currentError());
     if (!v) {
       canvas.replaceChildren();
       return;
@@ -90,7 +152,7 @@
       img = document.createElement('img');
       canvas.append(img);
     }
-    img.src = urls[tab];
+    img.src = urls.get(v.name);
     img.alt = v.name;
   };
 
@@ -100,27 +162,37 @@
     tabs.children[i]?.focus();
   };
 
-  // Take a new state: rebuild the object URLs and tabs, update readouts, error and status
+  // Take a new state. A partial one lists only the views that changed; the others stay as they were.
   const apply = d => {
-    state = {...state, ...d};
-    urls.forEach(u => URL.revokeObjectURL(u));
-    urls = state.views.map(v => URL.createObjectURL(new Blob([v.svg], {type: 'image/svg+xml'})));
-    tab = Math.min(tab, Math.max(state.views.length - 1, 0));
-    tabs.replaceChildren(...(state.views.length > 1 ? state.views.map((v, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.textContent = v.name;
-      b.onclick = () => pick(i);
-      return b;
-    }) : []));
-    for (const [n, t] of Object.entries(state.readouts || {})) {
-      const o = panel.querySelector(`.field[data-name="${CSS.escape(n)}"] output`);
-      if (o) o.textContent = t;
+    const partial = d.partial === true;
+    const views = partial ? state.views.map(v => ({...v, ...d.views.find(n => n.name === v.name)})) : d.views;
+    state = {...state, ...d, views};
+    const names = new Set(views.map(v => v.name));
+    for (const [name, u] of urls) {
+      if (!names.has(name)) {
+        URL.revokeObjectURL(u);
+        urls.delete(name);
+      }
     }
-    fail(state.error);
+    for (const v of d.views) {
+      if (urls.has(v.name)) URL.revokeObjectURL(urls.get(v.name));
+      urls.set(v.name, URL.createObjectURL(new Blob([v.svg], {type: 'image/svg+xml'})));
+    }
+    tab = Math.min(tab, Math.max(views.length - 1, 0));
+    if (!partial) {
+      tabs.replaceChildren(...(views.length > 1 ? views.map((v, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.textContent = v.name;
+        b.onclick = () => pick(i);
+        return b;
+      }) : []));
+      buildGroups();
+    }
+    writeReadouts(d.views);
     show();
-    say(state.error ? 'Drawing failed; showing the last drawing that worked' : `Rendered in ${state.ms} ms`);
+    say(currentError() ? 'Drawing failed; showing the last drawing that worked' : `Rendered in ${state.ms} ms`);
   };
 
   // Left and right arrows move between tabs
@@ -136,40 +208,48 @@
 
   // ---- Sending the controls' values ----
 
-  // Post the values; an older answer arriving after a newer one is dropped
-  const send = () => {
-    const my = ++sent;
-    if (ctl) ctl.abort();
-    ctl = new AbortController();
+  // Post one view's values; an older answer arriving after a newer one is dropped
+  const send = name => {
+    if (!flights.has(name)) flights.set(name, {sent: 0, applied: 0, ctl: null});
+    const f = flights.get(name);
+    const my = ++f.sent;
+    if (f.ctl) f.ctl.abort();
+    f.ctl = new AbortController();
     const t0 = performance.now();
     say('Rendering…');
-    fetch('/values', {
+    fetch('/values?view=' + encodeURIComponent(name), {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(values()),
-      signal: ctl.signal,
+      body: JSON.stringify(values(name)),
+      signal: f.ctl.signal,
     })
       .then(r => r.json())
       .then(d => {
-        if (my <= applied) return;
-        applied = my;
+        if (my <= f.applied) return;
+        f.applied = my;
         if (d.views === undefined) {
           fail(d.error);
           say('Value not accepted');
           return;
         }
         apply(d);
-        if (!d.error) say(`Rendered in ${d.ms} ms · ${Math.round(performance.now() - t0)} ms round trip`);
+        if (!currentError()) say(`Rendered in ${d.ms} ms · ${Math.round(performance.now() - t0)} ms round trip`);
       })
       .catch(e => {
         if (e.name !== 'AbortError') say('The preview server is not answering');
       });
   };
 
-  // Wait for a pause in the changes before sending
-  const later = () => {
+  // Wait for a pause in the changes before sending; each view that changed sends its own values
+  const later = e => {
+    const g = e.target.closest('.view-controls');
+    if (g) changed.add(g.dataset.view);
     clearTimeout(timer);
-    timer = setTimeout(send, state.debounce);
+    timer = setTimeout(() => {
+      const names = [...changed];
+      changed.clear();
+      names.forEach(send);
+    }, state.debounce);
   };
 
   panel.addEventListener('input', later);
@@ -190,7 +270,7 @@
           say('Build failed');
           return;
         }
-        fail(state.error);
+        fail(currentError());
         say(`Wrote ${d.files.length} files in ${(d.ms / 1000).toFixed(1)} s: ${d.files.join(', ')}`);
       })
       .catch(() => say('The preview server is not answering'))
@@ -202,7 +282,7 @@
 
   // ---- Following changes on disk ----
 
-  // Poll the version; when it differs, fetch the new state (and the new controls if they changed)
+  // Poll the version; when it differs, fetch the new state (with the controls of every view)
   setInterval(() => fetch('/version')
     .then(r => r.text())
     .then(v => {
@@ -211,11 +291,6 @@
         .then(r => r.json())
         .then(d => {
           if (d.follow) tab = d.views.length - 1;
-          if (d.form !== form) {
-            form = d.form;
-            panel.innerHTML = form;
-            panel.hidden = !form;
-          }
           apply(d);
         });
     })

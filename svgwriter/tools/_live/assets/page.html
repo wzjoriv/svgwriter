@@ -11,8 +11,7 @@
     {{ backdrop_style }} a ready-made style attribute (with a leading space) for a custom backdrop, or empty
     {{ build_hidden }}   " hidden" to hide the Export button, or empty
     {{ panel_hidden }}   " hidden" to hide the controls panel, or empty
-    {{ form }}           the controls' HTML (built in _form.py)
-    {{ state }}          the page's first state as JSON; page.js reads it
+    {{ state }}          the page's first state as JSON; page.js reads it, and builds the controls from it
 
   Comments and layout are removed when the file is loaded, so write it for people.
   Keep an attribute that is followed by a place on the same line, as in id='x'{{ build_hidden }}.
@@ -42,8 +41,8 @@
     <pre id='svgwriter-error' class='error' role='alert' hidden></pre>
   </section>
 
-  <!-- The controls -->
-  <aside id='svgwriter-panel' class='panel' aria-label='Controls'{{ panel_hidden }}>{{ form }}</aside>
+  <!-- The controls of the shown tab (page.js fills it: one group per tab, built in _form.py) -->
+  <aside id='svgwriter-panel' class='panel' aria-label='Controls'{{ panel_hidden }}></aside>
 </main>
 
 <!-- First state, then the script that uses it -->

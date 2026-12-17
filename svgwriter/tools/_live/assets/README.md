@@ -6,13 +6,17 @@ the served page stays small. Edit freely: indent, add comments, put one rule or 
 
 | File | What it is | Places filled in |
 | --- | --- | --- |
-| `page.html` | The page: top bar, drawing, status, error text, controls panel | `{{ title }}`, `{{ style }}`, `{{ script }}`, `{{ layout }}`, `{{ fit }}`, `{{ backdrop }}`, `{{ backdrop_style }}`, `{{ build_hidden }}`, `{{ panel_hidden }}`, `{{ form }}`, `{{ state }}` |
+| `page.html` | The page: top bar, drawing, status, error text, controls panel | `{{ title }}`, `{{ style }}`, `{{ script }}`, `{{ layout }}`, `{{ fit }}`, `{{ backdrop }}`, `{{ backdrop_style }}`, `{{ build_hidden }}`, `{{ panel_hidden }}`, `{{ state }}` |
 | `page.css` | Colors, layout and the controls' look; put in `{{ style }}` | none |
-| `page.js` | Draws the views, sends control values, exports, follows file changes; put in `{{ script }}` | none |
+| `page.js` | Draws the views, shows the controls of the selected tab, sends their values, exports, follows file changes; put in `{{ script }}` | none |
 
 A place is written `{{ name }}` and is replaced by `render_page` in `svgwriter/tools/_live/_page.py` (called from
 `tools/show/_server.py` and `tools/project/_server.py`). A name with no value is an error. What each place means is
 listed at the top of `page.html`.
+
+Every tab (view) in the page state may carry its own controls (`form`, `readouts`, `error`): `page.js` keeps one
+group of controls per tab, shows the selected tab's group and posts a group's values to `/values?view=<tab name>`,
+which redraws that tab alone.
 
 Two more style sheets live next to other tools and follow the same rules:
 

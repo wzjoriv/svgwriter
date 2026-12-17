@@ -287,6 +287,11 @@ main:has(.panel[hidden]) {
   container-type: inline-size;
 }
 
+/* One group of controls per tab; page.js shows the shown tab's and hides the rest */
+.view-controls[hidden] {
+  display: none;
+}
+
 .svgwriter-controls {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
