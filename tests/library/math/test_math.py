@@ -27,7 +27,7 @@ def _grey(group: svg.Group) -> np.ndarray:
     doc = svg.Document(160, 90)
     doc.rect(0, 0, 160, 90, fill="white")
     doc.add(group).place(80, 45)
-    return doc.to("numpy", scale=3)[..., :3].mean(axis=2)
+    return doc.to("numpy", scale=3)[..., :3].mean(axis=2) * 255
 
 
 def test_math_namespace_shares_latex_with_the_top_level():
@@ -166,3 +166,74 @@ def test_equations_reopen_as_equations(notation, source):
 def test_a_group_without_source_has_no_notation():
     with pytest.raises(ValueError, match="no source"):
         _ = svg.math.Equation().notation
+
+
+ENVIRONMENTS = {
+    "align": r"\begin{align} a &= b + c \\ d &= e \end{align}",
+    "align*": r"\begin{align*} a &= b + c \\ d &= e \end{align*}",
+    "gather": r"\begin{gather} a = b \\ c = d \end{gather}",
+    "cases": r"f(x) = \begin{cases} 1 & x > 0 \\ 0 & \text{otherwise} \end{cases}",
+    "matrix": r"\begin{matrix} a & b \\ c & d \end{matrix}",
+    "pmatrix": r"\begin{pmatrix} a & b \\ c & d \end{pmatrix}",
+    "bmatrix": r"\begin{bmatrix} a & b \\ c & d \end{bmatrix}",
+    "vmatrix": r"\begin{vmatrix} a & b \\ c & d \end{vmatrix}",
+    "split": r"\begin{split} a &= b + c \\ &= d \end{split}",
+    "multline": r"\begin{multline} a + b + c \\ + d + e \end{multline}",
+}
+TEX = pytest.mark.skipif("tex" not in svg.math.engines, reason="needs latex and dvisvgm")
+
+
+@pytest.mark.parametrize("engine", [pytest.param("tex", marks=TEX), "ziamath"])
+@pytest.mark.parametrize("name", ENVIRONMENTS)
+def test_environments_typeset_on_tex_and_ziamath(engine, name):
+    box = svg.math.latex(ENVIRONMENTS[name], engine=engine, display=True).bbox
+    assert box.width > 5 and box.height > 10  # two rows at least
+
+
+@pytest.mark.parametrize("name", ENVIRONMENTS)
+def test_mathtext_names_the_environment_and_who_handles_it(name):
+    with pytest.raises(svg.errors.DiagramToolError, match=r"begin\{.*mathtext.*Ziamath"):
+        svg.math.latex(ENVIRONMENTS[name], engine="mathtext")
+
+
+def test_auto_skips_engines_without_the_environment(monkeypatch):
+    from svgwriter.library.math import _typeset
+
+    monkeypatch.setattr(_typeset, "available_engines", lambda: ("ziamath", "mathtext"))
+    assert svg.math.latex(ENVIRONMENTS["pmatrix"]).get("data-math-size") is not None
+    monkeypatch.setattr(_typeset, "available_engines", lambda: ("mathtext",))
+    with pytest.raises(svg.errors.DiagramToolError, match=r"pmatrix.*Ziamath \(pip install"):
+        svg.math.latex(ENVIRONMENTS["pmatrix"])
+
+
+def test_environments_only_tex_handles_say_so(monkeypatch):
+    from svgwriter.library.math import _typeset
+
+    monkeypatch.setattr(_typeset, "available_engines", lambda: ("ziamath", "mathtext"))
+    with pytest.raises(svg.errors.DiagramToolError, match=r"eqnarray.*needs real TeX"):
+        svg.math.latex(r"\begin{eqnarray} a &=& b \end{eqnarray}")
+
+
+@pytest.mark.parametrize("engine", [pytest.param("tex", marks=TEX), "ziamath", "mathtext"])
+def test_equations_take_the_colour_set_on_them(engine):
+    doc = svg.Document(60, 30)
+    doc.rect(0, 0, 60, 30, fill="white")
+    doc.add(svg.math.latex(r"\frac{1}{n^2}", engine=engine, display=True).update(fill="#ff0000")).place(30, 15)
+    pixels = (doc.to("numpy", scale=3)[..., :3] * 255).astype(int)
+    inked = pixels.sum(axis=2) < 600
+    assert inked.any() and (pixels[inked][:, 0] > pixels[inked][:, 1] + 60).mean() > 0.8
+
+
+@TEX
+def test_tex_formulas_in_one_document_keep_their_own_glyphs():
+    """dvisvgm names glyphs alike in every formula; a second formula must not draw the first one's glyphs."""
+    def drawn(*sources):
+        doc = svg.Document(200, 120)
+        doc.rect(0, 0, 200, 120, fill="white")
+        for index, source in enumerate(sources):
+            doc.add(svg.math.latex(source, engine="tex", display=True)).scale(2).place(100, 30 + 60 * (index + 2 - len(sources)))
+        return doc.to("numpy", scale=2)[120:, :, :3].mean(axis=2) * 255
+
+    second = r"\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}"
+    alone, after = drawn(second), drawn(r"\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}", second)
+    assert np.abs(alone - after).mean() < PIXEL_TOLERANCE

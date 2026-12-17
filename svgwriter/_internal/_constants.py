@@ -94,6 +94,10 @@ __all__ = [
     "LAYER_SEPARATOR",
     "MATH_SIZE",
     "MATHML_SOURCE",
+    "ENVIRONMENT_RE",
+    "ID_REFERENCE_RE",
+    "TEX_DISPLAY_ENVIRONMENTS",
+    "ZIAMATH_ENVIRONMENTS",
     "ASCIIMATH_SOURCE",
     "MATH_FAMILY",
     "MATH_FONT_FORMAT",
@@ -550,6 +554,18 @@ TEX_SIZE: Final = 10.0
 LATEX_SOURCE: Final = "data-latex"
 MATH_SIZE: Final = "data-math-size"
 MATHML_SOURCE: Final = "data-mathml"
+ID_REFERENCE_RE: Final = re.compile(r"#([A-Za-z_][\w.:-]*)")
+"""An id reference (``#name``) inside an ``href`` or ``url(...)`` value."""
+ENVIRONMENT_RE: Final = re.compile(r"\\begin\{([^}]+)\}")
+"""The name of every ``\\begin{...}`` environment in a LaTeX source."""
+TEX_DISPLAY_ENVIRONMENTS: Final = frozenset({
+    "equation", "equation*", "align", "align*", "gather", "gather*", "multline", "multline*", "flalign", "flalign*",
+    "alignat", "alignat*", "eqnarray", "eqnarray*", "displaymath"})
+"""LaTeX environments that start math mode themselves, so TeX gets them without ``$...$``."""
+ZIAMATH_ENVIRONMENTS: Final = frozenset({
+    "equation", "equation*", "align", "align*", "aligned", "gather", "gather*", "gathered", "multline", "multline*",
+    "split", "cases", "matrix", "pmatrix", "bmatrix", "Bmatrix", "vmatrix", "Vmatrix", "smallmatrix", "array"})
+"""LaTeX environments Ziamath typesets (checked by rendering each one); mathtext typesets none."""
 ASCIIMATH_SOURCE: Final = "data-asciimath"
 MATH_FAMILY: Final = "svgwriter-math-{digest}"
 """The ``@font-face`` family of an embedded math font subset, named by a digest of its bytes."""

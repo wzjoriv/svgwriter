@@ -44,7 +44,7 @@ class PlacedGlyph:
     size : float
         Font size, in points.
     color : str or None
-        The ``mathcolor``, or None for the default black.
+        The ``mathcolor``, or None to take the equation's own colour.
 
     Examples
     --------
@@ -149,11 +149,20 @@ def outline_group(root: Element) -> Group:
     for element in list(root.iter()):
         if element.tag == "use":
             path = element.to_path()
-            path.set("fill", element.get("fill") or "black")
+            color = element.get("fill")
+            path.set("fill", None if color in (None, "black") else color)
             group.add(path)
         elif _is_shape(element):
-            group.add(element.clone())
+            group.add(_inheriting(element.clone()))
     return group
+
+
+def _inheriting(element: Element) -> Element:
+    """*element* without Ziamath's default black, so the equation takes the colour set on it."""
+    for key in ("fill", "stroke"):
+        if element.get(key) == "black":
+            element.set(key, None)
+    return element
 
 
 def _is_shape(element: Element) -> bool:
@@ -212,12 +221,12 @@ def text_group(root: Element, placed: list[PlacedGlyph]) -> Group:
                  for family, url in dict(families.values()).items()]
         group.add(StyleTag("\n".join(rules)))
         spans = [TSpan(char, x=round(item.x, 3), y=round(item.y, 3), font_family=families[(font, slot)][0],
-                       font_size=round(item.size, 3), fill=item.color or "black")
+                       font_size=round(item.size, 3), fill=item.color)
                  for item, (font, slot, char) in zip(placed, chosen, strict=True)]
         group.add(Text(*spans))
     for element in list(root.iter()):
         if _is_shape(element):
-            group.add(element.clone())
+            group.add(_inheriting(element.clone()))
     return group
 
 
