@@ -39,6 +39,21 @@ BOX_POINTS: Final[dict[str, tuple[float, float]]] = {
 }
 """Named points of a box as fractions of its width and height, from the top-left corner."""
 
+CENTER_SPELLINGS: Final = frozenset({"centre", "middle"})
+"""Other spellings of ``center`` in a point name (``"centre"``, ``"top_middle"``)."""
+
+
+def point_name(name: str) -> str:
+    """*name* with ``centre`` and ``middle`` spelled ``center``, as :data:`BOX_POINTS` names it.
+
+    Examples
+    --------
+    >>> from svgwriter.model.pathdata._constants import point_name
+    >>> point_name("centre"), point_name("top_middle"), point_name("left")
+    ('center', 'top_center', 'left')
+    """
+    return "_".join("center" if part in CENTER_SPELLINGS else part for part in name.split("_"))
+
 NUMBER_RE: Final = re.compile(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
 SEPARATORS: Final = " \t\r\n,"
 ARITY: Final = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7, "Z": 0}

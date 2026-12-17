@@ -12,6 +12,7 @@ from ...._internal._frames import convert, convert_edge, space_of, spaced, space
 from ...._internal._page import split_length
 from ...._internal._points import is_point
 from ...._internal._tree import settle_parent
+from ...pathdata._constants import point_name
 from ...pathdata.data import BBox
 from ...transform.matrix import Point
 from ._constants import BASELINE, BASELINE_POINTS, ORIGIN
@@ -98,6 +99,7 @@ class Placement(Points, _Host):
     @anchor.setter
     def anchor(self, value: Pivot | None) -> None:
         if isinstance(value, str):
+            value = point_name(value)
             self._check_point_name(value)
             self._anchor = value
             return
@@ -111,7 +113,7 @@ class Placement(Points, _Host):
         return type(self)._baseline_point is not Placement._baseline_point
 
     def _check_point_name(self, name: str) -> None:
-        if name not in self._point_names():
+        if point_name(name) not in self._point_names():
             raise ValueError(f"unknown pivot {name!r} for <{self.tag}>; choose one of "  # type: ignore[attr-defined]
                              f"{', '.join(self._point_names())}")
 
@@ -121,6 +123,7 @@ class Placement(Points, _Host):
 
     def _local_point(self, name: str) -> Point:
         """A named pivot in local coordinates, read on the current local box."""
+        name = point_name(name)
         self._check_point_name(name)
         if name == ORIGIN:
             return Point(0.0, 0.0)

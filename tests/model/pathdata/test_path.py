@@ -183,3 +183,14 @@ def test_a_parsed_path_in_error_keeps_the_commands_before_the_error():
     doc.rasterize()  # draws instead of raising
     with pytest.raises(PathSyntaxError):
         svg.Path("M0 0 a25,25 0 6 0 -25,25")
+
+
+@pytest.mark.parametrize(("spelled", "name"), [("centre", "center"), ("middle", "center"), ("top_centre", "top_center"),
+                                               ("bottom_middle", "bottom_center")])
+def test_centre_and_middle_read_as_center(spelled, name):
+    box = BBox(0, 0, 4, 2)
+    assert box.point(spelled) == box.point(name)
+    rect = svg.rect(0, 0, 4, 2)
+    rect.anchor = spelled
+    assert rect.anchor == box.point(name)
+    assert svg.rect(0, 0, 4, 2).fit((8, 8), at=spelled).bbox == svg.rect(0, 0, 4, 2).fit((8, 8), at=name).bbox
