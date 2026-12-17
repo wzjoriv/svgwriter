@@ -264,3 +264,39 @@ def test_rotated_jpeg_is_reencoded(tmp_path) -> None:
     path = tmp_path / "rotated.jpg"
     path.write_bytes(rotated)
     assert svg.Image.open(path).pixels.svg_value().startswith("data:image/png;base64,")
+
+
+class TestAspectFromOneSide:
+    def test_width_only_derives_height(self) -> None:
+        img = svg.Image(np.zeros((2, 4, 3)), width=100)
+        assert (img.width, img.height) == (100.0, 50.0)
+
+    def test_height_only_derives_width(self) -> None:
+        img = svg.Image(np.zeros((2, 4, 3)), height=30)
+        assert (img.width, img.height) == (60.0, 30.0)
+
+    def test_length_unit_kept(self) -> None:
+        img = svg.Image(np.zeros((2, 4, 3)), width=svg.mm(8))
+        assert str(img.height) == "4mm"
+
+    def test_both_given_untouched(self) -> None:
+        img = svg.Image(np.zeros((2, 4, 3)), width=10, height=10)
+        assert (img.width, img.height) == (10.0, 10.0)
+
+    def test_neither_uses_pixels(self) -> None:
+        img = svg.Image(np.zeros((2, 4, 3)))
+        assert (img.width, img.height) == (4.0, 2.0)
+
+    def test_percentage_falls_back_to_pixel_count(self) -> None:
+        img = svg.Image(np.zeros((2, 4, 3)), width="50%")
+        assert img.height == 2.0
+
+    def test_pixels_source(self) -> None:
+        pixels = Pixels.from_array(np.zeros((3, 6, 3)))
+        assert svg.Image(pixels, height=5).width == 10.0
+
+    def test_open_file(self, tmp_path) -> None:
+        path = tmp_path / "wide.png"
+        path.write_bytes(svg.Image(np.zeros((2, 4, 3))).encode())
+        img = svg.Image.open(path, width=40)
+        assert img.height == 20.0

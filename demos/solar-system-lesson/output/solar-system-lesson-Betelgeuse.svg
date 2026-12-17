@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1280" height="720" viewBox="0 0 1280 720" version="1.1">
   <style id="svgwriter-theme" type="text/css">.role-background { fill:#05060f;stroke:none }
 .role-title { fill:#ffd166;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:64px;font-weight:700 }
 .role-subtitle { fill:#8a91b4;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:26px;font-weight:400 }
@@ -40,304 +40,304 @@
   <text x="640" y="660" style="font-size:26;text-anchor:middle" class="role-on_star">Betelgeuse: 700 Suns across, far wider than this slide</text>
   <g class="role-sun">
     <circle cx="541" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.53333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.53333s" to="visible"/>
     </circle>
     <circle cx="543" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.56667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.56667s" to="visible"/>
     </circle>
     <circle cx="545" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.6s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.6s" to="visible"/>
     </circle>
     <circle cx="547" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.63333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.63333s" to="visible"/>
     </circle>
     <circle cx="549" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.66667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.66667s" to="visible"/>
     </circle>
     <circle cx="551" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.7s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.7s" to="visible"/>
     </circle>
     <circle cx="553" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.73333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.73333s" to="visible"/>
     </circle>
     <circle cx="555" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.76667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.76667s" to="visible"/>
     </circle>
     <circle cx="557" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.8s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.8s" to="visible"/>
     </circle>
     <circle cx="559" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.8s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.8s" to="visible"/>
     </circle>
     <circle cx="561" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.83333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.83333s" to="visible"/>
     </circle>
     <circle cx="563" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.86667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.86667s" to="visible"/>
     </circle>
     <circle cx="565" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.9s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.9s" to="visible"/>
     </circle>
     <circle cx="567" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.93333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.93333s" to="visible"/>
     </circle>
     <circle cx="569" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="1.96667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="1.96667s" to="visible"/>
     </circle>
     <circle cx="571" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2s" to="visible"/>
     </circle>
     <circle cx="573" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.03333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.03333s" to="visible"/>
     </circle>
     <circle cx="575" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.06667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.06667s" to="visible"/>
     </circle>
     <circle cx="577" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.1s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.1s" to="visible"/>
     </circle>
     <circle cx="579" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.1s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.1s" to="visible"/>
     </circle>
     <circle cx="581" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.13333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.13333s" to="visible"/>
     </circle>
     <circle cx="583" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.16667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.16667s" to="visible"/>
     </circle>
     <circle cx="585" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.2s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.2s" to="visible"/>
     </circle>
     <circle cx="587" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.23333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.23333s" to="visible"/>
     </circle>
     <circle cx="589" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.26667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.26667s" to="visible"/>
     </circle>
     <circle cx="591" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.3s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.3s" to="visible"/>
     </circle>
     <circle cx="593" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.33333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.33333s" to="visible"/>
     </circle>
     <circle cx="595" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.36667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.36667s" to="visible"/>
     </circle>
     <circle cx="597" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.4s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.4s" to="visible"/>
     </circle>
     <circle cx="599" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.4s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.4s" to="visible"/>
     </circle>
     <circle cx="601" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.43333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.43333s" to="visible"/>
     </circle>
     <circle cx="603" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.46667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.46667s" to="visible"/>
     </circle>
     <circle cx="605" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.5s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.5s" to="visible"/>
     </circle>
     <circle cx="607" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.53333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.53333s" to="visible"/>
     </circle>
     <circle cx="609" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.56667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.56667s" to="visible"/>
     </circle>
     <circle cx="611" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.6s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.6s" to="visible"/>
     </circle>
     <circle cx="613" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.63333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.63333s" to="visible"/>
     </circle>
     <circle cx="615" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.66667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.66667s" to="visible"/>
     </circle>
     <circle cx="617" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.7s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.7s" to="visible"/>
     </circle>
     <circle cx="619" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.7s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.7s" to="visible"/>
     </circle>
     <circle cx="621" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.73333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.73333s" to="visible"/>
     </circle>
     <circle cx="623" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.76667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.76667s" to="visible"/>
     </circle>
     <circle cx="625" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.8s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.8s" to="visible"/>
     </circle>
     <circle cx="627" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.83333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.83333s" to="visible"/>
     </circle>
     <circle cx="629" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.86667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.86667s" to="visible"/>
     </circle>
     <circle cx="631" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.9s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.9s" to="visible"/>
     </circle>
     <circle cx="633" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.93333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.93333s" to="visible"/>
     </circle>
     <circle cx="635" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="2.96667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="2.96667s" to="visible"/>
     </circle>
     <circle cx="637" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3s" to="visible"/>
     </circle>
     <circle cx="639" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3s" to="visible"/>
     </circle>
     <circle cx="641" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.03333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.03333s" to="visible"/>
     </circle>
     <circle cx="643" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.06667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.06667s" to="visible"/>
     </circle>
     <circle cx="645" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.1s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.1s" to="visible"/>
     </circle>
     <circle cx="647" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.13333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.13333s" to="visible"/>
     </circle>
     <circle cx="649" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.16667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.16667s" to="visible"/>
     </circle>
     <circle cx="651" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.2s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.2s" to="visible"/>
     </circle>
     <circle cx="653" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.23333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.23333s" to="visible"/>
     </circle>
     <circle cx="655" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.26667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.26667s" to="visible"/>
     </circle>
     <circle cx="657" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.3s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.3s" to="visible"/>
     </circle>
     <circle cx="659" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.3s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.3s" to="visible"/>
     </circle>
     <circle cx="661" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.33333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.33333s" to="visible"/>
     </circle>
     <circle cx="663" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.36667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.36667s" to="visible"/>
     </circle>
     <circle cx="665" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.4s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.4s" to="visible"/>
     </circle>
     <circle cx="667" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.43333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.43333s" to="visible"/>
     </circle>
     <circle cx="669" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.46667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.46667s" to="visible"/>
     </circle>
     <circle cx="671" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.5s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.5s" to="visible"/>
     </circle>
     <circle cx="673" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.53333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.53333s" to="visible"/>
     </circle>
     <circle cx="675" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.56667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.56667s" to="visible"/>
     </circle>
     <circle cx="677" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.6s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.6s" to="visible"/>
     </circle>
     <circle cx="679" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.6s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.6s" to="visible"/>
     </circle>
     <circle cx="681" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.63333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.63333s" to="visible"/>
     </circle>
     <circle cx="683" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.66667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.66667s" to="visible"/>
     </circle>
     <circle cx="685" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.7s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.7s" to="visible"/>
     </circle>
     <circle cx="687" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.73333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.73333s" to="visible"/>
     </circle>
     <circle cx="689" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.76667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.76667s" to="visible"/>
     </circle>
     <circle cx="691" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.8s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.8s" to="visible"/>
     </circle>
     <circle cx="693" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.83333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.83333s" to="visible"/>
     </circle>
     <circle cx="695" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.86667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.86667s" to="visible"/>
     </circle>
     <circle cx="697" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.9s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.9s" to="visible"/>
     </circle>
     <circle cx="699" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.9s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.9s" to="visible"/>
     </circle>
     <circle cx="701" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.93333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.93333s" to="visible"/>
     </circle>
     <circle cx="703" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="3.96667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="3.96667s" to="visible"/>
     </circle>
     <circle cx="705" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4s" to="visible"/>
     </circle>
     <circle cx="707" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.03333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.03333s" to="visible"/>
     </circle>
     <circle cx="709" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.06667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.06667s" to="visible"/>
     </circle>
     <circle cx="711" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.1s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.1s" to="visible"/>
     </circle>
     <circle cx="713" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.13333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.13333s" to="visible"/>
     </circle>
     <circle cx="715" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.16667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.16667s" to="visible"/>
     </circle>
     <circle cx="717" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.2s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.2s" to="visible"/>
     </circle>
     <circle cx="719" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.2s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.2s" to="visible"/>
     </circle>
     <circle cx="721" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.23333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.23333s" to="visible"/>
     </circle>
     <circle cx="723" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.26667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.26667s" to="visible"/>
     </circle>
     <circle cx="725" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.3s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.3s" to="visible"/>
     </circle>
     <circle cx="727" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.33333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.33333s" to="visible"/>
     </circle>
     <circle cx="729" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.36667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.36667s" to="visible"/>
     </circle>
     <circle cx="731" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.4s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.4s" to="visible"/>
     </circle>
     <circle cx="733" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.43333s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.43333s" to="visible"/>
     </circle>
     <circle cx="735" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.46667s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.46667s" to="visible"/>
     </circle>
     <circle cx="737" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.5s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.5s" to="visible"/>
     </circle>
     <circle cx="739" cy="420" r="1" visibility="hidden">
-      <set attributeName="visibility" begin="4.5s" fill="freeze" to="visible"/>
+      <set attributeName="visibility" begin="4.5s" to="visible"/>
     </circle>
   </g>
   <circle cx="500" cy="420" r="1" class="role-sun"/>
@@ -388,9 +388,9 @@
     </g>
   </g>
   <text x="1200" y="190" style="text-anchor:end" class="role-caption">Suns in a row</text>
-  <g>
-    <text x="80" y="142" class="role-title">700× wider</text>
-    <text x="80" y="192" class="role-subtitle">Betelgeuse beside the Sun, to scale</text>
+  <g transform="translate(80 80)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="1bc0fc067910df69">
+    <text class="role-title" transform="translate(0 62)">700× wider</text>
+    <text class="role-subtitle" transform="translate(0 112.625)">Betelgeuse beside the Sun, to scale</text>
     <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.8s" fill="freeze"/>
   </g>
 </svg>
