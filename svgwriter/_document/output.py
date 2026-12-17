@@ -186,8 +186,9 @@ class Output:
             is over shows its ``interact.hover`` style. *where* is an element, its id, a page point (the
             topmost element there that takes pointer events, as ``pointer-events`` and ``visibility`` allow)
             or None for the whole document. Events bubble to ancestors, and an event on a ``<use>`` reaches
-            the element it shows. A ``"click"`` also presses, releases and activates. Defaults to none, the
-            state before anyone interacts.
+            the element it shows. A ``"click"`` also presses, releases and activates, and activating a link
+            to an animation (``<a xlink:href="#fade">``) begins it. Defaults to none, the state before anyone
+            interacts.
 
         Returns
         -------

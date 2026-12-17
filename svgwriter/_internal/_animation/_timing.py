@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from .._constants import (
+    ACTIVATE,
     CLOCK_RE,
     EPSILON,
     EVENT_SEQUENCES,
@@ -121,7 +122,8 @@ def timing(animation: Element, time: float, depth: int = 0, events: Sequence[Fir
     """The interval of *animation* that governs *time*: the latest begin at or before it.
 
     ``begin`` and ``end`` are lists of clock values and sync bases (``other.begin + 1s``,
-    ``other.end``) and event bases (``button.click+1s``), which start at the *events* that reach them.
+    ``other.end``) and event bases (``button.click+1s``), which start at the *events* that reach them;
+    following a link to the animation (``<a xlink:href="#fade">``) begins it too.
     ``indefinite`` and events that never happened never occur, so an animation that only has those never starts.
 
     Parameters
@@ -151,6 +153,7 @@ def timing(animation: Element, time: float, depth: int = 0, events: Sequence[Fir
     4.0
     """
     begins = _instants(animation, "begin", depth, events) if animation.get("begin") is not None else [0.0]
+    begins += _activations(animation, events)
     started = [b for b in begins if b <= time + EPSILON]
     begin = max(started) if started else min(begins, default=math.inf)
     raw_dur = str(animation.get("dur", ""))
@@ -193,6 +196,17 @@ def _instants(animation: Element, name: str, depth: int, events: Sequence[Fired]
         if offset is not None and math.isfinite(moment):
             times.append(moment + offset)
     return times
+
+
+def _activations(animation: Element, events: Sequence[Fired]) -> list[float]:
+    """When a link to *animation* (``<a xlink:href="#fade">``) was followed: following one begins it."""
+    name = animation.id if events else None
+    if not name:
+        return []
+    target = f"#{name}"
+    return [f.time for f in events if f.event == ACTIVATE and f.path
+            and any(node.tag == "a" and str(node.get("xlink:href") or node.get("href") or "") == target
+                    for node in f.path)]
 
 
 def _offset(sign: str | None, text: str | None) -> float | None:

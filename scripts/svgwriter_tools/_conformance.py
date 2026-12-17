@@ -59,6 +59,9 @@ def _sweep(y: float, start: float, stop: float, at: float) -> list[tuple[tuple[f
 OPERATOR_EVENTS: dict[str, list[tuple[tuple[float, float], str, float]]] = {
     # What each test's operator script asks the tester to do, as pointer events (page points, seconds); the
     # reference shows the result.
+    "animate-elem-20-t": [((400.0, 140.0), "click", 1.0)],
+    "animate-elem-21-t": [((400.0, 140.0), "click", 1.0)],
+    "animate-elem-29-b": [((400.0, 140.0), "click", 1.0)],
     "animate-elem-52-t": [((75.0, 80.0), "click", 1.0), ((175.0, 80.0), "click", 2.0), ((275.0, 80.0), "click", 3.0),
                           ((375.0, 80.0), "click", 4.0)],
     "animate-interact-events-01-t": [((55.0, 55.0), "mousemove", 1.0), ((55.0, 125.0), "mousemove", 2.0),

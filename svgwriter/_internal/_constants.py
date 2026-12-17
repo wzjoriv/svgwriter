@@ -71,6 +71,7 @@ __all__ = [
     "ENGINES",
     "EPSILON",
     "EVENTBASE_RE",
+    "ACTIVATE",
     "MOUSE_OUT",
     "MOUSE_OVER",
     "EVENT_SEQUENCES",
@@ -530,6 +531,8 @@ the offset sign and the offset."""
 EVENT_SEQUENCES: Final = {"click": ("mousedown", "mouseup", "click", "DOMActivate", "activate"),
                           "focusin": ("focusin", "DOMFocusIn"), "focusout": ("focusout", "DOMFocusOut")}
 """The events a viewer raises for one user action: a click presses, releases, clicks and activates."""
+ACTIVATE: Final = "DOMActivate"
+"""The event that follows a link."""
 MOUSE_OVER: Final = "mouseover"
 MOUSE_OUT: Final = "mouseout"
 ANIMATED_DEFAULTS: Final = {

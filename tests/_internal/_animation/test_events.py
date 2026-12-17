@@ -111,3 +111,13 @@ def test_unknown_events_and_ids_fail_clearly():
         doc.at(1, events=[("nowhere", "click", 0)])
     with pytest.raises(ValueError, match="not in this document"):
         doc.at(1, events=[(svg.rect(0, 0, 1, 1), "click", 0)])
+
+
+def test_following_a_link_to_an_animation_begins_it():
+    doc = svg.Document.from_string(
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
+        '<rect id="box" width="10" height="10" fill="white">'
+        '<animate id="fade" attributeName="fill" to="blue" begin="indefinite" dur="2s" fill="freeze"/></rect>'
+        '<a xlink:href="#fade"><rect x="20" width="10" height="10"/></a></svg>')
+    assert doc.at(5).get_element_by_id("box").get("fill") == "white"
+    assert doc.at(5, events=[((25, 5), "click", 1)]).get_element_by_id("box").get("fill") == "blue"
