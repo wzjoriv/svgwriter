@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" version="1.1">
+  <rect x="0" y="0" width="320" height="180" fill="#f8fafc"/>
+  <polygon points="110,110 146,110 146,146 110,146" fill="#bae6fd" stroke="#0ea5e9" stroke-width="1.5" opacity="0">
+    <animate attributeName="opacity" begin="2s" dur="0.6s" fill="freeze" values="0;1"/>
+  </polygon>
+  <polygon points="110,110 110,83 83,83 83,110" fill="#bae6fd" stroke="#0ea5e9" stroke-width="1.5" opacity="0">
+    <animate attributeName="opacity" begin="2.4s" dur="0.6s" fill="freeze" values="0;1"/>
+  </polygon>
+  <polygon points="110,83 146,110 173,83 137,56" fill="#bae6fd" stroke="#0ea5e9" stroke-width="1.5" opacity="0">
+    <animate attributeName="opacity" begin="2.8s" dur="0.6s" fill="freeze" values="0;1"/>
+  </polygon>
+  <polygon points="110,110 146,110 110,83" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="108 108" stroke-dashoffset="108">
+    <animate attributeName="stroke-dashoffset" begin="0s" dur="1.2s" fill="freeze" values="108;0"/>
+  </polygon>
+  <text x="100" y="100" fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" opacity="0">a<animate attributeName="opacity" begin="1.2s" dur="0.4s" fill="freeze" values="0;1"/></text>
+  <text x="128" y="124" fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" opacity="0">b<animate attributeName="opacity" begin="1.2s" dur="0.4s" fill="freeze" values="0;1"/></text>
+  <text x="132" y="92" fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" opacity="0">c<animate attributeName="opacity" begin="1.2s" dur="0.4s" fill="freeze" values="0;1"/></text>
+  <text x="240" y="96" fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" opacity="0">a&#178; + b&#178; = c&#178;<animate attributeName="opacity" begin="4.4s" dur="0.8s" fill="freeze" values="0;1"/></text>
+  <text x="160" y="160" fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0.833;1;1;0.833;0;0" keyTimes="0;0.0416667;0.0555556;0.277778;0.291667;0.333333;1" begin="0s" dur="6s" fill="freeze"/>A right triangle has two short sides, a and b.</text>
+  <text x="160" y="160" fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;0.833;1;1;0.833;0;0" keyTimes="0;0.333333;0.375;0.388889;0.611111;0.625;0.666667;1" begin="0s" dur="6s" fill="freeze"/>Build a square on each side.</text>
+  <text x="160" y="160" fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;0.833;1;1" keyTimes="0;0.666667;0.708333;0.722222;1" begin="0s" dur="6s" fill="freeze"/>The two small squares fill the big one.</text>
+  <rect x="0" y="176" width="0" height="4" fill="#0ea5e9">
+    <animate attributeName="width" values="0;320" keyTimes="0;1" begin="0s" dur="6s" fill="freeze"/>
+  </rect>
+</svg>

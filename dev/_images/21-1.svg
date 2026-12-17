@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="479.1174" height="125.6135" viewBox="0 0 479.1174 125.6135" version="1.1">
+  <style id="s4e96cd-svgwriter-theme" type="text/css">.s4e96cd-role-surface { fill:#f4f6f8;stroke:none }</style>
+  <g>
+    <rect x="0" y="0" width="479.1174" height="125.6135" fill="#f5f5f4"/>
+    <g font-size="13" transform="translate(24.5 20.5)">
+      <path d="M0 8 A8 8 0 0 1 8 0 L52.0908 0 A8 8 0 0 1 60.0908 8 L60.0908 23.6 A8 8 0 0 1 52.0908 31.6 L22.74 31.6 L18 53.6 L13.26 31.6 L8 31.6 A8 8 0 0 1 0 23.6 Z" class="s4e96cd-role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Speech&quot;}" svgwriter:hash="3a1243dbded1c45b">
+        <text><tspan x="0" y="12.3068">Speech</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(113.5908 20.5)">
+      <path d="M0 0 L42.73 0 L42.73 31.6 L22.74 31.6 L18 53.6 L13.26 31.6 L0 31.6 Z" class="s4e96cd-role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Rect&quot;}" svgwriter:hash="c3ca0905bd96bde0">
+        <text><tspan x="0" y="12.3068">Rect</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(185.3208 20.5)">
+      <path d="M0 12.64 A12.64 12.64 0 0 1 12.64 0 L41.6681 0 A12.64 12.64 0 0 1 54.3081 12.64 L54.3081 18.96 A12.64 12.64 0 0 1 41.6681 31.6 L22.74 31.6 L18 53.6 L13.26 31.6 L12.64 31.6 A12.64 12.64 0 0 1 0 18.96 Z" class="s4e96cd-role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Round&quot;}" svgwriter:hash="88391caf65606929">
+        <text><tspan x="0" y="12.3068">Round</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(272.8686 23.9188)">
+      <path d="M0 0 A7.6443 7.6443 0 0 1 12.7405 0 A7.6443 7.6443 0 0 1 25.4811 0 A7.6443 7.6443 0 0 1 38.2216 0 A7.6443 7.6443 0 0 1 50.9621 0 A7.6443 7.6443 0 0 1 63.7026 0 A9.48 9.48 0 0 1 63.7026 15.8 A9.48 9.48 0 0 1 63.7026 31.6 A7.6443 7.6443 0 0 1 50.9621 31.6 A7.6443 7.6443 0 0 1 38.2216 31.6 A7.6443 7.6443 0 0 1 25.4811 31.6 A7.6443 7.6443 0 0 1 12.7405 31.6 A7.6443 7.6443 0 0 1 0 31.6 A9.48 9.48 0 0 1 0 15.8 A9.48 9.48 0 0 1 0 0 Z M29.6744 38.9333 A6.3 6.3 0 1 0 17.0744 38.9333 A6.3 6.3 0 1 0 29.6744 38.9333 Z M24.8872 46.2667 A4.2 4.2 0 1 0 16.4872 46.2667 A4.2 4.2 0 1 0 24.8872 46.2667 Z M20.52 53.6 A2.52 2.52 0 1 0 15.48 53.6 A2.52 2.52 0 1 0 20.52 53.6 Z" class="s4e96cd-role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Thought&quot;}" svgwriter:hash="ebb4ab37f07ee6b8">
+        <text><tspan x="0" y="12.3068">Thought</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(387.2279 31.5135)">
+      <path d="M67.3895 15.8 L59.6434 20.1592 L64.1618 26.0611 L54.3671 28.214 L54.9699 34.76 L44.618 34.3788 L41.2133 40.5724 L31.88 37.7152 L18 53.6 L18.0926 37.7152 L8.7593 40.5724 L5.3547 34.3788 L-4.9973 34.76 L-4.3945 28.214 L-14.1891 26.0611 L-9.6707 20.1592 L-17.4169 15.8 L-9.6707 11.4408 L-14.1891 5.5389 L-4.3945 3.386 L-4.9973 -3.16 L5.3547 -2.7788 L8.7593 -8.9724 L18.0926 -6.1152 L24.9863 -11.0135 L31.88 -6.1152 L41.2133 -8.9724 L44.618 -2.7788 L54.9699 -3.16 L54.3671 3.386 L64.1618 5.5389 L59.6434 11.4408 Z" class="s4e96cd-role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Shout&quot;}" svgwriter:hash="b853ac320a9562a5">
+        <text><tspan x="0" y="12.3068">Shout</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

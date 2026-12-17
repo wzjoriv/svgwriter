@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="s44f158-link" width="1200" height="630" viewBox="0 0 1200 630" version="1.1">
+  <style id="s44f158-svgwriter-theme" type="text/css">.s44f158-role-background { fill:#fff7ed;stroke:none }
+.s44f158-role-shape { fill:#9a3412;stroke:none }
+.s44f158-role-accent { fill:#ea580c;stroke:none }
+.s44f158-role-title { fill:#9a3412;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
+.s44f158-role-subtitle { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:18px;font-weight:400 }
+.s44f158-role-caption { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s44f158-role-eyebrow { fill:#ea580c;font-weight:bold }</style>
+  <g>
+    <rect x="0" y="0" width="1200" height="630" class="s44f158-role-background" fill="#fff7ed" stroke="none"/>
+    <rect x="0" y="607.95" width="1200" height="22.05" class="s44f158-role-accent" fill="#ea580c" stroke="none"/>
+    <circle cx="1109.6" cy="90.4" r="40" class="s44f158-role-shape" fill="#9a3412" stroke="none"/>
+    <text x="50.4" y="80.4" style="letter-spacing:3;font-size:26" class="s44f158-role-eyebrow" fill="#ea580c" font-weight="bold" letter-spacing="3" font-size="26">NEW RELEASE</text>
+    <text x="50.4" y="335" style="font-size:96" class="s44f158-role-title" fill="#9a3412" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96" font-weight="700">01_book_club</text>
+    <text x="50.4" y="405" style="font-size:34" class="s44f158-role-subtitle" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="400">Made with svgwriter, sized for every feed</text>
+    <text x="50.4" y="582.75" style="font-size:26" class="s44f158-role-caption" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="400">@your-handle</text>
+  </g>
+</svg>

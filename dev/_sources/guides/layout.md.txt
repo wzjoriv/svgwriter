@@ -250,7 +250,9 @@ doc = svg.Document(theme="light")
 doc += svg.HStack(ask, answer, gap=36, padding=16, align="center")
 ```
 
-![A cascade of notes and a speech bubble](../_static/tutorial/callouts.png)
+```{svg-figure} callouts
+:alt: A cascade of notes and a speech bubble
+```
 
 `shape=` picks the outline: `"speech"` (the default), `"rect"` (square corners), `"round"` (a pill),
 `"thought"` (a cloud and a trail of circles) and `"shout"` (a jagged burst). The bubble is always one path
@@ -261,7 +263,9 @@ at a fixed size, from the same geometry.
 kinds = [svg.Callout(name.title(), shape=name, stroke="#44403c") for name in svg.registry.callout.list()]
 ```
 
-![The five callout shapes](../_static/tutorial/callout_shapes.png)
+```{svg-figure} callout_shapes
+:alt: The five callout shapes
+```
 
 An outline is a function `outline(box, tail, radius)` (or `outline(box, tail)`) that returns a path, an
 element with an outline, or path data for the padded content `box` (a `BBox`) and the tip's `tail` point.
