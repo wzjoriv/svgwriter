@@ -202,7 +202,7 @@ $ python scripts/dev.py svgwriter conformance --report build/conformance/report.
 by skia; the pictures must match. The one difference is a namespace test where skia ignores XML
 namespaces and svgwriter's output is the correct one. Files skia cannot read and out-of-scope files are excluded.
 
-**Rendering: 359 / 381 (94 %)** against the reference PNGs. A test passes when at most 1 % of its
+**Rendering: 360 / 381 (94 %)** against the reference PNGs. A test passes when at most 1 % of its
 pixels differ. The suite's `$Revision$` label and `DRAFT` watermark are bookkeeping, often newer than
 the reference PNG, so they are not compared; animated tests are drawn once their animations have
 settled, the state the references show. Tests whose reference shows the state after a user action
@@ -225,7 +225,7 @@ are driven with `Document.at(seconds, events=[...])` (clicks, pointer moves), li
 | pservers | 31 | 32 |
 | render | 3 | 3 |
 | shapes | 22 | 22 |
-| struct | 44 | 45 |
+| struct | 45 | 45 |
 | styling | 9 | 11 |
 | text | 25 | 39 |
 | types | 1 | 1 |
