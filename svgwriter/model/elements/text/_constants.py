@@ -7,6 +7,8 @@ from __future__ import annotations
 from typing import Final
 
 __all__ = [
+    "BASELINE",
+    "BASELINE_SHIFTS",
     "DEFAULT_FONT_FAMILY",
     "DEFAULT_FONT_SIZE",
     "JOINING_RANGES",
@@ -22,6 +24,10 @@ __all__ = [
 ]
 
 PERCENT: Final = 100.0
+BASELINE: Final = "baseline"
+BASELINE_SHIFTS: Final = {BASELINE: 0.0, "sub": -0.3, "super": 0.4}
+"""``baseline-shift`` keywords as fractions of the font size (positive raises): the subscript and superscript
+offsets common fonts declare."""
 POSITION_NAMES: Final = ("x", "y", "dx", "dy", "rotate")
 DEFAULT_FONT_FAMILY: Final = "sans-serif"
 DEFAULT_FONT_SIZE: Final = 16.0

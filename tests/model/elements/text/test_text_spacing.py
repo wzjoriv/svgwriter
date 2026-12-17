@@ -27,3 +27,15 @@ def test_em_positions_use_the_text_own_font_size(size: float | None, style: str 
     group = svg.group(font_size=18)
     text = group.add(svg.text("a", x=0, y="2em", font_size=size, style=style))
     assert text.layout()[0].y == pytest.approx(48.0)
+
+
+@pytest.mark.parametrize(("shift", "rise"), [("7", 7.0), ("-50%", -10.0), ("super", 8.0), ("sub", -6.0),
+                                             ("baseline", 0.0)])
+def test_baseline_shift_raises_or_lowers_a_span(shift, rise):
+    from svgwriter.model.elements.text._textlayout import layout
+
+    doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><text y="50" font-size="20">a'
+                                   f'<tspan baseline-shift="{shift}">b<tspan baseline-shift="2">c</tspan></tspan>'
+                                   "</text></svg>")
+    a, b, c = layout(doc.root[0])
+    assert (a.y - b.y, a.y - c.y) == pytest.approx((rise, rise + 2.0))

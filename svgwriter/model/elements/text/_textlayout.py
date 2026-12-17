@@ -13,6 +13,8 @@ from ...attributes.cascade import computed
 from ...attributes.rules import Rule, rules_of
 from ...units.lengths import Length, Unit
 from ._constants import (
+    BASELINE,
+    BASELINE_SHIFTS,
     DEFAULT_FONT_SIZE,
     NORMAL_SPACING,
     PERCENT,
@@ -235,6 +237,7 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
     lists = _Lists(*_viewport(text), rules)
     fonts: dict[int, tuple[Any, ...]] = {}
     spacings: dict[int, tuple[float, float]] = {}
+    rises: dict[int, float] = {}
     boxes: list[GlyphBox] = []
     chunks: list[int] = [0]
     pen_x = pen_y = 0.0
@@ -263,7 +266,8 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
                 boxes[-1].advance += before
                 pen_x += before
             advance += after
-        boxes.append(GlyphBox(char.char, outline, pen_x, pen_y, lists.value(char, "rotate") or 0.0, advance, source,
+        rise = _rise(char, rises, rules)
+        boxes.append(GlyphBox(char.char, outline, pen_x, pen_y - rise, lists.value(char, "rotate") or 0.0, advance, source,
                               color))
         letter, word = _spacing(source, key[1], spacings, rules)
         pen_x += advance + letter + (word if char.char == WORD_SEPARATOR else 0.0)
@@ -280,6 +284,33 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
             box.x -= shift
     _along_paths(chars, boxes)
     return boxes
+
+
+def _rise(char: Char, rises: dict[int, float], rules: list[Rule]) -> float:
+    """How far ``baseline-shift`` raises *char*: the shifts of its ``tspan`` and other inline ancestors added up.
+
+    ``sub`` and ``super`` move by a fraction of the font size, a percentage is of the font size (SVG's line
+    height) and a length is in user units; positive raises.
+    """
+    from ...attributes.cascade import specified
+
+    total = 0.0
+    for element in char.chain[:-1]:  # the <text> itself has no baseline to shift from
+        if id(element) not in rises:
+            value = str(specified(element, "baseline-shift", rules) or BASELINE).strip()
+            size = font_size(computed(element, "font-size", DEFAULT_FONT_SIZE, rules))
+            if value in BASELINE_SHIFTS:
+                rise = BASELINE_SHIFTS[value] * size
+            elif value.endswith("%"):
+                rise = float(value[:-1]) / PERCENT * size
+            else:
+                try:
+                    rise = Length.parse(value).to_user_units(font_size=size)
+                except ValueError:
+                    rise = 0.0
+            rises[id(element)] = rise
+        total += rises[id(element)]
+    return total
 
 
 def _font_key(source: Element, fonts: dict[int, tuple[Any, ...]], rules: list[Rule]) -> tuple[Any, ...]:
