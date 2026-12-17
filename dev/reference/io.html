@@ -789,7 +789,8 @@ as <code class="xref py py-class docutils literal notranslate"><span class="pre"
 ellipses drawn with Inkscape’s tools as <code class="xref py py-class docutils literal notranslate"><span class="pre">Star</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">Arc</span></code>.
 Components saved by svgwriter come back as their classes when those are loaded (see the Components
 objects guide); anything else opens as the plain SVG it draws, with a
-<a class="reference internal" href="errors.html#svgwriter.errors.ComponentWarning" title="svgwriter.errors.ComponentWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a> saying why.</p>
+<a class="reference internal" href="errors.html#svgwriter.errors.ComponentWarning" title="svgwriter.errors.ComponentWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a> saying why. A CSS <code class="docutils literal notranslate"><span class="pre">&lt;?xml-stylesheet?&gt;</span></code> link becomes a
+first <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> that imports the same sheet.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

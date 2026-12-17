@@ -566,13 +566,16 @@
 
 <div class="viewcode-block" id="parse_path">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.parse_path">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_path</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathCommand</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_path</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">partial</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathCommand</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Parse path data text into a list of commands.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    text : str</span>
 <span class="sd">        Path data, as in the ``d`` attribute.</span>
+<span class="sd">    partial : bool, optional</span>
+<span class="sd">        Keep the commands before the first error instead of raising, as SVG viewers draw a path in error up</span>
+<span class="sd">        to the bad command. Defaults to False.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -593,8 +596,17 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.pathdata import parse_path</span>
 <span class="sd">    &gt;&gt;&gt; [str(c) for c in parse_path("M0 0 L1 1 z")]</span>
 <span class="sd">    ['M0 0', 'L1 1', 'z']</span>
+<span class="sd">    &gt;&gt;&gt; [str(c) for c in parse_path("M0 0 L1 1 a2 2 0 6 0 3 3", partial=True)]</span>
+<span class="sd">    ['M0 0', 'L1 1']</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">iter_commands</span><span class="p">(</span><span class="n">text</span><span class="p">))</span></div>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">partial</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">iter_commands</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="n">commands</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathCommand</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">commands</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">iter_commands</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="k">except</span> <span class="n">PathSyntaxError</span><span class="p">:</span>
+        <span class="k">pass</span>
+    <span class="k">return</span> <span class="n">commands</span></div>
 
 </pre></div>
         </article>
