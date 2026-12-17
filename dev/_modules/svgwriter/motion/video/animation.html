@@ -419,6 +419,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span>
 
@@ -561,6 +562,7 @@
 <span class="sd">    &gt;&gt;&gt; animation_duration(doc) is None</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MOTION_3D</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnimationElement</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.element</span><span class="w"> </span><span class="kn">import</span> <span class="n">Video</span>
 
@@ -569,6 +571,10 @@
         <span class="n">dur</span> <span class="o">=</span> <span class="n">_seconds</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dur"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">dur</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">ends</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_seconds</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"begin"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="ow">or</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">dur</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">track</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">MOTION_3D</span><span class="p">,</span> <span class="p">()):</span>
+            <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">track</span><span class="o">.</span><span class="n">end</span><span class="p">):</span>
+                <span class="n">ends</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">track</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">Video</span><span class="p">):</span>
         <span class="n">end</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">_ends_at</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>

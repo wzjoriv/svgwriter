@@ -420,6 +420,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MATRIX_3D</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">clip_outline</span><span class="p">,</span> <span class="n">settle_parent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...transform.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_transform</span>
@@ -514,6 +515,11 @@
             <span class="kn">from</span><span class="w"> </span><span class="nn">....ops.boolean</span><span class="w"> </span><span class="kn">import</span> <span class="n">BooleanOp</span><span class="p">,</span> <span class="n">combine</span>
 
             <span class="n">data</span> <span class="o">=</span> <span class="n">combine</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">clip</span><span class="p">,</span> <span class="n">BooleanOp</span><span class="o">.</span><span class="n">INTERSECTION</span><span class="p">)</span>
+        <span class="n">space</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">MATRIX_3D</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">space</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">space</span><span class="o">.</span><span class="n">is_affine</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._projection</span><span class="w"> </span><span class="kn">import</span> <span class="n">project_data</span>
+
+            <span class="k">return</span> <span class="n">project_data</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">space</span><span class="o">.</span><span class="n">homography</span><span class="p">)</span>
         <span class="n">raw</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">transform_attribute</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
         <span class="k">return</span> <span class="n">data</span> <span class="k">if</span> <span class="n">raw</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">data</span><span class="o">.</span><span class="n">transformed</span><span class="p">(</span><span class="n">as_transform</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span></div>
 

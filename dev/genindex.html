@@ -483,6 +483,8 @@
 </li>
         <li><a href="reference/fonts.html#svgwriter.library.fonts.FontBuilder.advance">advance() (FontBuilder method)</a>
 </li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.affine_at">affine_at() (Matrix3D method)</a>
+</li>
         <li><a href="reference/io.html#svgwriter.formats.io.aiter_chunks">aiter_chunks() (in module svgwriter.formats.io)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.Align">Align (class in svgwriter.model.attributes)</a>
@@ -801,6 +803,12 @@
 </li>
         <li><a href="reference/show.html#svgwriter.tools.show.LiveTab.backend">backend() (LiveTab method)</a>
 </li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.backface_visible">backface_visible (Layout property)</a>
+
+        <ul>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.backface_visible">(Transformable property)</a>
+</li>
+        </ul></li>
         <li><a href="reference/project.html#svgwriter.tools.project.PreviewConfig.background">background (PreviewConfig attribute)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.StandardInput.BACKGROUND_ALPHA">BACKGROUND_ALPHA (StandardInput attribute)</a>
@@ -857,10 +865,10 @@
           <li><a href="reference/presets.html#svgwriter.library.gradients.blend">(in module svgwriter.library.gradients)</a>
 </li>
         </ul></li>
-        <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode">BlendMode (class in svgwriter.model.elements.filters)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/elements.html#svgwriter.model.elements.filters.BlendMode">BlendMode (class in svgwriter.model.elements.filters)</a>
+</li>
         <li><a href="reference/types.html#svgwriter.types.BlendModeName">BlendModeName (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.TextDecoration.BLINK">BLINK (TextDecoration attribute)</a>
@@ -2133,8 +2141,6 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.flip_x">(Transformable method)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.flip_y">flip_y() (Layout method)</a>
 
         <ul>
@@ -2143,6 +2149,8 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.flip_y">(Transformable method)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.Font">Font (class in svgwriter.model.elements.text)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.CharacterSelection.font_family">font_family (CharacterSelection attribute)</a>
@@ -2242,6 +2250,8 @@
         <ul>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.from_array">(Matrix class method)</a>
 </li>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.from_array">(Matrix3D class method)</a>
+</li>
         </ul></li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Element.from_attributes">from_attributes() (Element class method)</a>
 
@@ -2276,6 +2286,8 @@
         <li><a href="reference/color.html#svgwriter.model.color.Color.from_hsl">from_hsl() (Color class method)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.Filter.from_image">from_image() (Filter class method)</a>
+</li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.from_matrix">from_matrix() (Matrix3D class method)</a>
 </li>
         <li><a href="reference/document.html#svgwriter.Document.from_object">from_object() (Document class method)</a>
 </li>
@@ -2551,6 +2563,8 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.home">(Layout property)</a>
 </li>
         </ul></li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.homography">homography (Matrix3D property)</a>
+</li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Bar.horizontal">horizontal (Bar attribute)</a>
 </li>
         <li><a href="reference/document.html#svgwriter.Guide.horizontal">horizontal() (Guide class method)</a>
@@ -2690,6 +2704,8 @@
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.inverse">inverse() (Matrix method)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.inverse">(Matrix3D method)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Transform.inverse">(Transform method)</a>
 </li>
         </ul></li>
@@ -2711,6 +2727,8 @@
         </ul></li>
         <li><a href="reference/presets.html#svgwriter.library.gradients.iridescent">iridescent() (in module svgwriter.library.gradients)</a>
 </li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.is_affine">is_affine (Matrix3D property)</a>
+</li>
         <li><a href="reference/color.html#svgwriter.model.color.Color.is_dark">is_dark (Color property)</a>
 </li>
         <li><a href="reference/paths.html#svgwriter.library.geo.is_geometry">is_geometry() (in module svgwriter.library.geo)</a>
@@ -2718,7 +2736,11 @@
         <li><a href="reference/paths.html#svgwriter.library.graphs.is_graph">is_graph() (in module svgwriter.library.graphs)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.is_identity">is_identity (Matrix property)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.is_identity">(Matrix3D property)</a>
 </li>
+        </ul></li>
         <li><a href="reference/color.html#svgwriter.model.color.Color.is_light">is_light (Color property)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.isclose">isclose() (Matrix method)</a>
@@ -3110,6 +3132,8 @@
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.map">map() (Matrix method)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.map">(Matrix3D method)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Transform.map">(Transform method)</a>
 </li>
         </ul></li>
@@ -3143,6 +3167,14 @@
 
         <ul>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Transform.matrix">(Transform method)</a>
+</li>
+        </ul></li>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D">Matrix3D (class in svgwriter.model.transform)</a>
+</li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.matrix_3d">matrix_3d (Layout property)</a>
+
+        <ul>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.matrix_3d">(Transformable property)</a>
 </li>
         </ul></li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.MatrixOp">MatrixOp (class in svgwriter.model.transform)</a>
@@ -3738,10 +3770,10 @@
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.paths">paths (Layout property)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/errors.html#svgwriter.errors.PathSyntaxError">PathSyntaxError</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.paint.Pattern">Pattern (class in svgwriter.model.elements.paint)</a>
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.pattern">pattern() (Layout method)</a>
@@ -3750,6 +3782,14 @@
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Unit.PERCENT">PERCENT (Unit attribute)</a>
 </li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.perspective">perspective() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.perspective">(Matrix3D class method)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.perspective">(Transformable method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Pie">Pie (class in svgwriter.library.charts)</a>
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.pin">pin() (Layout method)</a>
@@ -4100,8 +4140,6 @@
           <li><a href="reference/theme.html#svgwriter.model.theme.Theme.replace">(Theme method)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/host.html#svgwriter.tools.host.reported_warnings">reported_warnings() (in module svgwriter.tools.host)</a>
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.reset">reset() (Layout method)</a>
@@ -4114,6 +4152,8 @@
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.cascade.resolve_styles">resolve_styles() (in module svgwriter.model.attributes.cascade)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.animation.Restart">Restart (class in svgwriter.model.elements.animation)</a>
 </li>
         <li><a href="reference/registry.html#svgwriter.Registry.restore">restore() (Registry method)</a>
@@ -4194,8 +4234,40 @@
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.rotate">(Transformable method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.rotate_3d">rotate_3d() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.rotate_3d">(Matrix3D class method)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.rotate_3d">(Transformable method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Cascade.rotate_children">rotate_children (Cascade property)</a>
 </li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.rotate_x">rotate_x() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.rotate_x">(Matrix3D class method)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.rotate_x">(Transformable method)</a>
+</li>
+        </ul></li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.rotate_y">rotate_y() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.rotate_y">(Matrix3D class method)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.rotate_y">(Transformable method)</a>
+</li>
+        </ul></li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.rotate_z">rotate_z() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.rotate_z">(Matrix3D class method)</a>
+</li>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.rotate_z">(Transformable method)</a>
+</li>
+        </ul></li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.ArcTo.rotation">rotation (ArcTo attribute)</a>
 
         <ul>
@@ -4329,9 +4401,23 @@
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.scale">(Matrix class method)</a>
 </li>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.scale">(Matrix3D class method)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Transform.scale">(Transform method)</a>
 </li>
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.scale">(Transformable method)</a>
+</li>
+        </ul></li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.scale_3d">scale_3d() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.scale_3d">(Transformable method)</a>
+</li>
+        </ul></li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.scale_z">scale_z() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.scale_z">(Transformable method)</a>
 </li>
         </ul></li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Scatter">Scatter (class in svgwriter.library.charts)</a>
@@ -4668,14 +4754,14 @@
           <li><a href="reference/video.html#svgwriter.motion.video.Video.start">(Video property)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.CenterArc.start_angle">start_angle (CenterArc attribute)</a>
 </li>
         <li><a href="reference/paths.html#svgwriter.library.paths.Spiral.start_radius">start_radius (Spiral property)</a>
 </li>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.Control.starting_at">starting_at() (Control method)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/registry.html#svgwriter.Registry.state">state() (Registry method)</a>
 </li>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.IntSlider.step">step (IntSlider attribute)</a>
@@ -5483,8 +5569,6 @@
 </li>
         <li><a href="reference/presets.html#svgwriter.library.filters.threshold">threshold() (in module svgwriter.library.filters)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/charts.html#svgwriter.library.charts.Axis.ticks">ticks (Axis attribute)</a>
 
         <ul>
@@ -5499,6 +5583,8 @@
           <li><a href="reference/charts.html#svgwriter.library.charts.Scatter.ticks">(Scatter attribute)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/video.html#svgwriter.motion.video.Scene.time">time (Scene property)</a>
 
         <ul>
@@ -5585,9 +5671,11 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.to_image">(Layout method)</a>
 </li>
         </ul></li>
-        <li><a href="reference/geometry.html#svgwriter.model.transform.MatrixOp.to_matrix">to_matrix() (MatrixOp method)</a>
+        <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.to_matrix">to_matrix() (Matrix3D method)</a>
 
         <ul>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.MatrixOp.to_matrix">(MatrixOp method)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Rotate.to_matrix">(Rotate method)</a>
 </li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Scale.to_matrix">(Scale method)</a>
@@ -5770,9 +5858,23 @@
         <ul>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix.translate">(Matrix class method)</a>
 </li>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.translate">(Matrix3D class method)</a>
+</li>
           <li><a href="reference/geometry.html#svgwriter.model.transform.Transform.translate">(Transform method)</a>
 </li>
           <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.translate">(Transformable method)</a>
+</li>
+        </ul></li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.translate_3d">translate_3d() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.translate_3d">(Transformable method)</a>
+</li>
+        </ul></li>
+        <li><a href="reference/layout.html#svgwriter.model.layout.Layout.translate_z">translate_z() (Layout method)</a>
+
+        <ul>
+          <li><a href="reference/elements.html#svgwriter.model.elements.Transformable.translate_z">(Transformable method)</a>
 </li>
         </ul></li>
         <li><a href="reference/color.html#svgwriter.model.color.Color.transpose">transpose() (Color method)</a>
@@ -5963,6 +6065,8 @@
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.Interactive.values">(Interactive property)</a>
 </li>
           <li><a href="reference/charts.html#svgwriter.library.charts.Line.values">(Line attribute)</a>
+</li>
+          <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.values">(Matrix3D attribute)</a>
 </li>
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.MultiSelect.values">(MultiSelect property)</a>
 </li>

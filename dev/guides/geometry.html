@@ -516,6 +516,122 @@ screen whatever the current rotation. <code class="docutils literal notranslate"
 <p>All return the element, so they chain. Gradients and patterns have the same methods; they edit
 <code class="docutils literal notranslate"><span class="pre">gradientTransform</span></code> and <code class="docutils literal notranslate"><span class="pre">patternTransform</span></code>.</p>
 </section>
+<section id="d-transforms">
+<span id="3d-transforms"></span><h2>3D transforms<a class="headerlink" href="#d-transforms" title="Link to this heading">¶</a></h2>
+<p>Every element can also be turned in 3D, with the same transforms as CSS: the element stays flat, is moved
+in space and is drawn as seen from the front. x points right, y down the page (as in SVG) and z towards the
+viewer. The pivot is the anchor, or <code class="docutils literal notranslate"><span class="pre">about=</span></code>, as for <code class="docutils literal notranslate"><span class="pre">rotate</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>method</p></th>
+<th class="head"><p>effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotate_x(degrees)</span></code></p></td>
+<td><p>turn about the horizontal axis; positive tips the top away</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rotate_y(degrees)</span></code></p></td>
+<td><p>turn about the vertical axis; positive swings the right side away</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotate_z(degrees)</span></code></p></td>
+<td><p>turn in the page plane (the same as <code class="docutils literal notranslate"><span class="pre">rotate</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rotate_3d(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">degrees)</span></code></p></td>
+<td><p>turn about any axis</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">translate_z(dz)</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_3d(dx,</span> <span class="pre">dy,</span> <span class="pre">dz)</span></code></p></td>
+<td><p>move towards (positive z) or away from the viewer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scale_z(sz)</span></code>, <code class="docutils literal notranslate"><span class="pre">scale_3d(sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code></p></td>
+<td><p>scale depth too</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perspective(distance,</span> <span class="pre">about=None)</span></code></p></td>
+<td><p>view from <code class="docutils literal notranslate"><span class="pre">distance</span></code> units in front; <code class="docutils literal notranslate"><span class="pre">about</span></code> is the perspective origin</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply(svg.Matrix3D(...))</span></code>, <code class="docutils literal notranslate"><span class="pre">matrix_3d</span> <span class="pre">=</span> <span class="pre">...</span></code></p></td>
+<td><p>compose or set any 4x4 matrix (CSS <code class="docutils literal notranslate"><span class="pre">matrix3d</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">backface_visible</span> <span class="pre">=</span> <span class="pre">False</span></code></p></td>
+<td><p>hide the element while its back faces the viewer</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Without perspective the view is orthographic: a turned element is an exact 2D affine transform, written as
+an ordinary <code class="docutils literal notranslate"><span class="pre">transform</span></code>. Add <code class="docutils literal notranslate"><span class="pre">perspective(d)</span></code> after the turns to see depth: nearer parts grow, farther ones
+shrink.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">turn</span><span class="p">,</span> <span class="n">eye</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">120</span><span class="p">)]):</span>
+    <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">),</span>
+                     <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">),</span>
+                     <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"3D"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">))</span>
+    <span class="n">card</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="n">turn</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">eye</span><span class="p">:</span>
+        <span class="n">card</span><span class="o">.</span><span class="n">perspective</span><span class="p">(</span><span class="n">eye</span><span class="p">)</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">card</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-geometry-3-0.svg" />
+</figure>
+<p>The cards are: flat, turned 50 degrees without perspective, then with the eye 300 and 120 units away.</p>
+<p>SVG itself has no 3D transform, so with perspective svgwriter writes what the element looks like, the same
+in SVG, PNG, PDF and PowerPoint: shapes, paths and text become a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> whose points are projected
+exactly (curves are split until they are within 0.02 user units of the true curve), images are resampled
+into a new picture, and groups project each child. The 3D transform stays on the element (<code class="docutils literal notranslate"><span class="pre">el.matrix_3d</span></code>),
+so later edits and animations build on it, and the written group keeps it as <code class="docutils literal notranslate"><span class="pre">data-transform-3d</span></code>. Stroke
+widths follow the average stretch rather than thinning towards the far edge.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>
+<span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">90</span><span class="p">]</span>
+<span class="n">checks</span> <span class="o">=</span> <span class="p">((</span><span class="n">rows</span> <span class="o">//</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">columns</span> <span class="o">//</span> <span class="mi">10</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span><span class="p">)[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span> <span class="o">+</span> <span class="mf">0.1</span>
+<span class="n">floor</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">checks</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">110</span><span class="p">))</span>
+<span class="n">floor</span><span class="o">.</span><span class="n">rotate_x</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">perspective</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"rotate_x(60).perspective(200)"</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-geometry-4-0.svg" />
+</figure>
+<p>A card with two faces uses <code class="docutils literal notranslate"><span class="pre">backface_visible</span></code>: each face hides while it is turned away.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">turn</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">120</span><span class="p">]):</span>
+    <span class="n">front</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
+    <span class="n">back</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">180</span><span class="p">)</span>
+    <span class="n">front</span><span class="o">.</span><span class="n">backface_visible</span> <span class="o">=</span> <span class="n">back</span><span class="o">.</span><span class="n">backface_visible</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">back</span><span class="p">,</span> <span class="n">front</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">95</span> <span class="o">*</span> <span class="n">i</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="n">turn</span><span class="p">)</span><span class="o">.</span><span class="n">perspective</span><span class="p">(</span><span class="mi">250</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-geometry-5-0.svg" />
+</figure>
+<p>3D turns animate like the 2D ones: <code class="docutils literal notranslate"><span class="pre">el.animate.rotate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_y</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_3d</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_z</span></code> and
+<code class="docutils literal notranslate"><span class="pre">perspective</span></code>. SMIL cannot express them, so svgwriter writes them sampled 30 times a second (as
+<code class="docutils literal notranslate"><span class="pre">animateTransform</span></code> steps without perspective, as projected outlines’ <code class="docutils literal notranslate"><span class="pre">d</span></code> values with it); <code class="docutils literal notranslate"><span class="pre">Document.at</span></code>,
+video and animated GIF/APNG play the exact motion.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
+<span class="n">front</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
+<span class="n">back</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">180</span><span class="p">)</span>
+<span class="n">front</span><span class="o">.</span><span class="n">backface_visible</span> <span class="o">=</span> <span class="n">back</span><span class="o">.</span><span class="n">backface_visible</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">back</span><span class="p">,</span> <span class="n">front</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">perspective</span><span class="p">(</span><span class="mi">250</span><span class="p">))</span>
+<span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">0.6</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-geometry-6-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-6-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/guides-geometry-6-1.svg"><img alt="What the code above draws" src="../_images/guides-geometry-6-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
+</figure>
+</section>
 <section id="operators">
 <h2>Operators<a class="headerlink" href="#operators" title="Link to this heading">¶</a></h2>
 <p>Numbers and pairs transform a <strong>copy</strong>; element operands keep their structural meaning.</p>
@@ -534,7 +650,7 @@ screen whatever the current rotation. <code class="docutils literal notranslate"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-7-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> never bake coordinates. To fold the transform into the geometry, convert:
 <code class="docutils literal notranslate"><span class="pre">el.to_path()</span></code> returns a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> whose <code class="docutils literal notranslate"><span class="pre">d</span></code> already includes the transform.</p>
@@ -561,7 +677,7 @@ element, numbers and offsets transform, so <code class="docutils literal notrans
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-4-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-4-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-8-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-8-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">el.visual_bbox</span></code> is the box of what you see: <code class="docutils literal notranslate"><span class="pre">bbox</span></code> grown by half the stroke width, markers and filter
@@ -582,7 +698,7 @@ same names to move by their bounds:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-5-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-5-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-9-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-9-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">place(x,</span> <span class="pre">y,</span> <span class="pre">at=...)</span></code> moves a named point onto a coordinate (or a point: <code class="docutils literal notranslate"><span class="pre">place(a.center)</span></code>, which
@@ -602,7 +718,7 @@ point of the element’s bounds; assigning one moves the element so that edge or
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-geometry-6-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-6-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-geometry-10-0.svg"><img alt="What the code above draws" src="../_images/guides-geometry-10-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -627,7 +743,7 @@ when they sit in differently transformed groups:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-11-0.svg" />
 </figure>
 <ul class="simple">
 <li><p>Arithmetic keeps the space: <code class="docutils literal notranslate"><span class="pre">a.center</span> <span class="pre">+</span> <span class="pre">(0,</span> <span class="pre">8)</span></code> and <code class="docutils literal notranslate"><span class="pre">a.bottom</span> <span class="pre">+</span> <span class="pre">4</span></code> still convert, with the offset
@@ -700,7 +816,7 @@ each, like numpy broadcasting. Colours can be names, one colour, or an <code cla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-geometry-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-geometry-13-0.svg" />
 </figure>
 <p>See <a class="reference internal" href="batches.html"><span class="std std-doc">Performance and batches</span></a> for every factory.</p>
 </section>
@@ -778,6 +894,7 @@ each, like numpy broadcasting. Colours can be names, one colour, or an <code cla
 <li><a class="reference internal" href="#local-geometry-one-transform">Local geometry, one transform</a></li>
 <li><a class="reference internal" href="#the-anchor">The anchor</a></li>
 <li><a class="reference internal" href="#parent-frame-or-local-frame">Parent frame or local frame</a></li>
+<li><a class="reference internal" href="#d-transforms">3D transforms</a></li>
 <li><a class="reference internal" href="#operators">Operators</a></li>
 <li><a class="reference internal" href="#bounds">Bounds</a></li>
 <li><a class="reference internal" href="#placing-and-aligning">Placing and aligning</a></li>

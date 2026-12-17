@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-3 -3 6 6" version="1.1">
-  <circle cx="0" cy="0" r="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="116.6667" viewBox="-2 -2 24 14" version="1.1">
+  <g svgwriter:component="__docs__.Indent" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;padding&quot;:3}" svgwriter:hash="a25740f176c38986">
+    <circle cx="0" cy="0" r="2" transform="translate(15 5)"/>
+  </g>
 </svg>

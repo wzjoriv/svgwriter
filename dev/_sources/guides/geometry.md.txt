@@ -61,6 +61,89 @@ print(a.position, b.position)
 All return the element, so they chain. Gradients and patterns have the same methods; they edit
 `gradientTransform` and `patternTransform`.
 
+## 3D transforms
+
+Every element can also be turned in 3D, with the same transforms as CSS: the element stays flat, is moved
+in space and is drawn as seen from the front. x points right, y down the page (as in SVG) and z towards the
+viewer. The pivot is the anchor, or `about=`, as for `rotate`.
+
+| method | effect |
+| --- | --- |
+| `rotate_x(degrees)` | turn about the horizontal axis; positive tips the top away |
+| `rotate_y(degrees)` | turn about the vertical axis; positive swings the right side away |
+| `rotate_z(degrees)` | turn in the page plane (the same as `rotate`) |
+| `rotate_3d(x, y, z, degrees)` | turn about any axis |
+| `translate_z(dz)`, `translate_3d(dx, dy, dz)` | move towards (positive z) or away from the viewer |
+| `scale_z(sz)`, `scale_3d(sx, sy, sz)` | scale depth too |
+| `perspective(distance, about=None)` | view from `distance` units in front; `about` is the perspective origin |
+| `apply(svg.Matrix3D(...))`, `matrix_3d = ...` | compose or set any 4x4 matrix (CSS `matrix3d`) |
+| `backface_visible = False` | hide the element while its back faces the viewer |
+
+Without perspective the view is orthographic: a turned element is an exact 2D affine transform, written as
+an ordinary `transform`. Add `perspective(d)` after the turns to see depth: nearer parts grow, farther ones
+shrink.
+
+```python
+doc = svg.Document(420, 150)
+for i, (turn, eye) in enumerate([(0, None), (50, None), (50, 300), (50, 120)]):
+    card = svg.group(svg.rect(0, 0, 80, 100, rx=6, fill="steelblue"),
+                     svg.circle(40, 40, 22, fill="gold"),
+                     svg.text("3D", 40, 88, font_size=18, text_anchor="middle", fill="white"))
+    card.translate(20 + 100 * i, 25).rotate_y(turn)
+    if eye:
+        card.perspective(eye)
+    doc.add(card)
+doc
+```
+
+The cards are: flat, turned 50 degrees without perspective, then with the eye 300 and 120 units away.
+
+SVG itself has no 3D transform, so with perspective svgwriter writes what the element looks like, the same
+in SVG, PNG, PDF and PowerPoint: shapes, paths and text become a `<path>` whose points are projected
+exactly (curves are split until they are within 0.02 user units of the true curve), images are resampled
+into a new picture, and groups project each child. The 3D transform stays on the element (`el.matrix_3d`),
+so later edits and animations build on it, and the written group keeps it as `data-transform-3d`. Stroke
+widths follow the average stretch rather than thinning towards the far edge.
+
+```python
+import numpy as np
+
+doc = svg.Document(360, 160)
+rows, columns = np.mgrid[0:60, 0:90]
+checks = ((rows // 10 + columns // 10) % 2)[..., None] * np.array([0.9, 0.5, 0.2]) + 0.1
+floor = doc.add(svg.Image(checks, 20, 30, 320, 110))
+floor.rotate_x(60).perspective(200)
+doc.add(svg.text("rotate_x(60).perspective(200)", 180, 20, font_size=12, text_anchor="middle"))
+doc
+```
+
+A card with two faces uses `backface_visible`: each face hides while it is turned away.
+
+```python
+doc = svg.Document(300, 130)
+for i, turn in enumerate([0, 60, 120]):
+    front = svg.rect(0, 0, 70, 90, rx=6, fill="steelblue")
+    back = svg.rect(0, 0, 70, 90, rx=6, fill="tomato").rotate_y(180)
+    front.backface_visible = back.backface_visible = False
+    doc.add(svg.group(back, front).translate(20 + 95 * i, 20).rotate_y(turn).perspective(250))
+doc
+```
+
+3D turns animate like the 2D ones: `el.animate.rotate_x`, `rotate_y`, `rotate_3d`, `translate_z` and
+`perspective`. SMIL cannot express them, so svgwriter writes them sampled 30 times a second (as
+`animateTransform` steps without perspective, as projected outlines' `d` values with it); `Document.at`,
+video and animated GIF/APNG play the exact motion.
+
+```python
+doc = svg.Document(140, 130)
+front = svg.rect(0, 0, 80, 100, rx=6, fill="steelblue")
+back = svg.rect(0, 0, 80, 100, rx=6, fill="tomato").rotate_y(180)
+front.backface_visible = back.backface_visible = False
+card = doc.add(svg.group(back, front).translate(30, 15).perspective(250))
+card.animate.rotate_y(180, 2, repeat="indefinite")
+doc.at(0.6)
+```
+
 ## Operators
 
 Numbers and pairs transform a **copy**; element operands keep their structural meaning.

@@ -1934,7 +1934,7 @@ lines up left edges and <code class="docutils literal notranslate"><span class="
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>transform</strong> (<a class="reference internal" href="geometry.html#svgwriter.model.transform.Transform" title="svgwriter.model.transform.Transform"><em>Transform</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.Matrix"><em>Matrix</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The transform to compose.</p></li>
+<li><p><strong>transform</strong> (<a class="reference internal" href="geometry.html#svgwriter.model.transform.Transform" title="svgwriter.model.transform.Transform"><em>Transform</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.Matrix"><em>Matrix</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix3D" title="svgwriter.model.transform.Matrix3D"><em>Matrix3D</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The transform to compose; a <code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix3D</span></code> composes in 3D (CSS <code class="docutils literal notranslate"><span class="pre">matrix3d</span></code>).</p></li>
 <li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Apply in the element’s own frame. Defaults to False.</p></li>
 </ul>
 </dd>
@@ -1948,6 +1948,25 @@ lines up left edges and <code class="docutils literal notranslate"><span class="
 <span class="go">Point(x=4.5, y=5.5)</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.backface_visible">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">backface_visible</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.backface_visible" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the element shows when its back faces the viewer (CSS <code class="docutils literal notranslate"><span class="pre">backface-visibility</span></code>); default True.</p>
+<p>False hides the element whenever its accumulated 3D transform turns its back to the viewer,
+as for the back of a flipping card.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">front</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">front</span><span class="o">.</span><span class="n">backface_visible</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">front</span><span class="o">.</span><span class="n">backface_visible</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-49-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -2005,7 +2024,7 @@ coordinate space it lives.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-50-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-51-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2194,7 +2213,7 @@ another element is converted from its own space instead of the page.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-54-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-55-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2240,7 +2259,26 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-55-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-56-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.matrix_3d">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">matrix_3d</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix3D" title="svgwriter.model.transform.matrix3d.Matrix3D"><span class="pre">Matrix3D</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.matrix_3d" title="Link to this definition">¶</a></dt>
+<dd><p>The transform as a 4x4 <code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix3D</span></code>; assign one (or a 2D <code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code>) to replace it.</p>
+<p>Elements moved only in 2D return their <a class="reference internal" href="#svgwriter.model.elements.Transformable.matrix" title="svgwriter.model.elements.Transformable.matrix"><code class="xref py py-attr docutils literal notranslate"><span class="pre">matrix</span></code></a> lifted to 3D. Assigning None drops the transform.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">matrix_3d</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="go">Point(x=5.0, y=0.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">matrix</span><span class="p">)</span>
+<span class="go">'scale(0.5 1)'</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-57-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2272,7 +2310,53 @@ ancestor.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-56-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-58-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.perspective">
+<span class="sig-name descname"><span class="pre">perspective</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot" title="svgwriter.types.Pivot"><span class="pre">Pivot</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.perspective" title="Link to this definition">¶</a></dt>
+<dd><p>View the element in perspective from <em>distance</em> units in front of the page and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p>The same as CSS <code class="docutils literal notranslate"><span class="pre">perspective(distance)</span></code> applied after the transforms so far; <em>about</em> is
+the perspective origin (the point the eye looks straight at). Parts turned towards the
+viewer grow, parts turned away shrink. Apply it after the 3D rotations it should show.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Eye distance in user units; must be positive. Smaller is stronger.</p></li>
+<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Perspective origin, as for <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>. Defaults to the <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Compose in the element’s own frame. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>distance</em> is not positive.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_x" title="svgwriter.model.elements.Transformable.rotate_x"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_x</span></code></a>, <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_y" title="svgwriter.model.elements.Transformable.rotate_y"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_y</span></code></a>, <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_3d" title="svgwriter.model.elements.Transformable.rotate_3d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_3d</span></code></a></p>
+</div>
+<p class="rubric">Notes</p>
+<p>SVG has no projective transform, so on output the element’s points are projected:
+shapes, paths and text become a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> (curves split until they are within
+0.02 user units user units), images
+are resampled, and groups project their children. Stroke widths are scaled by the
+average stretch at the anchor rather than varying along the outline. The 3D intent stays
+on the element (<a class="reference internal" href="#svgwriter.model.elements.Transformable.matrix_3d" title="svgwriter.model.elements.Transformable.matrix_3d"><code class="xref py py-attr docutils literal notranslate"><span class="pre">matrix_3d</span></code></a>).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">perspective</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">bbox</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">(77.5, 112.0)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-elements-59-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2328,7 +2412,7 @@ uses the anchor.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-57-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-57-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-60-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-60-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -2353,7 +2437,7 @@ shape made from another element’s points joins a parent in a different coordin
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-58-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-61-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2421,11 +2505,11 @@ the first baselines of two texts (<code class="xref py py-class docutils literal
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-60-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-60-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-63-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-63-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-60-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-60-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-63-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-63-0-1.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-60-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-60-0-2.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-63-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-63-0-2.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -2463,6 +2547,119 @@ own box, or a point in parent coordinates (local ones with
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.rotate_3d">
+<span class="sig-name descname"><span class="pre">rotate_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">degrees</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><span class="pre">Angle</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot" title="svgwriter.types.Pivot"><span class="pre">Pivot</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.rotate_3d" title="Link to this definition">¶</a></dt>
+<dd><p>Turn about the axis <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> through the pivot (CSS <code class="docutils literal notranslate"><span class="pre">rotate3d</span></code>) and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Axis direction (y points down the page, z towards the viewer); its length does not matter.</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Axis direction (y points down the page, z towards the viewer); its length does not matter.</p></li>
+<li><p><strong>z</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Axis direction (y points down the page, z towards the viewer); its length does not matter.</p></li>
+<li><p><strong>degrees</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><em>Angle</em></a>) – Angle (numbers are degrees).</p></li>
+<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Pivot, as for <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>. Defaults to the <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Compose in the element’s own frame. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the axis is <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">0)</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_3d</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span><span class="o">.</span><span class="n">matrix_3d</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="go">Point(x=0.0, y=10.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.rotate_x">
+<span class="sig-name descname"><span class="pre">rotate_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">degrees</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><span class="pre">Angle</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot" title="svgwriter.types.Pivot"><span class="pre">Pivot</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.rotate_x" title="Link to this definition">¶</a></dt>
+<dd><p>Turn about the horizontal line through the pivot (CSS <code class="docutils literal notranslate"><span class="pre">rotateX</span></code>) and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p>Positive angles tip the top away from the viewer. Without <a class="reference internal" href="#svgwriter.model.elements.Transformable.perspective" title="svgwriter.model.elements.Transformable.perspective"><code class="xref py py-meth docutils literal notranslate"><span class="pre">perspective()</span></code></a> the element
+looks squashed vertically by <code class="docutils literal notranslate"><span class="pre">cos(degrees)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>degrees</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><em>Angle</em></a>) – Angle (numbers are degrees).</p></li>
+<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Pivot, as for <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>. Defaults to the <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Compose in the element’s own frame. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_y" title="svgwriter.model.elements.Transformable.rotate_y"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_y</span></code></a>, <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_3d" title="svgwriter.model.elements.Transformable.rotate_3d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_3d</span></code></a>, <a class="reference internal" href="#svgwriter.model.elements.Transformable.perspective" title="svgwriter.model.elements.Transformable.perspective"><code class="xref py py-obj docutils literal notranslate"><span class="pre">perspective</span></code></a></p>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_x</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox(x=0.0, y=2.5, width=10.0, height=5.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.rotate_y">
+<span class="sig-name descname"><span class="pre">rotate_y</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">degrees</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><span class="pre">Angle</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot" title="svgwriter.types.Pivot"><span class="pre">Pivot</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.rotate_y" title="Link to this definition">¶</a></dt>
+<dd><p>Turn about the vertical line through the pivot (CSS <code class="docutils literal notranslate"><span class="pre">rotateY</span></code>) and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p>Positive angles swing the right side away from the viewer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>degrees</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><em>Angle</em></a>) – Angle (numbers are degrees).</p></li>
+<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Pivot, as for <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>. Defaults to the <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Compose in the element’s own frame. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_x" title="svgwriter.model.elements.Transformable.rotate_x"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_x</span></code></a>, <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_3d" title="svgwriter.model.elements.Transformable.rotate_3d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_3d</span></code></a>, <a class="reference internal" href="#svgwriter.model.elements.Transformable.perspective" title="svgwriter.model.elements.Transformable.perspective"><code class="xref py py-obj docutils literal notranslate"><span class="pre">perspective</span></code></a></p>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox(x=2.5, y=0.0, width=5.0, height=10.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.rotate_z">
+<span class="sig-name descname"><span class="pre">rotate_z</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">degrees</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><span class="pre">Angle</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot" title="svgwriter.types.Pivot"><span class="pre">Pivot</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.rotate_z" title="Link to this definition">¶</a></dt>
+<dd><p>Turn in the page plane (CSS <code class="docutils literal notranslate"><span class="pre">rotateZ</span></code>), the same as <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>, and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>degrees</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="units.html#svgwriter.model.units.Angle" title="svgwriter.model.units.Angle"><em>Angle</em></a>) – Angle (numbers are degrees).</p></li>
+<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Pivot, as for <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>. Defaults to the <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Compose in the element’s own frame. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_z</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">matrix</span> <span class="o">==</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">matrix</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.scale">
 <span class="sig-name descname"><span class="pre">scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot" title="svgwriter.types.Pivot"><span class="pre">Pivot</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.scale" title="Link to this definition">¶</a></dt>
 <dd><p>Scale by <em>sx</em> and <em>sy</em> (default <em>sx</em>) about the anchor and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
@@ -2483,6 +2680,56 @@ own box, or a point in parent coordinates (local ones with
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
 <span class="go">BBox(x=30.0, y=30.0, width=40.0, height=40.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.scale_3d">
+<span class="sig-name descname"><span class="pre">scale_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot" title="svgwriter.types.Pivot"><span class="pre">Pivot</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.scale_3d" title="Link to this definition">¶</a></dt>
+<dd><p>Scale by <code class="docutils literal notranslate"><span class="pre">(sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code> (CSS <code class="docutils literal notranslate"><span class="pre">scale3d</span></code>) and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Factors along each axis.</p></li>
+<li><p><strong>sy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Factors along each axis.</p></li>
+<li><p><strong>sz</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Factors along each axis.</p></li>
+<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Fixed point, as for <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>. Defaults to the <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Scale along the element’s own axes. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">scale_3d</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox(x=0.0, y=0.0, width=20.0, height=10.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.scale_z">
+<span class="sig-name descname"><span class="pre">scale_z</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot" title="svgwriter.types.Pivot"><span class="pre">Pivot</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.scale_z" title="Link to this definition">¶</a></dt>
+<dd><p>Scale depth by <em>sz</em> (CSS <code class="docutils literal notranslate"><span class="pre">scaleZ</span></code>) and return <code class="docutils literal notranslate"><span class="pre">self</span></code>; it shows once the element has depth.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sz</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Factor along z.</p></li>
+<li><p><strong>about</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Fixed point, as for <a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate" title="svgwriter.model.elements.Transformable.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a>. Defaults to the <a class="reference internal" href="#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Scale along the element’s own z axis. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">scale_z</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="o">-</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span>
+<span class="go">20.0</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2549,7 +2796,7 @@ placement attribute (<code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-64-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-73-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2589,7 +2836,7 @@ placement attribute (<code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-65-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-74-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2626,6 +2873,55 @@ of the parent’s. Defaults to False.</p></li>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">position</span>
 <span class="go">Point(x=11.0, y=1.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.translate_3d">
+<span class="sig-name descname"><span class="pre">translate_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.translate_3d" title="Link to this definition">¶</a></dt>
+<dd><p>Move by <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy,</span> <span class="pre">dz)</span></code> (CSS <code class="docutils literal notranslate"><span class="pre">translate3d</span></code>) and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Offset in user units; z points towards the viewer.</p></li>
+<li><p><strong>dy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Offset in user units; z points towards the viewer.</p></li>
+<li><p><strong>dz</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Offset in user units; z points towards the viewer.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Move along the element’s own axes. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">translate_3d</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox(x=5.0, y=5.0, width=2.0, height=2.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.translate_z">
+<span class="sig-name descname"><span class="pre">translate_z</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.translate_z" title="Link to this definition">¶</a></dt>
+<dd><p>Move towards (positive) or away from the viewer and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p>Only visible with <a class="reference internal" href="#svgwriter.model.elements.Transformable.perspective" title="svgwriter.model.elements.Transformable.perspective"><code class="xref py py-meth docutils literal notranslate"><span class="pre">perspective()</span></code></a> (nearer looks larger) or after a later 3D rotation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dz</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Distance in user units.</p></li>
+<li><p><strong>local</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Move along the element’s own z axis. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Transformable</em> – This element.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">translate_z</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="o">.</span><span class="n">perspective</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox(x=0.0, y=0.0, width=20.0, height=20.0)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2690,7 +2986,7 @@ the element and the alternatives.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-68-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-79-0-0.svg" />
 </figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements._behavior.Convertible.to_path">
@@ -2739,7 +3035,7 @@ is for elements that have none.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-70-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-81-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2767,7 +3063,7 @@ is for elements that have none.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-71-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-82-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2799,9 +3095,9 @@ is for elements that have none.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-72-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-72-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-83-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-83-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-72-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-72-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-83-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-83-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -2846,7 +3142,7 @@ path with a boolean intersection.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-73-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-84-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2867,7 +3163,7 @@ path with a boolean intersection.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-74-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-85-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2918,7 +3214,7 @@ region (<code class="docutils literal notranslate"><span class="pre">-10%</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-76-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-87-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -2991,9 +3287,9 @@ left operand’s presentation attributes.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-78-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-78-0-0.svg" style="width: 104px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-89-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-89-0-0.svg" style="width: 104px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-78-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-78-0-1.svg" style="width: 104px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-89-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-89-0-1.svg" style="width: 104px;" />
 </a>
 </figcaption>
 </figure>
@@ -3078,7 +3374,7 @@ left operand’s presentation attributes.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-82-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-93-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3113,9 +3409,9 @@ and an unfilled copy for the stroke.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-83-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-83-0-0.svg" style="width: 56px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-94-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-94-0-0.svg" style="width: 56px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-83-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-83-0-1.svg" style="width: 56px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-94-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-94-0-1.svg" style="width: 56px;" />
 </a>
 </figcaption>
 </figure>
@@ -3395,7 +3691,7 @@ line until <a class="reference internal" href="#svgwriter.model.elements.shapes.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-92-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-92-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-103-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-103-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <dl class="py property">
@@ -3413,7 +3709,7 @@ line until <a class="reference internal" href="#svgwriter.model.elements.shapes.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-93-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-93-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-104-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-104-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -3431,7 +3727,7 @@ line until <a class="reference internal" href="#svgwriter.model.elements.shapes.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-94-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-94-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-105-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-105-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -3450,7 +3746,7 @@ line until <a class="reference internal" href="#svgwriter.model.elements.shapes.
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-95-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-95-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-106-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-106-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -3481,7 +3777,7 @@ which looks them up by id.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-96-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-96-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-107-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-107-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -3505,8 +3801,8 @@ which looks them up by id.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-97-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-elements-97-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-108-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-108-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -3769,7 +4065,7 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-105-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-116-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Line.geometry_attributes">
@@ -3965,7 +4261,7 @@ item. Typed methods come first; any other shape registered with
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-111-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-122-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.shapes.Path.geometry_attributes">
@@ -4016,7 +4312,7 @@ item. Typed methods come first; any other shape registered with
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-113-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-124-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4035,7 +4331,7 @@ numpy: <code class="docutils literal notranslate"><span class="pre">p.nodes</spa
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-114-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-125-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4215,7 +4511,7 @@ numpy: <code class="docutils literal notranslate"><span class="pre">p.nodes</spa
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-121-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-132-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4836,7 +5132,7 @@ layer inside a plain group is allowed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-141-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-152-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Layer.name">
@@ -4947,9 +5243,9 @@ stays its original size; any edit switches it back to PNG.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-145-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-145-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-156-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-156-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-145-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-145-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-156-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-156-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -5033,7 +5329,7 @@ one. Raw numbers come from <code class="docutils literal notranslate"><span clas
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-148-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-159-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5054,7 +5350,7 @@ a trailing axis. Assign a scalar, an array broadcastable to
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-149-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-160-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -5141,9 +5437,9 @@ an ink name for an nCLR <cite>profile</cite>. Defaults to None, all channels.</p
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-152-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-152-0-0.svg" style="width: 28px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-163-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-163-0-0.svg" style="width: 28px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-152-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-152-0-1.svg" style="width: 28px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-163-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-163-0-1.svg" style="width: 28px;" />
 </a>
 </figcaption>
 </figure>
@@ -5171,9 +5467,9 @@ an ink name for an nCLR <cite>profile</cite>. Defaults to None, all channels.</p
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-153-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-153-0-0.svg" style="width: 14px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-164-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-164-0-0.svg" style="width: 14px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-elements-153-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-153-0-1.svg" style="width: 14px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-164-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-164-0-1.svg" style="width: 14px;" />
 </a>
 </figcaption>
 </figure>
@@ -5557,7 +5853,7 @@ painted bounds (strokes and effects included) and <code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-167-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-167-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-178-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-178-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5596,7 +5892,7 @@ applies to the content).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-elements-168-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-168-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-179-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-179-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5621,7 +5917,7 @@ applies to the content).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-169-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-180-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5790,7 +6086,7 @@ an id if it has none. Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-174-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-185-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Use.geometry_attributes">
@@ -5998,7 +6294,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-179-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-190-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.Character.index">
@@ -6049,7 +6345,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-183-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-194-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6079,7 +6375,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-184-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-195-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6105,7 +6401,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-185-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-196-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.text.CharacterSelection.fill">
@@ -6203,7 +6499,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-186-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-197-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6231,7 +6527,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-187-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-198-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6290,7 +6586,7 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-189-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-200-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7156,7 +7452,7 @@ alpha becomes <code class="docutils literal notranslate"><span class="pre">stop-
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-210-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-221-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.paint.Gradient.transform_attribute">
@@ -8728,7 +9024,7 @@ merge come along in dependency order.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-259-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-270-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -8770,7 +9066,7 @@ elements. A remote URL is left to the viewer; PNG/PDF export draws it transparen
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-260-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-271-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -9751,7 +10047,7 @@ written as SMIL on the parts that change, so the animation plays in every format
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-290-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-301-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.Motion.element">
@@ -9830,7 +10126,7 @@ function need not be registered; <code class="xref py py-data docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-292-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-303-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -9854,7 +10150,7 @@ the parameter methods above); it does not repeat.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-293-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-elements-304-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -10005,6 +10301,7 @@ the parameter methods above); it does not repeat.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.above"><code class="docutils literal notranslate"><span class="pre">Transformable.above()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.align"><code class="docutils literal notranslate"><span class="pre">Transformable.align()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.apply"><code class="docutils literal notranslate"><span class="pre">Transformable.apply()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.backface_visible"><code class="docutils literal notranslate"><span class="pre">Transformable.backface_visible</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.bbox"><code class="docutils literal notranslate"><span class="pre">Transformable.bbox</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.below"><code class="docutils literal notranslate"><span class="pre">Transformable.below()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.bottom"><code class="docutils literal notranslate"><span class="pre">Transformable.bottom</span></code></a></li>
@@ -10020,7 +10317,9 @@ the parameter methods above); it does not repeat.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.from_page"><code class="docutils literal notranslate"><span class="pre">Transformable.from_page()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.left"><code class="docutils literal notranslate"><span class="pre">Transformable.left</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.left_of"><code class="docutils literal notranslate"><span class="pre">Transformable.left_of()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.matrix_3d"><code class="docutils literal notranslate"><span class="pre">Transformable.matrix_3d</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.page_matrix"><code class="docutils literal notranslate"><span class="pre">Transformable.page_matrix</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.perspective"><code class="docutils literal notranslate"><span class="pre">Transformable.perspective()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.place"><code class="docutils literal notranslate"><span class="pre">Transformable.place()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.point_attributes"><code class="docutils literal notranslate"><span class="pre">Transformable.point_attributes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.position"><code class="docutils literal notranslate"><span class="pre">Transformable.position</span></code></a></li>
@@ -10028,7 +10327,13 @@ the parameter methods above); it does not repeat.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.right"><code class="docutils literal notranslate"><span class="pre">Transformable.right</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.right_of"><code class="docutils literal notranslate"><span class="pre">Transformable.right_of()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate"><code class="docutils literal notranslate"><span class="pre">Transformable.rotate()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_3d"><code class="docutils literal notranslate"><span class="pre">Transformable.rotate_3d()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_x"><code class="docutils literal notranslate"><span class="pre">Transformable.rotate_x()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_y"><code class="docutils literal notranslate"><span class="pre">Transformable.rotate_y()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.rotate_z"><code class="docutils literal notranslate"><span class="pre">Transformable.rotate_z()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.scale"><code class="docutils literal notranslate"><span class="pre">Transformable.scale()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.scale_3d"><code class="docutils literal notranslate"><span class="pre">Transformable.scale_3d()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.scale_z"><code class="docutils literal notranslate"><span class="pre">Transformable.scale_z()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.skew"><code class="docutils literal notranslate"><span class="pre">Transformable.skew()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.to_page"><code class="docutils literal notranslate"><span class="pre">Transformable.to_page()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.top"><code class="docutils literal notranslate"><span class="pre">Transformable.top</span></code></a></li>
@@ -10037,6 +10342,8 @@ the parameter methods above); it does not repeat.</p>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.top_right"><code class="docutils literal notranslate"><span class="pre">Transformable.top_right</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.transform"><code class="docutils literal notranslate"><span class="pre">Transformable.transform</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.translate"><code class="docutils literal notranslate"><span class="pre">Transformable.translate()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.translate_3d"><code class="docutils literal notranslate"><span class="pre">Transformable.translate_3d()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.elements.Transformable.translate_z"><code class="docutils literal notranslate"><span class="pre">Transformable.translate_z()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.attributes"><code class="docutils literal notranslate"><span class="pre">Transformable.attributes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.children"><code class="docutils literal notranslate"><span class="pre">Transformable.children</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.elements.Transformable.parent"><code class="docutils literal notranslate"><span class="pre">Transformable.parent</span></code></a></li>
