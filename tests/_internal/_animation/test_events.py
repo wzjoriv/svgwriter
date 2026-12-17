@@ -121,3 +121,12 @@ def test_following_a_link_to_an_animation_begins_it():
         '<a xlink:href="#fade"><rect x="20" width="10" height="10"/></a></svg>')
     assert doc.at(5).get_element_by_id("box").get("fill") == "white"
     assert doc.at(5, events=[((25, 5), "click", 1)]).get_element_by_id("box").get("fill") == "blue"
+
+
+@pytest.mark.parametrize(("time", "height"), [(1.0, "15"), (3.0, "35"), (10.0, "40")])
+def test_accumulate_sum_builds_on_each_repeat(time, height):
+    doc = svg.Document(40, 40)
+    bar = doc.rect(0, 0, 10, 0)
+    bar.append(svg.Animate(attribute_name="height", from_=10, to=20, dur=2, repeat_count=2, fill="freeze",
+                           accumulate="sum"))
+    assert doc.at(time)[0].get("height") == height

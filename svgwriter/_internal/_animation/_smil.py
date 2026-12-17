@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 from .._constants import ANIMATED_DEFAULTS, EPSILON, HOVER_STYLE, MOUSE_OUT, MOUSE_OVER, NUMBER_RE, PLAY_HOOK
 from ._easing import spline_progress
 from ._pointer import hit
-from ._timing import Fired, bubbling, expand, timing
+from ._timing import Fired, bubbling, expand, iteration, timing
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -150,7 +150,17 @@ def _transform_matrix(kind: str, numbers: list[float]) -> Matrix:
     return IDENTITY
 
 
-def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matrix]) -> None:
+def _accumulated(animation: Element, value: str, values: list[str], repeats: int) -> str:
+    """*value* plus *repeats* times the last value, for ``accumulate="sum"``."""
+    if not repeats or str(animation.get("accumulate", "none")) != "sum" or not values:
+        return value
+    last = _numbers(values[-1])
+    if not last:
+        return value
+    return add_values(value, " ".join(f"{repeats * number:g}" for number in last))
+
+
+def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matrix], repeats: int = 0) -> None:
     from ...model.attributes.names import svg_name
 
     tag = animation.tag
@@ -160,8 +170,9 @@ def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matr
     name = svg_name(str(animation.get("attributeName", "")))
     if tag == "animateTransform":
         kind = str(animation.get("type", "translate"))
-        a, b, fraction = _segment(animation, _values(animation, "0"), p)
-        moved = _transform_matrix(kind, _numbers(blend(a, b, fraction)))
+        values = _values(animation, "0")
+        a, b, fraction = _segment(animation, values, p)
+        moved = _transform_matrix(kind, _numbers(_accumulated(animation, blend(a, b, fraction), values, repeats)))
         sum_mode = str(animation.get("additive", "replace")) == "sum"
         if sum_mode and "_matrix_3d" in target.__dict__:
             target.apply(moved, local=True)  # type: ignore[attr-defined]  # keeps the 3D transform
@@ -176,8 +187,9 @@ def _apply(animation: Element, target: Element, p: float, base_t: dict[int, Matr
     if tag == "set":
         target.set(name, str(animation.get("to", base)))
         return
-    a, b, fraction = _segment(animation, _values(animation, base), p)
-    value = blend(a, b, fraction)
+    values = _values(animation, base)
+    a, b, fraction = _segment(animation, values, p)
+    value = _accumulated(animation, blend(a, b, fraction), values, repeats)
     if str(animation.get("additive", "replace")) == "sum" and base is not None:
         value = add_values(str(base), value)
     target.set(name, value)
@@ -320,9 +332,10 @@ def snapshot(document: Document, time: float,
     base_t: dict[int, Matrix] = {}
     for animation in animations:
         target = _target(animation, root)
-        progress = timing(animation, time, events=fired).progress(time)
+        interval = timing(animation, time, events=fired)
+        progress = interval.progress(time)
         if target is not None and progress is not None:
-            _apply(animation, target, progress, base_t)
+            _apply(animation, target, progress, base_t, iteration(interval, time))
     if fired:
         _hover(root, fired, time)
     for animation in animations:

@@ -27,7 +27,7 @@ from .._constants import (
 if TYPE_CHECKING:
     from ...model.elements.core import Element
 
-__all__ = ["Fired", "Timing", "bubbling", "clock", "expand", "timing"]
+__all__ = ["Fired", "Timing", "bubbling", "clock", "expand", "iteration", "timing"]
 
 
 def clock(value: object) -> float | None:
@@ -116,6 +116,17 @@ class Timing:
         if self.dur is None:
             return 1.0
         return (elapsed % self.dur) / self.dur
+
+
+def iteration(interval: Timing, time: float) -> int:
+    """How many whole repeats of *interval* have played before the one shown at *time* (for ``accumulate``)."""
+    if interval.dur is None or time < interval.begin:
+        return 0
+    elapsed = min(time - interval.begin, interval.active)
+    if math.isinf(elapsed):
+        return 0
+    count = int(elapsed // interval.dur)
+    return count - 1 if count and elapsed >= interval.active and (elapsed / interval.dur) % 1.0 <= EPSILON else count
 
 
 def timing(animation: Element, time: float, depth: int = 0, events: Sequence[Fired] = ()) -> Timing:
