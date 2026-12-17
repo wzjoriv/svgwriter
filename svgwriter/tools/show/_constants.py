@@ -7,10 +7,12 @@ from __future__ import annotations
 from typing import Final
 
 __all__ = [
+    "BLANK",
     "DEBOUNCE_MS",
     "EXIT_SECONDS",
     "GAP",
     "HISTORY",
+    "LIVE_PANELS",
     "MILLISECONDS",
     "PORT",
     "PORT_TRIES",
@@ -32,11 +34,15 @@ EXIT_SECONDS: Final = 5.0
 WAIT_STEP: Final = 0.05
 HISTORY: Final = 30
 """Pictures kept in the tab's history strip."""
+LIVE_PANELS: Final = 8
+"""Newest pictures that keep their controls working; older ones stay as pictures, their controls dropped."""
 GAP: Final = 16
 """Space between pictures shown side by side, in user units."""
 MILLISECONDS: Final = 1000
 DEBOUNCE_MS: Final = 80
 """How long the page waits after the last edit of a control before sending it."""
+BLANK: Final = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'
+"""The picture an ``explore`` whose first drawing failed starts with, under its error."""
 TITLE: Final = "svgwriter"
 TEMP_PREFIX: Final = "svgwriter-show-"
 TK_HINT: Final = ("show(window=True) needs Tk, which this Python does not have; install it (python3-tk on "
