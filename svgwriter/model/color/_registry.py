@@ -1,5 +1,6 @@
 """
-The colour-space and ICC-profile registries: ``svg.colors.spaces`` and ``svg.colors.profiles``.
+The colour-space and ICC-profile registries, ``svg.registry.color_space`` and ``svg.registry.profile``, browsed as
+``svg.colors.spaces`` and ``svg.colors.profiles``.
 
 A registered space joins the conversion tree under CIE XYZ (D65), so every place that takes a space name
 (``Color.to``, ``mix``, ``tint``, ``shade``, ``convert_array``, ``to_css``) takes it. A registered profile is a
@@ -60,7 +61,7 @@ class Space:
     >>> import numpy as np
     >>> import svgwriter as svg
     >>> scale = np.array([2.0, 2.0, 2.0])
-    >>> double = svg.colors.Space("double-xyz", to_xyz=lambda v: v / scale, from_xyz=lambda v: v * scale,
+    >>> double = svg.registry.Space("double-xyz", to_xyz=lambda v: v / scale, from_xyz=lambda v: v * scale,
     ...                           channels=("x", "y", "z"))
     >>> double.channels
     ('x', 'y', 'z')
@@ -83,11 +84,11 @@ class Space:
 class SpaceRegistry(Registry[Space]):
     """Colour spaces by name: the CSS ones built in, and your own, defined by their conversion to XYZ.
 
-    Register a space with a call, ``svg.colors.spaces(name, to_xyz=, from_xyz=, channels=, ranges=, hue=,
+    Register a space with a call, ``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=, ranges=, hue=,
     css=)``, or with ``add(name, space)`` for a :class:`Space` you made. Its name then works everywhere a
     space is taken: ``Color(values, space=name)``, ``color.to(name)``, ``mix``/``tint``/``shade``
     ``space=``, :func:`~svgwriter.color.convert_array` and gradients of colours in it. ``to_css()`` writes
-    such a colour in its ``css`` fallback space. Built-in spaces cannot be replaced or removed. Packages add
+    such a colour in its ``css`` fallback space; ``svg.colors.spaces`` browses them. Built-in spaces cannot be replaced or removed. Packages add
     spaces through the ``svgwriter.color_space`` entry-point group, whose object is a :class:`Space`.
 
     Examples
@@ -95,13 +96,13 @@ class SpaceRegistry(Registry[Space]):
     >>> import numpy as np
     >>> import svgwriter as svg
     >>> scale = np.array([2.0, 2.0, 2.0])
-    >>> _ = svg.colors.spaces("double-xyz", to_xyz=lambda v: v / scale, from_xyz=lambda v: v * scale,
+    >>> _ = svg.registry.color_space("double-xyz", to_xyz=lambda v: v / scale, from_xyz=lambda v: v * scale,
     ...                       channels=("x", "y", "z"))
     >>> [round(float(c), 3) for c in svg.Color("white").to("double-xyz").channels]
     [1.901, 2.0, 2.178]
     >>> svg.Color([1.0, 1.0, 1.0], space="double-xyz").to_css(precision=2)
     'oklch(0.8 0.02 29.05)'
-    >>> _ = svg.colors.spaces.unregister("double-xyz")
+    >>> _ = svg.registry.color_space.unregister("double-xyz")
     """
 
     def __call__(self, name: str, *, to_xyz: ArrayConvert, from_xyz: ArrayConvert,  # type: ignore[override]
@@ -142,12 +143,12 @@ class SpaceRegistry(Registry[Space]):
     def name_of(self, item: object) -> str:
         if isinstance(item, Space):
             return item.name
-        raise TypeError("colour spaces register as svg.colors.spaces(name, to_xyz=, from_xyz=, channels=)")
+        raise TypeError("colour spaces register as svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)")
 
     def add(self, name: str, item: Space, *, replace: bool = False) -> Space:
         """Store the :class:`Space` *item* as *name* and make every ``space=`` take it."""
         if not isinstance(item, Space):
-            raise TypeError(f"a colour space is a svg.colors.Space, not {type(item).__name__}")
+            raise TypeError(f"a colour space is a svg.registry.Space, not {type(item).__name__}")
         key = name.replace("_", "-").lower()
         self._builtins()
         if key in self.builtins or key in COLOR_SPACE_NAMES:
@@ -218,8 +219,8 @@ def _space_builtins() -> None:
     SPACES.add_builtin("cmyk", _cmyk_entry())
 
 
-SPACES = SpaceRegistry("colour space", _space_builtins, group="svgwriter.color_space", adds="svg.colors.spaces")
-"""Every colour space by name (``svg.colors.spaces``)."""
+SPACES = SpaceRegistry("colour space", _space_builtins, group="svgwriter.color_space", adds="svg.registry.color_space")
+"""Every colour space by name (``svg.registry.color_space``; browsed as ``svg.colors.spaces``)."""
 
 
 ProfileSource = Any
@@ -260,25 +261,51 @@ def _read(source: ProfileSource) -> Any:
 class ProfileRegistry(Registry[Any]):
     """ICC profiles by name: ``"srgb"``, ``"display-p3"`` and ``"coated-cmyk"`` built in, and your own.
 
-    Register a profile with ``add(name, profile)``, where *profile* is a path, the profile bytes or an
+    Register a profile with a call, ``svg.registry.profile(name, profile, replace=False)``, where *profile* is a path, the profile bytes or an
     ``lcms2.Profile``; a file is read the first time the name is used. The name then works everywhere a
     profile is taken: ``Color(values, profile=name)``, ``color.to(profile=name)``, ``doc.save(..., icc=name)``
     (PNG, JPEG, TIFF and the PDF/X output intent) and ``doc.proof(name)``. :meth:`get` answers with the loaded
-    ``lcms2.Profile``. Packages add profiles through the ``svgwriter.profile`` entry-point group, whose object
+    ``lcms2.Profile``; ``svg.colors.profiles`` browses them. Packages add profiles through the ``svgwriter.profile`` entry-point group, whose object
     is a path, bytes or profile.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> from lcms2 import Profile, spaces
-    >>> _ = svg.colors.profiles.add("press", Profile.from_space(spaces.cmyk).to_bytes())
+    >>> _ = svg.registry.profile("press", Profile.from_space(spaces.cmyk).to_bytes())
     >>> ink = svg.Color("red").to(profile="press")
     >>> ink.space.channels
     ('c', 'm', 'y', 'k')
     >>> svg.colors.profiles.list()[:3]
     ['srgb', 'display-p3', 'coated-cmyk']
-    >>> _ = svg.colors.profiles.unregister("press")
+    >>> _ = svg.registry.profile.unregister("press")
     """
+
+    def __call__(self, name: str, profile: ProfileSource, *, replace: bool = False) -> Any:  # type: ignore[override]
+        """Register *profile* as *name* and return it.
+
+        Parameters
+        ----------
+        name : str
+            The name every ``profile=`` and ``icc=`` takes.
+        profile : str, os.PathLike, bytes or lcms2.Profile
+            A path to the profile (read on first use), its bytes or a loaded profile.
+        replace : bool, optional
+            Replace a profile registered under the name, a built-in one included. Defaults to False.
+
+        Returns
+        -------
+        object
+            *profile*, as given.
+
+        Raises
+        ------
+        FileNotFoundError
+            If *profile* is a path to no file.
+        ValueError
+            If the name is taken and *replace* is False.
+        """
+        return self.add(name, profile, replace=replace)
 
     def add(self, name: str, item: ProfileSource, *, replace: bool = False) -> Any:
         """Store the profile *item* (path, bytes or ``lcms2.Profile``) as *name*; a file is read on first use."""
@@ -290,7 +317,7 @@ class ProfileRegistry(Registry[Any]):
         return item
 
     def name_of(self, item: object) -> str:
-        raise TypeError("profiles register with a name: svg.colors.profiles.add(name, profile)")
+        raise TypeError("profiles register with a name: svg.registry.profile(name, profile)")
 
     def find(self, name: str, *, plugins: bool = True) -> Any:
         entry = super().find(name, plugins=plugins)
@@ -331,5 +358,5 @@ def _profile_builtins() -> None:
         PROFILES.add_builtin(name, _Lazy(None, _builtin_profile(name)))
 
 
-PROFILES = ProfileRegistry("profile", _profile_builtins, group="svgwriter.profile", adds="svg.colors.profiles")
-"""Every ICC profile by name (``svg.colors.profiles``)."""
+PROFILES = ProfileRegistry("profile", _profile_builtins, group="svgwriter.profile", adds="svg.registry.profile")
+"""Every ICC profile by name (``svg.registry.profile``; browsed as ``svg.colors.profiles``)."""

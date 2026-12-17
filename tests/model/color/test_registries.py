@@ -1,4 +1,5 @@
-"""The colour-space and ICC-profile registries: ``svg.colors.spaces`` and ``svg.colors.profiles``."""
+"""The colour-space and ICC-profile registries (``svg.registry.color_space``, ``svg.registry.profile``) and their
+catalogues (``svg.colors.spaces``, ``svg.colors.profiles``)."""
 
 import pickle
 
@@ -15,11 +16,11 @@ SCALE = np.array([2.0, 2.0, 2.0])
 @pytest.fixture
 def doubled():
     """A registered space: CIE XYZ with every channel doubled."""
-    space = svg.colors.spaces("doubled", to_xyz=lambda v: v / SCALE, from_xyz=lambda v: v * SCALE,
+    space = svg.registry.color_space("doubled", to_xyz=lambda v: v / SCALE, from_xyz=lambda v: v * SCALE,
                               channels=("X", "y", "z"), ranges=[(0, 2)] * 3)
     yield space
-    if "doubled" in svg.colors.spaces.user:
-        svg.colors.spaces.unregister("doubled")
+    if "doubled" in svg.registry.color_space.user:
+        svg.registry.color_space.unregister("doubled")
 
 
 @pytest.fixture
@@ -27,9 +28,9 @@ def press(tmp_path):
     """A registered CMYK press profile, from a file."""
     path = tmp_path / "press.icc"
     path.write_bytes(Profile.from_space(spaces.cmyk).to_bytes())
-    svg.colors.profiles.add("press", path)
+    svg.registry.profile("press", path)
     yield path
-    svg.colors.profiles.unregister("press")
+    svg.registry.profile.unregister("press")
 
 
 def test_built_in_spaces_are_entries():
@@ -67,50 +68,50 @@ def test_css_output_falls_back(doubled):
     assert color.to_css().startswith("oklch(")
     assert color.to_css() == svg.Color("red").to_css("oklch")
     assert color.to_css("doubled") == color.to_css()
-    svg.colors.spaces("doubled", to_xyz=lambda v: v / SCALE, from_xyz=lambda v: v * SCALE,
+    svg.registry.color_space("doubled", to_xyz=lambda v: v / SCALE, from_xyz=lambda v: v * SCALE,
                       channels=("x", "y", "z"), css="display-p3", replace=True)
     assert svg.Color("red").to("doubled").to_css().startswith("color(display-p3 ")
 
 
 def test_hue_channel_of_a_registered_space():
-    svg.colors.spaces("polar", to_xyz=lambda v: svg.color.convert_array(v, "oklch", "xyz"),
+    svg.registry.color_space("polar", to_xyz=lambda v: svg.color.convert_array(v, "oklch", "xyz"),
                       from_xyz=lambda v: svg.color.convert_array(v, "xyz", "oklch"), channels=("l", "c", "h"), hue=2)
     try:
         mixed = svg.Color("red").mix("blue", space="polar", hue="longer")
         assert mixed.hex == svg.Color("red").mix("blue", space="oklch", hue="longer").hex
     finally:
-        svg.colors.spaces.unregister("polar")
+        svg.registry.color_space.unregister("polar")
 
 
 def test_unknown_and_refused_spaces(doubled):
     with pytest.raises(UnknownNameError, match="did you mean 'doubled'"):
         svg.Color("red").to("doubld")
     with pytest.raises(ValueError, match="built in"):
-        svg.colors.spaces("oklab", to_xyz=abs, from_xyz=abs, channels=("a", "b", "c"))
+        svg.registry.color_space("oklab", to_xyz=abs, from_xyz=abs, channels=("a", "b", "c"))
     with pytest.raises(ValueError, match="already registered"):
-        svg.colors.spaces("doubled", to_xyz=abs, from_xyz=abs, channels=("a", "b", "c"))
+        svg.registry.color_space("doubled", to_xyz=abs, from_xyz=abs, channels=("a", "b", "c"))
     with pytest.raises(ValueError, match="3 channel names"):
-        svg.colors.spaces("two", to_xyz=abs, from_xyz=abs, channels=("a", "b"))
+        svg.registry.color_space("two", to_xyz=abs, from_xyz=abs, channels=("a", "b"))
     with pytest.raises(ValueError, match="CSS colour space"):
-        svg.colors.spaces("odd", to_xyz=abs, from_xyz=abs, channels=("a", "b", "c"), css="doubled")
+        svg.registry.color_space("odd", to_xyz=abs, from_xyz=abs, channels=("a", "b", "c"), css="doubled")
     with pytest.raises(UnknownNameError):
-        svg.colors.spaces.unregister("oklab")
+        svg.registry.color_space.unregister("oklab")
 
 
 def test_unregistering_forgets_the_space(doubled):
     svg.Color("red").to("doubled")
-    svg.colors.spaces.unregister("doubled")
+    svg.registry.color_space.unregister("doubled")
     with pytest.raises(UnknownNameError):
         svg.Color("red").to("doubled")
 
 
 def test_add_takes_a_space():
-    space = svg.colors.Space("halved", to_xyz=lambda v: v * 2, from_xyz=lambda v: v / 2, channels=("x", "y", "z"))
-    svg.colors.spaces.add("halved", space)
+    space = svg.registry.Space("halved", to_xyz=lambda v: v * 2, from_xyz=lambda v: v / 2, channels=("x", "y", "z"))
+    svg.registry.color_space.add("halved", space)
     try:
         assert svg.Color("white").to("halved").channels[1] == pytest.approx(0.5)
     finally:
-        svg.colors.spaces.unregister("halved")
+        svg.registry.color_space.unregister("halved")
 
 
 def test_built_in_profiles():
@@ -132,23 +133,23 @@ def test_profile_name_in_exports(press):
     doc.rect(0, 0, 10, 10, fill="red")
     data = svg.export.export(doc, "pdf", icc="press", standard="pdf/x-4")
     assert b"/GTS_PDFXVersion (PDF/X-4)" in data
-    svg.colors.profiles.add("wide", Profile.builtin("Display P3"))
+    svg.registry.profile("wide", Profile.builtin("Display P3"))
     try:
         png = svg.export.export(doc, "png", icc="wide")
         assert png == svg.export.export(doc, "png", icc="display-p3")
     finally:
-        svg.colors.profiles.unregister("wide")
+        svg.registry.profile.unregister("wide")
 
 
 def test_profiles_load_lazily(tmp_path):
     path = tmp_path / "late.icc"
     path.write_bytes(Profile.srgb().to_bytes())
-    svg.colors.profiles.add("late", path)
+    svg.registry.profile("late", path)
     try:
         path.write_bytes(Profile.from_space(spaces.cmyk).to_bytes())
         assert svg.Color("red").to(profile="late").space.size == 4
     finally:
-        svg.colors.profiles.unregister("late")
+        svg.registry.profile.unregister("late")
 
 
 def test_unknown_profiles():
@@ -157,6 +158,29 @@ def test_unknown_profiles():
     with pytest.raises(UnknownNameError, match="unknown profile"):
         svg.export.export(svg.Document(4, 4), "png", icc="nothing")
     with pytest.raises(FileNotFoundError):
-        svg.colors.profiles.add("gone", "no/such/file.icc")
+        svg.registry.profile("gone", "no/such/file.icc")
     with pytest.raises(ValueError, match="already registered"):
-        svg.colors.profiles.add("srgb", Profile.srgb())
+        svg.registry.profile("srgb", Profile.srgb())
+
+
+def test_catalogues_browse_and_do_not_register():
+    assert svg.colors.spaces.get("oklch") is svg.registry.color_space.get("oklch")
+    assert svg.colors.spaces.oklab.channels == ("l", "a", "b")
+    assert "coated-cmyk" in svg.colors.profiles
+    assert not hasattr(svg.colors.spaces, "register") and not hasattr(svg.colors.profiles, "add")
+    assert svg.registry.color_space.group == "svgwriter.color_space"
+    assert svg.registry.profile.group == "svgwriter.profile"
+
+
+def test_register_forms(tmp_path):
+    space = svg.registry.Space("tripled", to_xyz=lambda v: v / 3, from_xyz=lambda v: v * 3, channels=("x", "y", "z"))
+    svg.registry.color_space.register(space)
+    path = tmp_path / "cmyk.icc"
+    path.write_bytes(Profile.from_space(spaces.cmyk).to_bytes())
+    svg.registry.profile.register(path, name="plates")
+    try:
+        assert "tripled" in svg.colors.spaces and "plates" in svg.colors.profiles
+        assert svg.Color("red").to(profile="plates").space.size == 4
+    finally:
+        svg.registry.color_space.unregister("tripled")
+        svg.registry.profile.unregister("plates")

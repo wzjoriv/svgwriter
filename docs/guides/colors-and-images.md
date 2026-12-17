@@ -258,7 +258,7 @@ with `k=`), and `blend` any `feBlend` mode (`"normal"`, `"multiply"`, `"screen"`
 
 ### Your own colour spaces and profiles
 
-`svg.colors.spaces` holds every colour space by name: the CSS ones and `"cmyk"` are built in, and you
+`svg.registry.color_space` holds every colour space by name: the CSS ones and `"cmyk"` are built in, and you
 add your own by saying how its three channels convert to and from CIE XYZ with the D65 white. Both
 functions take and return numpy arrays with the channels on the last axis, so one call converts a whole
 image. The name then works wherever a space is taken: `Color(values, space=)`, `to()`, `mix`, `tint`,
@@ -278,7 +278,7 @@ def xyz_to_ycc(values):
     return svg.color.convert_array(values, "xyz", "srgb") @ YCC.T
 
 
-svg.colors.spaces("ycc", to_xyz=ycc_to_xyz, from_xyz=xyz_to_ycc, channels=("y", "cb", "cr"),
+svg.registry.color_space("ycc", to_xyz=ycc_to_xyz, from_xyz=xyz_to_ycc, channels=("y", "cb", "cr"),
                   ranges=[(0, 1), (-0.5, 0.5), (-0.5, 0.5)])
 skin = svg.Color([0.6, -0.1, 0.12], space="ycc")
 print(skin.hex, skin.to_css())                     # to_css() writes oklch(...): CSS cannot name "ycc"
@@ -287,15 +287,15 @@ softer = skin.mix("white", 0.3, space="ycc")
 
 `hue=` names a channel in degrees, which mixing takes round the wheel, and `css=` the CSS space
 `to_css()` writes such a colour in (OKLCH unless you choose another). Built-in spaces cannot be
-replaced; `svg.colors.spaces.list()` shows them all and `get(name)` gives any space as an
-`svg.colors.Space` with its `to_xyz`, `from_xyz` and channel names.
+replaced; the `svg.colors.spaces` catalogue browses them: `list()` shows them all and `get(name)` gives any space as an
+`svg.registry.Space` with its `to_xyz`, `from_xyz` and channel names.
 
-`svg.colors.profiles` does the same for ICC profiles. `"srgb"`, `"display-p3"` and `"coated-cmyk"` are
-built in; `add(name, profile)` takes a path, the profile bytes or an `lcms2.Profile`, and a file is read
+`svg.registry.profile` does the same for ICC profiles, browsed as `svg.colors.profiles`. `"srgb"`,
+`"display-p3"` and `"coated-cmyk"` are built in; `svg.registry.profile(name, profile)` takes a path, the profile bytes or an `lcms2.Profile`, and a file is read
 the first time the name is used. The name then works for every `profile=` and `icc=`:
 
 ```python
-svg.colors.profiles.add("press", "press.icc")
+svg.registry.profile("press", "press.icc")
 ink = svg.Color("tomato").to(profile="press")
 doc.save("poster.pdf", icc="press", standard="pdf/x-4")    # the press is the PDF/X output intent
 ```

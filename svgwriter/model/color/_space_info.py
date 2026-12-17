@@ -109,7 +109,7 @@ def _device(space: ColorSpace) -> SpaceInfo:
 
 
 def _registered(name: str) -> SpaceInfo:
-    """A space registered in ``svg.colors.spaces``: its own channel names, ranges and hue."""
+    """A space registered in ``svg.registry.color_space``: its own channel names, ranges and hue."""
     space = REGISTERED[name]
     ranges = space.ranges or ((None, None),) * len(space.channels)
     return SpaceInfo(name, tuple((channel,) for channel in space.channels), ranges, space.hue)

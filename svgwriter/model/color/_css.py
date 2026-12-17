@@ -38,7 +38,7 @@ class ColorText(ColorChannels):
             ``"oklab"`` and ``"oklch"`` write their own functions and ``"srgb-linear"``,
             ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz"``, ``"xyz-d65"`` and ``"xyz-d50"`` write
             ``color(<space> ...)``; these keep colours outside the sRGB gamut. A space registered in
-            ``svg.colors.spaces`` writes its ``css`` fallback (``"oklch"`` unless it names another). Defaults to None, the
+            ``svg.registry.color_space`` writes its ``css`` fallback (``"oklch"`` unless it names another). Defaults to None, the
             colour's own :attr:`space`: a ``"cmyk"`` colour writes ``device-cmyk(...)`` and a profile colour
             its sRGB fallback and ``icc-color(name, ...)``, as :meth:`svg_value` does.
         precision : int, optional
