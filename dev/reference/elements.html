@@ -4810,8 +4810,12 @@ layer inside a plain group is allowed.</p>
 <code class="docutils literal notranslate"><span class="pre">uint8</span></code>) to embed, or a URL/path to link. Defaults to None.</p></li>
 <li><p><strong>x</strong> (<a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Top-left corner; a point (<code class="docutils literal notranslate"><span class="pre">svg.Image(pixels,</span> <span class="pre">corner)</span></code>) fills both. Defaults to None.</p></li>
 <li><p><strong>y</strong> (<a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em> or </em><a class="reference internal" href="ops.html#svgwriter.ops.Corner.point" title="svgwriter.ops.Corner.point"><em>point</em></a><em>, </em><em>optional</em>) – Top-left corner; a point (<code class="docutils literal notranslate"><span class="pre">svg.Image(pixels,</span> <span class="pre">corner)</span></code>) fills both. Defaults to None.</p></li>
-<li><p><strong>width</strong> (<a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em>, </em><em>optional</em>) – Display size; defaults to the pixel size for embedded images.</p></li>
-<li><p><strong>height</strong> (<a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em>, </em><em>optional</em>) – Display size; defaults to the pixel size for embedded images.</p></li>
+<li><p><strong>width</strong> (<a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em>, </em><em>optional</em>) – Display size; defaults to the pixel size for embedded images. Giving only one derives the
+other from the pixel aspect ratio, so the image is not letterboxed (a percentage on its own
+cannot be scaled, so the other side keeps the pixel count).</p></li>
+<li><p><strong>height</strong> (<a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em>, </em><em>optional</em>) – Display size; defaults to the pixel size for embedded images. Giving only one derives the
+other from the pixel aspect ratio, so the image is not letterboxed (a percentage on its own
+cannot be scaled, so the other side keeps the pixel count).</p></li>
 <li><p><strong>alpha</strong> (<em>array</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Separate alpha, broadcastable to <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code>. Defaults to None.</p></li>
 <li><p><strong>space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The colour space of an array <cite>source</cite>: a CSS space such as <code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code> or
 <code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code> in its CSS units, or <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code>; see <code class="xref py py-meth docutils literal notranslate"><span class="pre">Pixels.from_array()</span></code>. Pixels are
@@ -4851,13 +4855,20 @@ stays its original size; any edit switches it back to PNG.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">img</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">img</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">img</span><span class="o">.</span><span class="n">alpha</span>
 <span class="go">((2, 3), 3.0, 1.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wide</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wide</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">wide</span><span class="o">.</span><span class="n">height</span>
+<span class="go">(100.0, 50.0)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">color</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"red"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">img</span><span class="o">.</span><span class="n">rgba</span><span class="p">()[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[1.0, 0.0, 0.0, 1.0]</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-elements-145-0-0.svg" />
+<a class="reference internal image-reference" href="../_images/api-reference-elements-145-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-145-0-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/api-reference-elements-145-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-elements-145-0-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.point_attributes">
