@@ -169,3 +169,15 @@ def test_unlisted_spellings_parse(spelling, standard):
 def test_spellings_of_one_color_are_listed_and_kept(first, second):
     assert svg.Color(first).hex == svg.Color(second).hex
     assert {first, second} <= set(svg.colors.list()) and svg.colors.get(second).name == second
+
+
+def test_system_colors_parse_case_insensitively_and_keep_their_name():
+    from svgwriter.model.color.color import parse_color
+
+    face = parse_color("buttonFACE")
+    assert face.hex == parse_color("ThreeDFace").hex and str(face) == "buttonFACE"
+    doc = svg.Document(4, 4)
+    doc.rect(0, 0, 4, 4, fill="ActiveCaption")
+    assert 'fill="ActiveCaption"' in doc.to_string()
+    pixel = doc.rasterize()[2, 2]
+    assert pixel[2] > 0.4 and pixel[0] < 0.1  # navy, not the black of an unknown colour

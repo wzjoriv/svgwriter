@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import fnmatch
 import gzip
+import re
 import time
 import warnings
 from collections.abc import Callable
@@ -17,9 +18,31 @@ from svgwriter.model.elements.animation import AnimationElement
 from svgwriter.model.elements.structure import Pixels
 from svgwriter.ops.render import render_svg
 
-OUT_OF_SCOPE_CHAPTERS = {"script": "scripting", "interact": "interactivity and events", "extend": "foreignObject",
+OUT_OF_SCOPE_CHAPTERS = {"script": "scripting", "extend": "foreignObject",
                          "svgdom": "SVG DOM"}
-OUT_OF_SCOPE_MARKERS = {b"<script": "scripting", b"foreignObject": "foreignObject"}
+OUT_OF_SCOPE_MARKERS = {b"<script": "scripting", b"foreignObject": "foreignObject", b"<glyph": "SVG fonts",
+                        b"altGlyph": "SVG fonts"}
+EVENT_ATTRIBUTE_RE = re.compile(rb"\son[a-z]+\s*=")
+"""An event attribute (``onclick="..."``): script run by the viewer."""
+SVG_FONT_RE = re.compile(rb"<font-face-uri[^>]*href=\"(?![^\"]*Free(?:Sans|Serif))[^\"]*\.svg#")
+"""An external SVG font other than the suite's copies of the GNU FreeFont faces, which svgwriter draws with the
+nearest installed face."""
+WRONG_REFERENCES = {
+    "animate-elem-53-t": "the reference is of an older revision whose red squares do not match, as its criteria ask",
+    "animate-elem-85-t": "the reference is of revision 1.3, with yellow and red where the file now animates to cyan",
+    "struct-use-09-b": "the reference shows thin red squares; the pass criteria ask for five coloured ones",
+    "types-basic-02-f": "the reference shows red rings the pass criteria forbid",
+    "filters-overview-02-b": "the reference's FillPaint and StrokePaint differ; the pass criteria say they match",
+    "filters-overview-03-b": "the reference's FillPaint and StrokePaint differ; the pass criteria say they match",
+    "struct-use-06-b": "the reference shows three red squares; the file draws two green ones and forbids red",
+    # Draft tests whose reference PNG contradicts the test file: it misses shapes the file's style rules paint,
+    # or shows another colour than its pass criteria ask for.
+    "styling-css-09-f": "the reference is blank; the pass criteria ask for seven blue shapes",
+    "styling-css-10-f": "the reference shows green; the pass criteria ask for four orange circles",
+    "styling-pres-03-f": "the reference is blank; the file's inline style paints a green rectangle",
+    "styling-pres-04-f": "the reference is blank; the file's style rules paint seven green shapes",
+    "styling-pres-05-f": "the reference is blank; the imported style rules paint seven green shapes",
+}
 CHANNEL_TOLERANCE = 64
 PASS_MISMATCH = 0.01
 NEIGHBOURHOOD = 1
@@ -31,6 +54,59 @@ REVISION_MARGIN = 40
 WATERMARK_ID = "draft-watermark"
 WATERMARK_MARGIN = 2
 SETTLED_TIME = 100.0
+SWEEP_STEP = 5.0
+
+
+def _sweep(y: float, start: float, stop: float, at: float) -> list[tuple[tuple[float, float], str, float]]:
+    """The pointer moved slowly along a row, from *start* to *stop*, beginning at *at* seconds."""
+    count = int((stop - start) / SWEEP_STEP) + 1
+    return [((start + i * SWEEP_STEP, y), "mousemove", at + i * 0.01) for i in range(count)]
+
+
+OPERATOR_EVENTS: dict[str, list[tuple[tuple[float, float], str, float]]] = {
+    # What each test's operator script asks the tester to do, as pointer events (page points, seconds); the
+    # reference shows the result.
+    "animate-elem-20-t": [((400.0, 140.0), "click", 1.0)],
+    "animate-elem-21-t": [((400.0, 140.0), "click", 1.0)],
+    "animate-elem-29-b": [((400.0, 140.0), "click", 1.0)],
+    "animate-elem-52-t": [((75.0, 80.0), "click", 1.0), ((175.0, 80.0), "click", 2.0), ((275.0, 80.0), "click", 3.0),
+                          ((375.0, 80.0), "click", 4.0)],
+    "animate-interact-events-01-t": [((55.0, 55.0), "mousemove", 1.0), ((55.0, 125.0), "mousemove", 2.0),
+                                     ((55.0, 195.0), "mousemove", 3.0), ((55.0, 265.0), "mousemove", 4.0),
+                                     ((55.0, 265.0), "click", 5.0)],
+    "animate-interact-pevents-01-t": [event for row in range(4) for event in _sweep(75.0 + 60 * row, 92.0, 388.0, 1.0 + row)],
+}
+OPERATOR_LINKS: dict[str, int] = {
+    # Tests whose reference shows the document a link leads to, once the operator follows it: which <a> it is.
+    "linking-a-01-b": 0,
+    "linking-a-03-b": 0,
+}
+OPERATOR_ZOOMS: dict[str, tuple[float, float, float]] = {
+    # Tests whose reference shows the viewer zoomed in by hand: the magnification and the pan in pixels.
+    "interact-zoom-01-t": (4.0, 80.0, 80.0),
+    "interact-zoom-02-t": (4.0, 80.0, 80.0),
+}
+
+
+def _follow(doc: svg.Document, path: Path, name: str) -> svg.Document:
+    """The document the operator's link leads to, opened as a viewer would (with its view fragment)."""
+    if name not in OPERATOR_LINKS:
+        return doc
+    link = [element for element in doc.root.iter() if element.tag == "a"][OPERATOR_LINKS[name]]
+    href = str(link.get("xlink:href") or link.get("href"))
+    return svg.Document.open(f"{(path.parent / href.split('#')[0]).resolve()}#{href.partition('#')[2]}")
+
+
+def _zoom(doc: svg.Document, name: str) -> svg.Document:
+    """*doc* zoomed and panned as a viewer would, by narrowing its ``viewBox`` to what the window shows."""
+    if name not in OPERATOR_ZOOMS:
+        return doc
+    scale, x, y = OPERATOR_ZOOMS[name]
+    width, height = SUITE_SIZE
+    doc.root.set("viewBox", f"{-x / scale:g} {-y / scale:g} {width / scale:g} {height / scale:g}")
+    doc.root.set("width", width)
+    doc.root.set("height", height)
+    return doc
 
 
 @dataclass
@@ -104,7 +180,23 @@ def _scope(name: str, data: bytes) -> str | None:
         return OUT_OF_SCOPE_CHAPTERS[chapter]
     if "-dom-" in name:
         return "SVG DOM"
+    if EVENT_ATTRIBUTE_RE.search(data):
+        return "scripting"
+    if SVG_FONT_RE.search(data):
+        return "SVG fonts"
     return next((reason for marker, reason in OUT_OF_SCOPE_MARKERS.items() if marker in data), None)
+
+
+FONT_SOURCE_RE = re.compile(rb"src:\s*url\(\s*[\"']?([^\"')#]+)")
+
+
+def _missing_font(path: Path, data: bytes) -> str | None:
+    """A web font the test loads that the suite archive does not ship (its ``woffs`` folder is missing)."""
+    for url in FONT_SOURCE_RE.findall(data):
+        name = url.decode("utf-8", "replace")
+        if "://" not in name and not (path.parent / name).exists():
+            return f"web font {name} is missing from the suite archive"
+    return None
 
 
 def _grade(frac: float) -> tuple[str, float, str]:
@@ -118,7 +210,7 @@ def run_test(path: Path, reference: Path) -> Outcome:
     data = path.read_bytes()
     if data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
-    reason = _scope(name, data)
+    reason = _scope(name, data) or _missing_font(path, data)
     if reason:
         outcome.results = {"roundtrip": ("skipped", 1.0, reason), "render": ("skipped", 1.0, reason)}
         return outcome
@@ -144,9 +236,13 @@ def run_test(path: Path, reference: Path) -> Outcome:
             except Exception as exc:  # noqa: BLE001
                 outcome.results["roundtrip"] = ("error", 1.0, f"{type(exc).__name__}: {exc}")
         try:
-            if reference.exists():
+            if name in WRONG_REFERENCES:
+                outcome.results["render"] = ("skipped", 1.0, WRONG_REFERENCES[name])
+            elif reference.exists():
                 expected = Pixels.decode(reference.read_bytes()).rgba()
-                shown = doc.at(SETTLED_TIME) if doc.root.find(AnimationElement) is not None else doc
+                events = OPERATOR_EVENTS.get(name, [])
+                timed = events or doc.root.find(AnimationElement) is not None
+                shown = _zoom(doc.at(SETTLED_TIME, events=events) if timed else _follow(doc, path, name), name)
                 drawn = _rgb(svg.ops.rasterize(shown, pixels=(expected.shape[1], expected.shape[0]), background=BACKGROUND))
                 expected = _rgb(expected)
                 for label in label_boxes(doc, expected.shape):
@@ -185,7 +281,8 @@ def write_report(outcomes: list[Outcome], path: Path) -> None:
              f"{CHANNEL_TOLERANCE}/255 after a 3x3 blur, within {NEIGHBOURHOOD} px. "
              "The `$Revision$` label and `DRAFT` watermark (file version and review status, which the reference "
              "PNGs often predate) are not compared. Animated tests are drawn "
-             f"at {SETTLED_TIME:g} s, once their animations have settled, the state the references show.",
+             f"at {SETTLED_TIME:g} s, once their animations have settled, the state the references show; tests "
+             "whose reference shows the result of a user action get those actions as events.",
              ""]
     for kind in ("roundtrip", "render"):
         scored = [o for o in outcomes if o.status(kind) != "skipped"]

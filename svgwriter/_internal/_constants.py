@@ -70,6 +70,11 @@ __all__ = [
     "EMOJI_START",
     "ENGINES",
     "EPSILON",
+    "EVENTBASE_RE",
+    "ACTIVATE",
+    "MOUSE_OUT",
+    "MOUSE_OVER",
+    "EVENT_SEQUENCES",
     "EX_PER_EM",
     "FEATURE_PREFIX",
     "FONT_CACHE",
@@ -132,6 +137,8 @@ __all__ = [
     "LINKED_OVERSAMPLE",
     "EXTERNAL_ID_PREFIX",
     "NESTED_VIEWPORT_ID",
+    "IMAGE_CLIP_ID",
+    "CLIP_RECT_RE",
     "LINEAR_RGB",
     "LINEAR_STOP_STEPS",
     "SPREAD_PERIODS_MAX",
@@ -208,7 +215,10 @@ __all__ = [
     "STROKE",
     "SVG_NS",
     "SYNCBASE_RE",
+    "SVG_VIEW_PART_RE",
+    "SVG_VIEW_RE",
     "SYNC_DEPTH",
+    "INTERVAL_LIMIT",
     "SVG_VERSION",
     "SWATCH",
     "ACCENT",
@@ -418,6 +428,11 @@ VISIBILITY: Final = "visibility"
 LINKED_OVERSAMPLE: Final = 2.0
 EXTERNAL_ID_PREFIX: Final = "svgwriter-external-"
 NESTED_VIEWPORT_ID: Final = "svgwriter-svg-viewport-"
+IMAGE_CLIP_ID: Final = "svgwriter-image-clip-"
+CLIP_RECT_RE: Final = re.compile(
+    r"rect\(\s*([-\d.]+(?:px)?|auto)\s*,?\s*([-\d.]+(?:px)?|auto)\s*,?\s*([-\d.]+(?:px)?|auto)\s*,?\s*"
+    r"([-\d.]+(?:px)?|auto)\s*\)")
+"""The CSS ``clip`` property's ``rect(top, right, bottom, left)``, commas optional."""
 LINEAR_RGB: Final = "linearRGB"
 LINEAR_STOP_STEPS: Final = 16
 SPREAD_PERIODS_MAX: Final = 4096
@@ -556,6 +571,23 @@ USE_NESTING: Final = 16
 VISIBLE_OVERFLOW: Final = frozenset({"visible", "auto"})
 SYNCBASE_RE: Final = re.compile(r"^\s*([^\s.;+-][^;]*?)\.(begin|end)\s*(?:([+-])\s*(\S.*?))?\s*$")
 SYNC_DEPTH: Final = 32
+INTERVAL_LIMIT: Final = 1000
+"""The most intervals of one animation evaluated (a begin list that loops on its own end repeats forever)."""
+SVG_VIEW_RE: Final = re.compile(r"svgView\((.*)\)")
+"""An SVG view specification fragment (``#svgView(viewBox(0,0,10,10))``); group 1 holds its parts."""
+SVG_VIEW_PART_RE: Final = re.compile(r"(\w+)\(((?:[^()]|\([^()]*\))*)\)")
+"""One part of an SVG view specification (``viewBox(0,0,10,10)``, ``transform(rotate(20))``)."""
+EVENTBASE_RE: Final = re.compile(
+    r"^\s*(?:([^\s;+-][^;]*?)\.)?(accessKey\(.\)|[A-Za-z][\w-]*)\s*(?:([+-])\s*(\S.*?))?\s*$")
+"""A SMIL event begin: ``click``, ``button.mouseover+1s`` or ``accessKey(a)``; groups are the source id, the event,
+the offset sign and the offset."""
+EVENT_SEQUENCES: Final = {"click": ("mousedown", "mouseup", "click", "DOMActivate", "activate"),
+                          "focusin": ("focusin", "DOMFocusIn"), "focusout": ("focusout", "DOMFocusOut")}
+"""The events a viewer raises for one user action: a click presses, releases, clicks and activates."""
+ACTIVATE: Final = "DOMActivate"
+"""The event that follows a link."""
+MOUSE_OVER: Final = "mouseover"
+MOUSE_OUT: Final = "mouseout"
 ANIMATED_DEFAULTS: Final = {
     "fill": "black", "stroke": "none", "color": "black", "opacity": "1", "fill-opacity": "1", "stroke-opacity": "1",
     "stroke-width": "1", "stop-color": "black", "stop-opacity": "1", "flood-color": "black", "flood-opacity": "1",

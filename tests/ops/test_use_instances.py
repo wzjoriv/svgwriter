@@ -63,3 +63,14 @@ def test_external_instance_keeps_its_own_documents_resources(tmp_path):
         '<use xlink:href="lib.svg#r"/></svg>', encoding="utf-8")
     pixels = svg.ops.rasterize(svg.Document.open(tmp_path / "doc.svg"))
     assert pixels[25, 25].round(2).tolist() == [0.0, 1.0, 0.0, 1.0]
+
+
+def test_used_svg_without_a_position_starts_at_the_use(tmp_path):
+    (tmp_path / "lib.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" id="root" viewBox="0 0 10 10" '
+                                      'width="10" height="10"><rect width="10" height="10" fill="lime"/></svg>',
+                                      encoding="utf-8")
+    page = tmp_path / "page.svg"
+    page.write_text(HEAD + '<use xlink:href="lib.svg#root" x="20" y="20" width="20" height="20"/></svg>',
+                    encoding="utf-8")
+    pixels = svg.Document.open(page).rasterize()
+    assert pixels[30, 30].round(2).tolist() == [0.0, 1.0, 0.0, 1.0]

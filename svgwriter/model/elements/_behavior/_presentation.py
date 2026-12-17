@@ -44,6 +44,7 @@ class PresentationKeywords(TypedDict, total=False):
     color_interpolation_filters: str | None
     color_profile: str | None
     color_rendering: str | None
+    cursor: str | None
     direction: str | None
     dominant_baseline: str | None
     enable_background: str | None

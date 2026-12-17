@@ -5,7 +5,7 @@ Document output: text, notebook display, rendering, files, formats and animation
 from __future__ import annotations
 
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from ..model.attributes.protocols import TextSink
     from ..model.elements.structure import Image, Svg
     from ..motion.video.footage import Footage
-    from ..types import ColorLike, PathLike, Renderer
+    from ..types import ColorLike, EventLike, PathLike, PointLike, Renderer
 
 
 E = TypeVar("E", bound=Element)
@@ -172,13 +172,23 @@ class Output:
 
         show(self, seconds=seconds, window=window, viewer=viewer)
 
-    def at(self, seconds: float) -> Document:
+    def at(self, seconds: float, *,
+           events: Iterable[tuple[Element | str | PointLike | None, EventLike, float]] = ()) -> Document:
         """A static copy with every SMIL animation applied at *seconds* (and removed).
 
         Parameters
         ----------
         seconds : float
             Seconds since the document began.
+        events : iterable of (Element or str or (float, float) or None, str or Event, float), optional
+            What a viewer did before *seconds*, each ``(where, event, seconds)``: animations started by those
+            events (``el.animate.on("click")``, ``begin="go.click"``) play from then, and an element the pointer
+            is over shows its ``interact.hover`` style. *where* is an element, its id, a page point (the
+            topmost element there that takes pointer events, as ``pointer-events`` and ``visibility`` allow)
+            or None for the whole document. Events bubble to ancestors, and an event on a ``<use>`` reaches
+            the element it shows. A ``"click"`` also presses, releases and activates, and activating a link
+            to an animation (``<a xlink:href="#fade">``) begins it. Defaults to none, the state before anyone
+            interacts.
 
         Returns
         -------
@@ -192,10 +202,10 @@ class Output:
         Notes
         -----
         Supports ``animate``, ``set``, ``animateColor``, ``animateTransform``
-        and ``animateMotion`` with clock timing, ``repeatCount``,
-        ``repeatDur``, ``fill="freeze"``, ``values``/``from``/``to``/``by``,
-        ``keyTimes``, discrete mode and ``additive="sum"``. Event-based begins
-        and spline timing are treated as their clock-based, linear equivalents.
+        and ``animateMotion`` with clock, sync-base and event timing,
+        ``repeatCount``, ``repeatDur``, ``fill="freeze"``,
+        ``values``/``from``/``to``/``by``, ``keyTimes``, every ``calcMode``
+        and ``additive="sum"``.
 
         Examples
         --------
@@ -205,10 +215,14 @@ class Output:
         >>> _ = ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
         >>> doc.at(1.0)[0].get("cx")
         '50'
+        >>> button = doc.rect(0, 0, 10, 10, id="go")
+        >>> _ = ball.animate.on("click", button).fade_out(1)
+        >>> doc.at(5.0, events=[("go", "click", 4.5)])[0].get("opacity")
+        '0.5'
         """
         from .._internal._animation._smil import snapshot
 
-        return snapshot(cast("Document", self), seconds)
+        return snapshot(cast("Document", self), seconds, events)
 
     def _repr_png_(self) -> bytes:
         return self.render_png()
@@ -642,10 +656,14 @@ class Output:
     def open(cls, path: PathLike, *, format: str | None = None, **options: Any) -> Document:
         """Read any registered input format (SVG, SVGZ, PNG, JPEG, ...), chosen by content and extension.
 
+        An SVG path may end in a view fragment, as a link would: ``"map.svg#north"`` shows the ``<view
+        id="north">`` and ``"map.svg#svgView(viewBox(0,0,50,50))"`` the given ``viewBox``,
+        ``preserveAspectRatio`` and ``transform``.
+
         Parameters
         ----------
         path : str or os.PathLike
-            The file to read.
+            The file to read, with an optional ``#fragment``.
         format : str, optional
             Format name or extension. Defaults to None, which follows the
             content and the extension of `path` (see
@@ -678,11 +696,15 @@ class Output:
         ...     print(len(Document.open(path)))
         0
         """
+        from .._internal._views import apply_view, split_fragment
         from ..formats.export import load
 
+        path, fragment = split_fragment(path)
         result = load(path, format, **options)
         if isinstance(result, list):
             raise ValueError("these options read every page; use Document.open_all for a list of documents")
+        if fragment:
+            apply_view(result, fragment)
         return result
 
     @classmethod

@@ -15,10 +15,10 @@ from ...errors import SVGParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
 from ...model.elements.shapes import Connector, Path
-from ...model.elements.structure import Group, Layer
+from ...model.elements.structure import Group, Layer, StyleTag
 from ._color_profiles import paint_fallback, reopen_colors
 from ._component import is_component_uri, restore
-from ._constants import INK_SUFFIX
+from ._constants import CSS_TYPE, INK_SUFFIX, PSEUDO_ATTRIBUTE_RE, STYLESHEET_PI
 from ._inkscape import read_transform_centers
 
 if TYPE_CHECKING:
@@ -36,6 +36,15 @@ class _Builder(ET.TreeBuilder):
     def __init__(self) -> None:
         super().__init__()
         self.prefixes: dict[str, str] = dict(_PREFIXES)
+        self.sheets: list[str] = []
+
+    def pi(self, target: str, text: str | None = None) -> None:
+        """Keep the ``href`` of each CSS ``<?xml-stylesheet?>``; other processing instructions are dropped."""
+        if target != STYLESHEET_PI or not text:
+            return
+        pseudo = {name: double or single for name, double, single in PSEUDO_ATTRIBUTE_RE.findall(text)}
+        if pseudo.get("href") and pseudo.get("type", CSS_TYPE) == CSS_TYPE and pseudo.get("alternate") != "yes":
+            self.sheets.append(pseudo["href"])
 
     def start_ns(self, prefix: str, uri: str) -> None:
         if prefix:
@@ -192,7 +201,8 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
     ellipses drawn with Inkscape's tools as :class:`~svgwriter.paths.Star` and :class:`~svgwriter.paths.Arc`.
     Components saved by svgwriter come back as their classes when those are loaded (see the Components
     objects guide); anything else opens as the plain SVG it draws, with a
-    :class:`~svgwriter.errors.ComponentWarning` saying why.
+    :class:`~svgwriter.errors.ComponentWarning` saying why. A CSS ``<?xml-stylesheet?>`` link becomes a
+    first ``<style>`` that imports the same sheet.
 
     Parameters
     ----------
@@ -244,6 +254,9 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
     declared = {f"xmlns:{prefix}": uri for uri, prefix in builder.prefixes.items()
                 if uri not in _IMPLIED and not is_component_uri(uri)}
     element.attributes = {**element.attributes, **declared}
+    if builder.sheets:  # a linked style sheet becomes the <style> that imports it, which SVG treats the same
+        imports = " ".join(f'@import url("{href}");' for href in builder.sheets)
+        element.insert(0, StyleTag(imports))
     read_transform_centers(element)
     reopen_colors(element)
     if found:

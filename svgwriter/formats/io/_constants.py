@@ -4,6 +4,7 @@ Constants for ``svgwriter.formats.io``: defaults, tables and patterns.
 
 from __future__ import annotations
 
+import re
 from typing import Final
 
 from ..._internal._constants import SVG_NS, XLINK_NS, XML_NS
@@ -13,11 +14,14 @@ __all__ = [
     "CENTER_X",
     "CENTER_Y",
     "CHUNKS_PER_YIELD",
+    "CSS_TYPE",
     "COMPONENT_SAVED",
     "COMPONENT_TOLERANCE",
     "DEFAULT_ENCODING",
     "DEVICE_MARKERS",
     "INK_SUFFIX",
+    "PSEUDO_ATTRIBUTE_RE",
+    "STYLESHEET_PI",
     "ICC_MEDIA_TYPE",
     "FOREIGN_PREFIX",
     "LEADING_ATTRIBUTES",
@@ -53,3 +57,9 @@ STANDARD_NAMESPACES: Final = (SVG_NS, XLINK_NS, XML_NS)
 """The namespaces a plain SVG keeps; everything else (Inkscape, Sodipodi, any other) is foreign."""
 STANDARD_PREFIXES: Final = ("xlink", "xml")
 """The prefixes of the standard namespaces other than SVG itself."""
+
+STYLESHEET_PI: Final = "xml-stylesheet"
+"""The processing instruction that links a style sheet to an XML document."""
+CSS_TYPE: Final = "text/css"
+PSEUDO_ATTRIBUTE_RE: Final = re.compile(r"""([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+"""One pseudo-attribute of a processing instruction (``href="a.css"``)."""

@@ -103,6 +103,7 @@ class Font(FontGlyphs, PresentationAttributes, ExternalResourcesAttribute, CoreA
         color_interpolation_filters: str | None = None,
         color_profile: str | None = None,
         color_rendering: str | None = None,
+        cursor: str | None = None,
         direction: str | None = None,
         dominant_baseline: str | None = None,
         enable_background: str | None = None,
@@ -152,7 +153,7 @@ class Font(FontGlyphs, PresentationAttributes, ExternalResourcesAttribute, CoreA
         ----------
         *children, horiz_adv_x, horiz_origin_x, horiz_origin_y, vert_origin_x, vert_origin_y, vert_adv_y
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
             The attribute groups of :class:`~svgwriter.PresentationAttributes`, :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.ExternalResourcesAttribute`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -164,7 +165,7 @@ class Font(FontGlyphs, PresentationAttributes, ExternalResourcesAttribute, CoreA
             stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray,
             stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family,
             font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule,
-            color_interpolation, color_interpolation_filters, color_profile, color_rendering, direction,
+            color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction,
             dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch,
             font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning,
             glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing,

@@ -59,7 +59,7 @@ PRESENTATION_ATTRIBUTES: Final = frozenset(
         "stroke", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap",
         "stroke-linejoin", "stroke-miterlimit", "stroke-opacity",
         "stroke-width", "text-anchor", "text-decoration", "text-rendering",
-        "unicode-bidi", "visibility", "word-spacing", "writing-mode",
+        "unicode-bidi", "visibility", "word-spacing", "writing-mode", "cursor",
     }
 )
 
@@ -76,7 +76,7 @@ EVENT_ATTRIBUTES: Final = frozenset(
 CSS_PROPERTIES: Final = frozenset({"font-variation-settings", "font-optical-sizing", "font-kerning"})
 """CSS properties beyond SVG 1.1 that svgwriter honours; elements keep them in the inline ``style``."""
 
-UNSUPPORTED_ATTRIBUTES: Final = EVENT_ATTRIBUTES | {"cursor", "contentScriptType"}
+UNSUPPORTED_ATTRIBUTES: Final = EVENT_ATTRIBUTES | {"contentScriptType"}
 KNOWN_ATTRIBUTES: Final = CAMEL_CASE_ATTRIBUTES | PRESENTATION_ATTRIBUTES | PLAIN_ATTRIBUTES | CSS_PROPERTIES
 """Every SVG 1.1 attribute name svgwriter writes (web-only ones excluded), plus :data:`CSS_PROPERTIES`."""
 
