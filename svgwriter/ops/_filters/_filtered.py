@@ -185,7 +185,7 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
                 content(canvas)
                 canvas.restore()
             else:
-                filter_in_float(canvas, build, layer, content)
+                filter_in_float(canvas, build, layer, content, region)
             canvas.restore()
     finally:
         element.attributes.update(saved)
