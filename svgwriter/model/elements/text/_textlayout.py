@@ -5,6 +5,7 @@ Text layout across ``<text>`` and nested ``<tspan>`` runs, following SVG 1.1's t
 from __future__ import annotations
 
 import math
+import unicodedata
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -19,6 +20,10 @@ from ._constants import (
     NORMAL_SPACING,
     PERCENT,
     POSITION_NAMES,
+    QUARTER_TURN,
+    VERTICAL_ASCENT,
+    VERTICAL_CENTER,
+    VERTICAL_MODES,
     WHITESPACE_DEFAULT,
     WHITESPACE_PRESERVE,
     WORD_SEPARATOR,
@@ -243,14 +248,15 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
     pen_x = pen_y = 0.0
     shaped = _shaped_runs(chars, lists, fonts, rules)
     kerning = Kerning(rules)
+    vertical = str(computed(text, "writing-mode", "lr-tb", rules)).strip() in VERTICAL_MODES
     for index, char in enumerate(chars):
         source = char.chain[0]
         key = _font_key(source, fonts, rules)
         x, y = lists.value(char, "x"), lists.value(char, "y")
         if x is not None:
             pen_x = x
-            if index:
-                chunks.append(index)
+        if (y if vertical else x) is not None and index:
+            chunks.append(index)
         if x is not None or y is not None or index in shaped:
             kerning.stop()
         if y is not None:
@@ -267,10 +273,22 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
                 pen_x += before
             advance += after
         rise = _rise(char, rises, rules)
-        boxes.append(GlyphBox(char.char, outline, pen_x, pen_y - rise, lists.value(char, "rotate") or 0.0, advance, source,
-                              color))
+        angle = lists.value(char, "rotate") or 0.0
         letter, word = _spacing(source, key[1], spacings, rules)
-        pen_x += advance + letter + (word if char.char == WORD_SEPARATOR else 0.0)
+        gap = letter + (word if char.char == WORD_SEPARATOR else 0.0)
+        if vertical:
+            size = key[1]
+            if _upright(char.char, source, rules):  # centred on the column, its em box hanging from the pen
+                boxes.append(GlyphBox(char.char, outline, pen_x - advance / 2 + rise, pen_y + VERTICAL_ASCENT * size,
+                                      angle, size, source, color))
+                pen_y += size + gap
+            else:  # turned a quarter clockwise, centred on the column
+                boxes.append(GlyphBox(char.char, outline, pen_x - VERTICAL_CENTER * size + rise, pen_y,
+                                      angle + QUARTER_TURN, advance, source, color))
+                pen_y += advance + gap
+            continue
+        boxes.append(GlyphBox(char.char, outline, pen_x, pen_y - rise, angle, advance, source, color))
+        pen_x += advance + gap
     chunks.append(len(boxes))
     fit_lengths(chars, boxes, chunks, lists.reference["x"])
     for start, stop in zip(chunks, chunks[1:], strict=False):
@@ -279,11 +297,39 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
         anchor = str(computed(boxes[start].source, "text-anchor", "start", rules))
         if str(computed(boxes[start].source, "direction", "ltr", rules)) == "rtl":
             anchor = RTL_ANCHORS.get(anchor, anchor)
+        if vertical:
+            last = boxes[stop - 1]
+            extent = _vertical_end(last) - _vertical_start(boxes[start])
+            shift = ANCHOR_SHIFT.get(anchor, 0.0) * extent
+            for box in boxes[start:stop]:
+                box.y -= shift
+            continue
         shift = ANCHOR_SHIFT.get(anchor, 0.0) * (boxes[stop - 1].x + boxes[stop - 1].advance - boxes[start].x)
         for box in boxes[start:stop]:
             box.x -= shift
     _along_paths(chars, boxes)
     return boxes
+
+
+def _upright(char: str, source: Element, rules: list[Rule]) -> bool:
+    """Whether *char* stands upright in vertical text: ``glyph-orientation-vertical`` 0, or ``auto`` for
+    full-width (East Asian) characters; others lie turned a quarter clockwise."""
+    value = str(computed(source, "glyph-orientation-vertical", "auto", rules)).strip().removesuffix("deg")
+    if value != "auto":
+        try:
+            return float(value) % 180 == 0
+        except ValueError:
+            pass
+    return unicodedata.east_asian_width(char) in ("W", "F")
+
+
+def _vertical_start(box: GlyphBox) -> float:
+    """Where *box* begins along a vertical line (the top of its em box)."""
+    return box.y if box.angle % 180 else box.y - VERTICAL_ASCENT * box.advance
+
+
+def _vertical_end(box: GlyphBox) -> float:
+    return _vertical_start(box) + box.advance
 
 
 def _rise(char: Char, rises: dict[int, float], rules: list[Rule]) -> float:

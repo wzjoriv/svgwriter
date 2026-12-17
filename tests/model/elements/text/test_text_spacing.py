@@ -39,3 +39,18 @@ def test_baseline_shift_raises_or_lowers_a_span(shift, rise):
                                    "</text></svg>")
     a, b, c = layout(doc.root[0])
     assert (a.y - b.y, a.y - c.y) == pytest.approx((rise, rise + 2.0))
+
+
+def test_vertical_writing_runs_down_with_east_asian_glyphs_upright_and_latin_turned():
+    from svgwriter.model.elements.text._textlayout import layout
+
+    doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><text x="50" y="10" font-size="20" '
+                                   'writing-mode="tb">我能ab</text>'
+                                   '<text x="90" y="10" font-size="20" writing-mode="tb" '
+                                   'glyph-orientation-vertical="0">ab</text></svg>')
+    first, second, a, b = layout(doc.root[0])
+    assert first.angle == second.angle == 0 and second.y - first.y == pytest.approx(20.0)
+    assert a.angle == b.angle == 90 and b.y > a.y > second.y
+    assert len({round(box.x + box.advance / 2) for box in (first, second)}) == 1  # one column
+    upright = layout(doc.root[1])
+    assert [box.angle for box in upright] == [0, 0] and upright[1].y - upright[0].y == pytest.approx(20.0)
