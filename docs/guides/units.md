@@ -21,7 +21,9 @@ with svg.units.default("mm"):
     assert svg.inch(1) > 25
 ```
 
-The default only covers length arithmetic and comparisons. Element coordinates and attributes keep
+The default only covers length arithmetic and ordering (`<`, `>`, ...). `==` always reads a plain
+number as user units, so equal lengths hash alike; inside the block above `svg.mm(5) == 5` is false,
+write `svg.mm(5) == svg.mm(5)` or `length.to("px") == 5`. Element coordinates and attributes keep
 reading plain numbers as user units, which on a millimetre page (below) already means millimetres. Relative
 lengths (`em`, `ex`, `%`) take a plain number only when the default is the same unit, and angles still
 reject plain numbers other than 0 (`svg.deg(10) + 5` raises; write `svg.deg(5)`). Units also size pages and set print resolution; see

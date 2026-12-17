@@ -52,8 +52,9 @@ class default:  # noqa: N801 - reads as a function: svg.units.default("mm")
 
     Called on its own, it sets the unit process-wide, for every thread. Used as a context manager it
     sets the unit only inside the block, in the current thread or async task, and restores the previous
-    unit on exit; blocks nest. It affects ``Length`` arithmetic and comparisons only (``mm(10) + 5``,
-    ``mm(10) > 5``, ``"5"``); element coordinates and attributes keep reading plain numbers as user
+    unit on exit; blocks nest. It affects ``Length`` arithmetic and ordering only (``mm(10) + 5``,
+    ``mm(10) > 5``, ``"5"``). ``==`` keeps reading plain numbers as user units so hashes stay
+    consistent; element coordinates and attributes keep reading plain numbers as user
     units.
 
     Parameters
@@ -72,6 +73,9 @@ class default:  # noqa: N801 - reads as a function: svg.units.default("mm")
     ``mm(10) + 5`` and ``5 + mm(10)`` are both millimetres; the number is converted from the default
     unit. Relative lengths (``em``, ``ex``, ``%``) only combine with plain numbers when the default unit
     is the same relative unit.
+
+    ``with default(...)`` first sets the process-wide unit when the object is built, then puts it back
+    in ``__enter__``; another thread reading the default in that instant can see the new unit.
 
     Examples
     --------

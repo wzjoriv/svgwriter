@@ -283,7 +283,7 @@ class Angle(Drawable):
             raise TypeError(f"cannot combine an angle and {type(other).__name__}")
         parsed = Angle.parse(other)
         if parsed.value != 0 and (_number(other) or (isinstance(other, str) and ANGLE_RE.match(other).group(2) is None)):  # type: ignore[union-attr]
-            raise TypeError(ambiguous_number(other.strip() if isinstance(other, str) else other, angle=True))
+            raise TypeError(ambiguous_number(other.strip() if isinstance(other, str) else other))
         return parsed.degrees / DEGREES_PER[self.unit]
 
     def __add__(self, other: AngleLike) -> Angle:

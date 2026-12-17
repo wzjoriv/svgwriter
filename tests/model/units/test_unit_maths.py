@@ -152,8 +152,8 @@ class TestDefaultUnit:
             assert unit is svg.units.Unit.MM
             assert svg.mm(10) + 5 == svg.mm(15) and str(5 + svg.cm(1)) == "1.5cm"
             assert str(svg.cm(1) - 5) == "0.5cm" and str(15 - svg.cm(1)) == "0.5cm"
-            assert svg.inch(1) > 25 and 26 > svg.inch(1) and svg.mm(5) == 5 and svg.mm(5) + "5" == svg.mm(10)
-        assert svg.mm(5) != 5
+            assert svg.inch(1) > 25 and 26 > svg.inch(1) and svg.mm(5) + "5" == svg.mm(10)
+            assert svg.mm(5) != 5 and svg.px(5) == 5 and hash(svg.px(5)) == hash(5)
 
     def test_nested_blocks_restore(self):
         with svg.units.default("mm"):

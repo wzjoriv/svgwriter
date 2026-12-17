@@ -23,15 +23,13 @@ if TYPE_CHECKING:
 __all__ = ["Quantity", "ambiguous_number", "dimension_name", "relative_error"]
 
 
-def ambiguous_number(number: object, angle: bool = False) -> str:
-    """The message for a plain number added to or compared with a length or angle.
+def ambiguous_number(number: object) -> str:
+    """The message for a plain number added to or compared with an angle.
 
     Parameters
     ----------
     number : float or str
         The number as written.
-    angle : bool, optional
-        Whether it met an angle rather than a length. Defaults to False.
 
     Returns
     -------
@@ -41,11 +39,9 @@ def ambiguous_number(number: object, angle: bool = False) -> str:
     Examples
     --------
     >>> ambiguous_number(5)
-    "5 has an ambiguous unit: write svg.mm(5), 5 * svg.px, or '5mm'"
+    "5 has an ambiguous unit: write svg.deg(5), 5 * svg.rad, or '5deg'"
     """
-    if angle:
-        return f"{number} has an ambiguous unit: write svg.deg({number}), {number} * svg.rad, or '{number}deg'"
-    return f"{number} has an ambiguous unit: write svg.mm({number}), {number} * svg.px, or '{number}mm'"
+    return f"{number} has an ambiguous unit: write svg.deg({number}), {number} * svg.rad, or '{number}deg'"
 
 
 def relative_error(length: Length) -> Exception:
