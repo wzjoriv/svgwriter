@@ -4,6 +4,10 @@ The names are the CSS color keywords (the 147 of SVG 1.1 and ``rebeccapurple``),
 the same immutable color the string form gives, so ``fill=svg.colors.tomato`` and ``fill="tomato"`` write the same
 file; the catalogue is for completion, previews and arithmetic (``svg.colors.tomato.lighten(0.2)``).
 
+Two registries live here too: ``svg.colors.spaces``, the colour spaces every ``space=`` takes (the CSS ones and
+your own, defined by their conversion to CIE XYZ as a :class:`Space`), and ``svg.colors.profiles``, ICC profiles
+by name for every ``profile=`` and ``icc=``.
+
 Examples
 --------
 >>> import svgwriter as svg
@@ -22,9 +26,11 @@ import difflib
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._errors import UnknownNameError
-from ...model.color import NAMED_COLORS, Color, parse_color
+from ...model.color import NAMED_COLORS, Color, Space, parse_color
+from ...model.color import PROFILES as profiles
+from ...model.color import SPACES as spaces
 
-__all__ = ["get", "list", "swatches"]
+__all__ = ["Space", "get", "list", "profiles", "spaces", "swatches"]
 
 if TYPE_CHECKING:
     aliceblue: Color

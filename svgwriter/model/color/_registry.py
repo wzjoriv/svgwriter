@@ -1,0 +1,335 @@
+"""
+The colour-space and ICC-profile registries: ``svg.colors.spaces`` and ``svg.colors.profiles``.
+
+A registered space joins the conversion tree under CIE XYZ (D65), so every place that takes a space name
+(``Color.to``, ``mix``, ``tint``, ``shade``, ``convert_array``, ``to_css``) takes it. A registered profile is a
+name for an ICC profile, loaded on first use, that every ``profile=`` and ``icc=`` option takes.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from os import PathLike
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from ..._internal._registry import Registry
+from ._constants import (
+    BUILTIN_PROFILES,
+    CMYK_CHANNELS,
+    COLOR_CHANNELS,
+    COLOR_SPACE_NAMES,
+    CSS_FALLBACK_SPACE,
+    WHITE_POINT_ROOT,
+)
+
+__all__ = ["PROFILES", "SPACES", "ProfileRegistry", "Space", "SpaceRegistry"]
+
+ArrayConvert = Callable[[np.ndarray], Any]
+Range = tuple[float | None, float | None]
+
+
+@dataclass(frozen=True)
+class Space:
+    """A colour space: how its three channels convert to and from CIE XYZ (D65), and what they are called.
+
+    Parameters
+    ----------
+    name : str
+        The name every ``space=`` takes once registered.
+    to_xyz, from_xyz : callable
+        Convert a numpy array of shape ``(..., 3)`` (channels on the last axis) to CIE XYZ with the D65
+        white (Y of white is 1) and back. Both are vectorised: one call converts a whole image.
+    channels : sequence of str
+        The three channel names, as ``color.space.channels`` lists them and image channel lookups take them.
+    ranges : sequence of (float or None, float or None), optional
+        Each channel's nominal ``(low, high)`` for ``clip``; None leaves an end open. Defaults to None, all
+        open.
+    hue : int, optional
+        The index of a hue channel in degrees, which mixing interpolates round the wheel. Defaults to None.
+    css : str, optional
+        The CSS space ``to_css()`` writes a colour of this space in, since CSS cannot name it. Defaults to
+        ``"oklch"``, which keeps every colour (it has no gamut).
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import svgwriter as svg
+    >>> scale = np.array([2.0, 2.0, 2.0])
+    >>> double = svg.colors.Space("double-xyz", to_xyz=lambda v: v / scale, from_xyz=lambda v: v * scale,
+    ...                           channels=("x", "y", "z"))
+    >>> double.channels
+    ('x', 'y', 'z')
+    """
+
+    name: str
+    to_xyz: ArrayConvert = field(repr=False)
+    from_xyz: ArrayConvert = field(repr=False)
+    channels: tuple[str, ...]
+    ranges: tuple[Range, ...] | None = None
+    hue: int | None = None
+    css: str = CSS_FALLBACK_SPACE
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "channels", tuple(str(c).lower() for c in self.channels))
+        if self.ranges is not None:
+            object.__setattr__(self, "ranges", tuple((low, high) for low, high in self.ranges))
+
+
+class SpaceRegistry(Registry[Space]):
+    """Colour spaces by name: the CSS ones built in, and your own, defined by their conversion to XYZ.
+
+    Register a space with a call, ``svg.colors.spaces(name, to_xyz=, from_xyz=, channels=, ranges=, hue=,
+    css=)``, or with ``add(name, space)`` for a :class:`Space` you made. Its name then works everywhere a
+    space is taken: ``Color(values, space=name)``, ``color.to(name)``, ``mix``/``tint``/``shade``
+    ``space=``, :func:`~svgwriter.color.convert_array` and gradients of colours in it. ``to_css()`` writes
+    such a colour in its ``css`` fallback space. Built-in spaces cannot be replaced or removed. Packages add
+    spaces through the ``svgwriter.color_space`` entry-point group, whose object is a :class:`Space`.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import svgwriter as svg
+    >>> scale = np.array([2.0, 2.0, 2.0])
+    >>> _ = svg.colors.spaces("double-xyz", to_xyz=lambda v: v / scale, from_xyz=lambda v: v * scale,
+    ...                       channels=("x", "y", "z"))
+    >>> [round(float(c), 3) for c in svg.Color("white").to("double-xyz").channels]
+    [1.901, 2.0, 2.178]
+    >>> svg.Color([1.0, 1.0, 1.0], space="double-xyz").to_css(precision=2)
+    'oklch(0.8 0.02 29.05)'
+    >>> _ = svg.colors.spaces.unregister("double-xyz")
+    """
+
+    def __call__(self, name: str, *, to_xyz: ArrayConvert, from_xyz: ArrayConvert,  # type: ignore[override]
+                 channels: Sequence[str], ranges: Sequence[Range] | None = None, hue: int | None = None,
+                 css: str = CSS_FALLBACK_SPACE, replace: bool = False) -> Space:
+        """Register the space *name* and return it.
+
+        Parameters
+        ----------
+        name : str
+            The name ``space=`` takes.
+        to_xyz, from_xyz : callable
+            The vectorised conversions to and from CIE XYZ (D65) on ``(..., 3)`` arrays.
+        channels : sequence of str
+            The three channel names.
+        ranges : sequence of (float or None, float or None), optional
+            Each channel's ``(low, high)`` for ``clip``. Defaults to None, all open.
+        hue : int, optional
+            The index of a hue channel in degrees. Defaults to None.
+        css : str, optional
+            The CSS space ``to_css()`` falls back to. Defaults to ``"oklch"``.
+        replace : bool, optional
+            Replace a space you registered under the name. Defaults to False.
+
+        Returns
+        -------
+        Space
+            The registered space.
+
+        Raises
+        ------
+        ValueError
+            If the name is taken (always for a built-in space), or the channels, ranges, hue or css are wrong.
+        """
+        space = Space(name, to_xyz, from_xyz, tuple(channels), None if ranges is None else tuple(ranges), hue, css)
+        return self.add(name, space, replace=replace)
+
+    def name_of(self, item: object) -> str:
+        if isinstance(item, Space):
+            return item.name
+        raise TypeError("colour spaces register as svg.colors.spaces(name, to_xyz=, from_xyz=, channels=)")
+
+    def add(self, name: str, item: Space, *, replace: bool = False) -> Space:
+        """Store the :class:`Space` *item* as *name* and make every ``space=`` take it."""
+        if not isinstance(item, Space):
+            raise TypeError(f"a colour space is a svg.colors.Space, not {type(item).__name__}")
+        key = name.replace("_", "-").lower()
+        self._builtins()
+        if key in self.builtins or key in COLOR_SPACE_NAMES:
+            raise ValueError(f"colour space {key!r} is built in and cannot be replaced")
+        _check(key, item)
+        if item.name != key:
+            item = dataclasses.replace(item, name=key)
+        stored = super().add(key, item, replace=replace)
+        from ._spaces import install
+
+        install(key, stored)
+        return stored
+
+    def unregister(self, name: str) -> Space:
+        key = name.replace("_", "-").lower()
+        removed = super().unregister(key)
+        from ._spaces import uninstall
+
+        uninstall(key)
+        return removed
+
+    def restore(self, state: dict[str, Space]) -> None:
+        from ._spaces import install, uninstall
+
+        for name in self.user:
+            uninstall(name)
+        super().restore(state)
+        for name, space in self.user.items():
+            install(name, space)
+
+
+def _check(name: str, space: Space) -> None:
+    if len(space.channels) != COLOR_CHANNELS:
+        raise ValueError(f"colour space {name!r} needs {COLOR_CHANNELS} channel names, got {len(space.channels)}")
+    if space.ranges is not None and len(space.ranges) != COLOR_CHANNELS:
+        raise ValueError(f"colour space {name!r} needs one range per channel, got {len(space.ranges)}")
+    if space.hue is not None and space.hue not in range(COLOR_CHANNELS):
+        raise ValueError(f"hue= is a channel index 0..{COLOR_CHANNELS - 1}, got {space.hue!r}")
+    if space.css.replace("_", "-") not in COLOR_SPACE_NAMES:
+        raise ValueError(f"css={space.css!r} is not a CSS colour space; expected one of {sorted(COLOR_SPACE_NAMES)}")
+    if not (callable(space.to_xyz) and callable(space.from_xyz)):
+        raise TypeError("to_xyz and from_xyz must be functions of a (..., 3) array")
+
+
+def _css_entry(name: str) -> Space:
+    from ._space_arrays import convert_array
+    from ._space_info import SPACE_INFO
+
+    info = SPACE_INFO[name]
+    return Space(name, lambda values: convert_array(values, name, WHITE_POINT_ROOT),
+                 lambda values: convert_array(values, WHITE_POINT_ROOT, name),
+                 tuple(names[0] for names in info.names), info.ranges, info.hue, name)
+
+
+def _cmyk_entry() -> Space:
+    from ._device import convert_channels
+    from ._space import CMYK, css_space
+
+    xyz = css_space(WHITE_POINT_ROOT)
+    return Space("cmyk", lambda values: convert_channels(np.asarray(values, dtype=float), CMYK, xyz),
+                 lambda values: convert_channels(np.asarray(values, dtype=float), xyz, CMYK),
+                 CMYK_CHANNELS, ((0.0, 1.0),) * len(CMYK_CHANNELS), None, CSS_FALLBACK_SPACE)
+
+
+def _space_builtins() -> None:
+    for name in dict.fromkeys(COLOR_SPACE_NAMES.values()):
+        SPACES.add_builtin(name, _css_entry(name))
+    SPACES.add_builtin("cmyk", _cmyk_entry())
+
+
+SPACES = SpaceRegistry("colour space", _space_builtins, group="svgwriter.color_space", adds="svg.colors.spaces")
+"""Every colour space by name (``svg.colors.spaces``)."""
+
+
+ProfileSource = Any
+"""What a profile registers from: its bytes, a path to the file, or an ``lcms2.Profile``."""
+
+
+class _Lazy:
+    """A registered profile, read and parsed the first time it is used."""
+
+    __slots__ = ("load_profile", "loaded", "source")
+
+    def __init__(self, source: ProfileSource, load: Callable[[], Any] | None = None) -> None:
+        self.source = source
+        self.load_profile = load
+        self.loaded: Any = None
+
+    def load(self) -> Any:
+        if self.loaded is None:
+            self.loaded = self.load_profile() if self.load_profile is not None else _read(self.source)
+        return self.loaded
+
+
+def _read(source: ProfileSource) -> Any:
+    from ..._internal._color._icc import load_profile
+
+    if isinstance(source, (bytes, bytearray, memoryview)):
+        data = bytes(source)
+    elif isinstance(source, (str, PathLike)):
+        data = Path(source).read_bytes()
+    else:
+        return source
+    loaded = load_profile(data)
+    if loaded is None:
+        raise ValueError(f"{source if isinstance(source, (str, PathLike)) else 'the bytes'} is not a readable ICC profile")
+    return loaded
+
+
+class ProfileRegistry(Registry[Any]):
+    """ICC profiles by name: ``"srgb"``, ``"display-p3"`` and ``"coated-cmyk"`` built in, and your own.
+
+    Register a profile with ``add(name, profile)``, where *profile* is a path, the profile bytes or an
+    ``lcms2.Profile``; a file is read the first time the name is used. The name then works everywhere a
+    profile is taken: ``Color(values, profile=name)``, ``color.to(profile=name)``, ``doc.save(..., icc=name)``
+    (PNG, JPEG, TIFF and the PDF/X output intent) and ``doc.proof(name)``. :meth:`get` answers with the loaded
+    ``lcms2.Profile``. Packages add profiles through the ``svgwriter.profile`` entry-point group, whose object
+    is a path, bytes or profile.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from lcms2 import Profile, spaces
+    >>> _ = svg.colors.profiles.add("press", Profile.from_space(spaces.cmyk).to_bytes())
+    >>> ink = svg.Color("red").to(profile="press")
+    >>> ink.space.channels
+    ('c', 'm', 'y', 'k')
+    >>> svg.colors.profiles.list()[:3]
+    ['srgb', 'display-p3', 'coated-cmyk']
+    >>> _ = svg.colors.profiles.unregister("press")
+    """
+
+    def add(self, name: str, item: ProfileSource, *, replace: bool = False) -> Any:
+        """Store the profile *item* (path, bytes or ``lcms2.Profile``) as *name*; a file is read on first use."""
+        if isinstance(item, (str, PathLike)) and not Path(item).is_file():
+            raise FileNotFoundError(f"no ICC profile file at {str(item)!r}")
+        entry = item if isinstance(item, _Lazy) else _Lazy(bytes(item) if isinstance(item, (bytearray, memoryview)) else item)
+        super().add(name, entry, replace=replace)
+        _forget()
+        return item
+
+    def name_of(self, item: object) -> str:
+        raise TypeError("profiles register with a name: svg.colors.profiles.add(name, profile)")
+
+    def find(self, name: str, *, plugins: bool = True) -> Any:
+        entry = super().find(name, plugins=plugins)
+        return entry.load() if isinstance(entry, _Lazy) else entry
+
+    def unregister(self, name: str) -> Any:
+        removed = super().unregister(name)
+        _forget()
+        return removed.load() if isinstance(removed, _Lazy) else removed
+
+    def restore(self, state: dict[str, Any]) -> None:
+        super().restore(state)
+        _forget()
+
+
+def _forget() -> None:
+    """Drop resolved ``icc=`` options, since a name may now mean another profile."""
+    from ..._internal._color._icc_output import output_profile
+
+    output_profile.cache_clear()
+
+
+def _builtin_profile(name: str) -> Callable[[], Any]:
+    def load() -> Any:
+        from lcms2 import Profile
+
+        if name == "coated-cmyk":
+            from ..._internal._color._icc import coated_cmyk
+
+            return coated_cmyk()
+        return Profile.srgb() if name == "srgb" else Profile.builtin(BUILTIN_PROFILES[name])
+
+    return load
+
+
+def _profile_builtins() -> None:
+    for name in (*BUILTIN_PROFILES, "coated-cmyk"):
+        PROFILES.add_builtin(name, _Lazy(None, _builtin_profile(name)))
+
+
+PROFILES = ProfileRegistry("profile", _profile_builtins, group="svgwriter.profile", adds="svg.colors.profiles")
+"""Every ICC profile by name (``svg.colors.profiles``)."""

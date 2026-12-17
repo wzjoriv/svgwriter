@@ -100,6 +100,16 @@ Each table gives the registry, what one entry is, where it shows up, and the
 | --- | --- | --- | --- |
 | `svg.registry.project_preset` | an `svg.project.Preset` starter folder | `svgwriter new --preset`, `svg.project.presets` | `svgwriter.project_preset` |
 
+**Colour**
+
+The two colour registries live beside the named colours, under `svg.colors`
+([colours guide](colors-and-images.md#your-own-colour-spaces-and-profiles)).
+
+| Registry | An entry is | Shows up in | Entry-point group |
+| --- | --- | --- | --- |
+| `svg.colors.spaces` | an `svg.colors.Space`: conversions to and from CIE XYZ (D65) and channel names (`svg.colors.spaces(name, to_xyz=, from_xyz=, channels=)`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array` | `svgwriter.color_space` |
+| `svg.colors.profiles` | an ICC profile: a path, bytes or `lcms2.Profile`, read on first use (`svg.colors.profiles.add(name, profile)`) | every `profile=` and `icc=`: `Color(..., profile=)`, `color.to(profile=)`, `doc.save(..., icc=)`, PDF/X output intents | `svgwriter.profile` |
+
 ## Presets
 
 Shapes, sizes, patterns, interactions and fonts register the same way as the effect above:

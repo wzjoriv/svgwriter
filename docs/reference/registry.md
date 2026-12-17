@@ -27,6 +27,13 @@ entries and shipping them in a package.
 | `size` | `svg.registry.size(name, width, height)` | a page size | `Document(size=name)`, `svg.sizes` |
 | `theme` | `svg.registry.theme(theme)` | an `svg.Theme` | `Document(theme=name)`, `svg.themes` |
 
+The colour registries live under `svg.colors`:
+
+| Registry | Add one with | An entry is | Shows up in |
+| --- | --- | --- | --- |
+| `svg.colors.spaces` | `svg.colors.spaces(name, to_xyz=, from_xyz=, channels=)` | an `svg.colors.Space` | every `space=` |
+| `svg.colors.profiles` | `svg.colors.profiles.add(name, profile)` | an ICC profile (path, bytes or `lcms2.Profile`), loaded on first use | every `profile=` and `icc=` |
+
 ## The shared API
 
 Every registry is a `Registry`: `name=` and `replace=` on registering, then `list()`, `get(name)` and
@@ -41,4 +48,12 @@ Every registry is a `Registry`: `name=` and `replace=` on registering, then `lis
 
 .. automodule:: svgwriter.library.registry
    :members:
+
+.. autoclass:: svgwriter.model.color._registry.SpaceRegistry
+   :members: __call__, add
+
+.. autoclass:: svgwriter.model.color._registry.ProfileRegistry
+   :members: add
+
+.. autoclass:: svgwriter.library.colors.Space
 ```
