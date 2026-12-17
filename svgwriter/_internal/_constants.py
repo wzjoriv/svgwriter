@@ -137,6 +137,8 @@ __all__ = [
     "LINKED_OVERSAMPLE",
     "EXTERNAL_ID_PREFIX",
     "NESTED_VIEWPORT_ID",
+    "IMAGE_CLIP_ID",
+    "CLIP_RECT_RE",
     "LINEAR_RGB",
     "LINEAR_STOP_STEPS",
     "SPREAD_PERIODS_MAX",
@@ -388,6 +390,11 @@ VISIBILITY: Final = "visibility"
 LINKED_OVERSAMPLE: Final = 2.0
 EXTERNAL_ID_PREFIX: Final = "svgwriter-external-"
 NESTED_VIEWPORT_ID: Final = "svgwriter-svg-viewport-"
+IMAGE_CLIP_ID: Final = "svgwriter-image-clip-"
+CLIP_RECT_RE: Final = re.compile(
+    r"rect\(\s*([-\d.]+(?:px)?|auto)\s*,?\s*([-\d.]+(?:px)?|auto)\s*,?\s*([-\d.]+(?:px)?|auto)\s*,?\s*"
+    r"([-\d.]+(?:px)?|auto)\s*\)")
+"""The CSS ``clip`` property's ``rect(top, right, bottom, left)``, commas optional."""
 LINEAR_RGB: Final = "linearRGB"
 LINEAR_STOP_STEPS: Final = 16
 SPREAD_PERIODS_MAX: Final = 4096

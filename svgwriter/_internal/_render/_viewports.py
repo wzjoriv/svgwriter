@@ -6,13 +6,57 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from .._constants import NESTED_VIEWPORT_ID, PERCENT, USE_GEOMETRY, VISIBLE_OVERFLOW
+from .._constants import CLIP_RECT_RE, IMAGE_CLIP_ID, NESTED_VIEWPORT_ID, PERCENT, USE_GEOMETRY, VISIBLE_OVERFLOW
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
 
-__all__ = ["absolute_lengths", "flatten_viewports", "viewport_matrix"]
+__all__ = ["absolute_lengths", "clip_images", "flatten_viewports", "viewport_matrix"]
+
+
+def clip_box(element: Element, width: float, height: float) -> tuple[float, float, float, float]:
+    """The part of a *width* by *height* viewport that *element*'s ``clip`` property keeps, as x, y, width, height.
+
+    ``clip: rect(top, right, bottom, left)`` insets each edge by its offset (``auto`` keeps the edge), as SVG 1.1
+    viewers apply it; ``auto`` or no ``clip`` keeps the whole viewport.
+    """
+    match = CLIP_RECT_RE.fullmatch(str(element.get("clip", "auto")).strip())
+    if match is None:
+        return 0.0, 0.0, width, height
+    top, right, bottom, left = (0.0 if part == "auto" else float(part.removesuffix("px")) for part in match.groups())
+    return left, top, max(width - left - right, 0.0), max(height - top - bottom, 0.0)
+
+
+def clip_images(root: Element) -> None:
+    """Clip each ``<image>`` with a ``clip`` property (and no visible overflow) to that part of its viewport.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._render._viewports import clip_images
+    >>> doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><image x="5" width="20" height="10" '
+    ...                                'clip="rect(1, 2, 3, 4)" href="a.png"/></svg>')
+    >>> clip_images(doc.root)
+    >>> [(e.tag, e.get("x"), e.get("width")) for e in doc.root.iter("rect")]
+    [('rect', 9.0, 14.0)]
+    """
+    from ...model.elements import ClipPath, Group, Rect
+    from .._tree import replace_in_parent
+
+    images = [e for e in root.iter() if e.tag == "image" and e.get("clip") is not None
+              and str(e.get("overflow", "hidden")) not in VISIBLE_OVERFLOW]
+    for serial, image in enumerate(images, start=1):
+        x, y = _length(image, "x", 0.0, "0"), _length(image, "y", 0.0, "0")
+        left, top, width, height = clip_box(image, _length(image, "width", 0.0, "0"), _length(image, "height", 0.0, "0"))
+        clip = ClipPath(Rect(x + left, y + top, width, height), id=f"{IMAGE_CLIP_ID}{serial}")
+        root.insert(0, clip)
+        if image.get("clip-path") is None:
+            image.set("clip-path", f"url(#{clip.id})")
+        else:  # its own clip path still applies, inside the viewport's
+            holder = Group(clip_path=f"url(#{clip.id})")
+            replace_in_parent(image, holder)
+            holder.append(image)
 
 
 def _length(element: Element, name: str, extent: float, default: str) -> float:
@@ -158,7 +202,7 @@ def flatten_viewports(root: Element) -> None:
                                           f"{_length(nested, 'y', extent[1], '0')})")
         parts: list[Element] = [holder]
         if str(nested.get("overflow", "hidden")) not in VISIBLE_OVERFLOW and width and height:
-            clip = ClipPath(Rect(0, 0, width, height), id=f"{NESTED_VIEWPORT_ID}{serial}")
+            clip = ClipPath(Rect(*clip_box(nested, width, height)), id=f"{NESTED_VIEWPORT_ID}{serial}")
             holder.attributes["clip-path"] = f"url(#{clip.id})"
             parts.insert(0, clip)
         parent = nested.parent
