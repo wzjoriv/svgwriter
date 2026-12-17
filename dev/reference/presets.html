@@ -2653,6 +2653,9 @@ draws black.</p></li>
 <p>The names are the CSS color keywords (the 147 of SVG 1.1 and <code class="docutils literal notranslate"><span class="pre">rebeccapurple</span></code>), in lower case. Each answers with
 the same immutable color the string form gives, so <code class="docutils literal notranslate"><span class="pre">fill=svg.colors.tomato</span></code> and <code class="docutils literal notranslate"><span class="pre">fill=&quot;tomato&quot;</span></code> write the same
 file; the catalogue is for completion, previews and arithmetic (<code class="docutils literal notranslate"><span class="pre">svg.colors.tomato.lighten(0.2)</span></code>).</p>
+<p>Two catalogues browse the colour registries: <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code>, the colour spaces every <code class="docutils literal notranslate"><span class="pre">space=</span></code> takes, and
+<code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code>, the ICC profiles every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> and <code class="docutils literal notranslate"><span class="pre">icc=</span></code> takes by name. Add to them through
+<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code>.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">tomato</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">rebeccapurple</span><span class="o">.</span><span class="n">hex</span>
@@ -2701,6 +2704,19 @@ file; the catalogue is for completion, previews and arithmetic (<code class="doc
 <span class="go">(148, True)</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.library.colors.profiles">
+<span class="sig-name descname"><span class="pre">profiles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="registry.html#svgwriter.Catalogue" title="svgwriter._internal._registry.Catalogue"><span class="pre">Catalogue</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;profile</span> <span class="pre">catalogue:</span> <span class="pre">srgb,</span> <span class="pre">display-p3,</span> <span class="pre">coated-cmyk,</span> <span class="pre">press&gt;</span></span><a class="headerlink" href="#svgwriter.library.colors.profiles" title="Link to this definition">¶</a></dt>
+<dd><p>Every ICC profile by name, each answered as a loaded <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>; add one with <code class="docutils literal notranslate"><span class="pre">svg.registry.profile</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.library.colors.spaces">
+<span class="sig-name descname"><span class="pre">spaces</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="registry.html#svgwriter.Catalogue" title="svgwriter._internal._registry.Catalogue"><span class="pre">Catalogue</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;colour</span> <span class="pre">space</span> <span class="pre">catalogue:</span> <span class="pre">srgb,</span> <span class="pre">srgb-linear,</span> <span class="pre">display-p3,</span> <span class="pre">a98-rgb,</span> <span class="pre">rec2020,</span> <span class="pre">lab,</span> <span class="pre">oklab,</span> <span class="pre">xyz-d65,</span> <span class="pre">xyz-d50,</span> <span class="pre">hsl,</span> <span class="pre">hwb,</span> <span class="pre">lch,</span> <span class="pre">oklch,</span> <span class="pre">cmyk,</span> <span class="pre">ycc,</span> <span class="pre">p3-icc&gt;</span></span><a class="headerlink" href="#svgwriter.library.colors.spaces" title="Link to this definition">¶</a></dt>
+<dd><p>Every colour space by name, built-in and registered (<code class="docutils literal notranslate"><span class="pre">svg.colors.spaces.oklch</span></code>); add one with
+<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code>.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -3485,6 +3501,8 @@ when none applies; the transforms blend about the elements’ anchors.</p>
 <li><a class="reference internal" href="#svgwriter.library.markers.square"><code class="docutils literal notranslate"><span class="pre">square()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.colors.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.colors.list"><code class="docutils literal notranslate"><span class="pre">list()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.colors.profiles"><code class="docutils literal notranslate"><span class="pre">profiles</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.colors.spaces"><code class="docutils literal notranslate"><span class="pre">spaces</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.colors.swatches"><code class="docutils literal notranslate"><span class="pre">swatches()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.effects.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.effects.list"><code class="docutils literal notranslate"><span class="pre">list()</span></code></a></li>

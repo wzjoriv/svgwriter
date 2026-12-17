@@ -418,6 +418,10 @@
 <span class="sd">the same immutable color the string form gives, so ``fill=svg.colors.tomato`` and ``fill="tomato"`` write the same</span>
 <span class="sd">file; the catalogue is for completion, previews and arithmetic (``svg.colors.tomato.lighten(0.2)``).</span>
 
+<span class="sd">Two catalogues browse the colour registries: ``svg.colors.spaces``, the colour spaces every ``space=`` takes, and</span>
+<span class="sd">``svg.colors.profiles``, the ICC profiles every ``profile=`` and ``icc=`` takes by name. Add to them through</span>
+<span class="sd">``svg.registry.color_space`` and ``svg.registry.profile``.</span>
+
 <span class="sd">Examples</span>
 <span class="sd">--------</span>
 <span class="sd">&gt;&gt;&gt; import svgwriter as svg</span>
@@ -436,9 +440,16 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownNameError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">NAMED_COLORS</span><span class="p">,</span> <span class="n">Color</span><span class="p">,</span> <span class="n">parse_color</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalogue</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">NAMED_COLORS</span><span class="p">,</span> <span class="n">PROFILES</span><span class="p">,</span> <span class="n">SPACES</span><span class="p">,</span> <span class="n">Color</span><span class="p">,</span> <span class="n">parse_color</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"profiles"</span><span class="p">,</span> <span class="s2">"spaces"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
+
+<span class="n">spaces</span><span class="p">:</span> <span class="n">Catalogue</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">Catalogue</span><span class="p">(</span><span class="n">SPACES</span><span class="p">)</span>
+<span class="sd">"""Every colour space by name, built-in and registered (``svg.colors.spaces.oklch``); add one with</span>
+<span class="sd">``svg.registry.color_space``."""</span>
+<span class="n">profiles</span><span class="p">:</span> <span class="n">Catalogue</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">Catalogue</span><span class="p">(</span><span class="n">PROFILES</span><span class="p">)</span>
+<span class="sd">"""Every ICC profile by name, each answered as a loaded ``lcms2.Profile``; add one with ``svg.registry.profile``."""</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="n">aliceblue</span><span class="p">:</span> <span class="n">Color</span>

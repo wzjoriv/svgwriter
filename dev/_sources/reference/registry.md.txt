@@ -18,4 +18,10 @@ Every registry is a `Registry`: `name=` and `replace=` on registering, then `lis
 
 .. automodule:: svgwriter.library.registry
    :members:
+
+.. autoclass:: svgwriter.model.color._registry.SpaceRegistry
+   :members: __call__, add
+
+.. autoclass:: svgwriter.model.color._registry.ProfileRegistry
+   :members: __call__, add
 ```
