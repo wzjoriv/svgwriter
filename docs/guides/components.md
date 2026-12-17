@@ -393,7 +393,7 @@ simplest way to follow the rule is to leave the name out (the module path, `"ava
 starts with it) or to spell it `@svg.component("avatar.face")`. A file whose package is not installed
 opens as plain SVG with a warning naming the package: *"face comes from the avatar package, which isn't
 installed; opened as a plain Group. Install the package that provides avatar and open the file again to
-get face back."* [Write an extension](extensions.md) has a complete package template.
+get face back."* [Write an extension](extending/packages.md) has a complete package template.
 
 ## In the file
 

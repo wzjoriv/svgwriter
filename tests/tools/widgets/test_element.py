@@ -149,6 +149,6 @@ def test_other_inputs_follow_an_edit_in_the_browser_tab() -> None:
     request = urllib.request.Request(url + "values", json.dumps({"size": 75}).encode(),
                                      {"Content-Type": "application/json"})
     urllib.request.urlopen(request, timeout=5).read()
-    state = json.loads(urllib.request.urlopen(url + "state", timeout=5).read())
-    assert state["readouts"]["width"] == "75" and 'value="75"' in state["form"].split('data-name="width"')[1]
+    (shown,) = json.loads(urllib.request.urlopen(url + "state", timeout=5).read())["views"]
+    assert shown["readouts"]["width"] == "75" and 'value="75"' in shown["form"].split('data-name="width"')[1]
     live.close()

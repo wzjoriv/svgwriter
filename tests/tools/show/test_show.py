@@ -177,28 +177,29 @@ class TestExploreInTheTab:
 
         view = svg.explore(badge, radius=(2, 40), backend=live.backend())
         url = live.server.url
-        page = _get(url)
-        assert "data-name='radius'" in page.replace('"', "'") and "type='color'" in page
+        form = json.loads(_get(url + "state"))["views"][-1]["form"]
+        assert 'data-name="radius"' in form and "type='color'" in form
         version = int(_get(url + "version"))
         status, answer = _post(url + "values", {"radius": 30})
-        assert status == 200 and 'r="30"' in answer["views"][-1]["svg"] and answer["readouts"]["radius"] == "30"
+        assert status == 200 and 'r="30"' in answer["views"][-1]["svg"] and answer["views"][-1]["readouts"]["radius"] == "30"
         assert view.values["radius"] == 30 and int(_get(url + "version")) == version
         assert len(live.server.views) == 1
         assert _post(url + "values", {"nope": 1})[0] == 400
         view.update(radius=12)
-        assert int(_get(url + "version")) > version and live.server.values["radius"] == 12
+        assert int(_get(url + "version")) > version and live.server.panels["1"].values["radius"] == 12
         live.close()
 
     def test_default_backend_outside_notebooks_is_the_tab(self, _no_browser, monkeypatch) -> None:
         monkeypatch.setattr(svg._internal._platform, "has_display", lambda: True)
         view = svg.explore(lambda size=10: svg.rect(0, 0, size, size))
-        assert _tab.tab().server.controls.keys() == {"size"} and view.values == {"size": 10}
+        assert next(iter(_tab.tab().server.panels.values())).controls.keys() == {"size"} and view.values == {"size": 10}
 
-    def test_show_takes_the_panel_down(self) -> None:
+    def test_show_leaves_the_controls_with_their_picture(self) -> None:
         live = _tab_with([])
         svg.explore(lambda size=10: svg.rect(0, 0, size, size), backend=live.backend())
         live.show(svg.Document(5, 5))
-        assert live.server.controls == {} and len(live.server.views) == 2
+        forms = [view["form"] for view in live.server.state(form=True)["views"]]
+        assert list(live.server.panels) == ["1"] and len(forms) == 2 and forms[0] and not forms[1]
         live.close()
 
     def test_explore_keeps_serving_at_exit_until_interrupted(self, monkeypatch) -> None:
@@ -233,3 +234,93 @@ def test_headless_explore_says_so_and_still_works(capsys) -> None:
 def test_headless_variable(monkeypatch) -> None:
     monkeypatch.setenv("SVGWRITER_HEADLESS", "1")
     assert not svg._internal._platform.has_display()
+
+
+class TestEachTabKeepsItsControls:
+    def _two(self):
+        live = _tab_with([])
+
+        def disc(radius=10):
+            return svg.circle(radius, radius, radius)
+
+        def box(side=20, round=False):
+            return svg.rect(0, 0, side, side, rx=4 if round else 0)
+
+        first = svg.explore(disc, radius=(2, 40), backend=live.backend())
+        second = svg.explore(box, side=(5, 60), backend=live.backend())
+        return live, first, second
+
+    def test_every_picture_carries_its_own_form(self) -> None:
+        live, _, _ = self._two()
+        a, b = json.loads(_get(live.server.url + "state"))["views"]
+        assert 'data-name="radius"' in a["form"] and 'data-name="side"' not in a["form"]
+        assert 'data-name="side"' in b["form"] and 'data-name="round"' in b["form"]
+        assert a["readouts"].keys() == {"radius"} and b["readouts"].keys() == {"side", "round"}
+        live.close()
+
+    def test_ids_do_not_repeat_across_tabs(self) -> None:
+        live = _tab_with([])
+        for _ in range(2):
+            svg.explore(lambda radius=10: svg.circle(radius, radius, radius), backend=live.backend())
+        a, b = json.loads(_get(live.server.url + "state"))["views"]
+        assert "label-v1-radius" in a["form"] and "label-v2-radius" in b["form"]
+        live.close()
+
+    def test_an_edit_redraws_its_picture_only(self) -> None:
+        live, first, second = self._two()
+        url = live.server.url
+        before = [view["svg"] for view in live.server.views]
+        status, answer = _post(url + "values?view=1", {"radius": 30})
+        assert status == 200 and [view["name"] for view in answer["views"]] == ["1"] and answer["partial"]
+        assert 'r="30"' in live.server.views[0]["svg"] and live.server.views[1]["svg"] == before[1]
+        assert first.values["radius"] == 30 and second.values["side"] == 20
+        status, answer = _post(url + "values?view=2", {"side": 33})
+        assert status == 200 and 'width="33"' in live.server.views[1]["svg"] and 'r="30"' in live.server.views[0]["svg"]
+        live.close()
+
+    def test_an_edit_posted_to_the_wrong_tab_is_refused(self) -> None:
+        live, _, _ = self._two()
+        assert _post(live.server.url + "values?view=1", {"side": 30})[0] == 400
+        assert _post(live.server.url + "values?view=9", {"side": 30})[0] == 400
+        live.close()
+
+    def test_code_updates_reach_the_right_tab(self) -> None:
+        live, first, second = self._two()
+        second.update(side=44)
+        a, b = json.loads(_get(live.server.url + "state"))["views"]
+        assert b["readouts"]["side"] == "44" and a["readouts"]["radius"] == "10"
+        live.close()
+
+    def test_a_failing_tab_shows_its_error_alone(self) -> None:
+        live = _tab_with([])
+
+        def broken(n=1):
+            if n > 1:
+                raise ValueError("too big")
+            return svg.circle(0, 0, 3)
+
+        svg.explore(broken, n=(1, 5), backend=live.backend())
+        svg.explore(lambda r=3: svg.circle(0, 0, r), backend=live.backend())
+        _post(live.server.url + "values?view=1", {"n": 3})
+        a, b = json.loads(_get(live.server.url + "state"))["views"]
+        assert "too big" in a["error"] and b["error"] == ""
+        live.close()
+
+    def test_only_the_newest_panels_stay_live(self) -> None:
+        from svgwriter.tools.show._constants import LIVE_PANELS
+
+        live = _tab_with([])
+        for _ in range(LIVE_PANELS + 3):
+            svg.explore(lambda r=3: svg.circle(0, 0, r), backend=live.backend())
+        views = live.server.state(form=True)["views"]
+        assert len(live.server.panels) == LIVE_PANELS and len(views) == LIVE_PANELS + 3
+        assert not any(view["form"] for view in views[:3]) and all(view["form"] for view in views[3:])
+        assert _post(live.server.url + "values?view=1", {"r": 5})[0] == 400
+        live.close()
+
+    def test_panels_leave_with_their_pictures(self) -> None:
+        live, _, _ = self._two()
+        for _ in range(35):
+            live.show(svg.Document(5, 5))
+        assert live.server.panels == {}
+        live.close()
