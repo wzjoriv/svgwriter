@@ -12,11 +12,12 @@ import json
 import threading
 import time
 import traceback
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from contextlib import ExitStack, nullcontext
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 
 from ..._internal import _platform
 from ...model.theme import Theme
@@ -30,7 +31,7 @@ from .._live import (
     render_page,
 )
 from ..widgets import Control, controls_of
-from ._build import View, page_views, scene_views, write_outputs
+from ._build import View, page_views, scene_views, view_items, write_outputs
 from ._config import ProjectConfig, read_config
 from ._constants import (
     BACKGROUNDS,
@@ -106,6 +107,7 @@ class LiveProject:
         self._items: list[Item] = []
         self._theme: Theme | None = None
         self._scenes: list[View] = []
+        self.view_controls: dict[str, dict[str, Control]] = {}
         self._scope = ExitStack()
 
     @property
@@ -114,11 +116,15 @@ class LiveProject:
         return entry_parts(self.config)[0].endswith(NOTEBOOK_SUFFIX)
 
     def load(self) -> dict[str, Control]:
-        """Import the project's current files and return the controls its page functions declare."""
+        """Import the project's current files and return the controls its pages and scenes declare.
+
+        :attr:`view_controls` then says which of them each page or scene (by tab name) declares itself.
+        """
         self.close()
         self.config = read_config(self.root)
         register_fonts(self.config)
         self._theme = load_theme(self.config)
+        self.view_controls = {}
         if self.notebook:
             return {}
         self._scope.enter_context(activated(self.config))
@@ -128,13 +134,18 @@ class LiveProject:
             self._items = items_of(self.config, load_object(self.config))
         self._scenes = scene_views(self.config, self._items, self._theme)
         found: dict[str, Control] = {}
-        for item in self._items:
-            if not isinstance(item, (Scene, type)):
-                found.update(controls_of(item, infer=False))
+        for name, item in view_items(self.config, self._items):
+            if not isinstance(item, Scene):
+                own = controls_of(item, infer=False)
+                self.view_controls[name] = own
+                found.update(own)
         return found
 
-    def render(self, values: Mapping[str, Any]) -> list[View]:
+    def render(self, values: Mapping[str, Any], only: Collection[str] | None = None) -> list[View]:
         """The SVG of every page drawn with *values*, then every scene; no file is written.
+
+        With *only*, just the pages and scenes of those names are drawn. Scenes without controls of their own
+        are drawn once, when the project loads.
 
         A notebook entry has no importable code, so it is built in its kernel and its SVG outputs are read back.
         """
@@ -143,7 +154,12 @@ class LiveProject:
 
             return [View(path.stem, path.read_text(encoding="utf-8"))
                     for path in Project(self.config).build(["svg"]) if path.suffix == ".svg"]
-        return page_views(self.config, self._items, self._theme, values) + self._scenes
+        own = {name for name, controls in self.view_controls.items() if controls}
+        wanted = own if only is None else own & set(only)
+        fresh = {view.name: view for view in scene_views(self.config, self._items, self._theme, values, wanted)} \
+            if wanted else {}
+        scenes = [fresh.get(view.name, view) for view in self._scenes if only is None or view.name in only]
+        return page_views(self.config, self._items, self._theme, values, only) + scenes
 
     def build(self, values: Mapping[str, Any], formats: Sequence[str] | None = None) -> list[Path]:
         """Write the output files with *values*: *formats*, or those of ``[outputs]``."""
@@ -163,7 +179,8 @@ class LiveProject:
 class LiveServer:
     """Serve a page showing *live*'s drawings at ``http://127.0.0.1:<port>``, redrawn as controls move and files change.
 
-    Posting JSON values to ``/values`` draws the shown pages again in memory and answers with them. Requests
+    Posting JSON values to ``/values`` draws again, in memory, the pages and scenes that declare a control
+    among them, and answers with those drawings; a page's own controls are shown on its tab only. Requests
     arriving during a drawing are coalesced: the latest values win and one drawing answers them all.
     ``/build`` writes the output files, as does a file save once the project has been quiet for a moment
     (``[preview] build_on_save``). A failed drawing keeps the last drawings that worked, with the traceback.
@@ -186,6 +203,7 @@ class LiveServer:
         self.error = ""
         self.milliseconds = 0
         self._wanted: dict[str, Any] = {}
+        self._stale: set[str] = set()
         self._asked = self._drawn = 0
         self._unloaded = False
         self._lock = threading.Lock()
@@ -210,14 +228,22 @@ class LiveServer:
                              f"the project draws {', '.join(map(repr, named))}")
         return [named[name] for name in chosen]
 
-    def _draw(self, values: dict[str, Any]) -> None:
-        """Draw with *values* (holding the lock); a failure keeps the last drawings and records the traceback."""
+    def _draw(self, values: dict[str, Any], only: Collection[str] | None = None) -> None:
+        """Draw with *values* (holding the lock); a failure keeps the last drawings and records the traceback.
+
+        With *only*, just the pages and scenes of those names are drawn again, each in place of its last drawing.
+        """
         start = time.perf_counter()
         self.values = values
         if self._unloaded:
             return
         try:
-            self.views = self._shown(self.live.render(values))
+            drawn = self.live.render(values, only)
+            if only is None:
+                self.views = self._shown(drawn)
+            else:
+                fresh = {view.name: view for view in drawn}
+                self.views = [fresh.get(view.name, view) for view in self.views]
             self.error = ""
         except Exception:
             self.error = traceback.format_exc()
@@ -237,12 +263,16 @@ class LiveServer:
                     self._wanted = _kept(self.fields, self._wanted)
                     values = dict(self._wanted)
                 self._draw(values)
+            with self._pending:
+                self._stale.clear()
             self.version += 1
 
-    def submit(self, raw: Mapping[str, Any]) -> tuple[int, dict[str, Any]]:
+    def submit(self, raw: Mapping[str, Any], view: str | None = None) -> tuple[int, dict[str, Any]]:
         """Take values posted by the form (as :meth:`Control.from_form` reads them) and draw with the latest values.
 
-        Returns the HTTP status and the JSON answer: :meth:`state`, or ``{"error": ...}`` for a bad value.
+        Only the pages and scenes that declare one of the posted controls (and the tab *view*, if given) are
+        drawn again. Returns the HTTP status and the JSON answer: :meth:`state` of those, or
+        ``{"error": ...}`` for a bad value.
         """
         with self._pending:
             values = dict(self._wanted)
@@ -255,15 +285,20 @@ class LiveServer:
                 except (TypeError, ValueError) as error:
                     return 400, {"error": f"{control.label or name}: {error}"}
             self._wanted = values
+            affected = {name for name, own in self.live.view_controls.items() if own.keys() & raw.keys()}
+            if view is not None:
+                affected.add(view)
+            self._stale |= affected
             self._asked += 1
             ticket = self._asked
         with self._lock:
             if self._drawn < ticket:
                 with self._pending:
                     latest, newest = dict(self._wanted), self._asked
-                self._draw(latest)
+                    stale, self._stale = self._stale, set()
+                self._draw(latest, stale if self.live.view_controls else None)
                 self._drawn = newest
-            return 200, self.state()
+            return 200, self.state(only=[view.name for view in self.views if view.name in affected])
 
     def build(self) -> dict[str, Any]:
         """Write the output files with the current values; the JSON answer names them, or the error."""
@@ -276,14 +311,23 @@ class LiveServer:
         return {"files": [path.name for path in written],
                 "ms": round((time.perf_counter() - start) * MILLISECONDS)}
 
-    def state(self, *, form: bool = False) -> dict[str, Any]:
-        """What the page shows, as JSON: the drawings, the error, the readouts, and with *form* the controls."""
-        answer: dict[str, Any] = {"version": self.version, "views": [view._asdict() for view in self.views],
-                                  "error": self.error, "ms": self.milliseconds,
-                                  "readouts": readouts(self.fields, self.values)}
-        if form:
-            answer["form"] = controls_form(self.fields, self.values)
-        return answer
+    def state(self, *, form: bool = False, only: Collection[str] | None = None) -> dict[str, Any]:
+        """What the page shows, as JSON: the drawings, the error, the readouts, and with *form* the controls.
+
+        Each drawing carries the readouts (and with *form* the form) of the controls its own page declares.
+        With *only*, just the drawings of those names are listed.
+        """
+        views = []
+        for index, view in enumerate(self.views):
+            if only is not None and view.name not in only:
+                continue
+            own = self.live.view_controls.get(view.name, {})
+            shown: dict[str, Any] = {**view._asdict(), "readouts": readouts(own, self.values)}
+            if form:
+                shown["form"] = controls_form(own, self.values, f"v{index}-")
+            views.append(shown)
+        return {"version": self.version, "views": views, "partial": only is not None, "error": self.error,
+                "ms": self.milliseconds}
 
     def page(self) -> str:
         """The whole page, with the current state inside it."""
@@ -294,8 +338,8 @@ class LiveServer:
         style = f" style='background:{html.escape(preview.background)}'" if custom else ""
         return render_page(
             title=html.escape(self.title), layout=preview.layout, fit=preview.fit,
-            backdrop=backdrop, backdrop_style=style, build_hidden="", panel_hidden="" if self.fields else " hidden",
-            form=state["form"], state=json.dumps(state).replace("</", "<\\/"))
+            backdrop=backdrop, backdrop_style=style, build_hidden="", panel_hidden=" hidden",
+            state=json.dumps(state).replace("</", "<\\/"))
 
     def _watch(self) -> None:
         seen = snapshot(self.live.root)
@@ -351,7 +395,8 @@ class LiveServer:
                     answer = live.build()
                     self._json(500 if "error" in answer else 200, answer)
                     return
-                if self.path != "/values":
+                url = urlsplit(self.path)
+                if url.path != "/values":
                     self._send(404, "text/plain", "not found")
                     return
                 try:
@@ -362,7 +407,7 @@ class LiveServer:
                 if not isinstance(raw, dict):
                     self._json(400, {"error": "expected a JSON object"})
                     return
-                self._json(*live.submit(raw))
+                self._json(*live.submit(raw, parse_qs(url.query).get("view", [None])[0]))
 
             def log_message(self, format: str, *args: object) -> None:
                 pass

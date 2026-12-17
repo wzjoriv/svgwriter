@@ -63,16 +63,21 @@ class TestAssignmentChecks:
 
 class TestEquality:
     def test_user_unit_lengths_equal_numbers(self):
-        assert svg.Length(320) == 320 and hash(svg.Length(320)) == hash(320)
-        assert {svg.Length(5): "a"}[5] == "a"
+        assert svg.Length(320) == 320 and 320 == svg.Length(320)
+
+    def test_lengths_and_angles_are_unhashable(self):
+        for value in (svg.Length(5), svg.mm(1), svg.deg(90)):
+            with pytest.raises(TypeError, match="unhashable"):
+                hash(value)
+        assert {svg.inch(1).to("px").value: "a"}[96] == "a" and {svg.turn(0.25).degrees: "b"}[90] == "b"
 
     def test_absolute_lengths_compare_physically(self):
-        assert svg.inch(1) == 96 and svg.inch(1) == svg.mm(25.4) and hash(svg.inch(1)) == hash(96)
+        assert svg.inch(1) == 96 and svg.inch(1) == svg.mm(25.4)
         assert svg.mm(1) != 1
 
     def test_relative_lengths_only_equal_themselves(self):
         assert svg.Length(1, "em") == svg.Length(1, "em") and svg.Length(1, "em") != 16
 
     def test_angles_and_quantities_follow_numbers(self):
-        assert svg.deg(180) == svg.rad(math.pi) and svg.deg(90) == 90 and hash(svg.deg(90)) == hash(90)
+        assert svg.deg(180) == svg.rad(math.pi) and svg.deg(90) == 90 and svg.rad(math.pi) == 180
         assert svg.mm(2) * svg.mm(3) == svg.mm(3) * svg.mm(2) and svg.mm(2) * svg.mm(3) != 6

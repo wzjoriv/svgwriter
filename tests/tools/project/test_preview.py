@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import socket
 import threading
 import time
@@ -91,13 +92,13 @@ def _outputs(root: Path) -> list[str]:
 
 def test_page_and_values(server: LiveServer, root: Path) -> None:
     page = urllib.request.urlopen(server.url).read().decode("utf-8")
-    for needle in ("svgwriter-controls", 'data-name="size"', "id='svgwriter-build'", "role='tablist'",
+    for needle in ("id='svgwriter-build'", "role='tablist'",
                    "class='layout-auto'", "backdrop-checker", "prefers-color-scheme:dark"):
         assert needle in page, needle
     status, answer = _values(server, {"size": 40, "shape": 1})
-    assert status == 200 and answer["readouts"]["size"] == "40" and not answer["error"]
-    assert [view["name"] for view in answer["views"]] == ["knobs", "knobs-Spin"]
-    assert 'r="40"' in answer["views"][0]["svg"] and "<animate" in answer["views"][1]["svg"]
+    assert status == 200 and answer["views"][0]["readouts"]["size"] == "40" and not answer["error"]
+    assert [view["name"] for view in answer["views"]] == ["knobs"] and answer["partial"]
+    assert 'r="40"' in answer["views"][0]["svg"] and "<animate" in server.views[1].svg
     assert _values(server, {"size": 999}) == (400, {"error": "size: 999 is outside 10..80"})
     assert _values(server, {"nope": 1})[1] == {"error": "no control 'nope'"}
     assert _post(server.url + "values", b"{not json")[0] == 400
@@ -107,7 +108,8 @@ def test_page_and_values(server: LiveServer, root: Path) -> None:
     with pytest.raises(urllib.error.HTTPError):
         urllib.request.urlopen(urllib.request.Request(server.url + "other", data=b"{}"))
     state = json.loads(urllib.request.urlopen(server.url + "state").read())
-    assert "svgwriter-controls" in state["form"] and state["version"] == server.version
+    assert 'data-name="size"' in state["views"][0]["form"] and state["views"][1]["form"] == ""
+    assert state["version"] == server.version and not state["partial"]
 
 
 def test_values_write_no_outputs_and_build_does(server: LiveServer, root: Path) -> None:
@@ -127,7 +129,7 @@ def test_rapid_concurrent_values_coalesce(server: LiveServer, capfd: pytest.Capt
     for thread in threads:
         thread.join(WAIT)
     status, answer = _values(server, {"size": 66, "shape": 1})
-    assert status == 200 and answer["readouts"]["size"] == "66" and 'r="66"' in answer["views"][0]["svg"]
+    assert status == 200 and answer["views"][0]["readouts"]["size"] == "66" and 'r="66"' in answer["views"][0]["svg"]
     assert server.values == {"size": 66, "shape": "dot"}
     captured = capfd.readouterr()
     assert "Traceback" not in captured.err + captured.out
@@ -146,7 +148,7 @@ def test_disconnecting_clients_are_quiet(server: LiveServer, capfd: pytest.Captu
             _values(server, {"size": size}, timeout=0.001)
         except OSError:
             pass
-    assert _values(server, {"size": 52})[1]["readouts"]["size"] == "52"
+    assert _values(server, {"size": 52})[1]["views"][0]["readouts"]["size"] == "52"
     time.sleep(0.2)
     captured = capfd.readouterr()
     assert "Traceback" not in captured.err + captured.out and "Error" not in captured.err
@@ -232,3 +234,83 @@ def test_live_project_restores_folder_and_modules(root: Path) -> None:
     assert "main" in sys.modules
     live.close()
     assert Path.cwd() == before and "main" not in sys.modules
+
+
+TWO = '''import svgwriter as svg
+
+
+@svg.widgets.controls(radius=(1, 30))
+def disc(doc, radius=10):
+    doc.circle(radius, radius, radius)
+
+
+@svg.widgets.controls(side=(5, 60), label="Hi")
+def box(doc, side=20, label="Hi"):
+    doc.rect(0, 0, side, side)
+    doc.text(label, 0, 0)
+
+
+@svg.widgets.controls(turns=(1, 4))
+class Spin(svg.Scene):
+    duration = 1.0
+
+    def __init__(self, turns=1):
+        super().__init__()
+        self.turns = turns
+
+    def build(self, doc):
+        self.box = doc.rect(0, 0, 10, 10)
+
+    def update(self, seconds):
+        self.box.x = 10 * seconds * self.turns
+
+
+outputs = {"disc": disc, "box": box, "spin": Spin}
+'''
+
+
+@pytest.fixture
+def two(tmp_path: Path) -> Iterator[LiveServer]:
+    made = svg.Project.new(tmp_path / "two")
+    (made.root / "main.py").write_text(TWO, encoding="utf-8")
+    manifest = made.root / "svgwriter.toml"
+    manifest.write_text(manifest.read_text(encoding="utf-8").replace('"main:build"', '"main:outputs"'),
+                        encoding="utf-8")
+    live = LiveServer(LiveProject(made.root), 0)
+    thread = threading.Thread(target=live.serve, kwargs={"open_browser": False}, daemon=True)
+    thread.start()
+    deadline = time.monotonic() + WAIT
+    while live.version == 0:
+        assert time.monotonic() < deadline
+        time.sleep(0.05)
+    yield live
+    live.close()
+    thread.join(5)
+
+
+def test_each_tab_declares_its_own_controls(two: LiveServer) -> None:
+    state = json.loads(urllib.request.urlopen(two.url + "state").read())
+    names = [view["name"] for view in state["views"]]
+    assert names == ["two-disc", "two-box", "two-Spin"]
+    fields = [set(map(str, view["readouts"])) for view in state["views"]]
+    assert fields == [{"radius"}, {"side", "label"}, {"turns"}]
+    assert 'data-name="radius"' in state["views"][0]["form"] and 'data-name="side"' not in state["views"][0]["form"]
+    assert 'data-name="turns"' in state["views"][2]["form"]
+    ids = [id_ for view in state["views"] for id_ in re.findall(r'id="(label-[^"]+)"', view["form"])]
+    assert len(ids) == len(set(ids)) == 4
+
+
+def test_an_edit_redraws_only_the_tabs_that_declare_it(two: LiveServer) -> None:
+    before = [view.svg for view in two.views]
+    status, answer = _post(two.url + "values?view=two-disc", json.dumps({"radius": 25}).encode())
+    assert status == 200 and [view["name"] for view in answer["views"]] == ["two-disc"]
+    assert 'r="25"' in two.views[0].svg and [view.svg for view in two.views[1:]] == before[1:]
+    status, answer = _post(two.url + "values?view=two-Spin", json.dumps({"turns": 3}).encode())
+    assert status == 200 and [view["name"] for view in answer["views"]] == ["two-Spin"]
+    assert two.views[2].svg != before[2] and two.views[0].svg.count('r="25"') == 1
+
+
+def test_scene_controls_reach_the_build(two: LiveServer) -> None:
+    _values(two, {"turns": 4})
+    paths = svg.Project.load(two.live.root).build(["svg"], values={"turns": 4})
+    assert {path.name for path in paths} == {"two-disc.svg", "two-box.svg", "two-Spin.svg"}

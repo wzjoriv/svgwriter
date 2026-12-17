@@ -5,12 +5,10 @@
 | Length | `px`, `pt`, `mm`, `cm`, `inch`, `em`, `percent` | `pc`, `q`, `ex`, `m`, `km`, `um`, `nmi`, `ft`, `yd`, `mi`, `furlong`, `mil` |
 | Angle | `deg`, `rad`, `turn` | `grad` |
 
-Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute takes one. Lengths carry
-units and combine across them; the result keeps the left side's unit. Next to a length or angle, a
-plain number is ambiguous: `svg.mm(10) + 5` and `svg.mm(10) > 5` raise `TypeError`, so write
-`svg.mm(5)`, `5 * svg.px` or `"5mm"`. Zero is fine (`sum(lengths)`, `length > 0`), and so is scaling:
-`svg.mm(10) * 3`, `svg.mm(10) / 4`. Before this rule a bare number added to a length counted as pixels
-(and to an angle as degrees), so old code that relied on that must now name the unit. Units also size pages and set print resolution; see
+Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute takes one, and
+rotations read them as degrees. Lengths carry units and combine across them; the result keeps the
+length's unit. A plain number next to a length or angle has a default unit, user units and degrees
+unless you change it; see [Default units](#default-units). Units also size pages and set print resolution; see
 [Print and colour](print-and-colour.md).
 
 ```python
@@ -37,6 +35,57 @@ convert when it is added; attribute text read from an SVG file keeps its SVG mea
 by physical size, and a user-unit length equals the plain number: `svg.Length(5) == 5` and
 `svg.inch(1) == svg.mm(25.4)`. A size given as text works the same way: `svg.Document("60mm", "40mm")`
 gets `viewBox="0 0 60 40"` and counts in millimetres, like `svg.Document(60 * svg.mm, 40 * svg.mm)`.
+
+## Default units
+
+Next to a length, a plain number (or unitless text such as `"5"`) is in user units; next to an
+angle, it is in degrees. The result keeps the length's or angle's unit whichever side the number is
+on, and comparisons and `==` read the number the same way:
+
+```python
+import svgwriter as svg
+
+svg.inch(1) + 96          # 2in, and 96 + svg.inch(1) is 2in too
+svg.mm(10) > 5            # True: 10 mm is about 38 px
+svg.inch(1) == 96         # True
+svg.deg(10) + 5           # 15deg; svg.rad(1) + 90 is 2.5708rad
+svg.turn(0.5) == 180      # True
+```
+
+`svg.units.default(...)` changes those units. A length unit sets the length default, an angle unit
+the angle default, and one of each sets both. Called on its own it applies to the whole process, in
+every thread:
+
+```python
+svg.units.default("mm")           # plain numbers next to lengths are millimetres
+svg.units.default("rad")          # ... next to angles, radians
+svg.units.default("mm", "rad")    # both at once
+svg.units.default("", "deg")      # back to user units and degrees
+```
+
+As a context manager it applies inside the block only, in the current thread or async task, and the
+previous units come back on exit, even after an error. Blocks nest, and an inner block that sets only
+one kind keeps the outer block's other one:
+
+```python
+with svg.units.default("mm", "turn"):
+    svg.cm(1) + 5         # 1.5cm
+    svg.mm(5) == 5        # True
+    svg.deg(0) + 0.25     # 90deg
+    with svg.units.default("in"):
+        svg.mm(0) + 1     # 25.4mm; angles still count turns
+svg.mm(5) == 5            # False again: 5 is user units
+```
+
+Scaling is unchanged (`svg.mm(10) * 3`, `svg.mm(10) / 4`), a length and an angle never add, and
+relative lengths (`em`, `ex`, `%`) take a plain number only when the default is that same unit. The
+default covers arithmetic, ordering and `==` only: element coordinates and attributes keep reading
+plain numbers as user units (which on a millimetre page, above, already means millimetres), and
+rotations keep reading degrees.
+
+Because `==` follows the default, lengths and angles cannot be dict keys or set members (hashing
+them raises `TypeError`). Key by a plain number instead: `length.to("px").value` for a length,
+`angle.degrees` for an angle.
 
 ## Relative lengths
 

@@ -183,7 +183,7 @@ warning naming them.
 ## Presets of your own
 
 Add your own with the kind's registry decorator; it joins the catalogue under its name. The rules (names, `replace=True`,
-`unregister`, entry points) are in [Extending svgwriter](extending.md).
+`unregister`, entry points) are in [Extending svgwriter](extending/index.md).
 
 ```python
 @svg.registry.pattern
