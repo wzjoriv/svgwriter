@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210mm" height="297mm" viewBox="0 0 210 297" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="210mm" height="297mm" viewBox="0 0 210 297" version="1.1">
   <style id="svgwriter-hover" type="text/css">#rect1:hover { opacity:0.9 !important }</style>
   <style id="svgwriter-theme" type="text/css">.role-background { fill:#f6f1e7;stroke:none }
 .role-text { fill:#1d2a33;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:4px;font-weight:400 }
@@ -65,7 +65,7 @@
     <pattern id="pattern1" x="0" y="0" width="9" height="7.05" patternUnits="userSpaceOnUse">
       <polygon points="0,3.35 0.375,3.6347 0.75,3.9 1.125,4.1278 1.5,4.3026 1.875,4.4125 2.25,4.45 2.625,4.4125 3,4.3026 3.375,4.1278 3.75,3.9 4.125,3.6347 4.5,3.35 4.875,3.0653 5.25,2.8 5.625,2.5722 6,2.3974 6.375,2.2875 6.75,2.25 7.125,2.2875 7.5,2.3974 7.875,2.5722 8.25,2.8 8.625,3.0653 9,3.35 9,3.7 8.625,3.4153 8.25,3.15 7.875,2.9222 7.5,2.7474 7.125,2.6375 6.75,2.6 6.375,2.6375 6,2.7474 5.625,2.9222 5.25,3.15 4.875,3.4153 4.5,3.7 4.125,3.9847 3.75,4.25 3.375,4.4778 3,4.6526 2.625,4.7625 2.25,4.8 1.875,4.7625 1.5,4.6526 1.125,4.4778 0.75,4.25 0.375,3.9847 0,3.7" fill="black" class="role-foam"/>
     </pattern>
-    <marker id="marker1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3" markerHeight="3" orient="auto">
+    <marker id="marker1" viewBox="0 0 10 10" refX="6.2732" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
       <polygon points="0,0 10,5 0,10" fill="black" class="role-route-marker"/>
     </marker>
     <marker id="marker2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.4" markerHeight="2.4" orient="auto">
@@ -99,9 +99,9 @@
     <text x="192" y="142.5" style="font-family:Arial;text-anchor:middle" class="role-caption role-on_photo">North end</text>
   </g>
   <text x="16" y="162" style="font-family:Arial" class="role-caption role-on_photo">We meet at the flag and walk the beach together</text>
-  <text x="16" y="179" style="font-family:Times New Roman" class="role-subtitle">What to bring</text>
-  <g transform="translate(16 184)">
-    <g>
+  <text style="font-family:Times New Roman" class="role-subtitle" transform="translate(15.9314 177.8777)">What to bring</text>
+  <g transform="translate(16 184)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;width&quot;:178.0,&quot;gap&quot;:6,&quot;justify&quot;:&quot;space_between&quot;}" svgwriter:hash="b239e54fb75fc005">
+    <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2.5,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="93b4ab14a49afef3">
       <g transform="translate(11 11)">
         <circle cx="0" cy="0" r="11" class="role-badge"/>
         <g class="role-icon">
@@ -111,7 +111,7 @@
       </g>
       <text style="font-family:Arial" class="role-caption" transform="translate(6.3315 27.2158)">Gloves</text>
     </g>
-    <g transform="translate(52)">
+    <g transform="translate(52)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2.5,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="80ce995616037749">
       <g transform="translate(11 11)">
         <circle cx="0" cy="0" r="11" class="role-badge"/>
         <g class="role-icon">
@@ -121,7 +121,7 @@
       </g>
       <text style="font-family:Arial" class="role-caption" transform="translate(8.3311 27.2158)">Bag</text>
     </g>
-    <g transform="translate(104)">
+    <g transform="translate(104)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2.5,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6cebdac1fcc99490">
       <g transform="translate(11 11)">
         <circle cx="0" cy="0" r="11" class="role-badge"/>
         <g class="role-icon">
@@ -129,9 +129,9 @@
           <rect x="-1.5" y="-8" width="3" height="4" rx="0.6"/>
         </g>
       </g>
-      <text style="font-family:Arial" class="role-caption" transform="translate(6.9995 27.2158)">Water</text>
+      <text style="font-family:Arial" class="role-caption" transform="translate(7.0552 27.2158)">Water</text>
     </g>
-    <g transform="translate(156)">
+    <g transform="translate(156)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2.5,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="448e8e973825f087">
       <g transform="translate(11 11)">
         <circle cx="0" cy="0" r="11" class="role-badge"/>
         <g class="role-icon">
@@ -142,8 +142,8 @@
       <text style="font-family:Arial" class="role-caption" transform="translate(5.8291 27.2158)">Sun hat</text>
     </g>
   </g>
-  <text x="16" y="226" style="font-family:Times New Roman" class="role-subtitle">The morning</text>
-  <g transform="translate(16 232)">
+  <text style="font-family:Times New Roman" class="role-subtitle" transform="translate(15.8426 223.4621)">The morning</text>
+  <g transform="translate(16 230.5844)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]}],&quot;width&quot;:178.0,&quot;columns&quot;:[&quot;1fr&quot;,&quot;4fr&quot;],&quot;gap&quot;:{&quot;$tuple&quot;:[2,0]},&quot;align&quot;:&quot;start&quot;}" svgwriter:hash="59e423c80c4ca55d">
     <text style="font-family:Arial;font-weight:bold" class="role-text" transform="translate(0 3.6211)">9:00</text>
     <text style="font-family:Arial" class="role-text" transform="translate(37.2 3.6211)">Meet at the lifeguard flag; gloves and bags handed out</text>
     <text style="font-family:Arial;font-weight:bold" class="role-text" transform="translate(0 8.0898)">9:15</text>
@@ -155,7 +155,7 @@
     <text style="font-family:Arial;font-weight:bold" class="role-text" transform="translate(0 21.4961)">12:00</text>
     <text style="font-family:Arial" class="role-text" transform="translate(37.2 21.4961)">Tea and a group photo</text>
   </g>
-  <text x="16" y="267" style="font-family:Arial;font-weight:bold" class="role-text">Gloves, bags and tea are provided.</text>
+  <text style="font-family:Arial;font-weight:bold" class="role-text" transform="translate(15.8086 265.8402)">Gloves, bags and tea are provided.</text>
   <g>
     <line x1="16" y1="277" x2="194" y2="277" style="stroke-width:0.3" class="role-rule"/>
     <a xlink:href="https://oceanconservancy.org/work/plastics/cleanups-icc/">
