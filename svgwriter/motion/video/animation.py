@@ -5,6 +5,7 @@ Rendering a document over time: renderers, animation length and frames.
 from __future__ import annotations
 
 import importlib
+import math
 from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, Final
 
@@ -145,6 +146,7 @@ def animation_duration(document: Document) -> float | None:
     >>> animation_duration(doc) is None
     True
     """
+    from ..._internal._constants import MOTION_3D
     from ...model.elements.animation import AnimationElement
     from .element import Video
 
@@ -153,6 +155,10 @@ def animation_duration(document: Document) -> float | None:
         dur = _seconds(element.get("dur", ""))
         if dur is not None:
             ends.append((_seconds(element.get("begin", 0)) or 0.0) + dur)
+    for node in document.root.iter():
+        for track in node.__dict__.get(MOTION_3D, ()):
+            if math.isfinite(track.end):
+                ends.append(track.end)
     for video in document.root.find_all(Video):
         end = video._ends_at()
         if end is not None:

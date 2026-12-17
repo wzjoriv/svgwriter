@@ -409,6 +409,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     from ...model.elements import Image, PathOperand, Text
     from ...ops.render import page_size
     from .._render._layers import ancestry, drawable_order, image_matrix
+    from .._render._perspective import drawn_flat
     from .._render._rendering import renderable_copy, view_matrix
 
     with document._prepared():
@@ -419,7 +420,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             lost("text effect dropped (the text stays editable)", "text effects dropped (the text stays editable)",
                  _effect_texts(source))
             source = source.clone()
-            for element in [e for e in source.iter() if e.tag == "text"]:
+            for element in [e for e in source.iter() if e.tag == "text" and drawn_flat(e)]:
                 if element.parent is not None:
                     element.parent.remove(element)
         root = renderable_copy(source, keep_text=keep_text)

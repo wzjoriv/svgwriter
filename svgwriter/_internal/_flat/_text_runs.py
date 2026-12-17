@@ -109,6 +109,7 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
     from ...model.elements import Text
     from ...ops.render import page_size
     from .._render._layers import ancestry
+    from .._render._perspective import drawn_flat
     from .._render._rendering import view_matrix
 
     runs: list[TextRun] = []
@@ -118,7 +119,7 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
         root = document.root
         rules = rules_of(root)
         for text in [e for e in root.iter() if isinstance(e, Text)]:
-            if str(text.get("display", "")) == "none":
+            if str(text.get("display", "")) == "none" or not drawn_flat(text):
                 continue
             placement, opacity = ancestry(text, root)
             runs += runs_of(text, view @ placement, opacity, rules, color_glyphs=color_glyphs)
