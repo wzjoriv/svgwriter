@@ -323,6 +323,7 @@
 <li class="toctree-l2"><a class="reference internal" href="guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/inkscape.html">Working with Inkscape files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guides/logos.html">Logos and icons</a></li>
 </ul>
@@ -718,6 +719,8 @@
         <li><a href="reference/geometry.html#svgwriter.model.transform.as_transform">as_transform() (in module svgwriter.model.transform)</a>
 </li>
         <li><a href="reference/ops.html#svgwriter.ops.FaceMetrics.ascent">ascent (FaceMetrics attribute)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.math.asciimath">asciimath() (in module svgwriter.library.math)</a>
 </li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.aspect_ratio">aspect_ratio (Layout property)</a>
 
@@ -1893,10 +1896,10 @@
         </ul></li>
         <li><a href="reference/paths.html#svgwriter.library.paths.Spiral.end_radius">end_radius (Spiral property)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.endpoint_to_center">endpoint_to_center() (in module svgwriter.model.pathdata)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/elements.html#svgwriter.model.elements.Element.ensure_id">ensure_id() (Element method)</a>
 
         <ul>
@@ -1904,6 +1907,8 @@
 </li>
         </ul></li>
         <li><a href="reference/project.html#svgwriter.tools.project.ProjectConfig.entry">entry (ProjectConfig attribute)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.math.Equation">Equation (class in svgwriter.library.math)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.MorphologyOperator.ERODE">ERODE (MorphologyOperator attribute)</a>
 </li>
@@ -2887,6 +2892,8 @@
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.ArcTo.large_arc">large_arc (ArcTo attribute)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.math.latex">latex() (in module svgwriter.library.math)</a>
+</li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Layer">Layer (class in svgwriter.library.charts)</a>
 
         <ul>
@@ -3167,6 +3174,8 @@
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.cascade.matches">matches() (in module svgwriter.model.attributes.cascade)</a>
 </li>
+        <li><a href="reference/paths.html#svgwriter.library.math.mathml">mathml() (in module svgwriter.library.math)</a>
+</li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix">Matrix (class in svgwriter.model.transform)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.ColorMatrixType.MATRIX">MATRIX (ColorMatrixType attribute)</a>
@@ -3296,6 +3305,8 @@
           <li><a href="reference/presets.html#module-svgwriter.library.interpolators">svgwriter.library.interpolators</a>
 </li>
           <li><a href="reference/presets.html#module-svgwriter.library.markers">svgwriter.library.markers</a>
+</li>
+          <li><a href="reference/paths.html#module-svgwriter.library.math">svgwriter.library.math</a>
 </li>
           <li><a href="reference/paths.html#module-svgwriter.library.paths">svgwriter.library.paths</a>
 </li>
@@ -3499,6 +3510,8 @@
 </li>
         </ul></li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.PathData.normalize">normalize() (PathData method)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.math.Equation.notation">notation (Equation property)</a>
 </li>
         <li><a href="reference/charts.html#svgwriter.library.charts.Note">Note (class in svgwriter.library.charts)</a>
 </li>
@@ -4716,9 +4729,11 @@
         </ul></li>
         <li><a href="reference/types.html#svgwriter.types.SortKey">SortKey (in module svgwriter.types)</a>
 </li>
-        <li><a href="reference/ops.html#svgwriter.ops.Face.source">source (Face attribute)</a>
+        <li><a href="reference/paths.html#svgwriter.library.math.Equation.source">source (Equation property)</a>
 
         <ul>
+          <li><a href="reference/ops.html#svgwriter.ops.Face.source">(Face attribute)</a>
+</li>
           <li><a href="reference/project.html#svgwriter.tools.project.ProjectConfig.source">(ProjectConfig attribute)</a>
 </li>
         </ul></li>
@@ -5045,6 +5060,13 @@
 
         <ul>
           <li><a href="reference/presets.html#module-svgwriter.library.markers">module</a>
+</li>
+        </ul></li>
+        <li>
+    svgwriter.library.math
+
+        <ul>
+          <li><a href="reference/paths.html#module-svgwriter.library.math">module</a>
 </li>
         </ul></li>
         <li>
@@ -5717,6 +5739,10 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.to_image">(Layout method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/paths.html#svgwriter.library.math.Equation.to_latex">to_latex() (Equation method)</a>
+</li>
+        <li><a href="reference/paths.html#svgwriter.library.math.Equation.to_mathml">to_mathml() (Equation method)</a>
+</li>
         <li><a href="reference/geometry.html#svgwriter.model.transform.Matrix3D.to_matrix">to_matrix() (Matrix3D method)</a>
 
         <ul>
@@ -5737,6 +5763,8 @@
           <li><a href="reference/geometry.html#svgwriter.model.transform.Translate.to_matrix">(Translate method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/paths.html#svgwriter.library.math.Equation.to_omml">to_omml() (Equation method)</a>
+</li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.to_page">to_page() (Layout method)</a>
 
         <ul>
