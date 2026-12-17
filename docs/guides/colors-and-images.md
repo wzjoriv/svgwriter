@@ -291,8 +291,8 @@ ranges the profile gives. Ink profiles such as CMYK are not spaces; register tho
 `svg.registry.profile`.
 
 ```python
-svg.registry.color_space("camera", profile="camera-rgb.icc")
-raw = svg.Color([0.8, 0.4, 0.2], space="camera")
+svg.registry.color_space("p3-icc", profile="display-p3")     # or a path such as "camera.icc"
+raw = svg.Color([0.8, 0.4, 0.2], space="p3-icc")
 ```
 
 `hue=` names a channel in degrees, which mixing takes round the wheel, and `css=` the CSS space
@@ -305,13 +305,17 @@ replaced; the `svg.colors.spaces` catalogue browses them: `list()` shows them al
 the first time the name is used. The name then works for every `profile=` and `icc=`:
 
 ```python
-svg.registry.profile("press", "press.icc")
+from lcms2 import Profile
+
+svg.registry.profile("press", Profile("Coated CMYK"))      # or a path such as "press.icc"
 ink = svg.Color("tomato").to(profile="press")
-doc.save("poster.pdf", icc="press", standard="pdf/x-4")    # the press is the PDF/X output intent
+poster = svg.Document(100, 100)
+poster.rect(0, 0, 100, 100, fill=ink)
+pdf = svg.export.export(poster, "pdf", icc="press", standard="pdf/x-4")   # the press is the output intent
 ```
 
 Packages ship spaces and profiles through the `svgwriter.color_space` and `svgwriter.profile` entry
-points, as every [registry](extending.md) does.
+points, as every [registry](../development/registries.md) does.
 
 ## Colour profiles
 
