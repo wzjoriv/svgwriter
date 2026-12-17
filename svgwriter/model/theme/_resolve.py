@@ -5,13 +5,14 @@ Resolve role sources (mappings, functions, ``{section.name}`` references and exp
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, Final
+from typing import TYPE_CHECKING, Any, Final, cast
 
 from ...errors import ThemeError
 from ..attributes.style import Style
 from ..color.color import Color
 from ._constants import (
     EFFECT_KEY,
+    EFFECT_TABLE_KEYS,
     LENGTH_PROPERTIES,
     OPACITY_PROPERTIES,
     PAINT_SPEC_PROPERTIES,
@@ -27,7 +28,7 @@ if TYPE_CHECKING:
     from ...types import RoleSource
     from .theme import Theme
 
-__all__ = ["PAINTS", "check_role_name", "resolve_role", "resolve_value"]
+__all__ = ["PAINTS", "check_role_name", "flatten_roles", "resolve_role", "resolve_value", "role_source"]
 
 PAINTS: Final = "paints"
 
@@ -91,6 +92,49 @@ def _special(theme: Theme, name: str, where: str, prop: str, raw: object, style:
     style[prop] = f"url(#{paint_id(name, prop)})"
 
 
+def _is_child(key: object, value: object) -> bool:
+    """Whether *key*: *value* in a role mapping is a nested child role rather than a style property."""
+    return (isinstance(value, Mapping) and not isinstance(value, Style) and isinstance(key, str)
+            and key not in EFFECT_TABLE_KEYS and key not in PAINT_SPEC_PROPERTIES)
+
+
+def flatten_roles(roles: Mapping[str, RoleSource], prefix: str = "") -> dict[str, RoleSource]:
+    """Nested role mappings as dotted names: ``{"arrow": {"stroke": "red", "head": {...}}}`` gives ``arrow``
+    (its style keys) and ``arrow.head``. A key whose value is a mapping is a child role, except ``effect``,
+    ``path-effect`` and a ``fill`` or ``stroke`` paint. A parent with only children adds no role of its own.
+    """
+    flat: dict[str, RoleSource] = {}
+    for name, source in roles.items():
+        full = f"{prefix}{name}"
+        if isinstance(source, Mapping) and not isinstance(source, Style):
+            own = {key: value for key, value in source.items() if not _is_child(key, value)}
+            children = {str(key): cast("RoleSource", value) for key, value in source.items() if _is_child(key, value)}
+            if own or not children:
+                flat[full] = {**flat[full], **own} if isinstance(flat.get(full), Mapping) else own  # type: ignore[dict-item]
+            for key in children:
+                if ROLE_NAME_RE.fullmatch(f"{full}.{key}") is None:
+                    raise ThemeError(f"roles.{full}.{key}: a mapping inside a role is a child role, and {key!r} is not "
+                                     f"a role name; use lower-case words like 'head', or a plain value for a property")
+            for child, value in flatten_roles(children, f"{full}.").items():
+                existing = flat.get(child)
+                flat[child] = {**existing, **value} if isinstance(existing, Mapping) and isinstance(value, Mapping) else value  # type: ignore[dict-item]
+        else:
+            flat[full] = source
+    return flat
+
+
+def role_source(theme: Theme, where: str, source: RoleSource) -> Style:
+    """*source* as a :class:`Style` of unresolved values: a function role is called with *theme*."""
+    if callable(source):
+        try:
+            source = source(theme)
+        except AttributeError as error:
+            raise ThemeError(f"{where}: {error}") from None
+    if not isinstance(source, (Style, Mapping, str)):
+        raise ThemeError(f"{where}: expected a mapping of CSS properties, got {type(source).__name__}")
+    return Style(source)
+
+
 def _text(value: object) -> str:
     return value.svg_value() if isinstance(value, Color) else str(value)
 
@@ -105,15 +149,8 @@ def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None 
     without, they are errors (hover styles and parsed sheets take plain CSS only).
     """
     where = f"roles.{name}" if where is None else where
-    if callable(source):
-        try:
-            source = source(theme)
-        except AttributeError as error:
-            raise ThemeError(f"{where}: {error}") from None
-    if not isinstance(source, (Style, Mapping, str)):
-        raise ThemeError(f"{where}: expected a mapping of CSS properties, got {type(source).__name__}")
     style = Style()
-    for prop, raw in Style(source).items():
+    for prop, raw in role_source(theme, where, source).items():
         if prop in (EFFECT_KEY, PATH_EFFECT_KEY) or (prop in PAINT_SPEC_PROPERTIES and is_paint_spec(raw)):
             _special(theme, name, where, prop, raw, style, specials)
             continue
