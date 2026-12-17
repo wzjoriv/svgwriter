@@ -154,10 +154,5 @@ see [Equations](../guides/equations.md).
 
 ```{eval-rst}
 .. automodule:: svgwriter.library.math
-
-.. autofunction:: svgwriter.library.math.latex
-.. autofunction:: svgwriter.library.math.mathml
-.. autofunction:: svgwriter.library.math.asciimath
-.. autoclass:: svgwriter.library.math.Equation
    :members:
 ```
