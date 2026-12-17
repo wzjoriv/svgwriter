@@ -295,6 +295,42 @@ doc.rect(0, 0, 200, 80).as_role("background")
 doc.rect(20, 16, 160, 48, rx=8, fill=paint)    # written with the dark primary and accent
 ```
 
+## Nested roles and inheritance
+
+Roles can be written nested. In a role's mapping, a key whose value is itself a mapping is a child role
+(`man.head` below); every other key is style. `effect`, `path_effect` and a `fill` or `stroke` gradient or
+pattern are style even though their values are mappings.
+
+A dotted role inherits from each parent the theme has: `man.head` takes `man`'s style, then its own on top,
+and `man.head.smile` takes both, so the nearest value wins at any depth. A parent written with only child
+roles adds no role of its own. The dotted spelling (`"man.head": {...}`) means the same and inherits the same
+way, and so do theme files (`[roles.man.head]`).
+
+```python
+import svgwriter as svg
+
+people = svg.themes.get("light").replace(roles={
+    "man": {
+        "stroke": "{palette.foreground}", "stroke-width": 2, "fill": "none",
+        "head": {"fill": "{palette.surface}", "smile": {"stroke": "{palette.error}", "fill": "none"}},
+    },
+})
+doc = svg.Document(120, 120, theme=people)
+doc.circle(60, 40, 24).as_role("man.head")
+doc.path("M 48 46 Q 60 56 72 46").as_role("man.head.smile")
+doc.line(60, 64, 60, 100).as_role("man")
+
+found = people.resolve("man.head.smile")      # where each value comes from
+print(found.chain)                            # ('man', 'man.head', 'man.head.smile')
+print(dict(found.origins))                    # {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head.smile'}
+```
+
+Each role's rule in the output holds its whole merged style, so an element needs only its own class and
+every renderer and exporter sees the same look. `theme.resolve(role)` gives the merged style, the role each
+property came from and the chain of roles merged, for finding where a value is set. The effect a parent
+names is inherited too; `"effect": "none"` on the child drops it. State roles (below) do not inherit: their
+rules apply over the role's own rule.
+
 ## Role states
 
 A role named `<role>.hover`, `<role>.active` or `<role>.focus` styles the elements of `<role>` in that state, as a
@@ -305,9 +341,11 @@ Viewers that are not interactive (images, PDF, video, office formats) show the r
 import svgwriter as svg
 
 ui = svg.themes.get("light").replace(roles={
-    "button": {"fill": "{palette.primary}", "rx": "6"},
-    "button.hover": {"fill": "=lighten({palette.primary}, 0.1)"},
-    "button.active": {"fill": "=darken({palette.primary}, 0.1)"},
+    "button": {
+        "fill": "{palette.primary}", "rx": "6",
+        "hover": {"fill": "=lighten({palette.primary}, 0.1)"},
+        "active": {"fill": "=darken({palette.primary}, 0.1)"},
+    },
 })
 doc = svg.Document(200, 70, theme=ui)
 doc.rect(20, 15, 160, 40).as_role("button")
