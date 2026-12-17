@@ -5,7 +5,7 @@ role lined up under it, and a ring of little stars round the photo, using only w
 
 Run it from this folder with ``python name_badge.py``, or open ``name_badge.ipynb``.
 
-Skills from this module: shapes and text (lesson 1), `rotate` and `place` (lesson 2), and lining shapes up with
+Skills from this module: shapes and text (lesson 1), `rotate`, `place` and linked clones (lesson 2), and lining shapes up with
 `center`, `top` and friends (lesson 3).
 """
 
@@ -56,23 +56,22 @@ role = doc.text(ROLE.upper(), font_size=13, letter_spacing=3, fill=MAIN, font_fa
 doc
 
 # %% [markdown]
-# A ring of stars round the photo: each star is placed 60 units straight above the photo's centre and turned
-# about that centre with `rotate`, a further 30 degrees each time.
+# A ring of stars round the photo: one star, drawn once, and twelve linked clones of it. Each clone is placed
+# 60 units straight above the photo's centre and turned about that centre with `rotate`, a further 30 degrees
+# each time.
 
 # %%
 STARS = 12
+star = svg.paths.star(0, 0, 6, 2.6, fill="#f59e0b")
 for index in range(STARS):
-    star = svg.paths.star(0, 0, 6, 2.6, fill="#f59e0b")
-    doc += star.place(photo.center - (0, 60)).rotate(index * 360 / STARS, about=photo.center)
+    doc += star.clone(linked=True).place(photo.center - (0, 60)).rotate(index * 360 / STARS, about=photo.center)
 doc
 
 # %% [markdown]
 # A pill 18 units under the role says where to go, with a thin line on each side of it.
 
 # %%
-pill = doc.rect(96, 24, rx=12, fill=LIGHT)
-pill.center = role.center
-pill.top = role.bottom + 18
+pill = doc.rect(96, 24, rx=12, fill=LIGHT).below(role, gap=18)
 doc.text("Room 3", font_size=12, fill=MAIN, font_family=FONT).center = pill.center
 doc.line((card.left + 24, pill.center.y), pill.center_left - (8, 0), stroke="#cbd5e1", stroke_width=2)
 doc.line(pill.center_right + (8, 0), (card.right - 24, pill.center.y), stroke="#cbd5e1", stroke_width=2)
