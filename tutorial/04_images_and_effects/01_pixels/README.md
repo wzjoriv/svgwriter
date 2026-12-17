@@ -80,10 +80,10 @@ board
 <p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="444"></p>
 
 `composite` mixes a colour into every pixel with a blend mode: `"multiply"` darkens the tile towards amber,
-`"screen"` lightens it towards amber. The colour is a 1 by 1 pixel array (red, green, blue, opacity).
+`"screen"` lightens it towards amber. The colour can be a name, a hex string or an `svg.Color`.
 
 ```python
-amber = np.array([[[1.0, 0.65, 0.2, 1.0]]])
+amber = "#ffa633"
 tinted = tile.composite(amber, "multiply")
 screened = tile.composite(amber, "screen")
 blends = svg.Document(2 * TILE + 36, TILE + 24)
@@ -101,4 +101,8 @@ Save them. Next: [4.2 Photos](../02_photos/) fills words with photos and turns o
 doc.save("01_pixels.svg")
 board.save("01_compositing.svg")
 blends.save("01_blend.svg")
+```
+
+```text
+WindowsPath('01_blend.svg')
 ```

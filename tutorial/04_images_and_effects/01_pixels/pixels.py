@@ -72,10 +72,10 @@ board
 
 # %% [markdown]
 # `composite` mixes a colour into every pixel with a blend mode: `"multiply"` darkens the tile towards amber,
-# `"screen"` lightens it towards amber. The colour is a 1 by 1 pixel array (red, green, blue, opacity).
+# `"screen"` lightens it towards amber. The colour can be a name, a hex string or an `svg.Color`.
 
 # %%
-amber = np.array([[[1.0, 0.65, 0.2, 1.0]]])
+amber = "#ffa633"
 tinted = tile.composite(amber, "multiply")
 screened = tile.composite(amber, "screen")
 blends = svg.Document(2 * TILE + 36, TILE + 24)
