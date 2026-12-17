@@ -10,7 +10,15 @@ import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Final
 
 from ..._internal._color._icc_constants import ICC_PAINTS
-from ..._internal._constants import MEDIA_DATA, SVG_NS, XLINK_NS, XML_NS
+from ..._internal._constants import (
+    ASCIIMATH_SOURCE,
+    LATEX_SOURCE,
+    MATHML_SOURCE,
+    MEDIA_DATA,
+    SVG_NS,
+    XLINK_NS,
+    XML_NS,
+)
 from ...errors import SVGParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
@@ -158,6 +166,10 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
     else:
         if cls is Group and attributes.get("inkscape:groupmode") == "layer":
             cls = Layer
+        elif cls is Group and any(key in attributes for key in (LATEX_SOURCE, MATHML_SOURCE, ASCIIMATH_SOURCE)):
+            from ...library.math import Equation
+
+            cls = Equation
         elif cls is Path and "inkscape:connector-type" in attributes:
             cls = Connector
         elif cls is Path and attributes.get("sodipodi:type") in ("star", "arc"):
@@ -187,7 +199,8 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
     other namespaces keep the prefix the source declared (``inkscape:label``),
     and those declarations stay on the root, so writing the tree again uses the
     same prefixes. Inkscape rotation centres (``inkscape:transform-center-x`` and
-    ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`. Inkscape layers open
+    ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`. Equation groups (``data-latex``, ``data-mathml``,
+    ``data-asciimath``) open as :class:`~svgwriter.math.Equation`. Inkscape layers open
     as :class:`~svgwriter.Layer`, connectors as :class:`~svgwriter.Connector`, and stars, polygons and
     ellipses drawn with Inkscape's tools as :class:`~svgwriter.paths.Star` and :class:`~svgwriter.paths.Arc`.
     Components saved by svgwriter come back as their classes when those are loaded (see the Components

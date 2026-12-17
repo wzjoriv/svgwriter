@@ -129,3 +129,40 @@ def test_asciimath_exports_as_an_office_equation():
     archive = zipfile.ZipFile(io.BytesIO(svg.export.export(doc, "pptx")))
     xml = "".join(archive.read(name).decode("utf-8") for name in archive.namelist() if name.endswith(".xml"))
     assert "<m:f>" in xml and 'descr="a/b"' in xml
+
+
+ROUND_TRIPS = [
+    ("latex", r"\frac{a}{\sqrt{b}}+x^{2}"),
+    ("mathml", "<math><mfrac><mi>a</mi><msqrt><mi>b</mi></msqrt></mfrac><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></math>"),
+    ("asciimath", "a/sqrt(b)+x^2"),
+]
+
+
+def _make(notation, source):
+    return {"latex": lambda: svg.math.latex(source, engine="ziamath"), "mathml": lambda: svg.math.mathml(source),
+            "asciimath": lambda: svg.math.asciimath(source)}[notation]()
+
+
+@pytest.mark.parametrize(("notation", "source"), ROUND_TRIPS)
+def test_equations_convert_between_notations(notation, source):
+    pytest.importorskip("latex2mathml")
+    equation = _make(notation, source)
+    assert isinstance(equation, svg.math.Equation) and equation.notation == notation and equation.source == source
+    assert equation.to_latex() == r"\frac{a}{\sqrt{b}}+x^{2}"
+    assert "<m:f>" in equation.to_omml() and "<m:rad>" in equation.to_omml()
+    again = svg.math.mathml(equation.to_mathml())
+    assert again.to_latex() == equation.to_latex()
+    assert svg.math.latex(equation.to_latex(), engine="ziamath").to_latex() == equation.to_latex()
+
+
+@pytest.mark.parametrize(("notation", "source"), ROUND_TRIPS)
+def test_equations_reopen_as_equations(notation, source):
+    doc = svg.Document(40, 20)
+    doc.add(_make(notation, source))
+    back = svg.parse(doc.to_string()).find(svg.math.Equation)
+    assert back is not None and back.notation == notation and back.source == source
+
+
+def test_a_group_without_source_has_no_notation():
+    with pytest.raises(ValueError, match="no source"):
+        _ = svg.math.Equation().notation

@@ -10,6 +10,12 @@ mathml
 asciimath
     An AsciiMath formula as an equation group.
 
+Classes
+-------
+Equation
+    The group these return: keeps the source, converts it with ``to_latex``,
+    ``to_mathml`` and ``to_omml``.
+
 Attributes
 ----------
 engines
@@ -38,11 +44,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
+    from ._equation import Equation
     from ._typeset import asciimath, latex, mathml
 
     engines: tuple[str, ...]
 
-__all__ = ["asciimath", "engines", "latex", "mathml"]
+__all__ = ["Equation", "asciimath", "engines", "latex", "mathml"]
 
 
 def __getattr__(name: str) -> Any:
@@ -53,6 +60,11 @@ def __getattr__(name: str) -> Any:
         value = getattr(_typeset, name)
         globals()[name] = value
         return value
+    if name == "Equation":
+        from ._equation import Equation
+
+        globals()[name] = Equation
+        return Equation
     if name == "engines":
         from ._typeset import available_engines
 

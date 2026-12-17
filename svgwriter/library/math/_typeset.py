@@ -38,12 +38,13 @@ if TYPE_CHECKING:
     from typing import Any
 
     from ...model.elements.structure import Group
+    from ._equation import Equation
 
 __all__ = ["asciimath", "available_engines", "latex", "mathml"]
 
 
 def latex(source: str, *, display: bool = False, preamble: str = "", engine: str = "auto",
-          as_text: bool = False) -> Group:
+          as_text: bool = False) -> Equation:
     r"""A LaTeX formula or snippet as an equation group.
 
     With ``engine="auto"`` the first available engine typesets it: real TeX
@@ -73,7 +74,7 @@ def latex(source: str, *, display: bool = False, preamble: str = "", engine: str
 
     Returns
     -------
-    Group
+    Equation
         The equation in points with the baseline near y = 0; place it with
         ``place`` or ``align``. Its ``data-latex`` and ``data-math-size``
         attributes keep the source and font size, so PowerPoint and Word
@@ -115,7 +116,7 @@ def latex(source: str, *, display: bool = False, preamble: str = "", engine: str
     return _remember(_tex(source, display, preamble), LATEX_SOURCE, source, TEX_SIZE, source)
 
 
-def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Group:
+def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equation:
     """A MathML formula as an equation group, typeset by Ziamath.
 
     Parameters
@@ -131,7 +132,7 @@ def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Grou
 
     Returns
     -------
-    Group
+    Equation
         The equation in points with the baseline near y = 0. Its
         ``data-mathml`` and ``data-math-size`` attributes keep the source and
         font size for PowerPoint and Word exports; the ``<title>`` and
@@ -171,7 +172,7 @@ def _mathml_group(root: ElementTree.Element, as_text: bool) -> Group:
     return _ziamath_group(rendered, as_text=as_text)
 
 
-def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> Group:
+def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> Equation:
     """An AsciiMath formula as an equation group, through MathML and Ziamath.
 
     Parameters
@@ -186,7 +187,7 @@ def asciimath(source: str, *, display: bool = False, as_text: bool = False) -> G
 
     Returns
     -------
-    Group
+    Equation
         The equation in points with the baseline near y = 0. Its
         ``data-asciimath`` and ``data-math-size`` attributes keep the source and
         font size; the ``<title>`` and ``aria-label`` hold the source.
@@ -227,10 +228,16 @@ def available_engines() -> tuple[str, ...]:
     return tuple(name for name, usable in found if usable)
 
 
-def _remember(group: Group, key: str, source: str, size: float, label: str) -> Group:
-    """Record the source and font size on *group* for native-equation exports, and label it for screen readers."""
+def _remember(typeset: Group, key: str, source: str, size: float, label: str) -> Equation:
+    """*typeset* as an equation keeping its source and font size, labelled for screen readers."""
     from ...model.elements.structure import Title
+    from ._equation import Equation
 
+    group = Equation()
+    group.attributes.update(typeset.attributes)
+    for child in list(typeset):
+        typeset.remove(child)
+        group.add(child)
     group.set(key, source)
     group.set(MATH_SIZE, size)
     group.set("role", MATH_ROLE)

@@ -12,7 +12,7 @@ from .._errors import OfficeExtraError
 from .._platform import missing
 from ._constants import BAR_CHARS, GROUP_CHARS, M_NS, MATHML_NS, NARY_CHARS
 
-__all__ = ["latex_to_omml", "mathml_to_omml"]
+__all__ = ["latex_to_mathml", "latex_to_omml", "mathml_to_omml"]
 
 
 def latex_to_omml(source: str, run_properties: str = "") -> str:
@@ -53,6 +53,34 @@ def latex_to_omml(source: str, run_properties: str = "") -> str:
     >>> "<m:f>" in xml and xml.startswith("<m:oMathPara")
     True
     """
+    return mathml_to_omml(latex_to_mathml(source), run_properties)
+
+
+def latex_to_mathml(source: str) -> str:
+    r"""The MathML ``<math>`` element (as XML text) for the LaTeX math *source*, through ``latex2mathml``.
+
+    Parameters
+    ----------
+    source : str
+        Math without delimiters, or wrapped in ``$...$``.
+
+    Returns
+    -------
+    str
+        The ``<math>`` element.
+
+    Raises
+    ------
+    ValueError
+        If the source cannot be parsed.
+    OfficeExtraError
+        If ``latex2mathml`` is not installed.
+
+    Examples
+    --------
+    >>> "<mfrac>" in latex_to_mathml(r"\frac{a}{b}")
+    True
+    """
     try:
         from latex2mathml import converter
     except ImportError as error:
@@ -61,10 +89,9 @@ def latex_to_omml(source: str, run_properties: str = "") -> str:
     if len(text) > 1 and text.startswith("$") and text.endswith("$"):
         text = text.strip("$")
     try:
-        mathml = converter.convert(text)
+        return str(converter.convert(text))
     except Exception as error:
         raise ValueError(f"cannot read {source!r} as LaTeX math: {error}") from error
-    return mathml_to_omml(mathml, run_properties)
 
 
 def mathml_to_omml(mathml: str, run_properties: str = "") -> str:
