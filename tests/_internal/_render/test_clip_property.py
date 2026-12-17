@@ -6,7 +6,9 @@ import svgwriter as svg
 def _red_png() -> str:
     pixels = np.zeros((10, 10, 4))
     pixels[..., 0] = pixels[..., 3] = 1.0
-    return svg.Image.from_array(pixels).get("xlink:href") or ""
+    import base64
+
+    return "data:image/png;base64," + base64.b64encode(svg.ops.encode(pixels)).decode()
 
 
 def test_the_clip_property_insets_an_image_and_a_nested_viewport():

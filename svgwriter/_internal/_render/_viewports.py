@@ -6,7 +6,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from .._constants import CLIP_RECT_RE, IMAGE_CLIP_ID, NESTED_VIEWPORT_ID, PERCENT, USE_GEOMETRY, VISIBLE_OVERFLOW
+from .._constants import (
+    CLIP_RECT_RE,
+    IMAGE_CLIP_ID,
+    NESTED_VIEWPORT_ID,
+    PERCENT,
+    USE_GEOMETRY,
+    VISIBLE_OVERFLOW,
+)
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
