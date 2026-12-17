@@ -4,6 +4,7 @@ Equations typeset by TeX, Ziamath or matplotlib mathtext, as glyph outlines or a
 
 from __future__ import annotations
 
+import hashlib
 import tempfile
 import xml.etree.ElementTree as ElementTree
 from importlib.util import find_spec
@@ -15,6 +16,8 @@ from ..._internal._constants import (
     DISPLAY_SCALE,
     DVISVGM,
     ENGINES,
+    ENVIRONMENT_RE,
+    ID_REFERENCE_RE,
     LATEX,
     LATEX_SOURCE,
     LATEX_TEMPLATE,
@@ -27,7 +30,9 @@ from ..._internal._constants import (
     MPL_CURVE4,
     MPL_LINETO,
     MPL_MOVETO,
+    TEX_DISPLAY_ENVIRONMENTS,
     TEX_SIZE,
+    ZIAMATH_ENVIRONMENTS,
     ZIAMATH_SIZE,
 )
 from ..._internal._errors import DiagramToolError
@@ -97,23 +102,51 @@ def latex(source: str, *, display: bool = False, preamble: str = "", engine: str
     """
     if engine not in ENGINES:
         raise ValueError(f"unknown engine {engine!r}; use one of {', '.join(ENGINES)}")
-    if as_text:
-        if engine not in ("auto", "ziamath"):
-            raise ValueError(f"as_text typesets with Ziamath; use engine='ziamath' or 'auto', not {engine!r}")
-        return _remember(_ziamath_group(_ziamath_latex(source, display), as_text=True),
+    if as_text and engine not in ("auto", "ziamath"):
+        raise ValueError(f"as_text typesets with Ziamath; use engine='ziamath' or 'auto', not {engine!r}")
+    environments = sorted(set(ENVIRONMENT_RE.findall(source)))
+    chosen = _engine(engine, environments, as_text)
+    if chosen == "tex":
+        return _remember(_tex(source, display, preamble), LATEX_SOURCE, source, TEX_SIZE, source)
+    if chosen == "ziamath":
+        return _remember(_ziamath_group(_ziamath_latex(source, display), as_text=as_text),
                          LATEX_SOURCE, source, ZIAMATH_SIZE, source)
-    has_tex = available("latex")
-    if engine in ("ziamath", "mathtext") or (engine == "auto" and not has_tex):
-        if engine in ("ziamath", "auto") and find_spec("ziamath") is not None:
-            group = _ziamath_group(_ziamath_latex(source, display), as_text=False)
-            return _remember(group, LATEX_SOURCE, source, ZIAMATH_SIZE, source)
-        if engine in ("mathtext", "auto"):
-            result = _mathtext(source, display)
-            if result is not None:
-                return _remember(result, LATEX_SOURCE, source, MATHTEXT_SIZE * (DISPLAY_SCALE if display else 1.0),
-                                 source)
-        raise missing("ziamath" if engine == "ziamath" else "matplotlib", f"the {engine} engine", DiagramToolError)
-    return _remember(_tex(source, display, preamble), LATEX_SOURCE, source, TEX_SIZE, source)
+    result = _mathtext(source, display)
+    if result is None:
+        raise missing("matplotlib", "the mathtext engine", DiagramToolError)
+    return _remember(result, LATEX_SOURCE, source, MATHTEXT_SIZE * (DISPLAY_SCALE if display else 1.0), source)
+
+
+def _handles(engine: str, environments: list[str]) -> bool:
+    """Whether *engine* typesets every one of *environments*."""
+    if engine == "tex":
+        return True
+    supported = ZIAMATH_ENVIRONMENTS if engine == "ziamath" else frozenset()
+    return all(name in supported for name in environments)
+
+
+def _engine(engine: str, environments: list[str], as_text: bool) -> str:
+    """The engine to typeset with: *engine*, or for "auto" the first available one handling *environments*.
+
+    Raises :class:`DiagramToolError` naming the environments and the engines that would handle them.
+    """
+    candidates = ("ziamath",) if as_text else ("tex", "ziamath", "mathtext")
+    if engine != "auto":
+        candidates = (engine,)
+    usable = available_engines()
+    for name in candidates:
+        if _handles(name, environments) and (engine != "auto" or name in usable):
+            if name == "ziamath" and name not in usable:
+                raise missing("ziamath", "the ziamath engine", DiagramToolError)
+            return name
+    if not environments:
+        raise missing("ziamath" if as_text else "matplotlib", "svg.math.latex", DiagramToolError)
+    shown = ", ".join(rf"\begin{{{name}}}" for name in environments)
+    able = [name for name in ("tex", "ziamath") if _handles(name, environments) and not (as_text and name == "tex")]
+    hints = {"tex": "real TeX (latex and dvisvgm, engine='tex')", "ziamath": "Ziamath (pip install 'pysvgwriter[math]')"}
+    tried = f"engine={engine!r}" if engine != "auto" else f"the available engines ({', '.join(usable) or 'none'})"
+    needed = " or ".join(hints[name] for name in able) if able else "no engine"
+    raise DiagramToolError(f"{shown} is not supported by {tried}; it needs {needed}")
 
 
 def mathml(source: str, *, display: bool = False, as_text: bool = False) -> Equation:
@@ -250,8 +283,13 @@ def _tex(source: str, display: bool, preamble: str) -> Group:
     """The formula through ``latex`` and ``dvisvgm`` as outlines."""
     from ...model.elements.structure import Group
 
-    body = source if ("$" in source or r"\begin" in source) else (
-        rf"$\displaystyle {source}$" if display else f"${source}$")
+    names = ENVIRONMENT_RE.findall(source)
+    if "$" in source or any(name in TEX_DISPLAY_ENVIRONMENTS for name in names):
+        body = source
+    elif "split" in names:
+        body = rf"\begin{{equation*}}{source}\end{{equation*}}"
+    else:
+        body = rf"$\displaystyle {source}$" if display else f"${source}$"
     latex_tool, svg_tool = find_tool(LATEX), find_tool(DVISVGM)
     with tempfile.TemporaryDirectory() as folder:
         tex = Path(folder) / "formula.tex"
@@ -262,12 +300,29 @@ def _tex(source: str, display: bool, preamble: str) -> Group:
         run_tool([latex_tool, "-interaction=nonstopmode", "-halt-on-error", f"-output-directory={folder}", str(tex)])
         output = run_tool([svg_tool, "--no-fonts", "--exact-bbox", "--stdout", str(tex.with_suffix(".dvi"))])
     drawing = svg_document(output)
+    _own_ids(drawing.root, f"tex{hashlib.blake2b(output if isinstance(output, bytes) else output.encode(), digest_size=4).hexdigest()}-")
     group = Group()
     for element in list(drawing.root):
         if element.tag not in ("title", "desc", "metadata"):
             drawing.root.remove(element)
             group.add(element)
     return group
+
+
+def _own_ids(root: Any, prefix: str) -> None:
+    """Prefix every id under *root* and the references to them.
+
+    dvisvgm names glyphs ``g0-49`` in every formula, for different glyphs; without this,
+    a second formula in the same document draws the first formula's glyphs.
+    """
+    renamed = {str(element.id): f"{prefix}{element.id}" for element in root.iter() if element.id}
+    for element in root.iter():
+        if element.id:
+            element.id = renamed[str(element.id)]
+        for key, value in list(element.attributes.items()):
+            if isinstance(value, str) and "#" in value:
+                element.attributes[key] = ID_REFERENCE_RE.sub(
+                    lambda found: "#" + renamed.get(found.group(1), found.group(1)), value)
 
 
 def _import_ziamath(action: str) -> Any:
