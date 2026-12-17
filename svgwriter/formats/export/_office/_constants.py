@@ -13,7 +13,7 @@ __all__ = [
     "JUSTIFIED",
     "ACCENT_COMMANDS", "FUNCTION_NAMES", "LATEX_ESCAPES",
     "GUIDE_DIGITS", "TEXT_INSETS", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
-    "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
+    "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "TITLE_PLACEHOLDERS", "HEADING_FONT", "BODY_FONT", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BAR_CHARS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "GENERIC_FONTS",
     "GROUP_CHARS", "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "LINE_HEIGHT", "LIST_STYLE", "MARGIN", "MATHML_NS",
@@ -141,6 +141,12 @@ STYLE_LINE_WIDTH: Final = 1.0 / PT_PER_INCH * PX_PER_INCH
 """Outline width (1 pt, in user units) of a shape painted by its style's line reference."""
 THEME_RELATIONSHIP: Final = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
 """Relationship type from a slide master to its theme."""
+TITLE_PLACEHOLDERS: Final = frozenset({"title", "ctrTitle"})
+"""``<p:ph type>`` values of the placeholders whose text is set in the theme's heading (major) font."""
+HEADING_FONT: Final = "+mj-lt"
+"""Theme font reference of headings: the text of title placeholders with no typeface of its own."""
+BODY_FONT: Final = "+mn-lt"
+"""Theme font reference of body text: every other run with no typeface of its own."""
 TEXT_INSETS: Final = (9.6, 4.8, 9.6, 4.8)
 """PowerPoint's default text insets, left, top, right and bottom (0.1 in and 0.05 in), in user units."""
 SHRINK_STEPS: Final = ((1.0, 0.0), (0.925, 0.1), (0.85, 0.1), (0.775, 0.2), (0.7, 0.2), (0.625, 0.2), (0.55, 0.2),

@@ -12,6 +12,8 @@ __all__ = [
     "ANGLE_RE",
     "ANGLE_SPELLINGS",
     "ANGLE_UNITS",
+    "DEFAULT_ANGLE_UNIT",
+    "DEFAULT_LENGTH_UNIT",
     "DEGREES_PER",
     "EQUAL_DIGITS",
     "FULL_TURN_DEGREES",
@@ -22,6 +24,10 @@ __all__ = [
     "SUPERSCRIPTS",
 ]
 
+DEFAULT_LENGTH_UNIT: Final = ""
+"""Unit of plain numbers next to lengths until `svg.units.default` changes it: user units."""
+DEFAULT_ANGLE_UNIT: Final = "deg"
+"""Unit of plain numbers next to angles until `svg.units.default` changes it: degrees."""
 EQUAL_DIGITS: Final = 9
 """Decimal places at which lengths, angles and quantities in different units count as equal."""
 FULL_TURN_DEGREES: Final = 360.0

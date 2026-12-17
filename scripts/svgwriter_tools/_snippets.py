@@ -19,6 +19,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 OUTPUT = DOCS / "_snippets"
+GENERATED = ("_build", "tutorial")
+"""Docs folders that are not guide pages: the build output, and the course pages copied from ``tutorial/``
+(they show the lessons' own pictures)."""
 BLOCK = re.compile(r"```python\n(.*?)```", re.S)
 SAVES = re.compile(r"\.(save|write|to_file)\(")
 SHOWN = "__shown__"
@@ -35,7 +38,8 @@ SAMPLE = ROOT / "tests" / "formats" / "export" / "data" / "sample.excalidraw"
 def pages() -> list[Path]:
     """Docs pages with Python blocks."""
     return sorted(page for page in DOCS.rglob("*.md")
-                  if "_build" not in page.parts and BLOCK.search(page.read_text(encoding="utf-8")))
+                  if page.relative_to(DOCS).parts[0] not in GENERATED and "_build" not in page.parts
+                  and BLOCK.search(page.read_text(encoding="utf-8")))
 
 
 def _names(block: str) -> list[str]:

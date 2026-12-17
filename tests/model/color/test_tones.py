@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 import svgwriter as svg
@@ -57,3 +58,35 @@ def test_gamma_raises_channels_to_a_power():
     assert svg.Color(0.5, 0.25, 1, 0.3).gamma(2).rgba == pytest.approx((0.25, 0.0625, 1, 0.3))
     with pytest.raises(ValueError, match="above 0"):
         TEAL.gamma(0)
+
+
+def test_tint_and_shade_take_a_space():
+    blue = svg.Color.parse("blue")
+    assert blue.tint(0.5, space="srgb").hex == "#8080ff"
+    assert blue.tint(0.5, space="srgb").hex != blue.tint(0.5).hex
+    assert TEAL.shade(0.5, space="srgb").hex == "#083b37"
+    assert TEAL.tint(0.5, space="oklab").hex == TEAL.tint(0.5).hex
+    assert TEAL.tint(0.5, space="srgb-linear").hex != TEAL.tint(0.5).hex
+
+
+def test_tint_space_on_an_array():
+    colors = svg.Color(np.array([[0.0, 0.0, 1.0], [1.0, 0.0, 0.0]]), space="srgb")
+    assert colors.tint(0.5, space="srgb")[0].hex == "#8080ff"
+
+
+@pytest.mark.parametrize("method, args", [("posterize", (3,)), ("sepia", ()), ("gamma", (2,))])
+def test_channel_tones_default_to_srgb_and_take_rgb_spaces(method, args):
+    color = svg.Color.parse("#3366cc")
+    assert getattr(color, method)(*args, space="srgb").hex == getattr(color, method)(*args).hex
+    assert getattr(color, method)(*args, space="srgb-linear").hex != getattr(color, method)(*args).hex
+    assert getattr(color, method)(*args, space="display-p3").a == 1.0
+
+
+@pytest.mark.parametrize("method, args", [("posterize", (3,)), ("sepia", ()), ("gamma", (2,))])
+def test_channel_tones_reject_non_rgb_spaces(method, args):
+    with pytest.raises(ValueError, match="not an RGB space"):
+        getattr(TEAL, method)(*args, space="lab")
+
+
+def test_gamma_in_linear_light():
+    assert svg.Color(0.5, 0.5, 0.5).gamma(2, space="srgb-linear").hex == "#3c3c3c"

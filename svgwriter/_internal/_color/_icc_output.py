@@ -18,7 +18,7 @@ from ._icc_constants import (
     OUTPUT_PROFILES,
     PROFILE_CACHE,
 )
-from ._transforms import remember_profile
+from ._transforms import profile_bytes
 
 __all__ = ["press_values", "IccLike", "OutputProfile", "RenderingIntent", "colors_to_profile", "keep_black", "output_profile",
            "print_intent", "to_profile"]
@@ -91,13 +91,12 @@ def output_profile(icc: str | bytes) -> OutputProfile:
         if key not in OUTPUT_PROFILES:
             raise ValueError(f"unknown ICC profile {icc!r}; expected one of {sorted(OUTPUT_PROFILES)} or profile bytes")
         profile = Profile.srgb() if key == "srgb" else Profile.builtin(OUTPUT_PROFILES[key])
-        data = profile.to_bytes()
-        remember_profile(profile, data)
+        data = profile_bytes(profile)
     else:
         key = None
         data = bytes(icc)
         try:
-            profile = remember_profile(Profile.from_bytes(data), data)
+            profile = Profile.from_bytes(data)
         except Exception as error:
             raise ValueError(f"the icc bytes are not a readable ICC profile: {error}") from None
     space = str(getattr(profile.color_space, "value", profile.color_space)).upper()

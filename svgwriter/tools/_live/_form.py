@@ -98,16 +98,20 @@ def readouts(controls: Mapping[str, Control], values: Mapping[str, Any]) -> dict
     return {name: control.text(values.get(name, control.initial)) for name, control in controls.items()}
 
 
-def controls_form(controls: Mapping[str, Control], values: Mapping[str, Any]) -> str:
-    """The controls as a form starting at *values*, one labelled group per control; empty without controls."""
+def controls_form(controls: Mapping[str, Control], values: Mapping[str, Any], scope: str = "") -> str:
+    """The controls as a form starting at *values*, one labelled group per control; empty without controls.
+
+    *scope* is put before each control's element ids, so forms of several tabs can share a page.
+    """
     if not controls:
         return ""
     shown = readouts(controls, values)
     fields = []
     for name, control in controls.items():
-        kind, inputs = _input(name, control, values.get(name, control.initial))
-        fields.append(f"<div class='field' role='group'{_attributes(data_name=name, data_kind=kind)}{_labelled(name)}>"
-                      f"<div class='head'><span class='name'{_attributes(id=f'label-{name}')}>"
+        ident = f"{scope}{name}"
+        kind, inputs = _input(ident, control, values.get(name, control.initial))
+        fields.append(f"<div class='field' role='group'{_attributes(data_name=name, data_kind=kind)}{_labelled(ident)}>"
+                      f"<div class='head'><span class='name'{_attributes(id=f'label-{ident}')}>"
                       f"{html.escape(control.label or name)}</span><output>{html.escape(shown[name])}</output></div>"
                       f"{inputs}</div>")
     return f"<form class='svgwriter-controls'>{''.join(fields)}</form>"

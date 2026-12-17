@@ -380,7 +380,7 @@ while `.svgz` writes through the `svgz` format, and Excalidraw also reads `.json
 that defines `recognizes(self, data)` (look at the head only; return `True` for your signature) is
 found from content too, at the `priority=` given in the class line (0 by default; see
 [Opening files](#opening-files-how-the-format-is-chosen)). A package can ship formats through the `svgwriter.format` entry-point group (see
-[Extending svgwriter](extending.md)).
+[Write an extension](extending/packages.md)).
 
 ## HTML pages
 

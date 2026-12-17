@@ -357,9 +357,16 @@ class PptxText(TextBlock):
                         text.append(span)
                     y += step
                     continue
+                glyphs = sum(len(chunk) for chunk, _ in line.pieces)
+                letters = 0.0
+                if paragraph.align == "dist" and width is not None and not spaces and glyphs > 1:
+                    # A one-word line has no spaces to widen, so distributed alignment spreads its letters.
+                    letters = round(max(free - (x - pad.left - shift), 0.0) / (glyphs - 1), TEXT_DIGITS)
                 for position, (chunk, run) in enumerate(_merged(line.pieces)):
                     span = TSpan(chunk, x=x, y=baseline) if position == 0 else TSpan(chunk)
                     _apply(span, run, font_scale)
+                    if letters:
+                        span.set("letter-spacing", letters)
                     text.append(span)
                 y += step
             if index < len(laid) - 1:

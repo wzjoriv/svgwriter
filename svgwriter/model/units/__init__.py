@@ -5,6 +5,7 @@ Units SVG has no suffix for (metres, feet, miles, ...) are written in the neares
 converts back to SVG.
 """
 
+from ._default import default
 from ._factories import (
     AngleUnit,
     LengthUnit,
@@ -47,6 +48,7 @@ __all__ = [
     "Unit",
     "angle",
     "cm",
+    "default",
     "deg",
     "em",
     "ex",
