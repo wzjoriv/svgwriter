@@ -58,3 +58,7 @@ formulas.save("04_math.svg")
 flow.save("04_flowchart.svg")
 sketch.save("04_sketch.svg")
 ```
+
+```text
+WindowsPath('04_sketch.svg')
+```
