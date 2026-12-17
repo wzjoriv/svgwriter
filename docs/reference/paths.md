@@ -146,3 +146,18 @@ GeoJSON and shapely geometries as shapes, and drawings as geometries; see
 .. automodule:: svgwriter.library.geo
    :members:
 ```
+
+## Equations
+
+LaTeX, MathML and AsciiMath typeset as equation groups (`svg.math`; `svg.latex` is `svg.math.latex`);
+see [Equations](../guides/equations.md).
+
+```{eval-rst}
+.. automodule:: svgwriter.library.math
+
+.. autofunction:: svgwriter.library.math.latex
+.. autofunction:: svgwriter.library.math.mathml
+.. autofunction:: svgwriter.library.math.asciimath
+.. autoclass:: svgwriter.library.math.Equation
+   :members:
+```
