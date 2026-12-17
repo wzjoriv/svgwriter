@@ -1,0 +1,113 @@
+import pytest
+
+import svgwriter as svg
+
+
+def _set(begin: str, end: str | None = None, attribute: str = "fill", to: str = "red") -> svg.Element:
+    options = {"end": end} if end else {}
+    return svg.Set(attribute_name=attribute, to=to, begin=begin, **options)
+
+
+def _doc() -> tuple[svg.Document, svg.Element, svg.Element]:
+    doc = svg.Document(100, 40)
+    left = doc.rect(0, 0, 50, 40, id="left", fill="blue")
+    right = doc.rect(50, 0, 50, 40, id="right", fill="blue")
+    return doc, left, right
+
+
+def test_without_events_an_event_begin_never_starts():
+    doc, left, _ = _doc()
+    left.append(_set("click"))
+    assert doc.at(10)[0].get("fill") == "blue"
+
+
+@pytest.mark.parametrize("where", ["left", "#left", (10, 10)])
+def test_an_event_by_id_or_point_starts_the_animation(where):
+    doc, left, _ = _doc()
+    left.append(_set("click"))
+    assert doc.at(10, events=[(where, "click", 1)])[0].get("fill") == "red"
+    assert doc.at(0.5, events=[(where, "click", 1)])[0].get("fill") == "blue"
+
+
+def test_the_element_object_and_an_offset():
+    doc, left, right = _doc()
+    right.append(_set("left.click+2s"))
+    shown = [doc.at(t, events=[(left, "click", 1)])[1].get("fill") for t in (2.5, 3.5)]
+    assert shown == ["blue", "red"]
+
+
+def test_registered_names_map_to_svg_events_and_a_click_also_presses():
+    doc, left, right = _doc()
+    left.append(_set("mouseover"))
+    right.append(_set("left.mousedown"))
+    shown = doc.at(5, events=[("left", "hover", 1), ("left", "click", 2)])
+    assert (shown[0].get("fill"), shown[1].get("fill")) == ("red", "red")
+
+
+def test_events_bubble_to_ancestors_but_not_to_siblings():
+    doc = svg.Document(100, 40)
+    group = doc.add(svg.Group(id="g"))
+    inner = group.add(svg.rect(0, 0, 10, 10, id="inner"))
+    other = doc.rect(20, 0, 10, 10, id="other")
+    inner.append(_set("g.click", attribute="stroke"))
+    other.append(_set("click"))
+    shown = doc.at(5, events=[("inner", "click", 1)])
+    assert shown[0][0].get("stroke") == "red" and shown[1].get("fill") is None
+
+
+def test_end_events_stop_the_animation():
+    doc, left, _ = _doc()
+    left.append(_set("mouseover", "mouseout"))
+    events = [("left", "mouseover", 1), ("left", "mouseout", 2)]
+    assert [doc.at(t, events=events)[0].get("fill") for t in (1.5, 3)] == ["red", "blue"]
+
+
+def test_a_point_moves_the_pointer_so_the_last_element_sees_it_leave():
+    doc, left, right = _doc()
+    left.append(_set("mouseover", "mouseout"))
+    right.append(_set("mouseover", "mouseout"))
+    shown = doc.at(5, events=[((10, 10), "mousemove", 1), ((60, 10), "mousemove", 2)])
+    assert (shown[0].get("fill"), shown[1].get("fill")) == ("blue", "red")
+
+
+def test_pointer_events_and_visibility_decide_what_a_point_hits():
+    doc = svg.Document(100, 40)
+    below = doc.rect(0, 0, 50, 40, fill="blue")
+    hollow = doc.rect(0, 0, 50, 40, fill="none", stroke="black", stroke_width=4)
+    hidden = doc.rect(0, 0, 50, 40, fill="green", visibility="hidden")
+    for shape in (below, hollow, hidden):
+        shape.append(_set("click", attribute="opacity", to="0.5"))
+
+    def hits(x: float, y: float) -> list[bool]:
+        return [s.get("opacity") == "0.5" for s in doc.at(5, events=[((x, y), "click", 1)])]
+
+    assert hits(25, 20) == [True, False, False]  # the unfilled middle and the hidden rect let it through
+    assert hits(1, 20) == [False, True, False]  # on the stroke
+    hidden.set("pointer-events", "fill")
+    assert hits(25, 20) == [False, False, True]
+
+
+def test_a_point_on_a_use_reaches_the_element_it_shows():
+    doc = svg.Document(100, 40)
+    source = doc.defs.add(svg.rect(0, 0, 10, 10, id="src", fill="red"))
+    source.append(_set("click", to="blue"))
+    doc.add(svg.Use.of(source, x=40))
+    assert doc.at(5, events=[((45, 5), "click", 1)]).get_element_by_id("src").get("fill") == "blue"
+    assert doc.at(5, events=[((5, 5), "click", 1)]).get_element_by_id("src").get("fill") == "red"
+
+
+def test_hover_style_shows_while_the_pointer_is_over():
+    doc, left, _ = _doc()
+    left.interact.hover(fill="tomato")
+    assert doc.at(3, events=[((10, 10), "mousemove", 1)])[0].get("fill") == "tomato"
+    assert doc.at(3, events=[((10, 10), "mousemove", 1), ((60, 10), "mousemove", 2)])[0].get("fill") == "blue"
+
+
+def test_unknown_events_and_ids_fail_clearly():
+    doc, _, _ = _doc()
+    with pytest.raises(svg.errors.UnknownNameError):
+        doc.at(1, events=[("left", "clik", 0)])
+    with pytest.raises(KeyError, match="nowhere"):
+        doc.at(1, events=[("nowhere", "click", 0)])
+    with pytest.raises(ValueError, match="not in this document"):
+        doc.at(1, events=[(svg.rect(0, 0, 1, 1), "click", 0)])

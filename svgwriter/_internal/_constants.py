@@ -70,6 +70,10 @@ __all__ = [
     "EMOJI_START",
     "ENGINES",
     "EPSILON",
+    "EVENTBASE_RE",
+    "MOUSE_OUT",
+    "MOUSE_OVER",
+    "EVENT_SEQUENCES",
     "EX_PER_EM",
     "FEATURE_PREFIX",
     "FONT_CACHE",
@@ -519,6 +523,15 @@ USE_NESTING: Final = 16
 VISIBLE_OVERFLOW: Final = frozenset({"visible", "auto"})
 SYNCBASE_RE: Final = re.compile(r"^\s*([^\s.;+-][^;]*?)\.(begin|end)\s*(?:([+-])\s*(\S.*?))?\s*$")
 SYNC_DEPTH: Final = 32
+EVENTBASE_RE: Final = re.compile(
+    r"^\s*(?:([^\s;+-][^;]*?)\.)?(accessKey\(.\)|[A-Za-z][\w-]*)\s*(?:([+-])\s*(\S.*?))?\s*$")
+"""A SMIL event begin: ``click``, ``button.mouseover+1s`` or ``accessKey(a)``; groups are the source id, the event,
+the offset sign and the offset."""
+EVENT_SEQUENCES: Final = {"click": ("mousedown", "mouseup", "click", "DOMActivate", "activate"),
+                          "focusin": ("focusin", "DOMFocusIn"), "focusout": ("focusout", "DOMFocusOut")}
+"""The events a viewer raises for one user action: a click presses, releases, clicks and activates."""
+MOUSE_OVER: Final = "mouseover"
+MOUSE_OUT: Final = "mouseout"
 ANIMATED_DEFAULTS: Final = {
     "fill": "black", "stroke": "none", "color": "black", "opacity": "1", "fill-opacity": "1", "stroke-opacity": "1",
     "stroke-width": "1", "stop-color": "black", "stop-opacity": "1", "flood-color": "black", "flood-opacity": "1",

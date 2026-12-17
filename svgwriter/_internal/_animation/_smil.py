@@ -5,16 +5,21 @@ SMIL evaluation: a static copy of a document with every animation applied at one
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
-from .._constants import ANIMATED_DEFAULTS, EPSILON, NUMBER_RE, PLAY_HOOK
+from .._constants import ANIMATED_DEFAULTS, EPSILON, HOVER_STYLE, MOUSE_OUT, MOUSE_OVER, NUMBER_RE, PLAY_HOOK
 from ._easing import spline_progress
-from ._timing import timing
+from ._pointer import hit
+from ._timing import Fired, bubbling, expand, timing
 
 if TYPE_CHECKING:
     from ...document import Document
     from ...model.elements.core import Element
     from ...model.transform.matrix import Matrix
+    from ...types import EventLike, PointLike
+
+    EventPlace = Element | str | PointLike | None
 
 __all__ = ["add_values", "blend", "is_timed", "snapshot"]
 
@@ -218,7 +223,69 @@ def _motion_path(animation: Element) -> Any:
     return PathData("M" + " L".join(f"{x:g} {y:g}" for x, y, *_ in pairs))
 
 
-def snapshot(document: Document, time: float) -> Document:
+def _fired(events: Iterable[tuple[EventPlace, EventLike, float]], original: Element, root: Element) -> list[Fired]:
+    """*events* as :class:`Fired` on the copy *root* of *original*, with registered names turned into SVG events."""
+    from ...model.elements.core import Element
+    from .._errors import UnknownNameError
+    from .._presets import EVENTS
+
+    copies: dict[int, Element] = {}
+    found = []
+    pointer: tuple[Element, ...] = ()
+    for where, event, moment in sorted(events, key=lambda item: float(item[2])):
+        name = str(getattr(event, "name", event))
+        try:
+            token = EVENTS.get(name).svg
+        except UnknownNameError:
+            if not name.startswith("accessKey("):
+                raise
+            token = name
+        path: tuple[Element, ...] | None
+        if where is None:
+            path = None
+        elif isinstance(where, str):
+            element = root.get_element_by_id(where.lstrip("#"))
+            if element is None:
+                raise KeyError(f"no element with id {where!r} for event {name!r}")
+            path = bubbling(element)
+        elif isinstance(where, Element):
+            if not copies:
+                copies = {id(a): b for a, b in zip(original.iter(), root.iter(), strict=True)}
+            element = copies.get(id(where))
+            if element is None:
+                raise ValueError(f"event {name!r} happens on an element that is not in this document")
+            path = bubbling(element)
+        else:
+            x, y = where
+            path = hit(root, float(x), float(y))
+            if path[0] is not (pointer[0] if pointer else None):
+                # The pointer moved onto another element: the old one sees it leave, the new one enter.
+                if pointer:
+                    found.append(Fired(pointer, MOUSE_OUT, float(moment)))
+                found.append(Fired(path, MOUSE_OVER, float(moment)))
+                pointer = path
+            if token in (MOUSE_OVER, MOUSE_OUT):
+                continue
+        if token:
+            found.append(Fired(path, token, float(moment)))
+    return expand(found)
+
+
+def _hover(root: Element, events: list[Fired], time: float) -> None:
+    """Give each element under the pointer at *time* its ``interact.hover`` style."""
+    for node in root.iter():
+        style = node.__dict__.get(HOVER_STYLE)
+        if not style:
+            continue
+        over = [f.time for f in events if f.event == MOUSE_OVER and f.time <= time and f.reaches(node)]
+        out = [f.time for f in events if f.event == MOUSE_OUT and f.time <= time and f.reaches(node)]
+        if over and max(over) > max(out, default=-math.inf):
+            for name, value in style.items():
+                node.set(name, value)
+
+
+def snapshot(document: Document, time: float,
+             events: Iterable[tuple[EventPlace, EventLike, float]] = ()) -> Document:
     """A copy of *document* with every SMIL animation applied at *time* seconds and then removed.
 
     Supports ``<animate>``, ``<set>``, ``<animateColor>``, ``<animateTransform>``
@@ -227,8 +294,12 @@ def snapshot(document: Document, time: float) -> Document:
     ``fill="freeze"``, ``values``/``from``/``to``/``by``, ``keyTimes``,
     every ``calcMode`` (``discrete``, ``linear``, ``paced`` with distances
     between numbers or colors, ``spline`` with ``keySplines``), ``keyPoints``
-    and ``additive="sum"``. Videos show their frame at *time*. ``begin`` and ``end`` lists may hold sync bases (``other.end + 1s``);
-    event-based and ``indefinite`` times never occur, so animations waiting only on them stay idle.
+    and ``additive="sum"``. Videos show their frame at *time*. ``begin`` and ``end`` lists may hold sync bases
+    (``other.end + 1s``) and event bases (``button.click``), which start at the matching *events*: each is
+    ``(element, id or page point, event, seconds)``; a point goes to the topmost element there that takes
+    pointer events. An event reaches its element, the ancestors and what a ``<use>`` shows. An
+    element under the pointer (a ``mouseover`` not yet followed by a ``mouseout``) takes its hover style.
+    ``indefinite`` and events that do not happen never occur, so animations waiting only on them stay idle.
     """
     from ...document import Document
     from ...model.elements.animation import AnimationElement
@@ -241,13 +312,16 @@ def snapshot(document: Document, time: float) -> Document:
     vars(root).pop("_foreign_definitions", None)
     vars(root)["_source_path"] = document.root.__dict__.get("_source_path")
     copy = Document(root=root, theme=document.theme)
+    fired = _fired(events, document.root, root)
     animations = list(root.find_all(AnimationElement))
     base_t: dict[int, Matrix] = {}
     for animation in animations:
         target = _target(animation, root)
-        progress = timing(animation, time).progress(time)
+        progress = timing(animation, time, events=fired).progress(time)
         if target is not None and progress is not None:
             _apply(animation, target, progress, base_t)
+    if fired:
+        _hover(root, fired, time)
     for animation in animations:
         if animation.parent is not None:
             animation.parent.remove(animation)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import fnmatch
 import gzip
+import re
 import time
 import warnings
 from collections.abc import Callable
@@ -17,9 +18,15 @@ from svgwriter.model.elements.animation import AnimationElement
 from svgwriter.model.elements.structure import Pixels
 from svgwriter.ops.render import render_svg
 
-OUT_OF_SCOPE_CHAPTERS = {"script": "scripting", "interact": "interactivity and events", "extend": "foreignObject",
+OUT_OF_SCOPE_CHAPTERS = {"script": "scripting", "extend": "foreignObject",
                          "svgdom": "SVG DOM"}
-OUT_OF_SCOPE_MARKERS = {b"<script": "scripting", b"foreignObject": "foreignObject"}
+OUT_OF_SCOPE_MARKERS = {b"<script": "scripting", b"foreignObject": "foreignObject", b"<glyph": "SVG fonts",
+                        b"altGlyph": "SVG fonts"}
+EVENT_ATTRIBUTE_RE = re.compile(rb"\son[a-z]+\s*=")
+"""An event attribute (``onclick="..."``): script run by the viewer."""
+SVG_FONT_RE = re.compile(rb"<font-face-uri[^>]*href=\"(?![^\"]*Free(?:Sans|Serif))[^\"]*\.svg#")
+"""An external SVG font other than the suite's copies of the GNU FreeFont faces, which svgwriter draws with the
+nearest installed face."""
 CHANNEL_TOLERANCE = 64
 PASS_MISMATCH = 0.01
 NEIGHBOURHOOD = 1
@@ -31,6 +38,42 @@ REVISION_MARGIN = 40
 WATERMARK_ID = "draft-watermark"
 WATERMARK_MARGIN = 2
 SETTLED_TIME = 100.0
+SWEEP_STEP = 5.0
+
+
+def _sweep(y: float, start: float, stop: float, at: float) -> list[tuple[tuple[float, float], str, float]]:
+    """The pointer moved slowly along a row, from *start* to *stop*, beginning at *at* seconds."""
+    count = int((stop - start) / SWEEP_STEP) + 1
+    return [((start + i * SWEEP_STEP, y), "mousemove", at + i * 0.01) for i in range(count)]
+
+
+OPERATOR_EVENTS: dict[str, list[tuple[tuple[float, float], str, float]]] = {
+    # What each test's operator script asks the tester to do, as pointer events (page points, seconds); the
+    # reference shows the result.
+    "animate-elem-52-t": [((75.0, 80.0), "click", 1.0), ((175.0, 80.0), "click", 2.0), ((275.0, 80.0), "click", 3.0),
+                          ((375.0, 80.0), "click", 4.0)],
+    "animate-interact-events-01-t": [((55.0, 55.0), "mousemove", 1.0), ((55.0, 125.0), "mousemove", 2.0),
+                                     ((55.0, 195.0), "mousemove", 3.0), ((55.0, 265.0), "mousemove", 4.0),
+                                     ((55.0, 265.0), "click", 5.0)],
+    "animate-interact-pevents-01-t": [event for row in range(4) for event in _sweep(75.0 + 60 * row, 92.0, 388.0, 1.0 + row)],
+}
+OPERATOR_ZOOMS: dict[str, tuple[float, float, float]] = {
+    # Tests whose reference shows the viewer zoomed in by hand: the magnification and the pan in pixels.
+    "interact-zoom-01-t": (4.0, 80.0, 80.0),
+    "interact-zoom-02-t": (4.0, 80.0, 80.0),
+}
+
+
+def _zoom(doc: svg.Document, name: str) -> svg.Document:
+    """*doc* zoomed and panned as a viewer would, by narrowing its ``viewBox`` to what the window shows."""
+    if name not in OPERATOR_ZOOMS:
+        return doc
+    scale, x, y = OPERATOR_ZOOMS[name]
+    width, height = SUITE_SIZE
+    doc.root.set("viewBox", f"{-x / scale:g} {-y / scale:g} {width / scale:g} {height / scale:g}")
+    doc.root.set("width", width)
+    doc.root.set("height", height)
+    return doc
 
 
 @dataclass
@@ -104,6 +147,10 @@ def _scope(name: str, data: bytes) -> str | None:
         return OUT_OF_SCOPE_CHAPTERS[chapter]
     if "-dom-" in name:
         return "SVG DOM"
+    if EVENT_ATTRIBUTE_RE.search(data):
+        return "scripting"
+    if SVG_FONT_RE.search(data):
+        return "SVG fonts"
     return next((reason for marker, reason in OUT_OF_SCOPE_MARKERS.items() if marker in data), None)
 
 
@@ -146,7 +193,9 @@ def run_test(path: Path, reference: Path) -> Outcome:
         try:
             if reference.exists():
                 expected = Pixels.decode(reference.read_bytes()).rgba()
-                shown = doc.at(SETTLED_TIME) if doc.root.find(AnimationElement) is not None else doc
+                events = OPERATOR_EVENTS.get(name, [])
+                timed = events or doc.root.find(AnimationElement) is not None
+                shown = _zoom(doc.at(SETTLED_TIME, events=events) if timed else doc, name)
                 drawn = _rgb(svg.ops.rasterize(shown, pixels=(expected.shape[1], expected.shape[0]), background=BACKGROUND))
                 expected = _rgb(expected)
                 for label in label_boxes(doc, expected.shape):
@@ -185,7 +234,8 @@ def write_report(outcomes: list[Outcome], path: Path) -> None:
              f"{CHANNEL_TOLERANCE}/255 after a 3x3 blur, within {NEIGHBOURHOOD} px. "
              "The `$Revision$` label and `DRAFT` watermark (file version and review status, which the reference "
              "PNGs often predate) are not compared. Animated tests are drawn "
-             f"at {SETTLED_TIME:g} s, once their animations have settled, the state the references show.",
+             f"at {SETTLED_TIME:g} s, once their animations have settled, the state the references show; tests "
+             "whose reference shows the result of a user action get those actions as events.",
              ""]
     for kind in ("roundtrip", "render"):
         scored = [o for o in outcomes if o.status(kind) != "skipped"]
