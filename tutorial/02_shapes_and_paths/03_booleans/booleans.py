@@ -17,7 +17,7 @@ PETALS = 6
 FONT = "Arial, Helvetica, sans-serif"
 
 doc = svg.Document(WIDTH, HEIGHT)
-doc.rect(0, 0, WIDTH, HEIGHT, fill="ivory")
+doc.rect(0, 0, WIDTH, HEIGHT, fill="#f1f5f9")
 petal = svg.ellipse(CENTER_X, CENTER_Y - 50, 22, 50)
 petals = [petal.clone().rotate(360 * i / PETALS, about=(CENTER_X, CENTER_Y)) for i in range(PETALS)]
 tangle = doc.group(*[p.clone().update(fill="none", stroke="orchid") for p in petals])

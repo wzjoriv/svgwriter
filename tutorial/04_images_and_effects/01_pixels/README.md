@@ -47,7 +47,7 @@ vector = doc.group(stroke="#f9fafb", stroke_width=3, fill="none")
 vector.add(svg.circle(240, 90, 50))
 vector.add(svg.paths.gear(240, 90, 32, teeth=12, fill="#f59e0b", stroke="none"))
 snapshot = vector.to_image()
-doc += snapshot.scale(0.4).place(345, 90)
+doc.add(snapshot).scale(0.4).right_of(vector, gap=24)
 doc
 ```
 
@@ -70,26 +70,37 @@ label = svg.text("pixels", font_size=20, font_family="Arial, Helvetica, sans-ser
 label.center = (TILE / 2, TILE / 2)
 labelled = tile.on_grid(label) | tile
 
-board = svg.Document(4 * TILE + 5 * 12, TILE + 24)
-board.rect(0, 0, 4 * TILE + 60, TILE + 24, fill="#111827")
-for index, result in enumerate((tile, masked, cut, labelled)):
-    board += svg.Image(result.rgba(), 12 + index * (TILE + 12), 12, TILE, TILE)
+
+
+def row(*results: svg.Pixels) -> svg.Document:
+    """Pixel results in a row on a dark strip: the first 12 units in from its corner, each next 12 units right."""
+    strip = svg.Document(len(results) * (TILE + 12) + 12, TILE + 24)
+    frame = strip.rect(0, 0, strip.root.width, strip.root.height, fill="#111827")
+    previous = None
+    for result in results:
+        shown = strip.add(svg.Image(result))
+        if previous is None:
+            shown.align(frame, "top_left", offset=(12, 12))
+        else:
+            shown.right_of(previous, gap=12)
+        previous = shown
+    return strip
+
+
+board = row(tile, masked, cut, labelled)
 board
 ```
 
 <p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="444"></p>
 
 `composite` mixes a colour into every pixel with a blend mode: `"multiply"` darkens the tile towards amber,
-`"screen"` lightens it towards amber. The colour is a 1 by 1 pixel array (red, green, blue, opacity).
+`"screen"` lightens it towards amber. The colour can be a name, a hex string or an `svg.Color`.
 
 ```python
-amber = np.array([[[1.0, 0.65, 0.2, 1.0]]])
+amber = "#ffa633"
 tinted = tile.composite(amber, "multiply")
 screened = tile.composite(amber, "screen")
-blends = svg.Document(2 * TILE + 36, TILE + 24)
-blends.rect(0, 0, 2 * TILE + 36, TILE + 24, fill="#111827")
-blends += svg.Image(tinted.rgba(), 12, 12, TILE, TILE)
-blends += svg.Image(screened.rgba(), TILE + 24, 12, TILE, TILE)
+blends = row(tinted, screened)
 blends
 ```
 

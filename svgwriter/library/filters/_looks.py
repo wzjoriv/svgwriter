@@ -32,6 +32,7 @@ from ..registry import filter
 from ._constants import (
     ALPHA_ROW,
     LUMA,
+    MOSAIC_DOT,
     MOSAIC_SIZE,
     NOISE_AMOUNT,
     NOISE_FREQUENCY,
@@ -195,7 +196,8 @@ def mosaic(size: float = MOSAIC_SIZE, **kwargs: Any) -> Filter:
 
     Notes
     -----
-    SVG has no averaging primitive, so each cell takes the color of one sample near its corner, tiled
+    SVG has no averaging primitive, so each cell takes the color of one small sample (2 units square, so
+    it still covers a whole pixel when the element sits between pixels) near its corner, tiled
     across the element and grown into a square: thin details between samples can disappear, and cells
     on the right and bottom edges may be cut off. The grid starts at the element's top left corner.
 
@@ -205,12 +207,12 @@ def mosaic(size: float = MOSAIC_SIZE, **kwargs: Any) -> Filter:
     >>> [child.tag for child in svg.filters.mosaic().children]
     ['feFlood', 'feComposite', 'feTile', 'feComposite', 'feOffset', 'feMorphology']
     """
-    dot = FeFlood("black", width=1, height=1)
+    dot = FeFlood("black", width=MOSAIC_DOT, height=MOSAIC_DOT)
     cell = FeComposite(in_=dot, in2=dot, width=size, height=size)
     grid = FeTile(in_=cell)
     samples = FeComposite(CompositeOperator.IN, in_=StandardInput.SOURCE_GRAPHIC, in2=grid)
     centred = FeOffset(size / 2, size / 2, in_=samples)
-    cells = FeMorphology(MorphologyOperator.DILATE, (size - 1) / 2, in_=centred)
+    cells = FeMorphology(MorphologyOperator.DILATE, (size - MOSAIC_DOT) / 2, in_=centred)
     return region(dot, cell, grid, samples, centred, cells, margin="0%", extent="100%", **kwargs)
 
 

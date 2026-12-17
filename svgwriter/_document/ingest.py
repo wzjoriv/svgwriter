@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 
 
 E = TypeVar("E", bound=Element)
+ROLE_PREFIX = "role-"
 
 
 class SupportsSVG(Protocol):
@@ -47,7 +48,8 @@ def to_element(item: Any) -> Any:
 
     In order: elements pass through, except definitions with a picture (filters, gradients, patterns,
     markers: ``doc.add`` draws a sample using them, ``doc.define`` adds them undrawn); ``__svgwriter__()``
-    (svgwriter's own protocol) is called and its result ingested; documents become a copy of their ``<svg>`` in a ``<g>``; anything else goes to the first
+    (svgwriter's own protocol) is called and its result ingested; documents become a copy of their ``<svg>`` in a
+    ``<g>``, with their theme's role styles written onto the elements so each keeps its own look; anything else goes to the first
     converter in ``svg.registry.converter`` that reads it (graphs, numpy arrays, matplotlib figures, PIL
     images, skia pictures and paths, ``_repr_svg_`` / ``_repr_png_`` objects, and yours), whose ``<svg>``
     results are nested in a ``<g>``.
@@ -63,7 +65,7 @@ def to_element(item: Any) -> Any:
             raise TypeError(f"{type(item).__name__}.__svgwriter__() must return an element, document or drawable")
         return to_element(result)
     if isinstance(item, Document):
-        return _nested(_sized_root(item))
+        return _nested(_themed_root(item))
     if isinstance(item, str):
         raise TypeError("add() takes elements, not strings; parse markup first: doc.add(svg.parse('<rect .../>'))")
     converter = CONVERTERS.reader(item)
@@ -120,6 +122,42 @@ def _sized_root(document: Any) -> Svg:
     elif (root.get("width") is None or root.get("height") is None) and root.view_box is not None:
         box = root.view_box
         root.update(width=root.get("width") or box.width, height=root.get("height") or box.height)
+    return root
+
+
+def _themed_root(document: Any) -> Svg:
+    """A sized copy of *document*'s root with its theme's role styles inlined, so it keeps them when nested.
+
+    A theme sheet is document-wide CSS: nested as it is, its rules would restyle the outer document's roles,
+    and the outer sheet would restyle the copy's. So the copy's sheet is folded into the ``style`` of each
+    element with a role (its own ``style`` still wins), and the ``role-`` classes and the sheet are dropped.
+    """
+    from ..model.attributes.cascade import css_declarations
+    from ..model.attributes.rules import parse_css
+    from ..model.elements.structure import StyleTag
+    from ..model.theme.sheet import STYLE_ID, applied
+
+    with applied(document.theme, document.root, "light"):
+        root = _sized_root(document)
+    sheet = root.get_element_by_id(STYLE_ID)
+    if not isinstance(sheet, StyleTag) or sheet.parent is None:
+        return root
+    rules = parse_css(sheet.css)
+    sheet.parent.remove(sheet)
+    for element in root.iter():
+        classes = str(element.attributes.get("class", "")).split()
+        if not any(name.startswith(ROLE_PREFIX) for name in classes):
+            continue
+        style = element.style
+        for name, value in css_declarations(element, rules).items():
+            if name not in style:
+                style[name] = value
+        element.style = style
+        kept = [name for name in classes if not name.startswith(ROLE_PREFIX)]
+        if kept:
+            element.attributes["class"] = " ".join(kept)
+        else:
+            element.attributes.pop("class", None)
     return root
 
 

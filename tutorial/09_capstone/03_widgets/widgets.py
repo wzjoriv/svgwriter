@@ -28,19 +28,21 @@ def card(rank: str = "A", suit: str = "♠", hue: float = 220, radius: float = 1
     """A playing card on a tinted face with a border in *hue*."""
     doc = svg.Document(WIDTH + 2 * MARGIN, HEIGHT + 2 * MARGIN)
     accent = svg.Color.from_hsl(hue, 0.7, 0.45)
-    face = doc.rect(MARGIN, MARGIN, WIDTH, HEIGHT, rx=radius, fill=svg.Color.from_hsl(hue, 0.6, 0.96),
-                    stroke=accent, stroke_width=3)
+    face = doc.rect(MARGIN, MARGIN, WIDTH, HEIGHT, rx=radius, stroke=accent, stroke_width=3,
+                    fill=svg.LinearGradient.vertical(svg.Color.from_hsl(hue, 0.6, 0.98),
+                                                     svg.Color.from_hsl(hue, 0.55, 0.9)))
     if glow:
         face.filter = svg.filters.glow(6)
-    doc.rect(MARGIN + 8, MARGIN + 8, WIDTH - 16, HEIGHT - 16, rx=max(radius - 6, 0), fill="none",
-             stroke=accent, stroke_width=1, stroke_dasharray="4 3")
+    doc.rect(width=WIDTH - 16, height=HEIGHT - 16, rx=max(radius - 6, 0), fill="none", stroke=accent,
+             stroke_width=1, opacity=0.35).align(face)
+    doc.circle(44, fill=svg.Color.from_hsl(hue, 0.6, 0.86)).align(face)
     ink = SUITS[suit]
-    doc.text(suit, font_size=76, fill=ink).center = face.center
+    doc.text(suit, font_size=64, fill=ink).align(face)
     for turn in (0, 180):
         with doc.group(fill=ink) as corner:
             letter = doc.text(rank, font_size=22, font_weight="bold")
-            doc.text(suit, font_size=18).top_center = letter.bottom_center + (0, 4)
-        corner.top_left = face.top_left + (12, 14)
+            doc.text(suit, font_size=18).below(letter, gap=4)
+        corner.align(face, "top_left", offset=(12, 14))
         corner.rotate(turn, about=face.center)
     return doc
 
@@ -58,15 +60,13 @@ view.update(rank="K", suit="♦", hue=40, radius=4)
 view.code()
 
 # %% [markdown]
-# One still per suit: the controls are only parameters, so the states are plain calls.
+# One still per suit, side by side in an `HStack`: the controls are only parameters, so the states are plain
+# calls.
 
 # %%
-step = WIDTH + 2 * MARGIN
-suits = svg.Document(len(SUITS) * step, HEIGHT + 2 * MARGIN)
-for index, (rank, suit, hue) in enumerate(zip("AKQJ", SUITS, (220, 350, 30, 140), strict=True)):
-    face = card(rank=rank, suit=suit, hue=hue, radius=6 * index).root
-    face.x = index * step
-    suits += face
+suits = svg.Document()
+suits += svg.HStack(*(card(rank=rank, suit=suit, hue=hue, radius=6 * index)
+                      for index, (rank, suit, hue) in enumerate(zip("AKQJ", SUITS, (220, 350, 30, 140), strict=True))))
 suits.save("03_suits.svg")
 suits
 

@@ -30,7 +30,7 @@ def test_names_accept_underscores_and_the_xyz_alias():
 
 
 def test_bad_input_raises():
-    with pytest.raises(ValueError, match="unknown colour space 'cmyk'"):
+    with pytest.raises(ValueError, match="colour space 'cmyk' holds device values"):
         svg.color.convert_array([0, 0, 0], "cmyk", "srgb")
     with pytest.raises(ValueError, match="last axis of 3"):
         svg.color.convert_array(np.zeros((2, 4)), "srgb", "lab")

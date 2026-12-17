@@ -28,7 +28,8 @@ print(len(dots), "points,", len(plot.to_string()) // 1024, "KiB of SVG")
 
 # %% [markdown]
 # Axes and labels are ordinary elements; a batch of lines draws the ticks and a batch of texts their labels.
-# The plot is large, so it is shown here as a small picture.
+# Twenty thousand points make an SVG of several hundred KiB, too much for a notebook preview, so it is shown
+# here as a small picture with `rasterize`; the saved files hold the real points.
 
 # %%
 ticks = np.arange(50, 500, 50)
@@ -52,7 +53,7 @@ field = svg.Document(500, 500)
 field.rect(0, 0, 500, 500, fill="#101018")
 particles = field.add(svg.batch.instances(arrow, 250 + radius * np.cos(turn), 250 + radius * np.sin(turn),
                                           angle=np.degrees(turn) + 90, fill=svg.batch.colormap("plasma", turn)))
-svg.Image(field.rasterize(scale=0.4))
+field
 
 # %% [markdown]
 # Vectorized transforms move every particle by its own amount: a radial push that grows outwards, a
@@ -65,7 +66,7 @@ particles.rotate(rng.normal(0, 15, count))
 particles.scale(np.linspace(0.6, 1.8, count))
 particles.set(opacity=np.clip(radius / radius.max() + 0.2, 0, 1))
 field.save("01_field.png")
-svg.Image(field.rasterize(scale=0.4))
+field
 
 # %% [markdown]
 # Reading an item turns the batch into real elements, which then edit and animate like any other. Here

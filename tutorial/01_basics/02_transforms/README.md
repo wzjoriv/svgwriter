@@ -1,7 +1,7 @@
 # Transforms
 
-You will build: a potted flower whose petals are one petal turned round the centre, whose two leaves are one
-leaf and its mirror image, and whose pot is drawn once and moved into place.
+You will build: a potted flower whose petals are one petal and its linked clones turned round the centre,
+whose two leaves are one leaf and its mirror image, and whose pot is drawn once and moved into place.
 
 Run it from this folder with ``python transforms.py``, or open ``transforms.ipynb``.
 
@@ -46,28 +46,37 @@ doc
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="320"></p>
 
-Draw one petal straight above the flower's centre. `svg.ellipse` makes a shape without drawing it, so it can
-be copied as often as needed.
+Draw one petal straight above the flower's centre.
 
 ```python
-petal = svg.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
-doc.add(petal.clone())
+petal = doc.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
 doc
 ```
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="320"></p>
 
-Eleven more copies, each turned a further 30 degrees about the centre, make a ring of twelve. A yellow disc
+Eleven more, each turned a further 30 degrees about the centre, make a ring of twelve. These are linked
+clones, `clone(linked=True)`: each one shows the first petal rather than holding a copy of it. A yellow disc
 covers the middle.
 
 ```python
 for i in range(1, PETALS):
-    doc.add(petal.clone()).rotate(360 * i / PETALS, about=FLOWER)
+    doc.add(petal.clone(linked=True)).rotate(360 * i / PETALS, about=FLOWER)
 doc.circle(FLOWER, r=24, fill="#fde047")
 doc
 ```
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
+
+Because the clones are linked, changing the first petal changes all twelve. The leaf's mirror image, a plain
+`clone()`, is a separate shape, so the leaf would change alone.
+
+```python
+petal.fill = svg.LinearGradient.vertical("#93c5fd", "#4338ca")
+doc
+```
+
+<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="320"></p>
 
 `place(x, y)` moves a shape so its centre lands on a point. The pot is drawn around (0, 0), where it is easy
 to think about, then placed at the foot of the stem.
@@ -78,18 +87,18 @@ doc.add(pot.place(160, 295))
 doc
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="320"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="320"></p>
 
-A label 8 units under the pot. Setting a shape's `top` like this is the subject of the next lesson.
+A label 8 units under the pot: `below` says where it goes, so no coordinates are needed. Placing shapes
+next to each other like this is the subject of the next lesson.
 
 ```python
-label = doc.text("bloom", x=WIDTH / 2, text_anchor="middle", font_size=18, fill="#166534",
-                 font_family="Arial, Helvetica, sans-serif")
-label.top = pot.bottom + 8
+label = doc.text("bloom", font_size=18, fill="#166534", font_family="Arial, Helvetica, sans-serif")
+label.below(pot, gap=8)
 doc
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="320"></p>
+<p align="center"><img src="outputs/17-1.svg" alt="Output of cell 17" width="320"></p>
 
 Save an SVG and a PNG at twice the size. Next: [1.3 Alignment and points](../03_alignment/) lines shapes
 up with each other.

@@ -1,7 +1,8 @@
 """# Animation
 
 You will build: an animated title card where a ring draws itself, a star morphs into a circle and the
-caption types itself out, saved as an animated SVG and a GIF.
+caption types itself out, saved as an animated SVG and a GIF, and a sheet of ten more presets: wipes from
+every side, slides, bounces, pulses and colour cycles.
 
 Run it from this folder with ``python animation.py``, or open ``animation.ipynb``; the SVG plays in the notebook.
 """
@@ -59,6 +60,52 @@ doc
 doc.at(3.0)
 
 # %% [markdown]
+# ## Entrances and loops
+#
+# Every preset takes a duration and a `begin`. `wipe` reveals a shape behind a moving edge, from any side:
+# `soft=` feathers the edge, `"center"` grows a circle from the middle and `out=True` runs it backwards so the
+# shape leaves. `slide_in` moves a shape in from one side; `bounce`, `pulse`, `shake` and `color_cycle` keep
+# playing. Each sample sits above its name in a `Grid` (module 6).
+
+# %%
+def sample(name: str) -> svg.Rect:
+    """A card for the preset *name*, animated with it."""
+    card = svg.rect(width=96, height=60, rx=10, fill=TEAL)
+    move = card.animate
+    if name == "wipe left":
+        move.wipe("left", 1.0, begin=0.3)
+    elif name == "wipe top, soft":
+        move.wipe("top", 1.0, soft=0.4, begin=0.3)
+    elif name == "wipe center":
+        move.wipe("center", 1.0, soft=0.3, begin=0.3)
+    elif name == "wipe right, out":
+        move.wipe("right", 1.0, out=True, begin=1.4)
+    elif name == "slide_in":
+        move.slide_in("left", 0.8, distance=40, begin=0.3).fade_in(0.8, begin=0.3)
+    elif name == "bounce":
+        move.bounce(1.0, height=12, repeat="indefinite")
+    elif name == "pulse":
+        move.pulse(1.0, scale=1.12)
+    elif name == "shake":
+        move.shake(0.6, distance=5, begin=0.6, repeat="indefinite")
+    elif name == "color_cycle":
+        move.color_cycle([TEAL, GOLD, CORAL, TEAL], 3.0)
+    else:
+        card.update(fill="none", stroke=GOLD, stroke_width=4)
+        move.draw(1.2, begin=0.3)
+    return card
+
+
+PRESETS = ("wipe left", "wipe top, soft", "wipe center", "wipe right, out", "slide_in",
+           "bounce", "pulse", "shake", "color_cycle", "draw")
+LABEL = {"font_size": 12, "fill": "#e5e5e5", "font_family": "Arial, Helvetica, sans-serif"}
+presets = svg.Document()
+presets += svg.Grid(*(svg.VStack(sample(name), svg.text(name, **LABEL), gap=10, align="center", measure="geometry")
+                      for name in PRESETS),
+                    columns=5, gap=(16, 24), padding=24, measure="geometry", fill=NAVY)
+presets
+
+# %% [markdown]
 # ## Building blocks
 #
 # For full control, add animation elements to a shape yourself: a blade spins, a dot follows a circle,
@@ -85,3 +132,5 @@ blocks
 doc.save("01_animation.svg")
 doc.save("01_animation.gif", fps=12, duration=3.6)
 blocks.save("01_blocks.svg")
+presets.save("01_presets.svg")
+presets.save("01_presets.gif", fps=12, duration=3.0)

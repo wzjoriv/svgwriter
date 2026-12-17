@@ -15,8 +15,9 @@ import svgwriter as svg
 The card asks the theme for its colours instead of naming them. Shapes that only need a look take a role;
 the header gradient is made from the palette's `primary` colour, so it changes with the theme too, and a
 `ClipPath` rounds its top corners to match the card. Everything after the title is placed from what it sits
-by: the subtitle under the title, each step's number bubble just inside its box, the step's name beside the
-bubble and the detail under the name.
+by: the subtitle under the title, the first step's box 30 units under the header and each next box 12 units
+under the one before, each step's number bubble just inside its box, the step's name beside the bubble and
+the detail under the name.
 
 ```python
 WIDTH, HEIGHT = 260, 320
@@ -30,15 +31,19 @@ def recipe(theme: svg.Theme | str = "light") -> svg.Document:
     doc.rect(0, 0, WIDTH, HEIGHT, rx=18).as_role("background")
     header = svg.LinearGradient.vertical(palette.primary, palette.primary.shade(0.35))
     corners = doc.define(svg.ClipPath(svg.rect(0, 0, WIDTH, HEIGHT, rx=18)))
-    doc.rect(0, 0, WIDTH, 110, fill=header, clip_path=corners)
+    band = doc.rect(0, 0, WIDTH, 110, fill=header, clip_path=corners)
     name = doc.text("Tomato soup", x=20, y=60, font_size=26, font_weight="bold", fill=palette.on_primary,
                     font_family=doc.theme.fonts.family)
     doc.text("Serves 4  ·  30 min", font_size=13, fill=palette.on_primary,
              font_family=doc.theme.fonts.family).below(name, gap=10, align="left")
+    box = None
     for index, (title, detail) in enumerate(STEPS):
-        box = doc.rect(20, 140 + index * 56, WIDTH - 40, 44, rx=10).as_role("box")
-        bubble = doc.circle(13, fill=palette.primary.tint(0.6))
-        bubble.center = box.center_left + (22, 0)
+        previous, box = box, doc.rect(width=WIDTH - 40, height=44, rx=10).as_role("box")
+        if previous is None:
+            box.below(band, gap=30)
+        else:
+            box.below(previous, gap=12)
+        bubble = doc.circle(13, fill=palette.primary.tint(0.6)).align(box, "center_left", offset=(9, 0))
         doc.text(str(index + 1), font_size=13, font_weight="bold", fill=palette.primary.tint(0.6).readable(),
                  font_family=doc.theme.fonts.family).center = bubble.center
         heading = doc.text(title, font_weight="bold").as_role("text")
@@ -69,7 +74,7 @@ tomato = svg.themes.get("light").replace(
     palette={
         "primary": svg.colors.tomato.shade(0.25).hex,
         "on_primary": "=readable({palette.primary})",
-        "background": "#fff7ed",
+        "background": "#f5f5f4",
         "accent": "=mix({palette.primary}, gold, 0.5, 'oklch')",
     },
     fonts={"family": "Georgia, serif"},
@@ -80,18 +85,18 @@ recipe(tomato)
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="260"></p>
 
-All three side by side on one sheet.
+All three side by side on a grey sheet, in an `HStack` (module 6) with 16 units between them. Each card is a
+whole document and keeps its own theme on the sheet.
 
 ```python
 GAP = 16
+sheet = svg.Document()
 THEMES = ["light", "dark", tomato]
-sheet = svg.Document(len(THEMES) * (WIDTH + GAP) + GAP, HEIGHT + 2 * GAP)
-for index, theme in enumerate(THEMES):
-    sheet += svg.Image(recipe(theme).rasterize(scale=2), GAP + index * (WIDTH + GAP), GAP, WIDTH, HEIGHT)
+sheet += svg.HStack(*(recipe(theme) for theme in THEMES), gap=GAP, padding=GAP, fill="#e2e8f0")
 sheet
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
 
 Save the sheet, each card and your theme as TOML for later.
 Next: [4.1 Pixels](../../04_images_and_effects/01_pixels/) mixes pictures made of pixels with shapes.

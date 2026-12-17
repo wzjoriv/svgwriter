@@ -1,7 +1,7 @@
 """# Transforms
 
-You will build: a potted flower whose petals are one petal turned round the centre, whose two leaves are one
-leaf and its mirror image, and whose pot is drawn once and moved into place.
+You will build: a potted flower whose petals are one petal and its linked clones turned round the centre,
+whose two leaves are one leaf and its mirror image, and whose pot is drawn once and moved into place.
 
 Run it from this folder with ``python transforms.py``, or open ``transforms.ipynb``.
 """
@@ -40,22 +40,29 @@ doc.add(leaf.clone().flip_x(about=(160, 230)))
 doc
 
 # %% [markdown]
-# Draw one petal straight above the flower's centre. `svg.ellipse` makes a shape without drawing it, so it can
-# be copied as often as needed.
+# Draw one petal straight above the flower's centre.
 
 # %%
-petal = svg.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
-doc.add(petal.clone())
+petal = doc.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
 doc
 
 # %% [markdown]
-# Eleven more copies, each turned a further 30 degrees about the centre, make a ring of twelve. A yellow disc
+# Eleven more, each turned a further 30 degrees about the centre, make a ring of twelve. These are linked
+# clones, `clone(linked=True)`: each one shows the first petal rather than holding a copy of it. A yellow disc
 # covers the middle.
 
 # %%
 for i in range(1, PETALS):
-    doc.add(petal.clone()).rotate(360 * i / PETALS, about=FLOWER)
+    doc.add(petal.clone(linked=True)).rotate(360 * i / PETALS, about=FLOWER)
 doc.circle(FLOWER, r=24, fill="#fde047")
+doc
+
+# %% [markdown]
+# Because the clones are linked, changing the first petal changes all twelve. The leaf's mirror image, a plain
+# `clone()`, is a separate shape, so the leaf would change alone.
+
+# %%
+petal.fill = svg.LinearGradient.vertical("#93c5fd", "#4338ca")
 doc
 
 # %% [markdown]
@@ -68,12 +75,12 @@ doc.add(pot.place(160, 295))
 doc
 
 # %% [markdown]
-# A label 8 units under the pot. Setting a shape's `top` like this is the subject of the next lesson.
+# A label 8 units under the pot: `below` says where it goes, so no coordinates are needed. Placing shapes
+# next to each other like this is the subject of the next lesson.
 
 # %%
-label = doc.text("bloom", x=WIDTH / 2, text_anchor="middle", font_size=18, fill="#166534",
-                 font_family="Arial, Helvetica, sans-serif")
-label.top = pot.bottom + 8
+label = doc.text("bloom", font_size=18, fill="#166534", font_family="Arial, Helvetica, sans-serif")
+label.below(pot, gap=8)
 doc
 
 # %% [markdown]

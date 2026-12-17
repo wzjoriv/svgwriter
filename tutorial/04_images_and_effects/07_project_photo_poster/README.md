@@ -75,7 +75,7 @@ shadow so it stands out from the photo.
 
 ```python
 title = poster.text("FUJI", font_size=96, font_weight="bold", fill="#fef3c7", font_family="Georgia, serif")
-title.bottom_center = photo.bottom_center + (0, 10)
+title.align(photo, "bottom_center", offset=(0, 10))
 title.filter = svg.filters.drop_shadow(0, 4, blur=4, color="black", opacity=0.6)
 poster
 ```
@@ -86,7 +86,7 @@ The line 16 units under it snows. The effect keeps it as real text and plays in 
 
 ```python
 line = poster.text("Come for the winter snow", font_size=22, fill="#e2e8f0", font_family="Georgia, serif")
-line.top_center = title.bottom_center + (0, 16)
+line.below(title, gap=16)
 line.effect("snow")
 poster
 ```

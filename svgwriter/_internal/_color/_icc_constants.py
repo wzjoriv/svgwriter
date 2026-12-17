@@ -34,7 +34,6 @@ __all__ = [
     "JPEG_SEGMENT_LENGTH",
     "JPEG_SOI",
     "JPEG_START_OF_SCAN",
-    "OUTPUT_PROFILES",
     "PNG_COLOR_CHUNKS",
     "PNG_ICC_DEFLATE",
     "PNG_ICC_NAME",
@@ -117,5 +116,3 @@ PNG_ICC_DEFLATE: Final = bytes(2)
 PNG_COLOR_CHUNKS: Final = frozenset({b"iCCP", b"sRGB", b"gAMA", b"cHRM"})
 """Colour chunks an embedded profile replaces; PNG allows ``iCCP`` without the others."""
 
-OUTPUT_PROFILES: Final = {"srgb": "sRGB", "display-p3": "Display P3"}
-"""The profile keywords exports take, and the LittleCMS built-in profile each names."""

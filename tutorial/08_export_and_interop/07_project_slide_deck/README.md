@@ -17,12 +17,12 @@ import importlib.util
 import svgwriter as svg
 ```
 
-Every slide starts from the same few pieces, so the deck looks like one piece: two background colours, one
-bright accent, a small label in capitals above each bold headline, and wide margins. Slides are 16:9.
+Every slide starts from the same few pieces, so the deck looks like one piece: two background colours (white
+and near-black), one bright blue accent, a small label in capitals above each bold headline, and wide margins. Slides are 16:9.
 
 ```python
 WIDTH, HEIGHT, MARGIN = 480, 270, 36
-INK, PAPER, ACCENT, MUTED = "#0b0f19", "#f5f4f0", "#e04e12", "#6b7280"
+INK, PAPER, ACCENT, MUTED = "#0b0f19", "#ffffff", "#2563eb", "#6b7280"
 FONT = "Helvetica, Arial, sans-serif"
 
 
@@ -85,7 +85,7 @@ title = headline(where, "The route", "Where", "we went")
 where.text("Three days, three towns.", font_family=FONT, font_size=12,
            fill=MUTED).below(title, gap=14, align="left")
 island = svg.group(svg.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=SCALE).update(
-    fill="#e2e0d8", stroke="none"))
+    fill="#e5e7eb", stroke="none"))
 for name, spot in TOWNS:
     town = island.add(svg.geo.draw({"type": "Point", "coordinates": spot}, scale=SCALE, radius=4))
     town.update(fill=ACCENT)
@@ -120,7 +120,7 @@ accent colour. Without matplotlib the slide draws its own bars.
 BIRDS = {"gulls": 34, "terns": 18, "puffins": 11, "herons": 6}
 seen = slide()
 headline(seen, "What we saw", "Birds", "we counted")
-colors = [ACCENT if count == max(BIRDS.values()) else "#c7c4bb" for count in BIRDS.values()]
+colors = [ACCENT if count == max(BIRDS.values()) else "#d1d5db" for count in BIRDS.values()]
 if importlib.util.find_spec("matplotlib") is not None:
     import matplotlib
 
@@ -179,14 +179,19 @@ said
 
 <p align="center"><img src="outputs/15-1.png" alt="Output of cell 15" width="480"></p>
 
-A contact sheet of the six slides in a `Grid`, to check the whole deck at a glance.
+A contact sheet of the six slides in a `Grid`, to check the whole deck at a glance. Each slide is a whole
+document and goes into the grid as it is.
 
 ```python
 DECK = [cover, where, stat, seen, speed, said]
 sheet = svg.Document()
-sheet += svg.Grid(*(svg.Image(page.rasterize(scale=2), width=WIDTH, height=HEIGHT) for page in DECK), columns=2,
-                  gap=12, padding=12, fill="#d6d3cb")
+sheet += svg.Grid(*DECK, columns=2, gap=12, padding=12, fill="#d1d5db")
 sheet
+```
+
+```text
+C:\Users\josue\AppData\Local\Temp\claude\a9c2ec8ea6125d6d\48f10516-b408-4e4c-a73f-d589be936d12\scratchpad\wt-math\svgwriter\_internal\_drawable.py:190: ComponentWarning: Grid was changed by another program after svgwriter saved it; it opened as a plain Group so nothing changes.
+  root = parse(markup)
 ```
 
 <p align="center"><img src="outputs/17-1.png" alt="Output of cell 17" width="480"></p>

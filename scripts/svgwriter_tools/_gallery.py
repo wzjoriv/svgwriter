@@ -54,7 +54,7 @@ GALLERY = {
     "callout_shapes": Picture("06_layout/01_layout", "01_callout_shapes.svg"),
     "widgets": Picture("09_capstone/03_widgets", "03_card_sweep.gif"),
     "paths_and_markers": Picture("02_shapes_and_paths/01_paths", "01_trail.svg"),
-    "animation": Picture("07_motion/01_animation", "01_animation.gif"),
+    "animation": Picture("07_motion/01_animation", "01_presets.gif"),
     "math": Picture("08_export_and_interop/04_math_and_diagrams", "04_math.svg", optional="LaTeX"),
     "paint": Picture("03_colour_and_style/01_paint", "01_paint.svg"),
     "scenes": Picture("07_motion/03_scenes", scenes=("Title", "Bars")),
