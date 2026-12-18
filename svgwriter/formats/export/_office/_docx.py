@@ -13,9 +13,11 @@ from ._constants import (
     A_NS,
     ALPHA_SCALE,
     ANGLE_UNIT,
+    ASCENT,
     EMU_PER_UNIT,
     EQUATION_ID,
     HALF_POINTS_PER_UNIT,
+    LINE_HEIGHT,
     MATH_FONT,
     MC_NS,
     PIC,
@@ -155,7 +157,7 @@ def _solid_xml(color: Color | None, opacity: float) -> str:
 
 def _text_run(number: int, run: Any) -> str:
     """One text run as an unwrapped, borderless text box whose first baseline sits on the run's baseline."""
-    left, top, width, height, angle, size = text_box(run)
+    left, top, width, height, angle, size = text_box(run, ASCENT / LINE_HEIGHT)
     family = escape(office_family(run.family), {'"': "&quot;"})
     properties = (f'<w:rFonts w:ascii="{family}" w:hAnsi="{family}" w:cs="{family}"/>'
                   f'{"<w:b/>" if run.bold else ""}{"<w:i/>" if run.italic else ""}')

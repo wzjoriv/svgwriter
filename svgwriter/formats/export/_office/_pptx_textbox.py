@@ -5,6 +5,9 @@ PowerPoint text out: text runs, text blocks and equations as editable text boxes
 from __future__ import annotations
 
 import math
+import struct
+import warnings
+from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 from xml.sax.saxutils import escape
 
@@ -20,6 +23,10 @@ from ._constants import (
     LINE_HEIGHT,
     MATH_FONT,
     MC_NS,
+    OS2_TABLE,
+    SHARE_CACHE,
+    THEME_BODY_TYPEFACE,
+    WIN_METRICS,
 )
 from ._drawingml import _a
 
@@ -50,6 +57,9 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
     font.bold, font.italic = run.bold, run.italic
     kern = KERN_ALL if run.source is None or kerns(run.source) else KERN_NONE
     text_run._r.get_or_add_rPr().set("kern", kern)  # noqa: SLF001 - python-pptx exposes no kerning
+    end = text_run._r.makeelement(_a("endParaRPr"), {"lang": "en-US", "sz": str(round(font.size.pt * 100))})  # noqa: SLF001
+    end.append(end.makeelement(_a("latin"), {"typeface": font.name}))
+    text_run._r.getparent().append(end)  # noqa: SLF001 - an end mark in the run's font keeps the line one font tall
     if run.fill is not None:
         font.color.rgb = RGBColor(*run.fill.uint8[:3])
         if run.opacity < 1:
@@ -138,7 +148,9 @@ def _paragraph_xml(paragraph: TextParagraph, scale: float) -> str:
     else:
         inner += "<a:buNone/>"
     runs = "".join(_run_xml(run, points) for run in paragraph.runs)
-    end = f'<a:endParaRPr lang="en-US" sz="{points(paragraph.size)}" dirty="0"/>'
+    last = next((run.family for run in reversed(paragraph.runs) if run.family), None)
+    typeface = f'<a:latin typeface="{escape(office_family(last), {chr(34): "&quot;"})}"/>' if last else ""
+    end = f'<a:endParaRPr lang="en-US" sz="{points(paragraph.size)}" dirty="0">{typeface}</a:endParaRPr>'
     return f'<a:p xmlns:a="{A_NS}"><a:pPr{attributes}>{inner}</a:pPr>{runs}{end}</a:p>'
 
 
@@ -159,13 +171,15 @@ def _run_xml(run: TextRun, points: Any) -> str:
     return f"<a:r>{properties}<a:t>{escape(run.text)}</a:t></a:r>"
 
 
-def text_box(run: Any) -> tuple[float, float, float, float, float, float]:
+def text_box(run: Any, share: float | None = None) -> tuple[float, float, float, float, float, float]:
     """The unrotated box of a text run whose first baseline sits on the run's baseline, turned about its centre.
 
     Parameters
     ----------
     run : TextRun
         A run from a flattened scene.
+    share : float, optional
+        Share of the line above the baseline; None for where PowerPoint puts it (:func:`ascent_share`).
 
     Returns
     -------
@@ -182,7 +196,7 @@ def text_box(run: Any) -> tuple[float, float, float, float, float, float]:
     >>> _ = doc.text("Hi", x=10, y=30, font_size=20)
     >>> left, top, width, height, angle, size = text_box(flatten(doc, text=True).texts[0])
     >>> (left, round(top, 1), angle, size)
-    (10.0, 12.0, 0.0, 20.0)
+    (10.0, 10.6, 0.0, 20.0)
     """
     matrix = run.matrix
     stretch = math.sqrt(abs(matrix.determinant))
@@ -190,7 +204,7 @@ def text_box(run: Any) -> tuple[float, float, float, float, float, float]:
     angle = math.degrees(math.atan2(matrix.b, matrix.a))
     width, height = max(run.width * stretch, 1.0), size * LINE_HEIGHT
     turn = math.radians(angle)
-    top = -size * ASCENT
+    top = -height * (ascent_share(run.family, bold=run.bold, italic=run.italic) if share is None else share)
     centre_x = matrix.e + math.cos(turn) * width / 2 - math.sin(turn) * (top + height / 2)
     centre_y = matrix.f + math.sin(turn) * width / 2 + math.cos(turn) * (top + height / 2)
     return centre_x - width / 2, centre_y - height / 2, width, height, angle, size
@@ -218,6 +232,47 @@ def equation_box(slide: Any, equation: Equation, place: Place) -> None:
         f'<mc:AlternateContent xmlns:mc="{MC_NS}" xmlns:a14="{A14_NS}"><mc:Choice Requires="a14"><a14:m>{math}'
         f'</a14:m></mc:Choice><mc:Fallback><a:r xmlns:a="{A_NS}"><a:rPr lang="en-US" sz="{size}"/>'
         f"<a:t>{escape(equation.alt_text)}</a:t></a:r></mc:Fallback></mc:AlternateContent>"))
+
+
+@lru_cache(maxsize=SHARE_CACHE)
+def ascent_share(family: str | None, *, bold: bool = False, italic: bool = False) -> float:
+    """The share of a line above the baseline where PowerPoint puts it, from the font's Windows ascent and descent.
+
+    PowerPoint sets a single-spaced line 1.2 font sizes tall and splits it at the baseline in the
+    ratio of ``usWinAscent`` to ``usWinDescent``, so the first baseline of a top-anchored box sits
+    this share of the line below the box's top inset.
+
+    Parameters
+    ----------
+    family : str or None
+        A CSS family list; None for the theme's body typeface.
+    bold, italic : bool
+        The face of the family.
+
+    Returns
+    -------
+    float
+        Ascent over ascent plus descent; ``ASCENT / LINE_HEIGHT`` when the font has no ``OS/2`` table.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._office._pptx_textbox import ascent_share
+    >>> 0.5 < ascent_share("Arial") < 1
+    True
+    """
+    from ...._internal._typography._font_match import axis_tag
+    from ...._internal._typography._fonts import resolve_font
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        font = resolve_font(office_family(family) if family else THEME_BODY_TYPEFACE, 1.0,
+                            "bold" if bold else "normal", italic)
+    table = font.getTypeface().getTableData(axis_tag(OS2_TABLE))
+    data = bytes(table) if table is not None else b""
+    if len(data) < WIN_METRICS.stop:
+        return ASCENT / LINE_HEIGHT
+    ascent, descent = struct.unpack(">HH", data[WIN_METRICS])
+    return ascent / (ascent + descent) if ascent + descent else ASCENT / LINE_HEIGHT
 
 
 def office_family(family: str) -> str:
