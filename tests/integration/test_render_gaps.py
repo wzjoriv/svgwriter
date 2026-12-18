@@ -58,12 +58,13 @@ def test_a_document_with_an_embedded_svg_image_exports(format: str) -> None:
     assert back[5, 5, 0] == pytest.approx(0.5, abs=0.05) and back[5, 5, 1] == pytest.approx(0, abs=0.05)
 
 
-@pytest.mark.xfail(strict=True, reason="PowerPoint export writes repeating and reflecting gradients as padded ones")
-def test_a_repeating_gradient_keeps_repeating_in_powerpoint() -> None:
-    pytest.importorskip("pptx")
+@pytest.mark.parametrize("format", ["pptx", "eps"])
+def test_a_repeating_gradient_keeps_repeating(format: str) -> None:
+    if format == "pptx":
+        pytest.importorskip("pptx")
     doc = svg.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20"><defs><linearGradient id="g" x1="0" x2="0.25" '
         'spreadMethod="repeat"><stop offset="0" stop-color="black"/><stop offset="1" stop-color="white"/>'
         '</linearGradient></defs><rect width="100" height="20" fill="url(#g)"/></svg>')
-    back = svg.Document.from_string(doc.export("pptx"), format="pptx").rasterize(pixels=(100, 20))
+    back = svg.Document.from_string(doc.export(format), format=format).rasterize(pixels=(100, 20))
     assert back[10, 30, 0] == pytest.approx(doc.rasterize()[10, 30, 0], abs=0.1)
