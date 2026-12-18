@@ -1,17 +1,17 @@
-# Custom themes
+"""# Custom themes
 
 You will build: your own brand theme made from a built-in one, with colours that follow each other, and a
 theme kept in a TOML file.
 
 Run it from this folder with ``python custom_themes.py``, or open ``custom_themes.ipynb``.
+"""
 
-```python
 import svgwriter as svg
-```
 
-The diagram from the previous lesson, drawn only with roles, here in the dark theme.
+# %% [markdown]
+# The diagram from the previous lesson, drawn only with roles, here in the dark theme.
 
-```python
+# %%
 WIDTH, HEIGHT = 320, 190
 
 
@@ -45,17 +45,15 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
 
 
 card("dark")
-```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="320"></p>
+# %% [markdown]
+# `replace` makes a new theme from an existing one: here the dark theme with a pink main colour and a serif font.
+# A value starting with `=` works like a spreadsheet formula, so `"=readable({palette.primary})"` picks a text
+# colour that stays readable on the pink. A role can carry an `effect` too: the title gets a short long shadow
+# and the cards float higher, with a pink edge. Roles nest: inside `"arrow"`, the mappings `"line"` and `"head"` are
+# the roles `arrow.line` and `arrow.head`, and both inherit the `opacity` set on `arrow` itself.
 
-`replace` makes a new theme from an existing one: here the dark theme with a pink main colour and a serif font.
-A value starting with `=` works like a spreadsheet formula, so `"=readable({palette.primary})"` picks a text
-colour that stays readable on the pink. A role can carry an `effect` too: the title gets a short long shadow
-and the cards float higher, with a pink edge. Roles nest: inside `"arrow"`, the mappings `"line"` and `"head"` are
-the roles `arrow.line` and `arrow.head`, and both inherit the `opacity` set on `arrow` itself.
-
-```python
+# %%
 brand = svg.themes.get("dark").replace(
     name="brand",
     palette={
@@ -72,14 +70,22 @@ brand = svg.themes.get("dark").replace(
     },
 )
 card(brand)
-```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="320"></p>
+# %% [markdown]
+# When a nested role looks wrong, ask the theme where its values come from. `resolve` merges the role with its
+# parents: `chain` lists the roles it read, nearest last, and `origins` names the role that set each value.
 
-Themes can live in TOML text files. Changing a theme read from a file keeps its comments and only
-rewrites the values you changed.
+# %%
+head = brand.resolve("arrow.head")
+print(head.chain)
+print(dict(head.origins))
+head
 
-```python
+# %% [markdown]
+# Themes can live in TOML text files. Changing a theme read from a file keeps its comments and only
+# rewrites the values you changed.
+
+# %%
 NIGHT = """# Night: sky blue on the dark theme
 name = "night"
 extends = "dark"
@@ -101,46 +107,20 @@ night = svg.Theme.from_toml(NIGHT)
 dusk = night.replace(name="dusk", palette={"primary": "#a78bfa"})
 print(dusk.to_toml())
 card(dusk)
-```
 
-```text
-# Night: sky blue on the dark theme
-name = "dusk"
-extends = "dark"
+# %% [markdown]
+# `with theme:` makes a theme the default for every document created inside the block.
 
-[palette]
-primary = "#a78bfa"   # sky
-on_primary = "=readable({palette.primary})"
-accent = "{palette.primary}"
-
-[roles.title]
-fill = "{palette.primary}"
-font-size = "={fonts.sizes.title} * 1.1"
-effect = {name = "glow", radius = 4, color = "{palette.primary}", opacity = 0.4}
-
-[roles.card]
-effect = "none"       # flat cards: no elevation shadow
-```
-
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="320"></p>
-
-`with theme:` makes a theme the default for every document created inside the block.
-
-```python
+# %%
 with svg.themes.get("paper"):
     default = svg.Document(120, 40)
 default.theme.name
-```
 
-```text
-'paper'
-```
+# %% [markdown]
+# Save the brand theme as TOML and the drawing in it. Next: [3.6 Project: themed
+# card](../06_project_themed_card/themed_card.py) puts this module together in a themed card.
 
-Save the brand theme as TOML and the drawing in it. Next: [3.5 Project: themed
-card](../05_project_themed_card/) puts this module together in a themed card.
-
-```python
-brand.save("04_brand.toml")
-card(brand).save("04_brand.svg")
-card(dusk).save("04_dusk.svg")
-```
+# %%
+brand.save("05_brand.toml")
+card(brand).save("05_brand.svg")
+card(dusk).save("05_dusk.svg")

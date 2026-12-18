@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="464" height="91.4609" viewBox="-2 -2 464 91.4609" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;gap&quot;:10}" svgwriter:hash="b31e1e0828d8a55c">
+    <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8d5433af4f2961e5">
+      <rect x="0" y="0" width="84" height="56" rx="8" fill="#2ed099"/>
+      <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(23.3542 69.958)">cr -0.30</text>
+      <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#2ed099</text>
+    </g>
+    <g transform="translate(94)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e281ba374dc82050">
+      <rect x="0" y="0" width="84" height="56" rx="8" fill="#63b499"/>
+      <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(23.3542 69.958)">cr -0.15</text>
+      <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#63b499</text>
+    </g>
+    <g transform="translate(188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="716719ead2dccf74">
+      <rect x="0" y="0" width="84" height="56" rx="8" fill="#999999"/>
+      <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(21.9739 69.958)">cr +0.00</text>
+      <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#999999</text>
+    </g>
+    <g transform="translate(282)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="914d4ef27ce61545">
+      <rect x="0" y="0" width="84" height="56" rx="8" fill="#cf7e99"/>
+      <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(21.9739 69.958)">cr +0.15</text>
+      <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(24.207 85.3418)">#cf7e99</text>
+    </g>
+    <g transform="translate(376)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3129b34030a450ed">
+      <rect x="0" y="0" width="84" height="56" rx="8" fill="#ff6299"/>
+      <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(21.9739 69.958)">cr +0.30</text>
+      <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#ff6299</text>
+    </g>
+  </g>
+</svg>

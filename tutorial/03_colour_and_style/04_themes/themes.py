@@ -100,10 +100,10 @@ def sheet(names: list[str] | None = None) -> svg.Document:
 sheet()
 
 # %% [markdown]
-# Save the sheet and one file per theme. Next: [3.4 Custom themes](../04_custom_themes/custom_themes.py) makes a theme
+# Save the sheet and one file per theme. Next: [3.5 Custom themes](../05_custom_themes/custom_themes.py) makes a theme
 # of your own.
 
 # %%
-sheet().save("03_themes.svg")
+sheet().save("04_themes.svg")
 for name in svg.themes.list():
-    card(name).save(f"03_theme_{name}.svg")
+    card(name).save(f"04_theme_{name}.svg")

@@ -1,4 +1,4 @@
-# Project: a themed card
+"""# Project: a themed card
 
 You will build: a recipe card drawn once with roles and theme colours, then shown in the light theme, the dark
 theme and a tomato theme of your own, side by side.
@@ -7,19 +7,19 @@ Run it from this folder with ``python themed_card.py``, or open ``themed_card.ip
 
 Skills from this module: gradients (lesson 1), colour steps and readable ink (lesson 2), roles and built-in
 themes (lesson 3) and a theme of your own (lesson 4).
+"""
 
-```python
 import svgwriter as svg
-```
 
-The card asks the theme for its colours instead of naming them. Shapes that only need a look take a role;
-the header gradient is made from the palette's `primary` colour, so it changes with the theme too, and a
-`ClipPath` rounds its top corners to match the card. Everything after the title is placed from what it sits
-by: the subtitle under the title, the first step's box 30 units under the header and each next box 12 units
-under the one before, each step's number bubble just inside its box, the step's name beside the bubble and
-the detail under the name.
+# %% [markdown]
+# The card asks the theme for its colours instead of naming them. Shapes that only need a look take a role;
+# the header gradient is made from the palette's `primary` colour, so it changes with the theme too, and a
+# `ClipPath` rounds its top corners to match the card. Everything after the title is placed from what it sits
+# by: the subtitle under the title, the first step's box 30 units under the header and each next box 12 units
+# under the one before, each step's number bubble just inside its box, the step's name beside the bubble and
+# the detail under the name.
 
-```python
+# %%
 WIDTH, HEIGHT = 260, 320
 STEPS = [("Chop", "2 tomatoes, 1 onion"), ("Fry", "5 minutes in olive oil"), ("Simmer", "20 minutes, then salt")]
 
@@ -53,22 +53,18 @@ def recipe(theme: svg.Theme | str = "light") -> svg.Document:
 
 
 recipe()
-```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="260"></p>
+# %% [markdown]
+# The same card in the dark theme. Nothing in `recipe` changed.
 
-The same card in the dark theme. Nothing in `recipe` changed.
-
-```python
+# %%
 recipe("dark")
-```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="260"></p>
+# %% [markdown]
+# A theme of your own: the light theme with a deep tomato red (dark enough for white ink), an accent mixed in
+# OKLCH and a serif font.
 
-A theme of your own: the light theme with a deep tomato red (dark enough for white ink), an accent mixed in
-OKLCH and a serif font.
-
-```python
+# %%
 tomato = svg.themes.get("light").replace(
     name="tomato",
     palette={
@@ -81,30 +77,25 @@ tomato = svg.themes.get("light").replace(
     roles={"box": {"fill": "white", "stroke": "{palette.accent}"}},
 )
 recipe(tomato)
-```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="260"></p>
+# %% [markdown]
+# All three side by side on a grey sheet, in an `HStack` (module 6) with 16 units between them. Each card is a
+# whole document and keeps its own theme on the sheet.
 
-All three side by side on a grey sheet, in an `HStack` (module 6) with 16 units between them. Each card is a
-whole document and keeps its own theme on the sheet.
-
-```python
+# %%
 GAP = 16
 sheet = svg.Document()
 THEMES = ["light", "dark", tomato]
 sheet += svg.HStack(*(recipe(theme) for theme in THEMES), gap=GAP, padding=GAP, fill="#e2e8f0")
 sheet
-```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+# %% [markdown]
+# Save the sheet, each card and your theme as TOML for later.
+# Next: [4.1 Pixels](../../04_images_and_effects/01_pixels/pixels.py) mixes pictures made of pixels with shapes.
 
-Save the sheet, each card and your theme as TOML for later.
-Next: [4.1 Pixels](../../04_images_and_effects/01_pixels/) mixes pictures made of pixels with shapes.
-
-```python
-sheet.save("05_themed_cards.svg")
+# %%
+sheet.save("06_themed_cards.svg")
 for theme in THEMES:
     card = recipe(theme)
-    card.save(f"05_card_{card.theme.name}.svg")
-tomato.save("05_tomato.toml")
-```
+    card.save(f"06_card_{card.theme.name}.svg")
+tomato.save("06_tomato.toml")
