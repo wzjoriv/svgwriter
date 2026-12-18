@@ -24,7 +24,7 @@ conversions are in [Equations](equations.md).
 ## Graphs
 
 networkx, python-igraph and rustworkx graphs draw themselves: `doc.add(G)`, or
-`svgwriter.graphs.draw(G, layout="circular", node_radius=8)` for options. Install the library
+`svg.graphs.draw(G, layout="circular", node_radius=8)` for options. Install the library
 with `pysvgwriter[graph]` (all three), or install just the one you use.
 Nodes are circles with ids `node-<name>`, edges are lines (arcs when a directed edge runs both ways)
 with arrowheads for directed graphs, and node or edge attributes (`fill`, `radius`, `label`,

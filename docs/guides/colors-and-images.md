@@ -487,5 +487,5 @@ on the other side is first drawn onto the pixels' own grid (one user unit per pi
 top-left pixel); `pixels.on_grid(element)` gives that rendering by itself. `svg.Image(pixels.rgba())`
 places a result. On
 elements the operators keep their other meanings: `img * 2` scales and `img - (dx, dy)` moves.
-`svgwriter.ops.composite_rgba` works on raw RGBA arrays that broadcast, so a `(1, 1, 4)` color
+`svg.ops.composite_rgba` works on raw RGBA arrays that broadcast, so a `(1, 1, 4)` color
 composites onto a whole image.
