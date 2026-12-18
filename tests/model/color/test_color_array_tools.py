@@ -1,4 +1,4 @@
-"""Colour arrays as numpy-like containers: shape tools, alpha forms, channels, arithmetic and compositing."""
+"""Color arrays as numpy-like containers: shape tools, alpha forms, channels, arithmetic and compositing."""
 
 from __future__ import annotations
 

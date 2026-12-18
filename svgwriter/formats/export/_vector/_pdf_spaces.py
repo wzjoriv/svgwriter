@@ -1,5 +1,5 @@
 """
-PDF colour spaces read as paints: device values, and spot inks (``Separation``, ``DeviceN``) as ink colours.
+PDF color spaces read as paints: device values, and spot inks (``Separation``, ``DeviceN``) as ink colors.
 """
 
 from __future__ import annotations
@@ -22,12 +22,12 @@ __all__ = ["Space", "color_space", "device_color"]
 
 @dataclass(frozen=True)
 class Space:
-    """A colour space a content stream paints in.
+    """A color space a content stream paints in.
 
     Attributes
     ----------
     size : int
-        The number of colour operands.
+        The number of color operands.
     read : callable
         Maps the operands to an RGB triple in 0-1, or to a :class:`~svgwriter.Color` kept in its own space.
     initial : tuple of float
@@ -46,7 +46,7 @@ class Space:
 
 
 def device_color(values: list[float]) -> RGB:
-    """An RGB colour from 1 (gray), 3 (RGB) or 4 (CMYK) values, as in DeviceGray/RGB/CMYK.
+    """An RGB color from 1 (gray), 3 (RGB) or 4 (CMYK) values, as in DeviceGray/RGB/CMYK.
 
     Examples
     --------
@@ -68,10 +68,10 @@ def _device(size: int) -> Space:
 
 
 def color_space(objects: dict[int, Any], resources: dict[str, Any], value: Any, depth: int = 0) -> Space | None:
-    """The colour space *value* names (a device name, a ``/ColorSpace`` resource or an array), or None.
+    """The color space *value* names (a device name, a ``/ColorSpace`` resource or an array), or None.
 
     ``Separation`` and ``DeviceN`` spaces whose alternate is an ``ICCBased`` profile listing the same inks read as
-    colours in that profile, so the ink names and amounts are kept; other spot spaces read through their tint
+    colors in that profile, so the ink names and amounts are kept; other spot spaces read through their tint
     transform into the alternate space. ``Pattern`` and unsupported spaces give None.
 
     Parameters
@@ -81,7 +81,7 @@ def color_space(objects: dict[int, Any], resources: dict[str, Any], value: Any, 
     resources : dict of str to object
         The resources of the content being painted.
     value : object
-        The operand of ``cs``/``CS``, or a colour space array.
+        The operand of ``cs``/``CS``, or a color space array.
     depth : int, optional
         Nesting depth so far. Defaults to 0.
 

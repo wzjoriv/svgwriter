@@ -9,7 +9,7 @@ Run it from this folder with ``python layout.py``, or open ``layout.ipynb``.
 import svgwriter as svg
 
 # %% [markdown]
-# A key is a `VStack` holding one label, centred, with padding and a rounded box (`fill=`, `radius=`). The box
+# A key is a `VStack` holding one label, centered, with padding and a rounded box (`fill=`, `radius=`). The box
 # is sized to the stack, whatever the label.
 
 # %%
@@ -106,7 +106,7 @@ def barcode(seed: int) -> svg.HStack:
 
 def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str, colour: str,
         seed: int) -> svg.Box:
-    """One shelf tag on coloured paper, with its ribbon on the top-left corner."""
+    """One shelf tag on colored paper, with its ribbon on the top-left corner."""
     body = svg.VStack(
         svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),
                    svg.TextBlock(name.upper(), max_lines=2, align="center", font_size=12, font_weight="700",

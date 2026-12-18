@@ -129,7 +129,7 @@ def ice(element: Element, *, animate: bool = True) -> None:
 
 @effect
 def smoke(element: Element, *, animate: bool = True, seed: int = 0) -> None:
-    """Smoke: soft grey that curls and drifts inside a faint haze.
+    """Smoke: soft gray that curls and drifts inside a faint haze.
 
     Parameters
     ----------

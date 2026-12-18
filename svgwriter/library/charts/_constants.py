@@ -59,7 +59,7 @@ AXIS_GAP: Final = 6.0
 LABEL_GAP: Final = 8.0
 """Space between tick labels and the axis title."""
 TEXT_MIDDLE: Final = 0.35
-"""Baseline offset, as a fraction of the font size, that centres a line of text on a point."""
+"""Baseline offset, as a fraction of the font size, that centers a line of text on a point."""
 TICK_ROTATION: Final = -40.0
 """Angle of category labels too wide to sit side by side."""
 BAR_GAP: Final = 0.25
@@ -91,7 +91,7 @@ NOTE_HEAD: Final = 5.0
 NOTE_ARROW: Final = 4.0
 """Gap left between a note's arrow and its text and point."""
 VALUE_HEADROOM: Final = 0.12
-"""Share of the value range added past the largest values when they are labelled, so no label meets the last
+"""Share of the value range added past the largest values when they are labeled, so no label meets the last
 gridline."""
 VALUE_ROOM: Final = 1.6
 """Space kept above the plot for value labels, in value font sizes."""
@@ -118,6 +118,6 @@ TIME_FORMATS: Final = {"second": "%H:%M:%S", "minute": "%H:%M", "hour": "%H:%M",
 PLOT: Final = "_chart_plot"
 """Instance field of a layer: a weak reference to the plot holding it, which redraws when the layer changes."""
 PLACED: Final = "_chart_placed"
-"""Instance field of a layer while its plot draws it: the shared frame and its first colour slot."""
+"""Instance field of a layer while its plot draws it: the shared frame and its first color slot."""
 HELD: Final = "_chart_held"
 """Instance field of a plot: the layers it drew last, released to stand alone when they leave it."""

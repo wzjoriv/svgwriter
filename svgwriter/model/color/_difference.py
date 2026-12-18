@@ -115,7 +115,7 @@ class ColorDifference(ColorChannels):
 
         See Also
         --------
-        delta_e2000 : The CIEDE2000 difference used in print and colour science.
+        delta_e2000 : The CIEDE2000 difference used in print and color science.
 
         Examples
         --------

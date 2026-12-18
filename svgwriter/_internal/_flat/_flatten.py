@@ -356,7 +356,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         Tags the caller draws itself (``{"image"}`` for formats that embed
         pictures), left out of the warning. Defaults to an empty set.
     color_glyphs : bool, optional
-        Leave emoji to the outlines or text runs, warning when outlines lose them (colour
+        Leave emoji to the outlines or text runs, warning when outlines lose them (color
         glyphs have no outline); False when the caller places them itself, see
         :func:`~svgwriter._internal._typography._emoji.color_glyph_images`. Defaults to True.
     effect_scale : float, optional

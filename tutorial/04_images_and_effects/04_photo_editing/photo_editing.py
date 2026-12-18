@@ -1,7 +1,7 @@
 """# Photo editing
 
-You will build: a strip of four edits of an astronaut's portrait made by working on it as an array of colours:
-a crop with a recoloured suit, a brighter copy, a warm ink wash and a false-colour map.
+You will build: a strip of four edits of an astronaut's portrait made by working on it as an array of colors:
+a crop with a recolored suit, a brighter copy, a warm ink wash and a false-color map.
 
 Run it from this folder with ``python photo_editing.py``, or open ``photo_editing.ipynb``. The photo is a NASA
 portrait of astronaut Eileen Collins and is in the public domain; see ``assets/CREDITS.md``.
@@ -14,7 +14,7 @@ import svgwriter as svg
 astronaut = svg.Image.open("assets/astronaut.jpg")
 
 # %% [markdown]
-# A small helper from [4.3 Photo colours](../03_photo_colours/photo_colours.py) puts pictures in a row, each
+# A small helper from [4.3 Photo colors](../03_photo_colours/photo_colours.py) puts pictures in a row, each
 # named underneath, on a light strip.
 
 # %%
@@ -31,8 +31,8 @@ def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> s
 
 
 # %% [markdown]
-# `svg.Color` holds one colour or a whole grid of them. `astronaut.color` is the portrait as a `(600, 480)`
-# grid of colours: index it like a numpy array and each item is one `svg.Color`.
+# `svg.Color` holds one color or a whole grid of them. `astronaut.color` is the portrait as a `(600, 480)`
+# grid of colors: index it like a numpy array and each item is one `svg.Color`.
 
 # %%
 colors = astronaut.color
@@ -44,7 +44,7 @@ print(one.shape, colors.shape, colors[0, 0], colors.mean())
 # original: slicing crops, and `to("oklch")` gives channels you can reach by index (`c[..., 0]`) or by name
 # (`c["l"]`, `c["c"]`, `c["hue"]`). A comparison of channels gives a mask, True where a pixel matches, and
 # indexing with the mask changes only those pixels. Here the portrait is cropped closer, keeping its shape, the
-# mask picks the suit (colourful pixels with a hue near orange) and only those turn to a blue hue; the skin,
+# mask picks the suit (colorful pixels with a hue near orange) and only those turn to a blue hue; the skin,
 # hair and backdrop are untouched.
 
 # %%
@@ -55,9 +55,9 @@ blue_suit = svg.Image(portrait)
 blue_suit
 
 # %% [markdown]
-# `+`, `-`, `*` and `/` work channel by channel in the left colour's space. Brightening can push values past
+# `+`, `-`, `*` and `/` work channel by channel in the left color's space. Brightening can push values past
 # what a screen shows, so `clip()` clamps them to the space's range, and `to_gamut()` instead lowers chroma
-# until each colour fits sRGB.
+# until each color fits sRGB.
 
 # %%
 brighter = (colors * 1.3).clip()
@@ -65,23 +65,23 @@ vivid = (colors.to("oklch") * [1.0, 2.5, 1.0]).to_gamut()
 print("all inside sRGB:", vivid.in_gamut.all())
 
 # %% [markdown]
-# `over`, `blend` and `composite` lay one colour or one grid on another, broadcasting as numpy does: one warm
-# colour washes the whole portrait, and `multiply` darkens it like ink.
+# `over`, `blend` and `composite` lay one color or one grid on another, broadcasting as numpy does: one warm
+# color washes the whole portrait, and `multiply` darkens it like ink.
 
 # %%
 wash = svg.Color.from_string("#f97316").over(colors, opacity=0.35)
 inked = svg.Color.from_string("#93c5fd").blend(wash, "multiply")
 
 # %% [markdown]
-# A gradient takes a 1-D colour array as its stops, and `gradient.at(t)` reads colours off it, so it works
-# as a colour map: each pixel's lightness picks a colour along the ramp.
+# A gradient takes a 1-D color array as its stops, and `gradient.at(t)` reads colors off it, so it works
+# as a color map: each pixel's lightness picks a color along the ramp.
 
 # %%
 ramp = svg.LinearGradient(svg.Color(["#0f172a", "#7c3aed", "#f97316", "#fde68a"]))
 false_colour = svg.Image(ramp.at(colors.to("oklab")["l"]))
 
 # %% [markdown]
-# Units take arrays too: `svg.mm(...)` turns millimetres into pixels, here the tile width and gap of a strip
+# Units take arrays too: `svg.mm(...)` turns millimeters into pixels, here the tile width and gap of a strip
 # meant for print.
 
 # %%

@@ -65,7 +65,7 @@ def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
         Width and height in stroke widths. Defaults to 5.
     color : Color or str, optional
         Fill. Defaults to None, which takes the theme `role`. A marker given by name
-        (``marker_end="arrow"``) takes the plain stroke colour of the shape it is placed on instead.
+        (``marker_end="arrow"``) takes the plain stroke color of the shape it is placed on instead.
     role : str or None, optional
         Theme role when no `color` is given. Defaults to ``"arrow.head"`` (the palette's foreground); None
         draws black.
@@ -118,7 +118,7 @@ def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, rol
 @marker
 def dot(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
         **kwargs: Any) -> Marker:
-    """A filled circle centred on the vertex.
+    """A filled circle centered on the vertex.
 
     Parameters
     ----------
@@ -166,7 +166,7 @@ def bar(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str 
 @marker
 def diamond(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
             **kwargs: Any) -> Marker:
-    """A filled diamond centred on the vertex.
+    """A filled diamond centered on the vertex.
 
     Parameters
     ----------
@@ -191,7 +191,7 @@ def diamond(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: 
 @marker
 def square(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
            **kwargs: Any) -> Marker:
-    """A filled square centred on the vertex.
+    """A filled square centered on the vertex.
 
     Parameters
     ----------

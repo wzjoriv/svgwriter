@@ -1,5 +1,5 @@
 """
-The ``<color-profile>`` elements a written document needs: one per ICC profile its colours are in.
+The ``<color-profile>`` elements a written document needs: one per ICC profile its colors are in.
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ def paint_ink(value: Any, precision: int, profiles: Mapping[bytes, str]) -> str 
 
 
 def paint_fallback(value: str) -> str:
-    """The sRGB fallback of a paint text, without any ink or profile colour after it.
+    """The sRGB fallback of a paint text, without any ink or profile color after it.
 
     Examples
     --------
@@ -83,7 +83,7 @@ def uses_ink(root: Element) -> bool:
 
 
 def profile_plan(root: Element) -> tuple[dict[bytes, str], list[str]]:
-    """The name of every profile the colours under *root* are in, by profile key, and the ``<color-profile>``
+    """The name of every profile the colors under *root* are in, by profile key, and the ``<color-profile>``
     markup for those the document does not declare yet.
 
     Examples
@@ -120,7 +120,7 @@ def profile_plan(root: Element) -> tuple[dict[bytes, str], list[str]]:
 
 
 def reopen_colors(root: Element) -> None:
-    """Read the ``device-cmyk(...)`` and ``icc-color(...)`` paints under *root* back into ink and profile colours.
+    """Read the ``device-cmyk(...)`` and ``icc-color(...)`` paints under *root* back into ink and profile colors.
 
     An ``icc-color`` whose profile the document does not hold stays text, drawn with its fallback.
 

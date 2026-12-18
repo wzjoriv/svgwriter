@@ -41,7 +41,7 @@ class ItemTransforms:
     """Translate, rotate and scale every item of a batch; mixed into :class:`~svgwriter.model.batch.Batch`.
 
     Arguments are scalars or arrays that broadcast against the items (numpy rules), so one call
-    moves every item by its own amount. Each item turns and scales about its own centre unless
+    moves every item by its own amount. Each item turns and scales about its own center unless
     *about* gives pivots. The transform of the batch's ``<g>`` itself is :attr:`t`.
     """
 
@@ -127,7 +127,7 @@ class ItemTransforms:
             Angles, broadcast over the items.
         about : (array_like, array_like), optional
             Pivots ``(x, y)`` in the batch's coordinates, broadcast over the items. Defaults to
-            each item's centre (its anchor, where it is now).
+            each item's center (its anchor, where it is now).
 
         Returns
         -------
@@ -154,7 +154,7 @@ class ItemTransforms:
         sx, sy : float or array_like
             Factors along x and y, broadcast over the items; *sy* defaults to *sx*.
         about : (array_like, array_like), optional
-            Fixed points, as for :meth:`rotate`. Defaults to each item's centre.
+            Fixed points, as for :meth:`rotate`. Defaults to each item's center.
 
         Returns
         -------

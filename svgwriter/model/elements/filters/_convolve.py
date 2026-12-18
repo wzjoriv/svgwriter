@@ -47,7 +47,7 @@ class FeConvolveMatrix(SingleInput, tag="feConvolveMatrix"):
     order : int or tuple of int, optional
         Kernel size, or ``(columns, rows)``. Defaults to 3.
     divisor, bias : float, optional
-        Normalisation divisor and added bias. Default to None.
+        Normalization divisor and added bias. Default to None.
     target_x, target_y : int, optional
         Kernel cell aligned with the output pixel. Default to None.
     edge_mode : EdgeMode, optional

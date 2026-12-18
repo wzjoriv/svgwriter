@@ -23,7 +23,7 @@ def interpolate(a: T, b: T, t: float) -> T:
     and elements. Two elements of the same kind and shape interpolate their
     attributes; anything else is morphed as outlines: outlines pair with
     outlines and holes with holes (a contour without a partner grows from or
-    shrinks to its centre), each pair is resampled to one point count and
+    shrinks to its center), each pair is resampled to one point count and
     started where the points move least, so in-between shapes do not twist.
     Two batches (:mod:`svgwriter.batch <svgwriter.model.batch>`) of the same
     size blend every item at once.

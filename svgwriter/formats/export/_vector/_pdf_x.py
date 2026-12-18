@@ -31,14 +31,14 @@ PdfStandard: TypeAlias = Literal["pdf/x-4"]
 
 
 def check_standard(standard: str, space: str | None) -> bytes:
-    """The ``GTS_PDFXVersion`` of *standard*, checked against the output profile's colour space.
+    """The ``GTS_PDFXVersion`` of *standard*, checked against the output profile's color space.
 
     Parameters
     ----------
     standard : str
         A :data:`PdfStandard`, in any case.
     space : str or None
-        The colour space of the ``icc`` profile, or None without one.
+        The color space of the ``icc`` profile, or None without one.
 
     Returns
     -------

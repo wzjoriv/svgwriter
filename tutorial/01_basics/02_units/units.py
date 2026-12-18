@@ -1,6 +1,6 @@
 """# Units
 
-You will build: a 10 cm ruler drawn in millimetres, with a label in points and a little compass turned in
+You will build: a 10 cm ruler drawn in millimeters, with a label in points and a little compass turned in
 fractions of a turn.
 
 Run it from this folder with ``python units.py``, or open ``units.ipynb``.
@@ -18,7 +18,7 @@ print(width, "=", width.to("mm"), "=", width.to("px"))
 print(svg.inch(1) == svg.mm(25.4), svg.pt(72) == svg.inch(1))
 
 # %% [markdown]
-# Give a document a size in millimetres and every plain number inside it counts millimetres too. This page
+# Give a document a size in millimeters and every plain number inside it counts millimeters too. This page
 # is 120 by 40 mm, so the ruler body below is 110 mm long wherever the file is shown or printed.
 
 # %%
@@ -27,9 +27,9 @@ ruler = doc.rect(5, 8, 110, 24, rx=1.5, fill="#fef9c3", stroke="#a16207", stroke
 doc
 
 # %% [markdown]
-# Ticks every millimetre, longer every 5 mm, with a number every centimetre. A length in another unit still
+# Ticks every millimeter, longer every 5 mm, with a number every centimeter. A length in another unit still
 # fits in: the numbers are 7 points tall and the tick lines 0.5 points thick, and svgwriter converts both to
-# the page's millimetres.
+# the page's millimeters.
 
 # %%
 FONT = "Arial, Helvetica, sans-serif"

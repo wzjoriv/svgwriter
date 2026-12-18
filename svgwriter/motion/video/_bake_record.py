@@ -75,7 +75,7 @@ def _step(element: Element, parent: Element) -> Key:
 
 
 class _Keys:
-    """Keys of the elements of one capture, memoised."""
+    """Keys of the elements of one capture, memoized."""
 
     def __init__(self) -> None:
         self.found: dict[int, tuple[Key, bool]] = {}

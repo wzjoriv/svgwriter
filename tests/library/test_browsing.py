@@ -1,4 +1,4 @@
-"""Every catalogue module browses alike: list(), get(name) and swatches()."""
+"""Every catalog module browses alike: list(), get(name) and swatches()."""
 
 from __future__ import annotations
 

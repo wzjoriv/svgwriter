@@ -123,7 +123,7 @@ def _png_size(path: Path) -> tuple[int, int]:
 
 
 def _write_manifest(config: ProjectConfig, theme: Theme | None, written: Sequence[Path]) -> Path:
-    """``<name>.webmanifest``: the project's name, its theme colours and the build's PNG and SVG files as icons."""
+    """``<name>.webmanifest``: the project's name, its theme colors and the build's PNG and SVG files as icons."""
     icons: list[dict[str, str]] = []
     for path in written:
         if path.suffix == ".png":

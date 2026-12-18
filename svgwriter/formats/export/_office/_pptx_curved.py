@@ -96,7 +96,7 @@ class _Pen:
 
 
 def _parametric(rx: float, ry: float, angle: float) -> float:
-    """The ellipse parameter of the point seen at *angle* from the centre."""
+    """The ellipse parameter of the point seen at *angle* from the center."""
     return math.atan2(rx * math.sin(angle), ry * math.cos(angle))
 
 

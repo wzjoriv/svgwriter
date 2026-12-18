@@ -302,7 +302,7 @@ class LayoutChildren(LayoutBox):
             A child of this layout, or an element to add to it.
         point : str or (str, str)
             One point for both boxes (``"top-right"`` puts the child's top-right corner on the layout's),
-            or a ``(child point, layout point)`` pair (``("center", "top-right")`` puts the child's centre
+            or a ``(child point, layout point)`` pair (``("center", "top-right")`` puts the child's center
             on the layout's top-right corner). Points: ``"top-left"``, ``"top"``, ``"top-right"``,
             ``"left"``, ``"center"``, ``"right"``, ``"bottom-left"``, ``"bottom"``, ``"bottom-right"``
             (underscores work too).

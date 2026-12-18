@@ -1,6 +1,6 @@
 """
 CSS-wide keywords made explicit on a render copy: ``inherit`` and ``currentColor`` become concrete values,
-and CSS Color 4 colours (``oklch()``, ``color(display-p3 ...)``, alpha forms) become sRGB hex.
+and CSS Color 4 colors (``oklch()``, ``color(display-p3 ...)``, alpha forms) become sRGB hex.
 """
 
 from __future__ import annotations
@@ -59,11 +59,11 @@ def resolve_keywords(root: Element) -> None:
 
 
 def resolve_colors(root: Element) -> None:
-    """Write every colour property in a syntax SVG 1.1 renderers read, in place on a render copy.
+    """Write every color property in a syntax SVG 1.1 renderers read, in place on a render copy.
 
-    Colours beyond hex, comma ``rgb()`` and keywords (``oklch()``, ``lab()``, ``hsl()``,
+    Colors beyond hex, comma ``rgb()`` and keywords (``oklch()``, ``lab()``, ``hsl()``,
     ``color(display-p3 ...)``, alpha forms) become sRGB hex, clipped to the sRGB gamut, and their
-    alpha multiplies the matching opacity property. Ink and profile colours stay colours (made opaque the
+    alpha multiplies the matching opacity property. Ink and profile colors stay colors (made opaque the
     same way), so a PDF or EPS can write their own values; they are written as their sRGB view otherwise.
 
     Parameters

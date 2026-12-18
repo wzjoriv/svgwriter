@@ -1,7 +1,7 @@
 """
 Materials: how the faces of a :class:`~svgwriter.scene3d.Mesh` are painted.
 
-Built in: :class:`Flat` (one colour, no light) and :class:`Lambert` (matte, brighter where faces turn to
+Built in: :class:`Flat` (one color, no light) and :class:`Lambert` (matte, brighter where faces turn to
 the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered
 name (``material="flat"``).
 """
@@ -25,14 +25,14 @@ __all__ = ["Flat", "Lambert", "Material"]
 
 
 class Material(Drawable):
-    """What every material has: a colour, an opacity and whether back faces show.
+    """What every material has: a color, an opacity and whether back faces show.
 
-    Subclasses decide the colour of each face from its normal (:meth:`shade`).
+    Subclasses decide the color of each face from its normal (:meth:`shade`).
 
     Parameters
     ----------
     color : color, optional
-        Base colour: any colour, or a palette name of the active theme (``"accent"``). Defaults to a
+        Base color: any color, or a palette name of the active theme (``"accent"``). Defaults to a
         medium blue.
     opacity : float, optional
         0 (invisible) to 1 (solid). Defaults to 1.
@@ -69,7 +69,7 @@ class Material(Drawable):
 
     @property
     def rgb(self) -> tuple[float, float, float]:
-        """The base colour as red, green and blue from 0 to 1, palette names read from the active theme.
+        """The base color as red, green and blue from 0 to 1, palette names read from the active theme.
 
         Examples
         --------
@@ -88,7 +88,7 @@ class Material(Drawable):
         return (float(red), float(green), float(blue))
 
     def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:
-        """Face colours ``(M, 3)`` from unit face normals ``(M, 3)`` and the unit direction towards the light.
+        """Face colors ``(M, 3)`` from unit face normals ``(M, 3)`` and the unit direction towards the light.
 
         Parameters
         ----------
@@ -114,12 +114,12 @@ class Material(Drawable):
 
 @MATERIALS.register(name="flat")
 class Flat(Material):
-    """One colour on every face, whatever the light: silhouettes, diagrams and flat-design looks.
+    """One color on every face, whatever the light: silhouettes, diagrams and flat-design looks.
 
     Parameters
     ----------
     color : color, optional
-        The colour, or a palette name of the active theme. Defaults to a medium blue.
+        The color, or a palette name of the active theme. Defaults to a medium blue.
     opacity : float, optional
         0 (invisible) to 1 (solid). Defaults to 1.
     double_sided : bool, optional
@@ -145,9 +145,9 @@ class Lambert(Material):
     Parameters
     ----------
     color : color, optional
-        The fully lit colour, or a palette name of the active theme. Defaults to a medium blue.
+        The fully lit color, or a palette name of the active theme. Defaults to a medium blue.
     ambient : float, optional
-        Share of the colour that faces in shadow keep, 0 to 1. Defaults to 0.35.
+        Share of the color that faces in shadow keep, 0 to 1. Defaults to 0.35.
     opacity : float, optional
         0 (invisible) to 1 (solid). Defaults to 1.
     double_sided : bool, optional

@@ -33,7 +33,7 @@ def _step(builder: PathBuilder, index: int, point: Vertex) -> None:
 def rounded_outline(points: Sequence[Vertex], radii: Sequence[float], **kwargs: Any) -> Path:
     """Build a closed path through *points* with a circular fillet at each corner.
 
-    A fillet shrinks when its neighbours are too close for the requested radius, so the outline
+    A fillet shrinks when its neighbors are too close for the requested radius, so the outline
     never overlaps itself. Corners with radius zero stay sharp.
 
     Parameters

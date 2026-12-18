@@ -1,4 +1,4 @@
-"""Perceptual operations on ink colours: worked in Oklab, kept in their own space, black kept on its plate."""
+"""Perceptual operations on ink colors: worked in Oklab, kept in their own space, black kept on its plate."""
 
 from __future__ import annotations
 

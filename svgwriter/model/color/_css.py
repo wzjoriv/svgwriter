@@ -37,9 +37,9 @@ class ColorText(ColorChannels):
             sRGB gamut. ``"hsl"`` and ``"hwb"`` write those sRGB functions. ``"lab"``, ``"lch"``,
             ``"oklab"`` and ``"oklch"`` write their own functions and ``"srgb-linear"``,
             ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"xyz"``, ``"xyz-d65"`` and ``"xyz-d50"`` write
-            ``color(<space> ...)``; these keep colours outside the sRGB gamut. A space registered in
+            ``color(<space> ...)``; these keep colors outside the sRGB gamut. A space registered in
             ``svg.registry.color_space`` writes its ``css`` fallback (``"oklch"`` unless it names another). Defaults to None, the
-            colour's own :attr:`space`: a ``"cmyk"`` colour writes ``device-cmyk(...)`` and a profile colour
+            color's own :attr:`space`: a ``"cmyk"`` color writes ``device-cmyk(...)`` and a profile color
             its sRGB fallback and ``icc-color(name, ...)``, as :meth:`svg_value` does.
         precision : int, optional
             Decimals of each channel. Defaults to the library default precision.
@@ -56,7 +56,7 @@ class ColorText(ColorChannels):
 
         See Also
         --------
-        to : The colour in another space, with its channels.
+        to : The color in another space, with its channels.
 
         Examples
         --------
@@ -109,8 +109,8 @@ class ColorText(ColorChannels):
         """Return SVG 1.1 color text.
 
         The name or ``#rrggbb`` of the sRGB view is written; alpha is not part of the text and is emitted
-        separately as an opacity attribute. An ink colour follows it with ``device-cmyk(c m y k)`` and a profile
-        colour with ``icc-color(name, ...)``. A saved document writes the fallback in the paint and this text in
+        separately as an opacity attribute. An ink color follows it with ``device-cmyk(c m y k)`` and a profile
+        color with ``icc-color(name, ...)``. A saved document writes the fallback in the paint and this text in
         ``svgwriter:<paint>-ink``, since browsers paint the combined text black.
 
         Parameters

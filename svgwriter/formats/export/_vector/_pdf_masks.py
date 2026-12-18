@@ -91,7 +91,7 @@ def _gray_shading(objects: dict[int, Any], value: dict[str, Any], add: Callable[
 def gray_masks(objects: dict[int, Any], masks: set[int], add: Callable[[bytes], Ref]) -> dict[int, bytes]:
     """The objects soft masks draw with, rewritten from DeviceRGB to DeviceGray.
 
-    A luminosity soft mask uses only the brightness of what it draws, so its colours, images,
+    A luminosity soft mask uses only the brightness of what it draws, so its colors, images,
     shadings and group become gray of the same luminosity (``0.3 R + 0.59 G + 0.11 B``) and
     the mask is unchanged, while the file holds no RGB for a print standard to reject.
 

@@ -4,7 +4,7 @@ shape stamped along a path and tapered strokes.
 
 The same functions are element methods (``el.roughen()``) and registered presets (``el.path_effect("roughen")``),
 with the same parameters. Lengths may be numbers (user units) or lengths such as ``svg.mm(1)``, resolved against
-the document holding the element; the defaults are CSS pixels, so they keep their size on a millimetre page.
+the document holding the element; the defaults are CSS pixels, so they keep their size on a millimeter page.
 """
 
 from __future__ import annotations
@@ -193,7 +193,7 @@ def taper(item: Geometry, *widths: LengthLike | Callable[[float], float],
     Parameters
     ----------
     item : Element or PathData
-        The centre line.
+        The center line.
     *widths : float, str, Length or callable
         Widths spread evenly along the line: ``1, 8, 1`` swells in the middle, ``6, 0`` thins to a point, one
         width gives an even stroke. A single function of the position ``0..1`` along the line gives the width

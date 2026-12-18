@@ -1,7 +1,7 @@
 # Project: a book cover
 
 You will build: the front cover of a novel, with a heavy title that wraps to the cover's width, a wavy line of
-letters, a short blurb that never overflows and a stencilled label.
+letters, a short blurb that never overflows and a stenciled label.
 
 Run it from this folder with ``python book_cover.py``, or open ``book_cover.ipynb``.
 

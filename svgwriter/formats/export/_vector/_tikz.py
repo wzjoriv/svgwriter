@@ -80,7 +80,7 @@ def _named_family(family: str) -> str | None:
 
 
 def _node(run: Any, color: Callable[[Color], str], tex_pt: float, fill: Color | None) -> str:
-    """A text run as a ``\\node`` anchored at its baseline start, sized, coloured (*fill*) and turned like the SVG.
+    """A text run as a ``\\node`` anchored at its baseline start, sized, colored (*fill*) and turned like the SVG.
 
     LaTeX picks the family by kind (serif, sans or monospace); a named font is kept in a trailing comment.
     """
@@ -170,7 +170,7 @@ def _shading_options(shading: Shading, color: Callable[[Color], str]) -> list[st
 
 
 def _xcolor(color: Color) -> tuple[str, tuple[Any, ...]]:
-    """The xcolor model and values of *color*: ``cmyk`` ink for ink colours, else 8-bit ``RGB``."""
+    """The xcolor model and values of *color*: ``cmyk`` ink for ink colors, else 8-bit ``RGB``."""
     space = color.space
     if space.device and space.size == 4 and (space.profile is None or space.channels[-1] in ("k", "black")):
         return "cmyk", tuple(_n(float(v)) for v in color._channels)
@@ -183,7 +183,7 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
 
     The document is flattened first: gradients become TikZ shadings and images are skipped. Text is
     written as ``\\node`` commands typeset by LaTeX (``text=False`` writes glyph outlines instead).
-    LaTeX cannot typeset colour emoji, so they are drawn as small filled pixel cells.
+    LaTeX cannot typeset color emoji, so they are drawn as small filled pixel cells.
 
     Parameters
     ----------

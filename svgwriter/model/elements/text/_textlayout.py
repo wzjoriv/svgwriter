@@ -288,11 +288,11 @@ def _layout(text: Element, rules: list[Rule] | None) -> list[GlyphBox]:
         gap = letter + (word if char.char == WORD_SEPARATOR else 0.0)
         if vertical:
             size = key[1]
-            if _upright(char.char, source, rules):  # centred on the column, its em box hanging from the pen
+            if _upright(char.char, source, rules):  # centered on the column, its em box hanging from the pen
                 boxes.append(GlyphBox(char.char, outline, pen_x - advance / 2 + rise, pen_y + VERTICAL_ASCENT * size,
                                       angle, size, source, color, ligature))
                 pen_y += size + gap
-            else:  # turned a quarter clockwise, centred on the column
+            else:  # turned a quarter clockwise, centered on the column
                 boxes.append(GlyphBox(char.char, outline, pen_x - VERTICAL_CENTER * size + rise, pen_y,
                                       angle + QUARTER_TURN, advance, source, color, ligature))
                 pen_y += advance + gap
@@ -391,10 +391,10 @@ def _spacing(source: Element, size: float, spacings: dict[int, tuple[float, floa
 
 def _shaped_runs(chars: list[Char], lists: Any, fonts: dict[int, tuple[Any, ...]],
                  rules: list[Rule]) -> dict[int, tuple[Any, float, Any, Any]]:
-    """Shaped ``(outline, advance, colour glyphs, ligature glyphs)`` by character index, for runs in one font
+    """Shaped ``(outline, advance, color glyphs, ligature glyphs)`` by character index, for runs in one font
     that need a shaper.
 
-    Runs in a colour font (emoji) are always shaped, so each emoji cluster becomes one glyph; runs whose
+    Runs in a color font (emoji) are always shaped, so each emoji cluster becomes one glyph; runs whose
     ``font-variant-ligatures`` asks for ligatures are shaped when a ligature forms in them.
     """
     from ...._internal._typography._fonts import color_font

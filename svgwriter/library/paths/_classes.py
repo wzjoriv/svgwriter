@@ -56,7 +56,7 @@ class _Parametric:
         object.__setattr__(self, _PARAMS, params)
 
     def _map_points(self, matrix: Matrix) -> None:
-        """Map the point parameters (centre or ends) by *matrix* and redraw; sizes stay as given."""
+        """Map the point parameters (center or ends) by *matrix* and redraw; sizes stay as given."""
         params = dict(self.__dict__[_PARAMS])
         for x_name, y_name in (("cx", "cy"), ("x", "y"), ("x1", "y1"), ("x2", "y2")):
             if x_name in params:
@@ -101,9 +101,9 @@ class RegularPolygon(_Parametric, Path):
     Parameters
     ----------
     cx, cy : float
-        Centre.
+        Center.
     r : float
-        Distance from the centre to each corner before rounding.
+        Distance from the center to each corner before rounding.
     sides : int
         Number of sides, at least 3.
     rotation : float, optional
@@ -195,7 +195,7 @@ class Gear(_Parametric, Polygon):
     Parameters
     ----------
     cx, cy : float
-        Centre.
+        Center.
     radius : float
         Outer radius of the teeth.
     teeth : int, optional
@@ -288,12 +288,12 @@ class Arrow(_Parametric, Path):
 
 @component("heart")
 class Heart(_Parametric, Path):
-    """A heart that keeps its centre and size; see :func:`heart`.
+    """A heart that keeps its center and size; see :func:`heart`.
 
     Parameters
     ----------
     cx, cy : float
-        Centre.
+        Center.
     size : float
         Width and height.
     **kwargs
@@ -375,7 +375,7 @@ class Spiral(_Parametric, Path):
     Parameters
     ----------
     cx, cy : float
-        Centre.
+        Center.
     turns : float
         Number of turns.
     start_radius, end_radius : float
@@ -441,11 +441,11 @@ class Wave(_Parametric, Path):
     Parameters
     ----------
     x, y : float
-        Start of the centre line.
+        Start of the center line.
     width : float
         Length along x.
     amplitude : float
-        Height of the crests above the centre line.
+        Height of the crests above the center line.
     wavelength : float
         Length of one cycle.
     kind : str, optional
@@ -484,7 +484,7 @@ class Cross(_Parametric, Polygon):
     Parameters
     ----------
     cx, cy : float
-        Centre.
+        Center.
     size : float
         Width and height.
     thickness : float, optional

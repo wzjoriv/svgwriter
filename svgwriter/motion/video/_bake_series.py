@@ -1,5 +1,5 @@
 """
-Sampled values over time: keyframe simplification, number templates, colours and transform parts.
+Sampled values over time: keyframe simplification, number templates, colors and transform parts.
 """
 
 from __future__ import annotations
@@ -81,7 +81,7 @@ def runs(values: Sequence[str]) -> list[tuple[int, int]]:
 
 
 def colors(values: Sequence[str]) -> list[Vector] | None:
-    """Every value as ``(r, g, b)`` in ``0..1``, or None unless all of them are plain colours."""
+    """Every value as ``(r, g, b)`` in ``0..1``, or None unless all of them are plain colors."""
     from ...model.color.color import as_color
 
     found = []

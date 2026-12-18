@@ -8,7 +8,7 @@ Run it from this folder with ``python filters.py``, or open ``filters.ipynb``.
 import svgwriter as svg
 
 # %% [markdown]
-# A plain button to start with, in the middle of the page and 8 units above it, with its label centred on it.
+# A plain button to start with, in the middle of the page and 8 units above it, with its label centered on it.
 
 # %%
 WIDTH, HEIGHT = 360, 220
@@ -36,7 +36,7 @@ doc
 
 # %% [markdown]
 # Other ready-made filters work the same way: here `long_shadow`, the flat-design shadow, on a "NEW" sticker at
-# the button's corner. A short shadow in a see-through dark tint reads as depth on any colour under it.
+# the button's corner. A short shadow in a see-through dark tint reads as depth on any color under it.
 
 # %%
 badge = doc.circle(20, fill="#f59e0b", stroke="white", stroke_width=2.5)
@@ -48,7 +48,7 @@ doc
 # %% [markdown]
 # ## Building your own
 #
-# A `Filter` chains small steps. Noise (`FeTurbulence`) turned grey (`FeColorMatrix`) makes a paper texture
+# A `Filter` chains small steps. Noise (`FeTurbulence`) turned gray (`FeColorMatrix`) makes a paper texture
 # for the background.
 
 # %%
@@ -59,7 +59,7 @@ doc
 
 # %% [markdown]
 # Each step can take an earlier step as its input (`in_`). Here the shape's blurred outline is lit like a bump
-# (`FeSpecularLighting`), the light is kept inside the shape and added to its colour: a shiny ball.
+# (`FeSpecularLighting`), the light is kept inside the shape and added to its color: a shiny ball.
 
 # %%
 bump = svg.FeGaussianBlur(4, in_=svg.StandardInput.SOURCE_ALPHA)

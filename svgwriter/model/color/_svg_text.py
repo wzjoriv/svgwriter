@@ -1,5 +1,5 @@
 """
-How ink and profile colours are written as SVG text: an sRGB fallback, then ``device-cmyk(...)`` or
+How ink and profile colors are written as SVG text: an sRGB fallback, then ``device-cmyk(...)`` or
 ``icc-color(name, ...)``.
 """
 
@@ -34,7 +34,7 @@ def profile_name(space: ColorSpace) -> str:
 
 
 def device_text(color: Color, precision: int, names: Mapping[bytes, str] | None = None) -> str | None:
-    """``device-cmyk(c m y k)`` or ``icc-color(name, v, ...)`` for one ink or profile colour; None for CSS colours.
+    """``device-cmyk(c m y k)`` or ``icc-color(name, v, ...)`` for one ink or profile color; None for CSS colors.
 
     *names* gives a document's own name for a profile, by profile key.
     """

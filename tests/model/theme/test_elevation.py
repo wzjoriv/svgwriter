@@ -134,7 +134,7 @@ def test_the_swatch_sheet_shows_role_effects() -> None:
     doc.add(svg.themes.get("noir"))
     out = doc.to_string()
     assert out.count("<filter") >= 4
-    assert not re.search(r"<feFlood[^>]*role-filter-shadow", out)  # the sheet's shadows keep noir's colour
+    assert not re.search(r"<feFlood[^>]*role-filter-shadow", out)  # the sheet's shadows keep noir's color
 
 
 @pytest.mark.parametrize("name", BUILTINS)

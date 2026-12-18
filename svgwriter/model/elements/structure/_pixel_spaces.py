@@ -1,5 +1,5 @@
 """
-Pixel arrays in other colour spaces: CSS spaces, coated CMYK and ICC profiles, to and from the sRGB core.
+Pixel arrays in other color spaces: CSS spaces, coated CMYK and ICC profiles, to and from the sRGB core.
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ def names_of(space: str, profile: bytes | None = None) -> tuple[str, ...]:
     Parameters
     ----------
     space : str
-        A CSS colour space or ``"cmyk"``.
+        A CSS color space or ``"cmyk"``.
     profile : bytes, optional
         ICC profile bytes whose channels (an nCLR profile's colorant names) replace the space's. Defaults to None.
 
@@ -126,7 +126,7 @@ def split_space(data: np.ndarray, space: str, profile: bytes | None) -> tuple[np
     data : numpy.ndarray
         ``(H, W, C)``: the space's channels, optionally followed by alpha.
     space : str
-        The colour space name.
+        The color space name.
     profile : bytes or None
         ICC profile bytes describing the channels instead.
 
@@ -135,7 +135,7 @@ def split_space(data: np.ndarray, space: str, profile: bytes | None) -> tuple[np
     tuple
         ``(channels, alpha, space, parsed_profile)``: ``float64`` channels in their natural units
         (``uint8`` read as ``0..255`` for spaces measured ``0..1``), the alpha plane in ``0..1``
-        or None, the normalised space name and the parsed profile or None.
+        or None, the normalized space name and the parsed profile or None.
 
     Raises
     ------
@@ -174,14 +174,14 @@ def to_srgb(values: np.ndarray, space: str, profile: Any = None) -> np.ndarray:
     values : numpy.ndarray
         ``(H, W, C)`` channels from :func:`split_space`.
     space : str
-        The normalised space name.
+        The normalized space name.
     profile : lcms2.Profile, optional
         The parsed profile, which takes over from `space`. Defaults to None.
 
     Returns
     -------
     numpy.ndarray
-        ``float32`` ``(H, W, 3)`` sRGB; colours outside its gamut leave ``0..1``.
+        ``float32`` ``(H, W, 3)`` sRGB; colors outside its gamut leave ``0..1``.
 
     Examples
     --------
@@ -211,7 +211,7 @@ def from_srgb(rgb: np.ndarray, space: ColorSpaceName | str, profile: bytes | Non
     rgb : numpy.ndarray
         Unbounded sRGB.
     space : str
-        A CSS colour space name or ``"cmyk"``.
+        A CSS color space name or ``"cmyk"``.
     profile : bytes, optional
         ICC profile bytes, which take over from `space`. Defaults to None.
 

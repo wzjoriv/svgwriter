@@ -73,7 +73,7 @@ _COLOR_FACES: dict[int, bool] = {}
 
 
 def color_font(typeface: Any) -> bool:
-    """Whether *typeface* draws glyphs in colour (COLR, sbix, CBDT or SVG tables), as emoji fonts do."""
+    """Whether *typeface* draws glyphs in color (COLR, sbix, CBDT or SVG tables), as emoji fonts do."""
     key = typeface.uniqueID()
     if key not in _COLOR_FACES:
         _COLOR_FACES[key] = any(typeface.copyTableData(int.from_bytes(tag.encode("latin-1"), "big")) is not None
@@ -242,7 +242,7 @@ def cluster_font(cluster: str, font_family: str, size: float, weight: FontWeight
     """The font for one grapheme cluster: like :func:`font_for`, but an emoji sequence picks the emoji font.
 
     A cluster that asks for emoji presentation (variation selector 16, keycap, ZWJ or skin tone) is
-    drawn from the colour emoji font when that font has its first character, so ``"1\ufe0f\u20e3"``
+    drawn from the color emoji font when that font has its first character, so ``"1\ufe0f\u20e3"``
     is a keycap rather than a digit.
 
     Parameters

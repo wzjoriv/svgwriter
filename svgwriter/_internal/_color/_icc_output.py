@@ -1,5 +1,5 @@
 """
-Output colour profiles for exports: resolving ``icc=`` options and converting rendered sRGB pixels.
+Output color profiles for exports: resolving ``icc=`` options and converting rendered sRGB pixels.
 """
 
 from __future__ import annotations
@@ -28,10 +28,10 @@ one you registered) or the bytes of an ICC profile."""
 
 RenderingIntent: TypeAlias = Literal["relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric",
                                      "relative_colorimetric", "absolute_colorimetric"]
-"""How colours outside the output gamut are brought in: ``"relative-colorimetric"`` keeps in-gamut
-colours exact and clips the rest, ``"perceptual"`` compresses the whole gamut smoothly,
-``"saturation"`` keeps colours vivid for charts, ``"absolute-colorimetric"`` also simulates the
-paper colour (for proofs)."""
+"""How colors outside the output gamut are brought in: ``"relative-colorimetric"`` keeps in-gamut
+colors exact and clips the rest, ``"perceptual"`` compresses the whole gamut smoothly,
+``"saturation"`` keeps colors vivid for charts, ``"absolute-colorimetric"`` also simulates the
+paper color (for proofs)."""
 
 
 @dataclass(frozen=True)
@@ -45,7 +45,7 @@ class OutputProfile:
     data : bytes
         The profile bytes to embed.
     space : str
-        Its data colour space: ``"RGB"``, ``"CMYK"`` or ``"GRAY"``.
+        Its data color space: ``"RGB"``, ``"CMYK"`` or ``"GRAY"``.
     srgb : bool
         Whether it is the sRGB keyword, so rendered pixels need no conversion.
     name : str
@@ -144,7 +144,7 @@ def keep_black(target: OutputProfile) -> dict[str, Any]:
 
 
 def colors_to_profile(rgb: np.ndarray, target: OutputProfile, intent: str | None = None) -> np.ndarray:
-    """Convert float sRGB colours to the target profile's values, in ``0..1`` per channel.
+    """Convert float sRGB colors to the target profile's values, in ``0..1`` per channel.
 
     Parameters
     ----------

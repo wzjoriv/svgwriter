@@ -1,5 +1,5 @@
 """
-Gradient stops from a 1-D colour array, and sampling a gradient's colour at positions along it.
+Gradient stops from a 1-D color array, and sampling a gradient's color at positions along it.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ def _stop_list(colors: Color) -> Color:
 
 
 def stops_from_colors(colors: Color, offsets: ArrayLike | None = None) -> list[Stop]:
-    """One :class:`Stop` per colour of a 1-D colour array, evenly spaced unless *offsets* are given.
+    """One :class:`Stop` per color of a 1-D color array, evenly spaced unless *offsets* are given.
 
     Alpha becomes ``stop-opacity`` on each stop.
     """
@@ -49,7 +49,7 @@ def stops_from_colors(colors: Color, offsets: ArrayLike | None = None) -> list[S
 
 
 def evenly(colors: Sequence[Any], offsets: ArrayLike | None) -> list[float]:
-    """Offsets for a list of colours: evenly spaced, or *offsets* checked against their count."""
+    """Offsets for a list of colors: evenly spaced, or *offsets* checked against their count."""
     count = len(colors)
     if offsets is None:
         last = max(count - 1, 1)
@@ -61,7 +61,7 @@ def evenly(colors: Sequence[Any], offsets: ArrayLike | None) -> list[float]:
 
 
 def sample_stops(stops: Sequence[Stop], t: ArrayLike, interpolation: str | None) -> Color:
-    """The colour of a gradient with *stops* at fractions *t*, padded beyond the ends as ``spreadMethod="pad"``.
+    """The color of a gradient with *stops* at fractions *t*, padded beyond the ends as ``spreadMethod="pad"``.
 
     Offsets are clamped into ``0..1`` and made non-decreasing as SVG specifies; channels and opacity are
     blended straight (not premultiplied) in sRGB, or in linear light when *interpolation* is ``linearRGB``.

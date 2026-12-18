@@ -3,7 +3,7 @@ Polygons with different corner counts in one flat array, and cutting polygons by
 
 Clipping and plane splitting add corners, so after them the faces of a mesh no longer share one shape.
 :class:`Polygons` keeps every corner in one ``(V, D)`` array with a count per polygon, so the work that
-touches every corner stays vectorised; only polygons that a plane actually cuts go through :func:`split`.
+touches every corner stays vectorized; only polygons that a plane actually cuts go through :func:`split`.
 """
 
 from __future__ import annotations

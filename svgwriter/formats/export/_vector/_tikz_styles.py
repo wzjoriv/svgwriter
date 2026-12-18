@@ -1,5 +1,5 @@
 """
-TikZ colours and path options resolved into fill and stroke styles.
+TikZ colors and path options resolved into fill and stroke styles.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ def _mix(expression: str, colors: dict[str, RGB]) -> RGB:
 
 
 def _named(name: str, colors: dict[str, RGB]) -> RGB:
-    """A colour by name: defined, xcolor base, then SVG keyword."""
+    """A color by name: defined, xcolor base, then SVG keyword."""
     if name in colors:
         return colors[name]
     if name in XCOLOR:
@@ -58,7 +58,7 @@ def _named(name: str, colors: dict[str, RGB]) -> RGB:
 
 
 def _values(spec: str) -> list[float]:
-    """Comma-separated numbers of a colour specification."""
+    """Comma-separated numbers of a color specification."""
     return [float(v) for v in spec.split(",")]
 
 
@@ -72,7 +72,7 @@ COLOR_MODELS: Final[dict[str, Callable[[str], tuple[float, ...]]]] = {
 
 
 def _definitions(text: str) -> dict[str, RGB]:
-    """Colours from ``\\definecolor`` (``RGB``, ``rgb``, ``HTML``, ``gray``, ``cmyk``) and ``\\colorlet``."""
+    """Colors from ``\\definecolor`` (``RGB``, ``rgb``, ``HTML``, ``gray``, ``cmyk``) and ``\\colorlet``."""
     colors: dict[str, RGB] = {}
     for name, model, spec in DEFINECOLOR_RE.findall(text):
         try:
@@ -113,14 +113,14 @@ class _Style:
     shading_angle: float = 0.0
 
     def shade(self, key: str, value: str | None, angle: float | None = None) -> None:
-        """A shading colour (``top color``, ``inner color``, ...), which also turns the fill on."""
+        """A shading color (``top color``, ``inner color``, ...), which also turns the fill on."""
         self.shades[key] = _mix(value or "black", self.colors)
         self.fill = True
         if angle is not None:
             self.shading_angle = angle
 
     def paint(self, key: str, value: str | None) -> None:
-        """``draw``/``fill``, bare or with a colour or ``none``."""
+        """``draw``/``fill``, bare or with a color or ``none``."""
         enabled = value != "none"
         setattr(self, key, enabled)
         if enabled and value is not None:
@@ -137,7 +137,7 @@ class _Style:
 
 
 def _shading(shades: dict[str, RGB], angle: float) -> tuple[Any, RGB]:
-    """A TikZ shading as an SVG gradient over the shape's box, with its average colour as the solid stand-in."""
+    """A TikZ shading as an SVG gradient over the shape's box, with its average color as the solid stand-in."""
     from ....model.elements.paint import LinearGradient, RadialGradient, Stop
     from ._reading import _svg_paint
 
@@ -160,7 +160,7 @@ def _opacity(style: _Style, value: str | None) -> None:
 
 
 def _help_lines(style: _Style, _: str | None) -> None:
-    """``help lines``: TikZ's thin grey style for grids."""
+    """``help lines``: TikZ's thin gray style for grids."""
     style.color = _mix(HELP_LINES_COLOR, style.colors)
     style.line_width = LINE_WIDTHS["very thin"]
 

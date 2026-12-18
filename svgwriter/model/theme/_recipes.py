@@ -1,5 +1,5 @@
 """
-Theme colours resolved at output: presets that read the current theme while they are built (``svg.gradients.theme()``,
+Theme colors resolved at output: presets that read the current theme while they are built (``svg.gradients.theme()``,
 ``svg.filters.duotone()``, ``el.effect.neon()``) remember how they were made, and a document written with another
 theme rebuilds them against its own for the duration of the output.
 """

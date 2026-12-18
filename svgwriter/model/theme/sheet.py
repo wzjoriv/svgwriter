@@ -162,7 +162,7 @@ def page_lengths(text: str, root: Element) -> str:
     """Role CSS *text* with lengths in absolute units (``1mm``, ``2pt``) as user units of the document *root*.
 
     A physically sized document counts user units in its page unit, so ``1mm`` on an A4 page is ``1px``
-    there (one millimetre); elsewhere a length converts at 96 user units per inch. Quoted text, ``px`` and
+    there (one millimeter); elsewhere a length converts at 96 user units per inch. Quoted text, ``px`` and
     relative units (``em``, ``%``) stay as written.
 
     Examples

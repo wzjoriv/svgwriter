@@ -151,12 +151,12 @@ def notebook_markup(markup: str) -> str:
     primitive (a ``<filter>`` arrives empty), and the ``from``, ``to``, ``by`` and ``type`` animation attributes.
     So that the picture still reads there:
 
-    - every value set by a sheet is also written as a presentation attribute (theme roles keep their colours
+    - every value set by a sheet is also written as a presentation attribute (theme roles keep their colors
       and fonts); the CSS stays, and outranks the attributes, so viewers that apply it (Jupyter, VS Code) show
       the same picture with ``:hover`` rules;
     - ``filter`` references move into the sheet, because an emptied filter would hide its element; stripped,
       the element shows unfiltered;
-    - ``fill`` and ``stroke`` references to gradients and patterns get a representative fallback colour
+    - ``fill`` and ``stroke`` references to gradients and patterns get a representative fallback color
       (``url(#g) #fb5607``), used wherever the reference cannot be resolved;
     - ``<animate>`` written with ``from`` and ``to`` is written with the equivalent ``values``.
 
@@ -226,7 +226,7 @@ def _sanitizer_safe(markup: str, prefix: str) -> str:
 
 
 def _paint_fallback(element: Any, reference: str, rules: list) -> str | None:
-    """A solid colour standing in for the gradient or pattern *reference* names, or None."""
+    """A solid color standing in for the gradient or pattern *reference* names, or None."""
     from collections import Counter
 
     from ..model.color.color import as_color

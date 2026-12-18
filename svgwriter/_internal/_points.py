@@ -112,7 +112,7 @@ def line_ends(x1: Any, y1: Any, x2: Any, y2: Any) -> tuple[Any, Any, Any, Any]:
 
 
 def center_call(args: tuple[Any, ...], kwargs: dict[str, Any], sizes: Sequence[str]) -> tuple[Any, ...]:
-    """The positional arguments of a centred shape call written in full: ``(cx, cy, *rest)``.
+    """The positional arguments of a centered shape call written in full: ``(cx, cy, *rest)``.
 
     The shape takes the sizes named in *sizes* (all required) after ``cx, cy``. The count decides: a call
     with fewer positional numbers than ``cx, cy`` and the sizes, and no ``cx=``/``cy=``, leaves the center

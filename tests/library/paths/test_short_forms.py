@@ -1,4 +1,4 @@
-"""Count-based short forms of the centred ``svg.paths`` shapes: the position is left out and sits at the origin."""
+"""Count-based short forms of the centered ``svg.paths`` shapes: the position is left out and sits at the origin."""
 
 import pytest
 

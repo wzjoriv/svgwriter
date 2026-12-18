@@ -182,7 +182,7 @@ def icc_parts(spec: str) -> tuple[str, list[float]]:
 
 
 def profiled_color(text: str, profiles: Mapping[str, Any]) -> Color:
-    """*text* as a colour, its ``icc-color(name, ...)`` read as device values of ``profiles[name]`` when given."""
+    """*text* as a color, its ``icc-color(name, ...)`` read as device values of ``profiles[name]`` when given."""
     from .color import Color, parse_color
 
     source = text.strip()

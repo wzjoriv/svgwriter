@@ -50,7 +50,7 @@ class Composable(_Host):
             return NotImplemented
         if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
-        elements = [item for item in items if not isinstance(item, str)]  # none, after the check above
+        elements = [item for item in items if not isinstance(item, str)]
         if _animations(elements):
             host = _free(cast("Element", self))
             host.extend([_free(item) for item in elements])
@@ -68,7 +68,7 @@ class Composable(_Host):
             return NotImplemented
         if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
-        elements = [item for item in items if not isinstance(item, str)]  # none, after the check above
+        elements = [item for item in items if not isinstance(item, str)]
         if _animations(elements):
             cast("Element", self).extend([_free(item) for item in elements])
             return self
@@ -88,7 +88,7 @@ class Composable(_Host):
             return NotImplemented
         if any(isinstance(item, str) or not getattr(item, "_groupable", True) for item in items):
             return NotImplemented
-        elements = [item for item in items if not isinstance(item, str)]  # none, after the check above
+        elements = [item for item in items if not isinstance(item, str)]
         return Group(*(_free(item) for item in (*elements, cast("Element", self))))
 
 

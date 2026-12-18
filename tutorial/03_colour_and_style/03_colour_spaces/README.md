@@ -73,7 +73,7 @@ press
 ```
 
 ```text
-device-cmyk(0.5813 0.3365 0.0226 0.0005)
+device-cmyk(0.9129 0.4811 0 0)
 ```
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="388"></p>
@@ -90,7 +90,7 @@ print(proof)
 
 ```text
 ['srgb', 'display-p3', 'coated-cmyk']
-#df6033 icc-color(coated-cmyk-ed75fc, 0.0024, 0.7371, 0.8025, 0)
+#e64a22 icc-color(coated-cmyk-9f4ceb, 0, 0.8729, 1, 0)
 ```
 
 ## A color space of your own

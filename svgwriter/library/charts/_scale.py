@@ -148,7 +148,7 @@ class LogScale(Scale):
 
 
 class BandScale(Scale):
-    """Equal bands, one per category; ``map`` gives band centres for category indexes."""
+    """Equal bands, one per category; ``map`` gives band centers for category indexes."""
 
     def __init__(self, categories: Sequence[str], start: float, end: float, *, gap: float = 0.0) -> None:
         self.categories = list(categories)

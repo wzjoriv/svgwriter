@@ -104,7 +104,7 @@ class _Baker:
         return made
 
     def transform(self, element: Element, target: Element, matrices: Sequence[Matrix]) -> list[Element]:
-        """Animations of ``translate``, then ``rotate``, ``skewX`` and ``scale`` about the element's centre.
+        """Animations of ``translate``, then ``rotate``, ``skewX`` and ``scale`` about the element's center.
 
         Relative to the first transform when it is invertible (all additive), else replacing it.
         """

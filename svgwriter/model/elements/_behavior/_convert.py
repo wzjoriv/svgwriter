@@ -258,7 +258,7 @@ class Convertible(Transformable):
         The geometric box grows by half the stroke width, by markers and by the filter's effects
         (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the
         union of their children's visual boxes. Layouts and :meth:`Document.fit_to_content` measure this box,
-        so shadows and glows keep clear of neighbours; :attr:`bbox` stays the geometry.
+        so shadows and glows keep clear of neighbors; :attr:`bbox` stays the geometry.
 
         Returns
         -------
@@ -332,7 +332,7 @@ class Convertible(Transformable):
             Pixels per user unit. Defaults to 1.0.
         pixels : (int, int) or int, optional
             Exact output ``(columns, rows)``, or one int for a square; the
-            element is fitted and centred, and *scale* is ignored. Defaults to None.
+            element is fitted and centered, and *scale* is ignored. Defaults to None.
         padding : float, optional
             Extra margin in user units. Defaults to 0.0.
         background : color, optional
@@ -379,7 +379,7 @@ class Convertible(Transformable):
 
 
 def _fit(box: BBox, size: tuple[int, int]) -> tuple[BBox, float]:
-    """Grow *box* about its centre to the aspect of *size*; return it with the matching scale."""
+    """Grow *box* about its center to the aspect of *size*; return it with the matching scale."""
     columns, rows = size
     scale = min(columns / box.width, rows / box.height) if box.width and box.height else 1.0
     width, height = columns / scale, rows / scale

@@ -74,7 +74,7 @@ def icon_css(family: str, font: str, css_format: str, prefix: str, icons: dict[s
 
 
 def cheatsheet(info: FontInfo, glyphs: list[GlyphRecord], columns: int | None) -> Document:
-    """A grid of glyph outlines labelled with name and code point.
+    """A grid of glyph outlines labeled with name and code point.
 
     Parameters
     ----------

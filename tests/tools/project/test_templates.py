@@ -1,4 +1,4 @@
-"""The preset templates model good structure: colours only in theme.toml, components that return what they
+"""The preset templates model good structure: colors only in theme.toml, components that return what they
 made, and a README in every standalone preset."""
 
 from __future__ import annotations

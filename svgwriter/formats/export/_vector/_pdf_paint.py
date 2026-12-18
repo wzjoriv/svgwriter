@@ -150,7 +150,7 @@ def _tiling(painter: _Painter, pattern: Any, matrix: Matrix) -> Element | None:
 def _faded_gradient(cell: Any) -> Element | None:
     """The gradient of a cell that only paints a gradient under a luminosity mask of the same gradient geometry.
 
-    This is how translucent gradient stops are written to PDF; the mask's grey levels become the stop
+    This is how translucent gradient stops are written to PDF; the mask's gray levels become the stop
     opacities again. None when the cell is anything else.
     """
     from ....model.color.color import Color

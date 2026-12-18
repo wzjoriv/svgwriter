@@ -1,4 +1,4 @@
-"""Every registry kind is wired the same way: entry-point group, catalogue, preview and docs row.
+"""Every registry kind is wired the same way: entry-point group, catalog, preview and docs row.
 
 A new kind fails here until it is placed in each table below (or, with a reason, in an exemption).
 """
@@ -48,7 +48,7 @@ NO_CATALOGUE = frozenset({"animation", "callout", "converter", "event", "font", 
 
 NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event", "format", "interaction",
                         "interpolator", "profile", "project_preset", "renderer"})
-"""Kinds whose entries are not drawable: their catalogue sheet shows names only."""
+"""Kinds whose entries are not drawable: their catalog sheet shows names only."""
 
 
 def test_the_tables_cover_every_kind() -> None:

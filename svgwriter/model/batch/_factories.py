@@ -39,11 +39,11 @@ def circles(cx: ArrayLike, cy: ArrayLike, r: ArrayLike = 1.0, *, fill: Any = Non
     Parameters
     ----------
     cx, cy : float or array_like
-        Centres.
+        Centers.
     r : float or array_like, optional
         Radii. Defaults to 1.
-    fill, stroke : paint, list of colours or array, optional
-        One paint for all, a list of colours, an ``(N, 3|4)`` RGB(A) array (``0..1`` floats or
+    fill, stroke : paint, list of colors or array, optional
+        One paint for all, a list of colors, an ``(N, 3|4)`` RGB(A) array (``0..1`` floats or
         ``0..255`` integers; alpha becomes ``fill-opacity``) or a :func:`colormap`. Default to None.
     opacity : float or array_like, optional
         Opacity of each item. Defaults to None.
@@ -90,7 +90,7 @@ def points(x: ArrayLike, y: ArrayLike, size: ArrayLike = DEFAULT_DOT_SIZE, *, fi
         Positions.
     size : float or array_like, optional
         Diameters. Defaults to 2.
-    fill : paint, list of colours or array, optional
+    fill : paint, list of colors or array, optional
         As for :func:`circles`. Defaults to None.
     opacity : float or array_like, optional
         Opacity of each dot. Defaults to None.
@@ -124,7 +124,7 @@ def rects(x: ArrayLike, y: ArrayLike, width: ArrayLike, height: ArrayLike, *, rx
         Sizes.
     rx, ry : float or array_like, optional
         Corner radii. Default to None.
-    fill, stroke : paint, list of colours or array, optional
+    fill, stroke : paint, list of colors or array, optional
         As for :func:`circles`. Default to None.
     opacity : float or array_like, optional
         Opacity of each item. Defaults to None.
@@ -159,7 +159,7 @@ def lines(x1: ArrayLike, y1: ArrayLike, x2: ArrayLike, y2: ArrayLike, *, stroke:
     ----------
     x1, y1, x2, y2 : float or array_like
         End points.
-    stroke : paint, list of colours or array, optional
+    stroke : paint, list of colors or array, optional
         As for :func:`circles`. Defaults to None.
     opacity : float or array_like, optional
         Opacity of each item. Defaults to None.
@@ -195,7 +195,7 @@ def polylines(points: Any, *, closed: bool = False, fill: Any = None, stroke: An
         An ``(N, K, 2)`` array, or a list of ``(K_i, 2)`` vertex arrays of different lengths.
     closed : bool, optional
         Make ``<polygon>`` items. Defaults to False.
-    fill, stroke : paint, list of colours or array, optional
+    fill, stroke : paint, list of colors or array, optional
         As for :func:`circles`. Default to None.
     opacity : float or array_like, optional
         Opacity of each item. Defaults to None.
@@ -239,7 +239,7 @@ def texts(text: Any, x: ArrayLike, y: ArrayLike, *, fill: Any = None, opacity: A
         The texts.
     x, y : float or array_like
         Positions of each text's anchor point on its baseline.
-    fill : paint, list of colours or array, optional
+    fill : paint, list of colors or array, optional
         As for :func:`circles`. Defaults to None.
     opacity : float or array_like, optional
         Opacity of each item. Defaults to None.
@@ -270,7 +270,7 @@ def instances(shape: Element, x: ArrayLike, y: ArrayLike, *, angle: ArrayLike = 
     """Copies of any element, each placed, turned and scaled on its own, written as ``<use>``.
 
     The element is copied once into the batch's ``<defs>``; each instance puts the element's
-    anchor (its centre unless set) at ``(x, y)``.
+    anchor (its center unless set) at ``(x, y)``.
 
     Parameters
     ----------
@@ -282,7 +282,7 @@ def instances(shape: Element, x: ArrayLike, y: ArrayLike, *, angle: ArrayLike = 
         Rotation of each copy in degrees, clockwise on screen. Defaults to 0.
     scale : float or array_like, optional
         Uniform scale of each copy. Defaults to 1.
-    fill : paint, list of colours or array, optional
+    fill : paint, list of colors or array, optional
         As for :func:`circles`; it shows where the shape leaves ``fill`` unset. Defaults to None.
     opacity : float or array_like, optional
         Opacity of each copy. Defaults to None.

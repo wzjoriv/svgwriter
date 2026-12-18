@@ -74,7 +74,7 @@ class Registry(Generic[T], Drawable):
     """
 
     def __svgwriter__(self) -> Any:
-        """A catalogue sheet: each entry's name under a sample of it (``doc.add(svg.registry.effect)``, notebook display)."""
+        """A catalog sheet: each entry's name under a sample of it (``doc.add(svg.registry.effect)``, notebook display)."""
         from ._previews import registry_picture
 
         return registry_picture(self)
@@ -319,7 +319,7 @@ class Registry(Generic[T], Drawable):
 class Catalogue(Generic[T], Drawable):
     """A read-only view of a registry: the entries by name, built-in and registered ones alike.
 
-    Catalogues (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry
+    Catalogs (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry
     under ``svg.registry.<kind>``. An entry is also an attribute (``svg.themes.dark``).
 
     Parameters
@@ -337,7 +337,7 @@ class Catalogue(Generic[T], Drawable):
     """
 
     def __svgwriter__(self) -> Any:
-        """The catalogue sheet of the registry it views (``doc.add(svg.themes)``, notebook display)."""
+        """The catalog sheet of the registry it views (``doc.add(svg.themes)``, notebook display)."""
         return self._registry.__svgwriter__()
 
     def __init__(self, registry: Registry[T]) -> None:

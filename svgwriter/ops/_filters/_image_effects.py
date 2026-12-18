@@ -95,7 +95,7 @@ def _flood(primitive: Element) -> Any:
 
 
 def _convolve(primitive: Element, first: Any) -> Any:
-    """``feConvolveMatrix``: the kernel turned 180 degrees (skia correlates), normalised.
+    """``feConvolveMatrix``: the kernel turned 180 degrees (skia correlates), normalized.
 
     Without ``preserveAlpha`` the bias is scaled by the source alpha, so it lifts only
     what is painted; skia adds a bias uniformly, in 0..255, which serves ``preserveAlpha``.

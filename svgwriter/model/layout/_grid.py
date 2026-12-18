@@ -83,7 +83,7 @@ class Grid(Layout):
     justify : {"start", "center", "end", "stretch"}, optional
         Horizontal placement in each cell, like CSS ``justify-items``. Defaults to ``"stretch"``.
     measure : {"visual", "geometry"}, optional
-        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbours
+        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors
         keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.
     **kwargs
         `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.

@@ -20,7 +20,7 @@ E = TypeVar("E", bound="Element")
 class DefinitionPresets(Registry[Callable[..., D]]):
     """Pattern, filter, gradient or marker presets: functions building a reusable definition.
 
-    Each registered function joins its catalogue (``svg.patterns``, ``svg.filters``, ``svg.gradients``,
+    Each registered function joins its catalog (``svg.patterns``, ``svg.filters``, ``svg.gradients``,
     ``svg.markers``) behind a wrapper that checks it returns the right element: a
     :class:`~svgwriter.Pattern`; a :class:`~svgwriter.Filter`; a :class:`~svgwriter.LinearGradient`,
     :class:`~svgwriter.RadialGradient` or a pattern of blends; a :class:`~svgwriter.Marker`. Use bare, or with

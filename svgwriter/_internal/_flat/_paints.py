@@ -1,5 +1,5 @@
 """
-Fill and stroke paints resolved for flattened items: solid colours and gradient shadings.
+Fill and stroke paints resolved for flattened items: solid colors and gradient shadings.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ def _paint(element: Element, name: str, default: str, rules: list) -> Color | No
 
 
 def _stops(server: Element, rules: list) -> list[tuple[float, Color]]:
-    """The ``(offset, colour)`` stops of a gradient, offsets clamped to ``0..1``."""
+    """The ``(offset, color)`` stops of a gradient, offsets clamped to ``0..1``."""
     from ...model.attributes.cascade import computed
     from ...model.units.lengths import Length
 
@@ -75,7 +75,7 @@ def _stop_color(value: object) -> Color:
 
 
 def _mean_color(stops: list[tuple[float, Color]]) -> Color:
-    """The average colour along a gradient's axis: the solid colour that stands in for it."""
+    """The average color along a gradient's axis: the solid color that stands in for it."""
     from ...model.color.color import Color
 
     offsets = np.maximum.accumulate([0.0, *(offset for offset, _ in stops), 1.0])

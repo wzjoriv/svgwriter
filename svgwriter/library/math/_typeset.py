@@ -272,7 +272,7 @@ def _importable(module: str) -> bool:
 
 
 def _remember(typeset: Group, key: str, source: str, size: float, label: str) -> Equation:
-    """*typeset* as an equation keeping its source and font size, labelled for screen readers."""
+    """*typeset* as an equation keeping its source and font size, labeled for screen readers."""
     from ...model.elements.structure import Title
     from ._equation import Equation
 

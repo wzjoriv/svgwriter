@@ -1,5 +1,5 @@
 """
-Stand-in sRGB colours that carry ink and profile colours through skia's PDF output to be written as device values.
+Stand-in sRGB colors that carry ink and profile colors through skia's PDF output to be written as device values.
 """
 
 from __future__ import annotations
@@ -24,9 +24,9 @@ _ACTIVE: ContextVar[DeviceTable | None] = ContextVar("device_sentinels", default
 
 @dataclass
 class DeviceTable:
-    """The stand-in colour of each ink or profile colour on the pages being drawn.
+    """The stand-in color of each ink or profile color on the pages being drawn.
 
-    Stand-ins are 8-bit sRGB values no sRGB colour of those pages uses, so each maps back to one colour.
+    Stand-ins are 8-bit sRGB values no sRGB color of those pages uses, so each maps back to one color.
 
     Examples
     --------
@@ -63,7 +63,7 @@ class DeviceTable:
         return f"#{self._sentinel(color):06x}"
 
     def lookup(self, rgb: Iterable[float]) -> Color | None:
-        """The colour a stand-in written as 0..1 values stands for, or None for any other colour."""
+        """The color a stand-in written as 0..1 values stands for, or None for any other color."""
         red, green, blue = (min(max(round(float(v) * 255), 0), 255) for v in rgb)
         return self.colors.get((red << 16) | (green << 8) | blue)
 
@@ -74,9 +74,9 @@ def active_table() -> DeviceTable | None:
 
 
 def takes_sentinel(element: Element, name: str) -> bool:
-    """Whether paint *name* of *element* is drawn as vector colour skia writes as an operator.
+    """Whether paint *name* of *element* is drawn as vector color skia writes as an operator.
 
-    Colours under a filter or mask are composited as pixels, and a gradient stop stands in only when every stop of
+    Colors under a filter or mask are composited as pixels, and a gradient stop stands in only when every stop of
     its gradient is in the same ink or profile space, since skia blends stand-ins as sRGB.
     """
     from ...model.color.color import Color
@@ -116,7 +116,7 @@ def _used(roots: Iterable[Element]) -> tuple[set[int], bool]:
 
 @contextmanager
 def device_sentinels(roots: Iterable[Element]) -> Iterator[DeviceTable | None]:
-    """Make a table active while the pages under *roots* are drawn; None when they have no ink or profile colour.
+    """Make a table active while the pages under *roots* are drawn; None when they have no ink or profile color.
 
     Examples
     --------

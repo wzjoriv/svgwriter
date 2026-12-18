@@ -77,7 +77,7 @@ def text_width(content: str, role_name: str) -> float:
 
 def text(content: str, x: float, y: float, role_name: str, anchor: str = "start", *, middle: bool = False,
          rotate: float = 0.0) -> Text:
-    """Real text with a chart role; *middle* centres the line on *y* rather than sitting on it."""
+    """Real text with a chart role; *middle* centers the line on *y* rather than sitting on it."""
     if middle:
         y += font_size(role_name) * TEXT_MIDDLE
     element = Text(content, x=x, y=y, text_anchor=None if anchor == "start" else anchor)

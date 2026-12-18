@@ -28,7 +28,7 @@ ConnectorKind = Literal["straight", "elbow"]
 
 
 def _edge(box: BBox, dx: float, dy: float) -> tuple[float, float]:
-    """Where the ray from the centre of *box* along (dx, dy) leaves it."""
+    """Where the ray from the center of *box* along (dx, dy) leaves it."""
     cx, cy = box.center
     reach = [half / abs(step) for half, step in ((box.width / 2, dx), (box.height / 2, dy)) if step]
     t = min(reach) if reach else 0.0

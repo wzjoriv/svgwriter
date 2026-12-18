@@ -33,7 +33,7 @@ class Shape:
     ops : list of (str, tuple of float)
         ``M``/``L``/``C``/``Z`` operations with absolute coordinates.
     fill, stroke : tuple of float or Color or None
-        RGB paints in 0-1, or colours kept in their own space (spot inks); None means no paint.
+        RGB paints in 0-1, or colors kept in their own space (spot inks); None means no paint.
     fill_opacity, stroke_opacity : float
         Opacity of each paint.
     evenodd : bool
@@ -231,7 +231,7 @@ def string_end(data: bytes, start: int) -> int:
 
 
 def _svg_paint(paint: Paint) -> str | Color:
-    """``#rrggbb`` of an RGB triple, clamped to 0-1; a colour in its own space is kept as it is."""
+    """``#rrggbb`` of an RGB triple, clamped to 0-1; a color in its own space is kept as it is."""
     if isinstance(paint, Color):
         return paint
     r, g, b = (min(1.0, max(0.0, v)) for v in paint)

@@ -50,7 +50,7 @@ builtin_format = format
 
 def paint(element: Element, index: int, kind: str, highlight: set[int] | None, colors: Sequence[Any] | None,
           *, edge: bool = False, start: int = 0) -> Element:
-    """Give series *index* its theme role (colour slot ``start + index``), or its colour from *colors* when given."""
+    """Give series *index* its theme role (color slot ``start + index``), or its color from *colors* when given."""
     role(element, series_role(index, kind, highlight) if highlight else series_role(start + index, kind))
     if edge:
         role(element, "chart.edge")
@@ -130,7 +130,7 @@ class Layer(Group):
         return cast("Layer", plot)
 
     def _place(self, plot: Layer, frame: Frame, start: int) -> None:
-        """Join *plot* and draw only the marks on its *frame*, the first series in colour slot *start*."""
+        """Join *plot* and draw only the marks on its *frame*, the first series in color slot *start*."""
         fields = cast("dict[str, Any]", self.__dict__)
         fields[PLOT] = weakref.ref(plot)
         fields[PLACED] = (frame, start)
@@ -169,7 +169,7 @@ class Layer(Group):
         return 0.0, 0.0
 
     def _marks(self, frame: Frame, start: int) -> list[Element]:
-        """The marks on *frame*, the first series in colour slot *start*."""
+        """The marks on *frame*, the first series in color slot *start*."""
         raise NotImplementedError
 
     def series_names(self) -> list[str]:
@@ -224,7 +224,7 @@ class Chart(Layer):
         return box(self, float(self.width), float(self.height))
 
     def legend(self, *, direction: str = "vertical", swatch: str | None = None) -> Legend:
-        """A legend matching this chart: its series names in its series colours and highlight.
+        """A legend matching this chart: its series names in its series colors and highlight.
 
         Parameters
         ----------

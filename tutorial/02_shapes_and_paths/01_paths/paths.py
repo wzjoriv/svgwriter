@@ -37,7 +37,7 @@ path = (
 trail
 
 # %% [markdown]
-# A marker puts a shape on the end of a line: `marker_end="arrow"` adds an arrow head in the line's colour to
+# A marker puts a shape on the end of a line: `marker_end="arrow"` adds an arrow head in the line's color to
 # show where the route goes.
 
 # %%
@@ -50,7 +50,7 @@ trail
 # %% [markdown]
 # ## A pie chart
 #
-# A slice is a line out from the centre, an arc along the rim and a line back. `arc_to(rx, ry, end)` draws the
+# A slice is a line out from the center, an arc along the rim and a line back. `arc_to(rx, ry, end)` draws the
 # arc; `large=True` picks the long way round, needed only for a slice over half the pie. `rim` works out where a
 # slice meets the rim.
 

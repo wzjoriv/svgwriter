@@ -64,7 +64,7 @@ class TextRun:
     bold, italic : bool
         Weight and slant.
     fill : Color or None
-        Text colour, or None to inherit.
+        Text color, or None to inherit.
     kerning : bool
         Pair kerning on; False for ``font-kerning: none``.
     decorations : tuple of str

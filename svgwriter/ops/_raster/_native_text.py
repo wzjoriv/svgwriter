@@ -5,7 +5,7 @@ Skia's SVG renderer draws no text, so rasters use glyph outlines. A PDF canvas c
 with an embedded font subset, so text whose paint and effects the PDF can reproduce exactly is kept
 as a ``<text>`` leaf and drawn here in z-order, like an image. Characters that need a shaper
 (Devanagari, Arabic, ...) or have no glyph in any font are drawn as outlines inside the same text.
-Colour glyphs (emoji) have no outlines, so every canvas, rasters included, draws them here.
+Color glyphs (emoji) have no outlines, so every canvas, rasters included, draws them here.
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ def draw_text(canvas: skia.Canvas, text: Text, root: Element, view: Matrix, *, o
     view : Matrix
         Maps *root*'s parent coordinates to canvas user units.
     only_color : bool, optional
-        Draw only the colour glyphs (emoji); the rest of the text is drawn as outlines elsewhere.
+        Draw only the color glyphs (emoji); the rest of the text is drawn as outlines elsewhere.
         Defaults to False.
     searchable : bool, optional
         Under each emoji made of several code points, write its characters invisibly, so a PDF
@@ -117,7 +117,7 @@ def draw_text(canvas: skia.Canvas, text: Text, root: Element, view: Matrix, *, o
 
 
 def _draw_color(canvas: skia.Canvas, box: Any, opacity: float, searchable: bool) -> None:
-    """Draw the colour glyphs of *box* at its place and angle; only the fill's opacity applies to them."""
+    """Draw the color glyphs of *box* at its place and angle; only the fill's opacity applies to them."""
     from ..._internal._flat._flatten import _number
     from ..._internal._flat._paints import _paint
     from ..._internal._typography._emoji import draw_glyphs

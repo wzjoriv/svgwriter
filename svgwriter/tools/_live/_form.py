@@ -1,5 +1,5 @@
 """
-The live page's controls: one labelled HTML input per declared control, read back by the page's script.
+The live page's controls: one labeled HTML input per declared control, read back by the page's script.
 """
 
 from __future__ import annotations
@@ -99,7 +99,7 @@ def readouts(controls: Mapping[str, Control], values: Mapping[str, Any]) -> dict
 
 
 def controls_form(controls: Mapping[str, Control], values: Mapping[str, Any], scope: str = "") -> str:
-    """The controls as a form starting at *values*, one labelled group per control; empty without controls.
+    """The controls as a form starting at *values*, one labeled group per control; empty without controls.
 
     *scope* is put before each control's element ids, so forms of several tabs can share a page.
     """

@@ -1,4 +1,4 @@
-"""PDF colour spaces on import: spot inks keep their names and amounts."""
+"""PDF color spaces on import: spot inks keep their names and amounts."""
 
 from __future__ import annotations
 

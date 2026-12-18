@@ -1,5 +1,5 @@
 """
-Vectorised colour arithmetic behind :class:`~svgwriter.model.color.Color` arrays, matching single colours.
+Vectorized color arithmetic behind :class:`~svgwriter.model.color.Color` arrays, matching single colors.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Emoji: one glyph per cluster, in colour where the format allows, never blank without saying so."""
+"""Emoji: one glyph per cluster, in color where the format allows, never blank without saying so."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def _doc(text: str = LINE, **attributes: Any) -> svg.Document:
 
 
 def _chroma(pixels: np.ndarray) -> float:
-    """Largest spread between colour channels over the pixels that are drawn."""
+    """Largest spread between color channels over the pixels that are drawn."""
     drawn = pixels[pixels[..., 3] > 0.5]
     return float((drawn[:, :3].max(axis=1) - drawn[:, :3].min(axis=1)).max()) if len(drawn) else 0.0
 

@@ -1,5 +1,5 @@
 """
-ICC colour management through the ``lcms2`` package: profiles, colours and pixels to sRGB.
+ICC color management through the ``lcms2`` package: profiles, colors and pixels to sRGB.
 """
 
 from __future__ import annotations
@@ -76,14 +76,14 @@ def _intent(name: str | None) -> str:
 
 
 def color_to_srgb(profile: Any, components: list[float], intent: str | None = None) -> tuple[float, float, float] | None:
-    """Convert one colour given in *profile*'s space to sRGB.
+    """Convert one color given in *profile*'s space to sRGB.
 
     Parameters
     ----------
     profile : lcms2.Profile
         The source profile.
     components : list of float
-        The colour components, ``0..1`` per channel (Lab and XYZ in their natural units).
+        The color components, ``0..1`` per channel (Lab and XYZ in their natural units).
     intent : str, optional
         SVG rendering intent such as ``"relative-colorimetric"``. Defaults to perceptual.
 
@@ -125,7 +125,7 @@ def pixels_to_srgb(profile: Any, rgba: np.ndarray, intent: str | None = None) ->
     Returns
     -------
     numpy.ndarray or None
-        ``float32`` ``(H, W, 4)``: sRGB that may leave ``0..1`` for colours outside its gamut,
+        ``float32`` ``(H, W, 4)``: sRGB that may leave ``0..1`` for colors outside its gamut,
         then alpha in ``0..1``; None when the profile cannot describe these pixels.
 
     Examples
@@ -211,7 +211,7 @@ def srgb_to_values(profile: Any, rgb: np.ndarray, intent: str | None = None) -> 
     source = _srgb()
     black = profile.color_space == "CMYK"
     if black:
-        # Pure black prints as black ink only; that needs profiles at both ends, so colours outside sRGB are clipped.
+        # Pure black prints as black ink only; that needs profiles at both ends, so colors outside sRGB are clipped.
         source, data = srgb_profile(), np.clip(data, 0.0, 1.0)
     try:
         out = apply(source, profile, data, intent=_intent(intent), black=black, dtype=np.float32)
@@ -222,14 +222,14 @@ def srgb_to_values(profile: Any, rgb: np.ndarray, intent: str | None = None) -> 
 
 @lru_cache(maxsize=1)
 def _srgb() -> Any:
-    """The sRGB colour space: LittleCMS mirrors negative values like CSS, so out-of-gamut colours stay smooth."""
+    """The sRGB color space: LittleCMS mirrors negative values like CSS, so out-of-gamut colors stay smooth."""
     from lcms2 import spaces
 
     return spaces.srgb
 
 
 def _unbounded_srgb(profile: Any, device: np.ndarray, intent: str | None) -> np.ndarray | None:
-    """LittleCMS to float sRGB that may leave ``0..1`` for colours outside its gamut."""
+    """LittleCMS to float sRGB that may leave ``0..1`` for colors outside its gamut."""
     try:
         rgb = apply(profile, _srgb(), device, intent=_intent(intent), dtype=np.float32)
     except Exception:
@@ -238,12 +238,12 @@ def _unbounded_srgb(profile: Any, device: np.ndarray, intent: str | None) -> np.
 
 
 def channel_names(source: Any) -> tuple[str, ...]:
-    """The channel names of an lcms2 colour space or profile, lowercase for spaces, as the profile spells inks.
+    """The channel names of an lcms2 color space or profile, lowercase for spaces, as the profile spells inks.
 
     Parameters
     ----------
     source : lcms2.Profile or lcms2.spaces.ColorSpace
-        A parsed profile (an nCLR profile with a colorant table gives its ink names) or a colour space.
+        A parsed profile (an nCLR profile with a colorant table gives its ink names) or a color space.
 
     Returns
     -------
@@ -335,7 +335,7 @@ def normalized_domain(source: Any) -> list[tuple[float, float]]:
 
 
 def _is_ink(source: Any) -> bool:
-    """Whether the channels are ink amounts: CMY(K) and nCLR profiles (a colour space's ``3CLR`` is LCh, not ink)."""
+    """Whether the channels are ink amounts: CMY(K) and nCLR profiles (a color space's ``3CLR`` is LCh, not ink)."""
     signature = getattr(source, "color_space", None)
     if signature is None:  # a ColorSpace object
         raw = source.icc_colour_space_signature

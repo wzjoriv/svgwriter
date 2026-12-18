@@ -42,7 +42,7 @@ def _clipped(values: Any) -> tuple[float, float, float]:
 
 
 class ColorChannels:
-    """What a :class:`~svgwriter.model.color.Color` holds and the views read from it, for one colour or many."""
+    """What a :class:`~svgwriter.model.color.Color` holds and the views read from it, for one color or many."""
 
     __slots__ = ()
 
@@ -57,7 +57,7 @@ class ColorChannels:
 
     @property
     def shape(self) -> tuple[int, ...]:
-        """The leading shape: ``()`` for one colour, one entry per axis for a colour array.
+        """The leading shape: ``()`` for one color, one entry per axis for a color array.
 
         Examples
         --------
@@ -71,7 +71,7 @@ class ColorChannels:
     def channels(self) -> np.ndarray:
         """The channels in :attr:`space`, unclipped, as a float array of shape ``shape + (3,)``, without alpha.
 
-        A single colour's channels are read-only; an array's are its own storage, so writing them edits the colours.
+        A single color's channels are read-only; an array's are its own storage, so writing them edits the colors.
 
         Examples
         --------
@@ -85,7 +85,7 @@ class ColorChannels:
 
     @property
     def space(self) -> ColorSpace:
-        """The colour space the channels are in: ``"srgb"``, or the space of CSS text, :meth:`to` or a mix.
+        """The color space the channels are in: ``"srgb"``, or the space of CSS text, :meth:`to` or a mix.
 
         It is a string for the CSS spaces, so ``color.space == "oklch"`` works; ``space.channels`` names the
         channels.
@@ -102,7 +102,7 @@ class ColorChannels:
 
     @property
     def name(self) -> str | None:
-        """The keyword a colour was parsed from (``"red"``), written instead of hex; None otherwise. Not compared.
+        """The keyword a color was parsed from (``"red"``), written instead of hex; None otherwise. Not compared.
 
         Examples
         --------
@@ -114,7 +114,7 @@ class ColorChannels:
 
     @property
     def a(self) -> Any:
-        """Opacity in ``0..1``, 1 when no alpha is set: a float for one colour, an array of :attr:`shape` for many.
+        """Opacity in ``0..1``, 1 when no alpha is set: a float for one color, an array of :attr:`shape` for many.
 
         Examples
         --------
@@ -131,7 +131,7 @@ class ColorChannels:
 
     @property
     def has_alpha(self) -> bool:
-        """Whether alpha is set: a translucent single colour, or an array given an alpha.
+        """Whether alpha is set: a translucent single color, or an array given an alpha.
 
         Examples
         --------
@@ -142,7 +142,7 @@ class ColorChannels:
         return self._alpha is not None
 
     def _values(self, space: str | None = None) -> Any:
-        """One colour's channels in *space* (its own when None) as a tuple of floats, unclipped."""
+        """One color's channels in *space* (its own when None) as a tuple of floats, unclipped."""
         own = self._space
         values = tuple(self._channels.tolist())
         if space is None:
@@ -155,7 +155,7 @@ class ColorChannels:
         return convert(values, own, target)
 
     def _in(self, space: str) -> np.ndarray:
-        """The channels of every colour in *space*, unclipped."""
+        """The channels of every color in *space*, unclipped."""
         target = css_space(space)
         return self._channels if target is self._space else convert_channels(self._channels, self._space, target)
 
@@ -163,7 +163,7 @@ class ColorChannels:
         return np.clip(self._in("srgb"), 0.0, 1.0)
 
     def _view(self) -> tuple[float, float, float]:
-        """One colour's sRGB, clipped, worked out on first read and kept."""
+        """One color's sRGB, clipped, worked out on first read and kept."""
         memo = self._memo
         if memo is None:
             values = self._channels.tolist() if self._space is SRGB else self._values(SRGB)
@@ -171,7 +171,7 @@ class ColorChannels:
         return memo
 
     def to(self, space: ColorSpaceName | Literal["cmyk"] | None = None, *, profile: ProfileLike | None = None) -> Any:
-        """The same colour or colours held in another space, unclipped.
+        """The same color or colors held in another space, unclipped.
 
         Parameters
         ----------
@@ -186,7 +186,7 @@ class ColorChannels:
         Returns
         -------
         Color
-            The colour with :attr:`space` set to `space` and its channels converted; read them with
+            The color with :attr:`space` set to `space` and its channels converted; read them with
             :attr:`channels`. Lab and LCH use a D50 white with L in ``0..100``; hues are in degrees.
 
         Raises

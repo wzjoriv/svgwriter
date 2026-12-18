@@ -123,7 +123,7 @@ class Output:
         Parameters
         ----------
         stroke : str, optional
-            Outline colour. Defaults to sky blue.
+            Outline color. Defaults to sky blue.
         stroke_width : float, optional
             Outline width in user units. Defaults to None: a hairline scaled to the drawing.
         bounds : bool, optional
@@ -309,7 +309,7 @@ class Output:
         padding : float, optional
             Margin around the content, in user units. Defaults to 0.0.
         background : str or Color, optional
-            Background colour. Defaults to None (transparent).
+            Background color. Defaults to None (transparent).
 
         Returns
         -------
@@ -341,7 +341,7 @@ class Output:
         """Preview on screen how the document will look printed with an ICC profile.
 
         The page is rendered on white paper, converted to the printer's ink as an export with
-        the same `icc` and `intent` would, and converted back for the screen, so colours the
+        the same `icc` and `intent` would, and converted back for the screen, so colors the
         printer cannot reach look as they will on paper.
 
         Parameters
@@ -352,8 +352,8 @@ class Output:
             The rendering intent, as for the export. ``"absolute-colorimetric"`` also shows the
             paper's own tint. Defaults to None, relative colorimetric with black point compensation.
         gamut_warning : bool or color, optional
-            Paint colours the printer cannot reproduce in one flat colour: True for magenta, or
-            any colour. Defaults to False.
+            Paint colors the printer cannot reproduce in one flat color: True for magenta, or
+            any color. Defaults to False.
         scale : float, optional
             Pixels per user unit. Defaults to 1.0.
         dpi : float, optional
@@ -679,7 +679,7 @@ class Output:
           ``Text`` for text, images for pictures), so saved PDF and SVG figures stay vector.
           ``extent=(left, right, bottom, top)`` in data units places the page (top-left corner at
           ``(left, top)``, as in ``imshow``) and defaults to the axes' current limits;
-          ``keep_aspect=True`` keeps the page's proportions on screen, centred in the extent;
+          ``keep_aspect=True`` keeps the page's proportions on screen, centered in the extent;
           ``zorder=3`` stacks the drawing among the plot's artists; ``fallback="image"`` draws elements with
           filters or masks as a picture at ``dpi=192`` (pixels per inch as drawn), ``"drop"`` keeps them as
           shapes without the effect. Returns the artists in paint order.
@@ -724,7 +724,7 @@ class Output:
         and masks become a picture of the element, text under them included. Text is real ``Text`` in
         the font file the renderer picks (registered and project fonts, weights, variable axes and
         per-character fallback), at the renderer's glyph positions, with its stroke as a path effect;
-        text matplotlib cannot set (gradient paint, decoration, scripts that need shaping, colour emoji)
+        text matplotlib cannot set (gradient paint, decoration, scripts that need shaping, color emoji)
         is drawn as outlines. matplotlib hints glyphs differently, so text looks slightly crisper than
         :meth:`rasterize`, and clipped text is drawn as paths so the clip applies.
 

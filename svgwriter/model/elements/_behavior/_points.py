@@ -59,7 +59,7 @@ class Points(_Host):
         gap : float, optional
             Space between the two boxes. Defaults to 0 (touching).
         align : {"center", "left", "right"}, optional
-            Which vertical edges or centres line up. Defaults to ``"center"``.
+            Which vertical edges or centers line up. Defaults to ``"center"``.
 
         Returns
         -------
@@ -98,7 +98,7 @@ class Points(_Host):
         gap : float, optional
             Space between the two boxes. Defaults to 0.
         align : {"center", "left", "right"}, optional
-            Which vertical edges or centres line up. Defaults to ``"center"``.
+            Which vertical edges or centers line up. Defaults to ``"center"``.
 
         Returns
         -------
@@ -134,7 +134,7 @@ class Points(_Host):
         gap : float, optional
             Space between the two boxes. Defaults to 0.
         align : {"center", "top", "bottom", "baseline"}, optional
-            Which horizontal edges or centres line up. ``"baseline"`` lines up
+            Which horizontal edges or centers line up. ``"baseline"`` lines up
             the first baselines of two texts (:class:`Text`,
             :class:`TextBlock`). Defaults to ``"center"``.
 
@@ -177,7 +177,7 @@ class Points(_Host):
         gap : float, optional
             Space between the two boxes. Defaults to 0.
         align : {"center", "top", "bottom", "baseline"}, optional
-            Which horizontal edges or centres line up; see :meth:`right_of`.
+            Which horizontal edges or centers line up; see :meth:`right_of`.
             Defaults to ``"center"``.
 
         Returns
@@ -243,7 +243,7 @@ class Points(_Host):
 
     @property
     def center(self) -> Point:
-        """Centre of :attr:`bbox`; assign a point (``a.center = b.center``) to move it there."""
+        """Center of :attr:`bbox`; assign a point (``a.center = b.center``) to move it there."""
         return self._read_point("center")
 
     @center.setter
@@ -324,7 +324,7 @@ class Points(_Host):
 
 
 class BaselinePoints(_Host):
-    """Points on the first baseline of a text, at the left, centre and right of its box.
+    """Points on the first baseline of a text, at the left, center and right of its box.
 
     Examples
     --------

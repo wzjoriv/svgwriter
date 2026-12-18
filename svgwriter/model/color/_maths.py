@@ -1,5 +1,5 @@
 """
-Channel arithmetic, clipping, gamut mapping and compositing of a color; colour arrays override each with numpy.
+Channel arithmetic, clipping, gamut mapping and compositing of a color; color arrays override each with numpy.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ def _divide(a: float, b: float) -> float:
 
 
 class ColorMaths(ColorChannels, VectorMaths):
-    """Arithmetic and compositing shared by :class:`~svgwriter.model.color.Color` and colour arrays."""
+    """Arithmetic and compositing shared by :class:`~svgwriter.model.color.Color` and color arrays."""
 
     __slots__ = ()
 
@@ -69,7 +69,7 @@ class ColorMaths(ColorChannels, VectorMaths):
         """Channel by channel in this color's space: ``color + other``.
 
         `other` is a color in the same space, a number, or an array: one whose last axis has one entry per
-        channel applies per channel, any other applies per color. Alpha is this color's. Colours in different
+        channel applies per channel, any other applies per color. Alpha is this color's. Colors in different
         spaces raise ``TypeError``: convert one first with :meth:`to`.
 
         Examples

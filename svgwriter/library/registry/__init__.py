@@ -3,14 +3,14 @@
 Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
 effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape_3d``) and
 materials register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
-the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), colour spaces by a call
+the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
 (``svg.registry.profile(name, path)``), events by a call
 (``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
 components (``svg.registry.component``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
 taken name raises an error naming its owner, built-in presets included; ``replace=True`` replaces one on
-purpose. Registered patterns, filters, gradients, markers and effects join their catalogues
+purpose. Registered patterns, filters, gradients, markers and effects join their catalogs
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
 built-in ones, and registered themes, renderers and formats join ``svg.themes``, ``svg.renderers`` and
 ``svg.formats``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see

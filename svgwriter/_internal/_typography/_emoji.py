@@ -1,5 +1,5 @@
 """
-Colour glyphs (emoji): drawing them on a skia canvas and rendering them as images for formats without colour fonts.
+Color glyphs (emoji): drawing them on a skia canvas and rendering them as images for formats without color fonts.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: 
     place : Matrix
         A rotation, uniform scale and translation.
     paint : skia.Paint
-        The paint; colour glyphs only take its opacity.
+        The paint; color glyphs only take its opacity.
 
     Examples
     --------
@@ -121,7 +121,7 @@ def color_glyph_boxes(document: Document) -> Iterator[tuple[GlyphBox, Matrix, fl
     Yields
     ------
     (GlyphBox, Matrix, float)
-        The glyph box holding the colour glyphs, the matrix from the box's frame (origin on the
+        The glyph box holding the color glyphs, the matrix from the box's frame (origin on the
         baseline) to the page (``viewBox`` included) and the fill opacity.
 
     Examples
@@ -163,7 +163,7 @@ def color_glyph_boxes(document: Document) -> Iterator[tuple[GlyphBox, Matrix, fl
 def color_glyph_images(document: Document, pixels_per_em: float = EMOJI_PIXELS_PER_EM) -> list[tuple[Pixels, Matrix]]:
     """Each emoji of *document* rendered to pixels, with the matrix from their grid to the page.
 
-    Formats that cannot show colour fonts (EPS, TikZ) place these images instead.
+    Formats that cannot show color fonts (EPS, TikZ) place these images instead.
 
     Parameters
     ----------
@@ -196,8 +196,8 @@ def color_glyph_images(document: Document, pixels_per_em: float = EMOJI_PIXELS_P
 def color_glyph_cells(document: Document, pixels_per_em: float) -> list[Item]:
     """Each emoji of *document* as filled pixel cells, for vector formats that cannot embed images (TikZ).
 
-    Colours and opacities are rounded to ``EMOJI_CELL_LEVELS`` steps so neighbouring pixels merge:
-    each row's runs of one colour become one rectangle, and each colour one path.
+    Colors and opacities are rounded to ``EMOJI_CELL_LEVELS`` steps so neighboring pixels merge:
+    each row's runs of one color become one rectangle, and each color one path.
 
     Parameters
     ----------

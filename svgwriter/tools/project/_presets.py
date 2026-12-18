@@ -154,7 +154,7 @@ def _chosen(files: dict[Path, bytes], size: SizeChoice | None, theme: str | None
     target, key = (theme_file, None) if theme_file in files else (manifest, "theme")
     document = tomlkit.parse(files[target].decode("utf-8"))
     if key is None and document.get("extends") != theme:
-        document.pop("palette", None)   # the preset's colours suit its own theme; the chosen one brings its own
+        document.pop("palette", None)   # the preset's colors suit its own theme; the chosen one brings its own
     _unstyled(document if key is None else document["project"], key or "extends", theme)
     files[target] = tomlkit.dumps(document).encode("utf-8")
 

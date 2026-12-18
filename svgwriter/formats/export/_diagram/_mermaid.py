@@ -41,7 +41,7 @@ __all__ = ["Flowchart", "parse_flowchart", "draw_flowchart"]
 
 @dataclass
 class Node:
-    """A flowchart node: id, label, shape and, after layout, its centre and size."""
+    """A flowchart node: id, label, shape and, after layout, its center and size."""
 
     id: str
     label: str
@@ -221,7 +221,7 @@ def _ranks(chart: Flowchart) -> dict[str, int]:
 
 
 def _order(chart: Flowchart, rank: dict[str, int]) -> list[list[str]]:
-    """Nodes per rank, reordered by the barycentre of their neighbours to reduce crossings."""
+    """Nodes per rank, reordered by the barycenter of their neighbors to reduce crossings."""
     layers: list[list[str]] = [[] for _ in range(max(rank.values(), default=0) + 1)]
     for node in chart.nodes:
         layers[rank[node]].append(node)
@@ -246,7 +246,7 @@ def _order(chart: Flowchart, rank: dict[str, int]) -> list[list[str]]:
 
 
 def _place(chart: Flowchart, layers: list[list[str]]) -> None:
-    """Centres from ranks and order, then rotated for the flowchart direction."""
+    """Centers from ranks and order, then rotated for the flowchart direction."""
     horizontal = chart.direction in ("LR", "RL")
     rank_offset = 0.0
     for layer in layers:
@@ -294,7 +294,7 @@ def _shape(node: Node) -> Any:
 
 
 def _clip_to(node: Node, toward: tuple[float, float]) -> tuple[float, float]:
-    """The point where the segment from the node centre toward *toward* leaves the node's box (or circle)."""
+    """The point where the segment from the node center toward *toward* leaves the node's box (or circle)."""
     dx, dy = toward[0] - node.x, toward[1] - node.y
     if not dx and not dy:
         return node.x, node.y

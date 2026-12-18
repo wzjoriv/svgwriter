@@ -146,17 +146,17 @@ EFFECT_PRESETS: Final = {
 }
 """PowerPoint ``presetClass`` and ``presetID`` per effect kind (Appear, Fade, Grow/Shrink, Spin, Change Fill Color, Custom Path)."""
 COLOR_ATTRIBUTES: Final = {"fill": "fillcolor", "stroke": "stroke.color"}
-"""SVG paint attributes and the PowerPoint shape properties a colour effect animates."""
+"""SVG paint attributes and the PowerPoint shape properties a color effect animates."""
 STAR_INNER_RATIO: Final = 0.382
 """Inner radius of a five-point star preset as a share of its outer radius."""
 LEVEL_INDENT: Final = 457200
 """Left margin per outline level of a paragraph that sets none, in EMU (0.5 in)."""
 SCHEME_ALIASES: Final = {"bg1": "lt1", "tx1": "dk1", "bg2": "lt2", "tx2": "dk2"}
-"""Theme colour names used in shapes and the colour-scheme slots they stand for."""
+"""Theme color names used in shapes and the color-scheme slots they stand for."""
 WORD_THEME_COLORS: Final = {"dark1": "dk1", "light1": "lt1", "text1": "dk1", "background1": "lt1", "dark2": "dk2",
                             "light2": "lt2", "text2": "dk2", "background2": "lt2", "hyperlink": "hlink",
                             "followedHyperlink": "folHlink"}
-"""Word's ``themeColor`` names and the colour-scheme slots they stand for (accents keep their names)."""
+"""Word's ``themeColor`` names and the color-scheme slots they stand for (accents keep their names)."""
 STYLE_LINE_WIDTH: Final = 1.0 / PT_PER_INCH * PX_PER_INCH
 """Outline width (1 pt, in user units) of a shape painted by its style's line reference."""
 THEME_RELATIONSHIP: Final = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"

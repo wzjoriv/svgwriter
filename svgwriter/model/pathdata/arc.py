@@ -25,13 +25,13 @@ __all__ = ["CenterArc", "endpoint_to_center"]
 class CenterArc(Drawable):
     """An elliptical arc in center parameterization.
 
-    Describes the arc by the ellipse centre, radii and rotation plus a start
+    Describes the arc by the ellipse center, radii and rotation plus a start
     angle and a signed sweep, which is easier to sample than the endpoint form.
 
     Parameters
     ----------
     cx, cy : float
-        Centre of the ellipse.
+        Center of the ellipse.
     rx, ry : float
         Radii of the ellipse along its own axes.
     rotation : float
@@ -158,7 +158,7 @@ def endpoint_to_center(
     Returns
     -------
     CenterArc or None
-        The centre form, or ``None`` when the arc degenerates to a straight
+        The center form, or ``None`` when the arc degenerates to a straight
         line (zero radius or coincident endpoints).
 
     See Also

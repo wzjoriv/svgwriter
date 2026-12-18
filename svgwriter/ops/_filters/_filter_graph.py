@@ -55,7 +55,7 @@ def _framed(primitive: Element, first: Any, second: Any, frame: Frame, area: ski
 def image_filter(filter_element: Element, frame: Frame) -> Any:
     """The ``<filter>`` as one skia image filter; None when it has no primitives.
 
-    Every result is cropped to its primitive subregion and colours mix in the space
+    Every result is cropped to its primitive subregion and colors mix in the space
     ``color-interpolation-filters`` names (``linearRGB`` by default); for ``feDisplacementMap``
     that space applies to the map (``in2``) only.
 

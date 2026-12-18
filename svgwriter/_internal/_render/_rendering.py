@@ -149,7 +149,7 @@ def native_text(text: Text) -> bool:
     """Whether *text* can be drawn as real glyphs with the same look as its outlines.
 
     It can when it and its ancestors carry no filter or mask, every character is painted with a
-    plain colour (no gradient or pattern) and no decoration, and it holds no complex script (Arabic,
+    plain color (no gradient or pattern) and no decoration, and it holds no complex script (Arabic,
     Hebrew, ...), whose shaped glyphs are placed by their outlines.
 
     Parameters
@@ -233,7 +233,7 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
         Texts it accepts stay ``<text>`` elements (to be drawn as real glyphs). Defaults to None,
         which outlines every text.
     color_glyphs : bool, optional
-        Follow each outlined, rendered text that has colour glyphs (emoji, which have no outline)
+        Follow each outlined, rendered text that has color glyphs (emoji, which have no outline)
         with a copy kept as ``<text>``, from which a canvas draws just those glyphs. Defaults to False.
     compact_batches : bool, optional
         Leave compact batches of shapes as they are (their markup draws the same) instead of
@@ -320,14 +320,14 @@ def _has_color(text: Text) -> bool:
 
 
 def _color_layer(text: Text) -> Text:
-    """*text* without its id, kept as ``<text>`` so its colour glyphs are drawn over its outlines."""
+    """*text* without its id, kept as ``<text>`` so its color glyphs are drawn over its outlines."""
     layer = text.clone()
     layer.attributes.pop("id", None)
     return layer
 
 
 def view_matrix(document: Document, width: float, height: float, box: ViewBox | None = None) -> Matrix:
-    """The ``viewBox`` mapping of *document* onto a *width* by *height* page, centred and uniformly scaled."""
+    """The ``viewBox`` mapping of *document* onto a *width* by *height* page, centered and uniformly scaled."""
     from ...model.transform.matrix import IDENTITY, Matrix
 
     box = box or document.root.view_box

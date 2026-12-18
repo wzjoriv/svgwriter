@@ -25,7 +25,7 @@ class GraphData:
 
 
 class GraphAdapter:
-    """Reads one library's graphs; recognised by module name and shape, so the library is never imported early."""
+    """Reads one library's graphs; recognized by module name and shape, so the library is never imported early."""
 
     library: ClassVar[str]
 

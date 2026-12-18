@@ -54,7 +54,7 @@ with doc.group(fill="white"):
 doc
 
 # %% [markdown]
-# Text is a shape too. `text_anchor="middle"` centres it on its `x`.
+# Text is a shape too. `text_anchor="middle"` centers it on its `x`.
 
 # %%
 doc.text("Home", x=WIDTH / 2, y=30, text_anchor="middle", font_family="Georgia, serif", font_size=22)
@@ -62,7 +62,7 @@ doc
 
 # %% [markdown]
 # Save the picture as an SVG file next to this script. Next: [1.2 Units](../02_units/units.py) measures in
-# millimetres, points and inches.
+# millimeters, points and inches.
 
 # %%
 doc.save("01_first_drawing.svg")

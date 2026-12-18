@@ -1,5 +1,5 @@
 """
-Pair kerning between neighbouring characters of a text run, on unless ``font-kerning`` is ``none``.
+Pair kerning between neighboring characters of a text run, on unless ``font-kerning`` is ``none``.
 """
 
 from __future__ import annotations

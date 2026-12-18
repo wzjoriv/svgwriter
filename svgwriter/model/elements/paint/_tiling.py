@@ -1,5 +1,5 @@
 """
-Tiling and rasterising ``<pattern>`` paint servers.
+Tiling and rasterizing ``<pattern>`` paint servers.
 """
 
 from __future__ import annotations

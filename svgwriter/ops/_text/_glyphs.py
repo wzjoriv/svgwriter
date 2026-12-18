@@ -44,7 +44,7 @@ class GlyphBox:
     source : object, optional
         The element the character came from, if any. Defaults to None.
     color : ShapedGlyphs, optional
-        Colour glyphs (an emoji) drawn for the cluster this character starts, which have no
+        Color glyphs (an emoji) drawn for the cluster this character starts, which have no
         outline. Defaults to None.
     ligature : ShapedGlyphs, optional
         The ligature glyph drawn for the characters starting here, when ``font-variant-ligatures``

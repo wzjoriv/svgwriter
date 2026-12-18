@@ -57,7 +57,7 @@ def _tables(values: list[float], kwargs: dict[str, Any], **regions: Any) -> Filt
 
 @filter
 def sharpen(amount: float = SHARPEN_AMOUNT, **kwargs: Any) -> Filter:
-    """Crisper detail: each pixel pushed away from the average of its four neighbours.
+    """Crisper detail: each pixel pushed away from the average of its four neighbors.
 
     Parameters
     ----------
@@ -271,7 +271,7 @@ def noise(amount: float = NOISE_AMOUNT, *, frequency: float = NOISE_FREQUENCY, s
 
     See Also
     --------
-    grain : Fine grey film grain.
+    grain : Fine gray film grain.
 
     Examples
     --------

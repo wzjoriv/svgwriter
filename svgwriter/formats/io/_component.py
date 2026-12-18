@@ -88,7 +88,7 @@ _ROLE_CORNERS: Final = frozenset({"rx", "ry"})
 has none, so checking that a redraw matches leaves them out (the fingerprint keeps them)."""
 _PAINTS: Final = frozenset({"fill", "stroke"})
 _FALLBACK_RE: Final = re.compile(r"(url\([^)]*\))\s+\S+\s*\Z")
-"""A paint reference followed by the solid colour a notebook output adds for viewers without the paint server."""
+"""A paint reference followed by the solid color a notebook output adds for viewers without the paint server."""
 _DIGITS: Final = 2
 """Decimals numbers are compared at, so writing at another precision still matches."""
 _DTYPES: Final = frozenset("biufM")
@@ -107,9 +107,6 @@ class _Damaged(Exception):
 def is_component_uri(uri: str) -> bool:
     """Whether *uri* is the svgwriter namespace (any format version)."""
     return uri.startswith(COMPONENT_NS_BASE)
-
-
-# -- the canonical form and fingerprint ---------------------------------------------------------------
 
 
 def _number(text: str) -> str:
@@ -280,9 +277,6 @@ def _drawn(element: Element, precision: int, context: Element | None) -> ET.Elem
     finally:
         object.__setattr__(element, "parent", None)
     return ET.fromstring(text)
-
-
-# -- parameter values as data -------------------------------------------------------------------------
 
 
 def _descendants(element: Element) -> Iterator[tuple[Element, list[int]]]:
@@ -522,9 +516,6 @@ def build(cls: Maker, params: dict[str, Any], *, exact: bool = True) -> tuple[El
     return element, sorted(rest)
 
 
-# -- saving -------------------------------------------------------------------------------------------
-
-
 def _label(cls: Maker) -> str:
     return cls.__qualname__.rpartition(".")[2]
 
@@ -637,9 +628,6 @@ def warn_notes(notes: set[str] | Counter[str]) -> None:
     for message, count in sorted(counts.items()):
         suffix = f" ({count} objects)" if count > 1 else ""
         warnings.warn(message + suffix, ComponentWarning, stacklevel=4)
-
-
-# -- opening ------------------------------------------------------------------------------------------
 
 
 def _version(uri: str) -> int | None:

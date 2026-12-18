@@ -81,7 +81,7 @@ def _number(value: float) -> str:
 
 
 def point_picture(point: Any) -> Any:
-    """A dot at the point, labelled with its coordinates."""
+    """A dot at the point, labeled with its coordinates."""
     group = _group()
     x, y = float(point[0]), float(point[1])
     group.circle(x, y, STROKE * 2.5, fill=ACCENT)
@@ -132,7 +132,7 @@ def viewbox_picture(box: Any) -> Any:
 
 
 def page_picture(size: Any) -> Any:
-    """The page to scale (longer side 120 px), labelled with its size."""
+    """The page to scale (longer side 120 px), labeled with its size."""
     width, height = float(size.width), float(size.height)
     longest = max(width, height) or 1.0
     scale = PAGE_PREVIEW / longest
@@ -257,7 +257,7 @@ def _role(element: Any, theme: Any, role: str) -> Any:
 
 
 def _inline_shadow(filter_: Any, theme: Any) -> Any:
-    """*filter_* with its theme-shadow floods set to the theme's shadow colour, so another document theme keeps it."""
+    """*filter_* with its theme-shadow floods set to the theme's shadow color, so another document theme keeps it."""
     shadow = theme.style("filter.shadow")
     for node in filter_.iter():
         names = str(node.attributes.get("class", "")).split()
@@ -340,7 +340,7 @@ def resolved_role_picture(found: Any) -> Any:
 
 
 def face_picture(face: Any, size: float = HEADING_SIZE) -> Any:
-    """A line of sample text in the face, labelled with its family, weight and style."""
+    """A line of sample text in the face, labeled with its family, weight and style."""
     group = _group()
     weight = face.weight[0] if isinstance(face.weight, tuple) else face.weight
     label = f"{face.family} {face.subfamily or ''} {weight:g} {face.style}".replace("  ", " ")
@@ -408,7 +408,7 @@ def definition_sample(definition: Any) -> Any:
 
 
 def registry_picture(registry: Any, *, names: list[str] | None = None, title: str | None = None) -> Any:
-    """A catalogue sheet: each entry's name under a small sample of it (at most 36 entries).
+    """A catalog sheet: each entry's name under a small sample of it (at most 36 entries).
 
     *names* limits the sheet to some entries and *title* replaces the heading's kind name.
     """

@@ -22,7 +22,7 @@ print(box.center, box.top_left, box.bottom_right)
 doc
 
 # %% [markdown]
-# Every box has nine named points: its corners, the middles of its edges and its centre. On a copy of the
+# Every box has nine named points: its corners, the middles of its edges and its center. On a copy of the
 # picture, a dot and the name mark each one. `box.point(name)` looks a point up by its name.
 
 # %%

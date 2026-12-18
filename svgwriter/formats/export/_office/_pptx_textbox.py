@@ -195,7 +195,7 @@ def _run_xml(run: TextRun, points: Any) -> str:
 
 
 def text_box(run: Any, share: float | None = None) -> tuple[float, float, float, float, float, float]:
-    """The unrotated box of a text run whose first baseline sits on the run's baseline, turned about its centre.
+    """The unrotated box of a text run whose first baseline sits on the run's baseline, turned about its center.
 
     Parameters
     ----------
@@ -234,7 +234,7 @@ def text_box(run: Any, share: float | None = None) -> tuple[float, float, float,
 
 
 def equation_box(slide: Any, equation: Equation, place: Place) -> None:
-    """An editable PowerPoint equation centred in the box of the equation group it replaces, its source as alt text."""
+    """An editable PowerPoint equation centered in the box of the equation group it replaces, its source as alt text."""
     from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
     from pptx.oxml import parse_xml
 

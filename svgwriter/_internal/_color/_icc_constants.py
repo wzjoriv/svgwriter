@@ -1,5 +1,5 @@
 """
-Constants of ICC colour management: profile keywords, intents and embedded-profile layouts.
+Constants of ICC color management: profile keywords, intents and embedded-profile layouts.
 """
 
 from __future__ import annotations
@@ -54,12 +54,12 @@ ICC_PAINTS: Final = ("fill", "stroke", "stop-color", "flood-color", "lighting-co
 INK_PRECISION: Final = 4
 """Decimals of ink values written straight to a press."""
 SENTINEL_PAINTS: Final = frozenset({"fill", "stroke", "stop-color"})
-"""Paints whose ink or profile colour reaches a PDF page as device values, through a stand-in sRGB colour."""
+"""Paints whose ink or profile color reaches a PDF page as device values, through a stand-in sRGB color."""
 SENTINEL_BARRIERS: Final = frozenset({"filter", "mask"})
-"""Attributes under which colours are composited as pixels, so they keep their sRGB view."""
+"""Attributes under which colors are composited as pixels, so they keep their sRGB view."""
 SENTINEL_START: Final = 0x01FE03
 SENTINEL_STEP: Final = 0x9E3779
-"""The first stand-in colour (24-bit) and the odd stride to the next; an odd stride visits every value once."""
+"""The first stand-in color (24-bit) and the odd stride to the next; an odd stride visits every value once."""
 ICC_COLOR_RE: Final = re.compile(r"^(?P<head>url\([^)]*\)\s*)?(?P<color>.*?)\s*icc-color\((?P<args>[^)]*)\)\s*$",
                                  re.IGNORECASE)
 
@@ -84,13 +84,13 @@ INTENTS: Final = {
 }
 
 GAMUT_TOLERANCE: Final = 2.0
-"""CIEDE2000 difference above which a proof marks a colour as out of gamut: a just-visible difference."""
+"""CIEDE2000 difference above which a proof marks a color as out of gamut: a just-visible difference."""
 GAMUT_WARNING: Final = "magenta"
-"""The colour ``gamut_warning=True`` paints over colours a printer cannot reproduce."""
+"""The color ``gamut_warning=True`` paints over colors a printer cannot reproduce."""
 LIGHTNESS_IGNORED: Final = 1e6
 """CIEDE2000 lightness weight that leaves lightness out of the gamut check."""
 PROOF_LAB: Final = "Lab"
-"""The LittleCMS built-in profile gamut checks compare colours in."""
+"""The LittleCMS built-in profile gamut checks compare colors in."""
 PROFILE_CACHE: Final = 64
 TRANSFORM_CACHE: Final = 64
 """How many LittleCMS transforms (one per pair of ends, intent and black handling) are kept built."""
@@ -114,5 +114,5 @@ PNG_ICC_NAME: Final = b"ICC profile"
 PNG_ICC_DEFLATE: Final = bytes(2)
 """The name's terminating zero and compression method 0 (deflate) of an ``iCCP`` chunk."""
 PNG_COLOR_CHUNKS: Final = frozenset({b"iCCP", b"sRGB", b"gAMA", b"cHRM"})
-"""Colour chunks an embedded profile replaces; PNG allows ``iCCP`` without the others."""
+"""Color chunks an embedded profile replaces; PNG allows ``iCCP`` without the others."""
 

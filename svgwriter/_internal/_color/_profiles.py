@@ -157,10 +157,10 @@ def _profiled_image(image: Element, table: dict[str, ProfileRef]) -> Any:
 
 
 def resolve_profiles(root: Element) -> None:
-    """Draw colour-managed content in sRGB, in place on a render copy.
+    """Draw color-managed content in sRGB, in place on a render copy.
 
-    ``icc-color(name, ...)`` in a fill, stroke, stop, flood or lighting colour is converted
-    through the named ``<color-profile>``; without that profile, its sRGB fallback colour is kept. An ``<image>`` whose
+    ``icc-color(name, ...)`` in a fill, stroke, stop, flood or lighting color is converted
+    through the named ``<color-profile>``; without that profile, its sRGB fallback color is kept. An ``<image>`` whose
     ``color-profile`` names a profile (or ``sRGB``) is decoded with it.
 
     Parameters

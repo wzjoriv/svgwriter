@@ -137,7 +137,7 @@ class TextBox:
     x, y, width, height : float
         The box before rotation, in page units.
     angle : float
-        Rotation about the box centre, in degrees.
+        Rotation about the box center, in degrees.
     source : Element
         The block, for animations tied to it.
 

@@ -59,7 +59,7 @@ def _pair(node: Any, tag: str, default: tuple[float, float]) -> tuple[float, flo
 
 
 def _fields(effect: Any, preset_class: str, size: tuple[float, float]) -> dict[str, Any] | None:
-    """The kind and parameters of one effect node, from its behaviours."""
+    """The kind and parameters of one effect node, from its behaviors."""
     children = effect.find(_p("childTnLst"))
     behaviours = list(children) if children is not None else []
     tags = {b.tag for b in behaviours}

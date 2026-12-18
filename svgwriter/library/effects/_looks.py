@@ -109,7 +109,7 @@ def embossed(element: Element, *, base: ColorLike | None = None, animate: bool =
     element : Element
         The element, or a range of a text.
     base : Color or str, optional
-        Metal color. Defaults to None, the current theme's muted color (a steel grey in the default theme).
+        Metal color. Defaults to None, the current theme's muted color (a steel gray in the default theme).
     animate : bool, optional
         Swing the light so the raised edges catch it in turn. Defaults to True.
 
