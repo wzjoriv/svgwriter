@@ -47,7 +47,7 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
 card("dark")
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="320"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Custom themes" width="320"></p>
 
 `replace` makes a new theme from an existing one: here the dark theme with a pink main color and a serif font.
 A value starting with `=` works like a spreadsheet formula, so `"=readable({palette.primary})"` picks a text
@@ -74,7 +74,7 @@ brand = svg.themes.get("dark").replace(
 card(brand)
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="320"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Custom themes" width="320"></p>
 
 When a nested role looks wrong, ask the theme where its values come from. `resolve` merges the role with its
 parents: `chain` lists the roles it read, nearest last, and `origins` names the role that set each value.
@@ -91,7 +91,7 @@ head
 {'opacity': 'arrow', 'fill': 'arrow.head', 'stroke': 'arrow.head'}
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="305"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Custom themes" width="305"></p>
 
 Themes can live in TOML text files. Changing a theme read from a file keeps its comments and only
 rewrites the values you changed.
@@ -139,7 +139,7 @@ effect = {name = "glow", radius = 4, color = "{palette.primary}", opacity = 0.4}
 effect = "none"       # flat cards: no elevation shadow
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="320"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Custom themes" width="320"></p>
 
 `with theme:` makes a theme the default for every document created inside the block.
 
