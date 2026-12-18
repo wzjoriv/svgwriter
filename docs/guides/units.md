@@ -9,7 +9,7 @@ Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute tak
 rotations read them as degrees. Lengths carry units and combine across them; the result keeps the
 length's unit. A plain number next to a length or angle has a default unit, user units and degrees
 unless you change it; see [Default units](#default-units). Units also size pages and set print resolution; see
-[Print and colour](print-and-colour.md).
+[Print and colour](print-and-color.md).
 
 ```python
 import svgwriter as svg
