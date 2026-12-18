@@ -12,6 +12,7 @@ from ...._internal._constants import PX_PER_INCH
 from ..._constants import PRIORITY_BINARY, TIFF_MAGICS
 from ..._format import Format
 from .._units import dpi_scale
+from ._constants import RASTER_LIMITS
 
 if TYPE_CHECKING:
     from ...._internal._color._icc_output import IccLike, RenderingIntent
@@ -150,18 +151,19 @@ def read_tiff(data: bytes) -> Document:
     return _image_document(Pixels.decode(data))
 
 
-class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY):
+class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY,
+                 limits=RASTER_LIMITS):
     def write(self, document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
               padding: float = 0.0, background: ColorLike | None = None, dpi: float | None = None,
               units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
-              intent: RenderingIntent | None = None, **options: Any) -> bytes:
+              intent: RenderingIntent | None = None) -> bytes:
         """TIFF: lossless RGBA, or CMYK separations through a CMYK ICC profile."""
         return tiff(document, scale=scale, pixels=pixels, padding=padding, background=background, dpi=dpi,
-                    units_per_inch=units_per_inch, icc=icc, intent=intent, **options)
+                    units_per_inch=units_per_inch, icc=icc, intent=intent)
 
-    def read(self, data: bytes, **options: Any) -> Document:
+    def read(self, data: bytes) -> Document:
         """A TIFF image as a document holding one embedded ``<image>`` at its pixel size."""
-        return read_tiff(data, **options)
+        return read_tiff(data)
 
     def recognizes(self, data: bytes) -> bool:
         """The ``II*\\0`` or ``MM\\0*`` byte-order mark."""

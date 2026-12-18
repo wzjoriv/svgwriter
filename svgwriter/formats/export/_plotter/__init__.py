@@ -6,9 +6,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ..._constants import DXF_COMMENT_CODE, GCODE_RE, HPGL_RE, PRIORITY_DIAGRAM, PRIORITY_MARKUP
+from ..._constants import DXF_COMMENT_CODE, GCODE_MODES, GCODE_RE, HPGL_RE, PRIORITY_DIAGRAM, PRIORITY_MARKUP
 from ..._format import Format
 from ..._sniff import code_lines, text_head
+from .._constants import CNC_MODULE, CNC_READ_MODULE
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -209,7 +210,8 @@ def read_gcode(data: bytes, **options: Any) -> Document:
     return read(data.decode("ascii", "replace"), **options)
 
 
-class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority=PRIORITY_MARKUP):
+class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority=PRIORITY_MARKUP,
+                write_options=(f"{CNC_MODULE}:to_dxf",), read_options=(f"{CNC_READ_MODULE}:read_dxf",)):
     def write(self, document: Document, **options: Any) -> str:
         """AutoCAD DXF R12 polylines in mm (``tolerance``, ``unit_mm``)."""
         return dxf(document, **options)
@@ -229,7 +231,8 @@ class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority
         return lines[:2] == ["0", "SECTION"]
 
 
-class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False, priority=PRIORITY_DIAGRAM):
+class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False, priority=PRIORITY_DIAGRAM,
+                 write_options=(f"{CNC_MODULE}:to_hpgl",), read_options=(f"{CNC_READ_MODULE}:read_hpgl",)):
     def write(self, document: Document, **options: Any) -> str:
         """HPGL for pen plotters and vinyl cutters, one pen per colour (``tolerance``, ``unit_mm``)."""
         return hpgl(document, **options)
@@ -245,7 +248,8 @@ class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False
 
 
 class GcodeFormat(Format, name="gcode", extensions=(".gcode", ".nc", ".ngc"), binary=False,
-                  priority=PRIORITY_DIAGRAM):
+                  priority=PRIORITY_DIAGRAM, write_options=(f"{CNC_MODULE}:to_gcode",),
+                  read_options=(f"{CNC_READ_MODULE}:read_gcode",), limits={"mode": GCODE_MODES}):
     def write(self, document: Document, **options: Any) -> str:
         """G-code toolpaths for CNC mills and lasers (``feed``, ``mode``, ``cut_z``, ``tolerance``, ...)."""
         return gcode(document, **options)

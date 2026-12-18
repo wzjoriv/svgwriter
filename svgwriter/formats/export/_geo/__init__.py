@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 from ..._constants import GEOJSON_RE, PRIORITY_DIAGRAM, WKT_RE
 from ..._format import Format
 from ..._sniff import text_head
+from .._constants import GEO_MODULE
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -150,7 +151,8 @@ def read_wkt(data: bytes, **options: Any) -> Document:
     return _document(from_wkt(data.decode("utf-8")), options)
 
 
-class GeoJsonFormat(Format, name="geojson", extensions=(".geojson",), binary=False, priority=PRIORITY_DIAGRAM):
+class GeoJsonFormat(Format, name="geojson", extensions=(".geojson",), binary=False, priority=PRIORITY_DIAGRAM,
+                    write_options=(f"{__name__}:geojson", f"{GEO_MODULE}:features"), read_options=(f"{GEO_MODULE}:draw",)):
     def write(self, document: Document | list[Document], **options: Any) -> str:
         return geojson(_one(document), **options)
 
@@ -163,7 +165,8 @@ class GeoJsonFormat(Format, name="geojson", extensions=(".geojson",), binary=Fal
         return text is not None and GEOJSON_RE.match(text) is not None
 
 
-class WktFormat(Format, name="wkt", extensions=(".wkt",), binary=False, priority=PRIORITY_DIAGRAM):
+class WktFormat(Format, name="wkt", extensions=(".wkt",), binary=False, priority=PRIORITY_DIAGRAM,
+                write_options=(f"{GEO_MODULE}:geometry",), read_options=(f"{GEO_MODULE}:draw",)):
     def write(self, document: Document | list[Document], **options: Any) -> str:
         return wkt(_one(document), **options)
 

@@ -5,8 +5,11 @@ File formats: one class per format declares its name, extensions and how it read
 from __future__ import annotations
 
 import difflib
+import functools
+import importlib
+import inspect
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar, Final
 
@@ -14,12 +17,75 @@ from .._internal._constants import SUGGESTIONS
 from .._internal._losses import reported
 from .._internal._registry import Registry
 from ..errors import UnknownNameError
-from ._constants import DEFAULT_PAGE_OPTION, DEFAULT_PRIORITY, EXTENSION_DOT, SNIFF_PREVIEW
+from ._constants import (
+    DEFAULT_PAGE_OPTION,
+    DEFAULT_PRIORITY,
+    EXTENSION_DOT,
+    OPTION_REFERENCE,
+    SNIFF_PREVIEW,
+    WAYS,
+)
 
 if TYPE_CHECKING:
     from ..document import Document
 
 __all__ = ["FORMATS", "Format", "FormatRegistry"]
+
+OptionLimit = tuple[float | None, float | None] | tuple[str, ...]
+"""A closed range ``(low, high)`` (None for no bound) or the allowed strings of an option."""
+
+
+def _keywords(function: Callable[..., Any]) -> list[str]:
+    """The keyword-only parameters of *function* (a class gives its constructor's)."""
+    return [name for name, parameter in inspect.signature(function).parameters.items()
+            if parameter.kind is inspect.Parameter.KEYWORD_ONLY]
+
+
+def _takes_any(function: Callable[..., Any]) -> bool:
+    return any(parameter.kind is inspect.Parameter.VAR_KEYWORD
+               for parameter in inspect.signature(function).parameters.values())
+
+
+def _expand(declared: Iterable[str]) -> list[str]:
+    """Option names, with each ``"module:object"`` reference replaced by the keyword-only parameters of the object."""
+    names: list[str] = []
+    for entry in declared:
+        if OPTION_REFERENCE in entry:
+            module, _, attribute = entry.partition(OPTION_REFERENCE)
+            names += _keywords(getattr(importlib.import_module(module), attribute))
+        else:
+            names.append(entry)
+    return names
+
+
+def _limit_error(format: str, name: str, value: Any, limit: OptionLimit) -> str | None:
+    """Why *value* breaks *limit*, or None when it keeps it."""
+    if all(isinstance(bound, str) for bound in limit):
+        if value in limit:
+            return None
+        close = difflib.get_close_matches(str(value), [str(choice) for choice in limit], n=1)
+        hint = f"; did you mean {close[0]!r}?" if close else ""
+        return f"{format}: {name} must be {' or '.join(map(repr, limit))}, not {value!r}{hint}"
+    low, high = limit
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return f"{format}: {name} must be a number, not {value!r}"
+    if (low is None or value >= low) and (high is None or value <= high):
+        return None
+    span = (f"from {low:g} to {high:g}" if low is not None and high is not None
+            else f"at least {low:g}" if low is not None else f"at most {high:g}")
+    return f"{format}: {name} must be {span}, not {value!r}"
+
+
+def _checked(method: Any, way: str) -> Callable[..., Any]:
+    """Wrap a format's *way* method (plain, or a ``staticmethod``) so it checks its options first."""
+    function = method.__func__ if isinstance(method, staticmethod) else method
+
+    @functools.wraps(function)
+    def wrapper(self: Format, data: Any, /, **options: Any) -> Any:
+        self.check_options(options, way)
+        return function(data, **options) if isinstance(method, staticmethod) else function(self, data, **options)
+
+    return wrapper
 
 
 def _extensions(values: tuple[str, ...]) -> tuple[str, ...]:
@@ -66,6 +132,14 @@ class Format:
         makes ``doc.save("a.tex")`` write a full LaTeX document. Defaults to {}.
     replace : bool, optional
         Replace a format already registered under the name, a built-in one included. Defaults to False.
+    write_options, read_options : tuple of str, optional
+        Options :meth:`write` and :meth:`read` pass on through ``**options``, besides their own keyword-only
+        parameters: names, or ``"module:function"`` references whose keyword-only parameters are the
+        options (imported on the first check, so declaring them costs nothing). Defaults to (): a method
+        that takes ``**options`` and declares none accepts any option unchecked.
+    limits : dict of str to tuple, optional
+        Allowed values by option: a closed range ``(low, high)`` (None for no bound) or a tuple of
+        allowed strings. Defaults to {}.
     priority : int, optional
         Where :meth:`recognizes` comes in content detection: higher is asked first, so a specific signature
         beats a loose heuristic. Built-in binary signatures use 100, markup 80, TeX 60, diagram languages 40,
@@ -83,6 +157,10 @@ class Format:
     Notes
     -----
     A class line without ``name=`` makes a base class for formats that share code, not a format.
+
+    Every call of :meth:`write` and :meth:`read` checks its options first (:meth:`check_options`): an
+    unknown one raises a ``TypeError`` naming the format, the closest option and every option, and a
+    value outside its ``limits`` a ``ValueError``.
 
     A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,
     ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.
@@ -120,12 +198,17 @@ class Format:
     links: ClassVar[bool] = False
     extension_options: ClassVar[dict[str, dict[str, Any]]] = {}
     priority: ClassVar[int] = DEFAULT_PRIORITY
+    limits: ClassVar[dict[str, OptionLimit]] = {}
+    _declared: ClassVar[dict[str, tuple[str, ...]]] = {}
+    _signatures: ClassVar[dict[str, Callable[..., Any]]] = {}
 
     def __init_subclass__(cls, *, name: str | None = None, extensions: tuple[str, ...] = (),
                           read_extensions: tuple[str, ...] = (), binary: bool = True, multipage: bool = False,
                           page_option: str = DEFAULT_PAGE_OPTION, interactive: bool = False, animated: bool = False, timed: bool = False,
                           links: bool = False, replace: bool = False, priority: int = DEFAULT_PRIORITY,
-                          extension_options: dict[str, dict[str, Any]] | None = None, **kwargs: Any) -> None:
+                          extension_options: dict[str, dict[str, Any]] | None = None,
+                          write_options: tuple[str, ...] = (), read_options: tuple[str, ...] = (),
+                          limits: Mapping[str, OptionLimit] | None = None, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
         if name is None:
             return
@@ -135,9 +218,18 @@ class Format:
         cls.timed = timed
         cls.links = links
         cls.priority = priority
+        cls.limits = dict(limits or {})
+        cls._declared = {"write": tuple(write_options), "read": tuple(read_options)}
+        cls._signatures = {}
+        for way in WAYS:
+            method = cls.__dict__.get(way)
+            if method is not None:
+                cls._signatures[way] = method.__func__ if isinstance(method, staticmethod) else method
         if "write" in cls.__dict__:
-            cls.write = reported(cls.__dict__["write"], cls.name, interactive, animated,  # type: ignore[method-assign]
-                                 links)
+            cls.write = _checked(reported(cls.__dict__["write"], cls.name, interactive, animated,  # type: ignore[method-assign]
+                                          links), "write")
+        if "read" in cls.__dict__:
+            cls.read = _checked(cls.__dict__["read"], "read")  # type: ignore[method-assign]
         cls.extensions = _extensions(extensions)
         cls.read_extensions = _extensions(read_extensions)
         cls.binary = binary
@@ -174,6 +266,78 @@ class Format:
         lowered = os.fspath(key).lower()
         suffix = Path(lowered).suffix or (lowered if lowered.startswith(EXTENSION_DOT) else EXTENSION_DOT + lowered)
         return dict(self.extension_options.get(suffix, {}))
+
+    def option_names(self, way: str = "write") -> tuple[str, ...] | None:
+        """The options :meth:`write` (or :meth:`read`) takes, or None when it passes any on unchecked.
+
+        Parameters
+        ----------
+        way : {"write", "read"}, optional
+            Which method. Defaults to "write".
+
+        Returns
+        -------
+        tuple of str or None
+            The option names in declaration order.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.get("pdf").option_names("read")
+        ('page',)
+        >>> "quality" in svg.formats.get("jpeg").option_names()
+        True
+        """
+        return _option_names(type(self), way)
+
+    def check_options(self, options: Mapping[str, Any], way: str = "write") -> None:
+        """Raise when *options* name an option :meth:`write` (or :meth:`read`) lacks or break its ``limits``.
+
+        Parameters
+        ----------
+        options : mapping of str to Any
+            The keyword options of one call.
+        way : {"write", "read"}, optional
+            Which method. Defaults to "write".
+
+        Raises
+        ------
+        TypeError
+            If an option is unknown; the message names the format, the closest option and every option.
+        ValueError
+            If a value is outside its limit.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> try:
+        ...     svg.formats.get("ico").check_options({"size": 32})
+        ... except TypeError as error:
+        ...     print(error)
+        ico has no write option 'size'; did you mean 'sizes'? (ico write options: sizes, padding)
+        >>> try:
+        ...     svg.formats.get("jpeg").check_options({"quality": 500})
+        ... except ValueError as error:
+        ...     print(error)
+        jpeg: quality must be from 0 to 100, not 500
+        """
+        names = self.option_names(way)
+        if names is not None:
+            for name in options:
+                if name not in names:
+                    close = difflib.get_close_matches(name, names, n=SUGGESTIONS)
+                    hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
+                    other = WAYS[1 - WAYS.index(way)]
+                    if name in (self.option_names(other) or ()):
+                        hint = f"; {name} is a {other} option"
+                    listing = f"{self.name} {way} options: {', '.join(names)}" if names else f"{self.name} takes no {way} options"
+                    raise TypeError(f"{self.name} has no {way} option {name!r}{hint} ({listing})")
+        for name, value in options.items():
+            limit = self.limits.get(name)
+            if limit is not None and value is not None:
+                problem = _limit_error(self.name, name, value, limit)
+                if problem is not None:
+                    raise ValueError(problem)
 
     @property
     def readable(self) -> bool:
@@ -247,6 +411,18 @@ class Format:
     def __repr__(self) -> str:
         ways = "/".join(way for way, able in (("read", self.readable), ("write", self.writable)) if able)
         return f"<format {self.name} {' '.join(self.extensions)} ({ways})>"
+
+
+@functools.cache
+def _option_names(kind: type[Format], way: str) -> tuple[str, ...] | None:
+    function = next((found._signatures[way] for found in kind.__mro__
+                     if way in found.__dict__.get("_signatures", {})), None)
+    if function is None:
+        return ()
+    declared = kind._declared.get(way, ())
+    if _takes_any(function) and not declared:
+        return None
+    return tuple(dict.fromkeys([*_keywords(function), *_expand(declared)]))
 
 
 class FormatRegistry(Registry[Format]):

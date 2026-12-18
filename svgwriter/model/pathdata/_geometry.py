@@ -4,8 +4,8 @@ Walking, normalizing, sampling and node editing of path data.
 
 from __future__ import annotations
 
-from collections.abc import Iterator
 import math
+from collections.abc import Iterator
 from dataclasses import replace
 from typing import TYPE_CHECKING, Final
 

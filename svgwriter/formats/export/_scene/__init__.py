@@ -76,14 +76,15 @@ def read_excalidraw(data: bytes) -> Document:
 class ExcalidrawFormat(
     Format, name="excalidraw", extensions=(".excalidraw",), read_extensions=(".json",), binary=False,
     links=True, priority=PRIORITY_MARKUP,
+    write_options=("svgwriter.formats.export._scene._excalidraw:to_excalidraw",),
 ):
     def write(self, document: Document, **options: Any) -> str:
         """Excalidraw scene JSON (outlines as line elements)."""
         return excalidraw(document, **options)
 
-    def read(self, data: bytes, **options: Any) -> Document:
+    def read(self, data: bytes) -> Document:
         """Excalidraw scene JSON as native SVG shapes, text and images."""
-        return read_excalidraw(data, **options)
+        return read_excalidraw(data)
 
     def recognizes(self, data: bytes) -> bool:
         """A JSON object whose ``"type"`` is ``"excalidraw"``."""

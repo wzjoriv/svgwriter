@@ -8,6 +8,9 @@ import struct
 from typing import Final
 
 __all__ = [
+    "MIN_DPI",
+    "QUALITY_RANGE",
+    "RASTER_LIMITS",
     "CODE_SPAN",
     "IMAGE_HREF",
     "IMAGE_RENDERING_NEAREST",
@@ -71,3 +74,8 @@ CODE_SPAN: Final = 1 << 24
 """How many image pixels 8-bit RGB codes can number, zero included."""
 IMAGE_HREF: Final = "xlink:href"
 IMAGE_RENDERING_NEAREST: Final = "pixelated"
+
+QUALITY_RANGE: Final = (0, 100)
+MIN_DPI: Final = 1
+RASTER_LIMITS: Final = {"quality": QUALITY_RANGE, "dpi": (MIN_DPI, None)}
+"""Allowed values of the raster options: an encoder quality in percent and a resolution of at least one dot per inch."""
