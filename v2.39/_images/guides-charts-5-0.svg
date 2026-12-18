@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="359.9781" height="220.2134" viewBox="-0.0707 1.8693 359.9781 220.2134" version="1.1">
+  <style id="s5d1e78_svgwriter-theme" type="text/css">.s5d1e78_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s5d1e78_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s5d1e78_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s5d1e78_role-chart-label { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s5d1e78_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s5d1e78_role-chart-series-2 { fill:#4f46e5;stroke:none }
+.s5d1e78_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.s5d1e78_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
+  <g svgwriter:component="charts.plot" svgwriter:params="{&quot;layers&quot;:[{&quot;$child&quot;:[2,0]},{&quot;$child&quot;:[2,1]}],&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;right&quot;:[1],&quot;x_label&quot;:null,&quot;y_label&quot;:&quot;Orders&quot;,&quot;right_label&quot;:&quot;Conversion&quot;,&quot;x_range&quot;:null,&quot;y_range&quot;:null,&quot;right_range&quot;:null,&quot;log_x&quot;:false,&quot;log_y&quot;:false,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;right_format&quot;:&quot;{:.1%}&quot;,&quot;ticks&quot;:null}" svgwriter:hash="ecd94315adf57bab">
+    <g transform="translate(43 203)">
+      <text x="22.25" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">Jan</text>
+      <text x="66.75" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">Feb</text>
+      <text x="111.25" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">Mar</text>
+      <text x="155.75" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">Apr</text>
+      <text x="200.25" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">May</text>
+      <text x="244.75" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">Jun</text>
+    </g>
+    <g transform="translate(43 7.7)">
+      <line x1="0" y1="195.3" x2="267" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s5d1e78_role-chart-grid"/>
+      <line x1="0" y1="146.475" x2="267" y2="146.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s5d1e78_role-chart-grid"/>
+      <line x1="0" y1="97.65" x2="267" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s5d1e78_role-chart-grid"/>
+      <line x1="0" y1="48.825" x2="267" y2="48.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s5d1e78_role-chart-grid"/>
+      <line x1="0" y1="0" x2="267" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s5d1e78_role-chart-grid"/>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">0</text>
+      <text x="-6" y="150.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">200</text>
+      <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">400</text>
+      <text x="-6" y="52.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">600</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">800</text>
+      <text x="-33.1" y="97.65" text-anchor="middle" transform="rotate(-90 -33.1 97.65)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-label">Orders</text>
+    </g>
+    <g>
+      <g svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;orders&quot;:[420,510,480,620,590,700]},&quot;labels&quot;:[&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;,&quot;Apr&quot;,&quot;May&quot;,&quot;Jun&quot;],&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;horizontal&quot;:false,&quot;stacked&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="6fd3bf6709d8ed45">
+        <g>
+          <rect x="48.5625" y="100.4675" width="33.375" height="102.5325" rx="2" fill="#0f766e" stroke="none" class="s5d1e78_role-chart-series-1"/>
+          <rect x="93.0625" y="78.4963" width="33.375" height="124.5037" rx="2" fill="#0f766e" stroke="none" class="s5d1e78_role-chart-series-1"/>
+          <rect x="137.5625" y="85.82" width="33.375" height="117.18" rx="2" fill="#0f766e" stroke="none" class="s5d1e78_role-chart-series-1"/>
+          <rect x="182.0625" y="51.6425" width="33.375" height="151.3575" rx="2" fill="#0f766e" stroke="none" class="s5d1e78_role-chart-series-1"/>
+          <rect x="226.5625" y="58.9662" width="33.375" height="144.0338" rx="2" fill="#0f766e" stroke="none" class="s5d1e78_role-chart-series-1"/>
+          <rect x="271.0625" y="32.1125" width="33.375" height="170.8875" rx="2" fill="#0f766e" stroke="none" class="s5d1e78_role-chart-series-1"/>
+          <line x1="43" y1="203" x2="310" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="s5d1e78_role-chart-axis"/>
+        </g>
+      </g>
+      <g svgwriter:component="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;conversion&quot;:[0.021,0.024,0.022,0.03,0.028,0.033]},&quot;x&quot;:null,&quot;labels&quot;:[&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;,&quot;Apr&quot;,&quot;May&quot;,&quot;Jun&quot;],&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:true,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;log&quot;:false,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;colors&quot;:null}" svgwriter:hash="e0dfefde639dfe0f">
+        <g>
+          <path d="M65.25 189.98 L109.75 150.92 L154.25 176.96 L198.75 72.8 L243.25 98.84 L287.75 33.74" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s5d1e78_role-chart-line-2"/>
+          <circle cx="65.25" cy="189.98" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s5d1e78_role-chart-series-2 s5d1e78_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="109.75" cy="150.92" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s5d1e78_role-chart-series-2 s5d1e78_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="154.25" cy="176.96" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s5d1e78_role-chart-series-2 s5d1e78_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="198.75" cy="72.8" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s5d1e78_role-chart-series-2 s5d1e78_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="243.25" cy="98.84" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s5d1e78_role-chart-series-2 s5d1e78_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="287.75" cy="33.74" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s5d1e78_role-chart-series-2 s5d1e78_role-chart-edge" stroke-width="1.5px"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(310 7.7)">
+      <text x="6" y="199.15" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">2.0%</text>
+      <text x="6" y="166.6" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">2.2%</text>
+      <text x="6" y="134.05" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">2.5%</text>
+      <text x="6" y="101.5" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">2.8%</text>
+      <text x="6" y="68.95" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">3.0%</text>
+      <text x="6" y="36.4" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">3.2%</text>
+      <text x="6" y="3.85" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-tick">3.5%</text>
+      <text x="47.8" y="97.65" text-anchor="middle" transform="rotate(-90 47.8 97.65)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s5d1e78_role-chart-label">Conversion</text>
+    </g>
+  </g>
+</svg>

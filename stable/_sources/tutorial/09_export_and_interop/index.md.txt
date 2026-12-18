@@ -10,7 +10,7 @@ After this module you can:
 | # | Lesson | You will build |
 |--:|---|---|
 | 9.1 | [Formats](01_formats/index.md) | One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back |
-| 9.2 | [Print sizes and units](02_print_sizes/index.md) | An A6 postcard in millimetres, printed at 300 dpi |
+| 9.2 | [Print sizes and units](02_print_sizes/index.md) | An A6 postcard in millimeters, printed at 300 dpi |
 | 9.3 | [PowerPoint](03_powerpoint/index.md) | A quarterly review deck with an editable equation |
 | 9.4 | [Import](04_import/index.md) | A café sign made in Inkscape, edited by its names, with a pasted icon, printed to PDF and read back |
 | 9.5 | [Batches](05_batches/index.md) | A 20,000-point scatter plot and a field of 1,500 arrows |

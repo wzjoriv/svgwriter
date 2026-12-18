@@ -113,7 +113,7 @@ drawing.svg    text=1   shapes=4    images=0
 ```
 
 The PDF opens as a drawing again, ready to edit. Next: [9.2 Print sizes and units](../02_print_sizes/index.md)
-measures in millimetres for print.
+measures in millimeters for print.
 
 ```python
 svg.Document.open(formats / "drawing.pdf")

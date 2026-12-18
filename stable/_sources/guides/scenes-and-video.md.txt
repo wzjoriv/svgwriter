@@ -141,7 +141,7 @@ class Garden(svg.Scene):
         self.sun.fill = svg.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
 
 garden = Garden()
-motion = garden.bake(loop=True)   # an SVG that plays the sway and the sun's colour
+motion = garden.bake(loop=True)   # an SVG that plays the sway and the sun's color
 svg.registry.animation.unregister("sway")
 ```
 
@@ -181,16 +181,16 @@ from sample to sample:
 | Change | Baked as |
 |---|---|
 | Numbers in attributes and properties (`x`, `r`, `opacity`, `stroke-width`, `points`, ...) | `<animate>` with `values`/`keyTimes`, interpolated |
-| Colours | `<animate>` between colours, interpolated |
+| Colors | `<animate>` between colors, interpolated |
 | Path `d` | interpolated while the commands keep their shape, switching where they change |
-| Transforms | `<animateTransform>` for translate, then rotate, skew and scale about the element's centre |
+| Transforms | `<animateTransform>` for translate, then rotate, skew and scale about the element's center |
 | `class`, keywords and other text values | `<set>` at each change |
 | Text content | one copy of the text element per text, shown in turn with `visibility` sets |
 | Elements added or removed | `visibility` sets |
 
 Each channel keeps only the keyframes it needs: a straight run becomes two keyframes, and a curve keeps
 as many as hold every sample within `tolerance` (default 0.01, in user units, degrees, scale factors or
-colour channels from 0 to 1). A property set in the inline `style` moves to an attribute, which SMIL
+color channels from 0 to 1). A property set in the inline `style` moves to an attribute, which SMIL
 animates. The document's own SMIL is kept and plays on top of the baked animation, exactly as it plays
 on top of `update` in the video. What SMIL cannot express (an element moving to another parent, an id
 changing, CSS declarations that are not SVG properties, an attribute removed with no initial value) is

@@ -116,7 +116,7 @@ cover
 :align: center
 ```
 
-The author's name is centred on a gold bar along the bottom and cut out of it like a stencil, so the cover
+The author's name is centered on a gold bar along the bottom and cut out of it like a stencil, so the cover
 shows through the letters.
 
 ```python

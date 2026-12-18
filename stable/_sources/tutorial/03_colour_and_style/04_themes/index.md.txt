@@ -10,7 +10,7 @@ Run it from this folder with ``python themes.py``, or open ``themes.ipynb``.
 import svgwriter as svg
 ```
 
-Instead of colours, give shapes a role such as `as_role("box")` or `as_role("title")`. The theme decides
+Instead of colors, give shapes a role such as `as_role("box")` or `as_role("title")`. The theme decides
 how each role looks, so one drawing can wear many looks. Shapes from `svg.paths` come with a role already.
 Roles bring effects too: `card` floats on the theme's elevation shadow, so no shadow is drawn by hand.
 

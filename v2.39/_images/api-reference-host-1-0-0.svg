@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" viewBox="0 0 0 0">
+  <style type="text/css">.s6cf1f1_filtered-1{filter:url(#s6cf1f1_filter1)}</style>
+  <style id="s6cf1f1_svgwriter-theme" type="text/css">.s6cf1f1_role-accent { fill:#b45309;stroke:none }</style>
+  <defs>
+    <filter id="s6cf1f1_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s6cf1f1_feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
+      <feFlood id="s6cf1f1_feFlood1" flood-color="#b45309" flood-opacity="0.45" result="feFlood1-out"/>
+      <feComposite id="s6cf1f1_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect id="s6cf1f1_a" class="s6cf1f1_role-accent s6cf1f1_filtered-1" fill="#b45309" stroke="none"/>
+</svg>

@@ -16,12 +16,17 @@ batch
 color
 ops
 fonts
+formats
 export
 io
 clipboard
 attributes
 units
 paths
+graphs
+geo
+math
+scene3d
 presets
 registry
 theme

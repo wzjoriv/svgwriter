@@ -131,7 +131,7 @@ same. If you changed it after building it (added a child, edited a shape inside)
 instead, so opening the file never loses your edits.
 
 Arguments are saved as data: numbers, strings, booleans, None, lists, tuples, dicts with string keys, numpy
-arrays, colours, lengths, and elements (the object's own children by position, others as SVG). An argument
+arrays, colors, lengths, and elements (the object's own children by position, others as SVG). An argument
 that is not data (a function, an open file) saves the object as plain SVG with a warning naming the class
 and the argument.
 
@@ -338,7 +338,7 @@ with `svg.registry.component.native_for(element, "pptx")`; attach one on the cla
 
 ## Categories and browsing
 
-`svg.components` browses every component like the other catalogues: `list()` names them, `get(name)`
+`svg.components` browses every component like the other catalogs: `list()` names them, `get(name)`
 returns the class or function, and `swatches()` draws a sheet of them, one section per category.
 Only `@svg.component` classes and functions are listed. `@svg.component` takes the category and a small
 preview for the sheet:

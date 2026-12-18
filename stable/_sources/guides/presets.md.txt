@@ -1,10 +1,10 @@
 # Presets
 
-svgwriter ships catalogues of ready-made looks: patterns and gradients to paint with, filters, line
-markers and effects. Each catalogue is a module of functions that build an ordinary element, so the
+svgwriter ships catalogs of ready-made looks: patterns and gradients to paint with, filters, line
+markers and effects. Each catalog is a module of functions that build an ordinary element, so the
 result is plain SVG you can inspect and edit, and each is open to presets of your own.
 
-| Catalogue | Use it as | Builds |
+| Catalog | Use it as | Builds |
 | --- | --- | --- |
 | `svg.patterns` | `fill=svg.patterns.hatch()` | `<pattern>` |
 | `svg.gradients` | `fill=svg.gradients.sunset()` | `<linearGradient>`, `<radialGradient>` or a `<pattern>` of blends |
@@ -14,9 +14,9 @@ result is plain SVG you can inspect and edit, and each is open to presets of you
 
 Every definition goes into the document's `<defs>` when an element refers to it; you never add it there
 yourself. The singular names (`svg.pattern`, `svg.filter`, `svg.marker`) stay the element classes; the
-plural catalogues are what you browse and use, and `svg.registry.<kind>` is what you add your own to.
+plural catalogs are what you browse and use, and `svg.registry.<kind>` is what you add your own to.
 
-Every catalogue browses the same way as `svg.colors` and `svg.themes`: `svg.filters.list()` names the
+Every catalog browses the same way as `svg.colors` and `svg.themes`: `svg.filters.list()` names the
 entries, `svg.filters.get(name)` looks one up from a variable (an unknown name suggests the closest) and
 `svg.filters.swatches()` is a sheet of them all, shown in a notebook. `svg.paths` and `svg.path_effects` do
 the same; `svg.interactions` has `list()` and `get()`.
@@ -56,7 +56,7 @@ bars += svg.VStack(*(svg.rect(0, 0, 160, 22, rx=4, fill=gradient) for gradient i
 :alt: Every built-in gradient
 ```
 
-A blend between distant colors in sRGB, the space SVG interpolates in, turns grey in the middle. The
+A blend between distant colors in sRGB, the space SVG interpolates in, turns gray in the middle. The
 gradient presets sample extra stops in OKLCH, so `blend("red", "blue")` passes through a clear violet.
 `angle=` sets the direction (0 left to right, 90 top to bottom). Gradients are in bounding-box units and
 stretch to the shape; `mesh` layers a radial blend from each corner. Stop colors are numbers, so theme
@@ -113,7 +113,7 @@ Markers are sized in stroke widths, so a thicker line gets a larger head, and tu
 (`orient="auto"`). They take the theme role `arrow.head` unless you pass `color=`. An arrowhead covers
 the end of its line, butt or round, so the line never shows beside the narrowing tip; the tip reaches
 about one stroke width past the line's end. At the start of a line the arrowheads point backwards,
-away from the line. A marker given by name (`marker_end="arrow"`) is drawn in the line's stroke colour
+away from the line. A marker given by name (`marker_end="arrow"`) is drawn in the line's stroke color
 as it is when the document is written, so a stroke changed later, or by an effect, is followed.
 
 ## Effects
@@ -182,7 +182,7 @@ warning naming them.
 
 ## Presets of your own
 
-Add your own with the kind's registry decorator; it joins the catalogue under its name. The rules (names, `replace=True`,
+Add your own with the kind's registry decorator; it joins the catalog under its name. The rules (names, `replace=True`,
 `unregister`, entry points) are in [Extending svgwriter](extending/index.md).
 
 ```python

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="325.7861" height="212.9067" viewBox="-54.6301 -26.5887 325.7861 212.9067" version="1.1">
+  <style id="sacdcaf_svgwriter-theme" type="text/css">.sacdcaf_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.sacdcaf_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sacdcaf_role-chart-label { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
+  <g svgwriter:component="charts.axis" svgwriter:params="{&quot;domain&quot;:{&quot;$tuple&quot;:[0,87]},&quot;size&quot;:240,&quot;side&quot;:&quot;bottom&quot;,&quot;log&quot;:false,&quot;ticks&quot;:5,&quot;grid&quot;:0.0,&quot;label&quot;:&quot;Count&quot;,&quot;format&quot;:null,&quot;baseline&quot;:true,&quot;nice&quot;:true}" svgwriter:hash="51b861752320e4ab">
+    <line x1="0" y1="0" x2="240" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="sacdcaf_role-chart-axis"/>
+    <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacdcaf_role-chart-tick">0</text>
+    <text x="48" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacdcaf_role-chart-tick">20</text>
+    <text x="96" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacdcaf_role-chart-tick">40</text>
+    <text x="144" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacdcaf_role-chart-tick">60</text>
+    <text x="192" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacdcaf_role-chart-tick">80</text>
+    <text x="240" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacdcaf_role-chart-tick">100</text>
+    <text x="120" y="33.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sacdcaf_role-chart-label">Count</text>
+  </g>
+</svg>

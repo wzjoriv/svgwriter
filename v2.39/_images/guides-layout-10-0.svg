@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="199.2481" height="200" viewBox="-2 -2 53 53.2" version="1.1">
+  <g svgwriter:component="callout" svgwriter:bases="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;fill&quot;:&quot;#fde68a&quot;,&quot;shape&quot;:&quot;tag&quot;}" svgwriter:hash="252ac538af9982c1">
+    <path d="M0 17.6 A17.6 17.6 0 0 1 17.6 0 L31.4 0 A17.6 17.6 0 0 1 49 17.6 L49 17.6 A17.6 17.6 0 0 1 31.4 35.2 L28.16 35.2 L16 49.2 L17.6 35.2 L17.6 35.2 A17.6 17.6 0 0 1 0 17.6 Z" fill="#fde68a"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;}" svgwriter:hash="6890ab2d61af2179">
+      <text><tspan x="0" y="15.1469">Sale</tspan></text>
+    </g>
+  </g>
+</svg>
