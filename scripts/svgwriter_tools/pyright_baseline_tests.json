@@ -122,7 +122,7 @@
   "reportPrivateImportUsage": 1
  },
  "tests/formats/export/_plotter/test_cnc.py": {
-  "reportArgumentType": 21,
+  "reportArgumentType": 20,
   "reportAttributeAccessIssue": 9,
   "reportCallIssue": 1,
   "reportOperatorIssue": 12,
@@ -234,7 +234,7 @@
  "tests/formats/export/test_render_roundtrip.py": {
   "reportArgumentType": 4,
   "reportAttributeAccessIssue": 6,
-  "reportOperatorIssue": 6
+  "reportOperatorIssue": 5
  },
  "tests/formats/export/test_reproducible.py": {
   "reportArgumentType": 3,
