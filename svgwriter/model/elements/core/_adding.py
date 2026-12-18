@@ -221,6 +221,7 @@ class AddedComponents(_Adding):
         wave: type[svgwriter.library.paths.Wave]
         Wave: type[svgwriter.library.paths.Wave]
         charts: svgwriter.library.components._ChartsComponents
+        scene3d: svgwriter.library.components._Scene3DComponents
     # -- end of built-in component names
 
     def __init__(self, owner: _Owner, prefix: str = "") -> None:
