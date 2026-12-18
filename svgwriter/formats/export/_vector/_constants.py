@@ -12,6 +12,7 @@ from typing import Final
 from ...._internal._constants import CM_PER_INCH, MM_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
+    "LINE_RESETS",
     "TEXT_DIGITS",
     "SPACE_FRACTION",
     "FONT_FILES",
@@ -266,6 +267,7 @@ DEFAULT_TEXT_SIZE: Final = 12.0
 MATRIX_TOLERANCE: Final = 1e-4
 GAP_TOLERANCE: Final = 0.05
 SPACE_FRACTION: Final = 0.5
+LINE_RESETS: Final = {"font-weight": "normal", "font-style": "normal"}
 TEXT_DIGITS: Final = 4
 FONT_FILES: Final = ("FontFile2", "FontFile3", "FontFile")
 SUBSET_RE: Final = re.compile(r"^[A-Z]{6}\+")

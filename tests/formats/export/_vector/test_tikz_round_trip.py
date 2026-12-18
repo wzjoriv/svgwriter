@@ -232,3 +232,16 @@ def test_combined_drawing_renders_alike():
     again = back.rasterize(pixels=SIZE, background="white")[..., :3]
     assert np.abs(original - again).mean() < 0.01
     _stable(text, back)
+
+
+def test_tikz_nodes_on_one_baseline_join_one_text() -> None:
+    from svgwriter.formats.export._vector._tikz_read import read_tikz
+
+    doc = svg.Document(300, 40)
+    line = doc.text("Hello ", x=10, y=25, font_size=16)
+    line.span("Bold", font_weight="bold", fill="red")
+    back = read_tikz(doc.export("tikz").decode() if isinstance(doc.export("tikz"), bytes) else doc.export("tikz"))
+    (text,) = [e for e in back.root.iter() if e.tag == "text"]
+    assert text.text_content == "Hello Bold"
+    (span,) = [e for e in text.iter() if e.tag == "tspan"]
+    assert span.get("font-weight") == "bold" and span.get("fill") == "#ff0000"
