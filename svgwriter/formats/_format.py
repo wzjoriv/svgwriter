@@ -88,6 +88,12 @@ def _checked(method: Any, way: str) -> Callable[..., Any]:
     return wrapper
 
 
+def _endings(path: str) -> list[str]:
+    """Every extension *path* ends with, longest first: ``"a.sprite.svg"`` gives ``.sprite.svg`` then ``.svg``."""
+    parts = Path(path).name.split(EXTENSION_DOT)[1:]
+    return [EXTENSION_DOT + EXTENSION_DOT.join(parts[start:]) for start in range(len(parts))]
+
+
 def _extensions(values: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(e.lower() if e.startswith(EXTENSION_DOT) else EXTENSION_DOT + e.lower() for e in values)
 
@@ -590,10 +596,11 @@ class FormatRegistry(Registry[Format]):
             if named is not None and able(named):
                 return named
             candidates = [found for found in map(self.get, self._names(plugins=plugins)) if able(found)]
-            for primary in (True, False):
-                for found in candidates:
-                    if suffix in (found.extensions[:1] if primary else extensions(found)):
-                        return found
+            for ending in _endings(lowered) if path_like else [suffix]:
+                for primary in (True, False):
+                    for found in candidates:
+                        if ending in (found.extensions[:1] if primary else extensions(found)):
+                            return found
         one_way = self._one_way(lowered, suffix, path_like, way)
         if one_way is not None:
             raise UnknownNameError(f"the {one_way.name} format is {'write' if way == 'read' else 'read'}-only: no "
