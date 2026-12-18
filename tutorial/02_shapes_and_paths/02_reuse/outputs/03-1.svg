@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="160" viewBox="0 0 400 160" version="1.1">
+  <defs>
+    <path id="scb2b1d_path1" d="M0 -20 Q3 -3 20 0 Q3 3 0 20 Q-3 3 -20 0 Q-3 -3 0 -20 Z"/>
+  </defs>
+  <rect x="0" y="0" width="400" height="160" rx="16" fill="#0b1026"/>
+  <use x="70" y="80" xlink:href="#scb2b1d_path1" fill="#fde68a"/>
+  <use x="200" y="80" xlink:href="#scb2b1d_path1" fill="#a5f3fc"/>
+  <use x="330" y="80" xlink:href="#scb2b1d_path1" fill="#f9a8d4"/>
+</svg>

@@ -20,15 +20,7 @@ from typing import Annotated, Any
 import tomlkit
 import typer
 from devkit.config import section
-from devkit.notebooks import (
-    DEFAULT_KERNEL,
-    DEFAULT_TIMEOUT,
-    _dump,
-    _execute,
-    _sources,
-    notebook_of,
-    output_hook,
-)
+from devkit.notebooks import DEFAULT_KERNEL, DEFAULT_TIMEOUT, dump, execute, notebook_of, output_hook, sources
 from devkit.paths import shown
 
 __all__ = ["app", "controlled", "demo_names", "notebook_path", "notebook_text", "stale", "stills"]
@@ -171,8 +163,8 @@ def stale() -> list[Path]:
     found = []
     for name in demo_names():
         target = notebook_path(name)
-        have = _sources(json.loads(target.read_text(encoding="utf-8"))) if target.is_file() else None
-        if have != _sources(notebook_text(name)):
+        have = sources(json.loads(target.read_text(encoding="utf-8"))) if target.is_file() else None
+        if have != sources(notebook_text(name)):
             found.append(target)
     return found
 
@@ -190,11 +182,11 @@ def build(names: Annotated[list[str] | None, typer.Argument(help="Only these dem
         notebook = notebook_text(name)
         if not no_run:
             with tempfile.TemporaryDirectory(prefix="demo-nb-") as work:
-                notebook = _execute(notebook, _quick_copy(name, Path(work)), DEFAULT_TIMEOUT, DEFAULT_KERNEL,
+                notebook = execute(notebook, _quick_copy(name, Path(work)), DEFAULT_TIMEOUT, DEFAULT_KERNEL,
                                     drop, hook)
             _without_widgets(notebook)
         target = notebook_path(name)
-        target.write_text(_dump(notebook), encoding="utf-8", newline="\n")
+        target.write_text(dump(notebook), encoding="utf-8", newline="\n")
         typer.echo(f"[{number}/{len(chosen)}] {name}: wrote {shown(target)} in {time.perf_counter() - started:.1f}s")
     typer.echo(f"{len(chosen)} notebook(s) built")
 

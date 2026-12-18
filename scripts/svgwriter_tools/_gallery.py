@@ -46,7 +46,7 @@ GALLERY = {
     "basic_shapes": Picture("01_basics/01_first_drawing", "01_first_drawing.svg"),
     "transforms": Picture("01_basics/03_transforms", "03_transforms.svg"),
     "alignment": Picture("01_basics/04_alignment", "04_alignment.svg"),
-    "boolean_ops": Picture("02_shapes_and_paths/03_booleans", "03_booleans.svg"),
+    "boolean_ops": Picture("02_shapes_and_paths/04_booleans", "04_booleans.svg"),
     "typography": Picture("05_text/01_typography", "01_typography.svg"),
     "fonts": Picture("05_text/04_making_fonts", "04_fonts.svg"),
     "layout": Picture("06_layout/01_layout", "01_layout.svg"),
