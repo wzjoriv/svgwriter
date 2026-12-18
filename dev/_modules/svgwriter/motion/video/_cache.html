@@ -549,11 +549,12 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import os, tempfile</span>
+<span class="sd">    &gt;&gt;&gt; import tempfile</span>
+<span class="sd">    &gt;&gt;&gt; from pathlib import Path</span>
 <span class="sd">    &gt;&gt;&gt; from unittest import mock</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder, mock.patch.dict("os.environ", {"SVGWRITER_VIDEO_CACHE": folder}):</span>
-<span class="sd">    ...     _ = open(os.path.join(folder, "old.mp4"), "wb").write(b"")</span>
+<span class="sd">    ...     _ = (Path(folder) / "old.mp4").write_bytes(b"")</span>
 <span class="sd">    ...     svg.video.clear_cache()</span>
 <span class="sd">    1</span>
 <span class="sd">    """</span>

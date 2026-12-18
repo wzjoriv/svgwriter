@@ -728,12 +728,13 @@
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import os, tempfile</span>
+<span class="sd">        &gt;&gt;&gt; import tempfile</span>
+<span class="sd">        &gt;&gt;&gt; from pathlib import Path</span>
 <span class="sd">        &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
-<span class="sd">        ...     name = os.path.join(folder, "pixel.png")</span>
-<span class="sd">        ...     _ = open(name, "wb").write(svg.Image(np.zeros((2, 3, 3))).encode())</span>
+<span class="sd">        ...     name = Path(folder) / "pixel.png"</span>
+<span class="sd">        ...     _ = name.write_bytes(svg.Image(np.zeros((2, 3, 3))).encode())</span>
 <span class="sd">        ...     svg.Image.open(name).shape</span>
 <span class="sd">        (2, 3)</span>
 <span class="sd">        """</span>
