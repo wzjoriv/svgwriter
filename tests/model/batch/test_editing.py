@@ -135,3 +135,10 @@ def test_unit_strings_place_geometry_like_lengths():
     by_text = svg.batch.circles(["2mm", 5], "1in", "3px")
     by_length = svg.batch.circles([svg.mm(2), 5], svg.inch(1), 3)
     assert by_text.item_markup() == by_length.item_markup()
+
+
+def test_text_positions_are_keywords_like_single_texts():
+    with pytest.raises(TypeError):
+        svg.batch.texts(["a"], [0], 0)
+    assert svg.batch.texts(["a", "b"], x=[0, 5]).item_markup() == ['<text x="0" y="0">a</text>',
+                                                                 '<text x="5" y="0">b</text>']

@@ -32,7 +32,7 @@ def test_rendering_keeps_the_batch_compact_and_draws_every_item():
 
 
 def test_text_batches_render_as_glyphs():
-    labels = svg.batch.texts(["one", "two"], [10, 50], 50, font_size=16)
+    labels = svg.batch.texts(["one", "two"], x=[10, 50], y=50, font_size=16)
     assert page(labels).rasterize()[..., 3].sum() > 0 and labels.compact
 
 

@@ -318,7 +318,7 @@ def polygons(points: Any, *, fill: Any = None, stroke: Any = None, opacity: Arra
     return Batch._create(POLYGONS, columns, points=flat, offsets=offsets)
 
 
-def texts(text: Any, x: ArrayLike, y: ArrayLike, *, fill: Any = None, opacity: ArrayLike | None = None,
+def texts(text: Any, *, x: ArrayLike = 0.0, y: ArrayLike = 0.0, fill: Any = None, opacity: ArrayLike | None = None,
           **attributes: Any) -> Batch:
     """Many short texts at once, broadcast as in :func:`circles` (the strings too).
 
@@ -326,8 +326,9 @@ def texts(text: Any, x: ArrayLike, y: ArrayLike, *, fill: Any = None, opacity: A
     ----------
     text : str or sequence of str
         The texts.
-    x, y : float or array_like
-        Positions of each text's anchor point on its baseline.
+    x, y : float or array_like, optional
+        Positions of each text's anchor point on its baseline, keywords as for
+        :func:`svgwriter.text`. Default to 0.
     fill : paint, list of colors or array, optional
         As for :func:`circles`. Defaults to None.
     opacity : float or array_like, optional
@@ -343,7 +344,7 @@ def texts(text: Any, x: ArrayLike, y: ArrayLike, *, fill: Any = None, opacity: A
     Examples
     --------
     >>> import svgwriter as svg
-    >>> labels = svg.batch.texts(["a", "b<c"], [0, 20], 10, font_size=8)
+    >>> labels = svg.batch.texts(["a", "b<c"], x=[0, 20], y=10, font_size=8)
     >>> print(labels.to_string(pretty=False, xml_declaration=False))
     <g font-size="8"><text x="0" y="10">a</text><text x="20" y="10">b&lt;c</text></g>
     """
