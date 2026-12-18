@@ -207,10 +207,11 @@ without layers writes one DXF layer per colour, named by its hex code, as before
 
 **HPGL and G-code.** Each layer is one pass, in the order the layers are first drawn, and hidden layers
 are left out, so hiding a layer is how you keep guides off the machine. HPGL selects pen 1 for the first
-layer, pen 2 for the second and so on; `pens={"name": number}` picks the pen of a layer. G-code opens each
+layer, pen 2 for the second and so on, after a `CO"name"` comment; `pens={"name": number}` picks the pen of
+a layer. G-code opens each
 pass with a `(layer name)` comment and takes `feeds={"name": mm_per_min}` and, with `mode="laser"`,
 `powers={"name": power}` per layer; other layers use `feed` and `power`. These options name layers as
-`"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading the G-code back
+`"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading HPGL or G-code back
 puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per colour and G-code one pass
 over everything.
 
