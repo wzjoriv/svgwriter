@@ -21,7 +21,7 @@ from ._constants import (
     PDF_MAX_DEPTH,
 )
 from ._pdf_content import CONTENT_HANDLERS, TextLine, draw_image
-from ._pdf_objects import Name, Stream, _decode, _numbers, _operations, _resolve
+from ._pdf_objects import Name, Stream, _decode, _numbers, _operations, _resolve, pdf_text
 from ._pdf_paint import fill_with_pattern, paint_shading
 from ._pdf_soft import soft_mask
 from ._pdf_spaces import Space, color_space, device_color
@@ -81,6 +81,8 @@ class _Painter:
         self.text_size: float = DEFAULT_TEXT_SIZE
         self.text_codes: tuple[int, dict[int, str]] = (1, {})
         self.line: TextLine | None = None
+        self.marks: list[tuple[str, int | None, int] | None] = []
+        self.layers: list[tuple[str, int | None, int, int]] = []
 
     def run(self, content: bytes, resources: dict[str, Any]) -> None:
         """Execute *content* with *resources*; malformed operations are skipped."""
@@ -225,6 +227,27 @@ def _paint(op: str) -> Callable[[_Painter, list[Any], dict[str, Any]], None]:
     return handler
 
 
+def _begin_marked(painter: _Painter, operands: list[Any], resources: dict[str, Any]) -> None:
+    """``BDC``/``BMC``: open marked content; ``/OC`` naming an optional content group on the page opens a layer."""
+    entry = None
+    if painter.depth == 0 and len(operands) >= 2 and operands[0] == "OC" and not any(painter.marks):
+        table = _resolve(painter.objects, resources.get("Properties"))
+        raw = table.get(operands[1]) if isinstance(table, dict) and isinstance(operands[1], Name) else operands[1]
+        group = _resolve(painter.objects, raw)
+        if isinstance(group, dict) and group.get("Type") == "OCG":
+            name = _resolve(painter.objects, group.get("Name"))
+            entry = (pdf_text(name) if isinstance(name, bytes) else str(name or ""),
+                     getattr(raw, "number", None), len(painter.shapes))
+    painter.marks.append(entry)
+
+
+def _end_marked(painter: _Painter) -> None:
+    """``EMC``: close marked content, recording the layer it closes."""
+    entry = painter.marks.pop() if painter.marks else None
+    if entry is not None:
+        painter.layers.append((*entry, len(painter.shapes)))
+
+
 def _restore(painter: _Painter) -> None:
     """``Q``: restore the saved graphics state, if any."""
     if painter.saved:
@@ -266,6 +289,9 @@ _HANDLERS: Final[dict[str, Callable[[_Painter, list[Any], dict[str, Any]], objec
     "cs": lambda p, o, r: _select_space(p, "fill", o, r),
     "CS": lambda p, o, r: _select_space(p, "stroke", o, r),
     "Do": lambda p, o, r: p.form(p.resource(r, "XObject", o[-1]), r),
+    "BDC": _begin_marked,
+    "BMC": lambda p, o, r: p.marks.append(None),
+    "EMC": lambda p, o, _: _end_marked(p),
     **CONTENT_HANDLERS,
 }
 

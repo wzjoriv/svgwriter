@@ -5,6 +5,7 @@ Vector page formats: PDF (via skia), TikZ and EPS, out and in.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from contextlib import nullcontext
 from typing import TYPE_CHECKING, Any
 
 import skia
@@ -27,6 +28,7 @@ from ._constants import PDF_LINK_KEY
 if TYPE_CHECKING:
     from ...._internal._color._icc_output import IccLike, RenderingIntent
     from ....document import Document
+    from ._pdf_layers import Segment
     from ._pdf_x import PdfStandard
 
 
@@ -136,8 +138,13 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     sizes: list[tuple[float, float]] = []
     pages = document if isinstance(document, Sequence) else [document]
     with device_sentinels(page.root for page in pages) as table:
-        _draw_pages(pdf_document, pages, sizes, units_per_inch, text, press=target is not None and target.space == "CMYK")
+        plans = _draw_pages(pdf_document, pages, sizes, units_per_inch, text,
+                            press=target is not None and target.space == "CMYK")
     data = exact_media_boxes(bytes(stream.detachAsData()), sizes)
+    if any(plans):
+        from ._pdf_layers import merged_layers
+
+        data = merged_layers(data, plans)
     from ._pdf_cmyk import kept_images
 
     press = target is not None and target.space == "CMYK"
@@ -165,25 +172,36 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
 
 
 def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[float, float]],
-                units_per_inch: float, text: bool, *, press: bool) -> None:
+                units_per_inch: float, text: bool, *, press: bool) -> list[list[Segment]]:
+    """Draw every page; a page with layers is drawn once per layer (and per run between layers) for merging.
+
+    Returns the segments drawn for each page, empty for a page drawn whole.
+    """
     from ...._internal._render._rendering import view_matrix
     from ...._internal._typography._font_match import static_fonts
     from ....ops._render import page_size, paint_tree
     from .._units import unit_scale
     from ._pdf_boxes import page_points
+    from ._pdf_layers import layer_segments, shown_alone
 
+    plans = []
     for page in pages:
-        with page._prepared(), static_fonts():
-            width, height = page_size(page)
-            points = PX_PER_PT / unit_scale(page, units_per_inch)
-            sizes.append((width / points, height / points))
-            canvas = pdf_document.beginPage(*page_points(*sizes[-1]))
-            canvas.scale(1 / points, 1 / points)
-            paint_tree(canvas, page.root, lambda text: text, width, height,
-                       view=view_matrix(page, width, height), viewport=True, native_text=text, pad_spreads=press)
-        _links(canvas, page)
-        pdf_document.endPage()
+        plan = layer_segments(page)
+        plans.append(plan)
+        for segment in plan or [None]:
+            with page._prepared(), static_fonts(), shown_alone(page, segment) if segment else nullcontext():
+                width, height = page_size(page)
+                points = PX_PER_PT / unit_scale(page, units_per_inch)
+                sizes.append((width / points, height / points))
+                canvas = pdf_document.beginPage(*page_points(*sizes[-1]))
+                canvas.scale(1 / points, 1 / points)
+                paint_tree(canvas, page.root, lambda text: text, width, height,
+                           view=view_matrix(page, width, height), viewport=True, native_text=text, pad_spreads=press)
+            if segment is None or segment is plan[0]:
+                _links(canvas, page)
+            pdf_document.endPage()
     pdf_document.close()
+    return plans
 
 
 def _links(canvas: skia.Canvas, page: Document) -> None:

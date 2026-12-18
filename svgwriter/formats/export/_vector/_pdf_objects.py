@@ -271,3 +271,17 @@ def _media_box(objects: dict[int, Any], page: dict[str, Any]) -> tuple[float, fl
     except (TypeError, ValueError):
         return DEFAULT_MEDIABOX
     return min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)
+
+
+def pdf_text(value: bytes) -> str:
+    """A PDF text string: UTF-16 after a byte-order mark, else Latin-1.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._vector._pdf_objects import pdf_text
+    >>> pdf_text(b"\\xfe\\xff\\x00A"), pdf_text(b"B")
+    ('A', 'B')
+    """
+    if value.startswith(b"\xfe\xff"):
+        return value[2:].decode("utf-16-be", errors="replace")
+    return value.decode("latin-1")

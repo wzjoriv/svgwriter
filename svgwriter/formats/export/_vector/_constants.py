@@ -12,6 +12,9 @@ from typing import Final
 from ...._internal._constants import CM_PER_INCH, MM_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
+    "PDF_LAYER_VERSION",
+    "PDF_HEADER_RE",
+    "OC_PREFIX",
     "MASK_COVERAGE",
     "RUN_LENGTH_SPAN",
     "RUN_LENGTH_END",
@@ -250,6 +253,9 @@ IMAGE_OPERATORS: Final = (b"image", b"colorimage")
 INLINE_LOOKBACK: Final = 8
 HEX_END: Final = b">"
 A85_END: Final = b"~>"
+OC_PREFIX: Final = "OC"
+PDF_HEADER_RE: Final = re.compile(rb"^%PDF-1\.[0-4]")
+PDF_LAYER_VERSION: Final = b"%PDF-1.5"
 MASKED_IMAGE: Final = 3
 RUN_LENGTH_END: Final = 128
 RUN_LENGTH_SPAN: Final = 257
