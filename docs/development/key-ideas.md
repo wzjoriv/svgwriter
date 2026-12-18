@@ -15,6 +15,15 @@ Nothing bakes coordinates implicitly.
 a separate alpha that is a scalar when opaque, point lists and path nodes are `(N, 2)` arrays, and
 matrices map arrays in one step.
 
+**Keep the model, render at the end.** Elements hold only the properties needed to draw them. Shaping
+text, bounding boxes, 3D visibility and rasterizing happen when an export, a preview or a measurement asks
+for them, and edits invalidate cached results. Rasterizing is an optional last step, never a storage format.
+
+**Everything is built from paths, images and groups.** Charts, math, components and 3D views write
+ordinary SVG out of those three, so every exporter, theme and editor handles them without special cases.
+Higher-level objects keep their parameters in svgwriter's XML namespace, so a saved file reopens as the same
+live object; a file edited elsewhere reopens as a plain group, with a warning.
+
 **Everything converts, or says why not.** Every graphics element can become a path, a group, an image
 or pixels; impossible conversions raise a `TypeError` that names the alternative.
 
@@ -33,3 +42,10 @@ variants come from `replace`, derived colors are plain functions over typed `Col
 an expression language, and the default theme is a context variable set by `with theme:`, not a mutable
 module setting, so concurrent code cannot change another's drawings. Theme files hold literals and
 `{palette.name}` references only, so loading one never runs code.
+
+**Everything previews.** Every public object that can be shown has a picture (`_repr_svg_`,
+`_repr_png_`, or `__svgwriter__` returning a drawing), so notebooks, `svg.show` and the docs display it
+without extra code.
+
+**Pay only for what you use.** `import svgwriter` loads the core model; numpy, text shaping, animation,
+math, 3D, charts and the raster backend load on first use. Optional features live behind extras.
