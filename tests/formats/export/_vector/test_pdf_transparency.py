@@ -1,13 +1,22 @@
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 import svgwriter as svg
 from svgwriter import formats
 
 
-def read(data: bytes) -> svg.Document:
-    return formats.reader("pdf").read(data)
+def exported(doc: svg.Document, fmt: str) -> Any:
+    return doc.export(fmt)
+
+
+def opened(fmt: str, data: Any) -> Any:
+    return formats.reader(fmt).read(data)
+
+def read(data: Any) -> Any:
+    return opened("pdf", data)
 
 
 def pdf_with(content: bytes, resources: bytes, extra: list[bytes]) -> bytes:
@@ -26,7 +35,7 @@ def form(content: bytes) -> bytes:
             b"stream\n" % len(content) + content + b"\nendstream")
 
 
-def masked_group(doc: svg.Document) -> tuple[svg.Element, svg.Element]:
+def masked_group(doc: Any) -> tuple[Any, Any]:
     group = next(e for e in doc.root.iter() if e.tag == "g" and e.get("mask") is not None)
     return group, group.get("mask").element
 
@@ -71,7 +80,7 @@ def test_masked_drawing_round_trips() -> None:
     doc = svg.Document(100, 60)
     fade = svg.LinearGradient(svg.Stop(0, "white"), svg.Stop(1, "black"))
     doc.rect(10, 10, 80, 40, fill="orange", mask=svg.Mask(svg.Rect(10, 10, 80, 40, fill=fade)))
-    back = read(doc.export("pdf"))
+    back = read(exported(doc, "pdf"))
     assert any(e.tag == "mask" for e in back.root.iter())
     assert svg.Document.from_string(back.to_string()) is not None
 
@@ -80,12 +89,12 @@ def test_translucent_gradient_stops_come_back() -> None:
     doc = svg.Document(100, 60)
     fade = svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue", stop_opacity=0.5))
     doc.rect(10, 10, 80, 40, fill=fade)
-    gradient = next(e for e in read(doc.export("pdf")).root.iter() if e.tag == "linearGradient")
+    gradient = next(e for e in read(exported(doc, "pdf")).root.iter() if e.tag == "linearGradient")
     assert [stop.get("stop-opacity") for stop in gradient] == [None, pytest.approx(0.5, abs=0.01)]
     assert [stop.get("stop-color") for stop in gradient] == ["#ff0000", "#0000ff"]
 
 
-def texts(doc: svg.Document) -> list[svg.Element]:
+def texts(doc: Any) -> list[Any]:
     return [e for e in doc.root.iter() if e.tag == "text"]
 
 
@@ -96,7 +105,7 @@ def test_embedded_fonts_give_family_and_weight() -> None:
     doc = svg.Document(200, 40)
     doc.text("Plain", x=10, y=20, font_family=family, font_size=12)
     doc.text("Heavy", x=10, y=35, font_family=family, font_size=12, font_weight="bold")
-    plain, heavy = texts(read(doc.export("pdf")))
+    plain, heavy = texts(read(exported(doc, "pdf")))
     assert plain.get("font-family") == heavy.get("font-family") == family
     assert plain.get("font-weight") is None and heavy.get("font-weight") == "bold"
 
@@ -114,7 +123,7 @@ def test_runs_on_one_baseline_become_one_text_with_spans() -> None:
     line = doc.text("Hello ", x=10, y=25, font_size=16)
     line.span("Bold", font_weight="bold", fill="red")
     line.append(" again")
-    (text,) = texts(read(doc.export("pdf")))
+    (text,) = texts(read(exported(doc, "pdf")))
     assert text.text_content == "Hello Bold again"
     (span,) = [e for e in text.iter() if e.tag == "tspan"]
     assert span.text_content == "Bold" and span.get("font-weight") == "bold" and span.get("fill") == "#ff0000"
@@ -126,7 +135,7 @@ def test_separate_lines_stay_separate_texts() -> None:
     doc.text("First", x=10, y=20, font_size=12)
     doc.text("Second", x=10, y=45, font_size=12)
     doc.text("Far", x=150, y=45, font_size=12)
-    first, second = texts(read(doc.export("pdf")))
+    first, second = texts(read(exported(doc, "pdf")))
     assert (first.text_content, second.text_content) == ("First", "Second Far")
     (far,) = [e for e in second.iter() if e.tag == "tspan"]
     assert far.get("x") == pytest.approx(140, abs=0.5)

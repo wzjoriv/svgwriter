@@ -240,8 +240,9 @@ def test_tikz_nodes_on_one_baseline_join_one_text() -> None:
     doc = svg.Document(300, 40)
     line = doc.text("Hello ", x=10, y=25, font_size=16)
     line.span("Bold", font_weight="bold", fill="red")
-    back = read_tikz(doc.export("tikz").decode() if isinstance(doc.export("tikz"), bytes) else doc.export("tikz"))
-    (text,) = [e for e in back.root.iter() if e.tag == "text"]
+    source = doc.export("tikz")
+    assert isinstance(source, str)
+    (text,) = [e for e in read_tikz(source).root.iter() if isinstance(e, svg.Text)]
     assert text.text_content == "Hello Bold"
     (span,) = [e for e in text.iter() if e.tag == "tspan"]
     assert span.get("font-weight") == "bold" and span.get("fill") == "#ff0000"

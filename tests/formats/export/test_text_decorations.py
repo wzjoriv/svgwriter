@@ -13,7 +13,10 @@ def test_text_decorations_round_trip(fmt: str, line: str) -> None:
     doc = svg.Document(120, 40)
     text = doc.text("Plain ", x=10, y=25, font_size=14)
     text.span("marked", text_decoration=line)
-    back = formats.reader(fmt).read(doc.export(fmt))
+    data = doc.export(fmt)
+    assert isinstance(data, bytes)
+    back = formats.reader(fmt).read(data)
+    assert isinstance(back, svg.Document)
     marked = [e for e in back.root.iter() if e.get("text-decoration") is not None]
     assert [e.text_content for e in marked] == ["marked"]
     assert marked[0].get("text-decoration") == line

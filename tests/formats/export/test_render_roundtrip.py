@@ -61,7 +61,10 @@ def test_eps_draws_images_in_place():
     doc.add(svg.Image(np.ones((2, 2, 3)) * [1, 0, 0], 10, 10, 20, 20)).rotate(30)
     eps = doc.export("eps")
     assert eps.count(b"colorimage") == 1
-    (image,) = [e for e in svg.formats.reader("eps").read(eps).root.iter() if e.tag == "image"]
+    assert isinstance(eps, bytes)
+    back = svg.formats.reader("eps").read(eps)
+    assert isinstance(back, svg.Document)
+    (image,) = [e for e in back.root.iter() if isinstance(e, svg.Image)]
     assert image.rgba()[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.01)
 
 
