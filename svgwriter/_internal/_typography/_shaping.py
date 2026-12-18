@@ -16,6 +16,7 @@ from .._constants import (
     LATIN_EXTENDED_ADDITIONAL,
 )
 from .._platform import missing
+from ._bidi import visual_runs
 from ._font_constants import KERNING_CACHE, KERNING_FEATURES, LIGATURE_FEATURES, LIGATURE_KEYWORDS
 from ._font_match import axis_tag, variation_axes
 from ._fonts import color_font
@@ -155,8 +156,11 @@ def needs_shaping(text: str) -> bool:
     return shaped and harfbuzz() is not None
 
 
-def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ShapedGlyphs | None]]:
+def shape_run(text: str, font: Any, *, rtl: bool | None = None) -> list[tuple[PathData, float, ShapedGlyphs | None]]:
     """Shape *text* with HarfBuzz into one ``(outline, advance, colour glyphs)`` per character.
+
+    Mixed directions are resolved first: each piece of one direction (a number or a Latin word
+    inside Hebrew, say) is shaped on its own and the pieces are placed in display order.
 
     The first character of each cluster carries its glyphs, already placed
     relative to the run's start; the last character carries the run's whole
@@ -170,6 +174,9 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ShapedGlyphs 
         One run in a single font.
     font : skia.Font
         The font that draws the run, at its size.
+    rtl : bool, optional
+        The paragraph direction (the ``direction`` property). Defaults to None, which takes the
+        direction of the first strong character.
 
     Returns
     -------
@@ -198,22 +205,25 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ShapedGlyphs 
         raise missing("harfbuzz", "text shaping")
     shaper, units, _, _ = hb_font(font.getTypeface())
     colored = color_font(font.getTypeface())
-    buffer = hb.Buffer()
-    buffer.add_str(text)
-    buffer.guess_segment_properties()
-    hb.shape(shaper, buffer, {})
     scale = font.getSize() / units
     outlines: dict[int, list[PathData]] = {}
     colors: dict[int, list[tuple[int, float, float]]] = {}
     pen = 0.0
-    for info, position in zip(buffer.glyph_infos, buffer.glyph_positions, strict=True):
-        x, y = pen + position.x_offset * scale, -position.y_offset * scale
-        glyph = glyph_outline(font, info.codepoint)
-        if glyph is not None and (len(glyph) or not colored):
-            outlines.setdefault(info.cluster, []).append(glyph.transformed(Matrix.translate(x, y)))
-        elif colored:
-            colors.setdefault(info.cluster, []).append((info.codepoint, x, y))
-        pen += position.x_advance * scale
+    for start, stop, backwards in visual_runs(text, rtl):
+        buffer = hb.Buffer()
+        buffer.add_str(text[start:stop])
+        buffer.guess_segment_properties()
+        buffer.direction = "rtl" if backwards else "ltr"
+        hb.shape(shaper, buffer, {})
+        for info, position in zip(buffer.glyph_infos, buffer.glyph_positions, strict=True):
+            x, y = pen + position.x_offset * scale, -position.y_offset * scale
+            cluster = start + info.cluster
+            glyph = glyph_outline(font, info.codepoint)
+            if glyph is not None and (len(glyph) or not colored):
+                outlines.setdefault(cluster, []).append(glyph.transformed(Matrix.translate(x, y)))
+            elif colored:
+                colors.setdefault(cluster, []).append((info.codepoint, x, y))
+            pen += position.x_advance * scale
     starts = sorted({*outlines, *colors, len(text)})
     result: list[tuple[PathData, float, ShapedGlyphs | None]] = []
     for index in range(len(text)):

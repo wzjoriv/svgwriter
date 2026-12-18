@@ -208,3 +208,13 @@ def test_to_matplotlib_options_pass_through(plt):
     assert not figure.images and not any("Image" in type(a).__name__ for a in figure.artists)
     with pytest.raises(TypeError):
         doc.to("matplotlib", colour="red")
+
+
+@pytest.mark.parametrize("rendering, interpolation", [(None, "bilinear"), ("pixelated", "nearest")])
+def test_images_onto_axes_are_smoothed_like_the_renderer(plt, rendering, interpolation) -> None:
+    doc = svg.Document(40, 40)
+    doc.add(svg.Image(np.zeros((4, 4, 3)), 0, 0, 40, 40, image_rendering=rendering))
+    fig, ax = plt.subplots()
+    [picture] = doc.draw_on(ax, extent=(0, 40, 0, 40))
+    assert picture.get_interpolation() == interpolation
+    plt.close(fig)

@@ -301,6 +301,7 @@ def _layout(text: Element, rules: list[Rule] | None) -> list[GlyphBox]:
         pen_x += advance + gap
     chunks.append(len(boxes))
     fit_lengths(chars, boxes, chunks, lists.reference["x"])
+    origins = [box.x for box in boxes]  # where each glyph's chunk started before anchoring
     for start, stop in zip(chunks, chunks[1:], strict=False):
         if start == stop:
             continue
@@ -317,7 +318,7 @@ def _layout(text: Element, rules: list[Rule] | None) -> list[GlyphBox]:
         shift = ANCHOR_SHIFT.get(anchor, 0.0) * (boxes[stop - 1].x + boxes[stop - 1].advance - boxes[start].x)
         for box in boxes[start:stop]:
             box.x -= shift
-    _along_paths(chars, boxes)
+    _along_paths(chars, boxes, origins)
     return boxes
 
 
@@ -413,7 +414,8 @@ def _shaped_runs(chars: list[Char], lists: Any, fonts: dict[int, tuple[Any, ...]
         for first, last, font in _font_segments(chars, start, stop, key):
             run = "".join(char.char for char in chars[first:last])
             if needs_shaping(run) or color_font(font.getTypeface()):
-                for offset, (outline, advance, color) in enumerate(shape_run(run, font)):
+                rtl = str(computed(chars[first].chain[0], "direction", "ltr", rules)).strip() == "rtl"
+                for offset, (outline, advance, color) in enumerate(shape_run(run, font, rtl=rtl)):
                     result[first + offset] = (outline, advance, color, None)
             elif features is not None:
                 for offset, (outline, advance, ligature) in enumerate(
@@ -485,8 +487,12 @@ def _start_offset(holder: Element, length: float) -> float:
     return float(value[:-1]) / PERCENT * length if value.endswith("%") else float(value or 0)
 
 
-def _along_paths(chars: list[Char], boxes: list[Any]) -> None:
-    """Move the glyphs of each ``<textPath>`` onto its path: middles at their advance, turned with the tangent."""
+def _along_paths(chars: list[Char], boxes: list[Any], origins: list[float]) -> None:
+    """Move the glyphs of each ``<textPath>`` onto its path: middles at their advance, turned with the tangent.
+
+    *origins* are the glyphs' ``x`` before ``text-anchor`` moved them: the path's ``startOffset`` is where
+    the unanchored text starts, so an anchored text sits before, around or after it.
+    """
     from ....ops.measure import at_length, length, tangent_at_length
     from ...pathdata.data import PathData
 
@@ -501,7 +507,7 @@ def _along_paths(chars: list[Char], boxes: list[Any]) -> None:
             continue
         total = length(guide)
         offset = _start_offset(holder, total)
-        origin, baseline = boxes[indices[0]].x, boxes[indices[0]].y
+        origin, baseline = origins[indices[0]], boxes[indices[0]].y
         for index in indices:
             box = boxes[index]
             middle = offset + box.x - origin + box.advance / 2
