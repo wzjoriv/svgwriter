@@ -17,6 +17,7 @@ from ._keywords import resolve_colors, resolve_keywords
 from ._layers import ancestry, drawable_order
 from ._links import resolve_links
 from ._markers import expand_markers
+from ._paint_order import stroke_under_fill
 from ._servers import resolve_servers
 from ._stops import linear_rgb_stops
 from ._tiles import user_space_patterns
@@ -289,8 +290,11 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
         if color_glyphs and _has_color(copy):
             from ...model.elements.structure import Group
 
-            return Group(outlined(copy), _color_layer(copy))
-        return outlined(copy)
+            whole = Group(outlined(copy), _color_layer(copy))
+        else:
+            whole = outlined(copy)
+        stroke_under_fill(whole)
+        return whole
     rendered = {id(e) for e in drawable_order(copy)} if color_glyphs else set()
     for text in [e for e in copy.iter() if isinstance(e, Text)]:
         if keep_text is not None and keep_text(text):
@@ -303,6 +307,7 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
         parent.insert(index, outline)
         if id(text) in rendered and _has_color(text):
             parent.insert(index + 1, _color_layer(text))
+    stroke_under_fill(copy)
     return copy
 
 

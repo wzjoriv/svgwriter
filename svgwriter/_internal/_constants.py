@@ -148,6 +148,9 @@ __all__ = [
     "DATA_URI",
     "VISIBILITY",
     "LINKED_OVERSAMPLE",
+    "PAINT_ORDER",
+    "PAINT_ORDER_DEFAULT",
+    "PAINT_ORDER_GROUP",
     "EXTERNAL_ID_PREFIX",
     "NESTED_VIEWPORT_ID",
     "IMAGE_CLIP_ID",
@@ -470,6 +473,10 @@ SVG_DATA_URI: Final = "data:image/svg+xml"
 DATA_URI: Final = "data:"
 VISIBILITY: Final = "visibility"
 LINKED_OVERSAMPLE: Final = 2.0
+PAINT_ORDER: Final = "paint-order"
+PAINT_ORDER_DEFAULT: Final = ("fill", "stroke", "markers")
+PAINT_ORDER_GROUP: Final = ("id", "transform", "opacity", "clip-path", "mask", "filter")
+"""Attributes a shape split by ``paint-order`` hands to the group holding its two layers."""
 EXTERNAL_ID_PREFIX: Final = "svgwriter-external-"
 NESTED_VIEWPORT_ID: Final = "svgwriter-svg-viewport-"
 IMAGE_CLIP_ID: Final = "svgwriter-image-clip-"

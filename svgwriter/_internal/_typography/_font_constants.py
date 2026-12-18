@@ -13,6 +13,12 @@ __all__ = [
     "AXIS_WEIGHT",
     "AXIS_WIDTH",
     "BASE64_MARKER",
+    "BIDI_ARABIC_LETTER",
+    "BIDI_ARABIC_NUMBER",
+    "BIDI_EUROPEAN_NUMBER",
+    "BIDI_LEFT",
+    "BIDI_RIGHT",
+    "BIDI_SPACING_MARK",
     "CFF_TABLES",
     "CHECKSUM_MAGIC",
     "COLLECTION_COUNT",
@@ -140,3 +146,10 @@ FACE_DESCRIPTOR: Final = r"(?:^|;)\s*{}\s*:\s*([^;]+)"
 FACE_SOURCE: Final = re.compile(r"url\(\s*([\"']?)(.*?)\1\s*\)", re.DOTALL)
 """A ``url(...)`` of an ``src`` descriptor; group 2 is the address."""
 FILE_URL: Final = "file:"
+BIDI_LEFT: Final = "L"
+BIDI_RIGHT: Final = "R"
+BIDI_ARABIC_LETTER: Final = "AL"
+BIDI_EUROPEAN_NUMBER: Final = "EN"
+BIDI_ARABIC_NUMBER: Final = "AN"
+BIDI_SPACING_MARK: Final = "NSM"
+"""Unicode bidirectional classes (``unicodedata.bidirectional``) the bidi resolution tells apart."""

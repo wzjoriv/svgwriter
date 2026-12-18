@@ -114,11 +114,12 @@ def clear_cache() -> int:
 
     Examples
     --------
-    >>> import os, tempfile
+    >>> import tempfile
+    >>> from pathlib import Path
     >>> from unittest import mock
     >>> import svgwriter as svg
     >>> with tempfile.TemporaryDirectory() as folder, mock.patch.dict("os.environ", {"SVGWRITER_VIDEO_CACHE": folder}):
-    ...     _ = open(os.path.join(folder, "old.mp4"), "wb").write(b"")
+    ...     _ = (Path(folder) / "old.mp4").write_bytes(b"")
     ...     svg.video.clear_cache()
     1
     """
