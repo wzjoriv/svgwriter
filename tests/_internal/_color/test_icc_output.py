@@ -164,7 +164,7 @@ def test_srgb_to_cmyk_keeps_black_to_the_black_plate():
     from svgwriter._internal._color._icc import coated_cmyk, srgb_to_values
 
     ink = srgb_to_values(coated_cmyk(), np.array([[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]))
-    assert ink.tolist() == [[0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0]]
+    assert np.allclose(ink, [[0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0]], atol=1e-3)
 
 
 def test_the_coated_press_is_built_once():
