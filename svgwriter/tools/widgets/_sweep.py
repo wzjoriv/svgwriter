@@ -5,12 +5,12 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
-from numbers import Real
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._codecs._gif import encode_gif_animation
 from ..._internal._codecs._rgba import to_uint8
+from ..._internal._numbers import is_real
 from ...model.attributes import ViewBox
 from ...model.color import parse_color
 from ...model.elements.animation import Ease
@@ -33,10 +33,6 @@ __all__ = ["Sweep", "sweep"]
 Track = Callable[[float], Any]
 
 
-def _is_number(value: Any) -> bool:
-    return isinstance(value, Real) and not isinstance(value, bool)
-
-
 def _steps(values: Sequence[Any]) -> Track:
     items = list(values)
     if not items:
@@ -45,7 +41,7 @@ def _steps(values: Sequence[Any]) -> Track:
 
 
 def _between(start: Any, end: Any, whole: bool = False) -> Track:
-    if _is_number(start) and _is_number(end):
+    if is_real(start) and is_real(end):
         return lambda p: round(start + (end - start) * p) if whole else start + (end - start) * p
     if isinstance(start, Length) and isinstance(end, Length):
         if start.unit != end.unit:

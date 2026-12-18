@@ -145,3 +145,29 @@ def test_internal_never_imports_tools() -> None:
             if target.startswith("svgwriter.tools"):
                 report.append(f"{path.relative_to(PACKAGE.parent).as_posix()}:{line} -> {target}")
     assert not report, "svgwriter._internal imports svgwriter.tools:\n" + "\n".join(report)
+
+
+_HELPER_MIN_NODES = 8
+"""Helpers smaller than this (a bare ``return x``) may repeat; copying anything larger is flagged."""
+
+
+def _helper_body(node: ast.FunctionDef) -> ast.Module | None:
+    body = node.body
+    if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
+        body = body[1:]
+    module = ast.Module(body=body, type_ignores=[])
+    return module if sum(1 for _ in ast.walk(module)) >= _HELPER_MIN_NODES else None
+
+
+def test_private_helpers_are_not_copied_between_modules() -> None:
+    """A module-level private function with the same parameters and body as one in another module is a copy:
+    keep one, in ``svgwriter._internal`` or the owning package, and import it."""
+    seen: dict[str, list[str]] = {}
+    for name, path in MODULES.items():
+        for node in ast.parse(path.read_text(encoding="utf-8")).body:
+            if isinstance(node, ast.FunctionDef) and _private(node.name):
+                body = _helper_body(node)
+                if body is not None:
+                    seen.setdefault(ast.dump(node.args) + ast.dump(body), []).append(f"{name}.{node.name}")
+    copies = [places for places in seen.values() if len(places) > 1]
+    assert not copies, f"private helpers copied between modules: {copies}"

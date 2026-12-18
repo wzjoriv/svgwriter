@@ -19,7 +19,7 @@ from .._constants import (
 if TYPE_CHECKING:
     from ...model.elements.core import Element
 
-__all__ = ["linear_rgb_stops"]
+__all__ = ["linear_rgb_stops", "stop_offset"]
 
 
 def _to_linear(value: float) -> float:
@@ -34,7 +34,8 @@ def _to_srgb(value: float) -> float:
     return (1 + SRGB_OFFSET) * value ** (1 / SRGB_GAMMA) - SRGB_OFFSET
 
 
-def _offset(stop: Element) -> float:
+def stop_offset(stop: Element) -> float:
+    """The ``offset`` of a gradient stop as a fraction clamped to ``0..1`` (``"50%"`` is 0.5)."""
     text = str(stop.get("offset", 0)).strip()
     value = float(text[:-1]) / PERCENT if text.endswith("%") else float(text)
     return min(max(value, 0.0), 1.0)
@@ -75,7 +76,7 @@ def linear_rgb_stops(root: Element) -> None:
         points = []
         previous = 0.0
         for stop in stops:
-            previous = max(previous, _offset(stop))
+            previous = max(previous, stop_offset(stop))
             color = as_color(str(stop.get("stop-color", "black")))
             points.append((previous, [_to_linear(c) for c in color.rgb], float(stop.get("stop-opacity", 1))))
         for stop in stops:

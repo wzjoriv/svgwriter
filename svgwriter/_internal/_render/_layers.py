@@ -8,6 +8,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from .._constants import CONTAINERS, NOT_RENDERED, PERCENT, VIEWPORT_FALLBACK
+from .._numbers import user_units
 
 if TYPE_CHECKING:
     from ...model.attributes.viewbox import PreserveAspectRatio
@@ -150,12 +151,6 @@ def viewport_extent(element: Element) -> tuple[float, float]:
     return viewport_size(element) or (VIEWPORT_FALLBACK, VIEWPORT_FALLBACK)
 
 
-def _number(value: object, default: float = 0.0) -> float:
-    from ...model.units.lengths import Length
-
-    return default if value is None else Length.from_string(value).to_user_units()
-
-
 def fit_box(box_w: float, box_h: float, w: float, h: float, ratio: PreserveAspectRatio) -> Matrix:
     """Map a *w* by *h* area into a *box_w* by *box_h* box as ``preserveAspectRatio`` *ratio* says."""
     from ...model.attributes.viewbox import Align, MeetOrSlice
@@ -204,8 +199,8 @@ def image_matrix(image: Image) -> Matrix:
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
         PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio()
     )
-    fit = fit_box(_number(image.get("width"), columns), _number(image.get("height"), rows), columns, rows, ratio)
-    return Matrix.translate(_number(image.get("x")), _number(image.get("y"))) @ fit
+    fit = fit_box(user_units(image.get("width"), columns), user_units(image.get("height"), rows), columns, rows, ratio)
+    return Matrix.translate(user_units(image.get("x")), user_units(image.get("y"))) @ fit
 
 
 def image_viewport(image: Image) -> BBox | None:
@@ -232,8 +227,8 @@ def image_viewport(image: Image) -> BBox | None:
 
     if image.get("width") is None or image.get("height") is None:
         return None
-    return BBox(_number(image.get("x")), _number(image.get("y")), _number(image.get("width")),
-                _number(image.get("height")))
+    return BBox(user_units(image.get("x")), user_units(image.get("y")), user_units(image.get("width")),
+                user_units(image.get("height")))
 
 
 def ancestry(element: Element, root: Element) -> tuple[Matrix, float]:

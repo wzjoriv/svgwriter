@@ -8,9 +8,9 @@ from __future__ import annotations
 import inspect
 import re
 from collections.abc import Callable, Mapping, Sequence
-from numbers import Real
 from typing import Any, TypeVar
 
+from ..._internal._numbers import is_real
 from ...model.color import Color
 from ...model.units import Length
 from ._choices import ColorPicker, Dropdown, Segmented, Swatches, Text, Toggle, hex_color
@@ -44,10 +44,6 @@ def is_color(value: Any) -> bool:
     return True
 
 
-def _is_number(value: Any) -> bool:
-    return isinstance(value, Real) and not isinstance(value, bool)
-
-
 def _slider(low: Any, high: Any, step: Any = None, value: Any = None, label: str | None = None) -> Slider:
     ends = (low, high)
     if all(isinstance(end, Length) for end in ends):
@@ -55,7 +51,7 @@ def _slider(low: Any, high: Any, step: Any = None, value: Any = None, label: str
             raise ValueError(f"slider ends need one unit, got {low} and {high}")
         unit = low.unit.value
         return Slider(low.value, high.value, step, value, label=label, units=unit)
-    if not all(_is_number(end) for end in ends):
+    if not all(is_real(end) for end in ends):
         raise TypeError(f"slider ends must be numbers or lengths, got {low!r} and {high!r}")
     whole = all(isinstance(part, int) for part in (low, high, step if step is not None else 1))
     kind = IntSlider if whole else Slider
@@ -137,9 +133,9 @@ def control(spec: Any, *, label: str | None = None) -> Control:
         return ColorPicker(spec, label=label)
     if isinstance(spec, str):
         return Text(spec, label=label)
-    if _is_number(spec) or isinstance(spec, Length):
+    if is_real(spec) or isinstance(spec, Length):
         return _around(spec, label)
-    if isinstance(spec, tuple) and len(spec) in (2, 3) and all(_is_number(p) or isinstance(p, Length) for p in spec):
+    if isinstance(spec, tuple) and len(spec) in (2, 3) and all(is_real(p) or isinstance(p, Length) for p in spec):
         return _slider(*spec, label=label)
     if isinstance(spec, Mapping) or isinstance(spec, Sequence) and not isinstance(spec, (str, bytes)):
         options = list(spec.values()) if isinstance(spec, Mapping) else list(spec)

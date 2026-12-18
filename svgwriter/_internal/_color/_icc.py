@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 
 from ._icc_constants import DEFAULT_INTENT, INTENTS, PROFILE_CACHE
-from ._transforms import apply
+from ._transforms import apply, srgb_profile
 
 __all__ = ["channel_index", "channel_names", "coated_cmyk", "color_to_srgb", "colorant_names", "load_profile",
            "normalized_domain", "pixels_to_srgb", "srgb_to_values", "values_to_srgb"]
@@ -208,7 +208,7 @@ def srgb_to_values(profile: Any, rgb: np.ndarray, intent: str | None = None) -> 
     black = profile.color_space == "CMYK"
     if black:
         # Pure black prints as black ink only; that needs profiles at both ends, so colours outside sRGB are clipped.
-        source, data = _srgb_profile(), np.clip(data, 0.0, 1.0)
+        source, data = srgb_profile(), np.clip(data, 0.0, 1.0)
     try:
         out = apply(source, profile, data, intent=_intent(intent), black=black, dtype=np.float32)
     except Exception:
@@ -225,12 +225,6 @@ def _srgb() -> Any:
 
 
 @lru_cache(maxsize=1)
-def _srgb_profile() -> Any:
-    from lcms2 import Profile
-
-    return Profile.srgb()
-
-
 def _unbounded_srgb(profile: Any, device: np.ndarray, intent: str | None) -> np.ndarray | None:
     """LittleCMS to float sRGB that may leave ``0..1`` for colours outside its gamut."""
     try:

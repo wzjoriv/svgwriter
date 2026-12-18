@@ -5,10 +5,11 @@ Number formatting for attribute values.
 from __future__ import annotations
 
 import math
+from numbers import Real
 
 from ._constants import DEFAULT_PRECISION, INDEFINITE
 
-__all__ = ["format_number", "number_values"]
+__all__ = ["format_number", "is_real", "number_values", "user_units"]
 
 
 def format_number(value: float, precision: int = DEFAULT_PRECISION) -> str:
@@ -38,3 +39,29 @@ def number_values(value: object) -> list[float]:
     if isinstance(value, (list, tuple)):
         return [float(item) for item in value]
     return [float(item) for item in str(value).replace(",", " ").split()]
+
+
+def is_real(value: object) -> bool:
+    """Whether *value* is a real number and not a bool.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._numbers import is_real
+    >>> is_real(2), is_real(0.5), is_real(True), is_real("2")
+    (True, True, False, False)
+    """
+    return isinstance(value, Real) and not isinstance(value, bool)
+
+
+def user_units(value: object, default: float = 0.0) -> float:
+    """A length attribute value (``"2mm"``, ``"10"``, a number) in user units; *default* when it is None.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._numbers import user_units
+    >>> user_units("10"), user_units(None, 3.0)
+    (10.0, 3.0)
+    """
+    from ..model.units.lengths import Length
+
+    return default if value is None else float(Length.from_string(value).to_user_units())

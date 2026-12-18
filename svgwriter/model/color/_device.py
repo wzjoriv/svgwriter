@@ -5,12 +5,11 @@ Conversions between any two colour spaces: CSS maths between CSS spaces, LittleC
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import Any
 
 import numpy as np
 
 from ..._internal._color._icc_constants import OUTPUT_INTENT
-from ..._internal._color._transforms import apply
+from ..._internal._color._transforms import apply, srgb_profile
 from ._constants import INK_TOLERANCE
 from ._space import SRGB, ColorSpace
 from ._space_arrays import convert_array
@@ -19,12 +18,6 @@ __all__ = ["convert_channels"]
 
 
 @lru_cache(maxsize=1)
-def _srgb_profile() -> Any:
-    from lcms2 import Profile
-
-    return Profile.srgb()
-
-
 def _is_cmyk(space: ColorSpace) -> bool:
     return str(getattr(space.lcms2.color_space, "value", space.lcms2.color_space)).strip().upper() == "CMYK"
 
@@ -65,7 +58,7 @@ def convert_channels(values: np.ndarray, source: ColorSpace, target: ColorSpace)
         rgb = apply(source.lcms2, spaces.srgb, values, intent=OUTPUT_INTENT)
         return rgb if target is SRGB else convert_array(rgb, SRGB, target)
     rgb = np.clip(convert_array(values, source, SRGB), 0.0, 1.0)
-    converted = apply(_srgb_profile(), target.lcms2, rgb, intent=OUTPUT_INTENT, black=black)
+    converted = apply(srgb_profile(), target.lcms2, rgb, intent=OUTPUT_INTENT, black=black)
     if black:
         converted[(rgb >= 1.0 - INK_TOLERANCE).all(axis=-1)] = 0.0
     return converted

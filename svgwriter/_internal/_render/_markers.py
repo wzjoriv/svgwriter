@@ -19,6 +19,7 @@ from .._constants import (
     URL_OPEN,
     VISIBLE_OVERFLOW,
 )
+from .._numbers import user_units
 from .._tree import ancestors
 
 if TYPE_CHECKING:
@@ -116,13 +117,6 @@ def _bisect(incoming: float, outgoing: float) -> float:
     return incoming + turn / 2
 
 
-def _number(marker: Element, name: str, default: float) -> float:
-    from ...model.units.lengths import Length
-
-    value = marker.get(name)
-    return float(Length.from_string(value).to_user_units()) if value is not None else default
-
-
 def _content_matrix(marker: Element) -> Matrix:
     """The marker's ``viewBox`` mapped into its ``markerWidth`` by ``markerHeight`` viewport."""
     from ...model.attributes.viewbox import PreserveAspectRatio, ViewBox
@@ -137,8 +131,8 @@ def _content_matrix(marker: Element) -> Matrix:
     ratio = marker.get("preserveAspectRatio")
     ratio = ratio if isinstance(ratio, PreserveAspectRatio) else (
         PreserveAspectRatio.from_string(str(ratio)) if ratio is not None else PreserveAspectRatio())
-    return fit_box(_number(marker, "markerWidth", MARKER_DEFAULT_SIZE),
-                   _number(marker, "markerHeight", MARKER_DEFAULT_SIZE),
+    return fit_box(user_units(marker.get("markerWidth"), MARKER_DEFAULT_SIZE),
+                   user_units(marker.get("markerHeight"), MARKER_DEFAULT_SIZE),
                    box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)
 
 
@@ -149,7 +143,7 @@ def _placement(marker: Element, x: float, y: float, angle: float, stroke_width: 
     matrix = Matrix.translate(x, y) @ Matrix.rotate(angle)
     if str(marker.get("markerUnits") or "strokeWidth") == "strokeWidth":
         matrix = matrix @ Matrix.scale(stroke_width)
-    ref_x, ref_y = _content_matrix(marker).map(_number(marker, "refX", 0.0), _number(marker, "refY", 0.0))
+    ref_x, ref_y = _content_matrix(marker).map(user_units(marker.get("refX"), 0.0), user_units(marker.get("refY"), 0.0))
     return matrix @ Matrix.translate(-ref_x, -ref_y)
 
 
@@ -166,8 +160,8 @@ def _instance(marker: Element, rules: list, serial: int) -> list[Element]:
     content.matrix = _content_matrix(marker)  # type: ignore[attr-defined]
     if str(computed(marker, "overflow", "hidden", rules)) in VISIBLE_OVERFLOW:
         return [content]
-    clip = ClipPath(Rect(0, 0, _number(marker, "markerWidth", MARKER_DEFAULT_SIZE),
-                         _number(marker, "markerHeight", MARKER_DEFAULT_SIZE)), id=f"{MARKER_CLIP_ID}{serial}")
+    clip = ClipPath(Rect(0, 0, user_units(marker.get("markerWidth"), MARKER_DEFAULT_SIZE),
+                         user_units(marker.get("markerHeight"), MARKER_DEFAULT_SIZE)), id=f"{MARKER_CLIP_ID}{serial}")
     holder = Group(content)
     holder.attributes["clip-path"] = f"url(#{clip.id})"
     return [clip, holder]
