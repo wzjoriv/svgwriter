@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from ...model.transform.matrix import Matrix
     from ...ops._text_ops import GlyphBox
     from .._flat._flatten import Item
-    from ._shaping import ColorGlyphs
+    from ._shaping import ShapedGlyphs
 
 __all__ = ["color_glyph_boxes", "color_glyph_cells", "color_glyph_images", "draw_glyphs", "render_color_glyphs"]
 
@@ -64,13 +64,13 @@ def draw_glyphs(canvas: skia.Canvas, font: Any, glyphs: Sequence[int], offsets: 
     canvas.drawTextBlob(builder.make(), 0, 0, paint)
 
 
-def render_color_glyphs(color: ColorGlyphs, alpha: float = 1.0,
+def render_color_glyphs(color: ShapedGlyphs, alpha: float = 1.0,
                         pixels_per_em: float = EMOJI_PIXELS_PER_EM) -> tuple[Pixels, Matrix]:
     """Render one emoji to pixels.
 
     Parameters
     ----------
-    color : ColorGlyphs
+    color : ShapedGlyphs
         The shaped emoji.
     alpha : float, optional
         Opacity multiplied into the pixels. Defaults to 1.0.

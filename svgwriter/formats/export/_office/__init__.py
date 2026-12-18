@@ -75,6 +75,8 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
     (translations and paths), rotation, scale and fill or stroke colour
     changes, with duration, repeats and an approximated ease. Shapes with an
     entrance effect are drawn visible, as PowerPoint hides them until it plays.
+    PowerPoint draws no ligatures, so ``font_variant_ligatures`` has no effect
+    there; text keeps its kerning (``font_kerning``).
 
     Examples
     --------
@@ -181,7 +183,9 @@ def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLB
     -----
     The drawing is flattened as for PowerPoint: patterns, clipping and
     markers are drawn into the shapes, masks and filters are skipped, and
-    pictures are placed by their upright bounding box.
+    pictures are placed by their upright bounding box. Text keeps its
+    ``font_kerning`` and ``font_variant_ligatures`` (Word's kerning and
+    ligature settings).
 
     Examples
     --------
@@ -268,7 +272,8 @@ def read_docx(data: bytes) -> Document:
     -----
     Lines are not re-wrapped, and tables are read cell by cell as
     paragraphs. Styles are read from the paragraph's own style name and
-    the run's direct formatting, not from the style definitions.
+    the run's direct formatting, not from the style definitions. A run's
+    ligature setting is read back as ``font_variant_ligatures``.
 
     Examples
     --------

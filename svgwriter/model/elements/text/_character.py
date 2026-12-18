@@ -14,7 +14,7 @@ from ._textlayout import collect, number_list
 
 if TYPE_CHECKING:
     from ....ops._text_ops import GlyphBox
-    from ....types import LengthLike, PaintLike
+    from ....types import FontKerning, FontVariantLigatures, LengthLike, PaintLike
     from ...pathdata.data import BBox
     from ...transform.matrix import Point
     from ..shapes import Path
@@ -39,6 +39,8 @@ class _Characters(RangeEffects):
     font_size: LengthLike
     font_weight: str | int
     font_style: str
+    font_kerning: FontKerning
+    font_variant_ligatures: FontVariantLigatures
     text_decoration: str
     letter_spacing: LengthLike
     baseline_shift: LengthLike | str
@@ -279,11 +281,33 @@ class _Characters(RangeEffects):
         return span
 
     def __setattr__(self, name: str, value: Any) -> None:
-        """``rng.fill = "red"`` (any presentation attribute) wraps the range in a styled ``<tspan>``."""
+        """``rng.fill = "red"`` (any presentation attribute) styles the range's ``<tspan>``.
+
+        A ``<tspan>`` that holds exactly these characters takes the property, so
+        setting several properties on one range writes one span; otherwise the
+        range is wrapped in a new one.
+        """
         if svg_name(name) in PRESENTATION_ATTRIBUTES or svg_name(name) in CSS_PROPERTIES:
-            self.wrap(**{name: value})
+            span = self._span()
+            if span is None:
+                self.wrap(**{name: value})
+            else:
+                setattr(span, name, value)
             return
         raise AttributeError(f"{type(self).__name__} has no attribute {name!r}")
+
+    def _span(self) -> Any:
+        """The innermost ``<tspan>`` holding exactly these characters, or None."""
+        chars = collect(self.text)
+        if not 0 <= self.start < self.stop <= len(chars):
+            return None
+        for owner in chars[self.start].chain:
+            if owner is self.text or owner.tag != "tspan":
+                break
+            inside = [index for index, char in enumerate(chars) if any(item is owner for item in char.chain)]
+            if inside == list(range(self.start, self.stop)):
+                return owner
+        return None
 
 
 class Character(_Characters):

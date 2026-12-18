@@ -210,7 +210,10 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
 
     Notes
     -----
-    PostScript has no transparency; translucent paints are written opaque.
+    PostScript has no transparency; translucent paints are written opaque. The standard
+    PostScript fonts have no ligatures, so text set with ``font_variant_ligatures`` is written
+    letter by letter (its joined letters share the ligature's width); ``text=False`` draws the
+    ligatures as outlines.
 
     Examples
     --------

@@ -45,6 +45,7 @@ __all__ = [
     "LUMA",
     "MASK_CANVAS",
     "MEASURE_PRECISION",
+    "LIGATURE_FORMS",
     "MISSING_GLYPH",
     "CORNER_TOLERANCE",
     "LENGTH_SEARCH_STEPS",
@@ -137,6 +138,8 @@ CHANNEL_MAX: Final = 255
 
 DEFAULT_FONT_SIZE: Final = 16.0
 SEARCHABLE_ALPHA: Final = 1 / 255
+LIGATURE_FORMS: Final = range(0xFB00, 0xFB07)
+"""The Latin ligature presentation forms (``ﬀ`` to ``ﬆ``), which a PDF copies as the letters they join."""
 MISSING_GLYPH: Final = 0
 POSITION_TOLERANCE: Final = 0.01
 

@@ -18,6 +18,7 @@ from ..._internal._render._rendering import native_text
 from ...model.transform.matrix import Matrix
 from .._constants import (
     DEFAULT_FONT_SIZE,
+    LIGATURE_FORMS,
     MISSING_GLYPH,
     POSITION_TOLERANCE,
     SEARCHABLE_ALPHA,
@@ -81,10 +82,20 @@ def draw_text(canvas: skia.Canvas, text: Text, root: Element, view: Matrix, *, o
         if clip is not None:
             canvas.clipPath(to_skia(clip), doAntiAlias=True)
     pending: list[tuple[Any, Any, skia.RSXform]] = []
+    joined = 0
     for box in text.layout():
         if box.color is not None:
             _flush(canvas, pending, opacity)
             _draw_color(canvas, box, opacity, searchable)
+            continue
+        if box.ligature is not None:
+            joined = len(box.ligature.text) - 1
+            if not only_color:
+                _flush(canvas, pending, opacity)
+                _draw_ligature(canvas, box, opacity, searchable)
+            continue
+        if joined:
+            joined -= 1
             continue
         if only_color or not box.char.strip():
             continue
@@ -120,6 +131,34 @@ def _draw_color(canvas: skia.Canvas, box: Any, opacity: float, searchable: bool)
     if searchable and not set(color.glyphs) <= set(color.font.textToGlyphs(color.text)):
         _hidden_text(canvas, color, place, paint.getAlphaf() * SEARCHABLE_ALPHA)
     draw_glyphs(canvas, color.font, color.glyphs, color.offsets, place, paint)
+
+
+def _draw_ligature(canvas: skia.Canvas, box: Any, opacity: float, searchable: bool) -> None:
+    """Draw the ligature glyph of *box* as real text, its outline stroked over it.
+
+    A ligature glyph without a presentation form (``ﬁ``) maps to no characters in the PDF, so with
+    *searchable* the joined characters are written under it at almost no opacity, for copy and search.
+    """
+    from ..._internal._typography._emoji import draw_glyphs
+    from .._skia import to_skia
+
+    ligature = box.ligature
+    place = Matrix.translate(box.x, box.y) @ Matrix.rotate(box.angle)
+    fill, stroke = _paints(box.source, opacity)
+    if fill is not None:
+        if searchable and not _copies(ligature):
+            _hidden_text(canvas, ligature, place, fill.getAlphaf() * SEARCHABLE_ALPHA)
+        draw_glyphs(canvas, ligature.font, ligature.glyphs, ligature.offsets, place, fill)
+    if stroke is not None:
+        canvas.drawPath(to_skia(box.placed()), stroke)
+
+
+def _copies(ligature: Any) -> bool:
+    """Whether the font maps a Latin ligature presentation form to *ligature*'s glyph, so a PDF copies it."""
+    import unicodedata
+
+    forms = [chr(code) for code in LIGATURE_FORMS if unicodedata.normalize("NFKC", chr(code)) == ligature.text]
+    return any(tuple(ligature.font.textToGlyphs(form)) == ligature.glyphs for form in forms)
 
 
 def _hidden_text(canvas: skia.Canvas, color: Any, place: Matrix, alpha: float) -> None:

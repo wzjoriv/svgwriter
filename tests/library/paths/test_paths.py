@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 import svgwriter as svg
@@ -46,7 +48,7 @@ class TestRegistry:
 
     def test_unthemed_plugin(self) -> None:
         @svg.registry.shape(name="test-plain", role=None)
-        def plain(**kwargs: object) -> svg.Rect:
+        def plain(**kwargs: Any) -> svg.Rect:
             return svg.Rect(0, 0, 1, 1, **kwargs)
 
         try:
@@ -82,7 +84,7 @@ class TestRegistry:
             svg.registry.shape(name="star")(svg.Rect.square)
 
         @svg.registry.shape(name="star", replace=True)
-        def square_star(cx: float, cy: float, r: float, **kwargs: object) -> svg.Rect:
+        def square_star(cx: float, cy: float, r: float, **kwargs: Any) -> svg.Rect:
             return svg.Rect(cx - r, cy - r, 2 * r, 2 * r, **kwargs)
 
         try:

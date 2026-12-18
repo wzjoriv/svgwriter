@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pytest
 
@@ -58,7 +60,7 @@ class TestShapeMethods:
 
     def test_registered_shapes_become_methods(self) -> None:
         @svg.registry.shape
-        def kite(cx: float, cy: float, r: float, **kwargs: object) -> svg.Polygon:
+        def kite(cx: float, cy: float, r: float, **kwargs: Any) -> svg.Polygon:
             return svg.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + 2 * r), (cx - r, cy)], **kwargs)
 
         try:
