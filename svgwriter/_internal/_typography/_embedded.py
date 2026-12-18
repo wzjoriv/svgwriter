@@ -7,8 +7,6 @@ from __future__ import annotations
 import base64
 import hashlib
 import re
-import urllib.parse
-import urllib.request
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -16,8 +14,6 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
-
-import skia
 
 from .._constants import FONT_CACHE
 from ._font_constants import (
@@ -32,6 +28,7 @@ from ._font_constants import (
 from ._font_match import FaceStyle, describe
 
 if TYPE_CHECKING:
+
     from ...model.elements.core import Element
 
 __all__ = ["DocumentFaces", "document_faces", "document_fonts", "face_rules"]
@@ -100,6 +97,9 @@ def _weight(value: str | None) -> tuple[float, float] | None:
 
 def _read(address: str, folder: str | None) -> bytes | None:
     """The bytes a font address names: a decoded ``data:`` URL or a local file; None for anything else."""
+    import urllib.parse
+    import urllib.request
+
     if address.startswith(DATA_URI):
         header, _, payload = address.partition(",")
         try:
@@ -120,6 +120,8 @@ def _read(address: str, folder: str | None) -> bytes | None:
 @lru_cache(maxsize=FONT_CACHE)
 def _load(address: str, folder: str | None) -> tuple[Any, str] | None:
     """The skia typeface and content digest of a font address, or None when it cannot be read."""
+    import skia
+
     blob = _read(address, folder)
     if not blob:
         return None

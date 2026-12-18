@@ -43,6 +43,34 @@ def test_lazy_module_getattr() -> None:
         _ = io_pkg.nothing  # type: ignore[attr-defined]
 
 
+def _bare_import(check: str) -> str:
+    code = f"import sys; before = set(sys.modules); import svgwriter; {check}"
+    return subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
+
+
+IMPORT_BUDGET = 620
+"""Ceiling on the modules ``import svgwriter`` loads (about 560 today, numpy included), so heavy imports do not creep back in."""
+
+
+def test_bare_import_skips_heavy_modules() -> None:
+    heavy = ("svgwriter.library.scene3d", "svgwriter.library.math", "svgwriter.library.charts", "svgwriter.ops",
+             "svgwriter.motion.video", "svgwriter.tools.widgets", "skia")
+    assert _bare_import(f"print([name for name in {heavy!r} if name in sys.modules])").strip() == "[]"
+
+
+def test_import_budget() -> None:
+    count = int(_bare_import("print(len(set(sys.modules) - before))"))
+    assert count <= IMPORT_BUDGET, f"import svgwriter loads {count} modules (budget {IMPORT_BUDGET})"
+
+
+def test_lazy_names_listed_and_resolved() -> None:
+    lazy = ("math", "scene3d", "charts", "geo", "graphs", "ops", "video", "Scene", "Video", "Footage", "renderers",
+            "Typeface", "project", "Project", "widgets", "path_effects", "control", "sweep")
+    assert set(lazy) <= set(dir(svg))
+    assert all(getattr(svg, name) is not None for name in lazy)
+    assert callable(svg.ops.wireframe) and callable(svg.ops.interpolate) and "union" in dir(svg.ops)
+
+
 @pytest.mark.parametrize(("guess", "hint"), [("parse", "Document.from_string"), ("write", "doc.save"),
                                              ("export", "doc.export"), ("load", "Document.open")])
 def test_one_way_in_and_out_hints(guess: str, hint: str) -> None:

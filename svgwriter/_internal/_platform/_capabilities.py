@@ -4,7 +4,6 @@ Optional libraries and external programs: finding them, reporting them, and expl
 
 from __future__ import annotations
 
-import importlib.metadata
 import importlib.util
 import os
 import shutil
@@ -290,6 +289,8 @@ def _check_python(name: str) -> Capability:
     importable = _module_spec(spec["module"])
     version = None
     if importable is not None:
+        import importlib.metadata
+
         try:
             version = importlib.metadata.version(spec["distribution"])
         except importlib.metadata.PackageNotFoundError:

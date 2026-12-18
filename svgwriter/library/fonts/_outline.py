@@ -9,7 +9,6 @@ from typing import Any
 from ...model.elements import Element, GraphicsContainer, PathOperand
 from ...model.pathdata import ClosePath, CurveTo, LineTo, MoveTo, PathData, QuadTo
 from ...model.units.lengths import Length
-from ...ops import from_skia, simplify, stroked, to_skia, union
 
 __all__ = ["draw_contours", "painted_outline"]
 
@@ -42,6 +41,8 @@ def painted_outline(shape: Element) -> PathData:
     >>> painted_outline(svg.path("M0 0 H10", fill="none", stroke="black", stroke_width=2)).bbox
     BBox(x=0.0, y=-1.0, width=10.0, height=2.0)
     """
+    from ...ops import simplify, union
+
     parts = _parts(shape)
     return simplify(PathData(union(*parts) if len(parts) > 1 else parts[0]) if parts else PathData())
 
@@ -61,6 +62,8 @@ def _parts(element: Element) -> list[PathData]:
         width = Length.from_string(element.computed("stroke-width") or 1).to_user_units()
         cap = str(element.computed("stroke-linecap") or "butt")
         join = str(element.computed("stroke-linejoin") or "miter")
+        from ...ops import stroked
+
         parts.append(stroked(outline, width, cap=cap if cap in ("butt", "round", "square") else "butt",
                              join=join if join in ("miter", "round", "bevel") else "miter"))
     return parts
@@ -123,6 +126,8 @@ def draw_contours(data: PathData, pen: Any) -> None:
     ['moveTo', 'lineTo', 'lineTo', 'closePath']
     """
     from fontTools.pens.reverseContourPen import ReverseContourPen
+
+    from ...ops import from_skia, to_skia
 
     contours = _contours(from_skia(to_skia(data)))
     polygons = [_points(contour) for contour in contours]

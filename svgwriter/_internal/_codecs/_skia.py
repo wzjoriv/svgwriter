@@ -5,13 +5,14 @@ Decoding encoded images to RGBA with skia.
 from __future__ import annotations
 
 import numpy as np
-import skia
 
 __all__ = ["skia_rgba"]
 
 
 def skia_rgba(data: bytes, *, managed: bool) -> np.ndarray:
     """Decode *data* to ``uint8`` RGBA, converted to sRGB when *managed*, else the stored values."""
+    import skia
+
     encoded = skia.Data.MakeWithCopy(data)
     try:
         codec = skia.Codec.MakeFromData(encoded)
