@@ -85,7 +85,7 @@ RING = svg.circle(0, 0, 40) - svg.circle(0, 0, 20)
     (RING, star(0, 0, 45, points=5)),
     (svg.rect(-35, -35, 70, 70), svg.circle(0, 0, 40)),
     (svg.circle(0, 0, 40), svg.Polygon([(0, -45), (40, 30), (-40, 30)])),
-    (svg.Path(svg.ops.text_outline("A", size=100)), svg.Path(svg.ops.text_outline("B", size=100))),
+    (svg.Path(svg.ops.text_outline("A", font_size=100)), svg.Path(svg.ops.text_outline("B", font_size=100))),
 ])
 def test_morph_does_not_twist(a, b):
     ends = [_filled_area(svg.ops.interpolate(a, b, t)) for t in (0, 1)]
@@ -94,7 +94,7 @@ def test_morph_does_not_twist(a, b):
 
 
 def test_morph_pairs_outlines_with_outlines_and_holes_with_holes():
-    letter = svg.Path(svg.ops.text_outline("B", size=100))
+    letter = svg.Path(svg.ops.text_outline("B", font_size=100))
     assert len(letter.d.subpaths()) == 3
     for t in (0, 0.5, 1):
         assert len(svg.ops.interpolate(letter, RING, t).d.subpaths()) == 3
@@ -104,6 +104,6 @@ def test_morph_pairs_outlines_with_outlines_and_holes_with_holes():
 
 
 def test_morph_is_deterministic_and_symmetric_at_the_ends():
-    a, b = svg.Path(svg.ops.text_outline("A", size=100)), RING
+    a, b = svg.Path(svg.ops.text_outline("A", font_size=100)), RING
     assert str(svg.ops.interpolate(a, b, 0.3).d) == str(svg.ops.interpolate(a.clone(), b.clone(), 0.3).d)
     assert svg.ops.interpolate(a, b, 0).bbox == pytest.approx(a.bbox, abs=0.05)

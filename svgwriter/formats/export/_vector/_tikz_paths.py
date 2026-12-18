@@ -294,7 +294,7 @@ def _geometry(label: str, keys: dict[str, str | None]) -> tuple[str, float, floa
     from ....ops._text_ops import text_width
 
     sep = _length(keys, "inner sep", INNER_SEP)
-    width = (text_width(label, size=NODE_FONT_SIZE) if label else 0.0) + 2 * _length(keys, "inner xsep", sep)
+    width = (text_width(label, font_size=NODE_FONT_SIZE) if label else 0.0) + 2 * _length(keys, "inner xsep", sep)
     height = (NODE_TEXT_HEIGHT if label else 0.0) + 2 * _length(keys, "inner ysep", sep)
     size = _length(keys, "minimum size", 0.0)
     least_width, least_height = (max(size, _length(keys, f"minimum {axis}", 0.0)) / 2 for axis in ("width", "height"))

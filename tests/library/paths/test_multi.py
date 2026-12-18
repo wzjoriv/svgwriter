@@ -133,7 +133,6 @@ class TestBroadcast:
 
     def test_themed_presets_broadcast(self) -> None:
         assert len(svg.paths.dot([0, 5, 10], 0).d.subpaths()) == 3
-        assert len(svg.paths.outline([0, 20], 0, 10, 10).d.subpaths()) == 2
 
     def test_point_arguments_do_not_broadcast(self) -> None:
         bubbles = svg.paths.callout([0, 200], 0, 100, 40, tail=(20, 70))

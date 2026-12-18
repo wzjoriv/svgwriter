@@ -93,11 +93,11 @@ def test_ligatures_inherit_and_keep_kerning_switch(family):
 
 
 def test_measuring_and_outlines_follow_the_keyword(family):
-    width = text_width(SAMPLE, family, 40, font_variant_ligatures="normal")
+    width = text_width(SAMPLE, font_family=family, font_size=40, font_variant_ligatures="normal")
     assert width == pytest.approx(_end(_text(family, font_variant_ligatures="normal")) - 10)
-    assert width < text_width(SAMPLE, family, 40)
-    joined = text_outline(SAMPLE, font_family=family, size=40, font_variant_ligatures="normal").bbox
-    plain = text_outline(SAMPLE, font_family=family, size=40).bbox
+    assert width < text_width(SAMPLE, font_family=family, font_size=40)
+    joined = text_outline(SAMPLE, font_family=family, font_size=40, font_variant_ligatures="normal").bbox
+    plain = text_outline(SAMPLE, font_family=family, font_size=40).bbox
     assert joined is not None and plain is not None and joined.width < plain.width
 
 

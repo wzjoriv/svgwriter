@@ -239,7 +239,7 @@ class Output:
         return snapshot(cast("Document", self), seconds, events)
 
     def _repr_png_(self) -> bytes:
-        return self.render_png()
+        return self._png()
 
     @overload
     def rasterize(self, *, scale: float = ..., pixels: tuple[int, int] | int | None = ..., padding: float = ...,
@@ -272,14 +272,14 @@ class Output:
 
         See Also
         --------
-        render_png : Encode the result as PNG bytes.
+        export : Encode the drawing as a PNG file (``export("png")``).
         to_image : The page as an ``<image>`` element that can be added and saved.
         svgwriter.Image : Wrap an array (``svg.Image(arr)``) to place or save the pixels.
 
         Notes
         -----
         The result is a plain array, so it has no ``.save``; use :meth:`to_image` or
-        ``svg.Image(arr)`` for an element, or :meth:`render_png` for PNG bytes.
+        ``svg.Image(arr)`` for an element, or ``export("png")`` for PNG bytes.
 
         Examples
         --------
@@ -409,33 +409,8 @@ class Output:
         result.add(Image(pixels, 0, 0, page_width, page_height, preserveAspectRatio="none"))
         return result
 
-    def render_png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
-        """Render to PNG bytes.
-
-        Parameters
-        ----------
-        scale : float, optional
-            Pixels per user unit. Defaults to 1.0.
-        background : str, optional
-            Background color. Defaults to None (transparent).
-
-        Returns
-        -------
-        bytes
-            A PNG file.
-
-        See Also
-        --------
-        rasterize : The pixels without encoding.
-
-        Examples
-        --------
-
-        >>> from svgwriter import Document, Rect
-        >>> doc = Document(8, 6)
-        >>> doc.render_png()[1:4]
-        b'PNG'
-        """
+    def _png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
+        """PNG bytes of the drawing, for previews (``export("png")`` is the public way)."""
         from ..ops._render import encode_image
 
         return encode_image(self.rasterize(scale=scale, background=background, snapshot=True))

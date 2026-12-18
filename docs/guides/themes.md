@@ -51,7 +51,7 @@ print(warn.style["stroke"], warn.style["fill"], warn.classes)
 | `fill=` when the element is made, then `.as_role(...)` | yes |
 | `.as_role(...)`, then `el.fill = ...`, `set` or `update` | yes |
 | `style=` on the element | yes |
-| a fallback a library builder writes for viewers without the sheet (`svg.paths.outline` writes `stroke="black"`) | no: the role restyles it |
+| a fallback a library builder writes for viewers without the sheet (`svg.paths.dashed_line` writes `stroke="black"`) | no: the role restyles it |
 | a plain attribute in a file read with `Document.open` | no: the file is kept as written |
 
 To let the theme decide again, remove the value: `el.fill = None`.

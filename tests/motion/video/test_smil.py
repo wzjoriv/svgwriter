@@ -52,7 +52,7 @@ def test_colors_set_transform_and_motion():
 def test_rendered_frames_play_smil_without_update():
     doc, ball = _ball()
     ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2, fill="freeze"))
-    from svgwriter.ops import render_frame
+    from svgwriter.ops._render import render_frame
 
     first, last = render_frame(doc, 0.0), render_frame(doc, 2.0)
     assert first[20, 10, 1] < 128 and last[20, 90, 1] < 128 and last[20, 10, 1] > 200

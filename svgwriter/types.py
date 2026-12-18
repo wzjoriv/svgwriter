@@ -86,6 +86,7 @@ __all__ = [
     "FilterInput",
     "FilterLike",
     "FontKerning",
+    "FontStyle",
     "FontSource",
     "FontVariantLigatures",
     "FontVariations",
@@ -223,6 +224,8 @@ ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux"]
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""
 FontWeight: TypeAlias = int | Literal["normal", "bold"]
+FontStyle: TypeAlias = Literal["normal", "italic", "oblique"]
+"""A font style: ``"italic"`` and ``"oblique"`` pick the slanted face."""
 """A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
 FontKerning: TypeAlias = Literal["auto", "normal", "none"]
 """``font-kerning``: ``"auto"`` and ``"normal"`` apply the font's pair kerning, as browsers do; ``"none"`` turns it off."""

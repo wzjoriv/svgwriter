@@ -36,7 +36,7 @@ Examples
 >>> import svgwriter as svg
 >>> @svg.registry.renderer(name="myraster")
 ... def render(document, seconds):
-...     return document.render_png()
+...     return document.rasterize()
 >>> svg.renderers.get("myraster") is render
 True
 >>> _ = svg.registry.renderer.unregister("myraster")

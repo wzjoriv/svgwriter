@@ -64,8 +64,8 @@ def test_content_bbox() -> None:
     assert doc.content_bbox(padding=2) == svg.BBox(8, 8, 24, 24)
 
 
-def test_scene_render_png() -> None:
-    assert svg.Scene(svg.Document(4, 4)).render_png(0.0)[:4] == b"\x89PNG"
+def test_scene_still_as_png() -> None:
+    assert svg.Scene(svg.Document(4, 4)).at(0.0).export("png")[:4] == b"\x89PNG"
 
 
 @pytest.mark.parametrize(("call", "message"), [

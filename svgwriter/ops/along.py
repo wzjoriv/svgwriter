@@ -19,12 +19,12 @@ if TYPE_CHECKING:
     from ..model.elements import Transformable
     from ..types import Geometry
 
-__all__ = ["distribute", "frames", "sample"]
+__all__ = ["distribute", "sample", "sample_frames"]
 
 T = TypeVar("T", bound="Transformable")
 
 
-def frames(item: Geometry, count: int) -> list[tuple[Point, Point]]:
+def sample_frames(item: Geometry, count: int) -> list[tuple[Point, Point]]:
     """Positions and unit tangents at *count* evenly spaced distances along the outline.
 
     An outline whose subpaths are all closed is split into *count* equal
@@ -53,8 +53,8 @@ def frames(item: Geometry, count: int) -> list[tuple[Point, Point]]:
 
     Examples
     --------
-    >>> from svgwriter.ops import frames
-    >>> frames("M0 0 L10 0", 2)[1]
+    >>> from svgwriter.ops import sample_frames
+    >>> sample_frames("M0 0 L10 0", 2)[1]
     (Point(x=10.0, y=0.0), Point(x=1.0, y=0.0))
     """
     if count < 1:
@@ -98,7 +98,7 @@ def sample(item: Geometry, count: int) -> np.ndarray:
     Returns
     -------
     numpy.ndarray
-        The points in drawing order, shape ``(count, 2)``; see `frames` for how closed outlines are split.
+        The points in drawing order, shape ``(count, 2)``; see `sample_frames` for how closed outlines are split.
 
     Raises
     ------
@@ -113,7 +113,7 @@ def sample(item: Geometry, count: int) -> np.ndarray:
     >>> sample("M0 0 H10 V10 H0 Z", 4).shape
     (4, 2)
     """
-    return np.array([(point.x, point.y) for point, _ in frames(item, count)], dtype=float).reshape(-1, 2)
+    return np.array([(point.x, point.y) for point, _ in sample_frames(item, count)], dtype=float).reshape(-1, 2)
 
 
 def distribute(shapes: Sequence[T], along: Geometry, *, orient: bool = True) -> list[T]:
@@ -150,7 +150,7 @@ def distribute(shapes: Sequence[T], along: Geometry, *, orient: bool = True) -> 
     """
     if not shapes:
         return []
-    for shape, (point, tangent) in zip(shapes, frames(along, len(shapes)), strict=True):
+    for shape, (point, tangent) in zip(shapes, sample_frames(along, len(shapes)), strict=True):
         shape.place(point.x, point.y)
         heading = math.degrees(math.atan2(tangent.y, tangent.x))
         if orient and heading:

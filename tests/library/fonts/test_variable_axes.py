@@ -123,7 +123,7 @@ def test_axes_reach_advances_tspans_and_text_width(flex):
     boxes = text.layout()
     assert boxes[1].x == _near((BAR + 100) / 10)
     assert text.local_bbox.width == _near((BAR + 100 + BAR + 300) / 10)
-    wide = svg.ops.text_width("A", flex, 100, font_variation_settings={"GRAD": 100})
+    wide = svg.ops.text_width("A", font_family=flex, font_size=100, font_variation_settings={"GRAD": 100})
     assert wide == _near((BAR + 400) / 10)
 
 
@@ -138,8 +138,8 @@ def test_typeface_faces_take_axes(flex):
     typeface = svg.Typeface.from_files(_flex("SvgwFaceAxes"))
     face = typeface.face(axes={"GRAD": 100})
     assert face.variation == {"GRAD": 100.0}
-    assert face.measure("A", 100) == _near((BAR + 400) / 10)
-    assert typeface.measure("A", 100, axes={"GRAD": 100}) == _near(face.measure("A", 100))
+    assert face.measure("A", font_size=100) == _near((BAR + 400) / 10)
+    assert typeface.measure("A", font_size=100, axes={"GRAD": 100}) == _near(face.measure("A", font_size=100))
     assert typeface.face(axes={"GRAD": 500}).variation == {"GRAD": 100.0}
     with pytest.raises(ValueError, match="CASL"):
         typeface.face(axes={"CASL": 1})

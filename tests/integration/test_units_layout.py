@@ -62,7 +62,7 @@ def test_a_20mm_rect_is_20mm_in_the_pdf_and_the_browser_render(tmp_path):
                  key=lambda element: element.bbox.width)
     assert square.bbox.width * millimetres_per_unit == pytest.approx(20, abs=0.05)
     doc.rect(0, 30, svg.mm(210), 1, fill="black")
-    pixels = svg.ops.render_svg(doc.to_string(), 800, 1200)[..., 3] > 0.5
+    pixels = svg.ops.rasterize(doc.to_string())[..., 3] > 0.5
     square, page = pixels[:20].any(axis=0).sum(), pixels[100:].any(axis=0).sum()
     assert square / page == pytest.approx(20 / 210, abs=0.005)
 

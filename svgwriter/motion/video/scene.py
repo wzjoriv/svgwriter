@@ -20,7 +20,7 @@ from .frames import Frame
 if TYPE_CHECKING:
     from ...document import Document
     from ...model.theme.theme import Theme
-    from ...types import ColorLike, Renderer
+    from ...types import Renderer
 
 __all__ = ["Scene"]
 
@@ -96,7 +96,7 @@ class Scene(SceneMotion, SceneOutput):
     >>> scene = Grow()
     >>> [frame.index for frame in scene.frames()]
     [0, 1, 2, 3]
-    >>> scene.render_png(0.5)[:4]
+    >>> scene.at(0.5).export("png")[:4]
     b'\\x89PNG'
     >>> scene.to_video().save("grow.mp4")  # doctest: +SKIP
     >>> class Story(svg.Scene):
@@ -322,38 +322,6 @@ class Scene(SceneMotion, SceneOutput):
         self._advance(self.document, seconds)
         self._held = seconds
         return self.document.at(seconds)
-
-    def render_png(self, seconds: float = 0.0, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
-        """One frame at *seconds* as PNG bytes, with SMIL applied.
-
-        Parameters
-        ----------
-        seconds : float, optional
-            The moment to draw. Defaults to 0.0.
-        scale : float, optional
-            Pixels per user unit. Defaults to 1.0.
-        background : str, optional
-            Background color. Defaults to None (transparent).
-
-        Returns
-        -------
-        bytes
-            A PNG file.
-
-        See Also
-        --------
-        at : The still copy that is drawn.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> svg.Scene(svg.Document(4, 4)).render_png(scale=2)[:4]
-        b'\\x89PNG'
-        """
-        from ...ops._render import render_png
-
-        self._advance(self.document, seconds)
-        return render_png(self.document.at(seconds), scale=scale, background=background)
 
     def _renderer(self) -> Renderer | str:
         """The ``renderer`` setting as given: a function stored on the class is not bound to the scene."""

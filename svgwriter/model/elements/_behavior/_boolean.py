@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any, cast
 from ...pathdata.data import PathData
 
 if TYPE_CHECKING:
-    from ....ops.boolean import BooleanOp
+    from ....ops.boolean import BooleanOperation
     from ....types import Geometry
     from ..shapes import Path
     from ._geometry import PathOperand
@@ -28,7 +28,7 @@ class BooleanOps:
 
     __slots__ = ()
 
-    def _boolean(self, first: Geometry, second: Geometry, op: BooleanOp) -> Path:
+    def _boolean(self, first: Geometry, second: Geometry, op: BooleanOperation) -> Path:
         from ....ops.boolean import combine
 
         return self._result(combine(first, second, op))  # type: ignore[arg-type]
@@ -79,9 +79,9 @@ class BooleanOps:
         >>> svg.rect(0, 0, 4, 4).intersection(svg.rect(2, 2, 4, 4)).exact_bbox.width
         2.0
         """
-        from ....ops.boolean import BooleanOp
+        from ....ops.boolean import BooleanOperation
 
-        return self._boolean(cast("PathOperand", self), other, BooleanOp.INTERSECTION)
+        return self._boolean(cast("PathOperand", self), other, BooleanOperation.INTERSECTION)
 
     def difference(self, other: Geometry) -> Path:
         """Area covered by this outline but not by *other*.
@@ -102,9 +102,9 @@ class BooleanOps:
         >>> svg.rect(0, 0, 4, 4).difference(svg.rect(2, 0, 4, 4)).exact_bbox.width
         2.0
         """
-        from ....ops.boolean import BooleanOp
+        from ....ops.boolean import BooleanOperation
 
-        return self._boolean(cast("PathOperand", self), other, BooleanOp.DIFFERENCE)
+        return self._boolean(cast("PathOperand", self), other, BooleanOperation.DIFFERENCE)
 
     def xor(self, other: Geometry) -> Path:
         """Area covered by exactly one of this outline and *other*.
@@ -125,9 +125,9 @@ class BooleanOps:
         >>> svg.rect(0, 0, 4, 4).xor(svg.rect(2, 0, 4, 4)).exact_bbox.width
         6.0
         """
-        from ....ops.boolean import BooleanOp
+        from ....ops.boolean import BooleanOperation
 
-        return self._boolean(cast("PathOperand", self), other, BooleanOp.XOR)
+        return self._boolean(cast("PathOperand", self), other, BooleanOperation.XOR)
 
     def __or__(self, other: Geometry) -> Path:
         return self.union(other) if _operand(other) else NotImplemented
@@ -148,9 +148,9 @@ class BooleanOps:
         return self.difference(other)
 
     def __rsub__(self, other: Geometry) -> Path:
-        from ....ops.boolean import BooleanOp
+        from ....ops.boolean import BooleanOperation
 
-        return self._boolean(other, cast("PathOperand", self), BooleanOp.DIFFERENCE) if _operand(other) else NotImplemented
+        return self._boolean(other, cast("PathOperand", self), BooleanOperation.DIFFERENCE) if _operand(other) else NotImplemented
 
     def __xor__(self, other: Geometry) -> Path:
         return self.xor(other) if _operand(other) else NotImplemented

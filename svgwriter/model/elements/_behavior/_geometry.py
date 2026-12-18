@@ -91,9 +91,9 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
         data = self.local_outline()
         clip = clip_outline(self)
         if clip is not None:
-            from ....ops.boolean import BooleanOp, combine
+            from ....ops.boolean import BooleanOperation, combine
 
-            data = combine(data, clip, BooleanOp.INTERSECTION)
+            data = combine(data, clip, BooleanOperation.INTERSECTION)
         space = self.__dict__.get(MATRIX_3D)
         if space is not None and not space.is_affine:
             from ...._internal._projection import project_data

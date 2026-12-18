@@ -106,7 +106,7 @@ def render(source: str, names: tuple[str, ...], output: str | None, seconds: flo
         raise fail(str(exc)) from None
     for scene, target in targets:
         written = target or Path(f"{scene.name}.{FRAME_FORMAT}")
-        written.write_bytes(scene.render_png(seconds, scale=scale, background=background))
+        written.write_bytes(scene.at(seconds).export("png", scale=scale, background=background))
         click.echo(written)
 
 
@@ -121,7 +121,7 @@ def outline(text: str, font: str, size: float, fill: str, output: str | None, co
     from ...model.elements.shapes import Path
     from ...ops._text_ops import text_outline
 
-    path = Path(text_outline(text, font_family=font, size=size), fill=fill)
+    path = Path(text_outline(text, font_family=font, font_size=size), fill=fill)
     box = path.bbox
     if box is None:
         raise click.UsageError(f"{text!r} draws no glyphs")

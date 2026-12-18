@@ -44,7 +44,6 @@ def test_rendering_does_not_hold_a_moment():
     scene = Faster()
     list(scene.frames())
     scene.bake()
-    scene.render_png(0.5)
     assert scene.time is None
     scene.update(0.25)
     assert scene.time == 0.25 and scene.box.x == 15

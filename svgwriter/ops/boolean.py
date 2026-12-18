@@ -13,12 +13,12 @@ import skia
 from ..model.pathdata.commands import ClosePath
 from ..model.pathdata.data import PathData
 from ._constants import OPEN_BOOLEAN_WARNING
-from ._skia import from_skia, geometry_data, to_skia
+from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
     from ..types import Geometry
 
-__all__ = ["BooleanOp", "combine", "difference", "intersection", "simplify", "union", "xor"]
+__all__ = ["BooleanOperation", "combine", "difference", "intersection", "simplify", "union", "xor"]
 
 
 def _checked(result: PathData, operands: list[PathData], name: str) -> PathData:
@@ -30,7 +30,8 @@ def _checked(result: PathData, operands: list[PathData], name: str) -> PathData:
     return result
 
 
-class BooleanOp(enum.Enum):
+
+class BooleanOperation(enum.Enum):
     """How :func:`combine` merges two outlines.
 
     ``UNION``, ``INTERSECTION``, ``DIFFERENCE``, ``REVERSE_DIFFERENCE`` (what only the
@@ -38,8 +39,8 @@ class BooleanOp(enum.Enum):
 
     Examples
     --------
-    >>> from svgwriter.ops import BooleanOp
-    >>> BooleanOp.XOR.name
+    >>> from svgwriter.ops import BooleanOperation
+    >>> BooleanOperation.XOR.name
     'XOR'
     """
 
@@ -50,7 +51,7 @@ class BooleanOp(enum.Enum):
     XOR = "kXOR_PathOp"
 
 
-def combine(first: Geometry, second: Geometry, op: BooleanOp) -> PathData:
+def combine(first: Geometry, second: Geometry, operation: BooleanOperation) -> PathData:
     """Combine two outlines with a boolean operation.
 
     The result has no self-intersections; the named helpers :func:`union`,
@@ -64,7 +65,7 @@ def combine(first: Geometry, second: Geometry, op: BooleanOp) -> PathData:
     first, second : shape, text, PathData or str
         Outlines in user units; each element's own ``transform`` and
         ``fill-rule`` are honored.
-    op : BooleanOp
+    operation : BooleanOperation
         The operation.
 
     Returns
@@ -83,16 +84,17 @@ def combine(first: Geometry, second: Geometry, op: BooleanOp) -> PathData:
 
     Examples
     --------
-    >>> from svgwriter.ops import BooleanOp, combine
-    >>> str(combine("M0 0H10V10H0Z", "M5 0H15V10H5Z", BooleanOp.UNION))
+    >>> from svgwriter.ops import BooleanOperation, combine
+    >>> str(combine("M0 0H10V10H0Z", "M5 0H15V10H5Z", BooleanOperation.UNION))
     'M5 0 L0 0 L0 10 L15 10 L15 0 L5 0 Z'
     """
     a_data, a_evenodd = geometry_data(first)
     b_data, b_evenodd = geometry_data(second)
-    result = skia.Op(to_skia(a_data, evenodd=a_evenodd), to_skia(b_data, evenodd=b_evenodd), getattr(skia.PathOp, op.value))
+    result = skia.Op(filled_path(a_data, a_evenodd), filled_path(b_data, b_evenodd),
+                     getattr(skia.PathOp, operation.value))
     if result is None:
-        raise ValueError(f"skia could not compute the {op.name.lower()} of these outlines")
-    return _checked(from_skia(result), [a_data, b_data], op.name.lower())
+        raise ValueError(f"skia could not compute the {operation.name.lower()} of these outlines")
+    return _checked(from_skia(result), [a_data, b_data], operation.name.lower())
 
 
 def union(first: Geometry, *others: Geometry) -> PathData:
@@ -136,7 +138,7 @@ def union(first: Geometry, *others: Geometry) -> PathData:
     for item in (first, *others):
         data, evenodd = geometry_data(item)
         operands.append(data)
-        builder.add(to_skia(data, evenodd=evenodd), skia.PathOp.kUnion_PathOp)
+        builder.add(filled_path(data, evenodd), skia.PathOp.kUnion_PathOp)
     result = builder.resolve()
     if result is None:
         raise ValueError("skia could not compute the union of these outlines")
@@ -168,7 +170,7 @@ def intersection(first: Geometry, second: Geometry) -> PathData:
     >>> exact_bbox(overlap).width
     5.0
     """
-    return combine(first, second, BooleanOp.INTERSECTION)
+    return combine(first, second, BooleanOperation.INTERSECTION)
 
 
 def difference(first: Geometry, second: Geometry) -> PathData:
@@ -196,7 +198,7 @@ def difference(first: Geometry, second: Geometry) -> PathData:
     >>> exact_bbox(rest).width
     5.0
     """
-    return combine(first, second, BooleanOp.DIFFERENCE)
+    return combine(first, second, BooleanOperation.DIFFERENCE)
 
 
 def xor(first: Geometry, second: Geometry) -> PathData:
@@ -224,7 +226,7 @@ def xor(first: Geometry, second: Geometry) -> PathData:
     >>> contains(both, 2, 5), contains(both, 7, 5)
     (True, False)
     """
-    return combine(first, second, BooleanOp.XOR)
+    return combine(first, second, BooleanOperation.XOR)
 
 
 def simplify(item: Geometry) -> PathData:
@@ -256,7 +258,7 @@ def simplify(item: Geometry) -> PathData:
     'M0 0 L10 0 L10 10 L0 10 Z'
     """
     data, evenodd = geometry_data(item)
-    result = skia.Simplify(to_skia(data, evenodd=evenodd))
+    result = skia.Simplify(filled_path(data, evenodd))
     if result is None:
         raise ValueError("skia could not simplify this outline")
     return from_skia(result)

@@ -16,7 +16,7 @@ import numpy as np
 import svgwriter as svg
 from svgwriter.model.elements.animation import AnimationElement
 from svgwriter.model.elements.structure import Pixels
-from svgwriter.ops._render import render_svg
+from svgwriter.ops._render import render_markup
 
 OUT_OF_SCOPE_CHAPTERS = {"script": "scripting", "extend": "foreignObject",
                          "svgdom": "SVG DOM"}
@@ -226,12 +226,12 @@ def run_test(path: Path, reference: Path) -> Outcome:
             outcome.results = {"roundtrip": ("error", 1.0, note), "render": ("error", 1.0, note)}
             return outcome
         try:
-            original = render_svg(data.decode("utf-8", "replace"), width, height, background=BACKGROUND)
+            original = render_markup(data.decode("utf-8", "replace"), width, height, background=BACKGROUND)
         except ValueError:
             outcome.results["roundtrip"] = ("skipped", 1.0, "skia cannot read the original file")
         else:
             try:
-                again = render_svg(written, width, height, background=BACKGROUND)
+                again = render_markup(written, width, height, background=BACKGROUND)
                 outcome.results["roundtrip"] = _grade(mismatch(_rgb(again), _rgb(original)))
             except Exception as exc:  # noqa: BLE001
                 outcome.results["roundtrip"] = ("error", 1.0, f"{type(exc).__name__}: {exc}")

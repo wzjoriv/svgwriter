@@ -105,7 +105,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     ...     width, height, duration = 40, 40, 2.0
     ...     def build(self, doc):
     ...         doc.rect(15, 5, 10, 30).animate.sway(angle=20)
-    >>> Flag().render_png(0.5)[:4]
+    >>> Flag().at(0.5).export("png")[:4]
     b'\\x89PNG'
     >>> _ = svg.registry.animation.unregister("sway")
     """

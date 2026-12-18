@@ -73,8 +73,6 @@ if TYPE_CHECKING:
     Arc: type[svgwriter.library.paths.Arc]
     arrow: type[svgwriter.library.paths.Arrow]
     Arrow: type[svgwriter.library.paths.Arrow]
-    overlay: type[svgwriter.model.layout.Overlay]
-    Overlay: type[svgwriter.model.layout.Overlay]
     callout: type[svgwriter.model.layout.Callout]
     Callout: type[svgwriter.model.layout.Callout]
     cascade: type[svgwriter.model.layout.Cascade]
@@ -91,7 +89,8 @@ if TYPE_CHECKING:
     Heart: type[svgwriter.library.paths.Heart]
     hstack: type[svgwriter.model.layout.HStack]
     HStack: type[svgwriter.model.layout.HStack]
-    outline: svgwriter.library.components.FunctionComponent[..., Any]
+    overlay: type[svgwriter.model.layout.Overlay]
+    Overlay: type[svgwriter.model.layout.Overlay]
     pptx_text: Any
     PptxText: Any
     regular_polygon: type[svgwriter.library.paths.RegularPolygon]

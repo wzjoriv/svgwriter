@@ -16,7 +16,7 @@ from ._callouts import OUTLINES as OUTLINES
 from ._callouts import Outline as Outline
 from ._classes import Arrow, Cross, Gear, Heart, RegularPolygon, RoundedRect, Spiral, Wave
 from ._drawing import drawing
-from ._functions import dashed_line, dot, outline
+from ._functions import dashed_line, dot
 from ._lines import grid, spiral, wave
 from ._parametric import Arc, Star, parametric
 from ._shapes import arrow, gear, regular_polygon, star
@@ -44,7 +44,6 @@ __all__ = [
     "grid",
     "heart",
     "list",
-    "outline",
     "parametric",
     "regular_polygon",
     "rounded_rect",

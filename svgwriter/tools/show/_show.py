@@ -28,7 +28,7 @@ def _window(document: Document) -> None:
         import tkinter
     except ImportError:
         raise ImportError(TK_HINT) from None
-    png = document.render_png()
+    png = document._png()
     try:
         window = tkinter.Tk()
     except tkinter.TclError:

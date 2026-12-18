@@ -20,7 +20,7 @@ def clean_fonts():
 def _width(family: str) -> float:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return svg.ops.text_width("AA", family, 100)
+        return svg.ops.text_width("AA", font_family=family, font_size=100)
 
 
 def test_font_is_a_preset_kind():

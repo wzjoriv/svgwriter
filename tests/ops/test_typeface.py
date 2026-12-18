@@ -101,9 +101,9 @@ def test_font_keyword_sets_the_family():
 
 def test_measure_uses_the_shaped_advance(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwMeasure")
-    assert typeface.measure("AA", 100) == pytest.approx(100)
-    assert typeface.measure("AA", 100, weight=BOLD) == pytest.approx(140)
-    assert typeface.face(style="italic").measure("A", 50) == pytest.approx(30)
+    assert typeface.measure("AA", font_size=100) == pytest.approx(100)
+    assert typeface.measure("AA", font_size=100, weight=BOLD) == pytest.approx(140)
+    assert typeface.face(style="italic").measure("A", font_size=50) == pytest.approx(30)
 
 
 def test_metrics_come_from_the_font(family):
@@ -157,7 +157,7 @@ def test_embed_fonts_writes_only_the_used_faces(family):
     assert [(face.weight[0], face.style) for face in doc.used_faces(typeface)] == [(700, "normal"), (400, "italic")]
     style = doc.embed_fonts()
     assert style.css.count("@font-face") == 2
-    assert svg.Document.from_string(doc.to_string()).render_png()
+    assert svg.Document.from_string(doc.to_string()).export("png")
 
 
 def test_embed_fonts_sees_theme_roles(family):
@@ -194,7 +194,7 @@ def test_installed_families_and_errors():
 def test_family_names_are_quoted_when_css_needs_it():
     typeface = svg.Typeface.from_files(_font("Svgw 2 Faces"))
     assert str(typeface) == "'Svgw 2 Faces'"
-    assert svg.ops.text_width("A", str(typeface), 100) == pytest.approx(50)
+    assert svg.ops.text_width("A", font_family=str(typeface), font_size=100) == pytest.approx(50)
 
 
 def test_theme_files_accept_font_files(tmp_path, family):
@@ -249,7 +249,7 @@ def test_collections_load_every_face():
     bundle.save(buffer)
     typeface = svg.Typeface.from_files(buffer.getvalue())
     assert [face.weight[0] for face in typeface] == [REGULAR, BOLD]
-    assert typeface.measure("A", 100, weight=BOLD) == pytest.approx(70)
+    assert typeface.measure("A", font_size=100, weight=BOLD) == pytest.approx(70)
     single = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(typeface.face(BOLD).data))
     assert single.fontStyle().weight() == BOLD
     from svgwriter._internal._typography._sfnt import collection_member

@@ -43,16 +43,16 @@ def test_a_kerned_run_fits_the_box_and_the_anchor():
     text = svg.Text("AVAV", font_size=100, text_anchor="end")
     boxes = text.layout()
     assert boxes[-1].x + boxes[-1].advance == pytest.approx(0)
-    assert boxes[0].x == pytest.approx(-text_width("AVAV", size=100))
+    assert boxes[0].x == pytest.approx(-text_width("AVAV", font_size=100))
 
 
 @pytest.mark.parametrize("sample", ["AVATAR To", "AVATAR Tô"])
 def test_measuring_and_outlines_agree_with_the_layout(sample):
     boxes = svg.Text(sample, font_size=40, xml_space="preserve").layout()
     width = boxes[-1].x + boxes[-1].advance - boxes[0].x
-    assert text_width(sample, size=40) == pytest.approx(width)
-    assert text_width(sample, size=40, font_kerning="none") > width
-    assert text_outline(sample, size=40).bbox.width < text_outline(sample, size=40, font_kerning="none").bbox.width
+    assert text_width(sample, font_size=40) == pytest.approx(width)
+    assert text_width(sample, font_size=40, font_kerning="none") > width
+    assert text_outline(sample, font_size=40).bbox.width < text_outline(sample, font_size=40, font_kerning="none").bbox.width
 
 
 def test_layout_glyphs_kerns_unless_told_not_to():

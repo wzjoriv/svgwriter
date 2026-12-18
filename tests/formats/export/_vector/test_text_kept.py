@@ -34,7 +34,7 @@ def test_eps_places_each_character_at_its_kerned_advance() -> None:
 
     kerned, plain = advances(""), advances("font-kerning: none")
     assert len(kerned) == 6 and kerned[0] < plain[0] and kerned[1] < plain[1]
-    assert sum(kerned) == pytest.approx(text_width("AVATAR", size=20), abs=0.01)
+    assert sum(kerned) == pytest.approx(text_width("AVATAR", font_size=20), abs=0.01)
 
 
 def test_eps_xshow_reads_back_as_one_run() -> None:
@@ -60,8 +60,8 @@ def test_tikz_writes_nodes() -> None:
 
 
 def test_mixed_scripts_shape_each_in_its_own_font() -> None:
-    whole = len(text_outline(MIXED, font_family="sans-serif", size=16))
-    parts = sum(len(text_outline(part, font_family="sans-serif", size=16)) for part in MIXED.split(" "))
+    whole = len(text_outline(MIXED, font_family="sans-serif", font_size=16))
+    parts = sum(len(text_outline(part, font_family="sans-serif", font_size=16)) for part in MIXED.split(" "))
     assert whole >= parts * 0.9
 
 

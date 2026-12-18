@@ -336,7 +336,7 @@ def test_tikz_node_shapes_and_anchors():
     circle, line, box, up = kinds(doc, "path")
     assert circle.get("fill") == "#ffff00" and circle.bbox.width == pytest.approx(20.0 * TEX_PT)
     assert line.bbox.x == pytest.approx(10.0 + 10.0 * TEX_PT)
-    width = text_width("Hi", size=10.0 * TEX_PT) + 4.0 * TEX_PT
+    width = text_width("Hi", font_size=10.0 * TEX_PT) + 4.0 * TEX_PT
     assert box.bbox.width == pytest.approx(width)
     assert up.bbox.y == pytest.approx(-30.0) and up.bbox.height == pytest.approx(30.0 - box.bbox.height / 2)
 

@@ -72,7 +72,7 @@ def text_width(content: str, role_name: str) -> float:
 
     fonts = Theme.current().fonts
     weight = "bold" if role_name == "chart.title" else "normal"
-    return measure(content, str(fonts.family), font_size(role_name), weight=weight)
+    return measure(content, font_family=str(fonts.family), font_size=font_size(role_name), font_weight=weight)
 
 
 def text(content: str, x: float, y: float, role_name: str, anchor: str = "start", *, middle: bool = False,

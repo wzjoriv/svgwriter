@@ -54,7 +54,7 @@ def test_presets_meet_in_one_scene(presets):
     doc = card.document
     assert (float(doc.root.get("width")), doc.theme.name) == (320, "dark")
     assert card.card[0].classes == ["role-accent"]
-    assert card.render_png(0.5)[:4] == b"\x89PNG"
+    assert card.at(0.5).export("png")[:4] == b"\x89PNG"
 
 
 def test_baking_keeps_layout_roles_and_motion(presets):

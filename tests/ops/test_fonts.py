@@ -39,7 +39,7 @@ def test_registered_font_drives_layout_and_outlines():
     text = svg.text("A", x=0, y=100, font_family=name, font_size=100)
     box = text.to_path().exact_bbox
     assert (box.width, box.height) == pytest.approx((60, 70), abs=0.5)
-    assert svg.ops.text_width("AA", name, 100) == pytest.approx(140, abs=0.5)
+    assert svg.ops.text_width("AA", font_family=name, font_size=100) == pytest.approx(140, abs=0.5)
 
 
 def test_family_override_and_bad_data():

@@ -340,7 +340,8 @@ def _show(painter: _Painter, text: str) -> None:
             _clip(run, painter.state.clip)
         painter.shapes.append(run)
         painter.line = TextLine(run, origin, style, run, style, origin)
-    width = text_width(text, family, size, weight="bold" if bold else "normal", italic=italic)
+    width = text_width(text, font_family=family, font_size=size,
+                       font_weight="bold" if bold else "normal", font_style="italic" if italic else "normal")
     painter.text_matrix = painter.text_matrix @ Matrix.translate(width, 0)
     if painter.line is not None:
         painter.line.end = painter.state.ctm @ painter.text_matrix
@@ -365,7 +366,8 @@ def _join_line(painter: _Painter, text: str, style: tuple[Any, ...]) -> bool:
             or step.e < -size * GAP_TOLERANCE):
         return False
     family, bold, italic, previous_size = line.style[:4]
-    space = text_width(" ", family, previous_size, weight="bold" if bold else "normal", italic=italic)
+    space = text_width(" ", font_family=family, font_size=previous_size,
+                       font_weight="bold" if bold else "normal", font_style="italic" if italic else "normal")
     spaced = step.e > space * SPACE_FRACTION
     flowing = abs(step.e - (space if spaced else 0.0)) <= size * GAP_TOLERANCE
     if style == line.style and flowing:

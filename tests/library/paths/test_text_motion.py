@@ -9,7 +9,7 @@ import svgwriter as svg
 
 def _ink(doc: svg.Document, seconds: float) -> int:
     """Pixels with any paint in the frame at *seconds*."""
-    frame = Image.open(io.BytesIO(doc.at(seconds).render_png()))
+    frame = Image.open(io.BytesIO(doc.at(seconds).export("png")))
     return int((np.asarray(frame.convert("RGBA"))[..., 3] > 0).sum())
 
 
