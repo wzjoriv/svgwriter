@@ -1,0 +1,46 @@
+"""Batches edited like groups: adding and removing children, flips, per-item verbs, queries and paints."""
+
+import pytest
+
+import svgwriter as svg
+
+
+def markup(element):
+    return element.to_string(pretty=False, xml_declaration=False)
+
+
+@pytest.mark.parametrize("edit", [
+    lambda b, c: b.append(c),
+    lambda b, c: b.add(c),
+    lambda b, c: b.extend([c]),
+    lambda b, c: b.__iadd__([c]),
+])
+def test_adding_a_drawn_child_expands_and_draws_it_last(edit):
+    dots = svg.batch.circles([10, 30], 20, 6)
+    edit(dots, svg.rect(0, 0, 1, 1))
+    assert not dots.compact
+    assert len(dots) == 3
+    assert [item.tag for item in dots] == ["circle", "circle", "rect"]
+    assert markup(dots).index("<rect") > markup(dots).rindex("<circle")
+
+
+def test_insert_and_remove_expand_first():
+    dots = svg.batch.circles([10, 30], 20, 6)
+    dots.insert(1, svg.rect(0, 0, 1, 1))
+    assert [item.tag for item in dots] == ["circle", "rect", "circle"]
+    dots.remove(dots[0])
+    assert len(dots) == 2
+
+
+def test_titles_and_animations_keep_the_batch_compact():
+    dots = svg.batch.circles([10, 30], 20, 6)
+    dots.append(svg.title("dots"))
+    assert dots.compact and len(dots) == 2
+    assert markup(dots).startswith("<g><title>dots</title><circle")
+
+
+def test_instance_batches_keep_their_shape_first():
+    marks = svg.batch.instances(svg.rect(0, 0, 2, 2), [10, 30], 20)
+    marks.append(svg.circle(1, 1, 1))
+    assert marks.shape is not None
+    assert [item.tag for item in marks.items] == ["use", "use", "circle"]

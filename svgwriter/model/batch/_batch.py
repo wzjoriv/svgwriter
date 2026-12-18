@@ -12,7 +12,7 @@ from ..._internal._lazy import lazy_numpy
 from ..._internal._typing import Self
 from ..attributes.cascade import INHERITED
 from ..attributes.names import svg_name
-from ..elements.core import Element
+from ..elements.core import Category, Element
 from ..elements.structure import Defs, Group
 from ._columns import Columns, broadcast, frozen
 from ._expand import build_items, item_markup_names
@@ -30,6 +30,9 @@ else:
     np = lazy_numpy(globals())
 
 __all__ = ["Batch"]
+
+_BESIDE_ITEMS = frozenset({"defs", "desc", "metadata", "script", "style", "title"})
+"""Tags of children that draw nothing among the items, so adding one keeps a batch compact."""
 
 
 class Batch(ItemTransforms, ItemMeasures, Group):
@@ -90,7 +93,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         for name, value in columns.shared.items():
             batch.set(name, value)
         if shape is not None:
-            batch.append(Defs(shape))
+            Group.append(batch, Defs(shape))
         return batch
 
     @property
@@ -176,6 +179,91 @@ class Batch(ItemTransforms, ItemMeasures, Group):
             vars(self).update(_columns=None, _matrix=None, _points=None, _offsets=None, _content=None,
                                  _item_z=None)
         return self
+
+    def _expand_for(self, child: object) -> None:
+        """Expand before *child* joins the items, so it draws in order among them."""
+        if self._columns is not None and not (isinstance(child, Element) and (
+                child.tag in _BESIDE_ITEMS or child.category is Category.ANIMATION)):
+            self.expand()
+
+    def append(self, child: Any) -> Any:
+        """Append a child after the items and return it, expanding the batch first.
+
+        Titles, descriptions, definitions, style sheets and animations of the ``<g>`` keep the
+        batch compact; anything drawn expands it, so the child draws above every item and
+        ``len`` counts it.
+
+        Parameters
+        ----------
+        child : Element or str
+            The child to append.
+
+        Returns
+        -------
+        Element or str
+            The appended child.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10], 0, 2)
+        >>> _ = dots.append(svg.rect(0, 0, 1, 1))
+        >>> dots.compact, len(dots), [item.tag for item in dots]
+        (False, 3, ['circle', 'circle', 'rect'])
+        """
+        self._expand_for(child)
+        return super().append(child)
+
+    def insert(self, index: int, child: Any) -> Any:
+        """Insert a child at *index* among the children and return it, expanding as :meth:`append` does.
+
+        Parameters
+        ----------
+        index : int
+            Position among the children (an instance batch's ``<defs>`` counts as the first).
+        child : Element or str
+            The child to insert.
+
+        Returns
+        -------
+        Element or str
+            The inserted child.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10], 0, 2)
+        >>> _ = dots.insert(0, svg.rect(0, 0, 1, 1))
+        >>> [item.tag for item in dots]
+        ['rect', 'circle', 'circle']
+        """
+        self._expand_for(child)
+        return super().insert(index, child)
+
+    def remove(self, child: Any = None) -> None:
+        """Remove a child, expanding the batch first, or with no argument remove the batch from its parent.
+
+        Parameters
+        ----------
+        child : Element or str, optional
+            The child to remove. Defaults to None, which removes the batch itself.
+
+        Raises
+        ------
+        ValueError
+            If the child is not present, or the batch has no parent.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10, 20], 0, 2)
+        >>> dots.remove(dots[0])
+        >>> len(dots)
+        2
+        """
+        if child is not None:
+            self._expand_for(child)
+        super().remove(child)
 
     def __len__(self) -> int:
         return self._count if self._columns is not None else len(self.items)
