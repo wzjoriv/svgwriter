@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, Any
 
 from ...model.color.color import Color, as_color
 from ...model.elements import LinearGradient, Pattern, RadialGradient, Rect, Stop
-from ...model.theme import Theme
 from ..registry import gradient
 from ._constants import (
     IRIDESCENT_CHROMA,
@@ -61,6 +60,8 @@ def theme(start: ColorLike | None = None, end: ColorLike | None = None, *, angle
     >>> paint.get("y2"), len(paint.children)
     (1.0, 6)
     """
+    from ...model.theme import Theme
+
     palette = Theme.current().palette
     colors = (palette_color(start, palette.primary), palette_color(end, palette.accent))
     return linear(smooth_stops(colors), angle, **kwargs)
@@ -90,6 +91,8 @@ def blend(*colors: ColorLike, angle: float = 0.0, **kwargs: Any) -> LinearGradie
     >>> len(svg.gradients.blend("red", "blue").children)
     6
     """
+    from ...model.theme import Theme
+
     if not colors:
         palette = Theme.current().palette
         colors = (palette.primary, palette.secondary, palette.accent)
@@ -239,6 +242,8 @@ def mesh(*corners: ColorLike, **kwargs: Any) -> Pattern:
     >>> paint.tag, len(paint.children)
     ('pattern', 5)
     """
+    from ...model.theme import Theme
+
     if len(corners) > len(MESH_CORNERS):
         raise ValueError(f"mesh takes up to {len(MESH_CORNERS)} corner colors, not {len(corners)}")
     palette = Theme.current().palette
