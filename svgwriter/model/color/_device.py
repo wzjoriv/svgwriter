@@ -4,13 +4,19 @@ Conversions between any two colour spaces: CSS maths between CSS spaces, LittleC
 
 from __future__ import annotations
 
-import numpy as np
+from typing import TYPE_CHECKING
 
 from ..._internal._color._icc_constants import OUTPUT_INTENT
 from ..._internal._color._transforms import apply, srgb_profile
+from ..._internal._lazy import lazy_numpy
 from ._constants import INK_TOLERANCE
 from ._space import SRGB, ColorSpace
 from ._space_arrays import convert_array
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["convert_channels"]
 

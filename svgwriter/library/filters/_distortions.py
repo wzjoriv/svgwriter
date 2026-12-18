@@ -8,7 +8,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ...model.elements import (
-    Animate,
     Channel,
     CompositeOperator,
     FeComposite,
@@ -246,6 +245,8 @@ def glitch(shift: float = GLITCH_SHIFT, *, colors: tuple[ColorLike, ColorLike] =
         copy = FeComposite(CompositeOperator.IN, in_=fill, in2=StandardInput.SOURCE_ALPHA)
         moved = FeOffset(round(sign * shift * GLITCH_STEPS[0], 3), 0, in_=copy)
         if animate:
+            from ...model.elements.animation import Animate
+
             values = ";".join(f"{round(sign * shift * step, 3) + 0.0:g}" for step in GLITCH_STEPS)
             moved.append(Animate(attribute_name="dx", values=values, dur=GLITCH_DURATION, repeat_count="indefinite",
                                  calc_mode="discrete"))

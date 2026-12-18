@@ -15,6 +15,7 @@ __all__ = [
     "INLINE_STYLE",
     "GEOMETRY_PROPERTIES",
     "INSTANCE_FIELDS",
+    "LAZY_TAGS",
     "OPEN_PREFIXES",
     "PREVIEW_MIN_PIXELS",
     "PREVIEW_PADDING",
@@ -23,6 +24,15 @@ __all__ = [
     "XML_NAME_RE",
 ]
 
+LAZY_TAGS: Final = {
+    **dict.fromkeys(("animate", "animateColor", "animateMotion", "animateTransform", "mpath", "set"),
+                    "svgwriter.model.elements.animation"),
+    **dict.fromkeys(("altGlyph", "altGlyphDef", "altGlyphItem", "font", "font-face", "font-face-format",
+                     "font-face-name", "font-face-src", "font-face-uri", "glyph", "glyphRef", "hkern",
+                     "missing-glyph", "text", "textPath", "tref", "tspan", "vkern"),
+                    "svgwriter.model.elements.text"),
+}
+"""Tags whose classes live in a package imported on first use (text and animation), with that package."""
 HREF_ATTRIBUTES: Final = frozenset({"xlink:href"})
 COLOR_OPACITY: Final = {
     "fill": "fill-opacity",

@@ -24,7 +24,7 @@ Guide lines for lining things up in an editor (`doc.guides`, `doc.guide`); they 
 ## Named sizes
 
 `Document(size="a4")`, `Scene.size` and project files take a name or a `PageSize` from `svg.sizes`; `svgwriter sizes`
-lists the names. Paper and card sizes are in millimetres or inches, so the `viewBox` counts in those units;
+lists the names. Paper and card sizes are in millimeters or inches, so the `viewBox` counts in those units;
 screen sizes are pixels. Append `-landscape` or `-portrait` to any name to turn it.
 
 ```{eval-rst}

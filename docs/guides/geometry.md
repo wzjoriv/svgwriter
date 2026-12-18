@@ -12,7 +12,7 @@ import svgwriter as svg
 c = svg.circle(50, 50, 10, fill="tomato")
 c.translate(20, 0).rotate(90)
 print(c.cx)          # 50.0: the local geometry never changes
-print(c.position)    # Point(x=70.0, y=50.0): where the anchor (centre) is now
+print(c.position)    # Point(x=70.0, y=50.0): where the anchor (center) is now
 print(c.matrix)      # the transform as one matrix
 print(c)             # <circle cx="50" cy="50" r="10" transform="..."/>
 ```
@@ -20,7 +20,7 @@ print(c)             # <circle cx="50" cy="50" r="10" transform="..."/>
 ## The anchor
 
 Rotation, scaling, skewing and flipping pivot on the **anchor**, given in local coordinates. By default it
-is the centre of the element's bounding box and follows geometry edits; set it to pin it.
+is the center of the element's bounding box and follows geometry edits; set it to pin it.
 
 ```python
 doc = svg.Document(140, 140)
@@ -29,7 +29,7 @@ r = doc.rect(30, 40, 40, 20, fill="steelblue")
 print(r.anchor)              # Point(x=20.0, y=10.0)
 r.anchor = (0, 0)            # pivot on the top-left corner from now on
 r.rotate(30)
-r.anchor = None              # back to the centre
+r.anchor = None              # back to the center
 r.rotate(-30, about=(60, 60))     # or pass a pivot for one call
 doc
 ```
@@ -217,7 +217,7 @@ point of the element's bounds; assigning one moves the element so that edge or p
 ```python
 card = svg.rect(20, 20, 100, 50, fill="lightsteelblue")
 heading = svg.rect(0, 0, 40, 8, fill="navy")
-heading.center = card.center              # centred on the card
+heading.center = card.center              # centered on the card
 heading.top = card.top + 4                # then 4 units below the card's top edge
 pin = svg.circle(0, 0, 3, fill="tomato")
 pin.center = card.bottom_right            # on the card's corner
@@ -241,7 +241,7 @@ g2 = doc.add(svg.Group())
 g2.translate(0, 100)
 a = g1.add(svg.rect(10, 10, fill="steelblue"))
 b = g2.add(svg.circle(3, fill="tomato"))
-b.center = a.center             # on a's centre, page (60, 10)
+b.center = a.center             # on a's center, page (60, 10)
 label = g2.add(svg.rect(20, 4, fill="gold"))
 label.top = a.bottom + 4        # 4 units of a's space below a (8 on the page, since g1 doubles)
 link = doc.line(a.center_right, b.center_left, stroke="gray")
@@ -262,7 +262,7 @@ print(b.center, a.to_page(a.center), b.to_page(b.center))
   offsets (`relative=True`) in it count as being in the same space as its points. Shapes keep their sizes (a circle's radius) in the units they
   were given in.
 - Edges convert exactly when the two spaces are not rotated or skewed against each other; otherwise the
-  edge line is crossed at the element's centre.
+  edge line is crossed at the element's center.
 - Boxes measured on an element (`bbox`, `exact_bbox`, `visual_bbox`) remember the space as well, so
   `b.center = a.bbox.center` and `b.top = a.bbox.bottom` line up too. A box derived from one (`union`)
   and a `BBox` you make yourself have no space.
@@ -296,7 +296,7 @@ angles such as `svg.deg(30)` carry their unit and combine across units; see the 
 ## Many elements from arrays
 
 `svg.batch` builds many shapes from arrays in one call; scalars apply to all and arrays give one value
-each, like numpy broadcasting. Colours can be names, one colour, or an `(n, 3|4)` array:
+each, like numpy broadcasting. Colors can be names, one color, or an `(n, 3|4)` array:
 
 ```python
 import numpy as np

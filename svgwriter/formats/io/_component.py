@@ -23,9 +23,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from collections.abc import Callable, Iterator
 from contextvars import ContextVar
-from typing import Any, Final
-
-import numpy as np
+from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal._component import (
     CALL,
@@ -53,6 +51,7 @@ from ..._internal._constants import (
 from ..._internal._errors import ComponentWarning
 from ..._internal._generation import generation, set_generation
 from ..._internal._ink import INK_ROLE
+from ..._internal._lazy import lazy_numpy
 from ..._internal._parts import PARTS, apply_edits, saved_edits
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
@@ -60,6 +59,11 @@ from ...model.elements.core import Element
 from ...model.units import Length
 from ._constants import COMPONENT_SAVED, COMPONENT_TOLERANCE
 from ._markup import split_name
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["MIGRATIONS", "build", "canonical", "fingerprint", "is_component_uri", "restore", "save_data", "warn_notes"]
 

@@ -22,8 +22,6 @@ import os
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, BinaryIO, Concatenate, Literal, TypeAlias
 
-import numpy as np
-
 from ._internal._typing import AttributeType as _AttributeType
 from ._internal._typing import BlendModeName as _BlendModeName
 from ._internal._typing import Cap as _Cap
@@ -37,7 +35,6 @@ from .model.attributes.style import Style
 from .model.attributes.viewbox import ViewBox
 from .model.color.color import Color
 from .model.color.paint import Paint
-from .model.elements.animation import Ease
 from .model.elements.core import Element
 from .model.elements.filters import BlendMode, CompositeOperator, Filter, FilterPrimitive, StandardInput
 from .model.pathdata.commands import PathCommand
@@ -50,11 +47,13 @@ from .model.units.lengths import Length
 
 if TYPE_CHECKING:
     import lcms2
+    import numpy as np
     import numpy.typing as npt
 
     from ._internal._presets import Event
     from .document import Document
     from .model.elements import PathOperand
+    from .model.elements.animation import Ease
     from .model.elements.text import Character, CharacterRange
     from .model.theme import Palette, Theme
     from .motion.video import RGBAArray
@@ -137,8 +136,9 @@ __all__ = [
 # geometry
 PointLike: TypeAlias = tuple[float, float] | Point
 """A :class:`~svgwriter.Point` or an ``(x, y)`` pair."""
-PointsLike: TypeAlias = np.ndarray | Sequence[Sequence[float]]
-"""An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""
+if TYPE_CHECKING:  # built on first use (see __getattr__), so svg.types needs no numpy
+    PointsLike: TypeAlias = np.ndarray | Sequence[Sequence[float]]
+    """An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""
 Point3DLike: TypeAlias = "tuple[float, float, float] | Sequence[float] | npt.NDArray[np.floating]"
 """A point or direction in 3D space: an ``(x, y, z)`` triple or a ``(3,)`` array."""
 Visibility3D: TypeAlias = Literal["exact", "sort"]
@@ -264,9 +264,10 @@ SortKey: TypeAlias = Callable[[Element], Any] | str
 # animation
 EaseName: TypeAlias = Literal["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]
 """A named ease (``-`` or ``_``): the CSS curves and the one-step jumps."""
-EaseLike: TypeAlias = (Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
-                       | list[Any])
-"""Anything ``ease=`` takes: an ``Ease``, a curve name, a bézier 4-tuple, ``("steps", n)`` or a function."""
+if TYPE_CHECKING:  # built on first use (see __getattr__), so svg.types does not load the animation elements
+    EaseLike: TypeAlias = (Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...]
+                           | Callable[[float], float] | list[Any])
+    """Anything ``ease=`` takes: an ``Ease``, a curve name, a bézier 4-tuple, ``("steps", n)`` or a function."""
 Clock: TypeAlias = str | float
 """An animation time: seconds as a number or an SVG clock string."""
 RepeatCount: TypeAlias = float | Literal["indefinite"]
@@ -312,6 +313,23 @@ InterpolatorFunction: TypeAlias = Callable[[Any, Any, float], Any]
 """An interpolator (``svg.registry.interpolator``): blends two values at a fraction from 0 to 1."""
 
 
+def __getattr__(name: str) -> Any:
+    """Build the aliases that need numpy or the animation elements on first use."""
+    if name == "PointsLike":
+        import numpy as np
+
+        value: Any = np.ndarray | Sequence[Sequence[float]]
+    elif name == "EaseLike":
+        from .model.elements.animation import Ease
+
+        value = (Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...] | Callable[[float], float]
+                 | list[Any])
+    else:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    globals()[name] = value
+    return value
+
+
 from ._internal._namespace import public_dir as _public_dir  # noqa: E402
 
-__dir__ = _public_dir(globals())
+__dir__ = _public_dir(globals(), ("EaseLike", "PointsLike"))

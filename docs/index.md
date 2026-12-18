@@ -21,7 +21,7 @@ Looking for something specific:
 
 - reusable drawings that save and reopen as themselves: {doc}`guides/components` (`@svg.component`)
 - bar, line, pie and other charts: {doc}`guides/charts` (`svg.charts`)
-- millimetres, inches, angles and relative lengths such as `"50%"` and `em`: {doc}`guides/units`
+- millimeters, inches, angles and relative lengths such as `"50%"` and `em`: {doc}`guides/units`
 - adding, moving and removing elements (`el.remove()`): {doc}`guides/documents`
 - every class and function: {doc}`reference/index`; the command line: {doc}`development/cli`;
   everything you can register: {doc}`development/registries`

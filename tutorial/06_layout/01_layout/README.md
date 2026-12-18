@@ -9,7 +9,7 @@ Run it from this folder with ``python layout.py``, or open ``layout.ipynb``.
 import svgwriter as svg
 ```
 
-A key is a `VStack` holding one label, centred, with padding and a rounded box (`fill=`, `radius=`). The box
+A key is a `VStack` holding one label, centered, with padding and a rounded box (`fill=`, `radius=`). The box
 is sized to the stack, whatever the label.
 
 ```python
@@ -116,9 +116,9 @@ def barcode(seed: int) -> svg.HStack:
     return svg.HStack(*(svg.rect(0, 0, 1 + (seed * 7 + i * 5) % 3, 16, fill=INK) for i in range(22)), gap=1.2)
 
 
-def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str, colour: str,
+def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str, color: str,
         seed: int) -> svg.Box:
-    """One shelf tag on coloured paper, with its ribbon on the top-left corner."""
+    """One shelf tag on colored paper, with its ribbon on the top-left corner."""
     body = svg.VStack(
         svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),
                    svg.TextBlock(name.upper(), max_lines=2, align="center", font_size=12, font_weight="700",
@@ -130,7 +130,7 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
         gap=6, align="center",
     )
     label = svg.Box(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
-                    padding=(3, 8), fill=colour, radius=3)
+                    padding=(3, 8), fill=color, radius=3)
     card = svg.Box(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
                    radius=8, shadow="raised")
     card.pin(label, "top-left", offset=(8, 8))

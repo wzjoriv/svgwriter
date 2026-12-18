@@ -7,10 +7,9 @@ from __future__ import annotations
 from numbers import Real
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
-import numpy as np
-
 from ...._internal._boxes import cached_box
 from ...._internal._constants import MATRIX_3D
+from ...._internal._lazy import lazy_numpy
 from ...pathdata.data import BBox
 from ...transform.matrix import IDENTITY, Matrix, Point
 from ...transform.transform import as_transform
@@ -19,7 +18,11 @@ from ._moves import TransformMethods, _as_matrix
 from ._placement import Placement
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ....types import Child, Pivot, TransformLike
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["Transformable", "children_bbox", "offset"]
 

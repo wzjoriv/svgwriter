@@ -10,16 +10,19 @@ import hashlib
 import struct
 from typing import TYPE_CHECKING, cast
 
-import numpy as np
-
 from ...._internal._codecs._skia import skia_rgba
 from ...._internal._constants import DEFAULT_PRECISION
+from ...._internal._lazy import lazy_numpy
 from ._constants import DATA_URI_PREFIX, JPEG_MAGIC
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ....types import AlphaLike, ArrayLike
     from ...color import ColorSpace
     from ._pixels import Pixels
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["PixelFiles", "data_uri_bytes"]
 

@@ -4,7 +4,14 @@ Decoding encoded images to RGBA with skia.
 
 from __future__ import annotations
 
-import numpy as np
+from typing import TYPE_CHECKING
+
+from ..._internal._lazy import lazy_numpy
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["skia_rgba"]
 

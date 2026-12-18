@@ -10,15 +10,18 @@ import inspect
 from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, Any, Literal
 
-import numpy as np
-
 from ...._internal._broadcast import broadcast
+from ...._internal._lazy import lazy_numpy
 from ...._internal._typing import Self
 from ...pathdata.data import PathData
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ....types import NumbersLike, PointsLike
     from ..core import Element
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["PathShapes"]
 

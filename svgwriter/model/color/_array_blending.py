@@ -4,13 +4,19 @@ Vectorised colour arithmetic behind :class:`~svgwriter.model.color.Color` arrays
 
 from __future__ import annotations
 
-import numpy as np
+from typing import TYPE_CHECKING
 
+from ..._internal._lazy import lazy_numpy
 from ._blending import ACHROMATIC
 from ._constants import DEGREES, HUE_METHODS
 from ._space_arrays import convert_array
 from ._space_info import SPACE_INFO
 from ._spaces import color_space
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["lighten_array", "mix_arrays"]
 

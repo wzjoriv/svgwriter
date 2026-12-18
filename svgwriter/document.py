@@ -22,11 +22,10 @@ from ._internal._tree import attach_cursor
 from ._internal._typing import Stack
 from .model.elements.core import Element, ElementFactory
 from .model.elements.structure import Svg
-from .model.theme.sheet import release_role_filters, sheet_theme
-from .model.theme.theme import Theme, set_document_theme
 
 if TYPE_CHECKING:
     from .formats.io.parser import Strictness
+    from .model.theme.theme import Theme
     from .types import LengthLike, PathLike
 
 __all__ = ["Document"]
@@ -105,6 +104,9 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
     def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
                  size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, root: Svg | None = None, theme: Theme | str | None = None,
                  **kwargs: Any) -> None:
+        from .model.theme.sheet import release_role_filters, sheet_theme
+        from .model.theme.theme import Theme, set_document_theme
+
         if size is not None:
             if width is not None or height is not None:
                 raise TypeError("give either size= or width and height, not both")

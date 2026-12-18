@@ -48,7 +48,7 @@ of Sketch, Review under Sketch and Ship under Draw.
 
 ```python
 def box(label: str) -> svg.Group:
-    """A rounded box with a soft gradient and a centred label."""
+    """A rounded box with a soft gradient and a centered label."""
     shape = svg.rect(width=100, height=44, rx=10, stroke="#0369a1", stroke_width=1.5,
                      fill=svg.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
     words = svg.text(label, font_size=14, fill="#0c4a6e", font_family=FONT)

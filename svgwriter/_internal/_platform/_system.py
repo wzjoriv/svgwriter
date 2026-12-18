@@ -6,8 +6,6 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
-import webbrowser
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -149,9 +147,11 @@ def system() -> System:
     if sys.platform == "darwin":
         return System(MACOS, None, f"macOS {platform.mac_ver()[0]}", MANAGER_OF[MACOS], None)
     for candidate in OS_RELEASE:
-        path = Path(candidate)
-        if path.is_file():
-            return distro_system(parse_os_release(path.read_text(encoding="utf-8", errors="replace")))
+        try:
+            text = Path(candidate).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        return distro_system(parse_os_release(text))
     return System(LINUX, None, platform.system() or LINUX, None, None)
 
 
@@ -175,6 +175,8 @@ def open_browser(url: str) -> bool:
     """
     if system().os == PYODIDE:
         return False
+    import webbrowser
+
     try:
         return webbrowser.open(url)
     except webbrowser.Error:
@@ -235,6 +237,8 @@ def temp_dir() -> Path:
     >>> temp_dir().is_dir()
     True
     """
+    import tempfile
+
     return Path(tempfile.gettempdir())
 
 

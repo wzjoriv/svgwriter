@@ -1,6 +1,6 @@
 # Project: a name badge
 
-You will build: a conference name badge with a coloured header, a round photo spot with initials, a name and
+You will build: a conference name badge with a colored header, a round photo spot with initials, a name and
 role lined up under it, and a ring of little stars round the photo, using only what this module taught.
 
 Run it from this folder with ``python name_badge.py``, or open ``name_badge.ipynb``.
@@ -12,7 +12,7 @@ Skills from this module: shapes and text (lesson 1), `rotate`, `place` and linke
 import svgwriter as svg
 ```
 
-Choose the words and colours first, so the rest of the code never needs to change.
+Choose the words and colors first, so the rest of the code never needs to change.
 
 ```python
 NAME, ROLE, EVENT = "Ada Lovelace", "Speaker", "PyCon 2026"
@@ -21,7 +21,7 @@ FONT = "Arial, Helvetica, sans-serif"
 WIDTH, HEIGHT = 240, 330
 ```
 
-The card: a white rounded rectangle with a slot for the lanyard and a coloured header band. The header is
+The card: a white rounded rectangle with a slot for the lanyard and a colored header band. The header is
 rounded at every corner, so a plain band along its bottom squares off the bottom corners. Each piece is placed
 from the one before it: the slot 20 units into the card, the event name under the slot.
 
@@ -39,8 +39,8 @@ doc
 
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="240"></p>
 
-The photo spot sits on the edge of the header: its centre goes on the header's bottom edge.
-The initials go in its centre.
+The photo spot sits on the edge of the header: its center goes on the header's bottom edge.
+The initials go in its center.
 
 ```python
 photo = doc.circle(44, fill=LIGHT, stroke="white", stroke_width=6)
@@ -52,7 +52,7 @@ doc
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="240"></p>
 
-The name goes 30 units under the photo (room for the stars later) and the role 6 units under the name, both centred on the card.
+The name goes 30 units under the photo (room for the stars later) and the role 6 units under the name, both centered on the card.
 
 ```python
 name = doc.text(NAME, font_size=22, font_weight="bold", fill=INK, font_family=FONT).below(photo, gap=30)
@@ -63,7 +63,7 @@ doc
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="240"></p>
 
 A ring of stars round the photo: one star, drawn once, and twelve linked clones of it. Each clone is placed
-60 units straight above the photo's centre and turned about that centre with `rotate`, a further 30 degrees
+60 units straight above the photo's center and turned about that center with `rotate`, a further 30 degrees
 each time.
 
 ```python
@@ -88,7 +88,7 @@ doc
 
 <p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="240"></p>
 
-Save the badge. Try your own name, role and colours at the top and run it again.
+Save the badge. Try your own name, role and colors at the top and run it again.
 Next: [2.1 Paths](../../02_shapes_and_paths/01_paths/) draws your own shapes, line by line and curve by
 curve.
 

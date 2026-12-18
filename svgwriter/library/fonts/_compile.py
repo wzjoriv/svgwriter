@@ -8,7 +8,7 @@ import io
 from dataclasses import dataclass
 from typing import Any
 
-from ..._internal._platform import missing
+from ..._internal import _platform
 from ...model.pathdata import PathData
 from ._constants import (
     CUBIC_TO_QUADRATIC_ERROR,
@@ -105,7 +105,7 @@ def compile_font(info: FontInfo, glyphs: list[GlyphRecord], kerning: dict[tuple[
     try:
         from fontTools.fontBuilder import FontBuilder
     except ImportError as error:
-        raise missing("fonttools", "building fonts") from error
+        raise _platform.missing("fonttools", "building fonts") from error
     truetype = file_format in TRUETYPE_FORMATS
     builder = FontBuilder(info.units_per_em, isTTF=truetype)
     builder.setupGlyphOrder([glyph.name for glyph in glyphs])
@@ -182,5 +182,5 @@ def _serialize(font: Any, file_format: str) -> bytes:
     try:
         font.save(stream)
     except ImportError as error:
-        raise missing("brotli", "woff2 fonts") from error
+        raise _platform.missing("brotli", "woff2 fonts") from error
     return stream.getvalue()

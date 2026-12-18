@@ -6,16 +6,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Literal, TypeAlias, cast
 
-import numpy as np
-
+from ...._internal._lazy import lazy_numpy
 from ._constants import CHANNEL_MAX, SRGB_SPACE
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ....types import AlphaLike, ArrayLike, ColorSpaceName
     from ...color import ColorSpace
     from ._pixels import Pixels
 
     PixelSpace: TypeAlias = ColorSpaceName | Literal["cmyk"]
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["PixelArrays", "PixelSpace"]
 

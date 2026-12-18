@@ -21,7 +21,6 @@ from ...model.elements import (
     StandardInput,
     TurbulenceType,
 )
-from ...model.theme import Theme
 from ..registry import filter
 from ._constants import (
     ALPHA_ROW,
@@ -110,6 +109,8 @@ def duotone(dark: ColorLike | None = None, light: ColorLike | None = None, **kwa
     >>> len(svg.filters.duotone("black", "white").children[0].get("values"))
     20
     """
+    from ...model.theme import Theme
+
     palette = Theme.current().palette
     low = as_color(dark if dark is not None else palette.primary)
     high = as_color(light if light is not None else palette.accent)

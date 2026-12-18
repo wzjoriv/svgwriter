@@ -7,13 +7,16 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-import numpy as np
+from ...._internal._lazy import lazy_numpy
 
 if TYPE_CHECKING:
+    import numpy as np
     from numpy.typing import ArrayLike
 
     from ....types import AlphaLike, ColorLike, Operator
     from ._pixels import Pixels
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["PixelCompositing"]
 

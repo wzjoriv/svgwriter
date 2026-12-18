@@ -8,7 +8,8 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from ...model.elements import Animate, CompositeOperator, FeComposite, FeFlood, Filter, StandardInput, Text
+from ..._internal._lazy import loaded_instance
+from ...model.elements import CompositeOperator, FeComposite, FeFlood, Filter, StandardInput
 from ...model.elements.core import Element
 from ...model.elements.filters.base import FilterPrimitive
 from ._constants import REFERENCE_HEIGHT, REGION_EXTENT, REGION_MARGIN, REGION_PAD
@@ -58,12 +59,13 @@ def fit(element: Element) -> Fit:
     A text is sized by the height of its visible glyphs (only the range, on an isolated layer); any other
     element by the shorter side of its bounding box (the longer one for a line), as if it were a glyph that tall.
     """
-    box = element.local_visible_bbox if isinstance(element, Text) else element.local_bbox
-    extent = 0.0 if box is None else box.height if isinstance(element, Text) else         min(box.width, box.height) or max(box.width, box.height)
+    text = loaded_instance(element, "svgwriter.model.elements.text._text", "Text")
+    box = element.local_visible_bbox if text else element.local_bbox
+    extent = 0.0 if box is None else box.height if text else         min(box.width, box.height) or max(box.width, box.height)
     if box is None or extent <= 0:
         return Fit(1.0, {"x": REGION_MARGIN, "y": REGION_MARGIN, "width": REGION_EXTENT, "height": REGION_EXTENT})
     pad = REGION_PAD * extent
-    whole = element.local_bbox if isinstance(element, Text) else None
+    whole = element.local_bbox if text else None
     if whole is not None and whole.width > 0 and whole.height > 0:
         # relative to the text's own box, so the region follows the glyphs in any font the viewer picks
         area = {"x": round((box.x - pad - whole.x) / whole.width, 4), "y": round((box.y - pad - whole.y) / whole.height, 4),
@@ -77,6 +79,8 @@ def fit(element: Element) -> Fit:
 
 def loop(element: Element, attribute: str, values: Sequence[str], duration: float, *, discrete: bool = False) -> Element:
     """Append an endless ``<animate>`` of *attribute* through *values* to *element* and return *element*."""
+    from ...model.elements.animation import Animate
+
     extra: dict[str, Any] = {"calc_mode": DISCRETE} if discrete else {}
     element.append(Animate(attribute_name=attribute, values=";".join(values), dur=duration, repeat_count=INDEFINITE,
                            **extra))

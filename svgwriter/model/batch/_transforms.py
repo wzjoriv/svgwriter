@@ -6,8 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ..._internal._page import to_page
 from ..._internal._typing import Self
 from ..units.lengths import Length
@@ -15,7 +14,10 @@ from ._columns import frozen
 from ._constants import IDENTITY_ROW
 
 if TYPE_CHECKING:
+    import numpy as np
     from numpy.typing import ArrayLike
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["ItemTransforms", "compose"]
 

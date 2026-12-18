@@ -6,13 +6,17 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any
-
-import numpy as np
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._drawable import Drawable
+from ..._internal._lazy import lazy_numpy
 from ..transform.matrix import Point
 from ._constants import FULL_TURN
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["CenterArc", "endpoint_to_center"]
 

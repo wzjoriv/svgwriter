@@ -48,14 +48,32 @@ def _bare_import(check: str) -> str:
     return subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
 
 
-IMPORT_BUDGET = 620
-"""Ceiling on the modules ``import svgwriter`` loads (about 560 today, numpy included), so heavy imports do not creep back in."""
+IMPORT_BUDGET = 400
+"""Ceiling on the modules ``import svgwriter`` loads (about 365 today: no numpy, text, animation, layout or themes), so heavy imports do not creep back in."""
 
 
 def test_bare_import_skips_heavy_modules() -> None:
     heavy = ("svgwriter.library.scene3d", "svgwriter.library.math", "svgwriter.library.charts", "svgwriter.ops",
-             "svgwriter.motion.video", "svgwriter.tools.widgets", "skia")
+             "svgwriter.motion.video", "svgwriter.tools.widgets", "skia", "numpy", "svgwriter.model.elements.text",
+             "svgwriter.model.elements.animation", "svgwriter.model.elements._motion", "svgwriter.model.layout",
+             "svgwriter.model.theme", "svgwriter.model.batch", "svgwriter.types", "subprocess")
     assert _bare_import(f"print([name for name in {heavy!r} if name in sys.modules])").strip() == "[]"
+
+
+def test_parsing_loads_lazy_element_classes() -> None:
+    text = ('<svg xmlns="http://www.w3.org/2000/svg"><text>a<tspan>b</tspan></text>'
+            '<animateMotion><mpath/></animateMotion><set/><font-face/></svg>')
+    found = _bare_import(f"root = svgwriter.io.parse({text!r}); print([type(e).__name__ for e in root.iter()])")
+    assert found.strip() == "['Svg', 'Text', 'TSpan', 'AnimateMotion', 'MPath', 'Set', 'FontFace']"
+
+
+def test_lazy_tags_name_every_lazy_class() -> None:
+    from svgwriter.model.elements.core._constants import LAZY_TAGS
+
+    packages = tuple(set(LAZY_TAGS.values()))
+    lazy = {tag: cls.__module__.rpartition(".")[0] for tag, cls in svg.Element.registered().items()
+            if cls.__module__.startswith(packages)}
+    assert lazy == LAZY_TAGS
 
 
 def test_import_budget() -> None:

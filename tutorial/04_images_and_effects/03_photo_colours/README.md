@@ -1,7 +1,7 @@
-# Photo colours
+# Photo colors
 
-You will build: a strip of five versions of an astronaut's portrait, made by changing its colours in OKLCH:
-grey, bolder, softer, hue-turned and one colour kept while the rest turns grey.
+You will build: a strip of five versions of an astronaut's portrait, made by changing its colors in OKLCH:
+gray, bolder, softer, hue-turned and one color kept while the rest turns gray.
 
 Run it from this folder with ``python photo_colours.py``, or open ``photo_colours.ipynb``. The photo is a NASA
 portrait of astronaut Eileen Collins and is in the public domain; see ``assets/CREDITS.md``.
@@ -27,28 +27,28 @@ astronaut
 
 <p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="480"></p>
 
-`to_array("oklch")` gives the same pixels as lightness (0 to 1), chroma (how colourful, 0 to about 0.4) and
-hue (an angle round the colour wheel, in degrees). Those three are much easier to change by hand than red,
+`to_array("oklch")` gives the same pixels as lightness (0 to 1), chroma (how colorful, 0 to about 0.4) and
+hue (an angle round the color wheel, in degrees). Those three are much easier to change by hand than red,
 green and blue.
 
 ```python
 lch = astronaut.to_array("oklch")
 print("lightness", lch[..., 0].min(), "to", lch[..., 0].max())
-print("most colourful pixel:", lch[..., 1].max().round(3))
+print("most colorful pixel:", lch[..., 1].max().round(3))
 ```
 
 ```text
 lightness 0.0 to 1.0
-most colourful pixel: 0.193
+most colorful pixel: 0.193
 ```
 
 `grayscale()` keeps only how light each pixel looks.
 
 ```python
-grey = astronaut.grayscale()
+gray = astronaut.grayscale()
 ```
 
-Multiply the chroma to make the colours bolder or softer, then `svg.Image(array, space="oklch")` turns the
+Multiply the chroma to make the colors bolder or softer, then `svg.Image(array, space="oklch")` turns the
 numbers back into a picture. Lightness is untouched, so nothing gets darker or brighter.
 
 ```python
@@ -62,7 +62,7 @@ def with_chroma(factor: float) -> svg.Image:
 bold, soft = with_chroma(1.8), with_chroma(0.4)
 ```
 
-Adding to the hue turns every colour round the wheel: the orange suit becomes green-blue.
+Adding to the hue turns every color round the wheel: the orange suit becomes green-blue.
 
 ```python
 turned = lch.copy()
@@ -70,7 +70,7 @@ turned[..., 2] = (turned[..., 2] + 150) % 360
 turned = svg.Image(turned, space="oklch")
 ```
 
-Keep one colour: pixels whose hue is near orange keep their chroma, all others lose it.
+Keep one color: pixels whose hue is near orange keep their chroma, all others lose it.
 
 ```python
 orange = lch.copy()
@@ -95,7 +95,7 @@ def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> s
     return doc
 
 
-versions = {"grey": grey, "bold": bold, "soft": soft, "hue +150": turned, "only orange": only_orange}
+versions = {"gray": gray, "bold": bold, "soft": soft, "hue +150": turned, "only orange": only_orange}
 strip = strip_of(versions, 192)
 strip
 ```
@@ -103,7 +103,7 @@ strip
 <p align="center"><img src="outputs/15-1.png" alt="Output of cell 15" width="480"></p>
 
 Save the strip. Next: [4.4 Photo editing](../04_photo_editing/) crops, masks and mixes photos as
-arrays of colours.
+arrays of colors.
 
 ```python
 strip.save("03_photo_colours.svg")

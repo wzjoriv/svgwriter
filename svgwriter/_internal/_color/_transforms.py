@@ -6,12 +6,16 @@ from __future__ import annotations
 
 import hashlib
 from functools import lru_cache
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from weakref import WeakKeyDictionary
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ._icc_constants import TRANSFORM_CACHE
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["apply", "profile_key", "srgb_profile", "transform"]
 
@@ -55,12 +59,12 @@ def transform(source: Any, target: Any, intent: str = "relative", black: bool = 
 
 
 def apply(source: Any, target: Any, values: np.ndarray, *, intent: str = "relative", black: bool = False,
-          bpc: bool = False, dtype: Any = np.float64) -> np.ndarray:
+          bpc: bool = False, dtype: Any = None) -> np.ndarray:
     """*values* ``(..., source channels)`` converted to ``(..., target channels)``, channels normalized to ``0..1``.
 
     Between two profiles this applies the cached :func:`transform`. When an end is a colour space (``lcms2.spaces``)
     the conversion runs through XYZ with that space's own unbounded maths, so values outside ``0..1`` survive.
-    Integer values are read over their type's full range (``uint8`` 255 is 1).
+    Integer values are read over their type's full range (``uint8`` 255 is 1). `dtype` defaults to ``float64``.
 
     Examples
     --------
@@ -72,6 +76,7 @@ def apply(source: Any, target: Any, values: np.ndarray, *, intent: str = "relati
     """
     from lcms2 import Profile, convert
 
+    dtype = np.float64 if dtype is None else dtype
     data = np.ascontiguousarray(values)
     data = data if data.dtype.kind in "uf" else data.astype(np.float64)
     if isinstance(source, Profile) and isinstance(target, Profile):

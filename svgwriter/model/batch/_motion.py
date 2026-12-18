@@ -8,12 +8,15 @@ import inspect
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
 from ..._internal._drawable import Drawable
+from ..._internal._lazy import lazy_numpy
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ._batch import Batch
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["BatchMotion"]
 

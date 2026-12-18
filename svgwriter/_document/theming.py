@@ -13,14 +13,12 @@ from .._internal._ink import default_ink
 from .._internal._typography._embedded import document_fonts
 from ..model.attributes.rules import set_class_rules
 from ..model.elements.core import follow_strokes, refresh_shared
-from ..model.layout import settle
-from ..model.theme.sheet import applied, check_color_scheme, role_rules
-from ..model.theme.theme import Theme, set_document_theme
 
 if TYPE_CHECKING:
     from contextlib import AbstractContextManager
 
     from ..model.elements.structure import Svg
+    from ..model.theme.theme import Theme
 
 
 class Theming:
@@ -49,6 +47,9 @@ class Theming:
 
     @theme.setter
     def theme(self, value: Theme | str) -> None:
+        from ..model.theme.sheet import role_rules
+        from ..model.theme.theme import Theme, set_document_theme
+
         self._theme = Theme.of(value)
         set_class_rules(self.root, role_rules(self._theme))  # type: ignore[attr-defined]
         set_document_theme(self.root, self._theme)  # type: ignore[attr-defined]
@@ -76,10 +77,15 @@ class Theming:
 
     @color_scheme.setter
     def color_scheme(self, value: str) -> None:
+        from ..model.theme.sheet import check_color_scheme
+
         self.__dict__["_color_scheme"] = check_color_scheme(value)
 
     @contextmanager
     def _prepared(self) -> Generator[None, None, None]:
+        from ..model.layout import settle
+        from ..model.theme.sheet import applied, role_rules
+
         refresh_shared(self.root)
         follow_strokes(self.root)
         scheme = self.color_scheme

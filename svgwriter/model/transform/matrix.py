@@ -8,18 +8,20 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final, NamedTuple, overload
 
-import numpy as np
-
 from ..._internal._drawable import Drawable, matrix_picture
+from ..._internal._lazy import lazy_numpy
 from ..._internal._typing import Matrix6
 from ._constants import EPSILON
 from ._matrix_constructors import MatrixConstructors
 from ._matrix_text import MatrixText
 
 if TYPE_CHECKING:
+    import numpy as np
     from numpy.typing import DTypeLike
 
     from ...types import PointLike, PointsLike
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["IDENTITY", "Decomposition", "Matrix", "Point"]
 

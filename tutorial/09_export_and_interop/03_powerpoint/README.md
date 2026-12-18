@@ -92,7 +92,7 @@ flow
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
 
-A formula from `svg.latex` becomes a real PowerPoint equation you can still edit. It is centred in the
+A formula from `svg.latex` becomes a real PowerPoint equation you can still edit. It is centered in the
 space under the subtitle.
 
 ```python
