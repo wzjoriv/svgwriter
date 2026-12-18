@@ -67,8 +67,9 @@ class ItemMeasures:
     def _item_boxes(self) -> np.ndarray | None:
         if self._kind.boxes is not None:
             return self._kind.boxes(self._geometry())
-        boxes = [getattr(shape, "bbox", None) for shape in self.shapes] if self._kind is INSTANCES else []
-        if not boxes or any(box is None for box in boxes):
+        found = [getattr(shape, "bbox", None) for shape in self.shapes] if self._kind is INSTANCES else []
+        boxes = [box for box in found if box is not None]
+        if not boxes or len(boxes) < len(found):
             return None
         return self._per_shape(np.array([[box.x, box.y, box.x + box.width, box.y + box.height] for box in boxes]))
 

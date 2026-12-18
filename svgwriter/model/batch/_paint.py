@@ -74,6 +74,7 @@ def colormap(name: str, values: Any, *, vmin: float | None = None, vmax: float |
     See Also
     --------
     colormaps : The available names.
+    svgwriter.colors : Named colors, to pass as a list or mix into ramps.
 
     Examples
     --------

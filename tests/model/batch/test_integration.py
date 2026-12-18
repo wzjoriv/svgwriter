@@ -103,6 +103,7 @@ def test_layout_measures_compact_batches():
 def test_pptx_keeps_text_batches_editable():
     labels = svg.batch.texts(["alpha", "beta"], x=[10, 50], y=20, font_size=8)
     data = page(labels).export("pptx")
+    assert isinstance(data, bytes)
     slide = zipfile.ZipFile(io.BytesIO(data)).read("ppt/slides/slide1.xml").decode()
     assert "<a:t>alpha</a:t>" in slide and "<a:t>beta</a:t>" in slide
     assert labels.compact

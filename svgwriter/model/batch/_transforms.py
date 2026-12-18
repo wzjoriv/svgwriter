@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any
 from ..._internal._lazy import lazy_numpy
 from ..._internal._page import to_page
 from ..._internal._typing import Self
-from ..elements._behavior._space import SpaceMethods
 from ..units.lengths import Length
 from ._columns import frozen
 from ._constants import IDENTITY_ROW
@@ -45,7 +44,9 @@ def _about(linear: np.ndarray, pivots: np.ndarray) -> np.ndarray:
 
 def _whole_batch(name: str) -> Callable[..., Any]:
     """The element's 3D transform *name*, refusing per-item arrays with a message naming the per-item verbs."""
-    method = getattr(SpaceMethods, name)
+    from ..elements.structure import Group
+
+    method = getattr(Group, name)
 
     @functools.wraps(method)
     def whole(self: Any, *args: Any, **options: Any) -> Any:

@@ -139,7 +139,7 @@ def test_unit_strings_place_geometry_like_lengths():
 
 def test_text_positions_are_keywords_like_single_texts():
     with pytest.raises(TypeError):
-        svg.batch.texts(["a"], [0], 0)
+        svg.batch.texts(["a"], [0], 0)  # pyright: ignore[reportCallIssue]
     assert svg.batch.texts(["a", "b"], x=[0, 5]).item_markup() == ['<text x="0" y="0">a</text>',
                                                                  '<text x="5" y="0">b</text>']
 
@@ -182,6 +182,8 @@ def test_instances_pick_one_of_several_shapes_per_copy():
 
 def test_instances_with_one_shape_and_bad_picks():
     single = svg.batch.instances(svg.rect(0, 0, 4, 4), [0, 10], 0, pick=0)
-    assert single.item_markup()[0].startswith(f'<use xlink:href="#{single.shape.id}"')
+    shape = single.shape
+    assert shape is not None
+    assert single.item_markup()[0].startswith(f'<use xlink:href="#{shape.id}"')
     with pytest.raises(ValueError, match="pick must be a position"):
         svg.batch.instances([svg.rect(0, 0, 1, 1)], [0, 1], 0, pick=[0, 3])

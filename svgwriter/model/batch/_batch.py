@@ -33,6 +33,9 @@ else:
 
 __all__ = ["Batch"]
 
+_NOT_ON_PATH = frozenset({"id", "transform", "clip-path"})
+"""Attributes of the ``<g>`` a path made from the batch does not copy: its transform is baked in."""
+
 _BESIDE_ITEMS = frozenset({"defs", "desc", "metadata", "script", "style", "title"})
 """Tags of children that draw nothing among the items, so adding one keeps a batch compact."""
 
@@ -60,7 +63,10 @@ class Batch(ItemTransforms, ItemMeasures, Group):
     -----
     Exporters that draw shape by shape (PDF, PowerPoint, TikZ, ...) expand a copy; the raster
     renderer draws compact batches directly. Style sheet rules that select items individually
-    (``circle { ... }``) style expanded items only.
+    (``circle { ... }``) style expanded items only. Tree queries for the items' tag or class
+    (``find_all("circle")``) expand the batch and return them. Per-item transforms are
+    :meth:`translate`, :meth:`rotate`, :meth:`scale`, :meth:`skew`, :meth:`flip_x` and
+    :meth:`flip_y`; the 3D ones (``rotate_x``, ``translate_z``...) act on the whole ``<g>``.
 
     Examples
     --------
@@ -232,7 +238,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         """
         from ...ops.boolean import union
 
-        merged = self._placed(union(*self._outlined()))
+        merged = self._placed(union(*self._outlined()))  # type: ignore[arg-type]
         path = self._path_of(union(merged, *others) if others else merged)
         path.discard("fill-rule")
         return path
@@ -247,11 +253,10 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         return data.transformed(self.matrix) if "transform" in self.attributes else data
 
     def _path_of(self, data: PathData, **kwargs: Any) -> Path:
-        from ..elements._behavior._constants import NOT_COPIED
         from ..elements.shapes import Path
 
         path = Path(data)
-        path.attributes.update((k, v) for k, v in self.attributes.items() if k not in NOT_COPIED)
+        path.attributes.update((k, v) for k, v in self.attributes.items() if k not in _NOT_ON_PATH)
         path.update(**kwargs)
         return path
 
