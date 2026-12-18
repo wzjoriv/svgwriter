@@ -25,7 +25,9 @@ from ._constants import (
     MC_NS,
     OS2_TABLE,
     SHARE_CACHE,
+    STRIKE_SINGLE,
     THEME_BODY_TYPEFACE,
+    UNDERLINE_SINGLE,
     WIN_METRICS,
 )
 from ._drawingml import _a
@@ -55,6 +57,10 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
     font.size = Pt(size * place.scale / EMU_PER_POINT)
     font.name = office_family(run.family)
     font.bold, font.italic = run.bold, run.italic
+    if "underline" in run.decorations:
+        font.underline = True
+    if "line-through" in run.decorations:
+        text_run._r.get_or_add_rPr().set("strike", STRIKE_SINGLE)  # noqa: SLF001 - python-pptx exposes no strike
     kern = KERN_ALL if run.source is None or kerns(run.source) else KERN_NONE
     text_run._r.get_or_add_rPr().set("kern", kern)  # noqa: SLF001 - python-pptx exposes no kerning
     end = text_run._r.makeelement(_a("endParaRPr"), {"lang": "en-US", "sz": str(round(font.size.pt * 100))})  # noqa: SLF001
@@ -158,6 +164,8 @@ def _run_xml(run: TextRun, points: Any) -> str:
     """One ``<a:r>`` (or ``<a:br>`` for a line break) with its font."""
     tag = "br" if run.text == "\n" else "r"
     flags = (' b="1"' if run.bold else "") + (' i="1"' if run.italic else "")
+    flags += (f' u="{UNDERLINE_SINGLE}"' if "underline" in run.decorations else "") + (
+        f' strike="{STRIKE_SINGLE}"' if "line-through" in run.decorations else "")
     inner = ""
     if run.fill is not None:
         red, green, blue, _ = run.fill.uint8

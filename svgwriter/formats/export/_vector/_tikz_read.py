@@ -4,9 +4,9 @@ Reading TikZ pictures back into a document of paths.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
-from ._constants import COMMENT_RE, NODE_FAMILY_KEY, NODE_FAMILY_RE, PICTURE_RE
+from ._constants import COMMENT_RE, LINE_RESETS, NODE_FAMILY_KEY, NODE_FAMILY_RE, PICTURE_RE
 from ._reading import to_document
 from ._tikz_nodes import _Context
 from ._tikz_paths import _PathReader
@@ -121,4 +121,34 @@ def read_tikz(text: str) -> Document:
             elif ops:
                 shapes.append(_style(command, pairs, context.colors).shape(ops))
             shapes += reader.extras
-    return to_document(shapes, view)
+    return to_document(_joined_lines(shapes), view)
+
+
+def _joined_lines(shapes: list[Any]) -> list[Any]:
+    """Shapes with each run of left-anchored ``<text>`` nodes on one baseline joined into one ``<text>``.
+
+    Later nodes become ``<tspan>`` children at their own ``x``, carrying the attributes that differ.
+    """
+    out: list[Any] = []
+    for shape in shapes:
+        previous: Any = out[-1] if out else None
+        if (_line_text(shape) and _line_text(previous) and previous.get("y") == shape.get("y")
+                and float(shape.get("x")) >= float(previous.get("x"))):
+            changes = {name: value for name, value in shape.attributes.items()
+                       if name not in ("x", "y", "text-anchor") and previous.get(name) != value}
+            for name in previous.attributes:
+                if name in LINE_RESETS and name not in shape.attributes:
+                    changes[name] = LINE_RESETS[name]
+            previous.append(" ")
+            span = previous.span(shape.text_content, x=float(shape.get("x")))
+            for name, value in changes.items():
+                span.set(name, value)
+            continue
+        out.append(shape)
+    return out
+
+
+def _line_text(element: Any) -> bool:
+    """Whether *element* is a plain left-anchored ``<text>`` without a transform."""
+    return (getattr(element, "tag", None) == "text" and str(element.get("text-anchor", "start")) == "start"
+            and element.get("transform") is None and element.get("x") is not None)

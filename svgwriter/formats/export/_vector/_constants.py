@@ -12,6 +12,27 @@ from typing import Final
 from ...._internal._constants import CM_PER_INCH, MM_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
+    "IMAGE_HREF",
+    "PDF_LAYER_VERSION",
+    "PDF_HEADER_RE",
+    "OC_PREFIX",
+    "MASK_COVERAGE",
+    "RUN_LENGTH_SPAN",
+    "RUN_LENGTH_END",
+    "MASKED_IMAGE",
+    "A85_END",
+    "ZLIB_LEVEL",
+    "LINE_RESETS",
+    "TEXT_DIGITS",
+    "SPACE_FRACTION",
+    "FONT_FILES",
+    "GRADIENT_GEOMETRY",
+    "FADE_TOLERANCE",
+    "FADE_DIGITS",
+    "TRANSFER_TOLERANCE",
+    "LUMINANCE_TO_BLACK",
+    "ALPHA_TO_WHITE",
+    "ALPHA_TO_BLACK",
     "ANCHORS",
     "ANGLE_EPSILON",
     "AXIAL",
@@ -85,7 +106,6 @@ __all__ = [
     "LITERALS",
     "MACRO_RE",
     "MARKUP_RE",
-    "MASK_THRESHOLD",
     "MATRIX_TOLERANCE",
     "MAX_ARC_SEGMENT",
     "MAX_IMAGE_CALLS",
@@ -204,7 +224,8 @@ LEVEL_LINE: Final = 4
 EPS_CHANNEL_MAX: Final = 255
 HEX_LINE: Final = 120
 SHADING_LEVEL: Final = 3
-MASK_THRESHOLD: Final = 0.5
+ZLIB_LEVEL: Final = 9
+MASK_COVERAGE: Final = 0.5 / 255
 TIKZ_EMOJI_PIXELS: Final = 24
 AXIAL: Final = 2
 RADIAL: Final = 3
@@ -236,6 +257,14 @@ MAX_IMAGE_CALLS: Final = 100_000
 IMAGE_OPERATORS: Final = (b"image", b"colorimage")
 INLINE_LOOKBACK: Final = 8
 HEX_END: Final = b">"
+A85_END: Final = b"~>"
+OC_PREFIX: Final = "OC"
+IMAGE_HREF: Final = "xlink:href"
+PDF_HEADER_RE: Final = re.compile(rb"^%PDF-1\.[0-4]")
+PDF_LAYER_VERSION: Final = b"%PDF-1.5"
+MASKED_IMAGE: Final = 3
+RUN_LENGTH_END: Final = 128
+RUN_LENGTH_SPAN: Final = 257
 DEFAULT_FONT: Final = "serif"
 HEX_DIGITS_RE: Final = re.compile(rb"[^0-9A-Fa-f]")
 ESCAPE_RE: Final = re.compile(rb"\\([0-7]{1,3}|\r\n|\n|\r|.)", re.S)
@@ -259,6 +288,10 @@ COMPONENTS: Final = {"DeviceRGB": 3, "DeviceGray": 1, "DeviceCMYK": 4, "CalRGB":
 DEFAULT_TEXT_SIZE: Final = 12.0
 MATRIX_TOLERANCE: Final = 1e-4
 GAP_TOLERANCE: Final = 0.05
+SPACE_FRACTION: Final = 0.5
+LINE_RESETS: Final = {"font-weight": "normal", "font-style": "normal"}
+TEXT_DIGITS: Final = 4
+FONT_FILES: Final = ("FontFile2", "FontFile3", "FontFile")
 SUBSET_RE: Final = re.compile(r"^[A-Z]{6}\+")
 STYLE_RE: Final = re.compile(r"[-,]?(Bold|Italic|Oblique|BoldItalic|Regular|Roman|MT|PS)+$", re.I)
 WORD_RE: Final = re.compile(r"(?<=[a-z])(?=[A-Z])")
@@ -284,6 +317,16 @@ CALCULATOR: Final = 4
 DEVICE_SPACES: Final = {"DeviceGray": 1, "G": 1, "DeviceRGB": 3, "RGB": 3, "DeviceCMYK": 4, "CMYK": 4}
 CALCULATOR_TOKEN_RE: Final = re.compile(r"[{}]|[^\s{}]+")
 IDENTITY_MATRIX: Final = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+ALPHA_TO_WHITE: Final = (0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+                         0.0, 0.0, 0.0, 1.0, 0.0)
+ALPHA_TO_BLACK: Final = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 1.0, 0.0)
+LUMINANCE_TO_BLACK: Final = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                             0.2126, 0.7152, 0.0722, 0.0, 0.0)
+TRANSFER_TOLERANCE: Final = 1e-3
+FADE_TOLERANCE: Final = 1e-3
+FADE_DIGITS: Final = 4
+GRADIENT_GEOMETRY: Final = ("x1", "y1", "x2", "y2", "cx", "cy", "r", "fx", "fy", "gradientUnits")
 PDF_HEADER: Final = b"%PDF-"
 HEADER_WINDOW: Final = 1024
 DEFAULT_MEDIABOX: Final = (0.0, 0.0, 612.0, 792.0)

@@ -11,10 +11,11 @@ from ....model.transform.matrix import Matrix
 from ._constants import ENCRYPT_RE, HEADER_WINDOW, LINK_SLACK, PDF_HEADER
 from ._pdf_objects import _content, _inherited, _media_box, _objects, _pages, _resolve
 from ._pdf_painter import _Painter
-from ._reading import to_document
+from ._reading import to_document, to_elements
 
 if TYPE_CHECKING:
     from ....document import Document
+    from ._pdf_painter import _Painter
 
 __all__ = ["page_count", "read_pdf"]
 
@@ -58,10 +59,15 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     gray/RGB/CMYK samples with soft masks) become ``<image>`` elements,
     clipping paths (``W``, ``W*``) become ``clip-path``, and text
     (``BT``..``ET`` with ``Tf``, ``Td``, ``TD``, ``Tm``, ``T*``, ``Tj``,
-    ``TJ``, ``'``, ``"``) becomes ``<text>`` in the font family named by the
-    font, decoded as single-byte text. Axial and radial shadings (``sh`` and
+    ``TJ``, ``'``, ``"``) becomes ``<text>``: runs on one baseline join one
+    element, style changes as ``<tspan>`` children, and the family, weight
+    and slant come from the embedded font program (else from the font's
+    name, matched against the installed families). Axial and radial shadings (``sh`` and
     shading patterns) become linear and radial gradients, and tiling
-    patterns become ``<pattern>`` elements. Blend modes, mesh shadings and
+    patterns become ``<pattern>`` elements. Soft masks (``/SMask`` in an
+    ``/ExtGState``, luminosity or alpha) become ``<mask>`` elements over a
+    group, and a gradient faded by a mask of the same geometry comes back
+    as one gradient with stop opacities. Blend modes, mesh shadings and
     ``/Rotate`` are ignored. ``/Link`` annotations with a ``/URI`` action wrap the elements inside their
     rectangle in ``<a>``.
 
@@ -85,11 +91,41 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     painter.page = [("M", (0.0, 0.0)), ("L", (width, 0.0)), ("L", (width, height)), ("L", (0.0, height)), ("Z", ())]
     resources = _inherited(objects, leaf, "Resources")
     painter.run(_content(objects, leaf), resources if isinstance(resources, dict) else {})
-    document = to_document(painter.shapes, (0.0, 0.0, width, height))
+    document = to_document(_layered(objects, painter), (0.0, 0.0, width, height))
     for target, box in _links(objects, leaf):
         _wrap_link(document, target, ((box[0] - x0) * PX_PER_PT, (y1 - box[3]) * PX_PER_PT,
                                       (box[2] - x0) * PX_PER_PT, (y1 - box[1]) * PX_PER_PT))
     return document
+
+
+def _layered(objects: dict[int, Any], painter: _Painter) -> list[Any]:
+    """The painted items with each optional content group on the page gathered into an ``svg.Layer``.
+
+    A group listed as ``/OFF`` in the document's default configuration becomes a hidden layer.
+    """
+    from ....model.elements.structure import Layer
+
+    if not painter.layers:
+        return painter.shapes
+    hidden = _hidden_groups(objects)
+    items: list[Any] = []
+    position = 0
+    for name, number, start, end in sorted(painter.layers, key=lambda layer: layer[2]):
+        if start < position:
+            continue
+        items += painter.shapes[position:start]
+        items.append(Layer(*to_elements(painter.shapes[start:end]), name=name, visible=number not in hidden))
+        position = end
+    return items + painter.shapes[position:]
+
+
+def _hidden_groups(objects: dict[int, Any]) -> set[int]:
+    """Object numbers of the optional content groups the default configuration turns off."""
+    catalogs = [v for v in objects.values() if isinstance(v, dict) and v.get("Type") == "Catalog"]
+    properties = _resolve(objects, catalogs[-1].get("OCProperties")) if catalogs else None
+    default = _resolve(objects, properties.get("D")) if isinstance(properties, dict) else None
+    off = _resolve(objects, default.get("OFF")) if isinstance(default, dict) else None
+    return {item.number for item in off or [] if hasattr(item, "number")}
 
 
 def _links(objects: dict[int, Any], leaf: dict[str, Any]) -> list[tuple[str, tuple[float, ...]]]:
@@ -112,24 +148,30 @@ def _links(objects: dict[int, Any], leaf: dict[str, Any]) -> list[tuple[str, tup
 
 
 def _wrap_link(document: Document, target: str, box: tuple[float, float, float, float]) -> None:
-    """Wrap the top-level elements of *document* that lie inside *box* (user units) in one ``<a>``."""
-    from ....model.elements.structure import A
+    """Wrap the elements of *document* that lie inside *box* (user units) in one ``<a>``.
+
+    Elements are looked for at the top level and inside top-level layers.
+    """
+    from ....model.elements.structure import A, Layer
 
     left, top, right, bottom = box
-    inside = []
-    for element in list(document.root):
-        found = getattr(element, "bbox", None) if getattr(element, "tag", "") not in ("defs", "a") else None
-        if found is None:
+    for parent in [document.root, *(e for e in document.root if isinstance(e, Layer))]:
+        inside = []
+        for element in list(parent):
+            drawn = getattr(element, "tag", "") not in ("defs", "a") and not isinstance(element, Layer)
+            found = getattr(element, "bbox", None) if drawn else None
+            if found is None:
+                continue
+            if min(found.left - left, found.top - top, right - found.right, bottom - found.bottom) >= -LINK_SLACK:
+                inside.append(element)
+        if not inside:
             continue
-        if min(found.left - left, found.top - top, right - found.right, bottom - found.bottom) >= -LINK_SLACK:
-            inside.append(element)
-    if not inside:
+        link = A(href=target)
+        parent.insert(list(parent).index(inside[0]), link)
+        for element in inside:
+            parent.remove(element)
+            link.add(element)
         return
-    link = A(href=target)
-    document.root.insert(list(document.root).index(inside[0]), link)
-    for element in inside:
-        document.root.remove(element)
-        link.add(element)
 
 
 def page_count(data: bytes) -> int:

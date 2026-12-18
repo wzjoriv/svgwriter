@@ -67,6 +67,8 @@ class TextRun:
         Text colour, or None to inherit.
     kerning : bool
         Pair kerning on; False for ``font-kerning: none``.
+    decorations : tuple of str
+        ``"line-through"`` and ``"underline"`` when the run has them, sorted.
 
     Examples
     --------
@@ -82,6 +84,7 @@ class TextRun:
     italic: bool = False
     fill: Color | None = None
     kerning: bool = True
+    decorations: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

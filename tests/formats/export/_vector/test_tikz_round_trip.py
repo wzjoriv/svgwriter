@@ -234,6 +234,20 @@ def test_combined_drawing_renders_alike():
     _stable(text, back)
 
 
+def test_tikz_nodes_on_one_baseline_join_one_text() -> None:
+    from svgwriter.formats.export._vector._tikz_read import read_tikz
+
+    doc = svg.Document(300, 40)
+    line = doc.text("Hello ", x=10, y=25, font_size=16)
+    line.span("Bold", font_weight="bold", fill="red")
+    source = doc.export("tikz")
+    assert isinstance(source, str)
+    (text,) = [e for e in read_tikz(source).root.iter() if isinstance(e, svg.Text)]
+    assert text.text_content == "Hello Bold"
+    (span,) = [e for e in text.iter() if e.tag == "tspan"]
+    assert span.get("font-weight") == "bold" and span.get("fill") == "#ff0000"
+
+
 def test_tikz_reports_dropped_stop_opacity() -> None:
     doc = svg.Document(40, 20)
     gradient = doc.defs.add(svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue", stop_opacity=0.3), id="g"))

@@ -10,7 +10,13 @@ from typing import Final
 from ...._internal._constants import PT_PER_INCH, PX_PER_INCH, PX_PER_PT
 from ...._internal._math._constants import M_NS
 
+STRIKE_SINGLE: Final = "sngStrike"
+WORD_UNDERLINE: Final = '<w:u w:val="single"/>'
+UNDERLINE_SINGLE: Final = "sng"
+NO_LINE_VALUES: Final = frozenset({"none", "noStrike"})
+
 __all__ = [
+    "STRIKE_SINGLE", "WORD_UNDERLINE", "UNDERLINE_SINGLE", "NO_LINE_VALUES",
     "JUSTIFIED",
 
     "GUIDE_DIGITS", "TEXT_INSETS", "OS2_TABLE", "WIN_METRICS", "THEME_BODY_TYPEFACE", "SHARE_CACHE", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",

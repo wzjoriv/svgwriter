@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from ....model.transform.matrix import Matrix
 from ._constants import (
+    A85_END,
     BOUNDS_RE,
     DOS_EPS_HEADER,
     DOS_EPS_MAGIC,
@@ -46,8 +47,17 @@ class Inline(bytes):
     """Hex-decoded image data that follows an image operator reading ``currentfile``."""
 
 
+@dataclass(frozen=True)
 class _File:
-    """The ``currentfile`` object, whose data is the program's :class:`Inline` bytes."""
+    """The ``currentfile`` object, whose data is the program's :class:`Inline` bytes.
+
+    Attributes
+    ----------
+    filters : tuple of str
+        Decode filters applied on top, innermost first; ASCII filters are already undone in :class:`Inline` data.
+    """
+
+    filters: tuple[str, ...] = ()
 
 
 @dataclass
@@ -74,6 +84,23 @@ def _unescape(raw: bytes) -> bytes:
     return ESCAPE_RE.sub(replace, raw)
 
 
+def _inline_a85(data: bytes, pos: int) -> tuple[Inline, int]:
+    """The ASCII85 data from *pos* up to its ``~>``, decoded, and the position after it."""
+    end = data.find(A85_END, pos)
+    end = len(data) if end < 0 else end
+    return Inline(_a85(data[pos:end])), end + len(A85_END)
+
+
+def _a85(text: bytes) -> bytes:
+    """ASCII85 data without its delimiters, decoded; whitespace is ignored and broken data gives what decodes."""
+    import base64
+
+    try:
+        return base64.a85decode(b"".join(text.split()))
+    except ValueError:
+        return b""
+
+
 def _inline_hex(data: bytes, pos: int) -> tuple[Inline, int]:
     """The ASCII-hex data from *pos* up to its ``>``, and the position after it."""
     end = data.find(HEX_END, pos)
@@ -93,7 +120,8 @@ def _parse(data: bytes) -> Procedure:
             stack[-1].append(_unescape(data[match.end():pos - 1]))
         elif kind == "name" and len(stack) == 1 and text in IMAGE_OPERATORS and any(
                 item == "currentfile" for item in stack[0][-INLINE_LOOKBACK:] if isinstance(item, Name)):
-            inline, pos = _inline_hex(data, pos)
+            ascii85 = any(item == "ASCII85Decode" for item in stack[0][-INLINE_LOOKBACK:] if isinstance(item, Literal))
+            inline, pos = (_inline_a85 if ascii85 else _inline_hex)(data, pos)
             stack[0] += [inline, Name(text.decode("latin-1"))]
         elif kind == "num":
             stack[-1].append(float(text))
@@ -113,7 +141,7 @@ def _parse(data: bytes) -> Procedure:
             digits = HEX_DIGITS_RE.sub(b"", text)
             stack[-1].append(bytes.fromhex(digits[:len(digits) // 2 * 2].decode("ascii")))
         elif kind == "a85":
-            stack[-1].append(b"")
+            stack[-1].append(_a85(text[2:-2]))
     while len(stack) > 1:
         procedure = stack.pop()
         stack[-1].append(procedure)

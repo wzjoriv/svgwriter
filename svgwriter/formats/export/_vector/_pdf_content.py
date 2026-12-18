@@ -4,6 +4,8 @@ PDF content beyond paths: images, clipping paths and text, as handlers for the P
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from functools import lru_cache
 from typing import TYPE_CHECKING, Any, Final
 
 import numpy as np
@@ -16,12 +18,15 @@ from ._constants import (
     CHANNEL_MAX,
     COMPONENTS,
     DEFAULT_TEXT_SIZE,
+    FONT_FILES,
     GAP_TOLERANCE,
     HEX_RE,
     MATRIX_TOLERANCE,
     RANGE_RE,
+    SPACE_FRACTION,
     STYLE_RE,
     SUBSET_RE,
+    TEXT_DIGITS,
     WORD_RE,
 )
 
@@ -122,21 +127,58 @@ def _text_begin(painter: _Painter, operands: list[Any], resources: dict[str, Any
 
 
 def _font(painter: _Painter, operands: list[Any], resources: dict[str, Any]) -> None:
-    """``Tf``: font resource and size; the family comes from the font's base name."""
+    """``Tf``: font resource and size.
+
+    Family, weight and slant come from the embedded font program when there is one, else from the
+    descriptor or the base name, matched against the installed families.
+    """
     from ._pdf_objects import _numbers
 
     font = painter.resource(resources, "Font", operands[0]) or {}
     font = font if isinstance(font, dict) else {}
-    base = SUBSET_RE.sub("", str(font.get("BaseFont", "")).lstrip("/"))
-    style = base.lower()
-    family = _family(STYLE_RE.sub("", base))
-    bold, italic = "bold" in style, "italic" in style or "oblique" in style
-    if not base:
-        family, bold, italic = _described(painter, font)
-    painter.text_font = (family, bold, italic)
+    key = id(font)
+    if key not in painter.fonts:
+        base = SUBSET_RE.sub("", str(font.get("BaseFont", "")).lstrip("/"))
+        style = base.lower()
+        face = _embedded(painter, font) or (
+            (_family(STYLE_RE.sub("", base)), "bold" in style, "italic" in style or "oblique" in style) if base
+            else _described(painter, font))
+        painter.fonts[key] = (face, (2 if str(font.get("Subtype", "")).lstrip("/") == "Type0" else 1,
+                                     _to_unicode(painter, font.get("ToUnicode"))))
+    painter.text_font, painter.text_codes = painter.fonts[key]
     painter.text_size = _numbers(operands[1:], 1)[0]
-    painter.text_codes = (2 if str(font.get("Subtype", "")).lstrip("/") == "Type0" else 1,
-                          _to_unicode(painter, font.get("ToUnicode")))
+
+
+def _descriptor(painter: _Painter, font: dict[str, Any]) -> dict[str, Any]:
+    """The ``/FontDescriptor`` of *font*, or of its descendant font for a composite (Type 0) font."""
+    from ._pdf_objects import _resolve
+
+    descendants = _resolve(painter.objects, font.get("DescendantFonts"))
+    if isinstance(descendants, list) and descendants:
+        child = _resolve(painter.objects, descendants[0])
+        font = child if isinstance(child, dict) else font
+    descriptor = _resolve(painter.objects, font.get("FontDescriptor"))
+    return descriptor if isinstance(descriptor, dict) else {}
+
+
+def _embedded(painter: _Painter, font: dict[str, Any]) -> tuple[str, bool, bool] | None:
+    """Family, bold and italic read from the embedded font program (TrueType or OpenType), if it loads."""
+    import skia
+
+    from ._pdf_objects import Stream, _decode, _resolve
+
+    descriptor = _descriptor(painter, font)
+    for key in FONT_FILES:
+        program = _resolve(painter.objects, descriptor.get(key))
+        if not isinstance(program, Stream):
+            continue
+        face = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(_decode(program)))
+        if face is None or not face.getFamilyName():
+            continue
+        style = face.fontStyle()
+        return (_family(face.getFamilyName()), style.weight() >= BOLD_WEIGHT,
+                style.slant() != skia.FontStyle.Slant.kUpright_Slant)
+    return None
 
 
 def _described(painter: _Painter, font: dict[str, Any]) -> tuple[str, bool, bool]:
@@ -159,7 +201,10 @@ def _described(painter: _Painter, font: dict[str, Any]) -> tuple[str, bool, bool
 
 
 def _family(name: str) -> str:
-    """A font family from a PostScript base name: as written when installed, else split into words."""
+    """A font family from a PostScript base name: as written when installed, else the installed family it squashes.
+
+    ``DejaVuSerif`` becomes ``DejaVu Serif`` when that family is installed; an unknown name is split into words.
+    """
     import skia
 
     if not name:
@@ -168,7 +213,23 @@ def _family(name: str) -> str:
     for candidate in dict.fromkeys((name, spaced)):
         if skia.Typeface(candidate).getFamilyName().lower() == candidate.lower():
             return candidate
-    return name
+    from ...._internal._presets import FONTS
+
+    registered = {_squashed(family): family for family in FONTS.list()}
+    return registered.get(_squashed(name)) or _installed_families().get(_squashed(name), name)
+
+
+def _squashed(name: str) -> str:
+    return "".join(name.split()).lower()
+
+
+@lru_cache(maxsize=1)
+def _installed_families() -> dict[str, str]:
+    """Installed font families keyed by their name without spaces, in lower case."""
+    import skia
+
+    manager = skia.FontMgr.RefDefault()
+    return {_squashed(manager.getFamilyName(index)): manager.getFamilyName(index) for index in range(manager.countFamilies())}
 
 
 def _to_unicode(painter: _Painter, value: Any) -> dict[int, str]:
@@ -221,8 +282,42 @@ def _next_line(painter: _Painter, operands: list[Any], resources: dict[str, Any]
     painter.text_matrix = painter.line_matrix
 
 
+@dataclass
+class TextLine:
+    """The ``<text>`` being built for one baseline, and the run that text is appended to.
+
+    Attributes
+    ----------
+    text : Text
+        The element holding the line.
+    origin : Matrix
+        Page placement of the line's start, before the y flip.
+    base : tuple
+        Style of the ``<text>`` element itself.
+    run : Text or TSpan
+        Where text in the current style goes.
+    style : tuple
+        Style of *run*.
+    end : Matrix
+        Page placement just after the last character shown.
+    """
+
+    text: Any
+    origin: Matrix
+    base: tuple[Any, ...]
+    run: Any
+    style: tuple[Any, ...]
+    end: Matrix
+
+
 def _show(painter: _Painter, text: str) -> None:
-    """Add a ``<text>`` run at the current text position and advance by its measured width."""
+    """Show *text* at the current text position and advance by its measured width.
+
+    Text on the baseline of the previous run, to its right with nothing painted in between, joins
+    that ``<text>``: in the same run when the style matches and the gap is at most a space, else as a
+    ``<tspan>`` carrying the style changes (and its own ``x`` when it does not start where the text
+    flow puts it).
+    """
     from ....model.elements.text import Text
     from ....ops._text_ops import text_width
     from ._reading import _svg_paint
@@ -233,55 +328,79 @@ def _show(painter: _Painter, text: str) -> None:
     size = painter.text_size or DEFAULT_TEXT_SIZE
     style = (family, bold, italic, size, painter.state.fill, painter.state.fill_alpha * painter.state.group_alpha,
              id(painter.state.clip))
-    if _continue_run(painter, text, style, size):
-        return
-    run = Text(text, x=0, y=0, font_size=size, font_family=family, fill=_svg_paint(painter.state.fill),
-               font_weight="bold" if bold else None, font_style="italic" if italic else None,
-               xml_space="preserve")
-    if painter.state.fill_alpha * painter.state.group_alpha < 1:
-        run.set("fill-opacity", painter.state.fill_alpha * painter.state.group_alpha)
-    run.matrix = painter.state.ctm @ painter.text_matrix @ Matrix.scale(1, -1)
-    if painter.state.clip:
-        _clip(run, painter.state.clip)
-    painter.shapes.append(run)
+    if not _join_line(painter, text, style):
+        run = Text(text, x=0, y=0, font_size=size, font_family=family, fill=_svg_paint(painter.state.fill),
+                   font_weight="bold" if bold else None, font_style="italic" if italic else None,
+                   xml_space="preserve")
+        if style[5] < 1:
+            run.set("fill-opacity", style[5])
+        origin = painter.state.ctm @ painter.text_matrix
+        run.matrix = origin @ Matrix.scale(1, -1)
+        if painter.state.clip:
+            _clip(run, painter.state.clip)
+        painter.shapes.append(run)
+        painter.line = TextLine(run, origin, style, run, style, origin)
     width = text_width(text, family, size, weight="bold" if bold else "normal", italic=italic)
     painter.text_matrix = painter.text_matrix @ Matrix.translate(width, 0)
-    painter.last_text = (painter.shapes[-1], run, style, painter.state.ctm @ painter.text_matrix)
+    if painter.line is not None:
+        painter.line.end = painter.state.ctm @ painter.text_matrix
 
 
-def _continue_run(painter: _Painter, text: str, style: tuple[Any, ...], size: float) -> bool:
-    """Append *text* to the previous run when it starts where that run ends (or one space later).
-
-    PDF writers often place every glyph on its own; joining them keeps words as one ``<text>``.
-    """
+def _join_line(painter: _Painter, text: str, style: tuple[Any, ...]) -> bool:
+    """Add *text* to the current line's ``<text>`` when it continues that line; False when it starts a new one."""
     from ....ops._text_ops import text_width
 
-    last = painter.last_text
-    if last is None or not painter.shapes or painter.shapes[-1] is not last[0] or last[2] != style:
+    line = painter.line
+    if line is None or not painter.shapes or painter.shapes[-1] is not line.text or line.base[6] != style[6]:
         return False
     start = painter.state.ctm @ painter.text_matrix
     try:
-        step = last[3].inverse() @ start
+        step = line.end.inverse() @ start
+        local = line.origin.inverse() @ start
     except ValueError:
         return False
+    size = style[3]
     if (abs(step.a - 1) > MATRIX_TOLERANCE or abs(step.d - 1) > MATRIX_TOLERANCE or abs(step.b) > MATRIX_TOLERANCE
-            or abs(step.c) > MATRIX_TOLERANCE or abs(step.f) > size * GAP_TOLERANCE):
+            or abs(step.c) > MATRIX_TOLERANCE or abs(step.f) > size * GAP_TOLERANCE
+            or step.e < -size * GAP_TOLERANCE):
         return False
-    family, bold, italic = style[:3]
-    weight = "bold" if bold else "normal"
-    space = text_width(" ", family, size, weight=weight, italic=italic)
-    if abs(step.e) <= size * GAP_TOLERANCE:
-        joined = text
-    elif abs(step.e - space) <= size * GAP_TOLERANCE:
-        joined = " " + text
-    else:
-        return False
-    run = last[1]
-    run.text_content = run.text_content + joined
-    width = text_width(text, family, size, weight=weight, italic=italic)
-    painter.text_matrix = painter.text_matrix @ Matrix.translate(width, 0)
-    painter.last_text = (last[0], run, style, painter.state.ctm @ painter.text_matrix)
+    family, bold, italic, previous_size = line.style[:4]
+    space = text_width(" ", family, previous_size, weight="bold" if bold else "normal", italic=italic)
+    spaced = step.e > space * SPACE_FRACTION
+    flowing = abs(step.e - (space if spaced else 0.0)) <= size * GAP_TOLERANCE
+    if style == line.style and flowing:
+        line.run.append(" " + text if spaced else text)
+        return True
+    if spaced:
+        line.text.append(" ")
+    changes = _style_changes(line.base, style)
+    if not changes and flowing:
+        line.text.append(text)
+        line.run, line.style = line.text, style
+        return True
+    line.run = line.text.span(text, **changes, **({} if flowing else {"x": round(local.e, TEXT_DIGITS)}))
+    line.style = style
     return True
+
+
+def _style_changes(base: tuple[Any, ...], style: tuple[Any, ...]) -> dict[str, Any]:
+    """``<tspan>`` attributes turning the ``<text>`` style *base* into *style*."""
+    from ._reading import _svg_paint
+
+    changes: dict[str, Any] = {}
+    if style[0] != base[0]:
+        changes["font_family"] = style[0]
+    if style[1] != base[1]:
+        changes["font_weight"] = "bold" if style[1] else "normal"
+    if style[2] != base[2]:
+        changes["font_style"] = "italic" if style[2] else "normal"
+    if style[3] != base[3]:
+        changes["font_size"] = style[3]
+    if style[4] != base[4]:
+        changes["fill"] = _svg_paint(style[4])
+    if style[5] != base[5]:
+        changes["fill_opacity"] = style[5]
+    return changes
 
 
 def _string(painter: _Painter, value: Any) -> str:

@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from .._constants import DEFAULT_SIZE, HIDDEN_VISIBILITY, JOIN_TOLERANCE
+from .._constants import DECORATION_LINES, DEFAULT_SIZE, HIDDEN_VISIBILITY, JOIN_TOLERANCE
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -59,6 +59,9 @@ class TextRun:
     ligatures : frozenset of str
         The OpenType ligature features its ``font-variant-ligatures`` turns on (``liga``, ``clig``,
         ``calt``, ``dlig``, ``hlig``); empty when it draws no ligatures.
+    decorations : frozenset of str
+        The ``text-decoration`` lines over the run (``"underline"``, ``"overline"``,
+        ``"line-through"``), from its element and every element up to its ``<text>``.
     """
 
     text: str
@@ -77,6 +80,7 @@ class TextRun:
     stroke_width: float = 0.0
     advances: tuple[float, ...] = field(default=(), compare=False, repr=False)
     ligatures: frozenset[str] = frozenset()
+    decorations: frozenset[str] = frozenset()
 
 
 def _font(source: Element, rules: list[Any]) -> tuple[str, float, bool, bool]:
@@ -248,7 +252,8 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
     return TextRun(text, frame, size, family, bold, italic, fill, alpha, width,
                    _text_of(first.source), face, stroke, outline,
                    number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0, advances,
-                   frozenset(name for name, on in (features or {}).items() if on))
+                   frozenset(name for name, on in (features or {}).items() if on),
+                   _decorations(first.source, rules))
 
 
 def _advances(boxes: list[Any]) -> tuple[float, ...]:
@@ -259,6 +264,20 @@ def _advances(boxes: list[Any]) -> tuple[float, ...]:
             joined = advances[index:index + len(box.ligature.text)]
             advances[index:index + len(joined)] = [box.advance / len(joined)] * len(joined)
     return tuple(advances)
+
+
+def _decorations(source: Element, rules: list[Any]) -> frozenset[str]:
+    """The decoration lines drawn over *source*: its own and its ancestors' up to the ``<text>``."""
+    from ...model.attributes.cascade import computed
+
+    found: set[str] = set()
+    node: Any = source
+    while node is not None:
+        found |= set(str(computed(node, "text-decoration", "", rules) or "").split()) & DECORATION_LINES
+        if getattr(node, "tag", None) == "text":
+            break
+        node = node.parent
+    return frozenset(found)
 
 
 def _text_of(element: Element) -> Element:

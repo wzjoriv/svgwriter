@@ -13,10 +13,11 @@ from ._constants import BEZIER_ARC_FACTOR, DEFAULT_MITER, MAX_ARC_SEGMENT
 
 if TYPE_CHECKING:
     from ....document import Document
+    from ....model.elements.core import Element
     from ....model.elements.shapes import Path
     from ....model.transform.matrix import Matrix
 
-__all__ = ["Outline", "Shape", "cmyk_to_rgb", "string_end", "to_document"]
+__all__ = ["Masked", "Outline", "Shape", "cmyk_to_rgb", "string_end", "to_document", "to_elements"]
 
 Op = tuple[str, tuple[float, ...]]
 RGB = tuple[float, float, float]
@@ -81,6 +82,32 @@ class Shape:
         """Whether the shape has a paint and draws more than move-tos."""
         painted = self.fill is not None or (self.stroke is not None and self.stroke_width > 0)
         return painted and any(op != "M" for op, _ in self.ops)
+
+
+@dataclass
+class Masked:
+    """A painted item drawn under soft masks.
+
+    Attributes
+    ----------
+    item : Shape or Element
+        What is painted.
+    masks : tuple of Mask
+        The ``<mask>`` elements over it, outermost first.
+
+    See Also
+    --------
+    to_elements : Groups items under the same masks.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._vector._reading import Masked, Shape
+    >>> Masked(Shape([]), ()).masks
+    ()
+    """
+
+    item: Any
+    masks: tuple[Any, ...]
 
 
 class Outline:
@@ -280,13 +307,76 @@ def _merged(shapes: list[Any]) -> list[Any]:
     return out
 
 
+def to_elements(shapes: list[Any]) -> list[Element]:
+    """Elements drawing *shapes* in paint order, items under the same soft masks grouped in one masked ``<g>``.
+
+    Parameters
+    ----------
+    shapes : list of Shape, Element or Masked
+        The painted items.
+
+    Returns
+    -------
+    list of Element
+        Top-level elements: paths, ready-made elements and masked groups.
+
+    See Also
+    --------
+    to_document : The same elements in a document.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._vector._reading import Shape, to_elements
+    >>> [e.tag for e in to_elements([Shape([("M", (0.0, 0.0)), ("L", (1.0, 1.0))], stroke=(0.0, 0.0, 0.0))])]
+    ['path']
+    """
+    from ....model.elements.structure import Group
+
+    top: list[Element] = []
+    stack: list[tuple[tuple[Any, ...], Any]] = [((), top)]
+    for entry in _merged(shapes):
+        masks: tuple[Any, ...] = entry.masks if isinstance(entry, Masked) else ()
+        shape = entry.item if isinstance(entry, Masked) else entry
+        while len(stack) > 1 and not _starts_with(masks, stack[-1][0]):
+            stack.pop()
+        while len(stack[-1][0]) < len(masks):
+            chain: tuple[Any, ...] = masks[:len(stack[-1][0]) + 1]
+            group = Group(mask=chain[-1])
+            _add(stack[-1][1], group)
+            stack.append((chain, group))
+        _add(stack[-1][1], _element(shape))
+    return top
+
+
+def _starts_with(chain: tuple[Any, ...], prefix: tuple[Any, ...]) -> bool:
+    return len(chain) >= len(prefix) and all(a is b for a, b in zip(chain, prefix, strict=False))
+
+
+def _add(container: Any, element: Element) -> None:
+    if isinstance(container, list):
+        container.append(element)
+    else:
+        container.add(element)
+
+
+def _element(shape: Any) -> Element:
+    """A shape as a ``<path>`` (clipped when it has a clip); a ready-made element as it is."""
+    if not isinstance(shape, Shape):
+        return shape
+    path = _path(shape)
+    if shape.clip:
+        path.clip(_path(Shape(shape.clip)))
+    return path
+
+
 def to_document(shapes: list[Any], view: tuple[float, float, float, float] | None = None) -> Document:
     """A document of ``<path>`` elements, sized to *view* or, without one, fitted to the content.
 
     Parameters
     ----------
-    shapes : list of Shape or Element
-        The outlines in paint order; elements (images, text) are added as they are.
+    shapes : list of Shape, Element or Masked
+        The outlines in paint order; elements (images, text) are added as they are, and masked
+        items are grouped under their masks.
     view : tuple of float, optional
         ``(min_x, min_y, width, height)`` of the page in user units. Defaults to None.
 
@@ -319,13 +409,7 @@ def to_document(shapes: list[Any], view: tuple[float, float, float, float] | Non
         doc = Document()
     else:
         doc = Document(view[2], view[3], view_box=view)
-    for shape in _merged(shapes):
-        if not isinstance(shape, Shape):
-            doc.add(shape)
-            continue
-        path = _path(shape)
-        if shape.clip:
-            path.clip(_path(Shape(shape.clip)))
-        doc.add(path)
+    for element in to_elements(shapes):
+        doc.add(element)
     return doc.fit_to_content() if view is None else doc
 
