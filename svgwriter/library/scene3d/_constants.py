@@ -63,7 +63,7 @@ DEFAULT_WIDTH: Final = 400.0
 """View width in user units."""
 DEFAULT_HEIGHT: Final = 300.0
 """View height in user units."""
-SEAM_WIDTH: Final = 0.25
+SEAM_WIDTH: Final = 0.75
 """Width of the same-colour stroke around each opaque face that hides hairline seams between neighbours."""
 
 BSP_CACHE_SIZE: Final = 8
