@@ -25,12 +25,12 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
     caption = doc.text(f"theme: {doc.theme.name}").as_role("caption").below(title, gap=6, align="left")
     previous = None
     for label in ("read", "draw", "save"):
-        box = doc.rect(width=80, height=50).as_role("card")
+        box = doc.rect(width=76, height=50).as_role("card")
         if previous is None:
             box.below(caption, gap=24, align="left")
         else:
-            box.right_of(previous, gap=20)
-            doc += svg.paths.arrow(previous.center_right + (2, 0), box.center_left - (2, 0), head=6)
+            box.right_of(previous, gap=28)
+            doc += svg.paths.arrow(previous.center_right + (5, 0), box.center_left - (5, 0), head=6)
         doc.text(label).as_role("text").center = box.center
         previous = box
     dot = frame
