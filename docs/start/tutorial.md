@@ -1,8 +1,8 @@
 # Tutorial
 
-The {doc}`course <../tutorial/index>` teaches svgwriter one small lesson at a time: nine modules, from a first
-drawing to shapes, colour, images, text, layout, animation and export, then a capstone and an optional
-advanced module. Each module ends in a small project that uses its skills together, and the
+The {doc}`course <../tutorial/index>` teaches svgwriter one small lesson at a time: eleven modules, from a first
+drawing to shapes, colour, images, text, layout, animation, interactivity, export and data graphics, ending
+in a capstone. Most modules end in a small project that uses their skills together, and the
 [short path](../tutorial/index.md#short-path) picks ten lessons for people in a hurry.
 
 **Start here: {doc}`../tutorial/01_basics/01_first_drawing/index`.**
@@ -19,13 +19,14 @@ notebook controls and `fonts` for making fonts.
 
 | Module | You will learn |
 |---|---|
-| {doc}`../tutorial/01_basics/index` | shapes and text on a canvas, transforms, alignment |
-| {doc}`../tutorial/02_shapes_and_paths/index` | paths, measuring, booleans |
-| {doc}`../tutorial/03_colour_and_style/index` | paint, colours, themes |
+| {doc}`../tutorial/01_basics/index` | shapes and text on a canvas, units, transforms (also in 3D), alignment |
+| {doc}`../tutorial/02_shapes_and_paths/index` | paths, measuring, booleans, path effects |
+| {doc}`../tutorial/03_colour_and_style/index` | paint, colours, colour spaces and profiles, themes |
 | {doc}`../tutorial/04_images_and_effects/index` | pixels, photos, filters, presets and effects |
-| {doc}`../tutorial/05_text/index` | typography, text blocks, variable fonts |
+| {doc}`../tutorial/05_text/index` | typography, text blocks, variable fonts, making fonts, math |
 | {doc}`../tutorial/06_layout/index` | layout, components, shared definitions |
 | {doc}`../tutorial/07_motion/index` | animation, per-frame updates, scenes and video |
-| {doc}`../tutorial/08_export_and_interop/index` | formats, print sizes, PowerPoint, math, charts and maps |
-| {doc}`../tutorial/09_capstone/index` | projects, logos, widgets |
-| {doc}`../tutorial/10_advanced/index` | batches, making fonts, path effects |
+| {doc}`../tutorial/08_interactivity/index` | live preview, events, widgets |
+| {doc}`../tutorial/09_export_and_interop/index` | formats, print sizes, PowerPoint, import, batches |
+| {doc}`../tutorial/10_data_graphics/index` | diagrams, graphs, charts and maps |
+| {doc}`../tutorial/11_capstone/index` | project files, logos, a brand kit |
