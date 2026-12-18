@@ -68,3 +68,15 @@ def test_a_repeating_gradient_keeps_repeating(format: str) -> None:
         '</linearGradient></defs><rect width="100" height="20" fill="url(#g)"/></svg>')
     back = svg.Document.from_string(doc.export(format), format=format).rasterize(pixels=(100, 20))
     assert back[10, 30, 0] == pytest.approx(doc.rasterize()[10, 30, 0], abs=0.1)
+
+
+@pytest.mark.parametrize("format", ["pptx", "eps"])
+def test_a_bounding_box_pattern_keeps_its_content(format: str) -> None:
+    if format == "pptx":
+        pytest.importorskip("pptx")
+    doc = svg.Document.from_string(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40"><defs><pattern id="q" width="0.25" '
+        'height="0.5" patternContentUnits="objectBoundingBox"><rect width="0.1" height="0.25" fill="green"/>'
+        '</pattern></defs><rect width="100" height="40" fill="url(#q)"/></svg>')
+    back = svg.Document.from_string(doc.export(format), format=format).rasterize()
+    assert back[5, 5, 1] == pytest.approx(doc.rasterize()[5, 5, 1], abs=0.1) and back[5, 5, 0] < 0.2
