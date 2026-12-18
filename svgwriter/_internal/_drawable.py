@@ -184,9 +184,9 @@ def notebook_markup(markup: str) -> str:
 def _sanitizer_safe(markup: str, prefix: str) -> str:
     """*markup* rewritten to degrade well in viewers that strip sheets, filter primitives and ``from``/``to``."""
     from ..formats.io.parser import parse
-    from ._errors import ComponentWarning
     from ..model.attributes.cascade import resolve_styles, rules_of
     from ..model.elements.structure import StyleTag
+    from ._errors import ComponentWarning
 
     try:
         with warnings.catch_warnings():
