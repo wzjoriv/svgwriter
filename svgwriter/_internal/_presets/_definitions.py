@@ -1,0 +1,90 @@
+"""Pattern, filter, gradient and marker presets: functions building a reusable definition."""
+
+from __future__ import annotations
+
+import functools
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any, TypeVar, overload
+
+from .._registry import Registry
+from .._typing import P
+
+if TYPE_CHECKING:
+    from ...model.elements.core import Element
+
+
+D = TypeVar("D", bound="Element")
+E = TypeVar("E", bound="Element")
+
+
+class DefinitionPresets(Registry[Callable[..., D]]):
+    """Pattern, filter, gradient or marker presets: functions building a reusable definition.
+
+    Each registered function joins its catalogue (``svg.patterns``, ``svg.filters``, ``svg.gradients``,
+    ``svg.markers``) behind a wrapper that checks it returns the right element: a
+    :class:`~svgwriter.Pattern`; a :class:`~svgwriter.Filter`; a :class:`~svgwriter.LinearGradient`,
+    :class:`~svgwriter.RadialGradient` or a pattern of blends; a :class:`~svgwriter.Marker`. Use bare, or with
+    ``name=`` and ``replace=``.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> @svg.registry.pattern
+    ... def bricks(size: float = 8, color: str = "firebrick") -> svg.Pattern:
+    ...     return svg.Pattern(svg.rect(0, 0, size, size / 2, fill=color), width=size, height=size,
+    ...                        pattern_units="userSpaceOnUse")
+    >>> svg.patterns.bricks(4).tag
+    'pattern'
+    >>> @svg.registry.filter(name="soften")
+    ... def blur(amount: float = 1.5) -> svg.Filter:
+    ...     return svg.Filter(svg.FeGaussianBlur(amount))
+    >>> svg.filters.soften().children[0].tag
+    'feGaussianBlur'
+    >>> _ = svg.registry.pattern.unregister("bricks"), svg.registry.filter.unregister("soften")
+    """
+
+    def __init__(self, kind: str, types: Callable[[], tuple[type, ...]]) -> None:
+        super().__init__(kind)
+        self._types = types
+
+    @overload
+    def register(self, item: Callable[P, E], /, *, name: str | None = None,
+                 replace: bool = False) -> Callable[P, E]: ...
+
+    @overload
+    def register(self, /, *, name: str | None = None,
+                 replace: bool = False) -> Callable[[Callable[P, E]], Callable[P, E]]: ...
+
+    def register(self, item: Callable[P, E] | None = None, /, *, name: str | None = None,
+                 replace: bool = False) -> Any:
+        return super().register(item, name=name, replace=replace)  # type: ignore[arg-type]
+
+    __call__ = register
+
+    def prepare(self, name: str, item: Callable[..., D]) -> Callable[..., D]:
+        kind, types = self.kind, self._types
+
+        @functools.wraps(item)
+        def wrapper(*args: Any, **kwargs: Any) -> D:
+            from ...model.theme.theme import remember_definition, theme_probe
+
+            with theme_probe() as themed:
+                result = item(*args, **kwargs)
+            expected = types()
+            if not isinstance(result, expected):
+                names = " or ".join(cls.__name__ for cls in expected)
+                raise TypeError(f"{kind} {name!r} returned {type(result).__name__}, not {names}")
+            if themed[0]:
+                remember_definition(result, item, args, kwargs)
+            return result
+
+        return wrapper
+
+
+def _types(*names: str) -> Callable[[], tuple[type, ...]]:
+    def types() -> tuple[type, ...]:
+        from ...model import elements
+
+        return tuple(getattr(elements, name) for name in names)
+
+    return types

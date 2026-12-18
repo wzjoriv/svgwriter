@@ -59,6 +59,7 @@ from ...model.color import NAMED_COLORS, Color, parse_color
 from ...model.elements.core import Element
 from ...model.units import Length
 from ._constants import COMPONENT_SAVED, COMPONENT_TOLERANCE
+from ._markup import split_name
 
 __all__ = ["MIGRATIONS", "build", "canonical", "fingerprint", "is_component_uri", "restore", "save_data", "warn_notes"]
 
@@ -165,13 +166,6 @@ def _text(text: str | None) -> str:
     return " ".join(text.split()) if text else ""
 
 
-def _split(name: str) -> tuple[str | None, str]:
-    if name.startswith("{"):
-        namespace, _, local = name[1:].partition("}")
-        return namespace, local
-    return None, name
-
-
 _INK_CLASS: Final = f"role-{INK_ROLE}"
 """The class writing gives strokeless lines; it is a write-time default, not an edit."""
 
@@ -202,12 +196,12 @@ def _styled(node: ET.Element, classes: list[str]) -> set[str]:
 
 
 def _canonical(node: ET.Element, out: list[str], root: bool, corners: bool, numbers: list[float] | None) -> None:
-    out.append("<" + _split(node.tag)[1])
+    out.append("<" + split_name(node.tag)[1])
     attributes = []
     classes, filtered = _classes(node)
     styled = set() if root else _styled(node, classes)
     for key, value in node.attrib.items():
-        namespace, local = _split(key)
+        namespace, local = split_name(key)
         if namespace not in (None, SVG_NS) or local in _SKIPPED or (root and local in _FREE):
             continue
         if local == "class":
@@ -653,7 +647,7 @@ def _read(node: ET.Element) -> tuple[int | None, dict[str, str]]:
     version: int | None = None
     data: dict[str, str] = {}
     for key, value in node.attrib.items():
-        namespace, local = _split(key)
+        namespace, local = split_name(key)
         if namespace is not None and is_component_uri(namespace):
             version = _version(namespace)
             data[local] = value

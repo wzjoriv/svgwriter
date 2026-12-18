@@ -16,7 +16,7 @@ from ._constants import NAMESPACE_DECLARATION, RANK, STANDARD_NAMESPACES, STANDA
 if TYPE_CHECKING:
     from ...types import PathLike
 
-__all__ = ["default_namespaces", "inline_content", "is_foreign_attribute", "is_foreign_element", "open_text", "ordered",
+__all__ = ["default_namespaces", "inline_content", "is_foreign_attribute", "is_foreign_element", "open_text", "ordered", "split_name",
            "used_namespaces"]
 
 
@@ -82,3 +82,18 @@ def open_text(path: PathLike, encoding: str) -> Generator[IO[str], None, None]:
     """Open *path* for writing text with LF line endings."""
     with open(path, "w", encoding=encoding, newline="\n") as handle:
         yield handle
+
+
+def split_name(name: str) -> tuple[str | None, str]:
+    """The namespace URI (None without one) and local part of an ElementTree name (``{uri}local``).
+
+    Examples
+    --------
+    >>> from svgwriter.formats.io._markup import split_name
+    >>> split_name("{http://www.w3.org/1999/xlink}href"), split_name("rect")
+    (('http://www.w3.org/1999/xlink', 'href'), (None, 'rect'))
+    """
+    if name.startswith("{"):
+        namespace, _, local = name[1:].partition("}")
+        return namespace, local
+    return None, name

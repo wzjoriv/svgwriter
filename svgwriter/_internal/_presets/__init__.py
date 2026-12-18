@@ -1,0 +1,101 @@
+"""
+Preset registries, one per kind: animations, keyframe and per-frame (``element.animate``), shapes, sizes, patterns,
+filters, gradients, markers, effects, interactions, path effects, interpolators, fonts, events
+(``element.animate.on``) and converters (Python objects in and out of documents).
+"""
+
+from __future__ import annotations
+
+import importlib
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any, Final
+
+from .._constants import (
+    BUILTIN_EVENT_BACKS,
+    BUILTIN_EVENTS,
+    CONVERTER_LIBRARY,
+    INTERPOLATOR_LIBRARY,
+    MATERIAL_LIBRARY,
+    PATH_EFFECT_LIBRARY,
+    SHAPE_3D_LIBRARY,
+)
+from .._registry import Registry
+from ._animations import AnimationPresets, is_per_frame
+from ._catalogue import BROWSING, browsing, catalogue, catalogue_sheet
+from ._converters import Converter, ConverterPresets
+from ._definitions import DefinitionPresets, _types
+from ._effects import EffectPresets
+from ._events import Event, EventPresets
+from ._fonts import FontPresets
+from ._interactions import InteractionPresets, PathEffectPresets
+from ._interpolators import InterpolatorPresets
+from ._shapes import ShapePresets
+from ._sizes import SizePresets
+
+if TYPE_CHECKING:
+    from ...model.elements import Filter, LinearGradient, Marker, Pattern, RadialGradient
+
+__all__ = [
+    "BROWSING",
+    "ANIMATIONS",
+    "CONVERTERS",
+    "EVENTS",
+    "Converter",
+    "ConverterPresets",
+    "Event",
+    "EventPresets",
+    "EFFECTS",
+    "FILTERS",
+    "FONTS",
+    "GRADIENTS",
+    "INTERACTIONS",
+    "INTERPOLATORS",
+    "InterpolatorPresets",
+    "KINDS",
+    "PATH_EFFECTS",
+    "PathEffectPresets",
+    "InteractionPresets",
+    "MARKERS",
+    "MATERIALS",
+    "PATTERNS",
+    "SHAPES",
+    "SHAPES_3D",
+    "SIZES",
+    "AnimationPresets",
+    "DefinitionPresets",
+    "EffectPresets",
+    "FontPresets",
+    "ShapePresets",
+    "SizePresets",
+    "browsing",
+    "is_per_frame",
+    "catalogue",
+    "catalogue_sheet",
+]
+
+ANIMATIONS: Final = AnimationPresets("animation")
+SHAPES: Final = ShapePresets("shape")
+SIZES: Final = SizePresets("size")
+PATTERNS: Final[DefinitionPresets[Pattern]] = DefinitionPresets("pattern", _types("Pattern"))
+FILTERS: Final[DefinitionPresets[Filter]] = DefinitionPresets("filter", _types("Filter"))
+GRADIENTS: Final[DefinitionPresets[LinearGradient | RadialGradient | Pattern]] = DefinitionPresets(
+    "gradient", _types("LinearGradient", "RadialGradient", "Pattern"))
+MARKERS: Final[DefinitionPresets[Marker]] = DefinitionPresets("marker", _types("Marker"))
+EFFECTS: Final = EffectPresets("effect", FILTERS)
+INTERACTIONS: Final = InteractionPresets("interaction")
+PATH_EFFECTS: Final = PathEffectPresets("path_effect", lambda: importlib.import_module(PATH_EFFECT_LIBRARY))
+INTERPOLATORS: Final = InterpolatorPresets("interpolator", lambda: importlib.import_module(INTERPOLATOR_LIBRARY))
+FONTS: Final = FontPresets("font")
+EVENTS: Final = EventPresets(
+    "event", lambda: [EVENTS.add(name, Event(name, token, BUILTIN_EVENT_BACKS.get(name)))
+                       for name, token in BUILTIN_EVENTS.items()])
+CONVERTERS: Final = ConverterPresets("converter", lambda: importlib.import_module(CONVERTER_LIBRARY))
+SHAPES_3D: Final[Registry[Callable[..., Any]]] = Registry("shape_3d", lambda: importlib.import_module(SHAPE_3D_LIBRARY))
+"""Mesh primitives by name (``box``, ``sphere``, ``plane``): functions returning a 3D mesh."""
+MATERIALS: Final[Registry[Callable[..., Any]]] = Registry("material", lambda: importlib.import_module(MATERIAL_LIBRARY))
+"""3D materials by name (``flat``, ``lambert``): classes, or functions, returning a material."""
+KINDS: Final[dict[str, Registry[Any]]] = {
+    "animation": ANIMATIONS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
+    "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
+    "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
+    "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape_3d": SHAPES_3D, "material": MATERIALS}

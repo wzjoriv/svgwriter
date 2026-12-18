@@ -128,31 +128,5 @@ effects (see the [Presets guide](../guides/presets.md)).
    :members:
 ```
 
-## Graphs
-
-networkx, igraph and rustworkx graphs as node-link diagrams; see [Graphs](../guides/documents.md#graphs).
-
-```{eval-rst}
-.. automodule:: svgwriter.library.graphs
-   :members:
-```
-
-## Maps and geometry
-
-GeoJSON and shapely geometries as shapes, and drawings as geometries; see
-[Maps and geometry](../guides/documents.md#maps-and-geometry).
-
-```{eval-rst}
-.. automodule:: svgwriter.library.geo
-   :members:
-```
-
-## Equations
-
-LaTeX, MathML and AsciiMath typeset as equation groups (`svg.math`; `svg.latex` is `svg.math.latex`);
-see [Equations](../guides/equations.md).
-
-```{eval-rst}
-.. automodule:: svgwriter.library.math
-   :members:
-```
+Graphs, maps and equations have their own pages: [Graphs](graphs.md), [Maps and geometry](geo.md) and
+[Equations](math.md).

@@ -13,7 +13,7 @@ import numpy as np
 
 from ._icc_constants import TRANSFORM_CACHE
 
-__all__ = ["apply", "profile_key", "transform"]
+__all__ = ["apply", "profile_key", "srgb_profile", "transform"]
 
 
 @lru_cache(maxsize=TRANSFORM_CACHE)
@@ -123,3 +123,11 @@ _HELD: WeakKeyDictionary[Any, tuple[bytes, bytes]] = WeakKeyDictionary()
 
 A profile read from bytes writes back exactly those bytes, but LittleCMS rewrites a built-in one once it has been
 used, so the first bytes are kept to identify and embed it."""
+
+
+@lru_cache(maxsize=1)
+def srgb_profile() -> Any:
+    """The built-in LittleCMS sRGB profile."""
+    from lcms2 import Profile
+
+    return Profile.srgb()

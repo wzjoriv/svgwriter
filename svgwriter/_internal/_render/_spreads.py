@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from .._constants import NONE, OBJECT_BOUNDING_BOX, PAINT_PROPERTIES, PERCENT, SPREAD_PERIODS_MAX
 from .._tree import resolve
+from ._stops import stop_offset
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
@@ -87,17 +88,11 @@ def _range(geometry: dict[str, float], corners: list[tuple[float, float]]) -> tu
     return 0.0, max(math.hypot(x - geometry["fx"], y - geometry["fy"]) for x, y in corners) / reach
 
 
-def _offset(stop: Element) -> float:
-    text = str(stop.get("offset", 0)).strip()
-    value = float(text[:-1]) / PERCENT if text.endswith("%") else float(text)
-    return min(max(value, 0.0), 1.0)
-
-
 def _unroll(gradient: Element, geometry: dict[str, float], low: int, high: int) -> None:
     stops = [child for child in gradient if not isinstance(child, str) and child.tag == "stop"]
     offsets, previous = [], 0.0
     for stop in stops:
-        previous = max(previous, _offset(stop))
+        previous = max(previous, stop_offset(stop))
         offsets.append(previous)
     period = [(0.0, stops[0]), *zip(offsets, stops, strict=True), (1.0, stops[-1])]
     reflect = str(gradient.get("spreadMethod")) == "reflect"

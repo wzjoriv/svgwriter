@@ -138,12 +138,12 @@ def _encloses(target: Element, use: Element) -> bool:
 def _replace(use: Element, target: Element, root: Element, serial: int) -> None:
     from ...model.elements import Group
     from ...model.transform.matrix import Matrix
+    from .._numbers import user_units
     from .._tree import replace_in_parent
-    from ._layers import _number
 
     group = Group()
     group.attributes.update((k, v) for k, v in use.attributes.items() if k not in USE_GEOMETRY)
-    group.matrix = use.matrix @ Matrix.translate(_number(use.get("x")), _number(use.get("y")))  # type: ignore[attr-defined]
+    group.matrix = use.matrix @ Matrix.translate(user_units(use.get("x")), user_units(use.get("y")))  # type: ignore[attr-defined]
     if target.tag in ("symbol", "svg"):
         for part in _viewport(use, target, root, serial):
             group.add(part)

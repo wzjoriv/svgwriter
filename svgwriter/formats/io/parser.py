@@ -28,6 +28,7 @@ from ._color_profiles import paint_fallback, reopen_colors
 from ._component import is_component_uri, restore
 from ._constants import CSS_TYPE, INK_SUFFIX, PSEUDO_ATTRIBUTE_RE, STYLESHEET_PI
 from ._inkscape import read_transform_centers
+from ._markup import split_name
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -89,13 +90,6 @@ class Strictness(enum.IntEnum):
     STRICT = 2
 
 
-def _split(name: str) -> tuple[str | None, str]:
-    if name.startswith("{"):
-        namespace, _, local = name[1:].partition("}")
-        return namespace, local
-    return None, name
-
-
 def _complain(message: str, strictness: Strictness) -> None:
     if strictness is Strictness.STRICT:
         raise SVGParseError(message)
@@ -126,10 +120,10 @@ def _media(node: ET.Element, attributes: dict[str, str], strictness: Strictness,
     """The element a group written for a live video stands in for, or None when *node* is not one."""
     data = {}
     for key, value in node.attrib.items():
-        key_ns, key_local = _split(key)
+        key_ns, key_local = split_name(key)
         if key_ns is not None and is_component_uri(key_ns):
             data[key_local] = value
-    poster = next((child for child in node if _split(child.tag)[1] == "image"), None)
+    poster = next((child for child in node if split_name(child.tag)[1] == "image"), None)
     if MEDIA_DATA not in data or poster is None:
         return None
     from ...motion.video.element import Video
@@ -141,11 +135,11 @@ def _media(node: ET.Element, attributes: dict[str, str], strictness: Strictness,
 
 def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
              components: list[tuple[Element, ET.Element]] | None, plain: bool = False) -> Element:
-    namespace, local = _split(node.tag)
+    namespace, local = split_name(node.tag)
     attributes: dict[str, str] = {}
     inks: dict[str, str] = {}
     for key, value in node.attrib.items():
-        key_ns, key_local = _split(key)
+        key_ns, key_local = split_name(key)
         if key_ns is not None and is_component_uri(key_ns) and _ink_of(key_local):
             inks[_ink_of(key_local)] = value
         elif key_ns is None and key_local in UNSUPPORTED_ATTRIBUTES:
@@ -187,7 +181,7 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
             cls = Star if attributes["sodipodi:type"] == "star" else Arc
         element = cls.from_attributes(attributes)
     if components is not None and any(
-            key.startswith("{") and is_component_uri(key[1:]) and not _ink_of(_split(key)[1])
+            key.startswith("{") and is_component_uri(key[1:]) and not _ink_of(split_name(key)[1])
             for key in node.attrib):
         components.append((element, node))
 
