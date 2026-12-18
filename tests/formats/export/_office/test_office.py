@@ -93,7 +93,9 @@ def test_pptx_shape_ids_stay_unique_and_increasing_across_slides():
             page.circle(index % 10 * 10 + 5, index // 10 * 10 + 5, 4, fill="teal")
         page.text("label", x=10, y=90)
         pages.append(page)
-    deck = pptx.Presentation(io.BytesIO(svg.Document.export_all(pages, "pptx")))
+    data = svg.Document.export_all(pages, "pptx")
+    assert isinstance(data, bytes)
+    deck = pptx.Presentation(io.BytesIO(data))
     for slide, count in zip(deck.slides, (40, 3), strict=True):
         ids = [shape.shape_id for shape in slide.shapes]
         assert len(ids) == count + 1

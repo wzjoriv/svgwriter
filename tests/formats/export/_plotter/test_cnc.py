@@ -226,7 +226,7 @@ def test_gcode_feed_is_modal(mode):
     doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), name="Fast"))
     doc.add(svg.Layer(svg.Rect(1, 1, 5, 5, stroke="black", fill="none"), svg.Circle(5, 5, 2, stroke="black", fill="none"),
                       name="Slow"))
-    lines = doc.export("gcode", mode=mode, feeds={"Slow": 300}).splitlines()
+    lines = str(doc.export("gcode", mode=mode, feeds={"Slow": 300})).splitlines()
     feeds = [line.split(" F")[1] for line in lines if line.startswith("G1") and " F" in line]
     assert feeds == ["1000", "300"]
     assert sum(line.startswith("G1 X") for line in lines) > 10

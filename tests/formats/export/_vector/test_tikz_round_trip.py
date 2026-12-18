@@ -252,7 +252,7 @@ def test_tikz_keeps_a_named_font_in_a_comment_and_reads_it_back() -> None:
     doc = svg.Document(100, 40)
     doc.text("Named", x=5, y=20, font_family="DejaVu Serif, serif", font_weight="bold")
     doc.text("Generic", x=5, y=35, font_family="monospace")
-    source = doc.export("tikz")
+    source = str(doc.export("tikz"))
     named, generic = [line for line in source.splitlines() if "\\node" in line]
     assert named.endswith("{Named};% font-family: DejaVu Serif") and "\\rmfamily\\bfseries" in named
     assert generic.endswith("{Generic};")

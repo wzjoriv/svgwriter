@@ -68,7 +68,7 @@ def test_values_outside_their_limits_raise(name: str, options: dict[str, Any], m
 def test_values_inside_their_limits_pass() -> None:
     doc = svg.Document(4, 4)
     assert doc.export("jpeg", quality=0)[:2] == b"\xff\xd8"
-    assert doc.export("gcode", mode="laser").startswith("G21")
+    assert str(doc.export("gcode", mode="laser")).startswith("G21")
     assert doc.export("png", dpi=None)[:4] == b"\x89PNG"
 
 
