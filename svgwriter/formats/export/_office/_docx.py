@@ -22,12 +22,13 @@ from ._constants import (
     REL,
     TWIPS_PER_UNIT,
     W_NS,
+    WORD_KERN_ALL,
     WP,
     WPS,
 )
 from ._drawingml import gradient_xml, line_style
 from ._pptx_shapes import geometry_xml
-from ._pptx_textbox import office_family, text_box
+from ._pptx_textbox import kerns, office_family, text_box
 from ._stable import stable_zip, stamp_properties
 
 if TYPE_CHECKING:
@@ -161,6 +162,8 @@ def _text_run(number: int, run: Any) -> str:
     if run.fill is not None:
         red, green, blue, _ = run.fill.uint8
         properties += f'<w:color w:val="{red:02X}{green:02X}{blue:02X}"/>'
+    if run.source is None or kerns(run.source):
+        properties += f'<w:kern w:val="{WORD_KERN_ALL}"/>'
     properties += f'<w:sz w:val="{max(round(size * HALF_POINTS_PER_UNIT), 1)}"/>'
     content = (f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="{round(height * TWIPS_PER_UNIT)}" '
                f'w:lineRule="exact"/></w:pPr><w:r><w:rPr>{properties}</w:rPr>'

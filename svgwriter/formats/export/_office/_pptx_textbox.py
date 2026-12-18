@@ -48,7 +48,7 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
     font.size = Pt(size * place.scale / EMU_PER_POINT)
     font.name = office_family(run.family)
     font.bold, font.italic = run.bold, run.italic
-    kern = KERN_ALL if run.source is None or _kerns(run.source) else KERN_NONE
+    kern = KERN_ALL if run.source is None or kerns(run.source) else KERN_NONE
     text_run._r.get_or_add_rPr().set("kern", kern)  # noqa: SLF001 - python-pptx exposes no kerning
     if run.fill is not None:
         font.color.rgb = RGBColor(*run.fill.uint8[:3])
@@ -60,8 +60,26 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
 
 
 
-def _kerns(source: Any) -> bool:
-    """Whether the text *source* kerns, as measured: its ``font-kerning`` is not ``none``."""
+def kerns(source: Any) -> bool:
+    """Whether the text *source* kerns, as measured: its ``font-kerning`` is not ``none``.
+
+    Parameters
+    ----------
+    source : Element
+        The ``<text>`` a run belongs to.
+
+    Returns
+    -------
+    bool
+        False only for ``font-kerning: none``.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.formats.export._office._pptx_textbox import kerns
+    >>> kerns(svg.text("AV")), kerns(svg.text("AV", style="font-kerning: none"))
+    (True, False)
+    """
     from ...._internal._typography._font_constants import KERNING_OFF
     from ....model.attributes.cascade import computed
 

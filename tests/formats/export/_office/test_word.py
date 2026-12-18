@@ -222,3 +222,15 @@ def test_run_theme_colours_resolve_with_tint_and_shade():
     assert str(fill_of(val="auto", themeColor="accent2", themeShade="80")) == "#000080"
     assert str(fill_of(val="auto", themeColor="accent2", themeTint="80")) == "#7f7fff"
     assert str(fill_of(val="FF0000")) == "#ff0000"
+
+
+def test_export_kerns_text_unless_font_kerning_is_none():
+    doc = svg.Document(width=400, height=200)
+    doc.add(svg.Text("AVATAR", x=10, y=50, font_size=30))
+    doc.add(svg.Text("To Ty", x=10, y=120, font_size=30, style="font-kerning: none"))
+    with zipfile.ZipFile(io.BytesIO(doc.export("docx"))) as package:
+        body = etree.fromstring(package.read("word/document.xml"))
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    kerns = {"".join(run.itertext()): [kern.get(f"{w}val") for kern in run.iter(f"{w}kern")]
+             for run in body.iter(f"{w}r") if run.find(f"{w}t") is not None}
+    assert kerns == {"AVATAR": ["2"], "To Ty": []}
