@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._drawable import Drawable
 from ..._internal._numbers import format_number
 
 if TYPE_CHECKING:
@@ -56,6 +57,16 @@ class EventStart:
     event: str
     offset: float = 0.0
     back: bool = False
+
+    def __svgwriter__(self) -> Any:
+        """The element the event happens on, under the begin value (``doc.add(start)``, notebook display)."""
+        from ..._internal._handle_previews import reference_picture
+
+        return reference_picture(f"begins on {self.svg_value()}", self.source)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
+
 
     @property
     def svg_event(self) -> str | None:

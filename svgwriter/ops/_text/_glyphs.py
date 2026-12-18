@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import ANCHOR_SHIFT
+from ..._internal._drawable import Drawable
 from ..._internal._typography._font_constants import KERNING_OFF
 from ..._internal._typography._fonts import resolve_font
 from ..._internal._typography._outlines import glyph_outline
@@ -70,6 +71,15 @@ class GlyphBox:
     source: Any = None
     color: ShapedGlyphs | None = None
     ligature: ShapedGlyphs | None = None
+
+    def __svgwriter__(self) -> Any:
+        """The outline enlarged with its baseline, advance box and origin (``doc.add(box)``, notebook display)."""
+        from ..._internal._handle_previews import glyph_picture
+
+        return glyph_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     def placed(self) -> PathData:
         """The outline rotated by ``angle`` and moved to ``(x, y)``.

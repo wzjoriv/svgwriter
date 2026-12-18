@@ -6,10 +6,11 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING, Any, NamedTuple
 
 import numpy as np
 
+from .._internal._drawable import Drawable
 from ..model.pathdata.commands import ArcTo, ClosePath, CurveTo, LineTo, MoveTo, PathCommand, QuadTo
 from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Point
@@ -47,6 +48,15 @@ class Corner(NamedTuple):
     index: int
     point: Point
     angle: Angle
+
+    def __svgwriter__(self) -> Any:
+        """The vertex with its edges and the turn between them (``doc.add(corner)``, notebook display)."""
+        from .._internal._handle_previews import corner_picture
+
+        return corner_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
 
 @dataclass

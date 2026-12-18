@@ -8,6 +8,7 @@ import functools
 from collections.abc import Callable, Iterator, Sequence
 from typing import TYPE_CHECKING, Any
 
+from ...._internal._drawable import Drawable
 from ._character import CharacterRange
 
 if TYPE_CHECKING:
@@ -124,6 +125,19 @@ class CharacterSelection:
     text_decoration: str
     letter_spacing: LengthLike
     baseline_shift: LengthLike | str
+
+    def __svgwriter__(self) -> Any:
+        """The owning text with the selected characters highlighted (``doc.add(text[[0, 2]])``, notebook display)."""
+        from ...._internal._handle_previews import characters_picture
+
+        if not self.ranges:
+            from ...._internal._previews import _group
+
+            return _group()
+        return characters_picture(self.ranges[0].text, [(run.start, run.stop) for run in self.ranges], repr(self))
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     def __init__(self, ranges: Sequence[CharacterRange]) -> None:
         object.__setattr__(self, "ranges", tuple(ranges))

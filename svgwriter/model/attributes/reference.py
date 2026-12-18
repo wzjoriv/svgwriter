@@ -5,9 +5,10 @@ IRI references: ``#id`` and ``url(#id)``.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._drawable import Drawable
 from ._constants import FUNC_IRI_RE
 
 if TYPE_CHECKING:
@@ -43,6 +44,15 @@ class IRI:
 
     target: str
     element: Element | None = field(default=None, compare=False, repr=False)
+
+    def __svgwriter__(self) -> Any:
+        """The referenced element, or a dashed placeholder when it is not known (``doc.add(iri)``, notebook display)."""
+        from ..._internal._handle_previews import reference_picture
+
+        return reference_picture(self.current, self.element)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     @classmethod
     def local(cls, element_id: str) -> IRI:

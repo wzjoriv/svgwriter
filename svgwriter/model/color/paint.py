@@ -5,9 +5,10 @@ The ``<paint>`` type used by ``fill`` and ``stroke``.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TypeAlias
+from typing import Any, TypeAlias
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._drawable import Drawable
 from ..._internal._enums import Keyword
 from ..attributes.reference import FuncIRI, parse_func_iri
 from .color import Color, parse_color
@@ -64,6 +65,15 @@ class PaintRef:
 
     iri: FuncIRI
     fallback: Color | PaintKeyword | None = None
+
+    def __svgwriter__(self) -> Any:
+        """A sample painted with the server, or a placeholder and the fallback colour (``doc.add(paint)``, notebook display)."""
+        from ..._internal._handle_previews import reference_picture
+
+        return reference_picture(str(self), self.iri.element, self.fallback)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
         """Serialize the reference and its fallback.

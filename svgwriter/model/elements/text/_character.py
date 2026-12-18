@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, NoReturn
 
+from ...._internal._drawable import Drawable
 from ...attributes.names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES, svg_name
 from ._clusters import cluster_bounds
 from ._isolate import RangeEffects
@@ -44,6 +45,15 @@ class _Characters(RangeEffects):
     text_decoration: str
     letter_spacing: LengthLike
     baseline_shift: LengthLike | str
+
+    def __svgwriter__(self) -> Any:
+        """The owning text with these characters highlighted (``doc.add(text[1:3])``, notebook display)."""
+        from ...._internal._handle_previews import characters_picture
+
+        return characters_picture(self.text, [(self.start, self.stop)], repr(self))
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     def __init__(self, text: Text, start: int, stop: int) -> None:
         object.__setattr__(self, "text", text)

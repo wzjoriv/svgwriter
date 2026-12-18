@@ -74,6 +74,15 @@ class FaceMetrics:
     x_height: float
     cap_height: float
 
+    def __svgwriter__(self) -> Any:
+        """Lines at the ascent, cap height, x-height, baseline and descent (``doc.add(metrics)``, notebook display)."""
+        from ..._internal._handle_previews import metrics_picture
+
+        return metrics_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
+
     def at(self, size: float) -> FaceMetrics:
         """The same metrics in user units for a font size; ``units_per_em`` is kept.
 

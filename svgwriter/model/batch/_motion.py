@@ -10,6 +10,8 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..._internal._drawable import Drawable
+
 if TYPE_CHECKING:
     from ._batch import Batch
 
@@ -51,6 +53,15 @@ class BatchMotion:
 
     def __init__(self, batch: Batch) -> None:
         self.batch = batch
+
+    def __svgwriter__(self) -> Any:
+        """The batch, animated, over a timeline of its animations (``doc.add(batch.animate)``, notebook display)."""
+        from ..._internal._handle_previews import motion_picture
+
+        return motion_picture([self.batch], "batch.animate")
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     def __call__(self, name: str, /, *args: Any, **options: Any) -> BatchMotion:
         """Run the preset registered as *name* on every item: ``batch.animate("fade_in", 1, stagger=0.1)``.

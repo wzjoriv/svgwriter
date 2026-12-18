@@ -195,6 +195,15 @@ class PreserveAspectRatio:
     meet_or_slice: MeetOrSlice = MeetOrSlice.MEET
     defer: bool = False
 
+    def __svgwriter__(self) -> Any:
+        """A square fitted into a wide and a tall viewport by this rule (``doc.add(rule)``, notebook display)."""
+        from ..._internal._handle_previews import aspect_picture
+
+        return aspect_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
+
     @classmethod
     def from_string(cls, text: str) -> PreserveAspectRatio:
         """Parse ``preserveAspectRatio`` text.

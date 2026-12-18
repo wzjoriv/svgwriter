@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, Concatenate, Generic, cast
 
 from ..._internal._animation._scenes import scene_of
 from ..._internal._constants import MOTION_HELPERS
+from ..._internal._drawable import Drawable
 from ..._internal._presets import ANIMATIONS, is_per_frame
 from ..._internal._typing import P
 from ..theme.theme import motion_defaults
@@ -102,6 +103,15 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 
     def __init__(self, element: Element) -> None:
         self.element = element
+
+    def __svgwriter__(self) -> Any:
+        """The element, animated, over a timeline of its animations (``doc.add(element.animate)``, notebook display)."""
+        from ..._internal._handle_previews import motion_picture
+
+        return motion_picture([self.element], f"{self.element.tag}.animate")
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     def on(self, event: EventLike, source: Element | None = None) -> Triggered:
         """The presets started by an event instead of the clock: ``el.animate.on("click").pulse()``.

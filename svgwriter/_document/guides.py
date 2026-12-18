@@ -5,7 +5,9 @@ Guide lines of a document: :class:`Guide`.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
+from .._internal._drawable import Drawable
 from ._constants import GUIDE_HORIZONTAL, GUIDE_VERTICAL
 
 __all__ = ["Guide"]
@@ -56,6 +58,16 @@ class Guide:
     label: str | None = None
     color: str | None = None
     locked: bool = False
+
+    def __svgwriter__(self) -> Any:
+        """The line through its point at its angle, labelled (``doc.add(guide)``, notebook display)."""
+        from .._internal._handle_previews import guide_picture
+
+        return guide_picture(self)
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
+
 
     @classmethod
     def horizontal(cls, y: float, **kwargs: object) -> Guide:
