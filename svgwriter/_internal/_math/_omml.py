@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 from .._errors import OfficeExtraError
 from .._platform import missing
-from ._constants import BAR_CHARS, GROUP_CHARS, M_NS, MATHML_NS, NARY_CHARS
+from ._constants import BAR_CHARS, GROUP_CHARS, M_NS, MATHML_NS, NARY_CHARS, OMML_ACCENTS
 
 __all__ = ["latex_to_mathml", "latex_to_omml", "mathml_to_omml"]
 
@@ -263,7 +263,8 @@ class _Writer:
         if mark in GROUP_CHARS:
             return (f"<m:groupChr><m:groupChrPr><m:chr m:val={quoteattr(mark or '')}/>"
                     f'<m:pos m:val="{position}"/></m:groupChrPr>{self._e(children[0])}</m:groupChr>')
-        if name == "mover" and mark is not None and len(mark) == 1:
+        if name == "mover" and mark is not None and (len(mark) == 1 or mark in OMML_ACCENTS):
+            mark = OMML_ACCENTS.get(mark, mark)
             return f"<m:acc><m:accPr><m:chr m:val={quoteattr(mark)}/></m:accPr>{self._e(children[0])}</m:acc>"
         tag = "limUpp" if name == "mover" else "limLow"
         return f"<m:{tag}>{self._e(children[0])}<m:lim>{self.node(children[1])}</m:lim></m:{tag}>"
