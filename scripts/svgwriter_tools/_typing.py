@@ -1,4 +1,4 @@
-"""Pyright gates: the package sources against a committed baseline, and the generated stubs with no errors.
+"""Pyright gates: the package sources and the tests, each against a committed baseline, and the generated stubs with no errors.
 
 Pyright prefers a ``.pyi`` next to its ``.py``, and the generated stubs leave out the private names the
 package's own modules import, so each check runs on a copy of ``svgwriter`` holding only one of the two:
@@ -19,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = "svgwriter"
-BASELINE = Path(__file__).with_name("pyright_baseline.json")
+BASELINES = {"sources": Path(__file__).with_name("pyright_baseline.json"),
+             "tests": Path(__file__).with_name("pyright_baseline_tests.json")}
 
 
 def _settings() -> dict:

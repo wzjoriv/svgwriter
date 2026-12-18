@@ -52,6 +52,9 @@ class TextRun:
         Outline opacity with group opacity included.
     stroke_width : float
         Outline width in the run's frame.
+    advances : tuple of float
+        Each character's laid-out advance (kerning included) in the run's frame; empty when the
+        characters and glyph boxes do not pair up one to one.
     """
 
     text: str
@@ -68,6 +71,7 @@ class TextRun:
     stroke: Color | None = None
     stroke_opacity: float = 1.0
     stroke_width: float = 0.0
+    advances: tuple[float, ...] = field(default=(), compare=False, repr=False)
 
 
 def _font(source: Element, rules: list[Any]) -> tuple[str, float, bool, bool]:
@@ -231,9 +235,11 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
     if first.source.tag != "text":
         outline *= number(first.source, "opacity", 1.0, rules)
     width = last.x + last.advance - first.x if first.angle == 0 else math.fsum(b.advance for b in boxes)
-    return TextRun("".join(b.char for b in boxes).rstrip(), frame, size, family, bold, italic, fill, alpha, width,
+    text = "".join(b.char for b in boxes).rstrip()
+    advances = tuple(b.advance for b in boxes[:len(text)]) if all(len(b.char) == 1 for b in boxes) else ()
+    return TextRun(text, frame, size, family, bold, italic, fill, alpha, width,
                    _text_of(first.source), face, stroke, outline,
-                   number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0)
+                   number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0, advances)
 
 
 def _text_of(element: Element) -> Element:

@@ -13,21 +13,25 @@ from ._constants import (
     A_NS,
     ALPHA_SCALE,
     ANGLE_UNIT,
+    ASCENT,
     EMU_PER_UNIT,
     EQUATION_ID,
     HALF_POINTS_PER_UNIT,
+    LINE_HEIGHT,
     MATH_FONT,
     MC_NS,
     PIC,
     REL,
     TWIPS_PER_UNIT,
     W_NS,
+    WORD_KERN_ALL,
     WP,
     WPS,
+    Z_ORDER_BASE,
 )
 from ._drawingml import gradient_xml, line_style
 from ._pptx_shapes import geometry_xml
-from ._pptx_textbox import office_family, text_box
+from ._pptx_textbox import kerns, office_family, text_box
 from ._stable import stable_zip, stamp_properties
 
 if TYPE_CHECKING:
@@ -93,7 +97,7 @@ def _anchor(number: int, name: str, x: float, y: float, width: float, height: fl
     uri = PIC if graphic.startswith("<pic:") else WPS
     description = f" descr={quoteattr(alt_text)}" if alt_text else ""
     drawing = (
-        f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{number}" '
+        f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{Z_ORDER_BASE + number}" '
         f'behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
         f'<wp:positionH relativeFrom="column"><wp:posOffset>{left}</wp:posOffset></wp:positionH>'
         f'<wp:positionV relativeFrom="paragraph"><wp:posOffset>{top}</wp:posOffset></wp:positionV>'
@@ -154,13 +158,15 @@ def _solid_xml(color: Color | None, opacity: float) -> str:
 
 def _text_run(number: int, run: Any) -> str:
     """One text run as an unwrapped, borderless text box whose first baseline sits on the run's baseline."""
-    left, top, width, height, angle, size = text_box(run)
+    left, top, width, height, angle, size = text_box(run, ASCENT / LINE_HEIGHT)
     family = escape(office_family(run.family), {'"': "&quot;"})
     properties = (f'<w:rFonts w:ascii="{family}" w:hAnsi="{family}" w:cs="{family}"/>'
                   f'{"<w:b/>" if run.bold else ""}{"<w:i/>" if run.italic else ""}')
     if run.fill is not None:
         red, green, blue, _ = run.fill.uint8
         properties += f'<w:color w:val="{red:02X}{green:02X}{blue:02X}"/>'
+    if run.source is None or kerns(run.source):
+        properties += f'<w:kern w:val="{WORD_KERN_ALL}"/>'
     properties += f'<w:sz w:val="{max(round(size * HALF_POINTS_PER_UNIT), 1)}"/>'
     content = (f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="{round(height * TWIPS_PER_UNIT)}" '
                f'w:lineRule="exact"/></w:pPr><w:r><w:rPr>{properties}</w:rPr>'

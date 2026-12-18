@@ -234,6 +234,7 @@ def _text_box(document: Document, block: Any) -> TextBox | None:
 def _plain_block(block: Any) -> tuple[tuple[Any, ...], Any]:
     """The paragraphs and settings of a plain :class:`~svgwriter.TextBlock`, from its computed font."""
     from ...._internal._constants import DEFAULT_FONT_SIZE
+    from ...._internal._typography._font_constants import KERNING_OFF
     from ...._internal._typography._fonts import font_size, font_weight
     from ....model.color.color import Color
     from ._pptx_paragraphs import BoxSettings, plain_paragraphs
@@ -252,7 +253,8 @@ def _plain_block(block: Any) -> tuple[tuple[Any, ...], Any]:
     paragraphs = plain_paragraphs(words, size, family=None if family is None else str(family),
                                   bold=font_weight(text.computed("font-weight", "normal")) >= BOLD_WEIGHT,
                                   italic=str(text.computed("font-style", "")) in ("italic", "oblique"), fill=fill,
-                                  align={"center": "ctr", "end": "r"}.get(block.text_align, "l"))
+                                  align={"center": "ctr", "end": "r"}.get(block.text_align, "l"),
+                                  kerning=str(text.computed("font-kerning", "auto")).strip() != KERNING_OFF)
     spacing = block.line_height / LINE_HEIGHT
     if spacing != 1.0:
         paragraphs = tuple(replace(paragraph, line_spacing=spacing) for paragraph in paragraphs)

@@ -149,6 +149,13 @@ def _postscript_font(run: TextRun) -> str:
     return POSTSCRIPT_FONTS[(kind, run.bold, run.italic)]
 
 
+def _shown(run: TextRun) -> str:
+    """The show operator of *run*: ``xshow`` with its laid-out (kerned) advances, else plain ``show``."""
+    if len(run.advances) != len(run.text):
+        return "show"
+    return f"[{' '.join(_n(advance) for advance in run.advances)}] xshow"
+
+
 def _text(run: TextRun, height: float) -> str:
     """A text run as PostScript ``show`` in a standard font, or its glyph outlines when it is not ASCII."""
     from ....ops._text_ops import text_outline
@@ -161,7 +168,7 @@ def _text(run: TextRun, height: float) -> str:
         return "\n".join([
             "gsave", f"[{' '.join(_n(v) for v in frame.to_tuple())}] concat", paint,
             f"/{_postscript_font(run)} findfont {_n(run.size)} scalefont setfont",
-            f"0 0 moveto ({escaped}) show", "grestore",
+            f"0 0 moveto ({escaped}) {_shown(run)}", "grestore",
         ])
     outline = text_outline(run.text, font_family=run.family, size=run.size,
                            weight="bold" if run.bold else "normal",

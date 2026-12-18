@@ -7,7 +7,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.formats.export._vector._eps import to_eps
 from svgwriter.formats.export._vector._tikz import to_tikz
-from svgwriter.ops._text_ops import text_outline
+from svgwriter.ops._text_ops import text_outline, text_width
 
 MIXED = "a 你好 नमस्ते"
 
@@ -18,10 +18,28 @@ def _doc(text: str) -> svg.Document:
     return doc
 
 
-def test_eps_writes_ascii_with_show() -> None:
+def test_eps_writes_ascii_with_xshow() -> None:
     eps = to_eps(_doc("Hello (world)"))
     assert "/Helvetica findfont" in eps
-    assert "(Hello \\(world\\)) show" in eps
+    assert "(Hello \\(world\\)) [" in eps and "] xshow" in eps
+
+
+def test_eps_places_each_character_at_its_kerned_advance() -> None:
+    import re
+
+    def advances(style: str) -> list[float]:
+        doc = svg.Document(300, 40)
+        doc.text("AVATAR", x=10, y=28, font_size=20, style=style)
+        return [float(v) for v in re.search(r"\(AVATAR\) \[([^\]]*)\] xshow", to_eps(doc)).group(1).split()]
+
+    kerned, plain = advances(""), advances("font-kerning: none")
+    assert len(kerned) == 6 and kerned[0] < plain[0] and kerned[1] < plain[1]
+    assert sum(kerned) == pytest.approx(text_width("AVATAR", size=20), abs=0.01)
+
+
+def test_eps_xshow_reads_back_as_one_run() -> None:
+    doc = svg.formats.reader("eps").read(to_eps(_doc("AVATAR Toyota")).encode())
+    assert [t.text_content for t in doc.root.iter() if t.tag == "text"] == ["AVATAR Toyota"]
 
 
 def test_eps_outlines_non_ascii() -> None:
