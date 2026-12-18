@@ -1,11 +1,10 @@
-# Charts and graphs
+# Charts
 
 You will build: a small dashboard of native charts with a title and a legend, restyled with a dark theme
-(edited through the charts' parameters and named parts), a network graph, and a matplotlib figure dropped
-into a drawing.
+(edited through the charts' parameters and named parts), and a matplotlib figure dropped into a drawing.
 
-Run it from this folder with ``python charts.py``, or open ``charts.ipynb``. The networkx and matplotlib
-cells are skipped when those packages are not installed.
+Run it from this folder with ``python charts.py``, or open ``charts.ipynb``. The matplotlib cell is skipped
+when matplotlib is not installed.
 
 ```python
 import importlib.util
@@ -112,22 +111,6 @@ svg.HStack(plot, plot.legend(), gap=8, align="center")
 
 <p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="480"></p>
 
-A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colours it.
-
-```python
-graph_doc = svg.Document(260, 190)
-if importlib.util.find_spec("networkx") is not None:
-    import networkx as nx
-
-    graph = nx.Graph([("a", "b"), ("b", "c"), ("c", "a"), ("c", "d"), ("d", "e")])
-    graph.nodes["c"]["fill"] = "#f59e0b"
-    drawn = graph_doc.add(graph)
-    drawn.scale(min(220 / drawn.bbox.width, 150 / drawn.bbox.height)).place(130, 95)
-graph_doc
-```
-
-<p align="center"><img src="outputs/17-1.svg" alt="Output of cell 17" width="260"></p>
-
 A matplotlib figure still goes straight into `add`, and becomes shapes and text like the rest of the
 drawing: handy for a plot type `svg.charts` does not draw.
 
@@ -147,12 +130,11 @@ if importlib.util.find_spec("matplotlib") is not None:
 figure_doc
 ```
 
-<p align="center"><img src="outputs/19-1.svg" alt="Output of cell 19" width="300"></p>
+<p align="center"><img src="outputs/17-1.svg" alt="Output of cell 17" width="300"></p>
 
-Save them. Next: [8.6 Maps](../06_maps/) draws places from map data.
+Save them. Next: [10.3 Maps](../03_maps/) draws places from map data.
 
 ```python
-doc.save("05_dashboard.svg")
-graph_doc.save("05_graph.svg")
-figure_doc.save("05_matplotlib.svg")
+doc.save("02_dashboard.svg")
+figure_doc.save("02_matplotlib.svg")
 ```
