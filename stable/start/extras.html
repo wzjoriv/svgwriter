@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Optional extras - svgwriter 2.37.0</title>
+        <title>Optional extras - svgwriter 2.38.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.37.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.38.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.38.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.37.0</span>
+  <span class="sidebar-versions-label">2.38.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -329,6 +329,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/projects.html">Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/rendering.html">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
@@ -371,6 +372,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/fonts.html">Fonts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">Composite shapes and effects</a></li>
@@ -456,19 +458,38 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 </div>
 </div>
 </li>
-<li><p><strong>cli</strong>: arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> (preset, script or notebook, theme, page size) through <a class="reference external" href="https://questionary.readthedocs.io/">questionary</a>. Without it, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> asks with a numbered menu.
-<strong>Not in Pyodide</strong>: no terminal.</p>
+<li><p><strong>clipboard</strong>: <code class="docutils literal notranslate"><span class="pre">svg.clipboard</span></code> on macOS, through pyobjc’s Cocoa bindings (<a class="reference internal" href="../guides/clipboard.html"><span class="doc">Clipboard</span></a>). Windows needs nothing extra, and Linux uses the <code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> or <code class="docutils literal notranslate"><span class="pre">xclip</span></code> program; on those systems the extra installs nothing.
+<strong>Not in Pyodide</strong>: no system clipboard yet.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-2">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[cli]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[clipboard]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-3">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[clipboard]"</span>
+</pre></div>
+</div>
+</div>
+</div>
+</li>
+<li><p><strong>cli</strong>: arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> (preset, script or notebook, theme, page size) through <a class="reference external" href="https://questionary.readthedocs.io/">questionary</a>. Without it, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> asks with a numbered menu.
+<strong>Not in Pyodide</strong>: no terminal.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-4">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[cli]"</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-5">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[cli]"</span>
 </pre></div>
 </div>
@@ -477,16 +498,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 </li>
 <li><p><strong>fonts</strong>: making fonts from drawings and subsetting them (<a class="reference internal" href="../guides/fonts.html"><span class="doc">Making fonts</span></a>) through fontTools, and WOFF2 through brotli.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-4">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-6">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[fonts]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-5">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-7">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[fonts]"</span>
 </pre></div>
 </div>
@@ -495,16 +516,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 </li>
 <li><p><strong>geo</strong>: <code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> and drawing shapely geometries through <a class="reference external" href="https://shapely.readthedocs.io/">shapely</a>; GeoJSON and WKT need nothing extra.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
-<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-6">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-8">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[geo]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
-<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-7">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-9">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[geo]"</span>
 </pre></div>
 </div>
@@ -514,16 +535,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
 <li><p><strong>graph</strong>: drawing networkx, python-igraph and rustworkx graphs (<code class="docutils literal notranslate"><span class="pre">doc.add(graph)</span></code>).
 <strong>Not in Pyodide</strong>: python-igraph and rustworkx have no Pyodide build; networkx graphs work.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
-<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-8">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
+<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-10">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[graph]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
-<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-9">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
+<input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-11">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[graph]"</span>
 </pre></div>
 </div>
@@ -532,16 +553,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
 </li>
 <li><p><strong>math</strong>: <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> without a TeX install, through ziamath.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
-<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-10">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
+<input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-12">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[math]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
-<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-11">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
+<input id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-13-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-13">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[math]"</span>
 </pre></div>
 </div>
@@ -551,16 +572,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
 <li><p><strong>notebook</strong>: projects whose drawing is a notebook (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--notebook</span></code>), run through nbclient and ipykernel (<a class="reference internal" href="../guides/projects.html"><span class="doc">Projects</span></a>).
 <strong>Not in Pyodide</strong>: it starts a kernel as a separate process.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
-<label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-12">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
+<input checked="checked" id="sd-tab-item-14" name="sd-tab-set-7" type="radio">
+<label aria-controls="sd-tab-item-14-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-14">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-14-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[notebook]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
-<label aria-controls="sd-tab-item-13-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-13">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
+<input id="sd-tab-item-15" name="sd-tab-set-7" type="radio">
+<label aria-controls="sd-tab-item-15-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-15">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[notebook]"</span>
 </pre></div>
 </div>
@@ -569,16 +590,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
 </li>
 <li><p><strong>office</strong>: PowerPoint, Word and Excel files, read and write, through python-pptx, python-docx and openpyxl, with editable equations through latex2mathml (<a class="reference internal" href="../guides/diagrams-and-office.html"><span class="doc">Diagrams and Office files</span></a>).</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-14" name="sd-tab-set-7" type="radio">
-<label aria-controls="sd-tab-item-14-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-14">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-14-content">
+<input checked="checked" id="sd-tab-item-16" name="sd-tab-set-8" type="radio">
+<label aria-controls="sd-tab-item-16-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-16">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-16-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[office]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-15" name="sd-tab-set-7" type="radio">
-<label aria-controls="sd-tab-item-15-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-15">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
+<input id="sd-tab-item-17" name="sd-tab-set-8" type="radio">
+<label aria-controls="sd-tab-item-17-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-17">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-17-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[office]"</span>
 </pre></div>
 </div>
@@ -587,16 +608,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
 </li>
 <li><p><strong>plot</strong>: matplotlib figures as SVG (<code class="docutils literal notranslate"><span class="pre">doc.add(figure)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(axes)</span></code>) and matplotlib’s mathtext for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-16" name="sd-tab-set-8" type="radio">
-<label aria-controls="sd-tab-item-16-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-16">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-16-content">
+<input checked="checked" id="sd-tab-item-18" name="sd-tab-set-9" type="radio">
+<label aria-controls="sd-tab-item-18-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-18">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-18-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[plot]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-17" name="sd-tab-set-8" type="radio">
-<label aria-controls="sd-tab-item-17-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-17">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-17-content">
+<input id="sd-tab-item-19" name="sd-tab-set-9" type="radio">
+<label aria-controls="sd-tab-item-19-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-19">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[plot]"</span>
 </pre></div>
 </div>
@@ -605,16 +626,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-17-content">
 </li>
 <li><p><strong>widget</strong>: <a class="reference internal" href="../guides/widgets.html"><span class="doc">notebook panels</span></a> (<code class="docutils literal notranslate"><span class="pre">svg.explore</span></code>) through ipywidgets. Controls, sweeps and the controls of <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> work without it.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-18" name="sd-tab-set-9" type="radio">
-<label aria-controls="sd-tab-item-18-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-18">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-18-content">
+<input checked="checked" id="sd-tab-item-20" name="sd-tab-set-10" type="radio">
+<label aria-controls="sd-tab-item-20-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-20">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-20-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-19" name="sd-tab-set-9" type="radio">
-<label aria-controls="sd-tab-item-19-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-19">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
+<input id="sd-tab-item-21" name="sd-tab-set-10" type="radio">
+<label aria-controls="sd-tab-item-21-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-21">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-21-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
 </pre></div>
 </div>
@@ -673,7 +694,7 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=5971158d"></script>
+</div><script src="../_static/documentation_options.js?v=2cf3acb2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

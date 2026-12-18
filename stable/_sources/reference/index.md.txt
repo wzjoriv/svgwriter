@@ -18,6 +18,7 @@ ops
 fonts
 export
 io
+clipboard
 attributes
 units
 paths

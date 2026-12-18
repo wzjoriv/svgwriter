@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>11.1 Project files - svgwriter 2.37.0</title>
+        <title>11.1 Project files - svgwriter 2.38.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.37.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.38.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.38.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.37.0</span>
+  <span class="sidebar-versions-label">2.38.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -329,6 +329,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/projects.html">Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/rendering.html">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
@@ -371,6 +372,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/fonts.html">Fonts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/paths.html">Composite shapes and effects</a></li>
@@ -481,7 +483,7 @@ Build it as it comes: <code class="docutils literal notranslate"><span class="pr
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['01_book_club-link.svg', '01_book_club-square.svg']
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-131.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-131.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/05-130.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-130.svg" style="width: 480px;" />
 </a>
 <p>The words live in a data file, not in the code, so changing them needs no Python. Write new words into
 <code class="docutils literal notranslate"><span class="pre">assets/data/post.toml</span></code>.</p>
@@ -495,7 +497,7 @@ Build it as it comes: <code class="docutils literal notranslate"><span class="pr
 <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">link_card</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-135.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-135.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/07-134.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-134.svg" style="width: 480px;" />
 </a>
 <p>The colours live in <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>. Change the palette there and every card follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">theme_file</span> <span class="o">=</span> <span class="n">FOLDER</span> <span class="o">/</span> <span class="s2">"theme.toml"</span>
@@ -524,7 +526,7 @@ wide one.</p>
 <span class="n">both</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-126.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-126.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-127.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-127.svg" style="width: 480px;" />
 </a>
 <p>Save the picture. Open <code class="docutils literal notranslate"><span class="pre">01_book_club</span></code> in your editor and run <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> inside it to keep going.
 Next: <a class="reference internal" href="../02_logo/index.html"><span class="std std-doc">11.2 Logo</span></a> makes an app logo and every icon file it needs.</p>
@@ -582,7 +584,7 @@ Next: <a class="reference internal" href="../02_logo/index.html"><span class="st
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=5971158d"></script>
+</div><script src="../../../_static/documentation_options.js?v=2cf3acb2"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Animation export - svgwriter 2.37.0</title>
+        <title>Animation export - svgwriter 2.38.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.37.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.38.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.38.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.37.0</span>
+  <span class="sidebar-versions-label">2.38.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -329,6 +329,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/projects.html">Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/rendering.html">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
@@ -371,6 +372,7 @@
 <li class="toctree-l2"><a class="reference internal" href="fonts.html">Fonts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Composite shapes and effects</a></li>
@@ -519,6 +521,8 @@ Defaults to None.</p></li>
 <li><p><strong>duration</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>None</em>) – Seconds to render. Default None, the end of the SMIL animations.</p></li>
 <li><p><strong>renderer</strong> (<em>callable</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – <code class="docutils literal notranslate"><span class="pre">renderer(document,</span> <span class="pre">seconds)</span></code>, a registered name or
 <code class="docutils literal notranslate"><span class="pre">&quot;module:function&quot;</span></code>. Default <code class="docutils literal notranslate"><span class="pre">&quot;skia&quot;</span></code>.</p></li>
+<li><p><strong>theme</strong> (<a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><em>Theme</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>None</em>) – The theme of the document handed to <a class="reference internal" href="#svgwriter.motion.video.Scene.build" title="svgwriter.motion.video.Scene.build"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code></a>, as for <code class="docutils literal notranslate"><span class="pre">Document(theme=...)</span></code>.
+Default None, the current theme.</p></li>
 </ul>
 </dd>
 </dl>
@@ -559,6 +563,10 @@ as a still instead, so what you see matches what you did; <code class="docutils 
 <span class="gp">... </span>    <span class="n">size</span> <span class="o">=</span> <span class="s2">"instagram-story"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Story</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">Story</span><span class="o">.</span><span class="n">height</span>
 <span class="go">(1080.0, 1920.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Night</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">theme</span> <span class="o">=</span> <span class="s2">"dark"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Night</span><span class="p">()</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span>
+<span class="go">'dark'</span>
 </pre></div>
 </div>
 <dl class="py attribute">
@@ -589,6 +597,11 @@ as a still instead, so what you see matches what you did; <code class="docutils 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.motion.video.Scene.renderer">
 <span class="sig-name descname"><span class="pre">renderer</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="types.html#svgwriter.types.Renderer" title="svgwriter.types.Renderer"><span class="pre">Renderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'skia'</span></span><a class="headerlink" href="#svgwriter.motion.video.Scene.renderer" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.motion.video.Scene.theme">
+<span class="sig-name descname"><span class="pre">theme</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="theme.html#svgwriter.model.theme.Theme" title="svgwriter.model.theme.Theme"><span class="pre">Theme</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.motion.video.Scene.theme" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1629,6 +1642,7 @@ anchor, so it never drifts. Attach one by name (<code class="docutils literal no
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.fps"><code class="docutils literal notranslate"><span class="pre">Scene.fps</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.duration"><code class="docutils literal notranslate"><span class="pre">Scene.duration</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.renderer"><code class="docutils literal notranslate"><span class="pre">Scene.renderer</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.motion.video.Scene.theme"><code class="docutils literal notranslate"><span class="pre">Scene.theme</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.build"><code class="docutils literal notranslate"><span class="pre">Scene.build()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.update"><code class="docutils literal notranslate"><span class="pre">Scene.update()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.motion.video.Scene.time"><code class="docutils literal notranslate"><span class="pre">Scene.time</span></code></a></li>
@@ -1698,7 +1712,7 @@ anchor, so it never drifts. Attach one by name (<code class="docutils literal no
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=5971158d"></script>
+</div><script src="../_static/documentation_options.js?v=2cf3acb2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>3D - svgwriter 2.37.0</title>
+        <title>3D - svgwriter 2.38.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.37.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.38.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.38.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.37.0</span>
+  <span class="sidebar-versions-label">2.38.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -329,6 +329,7 @@
 <li class="toctree-l2"><a class="reference internal" href="projects.html">Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rendering.html">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
@@ -371,6 +372,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/fonts.html">Fonts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">Composite shapes and effects</a></li>
@@ -499,8 +501,8 @@ on the origin:</p>
 away keep the ambient share. The light is a key light above, to the left of and in front of the
 camera.</p></li>
 </ul>
-<p>Colours may be palette names of the active theme (<code class="docutils literal notranslate"><span class="pre">&quot;accent&quot;</span></code>). Both take <code class="docutils literal notranslate"><span class="pre">opacity=</span></code> and
-<code class="docutils literal notranslate"><span class="pre">double_sided=</span></code>. Meshes accept a material or the name of a registered one (<code class="docutils literal notranslate"><span class="pre">material=&quot;flat&quot;</span></code>), and
+<p>Colours may be palette names of the active theme (<code class="docutils literal notranslate"><span class="pre">&quot;accent&quot;</span></code>). Both take <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>,
+<code class="docutils literal notranslate"><span class="pre">double_sided=</span></code> and <code class="docutils literal notranslate"><span class="pre">priority=</span></code> (which of two coplanar faces shows, see below). Meshes accept a material or the name of a registered one (<code class="docutils literal notranslate"><span class="pre">material=&quot;flat&quot;</span></code>), and
 <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.material</span></code> adds your own.</p>
 </section>
 <section id="cameras-and-the-view">
@@ -522,17 +524,53 @@ face paths.</p></li>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-3d-2-0.svg" />
 </figure>
-<p>Faces whose back is to the camera are skipped (unless the material is double-sided), and the rest are
-painted back to front, farthest corner first. That is right for separate solids standing on a floor;
-faces that cut through each other can come out in the wrong order for now. Faces reaching nearer than
-the camera’s <code class="docutils literal notranslate"><span class="pre">near</span></code> distance are left out.</p>
 <p>Every world, node, mesh, camera and material shows a picture in notebooks and can be added to a
 document directly (<code class="docutils literal notranslate"><span class="pre">doc.add(scene3d.sphere())</span></code>).</p>
+</section>
+<section id="visibility">
+<h2>Visibility<a class="headerlink" href="#visibility" title="Link to this heading">¶</a></h2>
+<p>Faces whose back is to the camera are skipped (unless the material is double-sided). The rest are cut
+to what the camera sees: anything nearer than the camera’s <code class="docutils literal notranslate"><span class="pre">near</span></code> distance, farther than <code class="docutils literal notranslate"><span class="pre">far</span></code> or
+outside the view is cut off, so a camera can stand inside a room or right next to a wall.</p>
+<p>The view then paints the faces back to front. <code class="docutils literal notranslate"><span class="pre">View3D</span></code> takes three options for this:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">visibility=&quot;exact&quot;</span></code> (the default) cuts faces along each other’s planes where needed, so the order is
+right for any scene: boxes that pass through each other, a floor through a sphere, bars that overlap
+each other in a cycle. Pieces of one face that paint together come back as one path, so the cuts do
+not show. The cutting depends on the world only and is kept, so turning just the camera (an orbit, an
+animation) only reorders.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">visibility=&quot;sort&quot;</span></code> paints by each face’s farthest corner. It is faster and right for separate
+solids standing on a floor, but faces that interleave can come out in the wrong order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hidden=&quot;drop&quot;</span></code> (the default) leaves out faces wholly covered by opaque faces in front of them, so
+the file holds only what shows; <code class="docutils literal notranslate"><span class="pre">hidden=&quot;keep&quot;</span></code> keeps them beneath, for editing the drawing later.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seam=0.75</span></code> is the width of a same-colour stroke around opaque faces that hides the hairline gaps
+anti-aliasing leaves between neighbours; <code class="docutils literal notranslate"><span class="pre">seam=0</span></code> turns it off. See-through faces never get it.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">crossing</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">()</span>
+<span class="n">crossing</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">)))</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">crossing</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"#5b8def"</span><span class="p">)))</span><span class="o">.</span><span class="n">rotate_x</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">crossing</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-3-0.svg" />
+</figure>
+<p>Faces in the same plane (a label on a wall, two floors) would otherwise fight. Between coplanar faces
+of different meshes, the mesh with the higher <code class="docutils literal notranslate"><span class="pre">render_order</span></code> paints on top, then the material with the
+higher <code class="docutils literal notranslate"><span class="pre">priority</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wall</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"#ddd"</span><span class="p">)))</span>
+<span class="n">sign</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">([[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]],</span>
+                    <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Flat</span><span class="p">(</span><span class="s2">"crimson"</span><span class="p">),</span> <span class="n">render_order</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sign</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="saving-and-reopening">
 <h2>Saving and reopening<a class="headerlink" href="#saving-and-reopening" title="Link to this heading">¶</a></h2>
 <p>A saved view keeps its world (nodes, names, groups, transforms, meshes and materials), its camera and
-its options next to the face paths, so opening the file gives a <code class="docutils literal notranslate"><span class="pre">View3D</span></code> again. Its <code class="docutils literal notranslate"><span class="pre">world</span></code> and
+its options (<code class="docutils literal notranslate"><span class="pre">visibility</span></code>, <code class="docutils literal notranslate"><span class="pre">hidden</span></code>, <code class="docutils literal notranslate"><span class="pre">seam</span></code>) next to the face paths, so opening the file gives a <code class="docutils literal notranslate"><span class="pre">View3D</span></code> again. Its <code class="docutils literal notranslate"><span class="pre">world</span></code> and
 <code class="docutils literal notranslate"><span class="pre">camera</span></code> are live: move them and make a new view to see the change.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"scene.svg"</span><span class="p">)</span>
 <span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"scene.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -541,9 +579,9 @@ its options next to the face paths, so opening the file gives a <code class="doc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-3-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-3-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-5-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-5-2.svg" />
 </figcaption>
 </figure>
 <p>The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
@@ -613,6 +651,7 @@ registered name, so a material class of your own needs <code class="docutils lit
 <li><a class="reference internal" href="#meshes">Meshes</a></li>
 <li><a class="reference internal" href="#materials">Materials</a></li>
 <li><a class="reference internal" href="#cameras-and-the-view">Cameras and the view</a></li>
+<li><a class="reference internal" href="#visibility">Visibility</a></li>
 <li><a class="reference internal" href="#saving-and-reopening">Saving and reopening</a></li>
 </ul>
 </li>
@@ -625,7 +664,7 @@ registered name, so a material class of your own needs <code class="docutils lit
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=5971158d"></script>
+</div><script src="../_static/documentation_options.js?v=2cf3acb2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

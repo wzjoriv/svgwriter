@@ -1,4 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
-  <rect x="0" y="0" width="148" height="105" fill="#f8fafc"/>
-  <rect x="6.35" y="6.35" width="135.3" height="92.3" fill="none" stroke="#a16207" stroke-width="0.3528"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
+  <style id="s6cc0b7_svgwriter-theme" type="text/css">.s6cc0b7_role-background { fill:#ffffff;stroke:none }
+.s6cc0b7_role-text { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:13px;font-weight:400 }
+.s6cc0b7_role-title { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:30px;font-weight:700 }
+.s6cc0b7_role-subtitle { fill:#484b52;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }</style>
+  <defs>
+    <linearGradient id="s6cc0b7_linearGradient1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f87171"/>
+      <stop offset="1" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="s6cc0b7_linearGradient2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cbd5e1"/>
+      <stop offset="0.5" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="480" height="270" class="s6cc0b7_role-background" fill="#ffffff" stroke="none"/>
+  <text x="36" y="146" style="font-size:44" class="s6cc0b7_role-title" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="44" font-weight="700">Meet Pip.</text>
+  <text class="s6cc0b7_role-subtitle" style="font-size:18" transform="translate(38.9805 182)" fill="#484b52" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400">A wind-up robot that dances.</text>
+  <text class="s6cc0b7_role-text" style="fill:#2563eb;font-size:10;font-weight:bold;letter-spacing:1.5" transform="translate(38.4824 99.9385)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" letter-spacing="1.5">LAUNCH REVIEW &#183; SPRING 2026</text>
+  <circle cx="0" cy="0" r="88" fill="#f1f5f9" transform="translate(374.4 135)"/>
+  <rect x="0" y="0" width="76" height="64" rx="12" fill="url(#s6cc0b7_linearGradient1) #d84646" transform="translate(336.4 133)"/>
+  <rect x="0" y="0" width="64" height="50" rx="14" fill="url(#s6cc0b7_linearGradient2) #d4dbe4" stroke="#64748b" stroke-width="1.5" transform="translate(342.4 79)"/>
+  <circle cx="0" cy="0" r="7" fill="#0b0f19" transform="translate(360.4 99)"/>
+  <rect x="0" y="0" width="14" height="42" rx="7" fill="url(#s6cc0b7_linearGradient2) #d4dbe4" stroke="#64748b" stroke-width="1.5" transform="translate(318.4 139)"/>
+  <rect x="0" y="0" width="26" height="12" rx="6" fill="#334155" transform="translate(336.4 199)"/>
+  <circle cx="0" cy="0" r="7" fill="#0b0f19" transform="translate(388.4 99)"/>
+  <rect x="0" y="0" width="14" height="42" rx="7" fill="url(#s6cc0b7_linearGradient2) #d4dbe4" stroke="#64748b" stroke-width="1.5" transform="translate(416.4 139)"/>
+  <rect x="0" y="0" width="26" height="12" rx="6" fill="#334155" transform="translate(386.4 199)"/>
+  <rect x="0" y="0" width="22" height="4" rx="2" fill="#0b0f19" transform="translate(363.4 115)"/>
+  <rect x="0" y="0" width="4" height="14" fill="#64748b" transform="translate(372.4 65)"/>
+  <circle cx="0" cy="0" r="6" fill="#2563eb" transform="translate(374.4 59)"/>
+  <circle cx="0" cy="0" r="10" fill="#facc15" stroke="#a16207" stroke-width="2" transform="translate(374.4 165)"/>
 </svg>

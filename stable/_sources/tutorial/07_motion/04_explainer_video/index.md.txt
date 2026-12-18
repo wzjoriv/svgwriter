@@ -2,90 +2,233 @@
 
 **Files:** [`explainer_video.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/04_explainer_video/explainer_video.ipynb) · [`explainer_video.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/04_explainer_video/explainer_video.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/04_explainer_video)
 
-You will build: a six-second video that explains the Pythagorean theorem, with shapes that draw themselves,
-captions that change on cue and a progress bar, then a cut of its ending and a thumbnail made from a frame.
+You will build: a thirty-second video that shows where a sine wave comes from: a title card, a point that
+turns on a circle while its height traces the wave, the formula and a closing line, with captions, easing and
+crossfades between the parts. Then you cut it, make a thumbnail from one of its frames and play it in a page.
 
 Run it from this folder with ``python explainer_video.py``, or open ``explainer_video.ipynb``. Rendering the
 video needs ffmpeg.
 
 ```python
+import math
+
 import svgwriter as svg
 ```
 
-A video is a scene from lesson 7.3. The story comes first: what each caption says, and when.
+## Write the story first
+
+An explainer is a story told on a clock. Before drawing anything, write down each beat: when it starts and
+what its caption says. Everything else, from the shapes to the timing of each move, follows this list.
 
 ```python
-WIDTH, HEIGHT = 320, 180
-PAPER, INK, ACCENT, SOFT = "#f8fafc", "#1f2937", "#0ea5e9", "#bae6fd"
-FONT = "Arial, Helvetica, sans-serif"
 STORY = [
-    (0.0, "A right triangle has two short sides, a and b."),
-    (2.0, "Build a square on each side."),
-    (4.0, "The two small squares fill the big one."),
+    (4.0, "Take a point on a circle, at an angle θ."),
+    (10.0, "Its height above the centre is sin θ."),
+    (15.0, "Turn the point, and plot its height as you go."),
+    (23.0, "That curve is the sine wave."),
 ]
-FADE = 0.3
+TITLE_END, OUTRO_START, END = 4.0, 27.0, 31.0
 ```
 
-`build` draws everything once. The triangle draws itself, its sides get their letters, and the squares and
-the formula fade in on cue: ready-made animations, each with a `begin` time. Their corners come from
-the triangle's three points.
+## One theme for the whole video
+
+A theme gives the video one palette and one set of fonts (lesson 3.4). A scene takes it as a class
+attribute, `theme = "one-dark"`, so the text below only says what it is (`as_role("title")`,
+`as_role("caption")`) and the theme decides how it looks. The shapes take their colours from the same
+palette, so nothing clashes.
 
 ```python
-A, B, C = (110, 110), (146, 110), (110, 83)
+THEME = svg.themes.get("one-dark")
+COLORS = THEME.palette
+WIDTH, HEIGHT = 480, 270
+CENTER, RADIUS = (118, 132), 62
+AXIS_X, AXIS_LENGTH = 212, 236          # where the wave starts, and the width of one full turn
+```
+
+## Timing helpers
+
+Moves feel natural when they ease in and out. `svg.Ease("ease-in-out")` is the same curve the ready-made
+animations use, as a Python function from 0..1 to 0..1. `progress` turns the clock into an eased share of
+one move; `visible` gives the opacity of something shown from `start` to `end`, fading in and out over
+`fade` seconds: the crossfade between parts.
+
+```python
+EASE = svg.Ease("ease-in-out")
 
 
+def progress(seconds: float, start: float, end: float) -> float:
+    """How far a move from *start* to *end* has got at *seconds*, eased, from 0 to 1."""
+    return EASE(min(1.0, max(0.0, (seconds - start) / (end - start))))
+
+
+def visible(seconds: float, start: float, end: float, fade: float = 0.5) -> float:
+    """The opacity of something on screen from *start* to *end*, fading in and out over *fade* seconds."""
+    return round(EASE(min(1.0, max(0.0, min(seconds - start, end - seconds) / fade))), 3)
+
+
+def on_circle(angle: float) -> tuple[float, float]:
+    """The point at *angle* (radians) on the circle; y grows downwards on screen."""
+    return CENTER[0] + RADIUS * math.cos(angle), CENTER[1] - RADIUS * math.sin(angle)
+
+
+def on_wave(angle: float) -> tuple[float, float]:
+    """The point of the wave at *angle*: one full turn spans the axis."""
+    return AXIS_X + AXIS_LENGTH * angle / (2 * math.pi), CENTER[1] - RADIUS * math.sin(angle)
+```
+
+## The angle over time
+
+The whole diagram follows one number, the angle of the point. It eases up to 50° in the first beat, rests
+while the height is explained, then makes one full turn while the wave is drawn. Writing it as a function of
+time keeps every frame independent, so any moment can be shown on its own.
+
+```python
+SHOW_ANGLE = math.radians(50)
+
+
+def angle_at(seconds: float) -> float:
+    """The angle of the point at *seconds*."""
+    first = SHOW_ANGLE * progress(seconds, 5.5, 8.0)
+    turn = (2 * math.pi - SHOW_ANGLE) * progress(seconds, 15.5, 22.5)
+    return first + turn
+```
+
+## Build the drawing, then move it
+
+`build` draws every part once, each in its own group: the title card, the diagram and the closing card.
+Ready-made animations (lesson 7.1) do what needs no Python: the title's underline and the circle draw
+themselves at their `begin` times. The formula is real typesetting from `svg.math.latex` (lesson 5.5).
+
+`update` is the Python half (lesson 7.3). It reads the clock, works out the angle and redraws what follows
+it: the radius, the arc, the height and the wave so far. The groups and captions fade with `visible`, so
+each part crossfades into the next.
+
+```python
 class Explainer(svg.Scene):
     width, height = WIDTH, HEIGHT
-    fps = 12
-    duration = 6.0
+    fps = 20
+    duration = END
+    theme = THEME
 
     def build(self, doc: svg.Document) -> None:
-        doc.rect(0, 0, WIDTH, HEIGHT, fill=PAPER)
-        squares = [
-            doc.polygon([A, B, (146, 146), (110, 146)]),
-            doc.polygon([A, C, (83, 83), (83, 110)]),
-            doc.polygon([C, B, (173, 83), (137, 56)]),
-        ]
-        for step, square in enumerate(squares):
-            square.update(fill=SOFT, stroke=ACCENT, stroke_width=1.5)
-            square.animate.fade_in(0.6, begin=2 + 0.4 * step)
-        doc.polygon([A, B, C], fill="none", stroke=INK, stroke_width=2.5).animate.draw(1.2)
-        for letter, x, y in (("a", 100, 100), ("b", 128, 124), ("c", 132, 92)):
-            doc.text(letter, x=x, y=y, font_size=12, font_family=FONT, fill=INK).animate.fade_in(0.4, begin=1.2)
-        formula = doc.text("a² + b² = c²", x=240, y=96, font_size=22, font_family=FONT, fill=INK, text_anchor="middle")
-        formula.animate.fade_in(0.8, begin=4.4)
-        self.captions = [doc.text(words, x=WIDTH / 2, y=160, font_size=12, font_family=FONT, fill=INK,
-                                  text_anchor="middle") for _, words in STORY]
-        self.progress = doc.rect(0, HEIGHT - 4, 0, 4, fill=ACCENT)
+        doc.rect(0, 0, WIDTH, HEIGHT).as_role("background")
+        self.title_card = self.draw_title(doc)
+        self.diagram = self.draw_diagram(doc)
+        self.outro = self.draw_outro(doc)
+        self.captions = [doc.text(words, x=WIDTH / 2, y=HEIGHT - 22, font_size=14, text_anchor="middle")
+                         .as_role("caption") for _, words in STORY]
+        doc.rect(0, HEIGHT - 3, WIDTH, 3, fill=COLORS.surface)
+        self.progress_bar = doc.rect(0, HEIGHT - 3, 0, 3, fill=COLORS.primary)
+
+    def draw_title(self, doc: svg.Document) -> svg.Group:
+        card = doc.group()
+        card.text("Where do sine waves", x=WIDTH / 2, y=112, font_size=30, text_anchor="middle").as_role("title")
+        card.text("come from?", x=WIDTH / 2, y=148, font_size=30, text_anchor="middle").as_role("title")
+        rule = card.line(WIDTH / 2 - 70, 168, WIDTH / 2 + 70, 168, stroke=COLORS.accent, stroke_width=3,
+                         stroke_linecap="round")
+        rule.animate.draw(1.0, begin=0.6, ease="ease-out")
+        card.text("A circle, seen from the side", x=WIDTH / 2, y=196, font_size=14,
+                  text_anchor="middle").as_role("subtitle").animate.fade_in(0.8, begin=1.2)
+        return card
+
+    def draw_diagram(self, doc: svg.Document) -> svg.Group:
+        diagram = doc.group()
+        x0, y0 = CENTER
+        top, bottom = y0 - RADIUS, y0 + RADIUS
+        diagram.line(AXIS_X, y0, AXIS_X + AXIS_LENGTH + 8, y0, stroke=COLORS.border)
+        diagram.line(AXIS_X, top - 8, AXIS_X, bottom + 8, stroke=COLORS.border)
+        for turns, label in ((0.5, "π"), (1.0, "2π")):
+            x = AXIS_X + AXIS_LENGTH * turns
+            diagram.line(x, y0 - 4, x, bottom + 8, stroke=COLORS.border, stroke_dasharray=(2, 4))
+            diagram.text(label, x=x, y=bottom + 22, font_size=12, text_anchor="middle").as_role("caption")
+        diagram.line(x0 - RADIUS - 8, y0, x0 + RADIUS + 8, y0, stroke=COLORS.border)
+        circle = diagram.circle(x0, y0, RADIUS, fill="none", stroke=COLORS.muted, stroke_width=1.5)
+        circle.animate.draw(1.2, begin=4.4, ease="ease-in-out")
+        self.wave = diagram.polyline([on_wave(0)], fill="none", stroke=COLORS.primary, stroke_width=3,
+                                     stroke_linecap="round", stroke_linejoin="round")
+        self.guide = diagram.line(0, 0, 0, 0, stroke=COLORS.muted, stroke_dasharray=(3, 4))
+        self.height_line = diagram.line(0, 0, 0, 0, stroke=COLORS.warning, stroke_width=3, stroke_linecap="round")
+        self.radius_line = diagram.line(x0, y0, x0, y0, stroke=COLORS.foreground, stroke_width=2)
+        self.arc = diagram.path(d=f"M {x0 + 18} {y0}", fill="none", stroke=COLORS.secondary, stroke_width=2)
+        self.theta = diagram.text("θ", x=x0 + 24, y=y0 - 6, font_size=13, fill=COLORS.secondary)
+        self.sine_label = diagram.add(svg.math.latex(r"\sin\theta").update(fill=COLORS.warning).scale(1.5))
+        self.point = diagram.circle(x0 + RADIUS, y0, 5, fill=COLORS.warning, stroke=COLORS.background,
+                                    stroke_width=2)
+        self.wave_height = diagram.line(0, 0, 0, 0, stroke=COLORS.warning, stroke_width=3, stroke_linecap="round")
+        self.tip = diagram.circle(AXIS_X, y0, 4, fill=COLORS.primary)
+        formula = diagram.add(svg.math.latex(r"y = \sin\theta", display=True).update(fill=COLORS.primary))
+        formula.scale(2.2).place(AXIS_X + AXIS_LENGTH * 0.72, 40)
+        self.formula = formula
+        return diagram
+
+    def draw_outro(self, doc: svg.Document) -> svg.Group:
+        card = doc.group()
+        card.text("A sine wave is a circle,", x=WIDTH / 2, y=118, font_size=26, text_anchor="middle").as_role("title")
+        card.text("seen from the side.", x=WIDTH / 2, y=152, font_size=26, text_anchor="middle").as_role("title")
+        card.text("Height = sin(angle), plotted over time", x=WIDTH / 2, y=186, font_size=14,
+                  text_anchor="middle").as_role("subtitle")
+        return card
 
     def update(self, seconds: float) -> None:
-        ends = [start for start, _ in STORY[1:]] + [self.duration + FADE]
+        self.title_card.opacity = visible(seconds, -1, TITLE_END)
+        self.diagram.opacity = visible(seconds, TITLE_END - 0.3, OUTRO_START + 0.3)
+        self.outro.opacity = visible(seconds, OUTRO_START, END + 1)
+        ends = [start for start, _ in STORY[1:]] + [OUTRO_START]
         for caption, (start, _), end in zip(self.captions, STORY, ends, strict=True):
-            shown = min(seconds - start, end - seconds) / FADE
-            caption.opacity = round(max(0.0, min(1.0, shown)), 3)
-        self.progress.width = WIDTH * seconds / self.duration
+            caption.opacity = visible(seconds, start, end, fade=0.3)
+        self.progress_bar.width = WIDTH * seconds / END
+        self.draw_angle(seconds)
+
+    def draw_angle(self, seconds: float) -> None:
+        angle = angle_at(seconds)
+        x0, y0 = CENTER
+        px, py = on_circle(angle)
+        grown = progress(seconds, 5.0, 5.8)
+        self.point.update(cx=px, cy=py, opacity=grown)
+        self.radius_line.update(x2=x0 + (px - x0) * grown, y2=y0 + (py - y0) * grown)
+        small = 18
+        sweep = 1 if angle > math.pi else 0
+        ax, ay = x0 + small * math.cos(angle), y0 - small * math.sin(angle)
+        self.arc.d = f"M {x0 + small} {y0} A {small} {small} 0 {sweep} 0 {ax:.2f} {ay:.2f}"
+        self.arc.opacity = self.theta.opacity = visible(seconds, 6.0, 15.5)
+        height = visible(seconds, 10.5, 99)
+        self.height_line.update(x1=px, y1=y0, x2=px, y2=y0 + (py - y0) * progress(seconds, 10.5, 11.5),
+                                opacity=height)
+        self.sine_label.place(px + 26, (y0 + py) / 2)
+        self.sine_label.opacity = visible(seconds, 11.3, 15.5)
+        tracing = seconds >= 15.5
+        self.wave.points = [on_wave(angle * i / 60) for i in range(61)] if tracing else [on_wave(0)]
+        tx, ty = on_wave(angle) if tracing else on_wave(0)
+        self.tip.update(cx=tx, cy=ty, opacity=visible(seconds, 15.5, 99, fade=0.3))
+        self.wave_height.update(x1=tx, y1=y0, x2=tx, y2=ty, opacity=visible(seconds, 15.5, 23, fade=0.3))
+        self.guide.update(x1=px, y1=py, x2=tx, y2=ty, opacity=visible(seconds, 15.5, 23, fade=0.3))
+        self.formula.opacity = visible(seconds, 23.2, 99, fade=0.8)
 
 
 explainer = Explainer()
 explainer
 ```
 
-```{image} outputs/05-1.svg
-:alt: Output of cell 5
-:width: 320px
+```{image} outputs/11-1.svg
+:alt: Output of cell 11
+:width: 480px
 :align: center
 ```
 
-`update` is the Python half: it fades each caption in and out around its time in `STORY` and grows the
-progress bar. `explainer.at(seconds)` shows one moment, with both halves applied.
+`explainer.at(seconds)` shows one moment with both halves applied. Here is each beat in turn: the point at
+its angle, its height, the wave half drawn and the finished curve.
 
 ```python
-explainer.at(4.8)
+beats = svg.Document(WIDTH * 2 + 10, HEIGHT * 2 + 10, theme=THEME)
+for index, seconds in enumerate((9.0, 13.0, 19.0, 25.5)):
+    beats.add(explainer.at(seconds).root).place(index % 2 * (WIDTH + 10), index // 2 * (HEIGHT + 10),
+                                                 at="top_left")
+beats
 ```
 
-```{image} outputs/07-1.svg
-:alt: Output of cell 7
-:width: 320px
+```{image} outputs/13-1.svg
+:alt: Output of cell 13
+:width: 480px
 :align: center
 ```
 
@@ -101,51 +244,50 @@ len(video), video.duration
 ```
 
 ```text
-(72, 6.0)
+(620, 31.0)
 ```
 
 Each frame is an image. `video[i]` is frame `i`, and `video.at(seconds)` the frame shown at that time.
 
 ```python
-video.at(3.0)
+video.at(20.0)
 ```
 
-```{image} outputs/11-1.png
-:alt: Output of cell 11
-:width: 324px
+```{image} outputs/17-1.png
+:alt: Output of cell 17
+:width: 480px
 :align: center
 ```
 
 ## Cut it
 
-`video.span(4, 6)` is the last two seconds and `video[::2]` every other frame. Both are views: nothing is
-copied or encoded until you save one with `.save("ending.mp4")`.
+`video.span(15, 27)` is the part where the wave is drawn, and `video[::2]` every other frame. Both are views:
+nothing is copied or encoded until you save one with `.save("wave.mp4")`.
 
 ```python
-ending = video.span(4, 6)
-len(ending), ending.duration
+wave_part = video.span(15, 27)
+len(wave_part), wave_part.duration
 ```
 
 ```text
-(24, 2.0)
+(240, 12.0)
 ```
 
 ## A thumbnail from a frame
 
-`video.at(5.5)` is the finished diagram as an image; under a title band it makes a thumbnail.
+`video.at(25.5)` is the finished diagram as an image. Under a title band it makes a thumbnail.
 
 ```python
-thumbnail = svg.Document(WIDTH, HEIGHT)
-thumbnail.add(video.at(5.5))
-thumbnail.rect(0, 0, WIDTH, 40, fill=INK, opacity=0.85)
-thumbnail.text("Pythagoras in 6 seconds", x=WIDTH / 2, y=27, font_size=18, font_family=FONT, fill=PAPER,
-               text_anchor="middle")
+thumbnail = svg.Document(WIDTH, HEIGHT, theme=THEME)
+thumbnail.add(video.at(25.5))
+thumbnail.rect(0, 0, WIDTH, 66, fill=COLORS.background)
+thumbnail.text("Sine waves in 30 seconds", x=WIDTH / 2, y=42, font_size=24, text_anchor="middle").as_role("title")
 thumbnail
 ```
 
-```{image} outputs/15-1.png
-:alt: Output of cell 15
-:width: 320px
+```{image} outputs/21-1.png
+:alt: Output of cell 21
+:width: 480px
 :align: center
 ```
 
@@ -153,19 +295,19 @@ thumbnail
 
 `doc.video(...)` places footage that plays: in a browser the saved SVG or HTML page runs it with the
 playback controls asked for, PowerPoint gets it as a movie, and a picture of the page shows the poster,
-the frame at `time`. Here the explainer plays in a frame with a caption beside it.
+the frame at `time`. Here the explainer plays on a page with its title beside it.
 
 ```python
-page = svg.Document(WIDTH + 200, HEIGHT)
-page.rect(0, 0, WIDTH + 200, HEIGHT, fill=INK)
-player = page.video(video, 0, 0, controls=True, loop=True, time=5.5)
-page.text("Watch the squares", x=WIDTH + 100, y=HEIGHT / 2, font_size=16, font_family=FONT, fill=PAPER,
-          text_anchor="middle")
+page = svg.Document(WIDTH + 220, HEIGHT, theme=THEME)
+page.rect(0, 0, WIDTH + 220, HEIGHT, fill=COLORS.surface)
+player = page.video(video, 0, 0, controls=True, loop=True, time=20.0)
+page.text("Sine waves", x=WIDTH + 24, y=110, font_size=26).as_role("title")
+page.text("A 30-second explainer", x=WIDTH + 24, y=138, font_size=14).as_role("subtitle")
 page
 ```
 
-```{image} outputs/17-1.png
-:alt: Output of cell 17
+```{image} outputs/23-1.png
+:alt: Output of cell 23
 :width: 480px
 :align: center
 ```
@@ -177,7 +319,6 @@ an animated title.
 
 ```python
 if __name__ == "__main__":
-    explainer.save("04_explainer.svg")
     thumbnail.save("04_thumbnail.svg")
     page.save("04_page.svg")
     explainer.save("04_explainer.mp4")
