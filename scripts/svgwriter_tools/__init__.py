@@ -124,22 +124,17 @@ def signatures(action: str = typer.Argument(..., help="write: regenerate; check:
 
 
 @app.command("typing")
-def typing_gate(kind: str = typer.Argument(..., help="sources: the package against the baseline; stubs: the generated stubs; tests: the test files, reported only."),
-           update: bool = typer.Option(False, help="sources: rewrite the baseline with the current counts."),
+def typing_gate(kind: str = typer.Argument(..., help="sources: the package against the baseline; stubs: the generated stubs; tests: the test files against their own baseline."),
+           update: bool = typer.Option(False, help="sources, tests: rewrite the baseline with the current counts."),
            show: bool = typer.Option(False, help="List every error, not only the counts that changed.")) -> None:
-    """Run pyright (basic): the sources may not add errors over the baseline; the generated stubs may have none."""
+    """Run pyright (basic): the sources and the tests may not add errors over their baselines; the generated stubs may have none."""
     import json
 
-    from ._typing import BASELINE, compare, counts, describe, run
+    from ._typing import BASELINES, compare, counts, describe, run
 
     if kind not in ("sources", "stubs", "tests"):
         raise typer.BadParameter("use sources, stubs or tests", param_hint="KIND")
     found = run(kind)
-    if kind == "tests":  # informational: the tests are not gated yet
-        for diagnostic in found if show else ():
-            typer.echo(describe(diagnostic))
-        typer.echo(f"tests: {len(found)} pyright errors")
-        return
     if show or kind == "stubs":
         for diagnostic in found:
             typer.echo(describe(diagnostic))
@@ -149,19 +144,20 @@ def typing_gate(kind: str = typer.Argument(..., help="sources: the package again
             raise typer.Exit(2)
         typer.echo(f"stubs: {len(found)} pyright errors")
         raise typer.Exit(1 if found else 0)
+    baseline_file = BASELINES[kind]
     current = counts(found)
     if update:
-        BASELINE.write_text(json.dumps(current, indent=1) + "\n", encoding="utf-8", newline="\n")
-        typer.echo(f"wrote {BASELINE.name}: {len(found)} errors")
+        baseline_file.write_text(json.dumps(current, indent=1) + "\n", encoding="utf-8", newline="\n")
+        typer.echo(f"wrote {baseline_file.name}: {len(found)} errors")
         return
-    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
+    baseline = json.loads(baseline_file.read_text(encoding="utf-8"))
     worse, better = compare(current, baseline)
     total = sum(sum(rules.values()) for rules in baseline.values())
-    typer.echo(f"sources: {len(found)} pyright errors (baseline {total})")
+    typer.echo(f"{kind}: {len(found)} pyright errors (baseline {total})")
     for line in better:
         typer.echo(f"fewer: {line}")
     if better and not worse:
-        typer.echo("lower the baseline: python scripts/dev.py svgwriter typing sources --update")
+        typer.echo(f"lower the baseline: python scripts/dev.py svgwriter typing {kind} --update")
     if worse:
         for diagnostic in found:
             if any(line.startswith(f"{diagnostic['file']}: {diagnostic['rule']} ") for line in worse):
