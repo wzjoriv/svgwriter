@@ -32,7 +32,8 @@ from ._cascade import Cascade
 from ._grid import Grid
 from ._layout import Layout
 from ._pass import settle, settled
-from ._stack import HStack, Spacer, Stack, VStack
+from ._spacer import Spacer
+from ._stack import HStack, Stack, VStack
 from ._text import TextBlock
 
 
