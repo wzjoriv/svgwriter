@@ -11,7 +11,7 @@ import inspect
 import os
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, ClassVar, Final
+from typing import TYPE_CHECKING, Any, ClassVar, Final, cast
 
 from .._internal._constants import SUGGESTIONS
 from .._internal._losses import reported
@@ -66,7 +66,7 @@ def _limit_error(format: str, name: str, value: Any, limit: OptionLimit) -> str 
         close = difflib.get_close_matches(str(value), [str(choice) for choice in limit], n=1)
         hint = f"; did you mean {close[0]!r}?" if close else ""
         return f"{format}: {name} must be {' or '.join(map(repr, limit))}, not {value!r}{hint}"
-    low, high = limit
+    low, high = cast("tuple[float | None, float | None]", limit)
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return f"{format}: {name} must be a number, not {value!r}"
     if (low is None or value >= low) and (high is None or value <= high):

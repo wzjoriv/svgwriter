@@ -57,8 +57,15 @@ def _stops(server: Element, rules: list) -> list[tuple[float, Color]]:
 def _stop_opacities(server: Element, rules: list) -> tuple[float, ...]:
     """The ``stop-opacity`` of each stop of a gradient, clamped to ``0..1``."""
     from ...model.attributes.cascade import computed
+    from ...model.units.lengths import Length
 
-    return tuple(min(max(float(computed(stop, "stop-opacity", 1.0, rules)), 0.0), 1.0) for stop in server.iter("stop"))
+    def opacity(stop: Element) -> float:
+        try:
+            return min(max(float(Length.from_string(computed(stop, "stop-opacity", 1.0, rules)).to_user_units()), 0.0), 1.0)
+        except (TypeError, ValueError):
+            return 1.0
+
+    return tuple(opacity(stop) for stop in server.iter("stop"))
 
 
 def _stop_color(value: object) -> Color:
