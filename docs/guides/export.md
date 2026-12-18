@@ -31,14 +31,14 @@ print(svg.formats.writers(), svg.formats.readers())
 | APNG | `.png` | ✓ | ✓ | `animate=True` plays the SMIL animation; import is the first frame |
 | Animated WebP | `.webp` | ✓ | ✓ | `animate=True`; import is the first frame |
 | PPM / PGM / PNM | `.ppm` `.pgm` `.pnm` | ✓ | ✓ | import also reads `.pbm` |
-| TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi` written in; `icc=` with a CMYK profile writes CMYK, with `intent=`; import reads 8-bit grey, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` |
+| TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi` written in; `icc=` with a CMYK profile writes CMYK, with `intent=`; import reads 8-bit gray, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` |
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
 | PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
-| DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per colour); import reads lines, polylines, circles, arcs, ellipses and layers |
-| HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per colour), `pens` |
+| DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, circles, arcs, ellipses and layers |
+| HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
 | Excalidraw | `.excalidraw` | ✓ | ✓ | writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also `.json`) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
@@ -59,6 +59,10 @@ print(svg.formats.writers(), svg.formats.readers())
 Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw and the polyline formats, which
 work from a flattened copy of the drawing; [Diagrams and Office files](diagrams-and-office.md#pictures-where-an-effect-has-no-shape)
 says what each does with them (`fallback=`, `dpi=`). Word, PowerPoint and Excel need the `office` extra.
+
+Options are checked before anything is written or read. A misspelled name raises `TypeError` with the
+closest match and the format's options (`png has no write option 'dpii'; did you mean 'dpi'?`), and a value
+out of range raises `ValueError` (`png: dpi must be at least 1, not -1`).
 
 Whatever a format cannot keep is reported once per export, as one `svg.errors.ExportLossWarning` that
 groups and counts it:
@@ -138,7 +142,7 @@ in its `ExportLossWarning`.
 | feature | SVG, HTML | PNG and other rasters | PDF | EPS | TikZ | PowerPoint | Word | Excel | Excalidraw | DXF, HPGL, G-code |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | solid fill | yes | yes | yes | yes | yes | yes | yes | picture | yes | outline only |
-| linear, radial gradient | yes | yes | yes | yes (`shfill`) | yes (shading) | yes (radial approximate) | yes (radial approximate) | picture | average colour (reported) | no |
+| linear, radial gradient | yes | yes | yes | yes (`shfill`) | yes (shading) | yes (radial approximate) | yes (radial approximate) | picture | average color (reported) | no |
 | pattern | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | outlines |
 | stroke width | yes | yes | yes | yes | yes | yes | yes | picture | yes | no |
 | dashes | yes | yes | shapes | yes | yes | yes | yes | picture | dashed style | no |
@@ -163,7 +167,7 @@ that time instead, and `.mp4`, `.webm` and `.mov` (or `doc.to_video()`) render i
 
 Reading back gives each format's own view of the drawing: SVG, SVGZ and HTML give the same elements;
 PDF, EPS, PowerPoint, Word and Excalidraw give `<path>` outlines with their paints, `<text>`, `<image>`,
-gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimetres comes back
+gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimeters comes back
 96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
 record; rasters give one `<image>` (the first frame of an animation). Reading a file and writing it
 again in the same format gives the same drawing.
@@ -173,13 +177,13 @@ PowerPoint keeps SMIL as slide effects; the table of what carries over is under
 
 PowerPoint and Word place pictures by their bounding box, so a rotated or skewed image comes out upright, and
 group opacity is multiplied into each shape's own transparency. A radial gradient becomes a
-PowerPoint path gradient centred on the gradient's centre, which matches circles and differs on
+PowerPoint path gradient centered on the gradient's center, which matches circles and differs on
 ellipses. Excalidraw writes every outline as a `line` element, with Excalidraw's own dash pattern;
 its elements have no holes, so the inside of a ring or of a letter such as "o" comes out filled.
 
 ## CAD, plotters and machines
 
-DXF, HPGL and G-code write every outline as a polyline in millimetres (96 user units per inch, `unit_mm`
+DXF, HPGL and G-code write every outline as a polyline in millimeters (96 user units per inch, `unit_mm`
 to change it), with curves cut into segments no more than `tolerance` mm off. Group the drawing into
 `svg.Layer`s and each format keeps them:
 
@@ -198,12 +202,12 @@ doc.save("panel.gcode", mode="laser", powers={"Engrave": 300, "Cut": 1000})
 doc.save("panel.hpgl", pens={"Engrave": 2})
 ```
 
-**DXF.** Each layer becomes a DXF layer of the same name with its shapes on it, in their own colours.
+**DXF.** Each layer becomes a DXF layer of the same name with its shapes on it, in their own colors.
 Hidden layers are kept but switched off and frozen, locked layers are locked, and shapes outside every
 layer go on layer `0`. A layer inside a layer is named `Outer$Inner`, since DXF does not allow `/` in a
 layer name. Reading a DXF file gives each layer back as an `svg.Layer` (nested again for `Outer$Inner`)
-with its visibility and lock; layer `0` and layers named by a hex colour stay plain paths. A document
-without layers writes one DXF layer per colour, named by its hex code, as before.
+with its visibility and lock; layer `0` and layers named by a hex color stay plain paths. A document
+without layers writes one DXF layer per color, named by its hex code, as before.
 
 **HPGL and G-code.** Each layer is one pass, in the order the layers are first drawn, and hidden layers
 are left out, so hiding a layer is how you keep guides off the machine. HPGL selects pen 1 for the first
@@ -212,7 +216,7 @@ a layer. G-code opens each
 pass with a `(layer name)` comment and takes `feeds={"name": mm_per_min}` and, with `mode="laser"`,
 `powers={"name": power}` per layer; other layers use `feed` and `power`. These options name layers as
 `"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading HPGL or G-code back
-puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per colour and G-code one pass
+puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per color and G-code one pass
 over everything.
 
 ## Text stays text
@@ -225,10 +229,10 @@ same but are shapes. Only raster formats turn text into pixels.
 | --- | --- | --- |
 | SVG, SVGZ, HTML | everything | nothing |
 | PDF | plain-coloured text in scripts that need no shaper (Latin, Greek, Cyrillic, CJK, ...), in an embedded font subset | gradient or pattern paint, filters, masks, shaped scripts (Devanagari, Arabic, ...) |
-| TikZ | everything, as `\node` with size, family kind (serif, sans, monospace; a named font in a trailing `% font-family:` comment, read back), weight, style, colour, opacity and rotation | nothing |
+| TikZ | everything, as `\node` with size, family kind (serif, sans, monospace; a named font in a trailing `% font-family:` comment, read back), weight, style, color, opacity and rotation | nothing |
 | EPS | ASCII text in Helvetica, Times or Courier | other characters |
-| PowerPoint | everything, as text boxes with font, size, weight, style, colour, opacity and rotation | nothing |
-| Excalidraw | everything, as text elements with size, colour, opacity and rotation (Helvetica, Cascadia or Virgil) | nothing |
+| PowerPoint | everything, as text boxes with font, size, weight, style, color, opacity and rotation | nothing |
+| Excalidraw | everything, as text elements with size, color, opacity and rotation (Helvetica, Cascadia or Virgil) | nothing |
 
 Pass `text=False` to `pdf`, `tikz` or `eps` to get exact outlines everywhere, for example when the
 reader of the file may lack the fonts:
@@ -242,7 +246,7 @@ memo.save("memo.pdf", text=False)      # glyph outlines only
 memo.save("memo.tex")
 ```
 
-PDF, EPS and TikZ read back as filled and stroked `<path>` elements with solid colours or gradients,
+PDF, EPS and TikZ read back as filled and stroked `<path>` elements with solid colors or gradients,
 stroke width, dashes, caps, joins and opacity, in user units with y pointing down (see
 [Physical size](print-and-color.md#physical-size)). The PDF reader scans for objects (a
 broken xref table does not matter), inflates `/FlateDecode` streams, follows Form XObjects and `gs`
@@ -250,30 +254,30 @@ alpha, and reads page 1 unless you pass `page=`. Images, clipping paths and text
 `<image>`, `clip-path` and `<text>`, and link annotations as `<a>` around what they cover. Text is decoded through the font's `/ToUnicode` map, which most
 PDF writers embed. Glyphs placed one at a time are joined back into words, and the font family
 comes from the font's name. Axial and radial shadings become gradients and tiling patterns become
-`<pattern>`. Colours keep their space where the file names one: a spot ink (`Separation` or `DeviceN`)
-whose alternate is an ICC profile listing the same inks comes back as a colour in that profile, so a spot
-colour saved to PDF reopens as the same `svg.Color`; other spot inks are shown through their tint
+`<pattern>`. Colors keep their space where the file names one: a spot ink (`Separation` or `DeviceN`)
+whose alternate is an ICC profile listing the same inks comes back as a color in that profile, so a spot
+color saved to PDF reopens as the same `svg.Color`; other spot inks are shown through their tint
 transform. CMYK images come back as CMYK pixels, in their ICC profile when they have one. The EPS reader is a small PostScript interpreter. It handles paths, `arc`, painting,
-colours, line styles, `gsave`/`grestore`, transforms, `image`/`colorimage`, `clip`, `shfill`, `show` with
-`findfont`, and procedures and dictionaries with `def`. It honours `%%BoundingBox` and ignores
+colors, line styles, `gsave`/`grestore`, transforms, `image`/`colorimage`, `clip`, `shfill`, `show` with
+`findfont`, and procedures and dictionaries with `def`. It honors `%%BoundingBox` and ignores
 operators it does not know. The TikZ reader takes `\draw`, `\fill`, `\filldraw` and `\path` with
-`--`, `.. controls ..`, `cycle`, `rectangle`, `circle` and `grid`. It also reads colours from `\definecolor`
+`--`, `.. controls ..`, `cycle`, `rectangle`, `circle` and `grid`. It also reads colors from `\definecolor`
 and xcolor mixes, the common line options, shadings (`top color`, `inner color` and the like), nodes (with shapes and names), `\tikzset` styles,
 `scope` and `\foreach`. Other macros are not expanded.
 
 A TikZ file svgwriter wrote reads back with the same drawing: every shape (rectangles, rounded corners,
 circles, ellipses, lines, polylines, polygons, paths with curves and arcs) comes back as a `<path>` with the
-same outline, transforms already applied, and the same fill and stroke colour, opacity, width, caps, joins,
+same outline, transforms already applied, and the same fill and stroke color, opacity, width, caps, joins,
 miter limit, dash pattern and dash offset. Markers and clipped shapes come back as the shapes they draw. Text
-comes back as `<text>` at the same baseline start (a centred or end-anchored line keeps its place, as
-`text-anchor="start"`), with its size, serif/sans/mono family, weight, style, colour, opacity and rotation,
-one `<text>` per line. Two- and three-colour gradients come back as gradients. Sizes in `mm` and other units
+comes back as `<text>` at the same baseline start (a centered or end-anchored line keeps its place, as
+`text-anchor="start"`), with its size, serif/sans/mono family, weight, style, color, opacity and rotation,
+one `<text>` per line. Two- and three-color gradients come back as gradients. Sizes in `mm` and other units
 come back at the same physical size, counted in pixels. Writing the read-back drawing gives the same TikZ text.
 
 What does not come back: element ids, classes and the group structure (the drawing is flat), images, filters
 and masks, the overlap of a group's opacity (each shape gets it on its own), text strokes, and gradients
-with more than three colours, uneven stops, a moved focus (TikZ shadings have two or three evenly spaced
-colours) or translucent stops (shadings are opaque). The export's `ExportLossWarning` lists each of these, apart from ids, classes and groups, which do
+with more than three colors, uneven stops, a moved focus (TikZ shadings have two or three evenly spaced
+colors) or translucent stops (shadings are opaque). The export's `ExportLossWarning` lists each of these, apart from ids, classes and groups, which do
 not change the picture.
 
 ```python
@@ -284,11 +288,11 @@ picture = svg.Document.open("memo.tex")
 ## Page sizes
 
 `size=` names a canvas instead of a width and height. Paper and card sizes keep their real units, so the
-`viewBox` counts in millimetres or inches and plain numbers inside are millimetres or inches; screen sizes
+`viewBox` counts in millimeters or inches and plain numbers inside are millimeters or inches; screen sizes
 are pixels. `dpi=` on raster exports then gives the real size in pixels:
 
 ```python
-poster = svg.Document(size="a4")                     # 210 x 297 mm; coordinates are millimetres
+poster = svg.Document(size="a4")                     # 210 x 297 mm; coordinates are millimeters
 poster.rect(10, 10, 190, 277, fill="none", stroke="black", stroke_width=0.5)
 poster.rect(20, 20, 170, 40, fill="steelblue")
 poster.text("Poster", x=105, y=48, font_size=20, text_anchor="middle", fill="white")
@@ -337,14 +341,14 @@ second = svg.Document.open("deck.pptx", slide=1)        # one slide, as before
 ```
 
 A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
-widest and the tallest drawing, and smaller drawings are centred on their slides. An icon sprite
+widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
 (`svg.Document.save_all(icons, "icons.sprite.svg")`) holds one `<symbol>` per drawing. Saving one document
 to a multi-page format writes a single page; the other formats hold one drawing and raise `ValueError` for
 a list, naming the formats that take several. The low-level `load` returns the list too when
 the page option is `None` (`page=None` for PDF, `slide=None` for PowerPoint); `Document.open` reads
 one page and `Document.open_all` reads every page, or wraps a single-page file in a list of one.
 
-Physical sizes, `dpi=` and `units_per_inch=` are in [Print and colour](print-and-color.md);
+Physical sizes, `dpi=` and `units_per_inch=` are in [Print and color](print-and-color.md);
 diagram files (Graphviz, Mermaid, PlantUML, D2, LaTeX math) and Office files are in
 [Diagrams and Office files](diagrams-and-office.md).
 
