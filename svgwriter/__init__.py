@@ -236,7 +236,7 @@ if TYPE_CHECKING:
     from .library.math import latex
     from .model.elements.structure import Pixels
 
-__version__ = "2.36.0"
+__version__ = "2.37.0"
 __author__ = "Josue N Rivera"
 
 _LAZY = {
