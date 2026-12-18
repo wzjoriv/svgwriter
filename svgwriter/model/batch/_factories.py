@@ -4,10 +4,12 @@ Making batches: circles, ellipses, dots, rects, lines, polylines, polygons, text
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
 from ..attributes.names import KNOWN_ATTRIBUTES, svg_name
+from ..elements.core import Element
 from ._batch import Batch
 from ._columns import broadcast, frozen
 from ._constants import DEFAULT_DOT_SIZE, HALF, IDENTITY_ROW
@@ -18,7 +20,6 @@ if TYPE_CHECKING:
     import numpy as np
     from numpy.typing import ArrayLike
 
-    from ..elements.core import Element
 else:
     np = lazy_numpy(globals())
 
@@ -355,23 +356,27 @@ def texts(text: Any, *, x: ArrayLike = 0.0, y: ArrayLike = 0.0, fill: Any = None
     return Batch._create(TEXTS, columns, content=content)
 
 
-def instances(shape: Element, x: ArrayLike, y: ArrayLike, *, angle: ArrayLike = 0.0, scale: ArrayLike = 1.0,
-              fill: Any = None, opacity: ArrayLike | None = None, **attributes: Any) -> Batch:
+def instances(shape: Element | Sequence[Element], x: ArrayLike, y: ArrayLike, *, angle: ArrayLike = 0.0,
+              scale: ArrayLike = 1.0, pick: ArrayLike | None = None, fill: Any = None, opacity: ArrayLike | None = None, **attributes: Any) -> Batch:
     """Copies of any element, each placed, turned and scaled on its own, written as ``<use>``.
 
-    The element is copied once into the batch's ``<defs>``; each instance puts the element's
+    Each element is copied once into the batch's ``<defs>``; each instance puts its element's
     anchor (its center unless set) at ``(x, y)``.
 
     Parameters
     ----------
-    shape : Element
-        What to repeat: a shape, a group, a text...
+    shape : Element or sequence of Element
+        What to repeat: a shape, a group, a text... or several, one of which each copy places
+        (see *pick*).
     x, y : float or array_like
         Where each copy's anchor goes.
     angle : float or array_like, optional
         Rotation of each copy in degrees, clockwise on screen. Defaults to 0.
     scale : float or array_like, optional
         Uniform scale of each copy. Defaults to 1.
+    pick : int or array_like of int, optional
+        Which of several shapes each copy places, by position in *shape*, broadcast like *x*.
+        Defaults to None, the first shape for every copy.
     fill : paint, list of colors or array, optional
         As for :func:`circles`; it shows where the shape leaves ``fill`` unset. Defaults to None.
     opacity : float or array_like, optional
@@ -384,6 +389,11 @@ def instances(shape: Element, x: ArrayLike, y: ArrayLike, *, angle: ArrayLike = 
     Batch
         A compact batch of ``<use>`` items.
 
+    Raises
+    ------
+    ValueError
+        If *shape* is empty or a *pick* is not a position in it.
+
     Examples
     --------
     >>> import svgwriter as svg
@@ -391,15 +401,38 @@ def instances(shape: Element, x: ArrayLike, y: ArrayLike, *, angle: ArrayLike = 
     >>> field = svg.batch.instances(arrow, [10, 30], 10, angle=[0, 90], fill=["red", "blue"])
     >>> field.item_markup()[1].replace(field.shape.id, "arrow")
     '<use xlink:href="#arrow" fill="#0000ff" transform="matrix(0 1 -1 0 30 7)"/>'
+
+    Several shapes, each copy picking one:
+
+    >>> stars = [svg.paths.star(0, 0, 4, 2, points=count) for count in (5, 6, 8)]
+    >>> sky = svg.batch.instances(stars, [0, 10, 20, 30], 0, scale=[1, 0.5, 1, 2], pick=[0, 2, 1, 2])
+    >>> [use.href == sky.shapes[index].iri for use, index in zip(sky, [0, 2, 1, 2])]
+    [True, True, True, True]
     """
-    columns = broadcast({"x": x, "y": y, "angle": angle, "scale": scale},
-                        _attributes(attributes, fill=fill, opacity=opacity))
+    sources = [shape] if isinstance(shape, Element) else list(shape)
+    if not sources:
+        raise ValueError("instances() needs at least one shape")
+    geometry = {"x": x, "y": y, "angle": angle, "scale": scale}
+    if pick is not None:
+        geometry["pick"] = pick
+    columns = broadcast(geometry, _attributes(attributes, fill=fill, opacity=opacity))
     px, py, degrees, factor = (columns.items.pop(name) for name in ("x", "y", "angle", "scale"))
-    copy = shape.clone()
-    copy.attributes.pop("id", None)
-    copy.ensure_id()
-    batch = Batch._create(INSTANCES, columns, shape=copy)
-    ax, ay = batch._shape_anchor()
+    picks = columns.items.pop("pick", None)
+    if picks is not None:
+        picks = picks.astype(np.int64)
+        if picks.size and (picks.min() < 0 or picks.max() >= len(sources)):
+            raise ValueError(f"pick must be a position among the {len(sources)} shapes, got {picks.min()}..{picks.max()}")
+    copies = []
+    for source in sources:
+        copy = source.clone()
+        copy.attributes.pop("id", None)
+        copy.ensure_id()
+        copies.append(copy)
+    batch = Batch._create(INSTANCES, columns, shapes=tuple(copies))
+    if picks is not None and len(copies) > 1:
+        batch._pick = frozen(picks)
+    anchors = batch._shape_anchors()
+    ax, ay = anchors[:, 0], anchors[:, 1]
     radians = np.radians(degrees)
     cos, sin = np.cos(radians) * factor, np.sin(radians) * factor
     placed = np.stack([cos, sin, -sin, cos, px, py], axis=1)

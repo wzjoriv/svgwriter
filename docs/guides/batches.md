@@ -36,7 +36,7 @@ flattened in order.
 | `svg.batch.polylines(points)` | `<polyline>`, any vertex count each |
 | `svg.batch.polygons(points)` | `<polygon>`, any vertex count each |
 | `svg.batch.texts(text, x=0, y=0)` | `<text>`; the strings broadcast too |
-| `svg.batch.instances(shape, x, y, angle=0, scale=1)` | `<use>` copies of any element |
+| `svg.batch.instances(shape, x, y, angle=0, scale=1, pick=None)` | `<use>` copies of any element; given a list of shapes, `pick` chooses each copy's |
 
 Every other keyword is an SVG attribute in Python spelling, with one value for all items or an array
 with one value per item:

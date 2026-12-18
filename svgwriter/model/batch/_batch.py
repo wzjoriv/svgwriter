@@ -84,18 +84,19 @@ class Batch(ItemTransforms, ItemMeasures, Group):
     _offsets: np.ndarray | None
     _content: np.ndarray | None
     _item_z: np.ndarray | None = None
+    _pick: np.ndarray | None = None
 
     @classmethod
     def _create(cls, kind: Kind, columns: Columns, *, points: np.ndarray | None = None,
                 offsets: np.ndarray | None = None, content: np.ndarray | None = None,
-                shape: Element | None = None) -> Batch:
+                shapes: tuple[Element, ...] = ()) -> Batch:
         batch = cls()
         vars(batch).update(_kind=kind, _count=columns.count, _columns=columns.items, _matrix=None,
                               _points=points, _offsets=offsets, _content=content)
         for name, value in columns.shared.items():
             batch.set(name, value)
-        if shape is not None:
-            Group.append(batch, Defs(shape))
+        if shapes:
+            Group.append(batch, Defs(*shapes))
         return batch
 
     @property
@@ -135,6 +136,21 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         if self._kind is not INSTANCES or not self.children or not isinstance(self.children[0], Defs):
             return None
         return next(iter(self.children[0]), None)
+
+    @property
+    def shapes(self) -> list[Element]:
+        """Every element an instance batch places (in its ``<defs>``, in the order given); empty for other batches.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> marks = svg.batch.instances([svg.rect(0, 0, 4, 4), svg.circle(0, 0, 2)], [0, 10], 0, pick=[1, 0])
+        >>> [shape.tag for shape in marks.shapes]
+        ['rect', 'circle']
+        """
+        if self._kind is not INSTANCES or not self.children or not isinstance(self.children[0], Defs):
+            return []
+        return [child for child in self.children[0] if isinstance(child, Element)]
 
     @property
     def items(self) -> list[Element]:
@@ -179,7 +195,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
                     item.__dict__["_z"] = depth
             self.children.extend(items)
             vars(self).update(_columns=None, _matrix=None, _points=None, _offsets=None, _content=None,
-                                 _item_z=None)
+                                 _item_z=None, _pick=None)
         return self
 
     def _expand_for(self, child: object) -> None:
@@ -566,7 +582,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
             return self
         order = np.argsort(-self._item_z if reverse else self._item_z, kind="stable")
         self._columns = {name: frozen(column[order]) for name, column in self._columns.items()}
-        for name in ("_item_z", "_matrix", "_content"):
+        for name in ("_item_z", "_matrix", "_content", "_pick"):
             if self.__dict__.get(name) is not None:
                 vars(self)[name] = frozen(self.__dict__[name][order])
         bump()

@@ -32,12 +32,22 @@ class ItemMeasures:
     _columns: dict[str, np.ndarray] | None
     _points: np.ndarray | None
     _offsets: np.ndarray | None
+    _pick: np.ndarray | None
     shape: Element | None
+    shapes: list[Element]
 
-    def _shape_anchor(self) -> tuple[float, float]:
-        shape = self.shape
-        position = getattr(shape, "position", None)
+    def _shape_anchor(self, shape: Element | None = None) -> tuple[float, float]:
+        position = getattr(shape if shape is not None else self.shape, "position", None)
         return (float(position.x), float(position.y)) if position is not None else (0.0, 0.0)
+
+    def _per_shape(self, table: np.ndarray) -> np.ndarray:
+        """Rows of *table* (one per shape) for each item of an instance batch, by its picked shape."""
+        pick = self._pick
+        return table[pick] if pick is not None else np.broadcast_to(table[0], (self._count, *table.shape[1:]))
+
+    def _shape_anchors(self) -> np.ndarray:
+        """Each instance's anchor: the anchor of the shape it places."""
+        return self._per_shape(np.array([self._shape_anchor(shape) for shape in self.shapes]))
 
     def _geometry(self) -> Geometry:
         assert self._columns is not None
@@ -49,7 +59,7 @@ class ItemMeasures:
             assert self._columns is not None
             return np.stack([self._columns["x"], self._columns["y"]], axis=1)
         if self._kind is INSTANCES:
-            return np.broadcast_to(np.asarray(self._shape_anchor()), (self._count, 2))
+            return self._shape_anchors()
         assert self._kind.boxes is not None
         boxes = self._kind.boxes(self._geometry())
         return np.stack([(boxes[:, 0] + boxes[:, 2]) * HALF, (boxes[:, 1] + boxes[:, 3]) * HALF], axis=1)
@@ -57,11 +67,10 @@ class ItemMeasures:
     def _item_boxes(self) -> np.ndarray | None:
         if self._kind.boxes is not None:
             return self._kind.boxes(self._geometry())
-        shape = self.shape
-        box = shape.bbox if self._kind is INSTANCES and shape is not None else None  # type: ignore[attr-defined]
-        if box is None:
+        boxes = [getattr(shape, "bbox", None) for shape in self.shapes] if self._kind is INSTANCES else []
+        if not boxes or any(box is None for box in boxes):
             return None
-        return np.broadcast_to(np.array([box.x, box.y, box.x + box.width, box.y + box.height]), (self._count, 4))
+        return self._per_shape(np.array([[box.x, box.y, box.x + box.width, box.y + box.height] for box in boxes]))
 
     def _local_bbox(self) -> BBox | None:
         """Box around every item, each item's box carried through its own transform.

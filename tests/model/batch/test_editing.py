@@ -160,3 +160,28 @@ def test_union_of_many_outlines_matches_pairwise_union():
     dots = [svg.circle(i * 3, 0, 2) for i in range(9)]
     assert ops.exact_bbox(ops.union(*dots)) == ops.exact_bbox(dots[0].union(*dots[1:]))
     assert len(list(ops.union(*dots).subpaths())) == 1
+
+
+def test_instances_pick_one_of_several_shapes_per_copy():
+    shapes = [svg.rect(0, 0, 4, 4), svg.circle(10, 10, 3), svg.paths.star(0, 0, 5, 2)]
+    marks = svg.batch.instances(shapes, [0, 20, 40, 60], 5, scale=[1, 2, 1, 1], pick=[2, 0, 1, 2])
+    assert len(marks.shapes) == 3 and marks.compact
+    compact = markup(marks)
+    assert compact.count("<use") == 4 and compact.count("<rect") == 1
+    links = [use.href for use in marks.clone()]
+    assert links == [marks.shapes[i].iri for i in (2, 0, 1, 2)]
+    drawn = []
+    for copy in (marks.clone(), marks.clone().expand()):
+        doc = svg.Document(80, 20)
+        doc.add(copy)
+        drawn.append(doc.rasterize())
+    np.testing.assert_allclose(*drawn, atol=1e-6)
+    for use, x in zip(marks.clone().expand().items, [0, 20, 40, 60], strict=True):
+        assert use.bbox.center.x == pytest.approx(x)
+
+
+def test_instances_with_one_shape_and_bad_picks():
+    single = svg.batch.instances(svg.rect(0, 0, 4, 4), [0, 10], 0, pick=0)
+    assert single.item_markup()[0].startswith(f'<use xlink:href="#{single.shape.id}"')
+    with pytest.raises(ValueError, match="pick must be a position"):
+        svg.batch.instances([svg.rect(0, 0, 1, 1)], [0, 1], 0, pick=[0, 3])
