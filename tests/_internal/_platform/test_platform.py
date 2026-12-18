@@ -44,11 +44,16 @@ def test_distro_family_and_hints(distro: str) -> None:
     assert "fonts" in system_packages_hint(found)
 
 
-def test_alpine_is_unsupported_and_unknown_distros_point_to_the_download_page() -> None:
+def test_alpine_is_unsupported_but_still_gets_apk_hints() -> None:
     alpine = distro_system(parse_os_release("ID=alpine\n"))
-    assert alpine.unsupported and "musl" in alpine.unsupported and alpine.manager is None
-    assert install_hint("ffmpeg", alpine).startswith("see https://")
+    assert alpine.unsupported and "musl" in alpine.unsupported and alpine.manager == "apk"
+    assert install_hint("ffmpeg", alpine) == "sudo apk add ffmpeg"
     assert system_packages_hint(alpine) is None
+
+
+def test_unknown_distros_point_to_the_download_page() -> None:
+    void = distro_system(parse_os_release("ID=void\n"))
+    assert void.manager is None and install_hint("ffmpeg", void).startswith("see https://")
 
 
 @pytest.mark.parametrize(("family", "manager", "expected"), [

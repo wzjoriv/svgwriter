@@ -4,6 +4,8 @@ How to install a missing capability on a given system.
 
 from __future__ import annotations
 
+import os
+
 from ._constants import COMMANDS, PYODIDE, PYTHON_CAPABILITIES, SYSTEM_FONTS, TOOL_CAPABILITIES
 from ._system import System, system
 
@@ -48,8 +50,22 @@ def install_hint(name: str, on: System | None = None) -> str:
     package = spec["packages"].get(on.manager or "")
     if package is None:
         return f"see {spec['url']}" + (f", then {spec['then']}" if "then" in spec else "")
-    command = COMMANDS[on.manager or ""].format(package)
-    return f"{command}, then {spec['then']}" if "then" in spec else command
+    command = _command(on, package)
+    if "then" in spec and on.manager not in spec.get("complete", ()):
+        command = f"{command}, then {spec['then']}"
+    note = spec.get("notes", {}).get(on.manager)
+    return f"{command} ({note})" if note else command
+
+
+def _command(on: System, packages: str) -> str:
+    """The install command; the running machine's own root user needs no ``sudo`` (containers often lack it)."""
+    command = COMMANDS[on.manager or ""].format(packages)
+    return command.removeprefix("sudo ") if on is system() and _is_root() else command
+
+
+def _is_root() -> bool:
+    geteuid = getattr(os, "geteuid", None)
+    return geteuid is not None and geteuid() == 0
 
 
 def system_packages_hint(on: System | None = None) -> str | None:
@@ -73,4 +89,4 @@ def system_packages_hint(on: System | None = None) -> str | None:
     """
     on = on or system()
     packages = SYSTEM_FONTS.get(on.manager or "")
-    return COMMANDS[on.manager or ""].format(packages) if packages else None
+    return _command(on, packages) if packages else None

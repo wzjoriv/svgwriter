@@ -149,9 +149,11 @@ def system() -> System:
     if sys.platform == "darwin":
         return System(MACOS, None, f"macOS {platform.mac_ver()[0]}", MANAGER_OF[MACOS], None)
     for candidate in OS_RELEASE:
-        path = Path(candidate)
-        if path.is_file():
-            return distro_system(parse_os_release(path.read_text(encoding="utf-8", errors="replace")))
+        try:
+            text = Path(candidate).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        return distro_system(parse_os_release(text))
     return System(LINUX, None, platform.system() or LINUX, None, None)
 
 

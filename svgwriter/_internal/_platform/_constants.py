@@ -7,9 +7,11 @@ from __future__ import annotations
 from typing import Final
 
 __all__ = [
+    "APK",
     "APT",
     "BREW",
     "CACHE_NAME",
+    "CLIPBOARD",
     "COMMANDS",
     "DISTRO_FAMILIES",
     "DNF",
@@ -22,6 +24,7 @@ __all__ = [
     "MAC_FALLBACK_FAMILIES",
     "MACOS",
     "MANAGER_OF",
+    "NIX",
     "OS_RELEASE",
     "PACMAN",
     "PYODIDE",
@@ -57,22 +60,32 @@ APT: Final = "apt"
 DNF: Final = "dnf"
 PACMAN: Final = "pacman"
 ZYPPER: Final = "zypper"
+APK: Final = "apk"
+NIX: Final = "nix"
 BREW: Final = "brew"
 WINGET: Final = "winget"
 
 OS_RELEASE: Final = ("/etc/os-release", "/usr/lib/os-release")
 ENV_PREFIX: Final = "SVGWRITER_"
 CACHE_NAME: Final = "svgwriter"
+CLIPBOARD: Final = "clipboard"
+"""The capability whose programs depend on the session, so it is checked by its own rule."""
 VERSION_TIMEOUT: Final = 10
 KILL_TIMEOUT: Final = 10
 """Seconds allowed for stopping a process tree."""
 VERSION_END: Final = " Copyright"
 
 DISTRO_FAMILIES: Final = {
-    "debian": APT, "ubuntu": APT, "linuxmint": APT, "pop": APT, "raspbian": APT,
-    "fedora": DNF, "rhel": DNF, "centos": DNF, "rocky": DNF, "almalinux": DNF,
-    "arch": PACMAN, "manjaro": PACMAN, "endeavouros": PACMAN,
-    "suse": ZYPPER, "opensuse": ZYPPER, "opensuse-tumbleweed": ZYPPER, "opensuse-leap": ZYPPER, "sles": ZYPPER,
+    "debian": APT, "ubuntu": APT, "linuxmint": APT, "pop": APT, "raspbian": APT, "kali": APT, "devuan": APT,
+    "elementary": APT, "zorin": APT, "neon": APT,
+    "fedora": DNF, "rhel": DNF, "centos": DNF, "rocky": DNF, "almalinux": DNF, "ol": DNF, "amzn": DNF,
+    "nobara": DNF,
+    "arch": PACMAN, "manjaro": PACMAN, "endeavouros": PACMAN, "cachyos": PACMAN, "garuda": PACMAN,
+    "artix": PACMAN, "steamos": PACMAN,
+    "suse": ZYPPER, "opensuse": ZYPPER, "opensuse-tumbleweed": ZYPPER, "opensuse-leap": ZYPPER,
+    "opensuse-slowroll": ZYPPER, "sles": ZYPPER, "sled": ZYPPER,
+    "alpine": APK, "postmarketos": APK,
+    "nixos": NIX,
 }
 """``/etc/os-release`` ``ID`` / ``ID_LIKE`` words and the package manager of that family."""
 
@@ -85,6 +98,8 @@ COMMANDS: Final = {
     DNF: "sudo dnf install {}",
     PACMAN: "sudo pacman -S {}",
     ZYPPER: "sudo zypper install {}",
+    APK: "sudo apk add {}",
+    NIX: "nix profile install {}",
     BREW: "brew install {}",
     WINGET: "winget install {}",
 }
@@ -92,8 +107,10 @@ COMMANDS: Final = {
 TOOL_CAPABILITIES: Final = {
     "ffmpeg": {
         "tools": ("ffmpeg",), "version": ("-version",), "purpose": "video export and reading",
-        "packages": {APT: "ffmpeg", DNF: "ffmpeg-free", PACMAN: "ffmpeg", ZYPPER: "ffmpeg-7", BREW: "ffmpeg",
-                     WINGET: "Gyan.FFmpeg"},
+        "packages": {APT: "ffmpeg", DNF: "ffmpeg-free", PACMAN: "ffmpeg", ZYPPER: "ffmpeg-7", APK: "ffmpeg",
+                     NIX: "nixpkgs#ffmpeg", BREW: "ffmpeg", WINGET: "Gyan.FFmpeg"},
+        "notes": {DNF: "ffmpeg-free has no H.264 (.mp4); for it enable RPM Fusion and install ffmpeg instead",
+                  ZYPPER: "for H.264 (.mp4) use the Packman repository's ffmpeg"},
         "url": "https://ffmpeg.org/download.html",
     },
     "latex": {
@@ -102,37 +119,47 @@ TOOL_CAPABILITIES: Final = {
                      DNF: "texlive-scheme-basic texlive-standalone texlive-dvisvgm",
                      PACMAN: "texlive-basic texlive-latexextra texlive-binextra",
                      ZYPPER: "texlive-latex texlive-standalone texlive-dvisvgm",
+                     APK: "texlive dvisvgm", NIX: "nixpkgs#texliveSmall",
                      BREW: "--cask mactex-no-gui", WINGET: "MiKTeX.MiKTeX"},
         "url": "https://tug.org/texlive/",
     },
     "mermaid": {
         "tools": ("mmdc",), "version": ("--version",), "purpose": "Mermaid diagrams beyond flowcharts",
         "packages": {APT: "nodejs npm", DNF: "nodejs npm", PACMAN: "nodejs npm", ZYPPER: "nodejs-default npm-default",
-                     BREW: "node", WINGET: "OpenJS.NodeJS"},
+                     APK: "nodejs npm", NIX: "nixpkgs#mermaid-cli", BREW: "node", WINGET: "OpenJS.NodeJS"},
         "then": "npm install -g @mermaid-js/mermaid-cli",
+        "complete": (NIX,),
         "url": "https://github.com/mermaid-js/mermaid-cli",
     },
     "graphviz": {
         "tools": ("dot",), "version": ("-V",), "purpose": "Graphviz DOT diagrams",
-        "packages": {APT: "graphviz", DNF: "graphviz", PACMAN: "graphviz", ZYPPER: "graphviz", BREW: "graphviz",
-                     WINGET: "Graphviz.Graphviz"},
+        "packages": {APT: "graphviz", DNF: "graphviz", PACMAN: "graphviz", ZYPPER: "graphviz", APK: "graphviz",
+                     NIX: "nixpkgs#graphviz", BREW: "graphviz", WINGET: "Graphviz.Graphviz"},
         "url": "https://graphviz.org/download/",
     },
     "plantuml": {
         "tools": ("plantuml",), "version": ("-version",), "purpose": "PlantUML diagrams",
-        "packages": {APT: "plantuml", DNF: "plantuml", PACMAN: "plantuml", ZYPPER: "plantuml", BREW: "plantuml"},
+        "packages": {APT: "plantuml", DNF: "plantuml", PACMAN: "plantuml", ZYPPER: "plantuml", APK: "plantuml",
+                     NIX: "nixpkgs#plantuml", BREW: "plantuml"},
         "url": "https://plantuml.com/download",
     },
     "d2": {
         "tools": ("d2",), "version": ("--version",), "purpose": "D2 diagrams",
-        "packages": {BREW: "d2", WINGET: "Terrastruct.D2"},
+        "packages": {PACMAN: "d2", NIX: "nixpkgs#d2", BREW: "d2", WINGET: "Terrastruct.D2"},
         "url": "https://d2lang.com/tour/install",
     },
     "inkscape": {
         "tools": ("inkscape",), "version": ("--version",), "purpose": "the Inkscape extension",
-        "packages": {APT: "inkscape", DNF: "inkscape", PACMAN: "inkscape", ZYPPER: "inkscape",
-                     BREW: "--cask inkscape", WINGET: "Inkscape.Inkscape"},
+        "packages": {APT: "inkscape", DNF: "inkscape", PACMAN: "inkscape", ZYPPER: "inkscape", APK: "inkscape",
+                     NIX: "nixpkgs#inkscape", BREW: "--cask inkscape", WINGET: "Inkscape.Inkscape"},
         "url": "https://inkscape.org/release/",
+    },
+    "clipboard": {
+        "tools": ("wl-copy", "wl-paste", "xclip"), "version": (), "purpose": "copy and paste through the system clipboard",
+        "packages": {APT: "wl-clipboard xclip", DNF: "wl-clipboard xclip", PACMAN: "wl-clipboard xclip",
+                     ZYPPER: "wl-clipboard xclip", APK: "wl-clipboard xclip",
+                     NIX: "nixpkgs#wl-clipboard nixpkgs#xclip"},
+        "url": "https://github.com/bugaevc/wl-clipboard",
     },
 }
 """External programs: executables (each ``SVGWRITER_<NAME>`` overrides PATH), version flag and packages."""
