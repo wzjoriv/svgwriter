@@ -58,8 +58,10 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     gray/RGB/CMYK samples with soft masks) become ``<image>`` elements,
     clipping paths (``W``, ``W*``) become ``clip-path``, and text
     (``BT``..``ET`` with ``Tf``, ``Td``, ``TD``, ``Tm``, ``T*``, ``Tj``,
-    ``TJ``, ``'``, ``"``) becomes ``<text>`` in the font family named by the
-    font, decoded as single-byte text. Axial and radial shadings (``sh`` and
+    ``TJ``, ``'``, ``"``) becomes ``<text>``: runs on one baseline join one
+    element, style changes as ``<tspan>`` children, and the family, weight
+    and slant come from the embedded font program (else from the font's
+    name, matched against the installed families). Axial and radial shadings (``sh`` and
     shading patterns) become linear and radial gradients, and tiling
     patterns become ``<pattern>`` elements. Soft masks (``/SMask`` in an
     ``/ExtGState``, luminosity or alpha) become ``<mask>`` elements over a

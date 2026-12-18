@@ -20,7 +20,7 @@ from ._constants import (
     PAINTS,
     PDF_MAX_DEPTH,
 )
-from ._pdf_content import CONTENT_HANDLERS, draw_image
+from ._pdf_content import CONTENT_HANDLERS, TextLine, draw_image
 from ._pdf_objects import Name, Stream, _decode, _numbers, _operations, _resolve
 from ._pdf_paint import fill_with_pattern, paint_shading
 from ._pdf_soft import soft_mask
@@ -77,9 +77,10 @@ class _Painter:
         self.base = ctm
         self.page: list[Op] = []
         self.text_font: tuple[str, bool, bool] = ("serif", False, False)
+        self.fonts: dict[int, tuple[tuple[str, bool, bool], tuple[int, dict[int, str]]]] = {}
         self.text_size: float = DEFAULT_TEXT_SIZE
         self.text_codes: tuple[int, dict[int, str]] = (1, {})
-        self.last_text: tuple[Any, Any, Any, Matrix] | None = None
+        self.line: TextLine | None = None
 
     def run(self, content: bytes, resources: dict[str, Any]) -> None:
         """Execute *content* with *resources*; malformed operations are skipped."""

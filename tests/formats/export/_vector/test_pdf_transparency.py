@@ -83,3 +83,50 @@ def test_translucent_gradient_stops_come_back() -> None:
     gradient = next(e for e in read(doc.export("pdf")).root.iter() if e.tag == "linearGradient")
     assert [stop.get("stop-opacity") for stop in gradient] == [None, pytest.approx(0.5, abs=0.01)]
     assert [stop.get("stop-color") for stop in gradient] == ["#ff0000", "#0000ff"]
+
+
+def texts(doc: svg.Document) -> list[svg.Element]:
+    return [e for e in doc.root.iter() if e.tag == "text"]
+
+
+def test_embedded_fonts_give_family_and_weight() -> None:
+    import skia
+
+    family = skia.Typeface("serif").getFamilyName()
+    doc = svg.Document(200, 40)
+    doc.text("Plain", x=10, y=20, font_family=family, font_size=12)
+    doc.text("Heavy", x=10, y=35, font_family=family, font_size=12, font_weight="bold")
+    plain, heavy = texts(read(doc.export("pdf")))
+    assert plain.get("font-family") == heavy.get("font-family") == family
+    assert plain.get("font-weight") is None and heavy.get("font-weight") == "bold"
+
+
+def test_base_names_map_to_installed_families(monkeypatch) -> None:
+    from svgwriter.formats.export._vector import _pdf_content
+
+    monkeypatch.setattr(_pdf_content, "_installed_families", lambda: {"dejavuserif": "DejaVu Serif"})
+    assert _pdf_content._family("DejaVuSerif") == "DejaVu Serif"
+    assert _pdf_content._family("NoSuchFamilyAnywhere") == "NoSuchFamilyAnywhere"
+
+
+def test_runs_on_one_baseline_become_one_text_with_spans() -> None:
+    doc = svg.Document(300, 40)
+    line = doc.text("Hello ", x=10, y=25, font_size=16)
+    line.span("Bold", font_weight="bold", fill="red")
+    line.append(" again")
+    (text,) = texts(read(doc.export("pdf")))
+    assert text.text_content == "Hello Bold again"
+    (span,) = [e for e in text.iter() if e.tag == "tspan"]
+    assert span.text_content == "Bold" and span.get("font-weight") == "bold" and span.get("fill") == "#ff0000"
+    assert span.get("x") is None
+
+
+def test_separate_lines_stay_separate_texts() -> None:
+    doc = svg.Document(200, 60)
+    doc.text("First", x=10, y=20, font_size=12)
+    doc.text("Second", x=10, y=45, font_size=12)
+    doc.text("Far", x=150, y=45, font_size=12)
+    first, second = texts(read(doc.export("pdf")))
+    assert (first.text_content, second.text_content) == ("First", "Second Far")
+    (far,) = [e for e in second.iter() if e.tag == "tspan"]
+    assert far.get("x") == pytest.approx(140, abs=0.5)

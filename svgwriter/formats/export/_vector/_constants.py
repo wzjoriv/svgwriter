@@ -12,6 +12,9 @@ from typing import Final
 from ...._internal._constants import CM_PER_INCH, MM_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
+    "TEXT_DIGITS",
+    "SPACE_FRACTION",
+    "FONT_FILES",
     "GRADIENT_GEOMETRY",
     "FADE_TOLERANCE",
     "FADE_DIGITS",
@@ -262,6 +265,9 @@ COMPONENTS: Final = {"DeviceRGB": 3, "DeviceGray": 1, "DeviceCMYK": 4, "CalRGB":
 DEFAULT_TEXT_SIZE: Final = 12.0
 MATRIX_TOLERANCE: Final = 1e-4
 GAP_TOLERANCE: Final = 0.05
+SPACE_FRACTION: Final = 0.5
+TEXT_DIGITS: Final = 4
+FONT_FILES: Final = ("FontFile2", "FontFile3", "FontFile")
 SUBSET_RE: Final = re.compile(r"^[A-Z]{6}\+")
 STYLE_RE: Final = re.compile(r"[-,]?(Bold|Italic|Oblique|BoldItalic|Regular|Roman|MT|PS)+$", re.I)
 WORD_RE: Final = re.compile(r"(?<=[a-z])(?=[A-Z])")

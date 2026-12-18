@@ -28,5 +28,5 @@ def test_variable_fonts_embed_as_truetype_and_keep_their_weight(tmp_path):
     data = path.read_bytes()
     assert b"/Type3" not in data and b"/FontFile2" in data
     back = svg.Document.open(path)
-    assert {e.get("font-weight") for e in back.root.iter() if e.tag == "text"} == {None, "bold"}
+    assert {e.get("font-weight") for e in back.root.iter() if e.tag in ("text", "tspan")} == {None, "bold"}
     assert len(set(re.findall(rb"/BaseFont\s*/([^\s/>]+)", data))) >= 2
