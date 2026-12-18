@@ -146,6 +146,23 @@ class TestStyle:
         style = Style({"fill": "red", "cursor-x": "1"})
         assert dict(style.presentation_only()) == {"fill": "red"}
 
+    @pytest.mark.parametrize(("name", "value", "expected"), [
+        ("font_size", 44, "font-size:44px"), ("font-size", "12.5", "font-size:12.5px"),
+        ("letter_spacing", -1, "letter-spacing:-1px"), ("baseline_shift", 3, "baseline-shift:3px"),
+        ("font_size", "2em", "font-size:2em"), ("font_size", "large", "font-size:large"),
+        ("letter_spacing", 0, "letter-spacing:0"), ("stroke_width", 2, "stroke-width:2"),
+        ("line_height", 1.5, "line-height:1.5"), ("opacity", 1, "opacity:1"),
+    ])
+    def test_bare_lengths_get_px(self, name: str, value: object, expected: str) -> None:
+        assert str(Style({name: value})) == expected
+
+    def test_px_only_in_style_not_attributes(self) -> None:
+        import svgwriter as svg
+
+        text = svg.text("Hi", font_size=44)
+        assert 'font-size="44"' in text.to_string()
+        assert 'style="font-size:44px"' in text.as_role("title").to_string()
+
     def test_style_sheet(self) -> None:
         sheet = StyleSheet().rule(".a", fill="red").rule("#b", {"stroke": "blue"}, stroke_width=2)
         assert len(sheet) == 2
