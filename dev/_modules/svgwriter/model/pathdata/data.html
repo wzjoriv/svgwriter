@@ -781,14 +781,14 @@
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.PathData.bbox">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Approximate bounding box, or ``None`` for empty data.</span>
+<span class="w">        </span><span class="sd">"""Exact bounding box, or ``None`` for empty data.</span>
 
-<span class="sd">        Computed from sampled outline points, so curves are approximate.</span>
+<span class="sd">        Computed from the segment ends and the analytic extremes of curves and arcs (:meth:`extremes`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        BBox or None</span>
-<span class="sd">            The box around the sampled points, or ``None`` when there are none.</span>
+<span class="sd">            The box around the outline, or ``None`` when there are no points.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -798,7 +798,7 @@
 <span class="sd">        &gt;&gt;&gt; PathData().bbox is None</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
-        <span class="n">points</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="p">())</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">extremes</span><span class="p">())</span>
         <span class="k">return</span> <span class="n">BBox</span><span class="o">.</span><span class="n">from_points</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="k">if</span> <span class="n">points</span> <span class="k">else</span> <span class="kc">None</span></div>
 
 
