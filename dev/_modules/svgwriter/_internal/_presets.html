@@ -313,6 +313,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/layout.html">Layout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/components.html">Components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/3d.html">3D</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../sections/output.html">Documents &amp; output</a><input aria-label="Toggle navigation of Documents &amp; output" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -436,7 +437,9 @@
     <span class="n">CONVERTER_LIBRARY</span><span class="p">,</span>
     <span class="n">FILTER_LIBRARY</span><span class="p">,</span>
     <span class="n">INTERPOLATOR_LIBRARY</span><span class="p">,</span>
+    <span class="n">MATERIAL_LIBRARY</span><span class="p">,</span>
     <span class="n">MOTION_HELPERS</span><span class="p">,</span>
+    <span class="n">SHAPE_3D_LIBRARY</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._points</span><span class="w"> </span><span class="kn">import</span> <span class="n">centered</span> <span class="k">as</span> <span class="n">centered_shape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._points</span><span class="w"> </span><span class="kn">import</span> <span class="n">ended</span>
@@ -475,8 +478,10 @@
     <span class="s2">"PathEffectPresets"</span><span class="p">,</span>
     <span class="s2">"InteractionPresets"</span><span class="p">,</span>
     <span class="s2">"MARKERS"</span><span class="p">,</span>
+    <span class="s2">"MATERIALS"</span><span class="p">,</span>
     <span class="s2">"PATTERNS"</span><span class="p">,</span>
     <span class="s2">"SHAPES"</span><span class="p">,</span>
+    <span class="s2">"SHAPES_3D"</span><span class="p">,</span>
     <span class="s2">"SIZES"</span><span class="p">,</span>
     <span class="s2">"AnimationPresets"</span><span class="p">,</span>
     <span class="s2">"DefinitionPresets"</span><span class="p">,</span>
@@ -1630,11 +1635,15 @@
     <span class="s2">"event"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="n">EVENTS</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">Event</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">BUILTIN_EVENT_BACKS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)))</span>
                        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">BUILTIN_EVENTS</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
 <span class="n">CONVERTERS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">ConverterPresets</span><span class="p">(</span><span class="s2">"converter"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">CONVERTER_LIBRARY</span><span class="p">))</span>
+<span class="n">SHAPES_3D</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="s2">"shape_3d"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">SHAPE_3D_LIBRARY</span><span class="p">))</span>
+<span class="sd">"""Mesh primitives by name (``box``, ``sphere``, ``plane``): functions returning a 3D mesh."""</span>
+<span class="n">MATERIALS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Registry</span><span class="p">[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">Registry</span><span class="p">(</span><span class="s2">"material"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">MATERIAL_LIBRARY</span><span class="p">))</span>
+<span class="sd">"""3D materials by name (``flat``, ``lambert``): classes, or functions, returning a material."""</span>
 <span class="n">KINDS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Registry</span><span class="p">[</span><span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"animation"</span><span class="p">:</span> <span class="n">ANIMATIONS</span><span class="p">,</span> <span class="s2">"shape"</span><span class="p">:</span> <span class="n">SHAPES</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="n">SIZES</span><span class="p">,</span> <span class="s2">"pattern"</span><span class="p">:</span> <span class="n">PATTERNS</span><span class="p">,</span>
     <span class="s2">"filter"</span><span class="p">:</span> <span class="n">FILTERS</span><span class="p">,</span> <span class="s2">"gradient"</span><span class="p">:</span> <span class="n">GRADIENTS</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">:</span> <span class="n">MARKERS</span><span class="p">,</span> <span class="s2">"effect"</span><span class="p">:</span> <span class="n">EFFECTS</span><span class="p">,</span>
     <span class="s2">"interaction"</span><span class="p">:</span> <span class="n">INTERACTIONS</span><span class="p">,</span> <span class="s2">"path_effect"</span><span class="p">:</span> <span class="n">PATH_EFFECTS</span><span class="p">,</span> <span class="s2">"interpolator"</span><span class="p">:</span> <span class="n">INTERPOLATORS</span><span class="p">,</span>
-    <span class="s2">"font"</span><span class="p">:</span> <span class="n">FONTS</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">:</span> <span class="n">EVENTS</span><span class="p">,</span> <span class="s2">"converter"</span><span class="p">:</span> <span class="n">CONVERTERS</span><span class="p">}</span>
+    <span class="s2">"font"</span><span class="p">:</span> <span class="n">FONTS</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">:</span> <span class="n">EVENTS</span><span class="p">,</span> <span class="s2">"converter"</span><span class="p">:</span> <span class="n">CONVERTERS</span><span class="p">,</span> <span class="s2">"shape_3d"</span><span class="p">:</span> <span class="n">SHAPES_3D</span><span class="p">,</span> <span class="s2">"material"</span><span class="p">:</span> <span class="n">MATERIALS</span><span class="p">}</span>
 </pre></div>
         </article>
       </div>

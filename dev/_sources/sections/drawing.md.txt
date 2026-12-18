@@ -13,6 +13,7 @@ Shapes, paths, text, colour and how to arrange them.
 - {doc}`/guides/layout`: stacks, grids, boxes, callouts and pins
 - {doc}`/guides/components`: your own reusable pieces that reopen as themselves
 - {doc}`/guides/charts`: bar, line, scatter, pie and more as SVG
+- {doc}`/guides/3d`: 3D worlds of meshes, cameras and materials as vector SVG
 
 ```{toctree}
 :hidden:
@@ -29,4 +30,5 @@ Shapes, paths, text, colour and how to arrange them.
 /guides/layout
 /guides/components
 /guides/charts
+/guides/3d
 ```
