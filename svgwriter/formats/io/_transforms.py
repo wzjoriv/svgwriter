@@ -33,8 +33,8 @@ def read_css_transforms(root: Element) -> None:
     >>> root.children[0].matrix.a
     0.5
     """
-    from ...model.elements import Transformable
     from ..._internal._css_transform import parse_css_transform
+    from ...model.elements import Transformable
     from ...model.transform.transform import Transform
 
     for element in root.iter():
