@@ -242,7 +242,7 @@ def _plain_block(block: Any) -> tuple[tuple[Any, ...], Any]:
     size = font_size(text.computed("font-size", DEFAULT_FONT_SIZE))
     family = text.computed("font-family")
     try:
-        fill = Color.parse(str(text.computed("fill", "black")))
+        fill = Color.from_string(str(text.computed("fill", "black")))
     except (ValueError, TypeError):
         fill = None
     words = block.text_content

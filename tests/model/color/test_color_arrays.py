@@ -29,7 +29,7 @@ class TestShapes:
     def test_list_of_colours(self):
         colors = svg.Color(NAMES)
         assert colors.shape == (len(NAMES),) and len(colors) == len(NAMES) and colors.has_alpha
-        assert colors.hex.tolist() == [svg.Color.parse(name).hex for name in NAMES]
+        assert colors.hex.tolist() == [svg.Color.from_string(name).hex for name in NAMES]
         assert isinstance(colors, svg.Color)
 
     def test_grid_with_alpha_last(self):
@@ -71,7 +71,7 @@ class TestShapes:
         assert (colors == svg.colors.red).tolist() == [True, False]
         assert (svg.colors.red == colors).tolist() == [True, False]
         assert (colors != svg.Color(["red", "lime"])).tolist() == [False, True]
-        assert svg.colors.red == svg.Color.parse("red")
+        assert svg.colors.red == svg.Color.from_string("red")
 
 
 class TestScalarOnly:
@@ -96,16 +96,16 @@ class TestMatchesColor:
         there = colors.to(space)
         assert there.space == svg.Color([0, 0, 0], space).to(space).space
         for got, name in zip(there.channels, NAMES, strict=True):
-            np.testing.assert_allclose(got, svg.Color.parse(name).to(space).channels, atol=1e-6)
+            np.testing.assert_allclose(got, svg.Color.from_string(name).to(space).channels, atol=1e-6)
         np.testing.assert_allclose(there.to("srgb").channels, colors.channels, atol=1e-5)
-        single = svg.Color.parse("teal").to(space)
+        single = svg.Color.from_string("teal").to(space)
         assert single.space == there.space and single.hex == "#008080"
 
     @pytest.mark.parametrize("amount", [-0.3, 0.1, 0.6])
     def test_lighten_and_darken(self, amount):
         colors = svg.Color(NAMES)
-        _same(colors.lighten(amount), [svg.Color.parse(n).lighten(amount) for n in NAMES])
-        _same(colors.darken(amount), [svg.Color.parse(n).darken(amount) for n in NAMES])
+        _same(colors.lighten(amount), [svg.Color.from_string(n).lighten(amount) for n in NAMES])
+        _same(colors.darken(amount), [svg.Color.from_string(n).darken(amount) for n in NAMES])
 
     @pytest.mark.parametrize("space", SPACES)
     @pytest.mark.parametrize("hue", ["shorter", "longer", "increasing", "decreasing"])
@@ -115,7 +115,7 @@ class TestMatchesColor:
         others = list(reversed(NAMES))
         weights = np.linspace(0, 1, len(NAMES))
         mixed = svg.Color(NAMES).mix(svg.Color(others), weights, space=space, hue=hue)
-        expected = [svg.Color.parse(a).mix(b, w, space=space, hue=hue)
+        expected = [svg.Color.from_string(a).mix(b, w, space=space, hue=hue)
                     for a, b, w in zip(NAMES, others, weights, strict=True)]
         _same(mixed, expected)
 
@@ -124,12 +124,12 @@ class TestMatchesColor:
         colors = svg.Color(NAMES)
         argument = "navy" if name in ("delta", "contrast") else 0.3
         got = getattr(colors, name)(argument)
-        want = [getattr(svg.Color.parse(n), name)(argument) for n in NAMES]
+        want = [getattr(svg.Color.from_string(n), name)(argument) for n in NAMES]
         if isinstance(want[0], svg.Color):
             _same(got, want)
         else:
             np.testing.assert_allclose(got, want)
-        np.testing.assert_allclose(colors.luminance, [svg.Color.parse(n).luminance for n in NAMES])
+        np.testing.assert_allclose(colors.luminance, [svg.Color.from_string(n).luminance for n in NAMES])
 
 
 class TestBroadcasting:
@@ -220,7 +220,7 @@ class TestGradients:
 @pytest.mark.parametrize("space", POLAR)
 def test_translucent_grey_takes_the_other_hue(space):
     hue = {"hsl": 0, "hwb": 0, "lch": 2, "oklch": 2}[space]
-    grey = svg.Color.parse("rgb(128 128 128 / 0.5)")
+    grey = svg.Color.from_string("rgb(128 128 128 / 0.5)")
     blended = grey.mix("blue", 0.5, space=space)
     assert blended.to(space).channels[hue] == pytest.approx(svg.colors.blue.to(space).channels[hue], abs=1e-4)
     array = svg.Color([grey, grey]).mix("blue", 0.5, space=space)

@@ -75,9 +75,9 @@ class ColorMaths(ColorChannels, VectorMaths):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> (svg.colors.red + svg.colors.blue).hex, (svg.Color.parse("gray") * 0.5).hex
+        >>> (svg.colors.red + svg.colors.blue).hex, (svg.Color.from_string("gray") * 0.5).hex
         ('#ff00ff', '#404040')
-        >>> (svg.Color.parse("oklch(0.6 0.1 30)") + [0.1, 0, 0]).to_css("oklch")
+        >>> (svg.Color.from_string("oklch(0.6 0.1 30)") + [0.1, 0, 0]).to_css("oklch")
         'oklch(0.7 0.1 30)'
         >>> (svg.Color([0, 0, 0, 1], space="cmyk") * 0.5).channels.tolist()
         [0.0, 0.0, 0.0, 0.5]
@@ -119,7 +119,7 @@ class ColorMaths(ColorChannels, VectorMaths):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> (svg.colors.white * 1.5).clip().hex, svg.Color.parse("oklch(1.2 -0.1 400)").clip().to_css("oklch")
+        >>> (svg.colors.white * 1.5).clip().hex, svg.Color.from_string("oklch(1.2 -0.1 400)").clip().to_css("oklch")
         ('#ffffff', 'oklch(1 0 40)')
         """
         return VectorMaths.clip(self)
@@ -140,7 +140,7 @@ class ColorMaths(ColorChannels, VectorMaths):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> p3 = svg.Color.parse("color(display-p3 0 1 0)")
+        >>> p3 = svg.Color.from_string("color(display-p3 0 1 0)")
         >>> p3.in_gamut, p3.to_gamut().in_gamut, p3.to_gamut().hex
         (False, True, '#00fb29')
         """
@@ -221,7 +221,7 @@ class ColorMaths(ColorChannels, VectorMaths):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Color.parse("#808080").blend("#ff8000", "multiply").hex
+        >>> svg.Color.from_string("#808080").blend("#ff8000", "multiply").hex
         '#804000'
         """
         return VectorMaths.composite(self, backdrop, mode, opacity=opacity)

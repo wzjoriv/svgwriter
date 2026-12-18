@@ -13,11 +13,11 @@ def test_every_css_name_is_a_color():
         color = getattr(svg.colors, name)
         assert isinstance(color, svg.Color)
         assert color.name == name
-        assert color == svg.parse_color(name)
+        assert color == svg.Color(name)
 
 
 def test_the_catalogue_answers_with_the_color_the_string_gives():
-    assert svg.colors.blue == svg.Color.parse("blue")
+    assert svg.colors.blue == svg.Color.from_string("blue")
     assert svg.colors.tomato.uint8 == (255, 99, 71, 255)
     assert svg.colors.rebeccapurple.hex == "#663399"
     assert str(svg.rect(0, 0, 1, 1, fill=svg.colors.tomato)) == str(svg.rect(0, 0, 1, 1, fill="tomato"))

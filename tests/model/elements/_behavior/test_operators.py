@@ -231,27 +231,27 @@ class TestTransformOperators:
 
     def test_parse_error_message(self) -> None:
         with pytest.raises(ValueError, match=r"rotate\(\) takes 1 or 3 arguments, got 2"):
-            Transform.parse("rotate(1 2)")
+            Transform.from_string("rotate(1 2)")
 
 
 class TestColorOperators:
     def test_add_works_on_channels(self) -> None:
-        red, blue = Color.parse("red"), Color.parse("blue")
+        red, blue = Color.from_string("red"), Color.from_string("blue")
         assert (red + blue).hex == "#ff00ff"
         assert (red + "blue").hex == "#ff00ff"
         assert ("blue" + red).hex == "#ff00ff"
         assert (red - red).hex == "#000000" and (red + 3).channels.tolist() == [4.0, 3.0, 3.0]
 
     def test_multiply_and_divide(self) -> None:
-        white = Color.parse("white")
+        white = Color.from_string("white")
         assert (white * 0.5).hex == "#808080"
         assert (0.5 * white).hex == "#808080"
         assert (white / 2).hex == "#808080"
         assert (Color.from_uint8(200, 100, 50) * 2).hex == "#ffc864"
-        assert (Color.parse("red") * Color(1, 0.5, 0)).hex == "#ff0000"
+        assert (Color.from_string("red") * Color(1, 0.5, 0)).hex == "#ff0000"
 
     def test_in_place_forms_rebind(self) -> None:
-        c = Color.parse("white")
+        c = Color.from_string("white")
         c *= 0.5
         c += Color(0, 0, 0)
         assert c.hex == "#808080"

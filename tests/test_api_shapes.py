@@ -75,7 +75,7 @@ def test_scene_render_png() -> None:
     (lambda: svg.Document().sort("y", True), "positional"),
     (lambda: svg.Document().fit(2), "positional"),
     (lambda: svg.Document().content_bbox(2), "positional"),
-    (lambda: svg.Color.parse("red").mix("blue", 0.5, "oklch"), "positional"),
+    (lambda: svg.Color.from_string("red").mix("blue", 0.5, "oklch"), "positional"),
     (lambda: svg.rect(0, 0, 4, 4).round_corners(1, [0]), "positional"),
     (lambda: svg.ops.round_corners("M0 0 H10 V10", 1, [0]), "positional"),
     (lambda: svg.Matrix().isclose(svg.Matrix(), 1e-3), "positional"),
@@ -92,7 +92,7 @@ def test_options_are_keyword_only(call, message: str) -> None:
 
 def test_keyword_forms_work() -> None:
     assert svg.rect(0, 0, 1, 1).clone(linked=True).tag == "use"
-    assert svg.Color.parse("red").mix("blue", 0.5, space="oklch").hex
+    assert svg.Color.from_string("red").mix("blue", 0.5, space="oklch").hex
     assert len(svg.rect(0, 0, 4, 4).round_corners(1, where=[0]).corners()) == 3
     assert svg.Matrix().isclose(svg.Matrix.translate(1e-4), tolerance=1e-3)
     assert [frame.index for frame in svg.video.iter_frames(svg.Document(2, 2), fps=2, duration=1, renderer="skia")] == [0, 1]

@@ -57,18 +57,18 @@ def test_delta_e2000_compares_lab_colors_exactly(first, second, expected):
 
 
 def test_identical_colors_have_no_difference():
-    assert svg.Color.parse("teal").delta_e2000("teal") == 0
-    assert svg.Color.parse("teal").delta("#008080") == 0
+    assert svg.Color.from_string("teal").delta_e2000("teal") == 0
+    assert svg.Color.from_string("teal").delta("#008080") == 0
 
 
 def test_delta_is_the_oklab_distance_and_ignores_alpha():
-    red, blue = svg.Color.parse("red"), svg.Color.parse("blue")
+    red, blue = svg.Color.from_string("red"), svg.Color.from_string("blue")
     expected = sum((a - b) ** 2 for a, b in zip(red.to("oklab").channels, blue.to("oklab").channels, strict=False)) ** 0.5
     assert red.delta(blue.with_alpha(0.2)) == pytest.approx(expected)
-    assert svg.Color.parse("black").delta("white") == pytest.approx(1.0, abs=1e-6)
+    assert svg.Color.from_string("black").delta("white") == pytest.approx(1.0, abs=1e-6)
 
 
 def test_delta_sees_wide_gamut_differences_that_clipping_hides():
-    green = svg.Color.parse("color(display-p3 0 1 0)")
+    green = svg.Color.from_string("color(display-p3 0 1 0)")
     assert green.hex == "#00ff00"
     assert green.delta("lime") > 0.05

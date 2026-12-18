@@ -63,7 +63,7 @@ def test_theme_colours_follow_their_brightness(tmp_path):
             shape.fill.fore_color.brightness = brightness
 
     doc = svg.Document.open(_deck(tmp_path, build))
-    fills = [svg.Color.parse(str(e.get("fill"))) for e in doc.root.iter() if e.tag == "path"]
+    fills = [svg.Color.from_string(str(e.get("fill"))) for e in doc.root.iter() if e.tag == "path"]
     lightness = [max(c.r, c.g, c.b) + min(c.r, c.g, c.b) for c in fills]
     assert len(fills) == 3 and lightness[1] > lightness[0] > lightness[2]
 

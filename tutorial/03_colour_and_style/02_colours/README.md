@@ -29,12 +29,12 @@ row
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="320"></p>
 
-`svg.Color.parse` reads any colour text: hex, `rgb(...)`, `hsl(...)` or `oklch(...)`. OKLCH is lightness,
+`svg.Color.from_string` reads any colour text: hex, `rgb(...)`, `hsl(...)` or `oklch(...)`. OKLCH is lightness,
 chroma (how colourful) and hue (the angle round the colour wheel), so it is easy to reason about.
 
 ```python
-teal = svg.Color.parse("#0f766e")
-sky = svg.Color.parse("oklch(75% 0.12 230)")
+teal = svg.Color.from_string("#0f766e")
+sky = svg.Color.from_string("oklch(75% 0.12 230)")
 print(teal.to_css("oklch", precision=3), sky.hex)
 ```
 

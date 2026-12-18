@@ -62,7 +62,7 @@ class Transform(TransformBuilders, Drawable):
         self._ops: list[TransformOp] = list(ops)
 
     @classmethod
-    def parse(cls, text: str) -> Transform:
+    def from_string(cls, text: str) -> Transform:
         """Parse a ``transform`` attribute value.
 
         Parameters
@@ -87,7 +87,7 @@ class Transform(TransformBuilders, Drawable):
         Examples
         --------
         >>> from svgwriter.model.transform import Transform
-        >>> str(Transform.parse("translate(5) scale(2)"))
+        >>> str(Transform.from_string("translate(5) scale(2)"))
         'translate(5) scale(2)'
         """
         return parse_transform(text)

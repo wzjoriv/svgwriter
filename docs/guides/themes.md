@@ -527,7 +527,7 @@ tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badg
 
 | Kind | Forms |
 | --- | --- |
-| Colors | anything `svg.Color.parse` reads: names (`navy`), hex (`#0f766e`), `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`, `device-cmyk()` |
+| Colors | anything `svg.Color.from_string` reads: names (`navy`), hex (`#0f766e`), `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`, `device-cmyk()` |
 | Numbers | `12`, `0.5`, `.5`, optionally with a unit (`2px`, `1mm`, `0.5em`, see [lengths](#lengths-with-units)); no exponents |
 | Text | `'oklch'` or `"oklch"`, without escapes |
 | Conditions | `true`, `false` |

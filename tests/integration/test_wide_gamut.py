@@ -52,5 +52,5 @@ def test_pdf_paints_wide_gamut_colours_not_black():
     doc.rect(0, 0, 10, 10, fill=GREEN)
     pdf = svg.Document.from_string(doc.export("pdf"), "pdf")
     fills = [str(path.get("fill")).lower() for path in pdf.root.iter("path")]
-    assert fills[-1] == svg.Color.parse(GREEN).hex
+    assert fills[-1] == svg.Color.from_string(GREEN).hex
     assert "#000000" not in fills and "black" not in fills

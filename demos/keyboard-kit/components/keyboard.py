@@ -82,7 +82,7 @@ def case(keys: svg.Element, badge: svg.Element, *, padding: float, radius: float
     """
     well = svg.VStack(keys, padding=padding * 0.35, fill="plate", radius=radius * 0.4, measure="geometry")
     if glow is not None:
-        well.fill = glow.mix(svg.Color.parse("black"), 0.35)
+        well.fill = glow.mix(svg.Color.from_string("black"), 0.35)
         well.box.filter = svg.filters.glow(padding * 0.6, color=glow, opacity=0.7)
     body = svg.VStack(badge, well, gap=padding * 0.5, padding=padding, align="stretch", measure="geometry",
                       fill="case", radius=radius)

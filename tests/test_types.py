@@ -171,7 +171,7 @@ ease: svg.types.EaseName = "ease-in"
 reveal_type(ease)
 space: svg.types.ColorSpaceName = "oklch"
 reveal_type(space)
-reveal_type(svg.Color.parse("red").mix("blue", space="hsl", hue="longer"))
+reveal_type(svg.Color.from_string("red").mix("blue", space="hsl", hue="longer"))
 paint: svg.types.PaintLike = "red"
 reveal_type(paint)
 doc = svg.Document(100, 100)

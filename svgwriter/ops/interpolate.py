@@ -59,7 +59,7 @@ def interpolate(a: T, b: T, t: float) -> T:
     >>> import svgwriter as svg
     >>> svg.interpolate(0, 10, 0.25)
     2.5
-    >>> svg.interpolate(svg.Color.parse("red"), svg.Color.parse("blue"), 0.5).hex
+    >>> svg.interpolate(svg.Color.from_string("red"), svg.Color.from_string("blue"), 0.5).hex
     '#800080'
     >>> svg.interpolate(svg.circle(0, 0, 2), svg.circle(10, 0, 4), 0.5).r
     3.0

@@ -97,7 +97,7 @@ def test_replacing_a_builtin_and_restoring_it():
         return a
 
     try:
-        assert svg.interpolate(svg.Color.parse("red"), svg.Color.parse("blue"), 0.9).hex == "#ff0000"
+        assert svg.interpolate(svg.Color.from_string("red"), svg.Color.from_string("blue"), 0.9).hex == "#ff0000"
     finally:
         svg.registry.interpolator.unregister("color")
     assert svg.interpolate("red", "blue", 0.5).hex == "#800080"

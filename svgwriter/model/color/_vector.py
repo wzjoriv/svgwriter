@@ -213,7 +213,7 @@ class ColorArrays:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Color.parse("#ff000080").alpha, svg.Color([[1, 0, 0]] * 2).alpha
+        >>> svg.Color.from_string("#ff000080").alpha, svg.Color([[1, 0, 0]] * 2).alpha
         (0.5019607843137255, None)
         """
         colors = cast("Color", self)

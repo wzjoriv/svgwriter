@@ -205,7 +205,7 @@ def test_value_objects_draw_themselves():
     import svgwriter as svg
     from svgwriter.model.elements.structure import Pixels
 
-    objects = [svg.Color.parse("teal"), svg.PathData("M0 0 L10 10"), svg.BBox(0, 0, 10, 5),
+    objects = [svg.Color.from_string("teal"), svg.PathData("M0 0 L10 10"), svg.BBox(0, 0, 10, 5),
                svg.Matrix.rotate(30), Pixels.from_array(np.zeros((2, 3)))]
     doc = svg.Document(100, 100)
     for value in objects:

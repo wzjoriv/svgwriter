@@ -70,11 +70,11 @@ class ColorTones(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("#0f766e").tint(0.5).hex
+        >>> Color.from_string("#0f766e").tint(0.5).hex
         '#91b9b4'
-        >>> Color.parse("blue").tint(0).hex
+        >>> Color.from_string("blue").tint(0).hex
         '#0000ff'
-        >>> Color.parse("blue").tint(0.5, space="srgb").hex
+        >>> Color.from_string("blue").tint(0.5, space="srgb").hex
         '#8080ff'
         """
         from .color import Color
@@ -103,9 +103,9 @@ class ColorTones(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("#0f766e").shade(0.5).hex
+        >>> Color.from_string("#0f766e").shade(0.5).hex
         '#022926'
-        >>> Color.parse("#0f766e").shade(0.5, space="srgb").hex
+        >>> Color.from_string("#0f766e").shade(0.5, space="srgb").hex
         '#083b37'
         """
         from .color import Color
@@ -136,11 +136,11 @@ class ColorTones(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("#5a9ad0").posterize(2).hex
+        >>> Color.from_string("#5a9ad0").posterize(2).hex
         '#00ffff'
-        >>> Color.parse("#5a9ad0").posterize(5).hex
+        >>> Color.from_string("#5a9ad0").posterize(5).hex
         '#4080bf'
-        >>> Color.parse("#5a9ad0").posterize(2, space="srgb-linear").hex
+        >>> Color.from_string("#5a9ad0").posterize(2, space="srgb-linear").hex
         '#0000ff'
         """
         if steps < MIN_POSTERIZE_STEPS:
@@ -173,11 +173,11 @@ class ColorTones(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("#3366cc").sepia().hex
+        >>> Color.from_string("#3366cc").sepia().hex
         '#897a5f'
-        >>> Color.parse("#3366cc").sepia(0).hex
+        >>> Color.from_string("#3366cc").sepia(0).hex
         '#3366cc'
-        >>> Color.parse("#3366cc").sepia(space="srgb-linear").hex
+        >>> Color.from_string("#3366cc").sepia(space="srgb-linear").hex
         '#847d6f'
         """
         rows = [[i + (s - i) * amount for i, s in zip(ident, sep, strict=True)]

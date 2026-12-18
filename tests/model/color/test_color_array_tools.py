@@ -162,7 +162,7 @@ class TestArithmetic:
         names = ["tomato", "teal", "#80808080"]
         array = op(svg.Color(names), svg.colors.navy.with_alpha(1.0) + 0.5)
         for got, name in zip(array, names, strict=True):
-            want = op(svg.Color.parse(name), svg.colors.navy + 0.5)
+            want = op(svg.Color.from_string(name), svg.colors.navy + 0.5)
             np.testing.assert_allclose(got.channels, want.channels, atol=1e-9)
             assert got.a == want.a
 
@@ -177,9 +177,9 @@ class TestArithmetic:
         mapped = vivid.to_gamut()
         assert mapped.in_gamut.all() and mapped[2].hex == "#008080"
         for got, name in zip(mapped, ["color(display-p3 0 1 0)", "color(display-p3 1 0 0)"], strict=False):
-            single = svg.Color.parse(name).to_gamut()
+            single = svg.Color.from_string(name).to_gamut()
             assert single.in_gamut and got.hex == single.hex
-            lost = abs(single.to("oklch").channels[0] - svg.Color.parse(name).to("oklch").channels[0])
+            lost = abs(single.to("oklch").channels[0] - svg.Color.from_string(name).to("oklch").channels[0])
             assert lost < 0.05
 
 
@@ -187,7 +187,7 @@ class TestCompositing:
     @pytest.mark.parametrize("operator", ["over", "in", "out", "atop", "xor"])
     def test_composite_scalar_and_array_agree(self, operator):
         tops = svg.Color(["red", "#00ff0080", "#0000ff40"])
-        under = svg.Color.parse("#ffffff80")
+        under = svg.Color.from_string("#ffffff80")
         array = tops.composite(under, operator)
         for got, top in zip(array, tops, strict=True):
             want = top.composite(under, operator)
@@ -197,7 +197,7 @@ class TestCompositing:
     def test_blend_matches_feblend(self, mode):
         from svgwriter.ops import composite_rgba
 
-        top, under = svg.Color.parse("#3366cc80"), svg.Color.parse("#ccaa33")
+        top, under = svg.Color.from_string("#3366cc80"), svg.Color.from_string("#ccaa33")
         got = top.blend(under, mode)
         want = composite_rgba(np.asarray(top.rgba), np.asarray(under.rgba), mode)
         np.testing.assert_allclose(got.rgba, want, atol=1e-6)

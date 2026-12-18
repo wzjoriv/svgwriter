@@ -23,7 +23,7 @@ def test_assigning_changes_the_inline_declaration(box):
     box.stroke_width = 4
     assert box.style["fill"] == "blue" and box.style["stroke-width"] == 4
     assert box.attributes["fill"] == "#00ff00"
-    assert svg.Color.parse(str(box.computed("fill"))) == svg.Color.parse("blue")
+    assert svg.Color.from_string(str(box.computed("fill"))) == svg.Color.from_string("blue")
 
 
 def test_alpha_goes_to_the_inline_opacity(box):

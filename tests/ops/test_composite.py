@@ -160,7 +160,7 @@ def test_images_from_colour_data_take_filters(make, effect):
     assert doc.rasterize() == pytest.approx(plain.rasterize(), abs=2)
 
 
-@pytest.mark.parametrize("color", ["orange", svg.Color.parse("orange"), (1.0, 0.6470588, 0.0), (1.0, 0.6470588, 0.0, 1.0)])
+@pytest.mark.parametrize("color", ["orange", svg.Color.from_string("orange"), (1.0, 0.6470588, 0.0), (1.0, 0.6470588, 0.0, 1.0)])
 def test_pixels_composite_onto_a_color(color) -> None:
     grey = Pixels.from_array(np.full((3, 2, 3), 0.5))
     expected = grey.composite(np.array([[[1.0, 0.6470588, 0.0, 1.0]]]), "multiply")

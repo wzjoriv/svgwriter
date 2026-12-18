@@ -23,7 +23,7 @@ class TestPalette:
 
     def test_replace_rederives(self) -> None:
         p = Palette({"a": "red", "b": lambda p: p.a.darken(0.1)}).replace(a="blue")
-        assert p.b.hex == svg.Color.parse("blue").darken(0.1).hex
+        assert p.b.hex == svg.Color.from_string("blue").darken(0.1).hex
 
     @pytest.mark.parametrize(("sources", "message"), [
         ({"a": "{palette.missing}"}, "unknown reference"),

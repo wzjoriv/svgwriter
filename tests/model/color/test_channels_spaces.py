@@ -26,7 +26,7 @@ def test_one_class_for_every_shape(values, space, shape):
 
 
 def test_single_colours_keep_unclipped_channels():
-    p3 = svg.Color.parse("color(display-p3 0 1 0)")
+    p3 = svg.Color.from_string("color(display-p3 0 1 0)")
     assert p3.channels.tolist() == [0.0, 1.0, 0.0]
     assert p3.hex == "#00ff00"
     assert not p3.in_gamut
@@ -62,9 +62,9 @@ def test_single_colours_are_immutable():
 
 
 @pytest.mark.parametrize(("first", "second", "equal"), [
-    (svg.Color.parse("red"), svg.Color.parse("color(srgb 1 0 0)"), True),
-    (svg.Color.parse("red"), svg.Color.parse("red").to("oklch"), False),
-    (svg.Color.parse("red").to("srgb-linear").to("srgb"), svg.Color.parse("red"), True),
+    (svg.Color.from_string("red"), svg.Color.from_string("color(srgb 1 0 0)"), True),
+    (svg.Color.from_string("red"), svg.Color.from_string("red").to("oklch"), False),
+    (svg.Color.from_string("red").to("srgb-linear").to("srgb"), svg.Color.from_string("red"), True),
     (svg.Color(1, 0, 0), svg.Color(1, 0, 0, 1.0), True),
     (svg.Color(1, 0, 0), svg.Color(1, 0, 0, 0.5), False),
     (svg.Color(0.1, 0.2, 0.3), svg.Color(0.1 + 1e-12, 0.2, 0.3), True),
@@ -92,7 +92,7 @@ def test_arrays_are_unhashable():
 
 
 def test_repr_round_trips():
-    for color in (svg.Color.parse("red"), svg.Color.parse("#ff8000"), svg.Color([0.5, 0.1, 30], "oklch"),
+    for color in (svg.Color.from_string("red"), svg.Color.from_string("#ff8000"), svg.Color([0.5, 0.1, 30], "oklch"),
                   svg.Color([0.5, 0.1, 30], "oklch", alpha=0.25)):
         assert eval(repr(color), {"Color": svg.Color}) == color
 
@@ -134,7 +134,7 @@ def test_device_cmyk_text_keeps_ink():
 
 def test_cross_space_arithmetic_raises():
     with pytest.raises(TypeError, match=r"cannot add a srgb colour to a cmyk colour; convert one first"):
-        svg.Color([0, 0, 0, 1], space="cmyk") + svg.Color.parse("red")
+        svg.Color([0, 0, 0, 1], space="cmyk") + svg.Color.from_string("red")
 
 
 def test_unknown_icc_profile_without_fallback_raises():

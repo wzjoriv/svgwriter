@@ -107,7 +107,7 @@ strip.save("03_photo_colours.svg")
 
 # %%
 colors = astronaut.color
-one = svg.Color.parse("tomato")
+one = svg.Color.from_string("tomato")
 print(one.shape, colors.shape, colors[0, 0], colors.mean())
 
 # %% [markdown]
@@ -140,8 +140,8 @@ print("all inside sRGB:", vivid.in_gamut.all())
 # colour washes the whole portrait, and `multiply` darkens it like ink.
 
 # %%
-wash = svg.Color.parse("#f97316").over(colors, opacity=0.35)
-inked = svg.Color.parse("#93c5fd").blend(wash, "multiply")
+wash = svg.Color.from_string("#f97316").over(colors, opacity=0.35)
+inked = svg.Color.from_string("#93c5fd").blend(wash, "multiply")
 svg.Image(inked)
 
 # %% [markdown]

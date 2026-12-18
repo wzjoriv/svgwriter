@@ -74,9 +74,9 @@ class ColorChannels:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Color.parse("red").channels.tolist(), svg.Color([[0, 0, 1], [1, 1, 1]]).channels.shape
+        >>> svg.Color.from_string("red").channels.tolist(), svg.Color([[0, 0, 1], [1, 1, 1]]).channels.shape
         ([1.0, 0.0, 0.0], (2, 3))
-        >>> svg.Color.parse("color(display-p3 0 1 0)").channels.tolist()
+        >>> svg.Color.from_string("color(display-p3 0 1 0)").channels.tolist()
         [0.0, 1.0, 0.0]
         """
         return self._channels
@@ -91,9 +91,9 @@ class ColorChannels:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("red").space, Color.parse("oklch(0.7 0.3 145)").space
+        >>> Color.from_string("red").space, Color.from_string("oklch(0.7 0.3 145)").space
         ('srgb', 'oklch')
-        >>> Color.parse("oklch(0.7 0.3 145)").space.channels
+        >>> Color.from_string("oklch(0.7 0.3 145)").space.channels
         ('l', 'c', 'h')
         """
         return self._space
@@ -105,7 +105,7 @@ class ColorChannels:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("Tomato").name, Color(1, 0, 0).name
+        >>> Color.from_string("Tomato").name, Color(1, 0, 0).name
         ('tomato', None)
         """
         return self._name
@@ -134,7 +134,7 @@ class ColorChannels:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Color.parse("red").has_alpha, svg.Color([0, 0, 0], alpha=[0.5, 1]).has_alpha
+        >>> svg.Color.from_string("red").has_alpha, svg.Color([0, 0, 0], alpha=[0.5, 1]).has_alpha
         (False, True)
         """
         return self._alpha is not None
@@ -199,12 +199,12 @@ class ColorChannels:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Color.parse("black").to("cmyk").channels.round(2).tolist()
+        >>> svg.Color.from_string("black").to("cmyk").channels.round(2).tolist()
         [0.0, 0.0, 0.0, 1.0]
-        >>> red = svg.Color.parse("red").to("oklch")
+        >>> red = svg.Color.from_string("red").to("oklch")
         >>> red.space, red.hex
         ('oklch', '#ff0000')
-        >>> svg.Color.parse("red").to("display-p3").channels.round(4).tolist()
+        >>> svg.Color.from_string("red").to("display-p3").channels.round(4).tolist()
         [0.9175, 0.2003, 0.1386]
         >>> svg.Color([[1, 1, 1], [0, 0, 0]]).to("lab").channels[:, 0].round(2).tolist()
         [100.0, 0.0]
@@ -223,7 +223,7 @@ class ColorChannels:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("teal").in_gamut, Color.parse("color(display-p3 0 1 0)").in_gamut
+        >>> Color.from_string("teal").in_gamut, Color.from_string("color(display-p3 0 1 0)").in_gamut
         (True, False)
         """
         return all(-COORD_TOLERANCE <= c <= 1 + COORD_TOLERANCE for c in self._values("srgb"))
@@ -332,7 +332,7 @@ class ColorChannels:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("blue").hsl
+        >>> Color.from_string("blue").hsl
         (240.0, 1.0, 0.5)
         """
         h, light, s = colorsys.rgb_to_hls(*self.rgb)
@@ -363,9 +363,9 @@ class ColorChannels:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("black").luminance
+        >>> Color.from_string("black").luminance
         0.0
-        >>> round(Color.parse("white").luminance, 6)
+        >>> round(Color.from_string("white").luminance, 6)
         1.0
         """
 

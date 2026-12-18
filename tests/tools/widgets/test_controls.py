@@ -235,7 +235,7 @@ class TestDefaultsAreTheSource:
 
 
 def test_swatches_match_by_colour_and_pass_options_as_given() -> None:
-    chips = Swatches({"coral": svg.Color.parse("#f0603c"), "teal": "#0f9b8e"})
+    chips = Swatches({"coral": svg.Color.from_string("#f0603c"), "teal": "#0f9b8e"})
     assert chips.index("#F0603C") == 0 and chips.check("#0f9b8e") == "#0f9b8e"
     assert isinstance(chips.argument(chips.check("#f0603c")), svg.Color)
     with pytest.raises(ValueError, match="is not one of"):

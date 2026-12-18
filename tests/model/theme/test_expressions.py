@@ -32,23 +32,23 @@ def value(expression: str) -> object:
 
 class TestColors:
     @pytest.mark.parametrize(("expression", "expected"), [
-        ("lighten(#204060, 0.2)", svg.Color.parse("#204060").lighten(0.2)),
-        ("darken(navy, 0.5)", svg.Color.parse("navy").darken(0.5)),
-        ("tint(#0f766e, 0.3)", svg.Color.parse("#0f766e").tint(0.3)),
-        ("shade(#0f766e, 0.3)", svg.Color.parse("#0f766e").shade(0.3)),
-        ("mix(red, blue)", svg.Color.parse("red").mix("blue")),
-        ("mix(red, blue, 0.25, 'oklch')", svg.Color.parse("red").mix("blue", 0.25, space="oklch")),
-        ('mix(red, blue, 0.25, "oklab")', svg.Color.parse("red").mix("blue", 0.25, space="oklab")),
-        ("alpha(oklch(62.8% 0.2577 29.23), 0.5)", svg.Color.parse("oklch(62.8% 0.2577 29.23)").with_alpha(0.5)),
-        ("saturate(hsl(200, 40%, 50%), 0.3)", svg.Color.parse("hsl(200, 40%, 50%)").saturate(0.3)),
-        ("desaturate(rgb(200 30 30 / 0.5), 0.3)", svg.Color.parse("rgb(200 30 30 / 0.5)").desaturate(0.3)),
-        ("hue_shift(#ff0000, 120)", svg.Color.parse("#ff0000").hue_shift(120)),
-        ("complement(teal)", svg.Color.parse("teal").complement()),
-        ("grayscale(color(display-p3 1 0 0))", svg.Color.parse("color(display-p3 1 0 0)").grayscale()),
-        ("invert(device-cmyk(0 1 1 0))", svg.Color.parse("device-cmyk(0 1 1 0)").invert()),
-        ("readable(#fbbf24)", svg.Color.parse("#fbbf24").readable()),
-        ("readable(#fbbf24, '#1f2933', white)", svg.Color.parse("#fbbf24").readable("#1f2933", "white")),
-        ("if(is_dark(#111111), white, black)", svg.Color.parse("white")),
+        ("lighten(#204060, 0.2)", svg.Color.from_string("#204060").lighten(0.2)),
+        ("darken(navy, 0.5)", svg.Color.from_string("navy").darken(0.5)),
+        ("tint(#0f766e, 0.3)", svg.Color.from_string("#0f766e").tint(0.3)),
+        ("shade(#0f766e, 0.3)", svg.Color.from_string("#0f766e").shade(0.3)),
+        ("mix(red, blue)", svg.Color.from_string("red").mix("blue")),
+        ("mix(red, blue, 0.25, 'oklch')", svg.Color.from_string("red").mix("blue", 0.25, space="oklch")),
+        ('mix(red, blue, 0.25, "oklab")', svg.Color.from_string("red").mix("blue", 0.25, space="oklab")),
+        ("alpha(oklch(62.8% 0.2577 29.23), 0.5)", svg.Color.from_string("oklch(62.8% 0.2577 29.23)").with_alpha(0.5)),
+        ("saturate(hsl(200, 40%, 50%), 0.3)", svg.Color.from_string("hsl(200, 40%, 50%)").saturate(0.3)),
+        ("desaturate(rgb(200 30 30 / 0.5), 0.3)", svg.Color.from_string("rgb(200 30 30 / 0.5)").desaturate(0.3)),
+        ("hue_shift(#ff0000, 120)", svg.Color.from_string("#ff0000").hue_shift(120)),
+        ("complement(teal)", svg.Color.from_string("teal").complement()),
+        ("grayscale(color(display-p3 1 0 0))", svg.Color.from_string("color(display-p3 1 0 0)").grayscale()),
+        ("invert(device-cmyk(0 1 1 0))", svg.Color.from_string("device-cmyk(0 1 1 0)").invert()),
+        ("readable(#fbbf24)", svg.Color.from_string("#fbbf24").readable()),
+        ("readable(#fbbf24, '#1f2933', white)", svg.Color.from_string("#fbbf24").readable("#1f2933", "white")),
+        ("if(is_dark(#111111), white, black)", svg.Color.from_string("white")),
     ])
     def test_functions(self, expression: str, expected: svg.Color) -> None:
         assert palette_value(expression) == expected
@@ -58,7 +58,7 @@ class TestColors:
                            "edge": "= mix({palette.ink}, {palette.paper}, 0.6, 'oklab')"})
         assert palette.label.hex == "#ffffff"
         assert palette.replace(ink="#fde68a").label.hex == "#000000"
-        assert palette.edge == svg.Color.parse("#0f766e").mix("white", 0.6, space="oklab")
+        assert palette.edge == svg.Color.from_string("#0f766e").mix("white", 0.6, space="oklab")
 
     def test_builtin_derived_entries(self) -> None:
         sources = LIGHT.palette.sources

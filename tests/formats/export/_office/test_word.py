@@ -192,7 +192,7 @@ def test_shape_theme_colours_resolve_from_the_theme():
 
 def test_shape_theme_colours_follow_luminance_tint_and_shade():
     def fill_of(change):
-        return svg.Color.parse(str(_fill(_themed(
+        return svg.Color.from_string(str(_fill(_themed(
             fill=f'<a:solidFill><a:schemeClr val="accent1">{change}</a:schemeClr></a:solidFill>'))[0]))
 
     plain = fill_of("")

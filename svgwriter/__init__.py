@@ -106,7 +106,7 @@ from .model.attributes import (
     StyleSheet,
     ViewBox,
 )
-from .model.color import Color, PaintKeyword, parse_color, parse_paint
+from .model.color import Color, PaintKeyword
 from .model.elements import *  # noqa: F403
 from .model.elements import __all__ as _elements_all
 from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
@@ -249,9 +249,7 @@ __all__ = [
     "latex",
     "math",
     "parse",
-    "parse_color",
     "parse_file",
-    "parse_paint",
     "export",
     "colors",
     "component",

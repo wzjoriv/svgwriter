@@ -32,24 +32,24 @@ RED = "#ff0000"
     ("hsl(0.5turn 100% 50%)", "#00ffff"),
 ])
 def test_css_color_4_reference_values(text: str, expected: str) -> None:
-    assert svg.Color.parse(text).hex == expected
+    assert svg.Color.from_string(text).hex == expected
 
 
 def test_out_of_gamut_colors_are_clipped() -> None:
-    assert svg.Color.parse("color(display-p3 0 1 0)").hex == "#00ff00"
-    assert all(0.0 <= c <= 1.0 for c in svg.Color.parse("lab(100 -200 200)").rgb)
+    assert svg.Color.from_string("color(display-p3 0 1 0)").hex == "#00ff00"
+    assert all(0.0 <= c <= 1.0 for c in svg.Color.from_string("lab(100 -200 200)").rgb)
 
 
 @pytest.mark.parametrize("text", ["color(prophoto-rgb 1 0 0)", "oklch(1 2)", "lab(1 2 3 4 5)", "rgb(a b c)",
                                   "rgb(1 2 3 /)"])
 def test_bad_functions_are_rejected(text: str) -> None:
     with pytest.raises(ValueError):
-        svg.Color.parse(text)
+        svg.Color.from_string(text)
 
 
 class TestMix:
     def test_spaces(self) -> None:
-        red = svg.Color.parse("red")
+        red = svg.Color.from_string("red")
         assert red.mix("blue").hex == "#800080"
         assert red.mix("blue", space="srgb-linear").hex == "#bc00bc"
         assert red.mix("blue", space="srgb_linear").hex == "#bc00bc"
@@ -60,36 +60,36 @@ class TestMix:
 
     def test_unknown_space(self) -> None:
         with pytest.raises(ValueError, match="colour space"):
-            svg.Color.parse("red").mix("blue", space="linear")  # type: ignore[arg-type]
+            svg.Color.from_string("red").mix("blue", space="linear")  # type: ignore[arg-type]
 
     @pytest.mark.parametrize(("hue", "expected"), [("shorter", "#ff00ff"), ("longer", "#00ff00"),
                                                    ("increasing", "#00ff00"), ("decreasing", "#ff00ff")])
     @pytest.mark.parametrize("space", ["hsl", "hwb"])
     def test_hue_methods_in_hsl_and_hwb(self, space: str, hue: str, expected: str) -> None:
         # red is at 0 degrees and blue at 240: the short way passes 300 (magenta), the long way 120 (lime)
-        assert svg.Color.parse("red").mix("blue", space=space, hue=hue).hex == expected  # type: ignore[arg-type]
+        assert svg.Color.from_string("red").mix("blue", space=space, hue=hue).hex == expected  # type: ignore[arg-type]
 
     @pytest.mark.parametrize(("hue", "expected"), [("shorter", 326.64), ("longer", 146.64),
                                                    ("increasing", 146.64), ("decreasing", 326.64)])
     def test_oklch_hue_methods_match_css(self, hue: str, expected: float) -> None:
         # CSS Color 4 values of red and blue in OKLCH; the mixed hue is the mean of the adjusted hues
-        red, blue = svg.Color.parse("oklch(0.62796 0.25768 29.2339)"), svg.Color.parse("oklch(0.45201 0.31321 264.052)")
+        red, blue = svg.Color.from_string("oklch(0.62796 0.25768 29.2339)"), svg.Color.from_string("oklch(0.45201 0.31321 264.052)")
         lightness, chroma, mixed = red.mix(blue, space="oklch", hue=hue).to("oklch").channels  # type: ignore[arg-type]
         assert mixed == pytest.approx(expected, abs=0.01)
         assert (lightness, chroma) == pytest.approx((0.539985, 0.285445), abs=1e-5)
 
     def test_lch_mix_matches_css_color_5(self) -> None:
         # color-mix(in lch, peru 40%, palegoldenrod) is lch(79.7256 40.448 84.771) in CSS Color 5
-        mixed = svg.Color.parse("peru").mix("palegoldenrod", 0.6, space="lch")
+        mixed = svg.Color.from_string("peru").mix("palegoldenrod", 0.6, space="lch")
         assert svg.Color([79.7256, 40.448, 84.771], space="lch").delta(mixed) < 1e-3
 
     def test_mix_premultiplies_alpha_like_css_color_5(self) -> None:
         # color-mix(in srgb, rgb(255 0 0 / .5), blue) is rgb(85 0 170 / .75): the half-transparent red weighs half
-        mixed = svg.Color.parse("rgb(255 0 0 / 0.5)").mix("blue")
+        mixed = svg.Color.from_string("rgb(255 0 0 / 0.5)").mix("blue")
         assert mixed.a == pytest.approx(0.75)
         assert tuple(round(c * 255) for c in mixed.rgb) == (85, 0, 170)
         # color-mix(in hsl, hsl(0 100% 50% / .5), hsl(240 100% 50%)) is hsl(300 100% 50% / .75)
-        hsl = svg.Color.parse("hsl(0 100% 50% / 0.5)").mix("hsl(240 100% 50%)", space="hsl")
+        hsl = svg.Color.from_string("hsl(0 100% 50% / 0.5)").mix("hsl(240 100% 50%)", space="hsl")
         assert (hsl.hex, round(hsl.a, 2)) == ("#ff00ffbf", 0.75)
         # a fully transparent color adds alpha but no tint
         clear = svg.Color(0, 1, 0, 0).mix("red")
@@ -97,20 +97,20 @@ class TestMix:
         assert svg.Color(0, 1, 0, 0).mix(svg.Color(0, 0, 1, 0)).a == 0
 
     def test_opaque_mix_is_unchanged_by_premultiplying(self) -> None:
-        assert svg.Color.parse("red").mix("blue", space="oklab").hex == "#8c53a2"
+        assert svg.Color.from_string("red").mix("blue", space="oklab").hex == "#8c53a2"
 
     def test_grey_takes_the_other_hue(self) -> None:
-        tint = svg.Color.parse("oklch(0.6 0.2 30)").mix("white", 0.5, space="oklch")
+        tint = svg.Color.from_string("oklch(0.6 0.2 30)").mix("white", 0.5, space="oklch")
         assert tint.to("oklch").channels[2] == pytest.approx(30)
 
     def test_hue_method_needs_a_polar_space(self) -> None:
         with pytest.raises(ValueError, match="needs a space with a hue"):
-            svg.Color.parse("red").mix("blue", space="oklab", hue="longer")
+            svg.Color.from_string("red").mix("blue", space="oklab", hue="longer")
         with pytest.raises(ValueError, match="hue method"):
-            svg.Color.parse("red").mix("blue", space="oklch", hue="sideways")  # type: ignore[arg-type]
+            svg.Color.from_string("red").mix("blue", space="oklch", hue="sideways")  # type: ignore[arg-type]
 
     def test_to_css_takes_mix_names(self) -> None:
-        red = svg.Color.parse("red")
+        red = svg.Color.from_string("red")
         assert red.to_css("srgb_linear") == red.to_css("srgb-linear") == "color(srgb-linear 1 0 0)"
         assert red.to_css("xyz").startswith("color(xyz ")
         with pytest.raises(ValueError):
@@ -119,19 +119,19 @@ class TestMix:
 
 class TestAdjust:
     def test_hue_and_saturation(self) -> None:
-        red = svg.Color.parse("red")
+        red = svg.Color.from_string("red")
         assert red.hue_shift(240).hex == "#0000ff" and red.complement().hex == "#00ffff"
         assert red.desaturate(1).hex == "#808080" and red.desaturate(1).saturate(1).hex == RED
 
     def test_grey_and_invert(self) -> None:
-        grey = svg.Color.parse("#3366cc").grayscale()
+        grey = svg.Color.from_string("#3366cc").grayscale()
         assert grey.uint8[0] == grey.uint8[1] == grey.uint8[2]
-        assert svg.Color.parse("white").invert().hex == "#000000"
+        assert svg.Color.from_string("white").invert().hex == "#000000"
 
     def test_contrast_and_readable(self) -> None:
-        navy, yellow = svg.Color.parse("navy"), svg.Color.parse("yellow")
+        navy, yellow = svg.Color.from_string("navy"), svg.Color.from_string("yellow")
         assert navy.contrast(yellow) == pytest.approx(yellow.contrast(navy))
-        assert svg.Color.parse("white").contrast("white") == pytest.approx(1.0)
+        assert svg.Color.from_string("white").contrast("white") == pytest.approx(1.0)
         assert navy.is_dark and yellow.is_light
         assert navy.readable().hex == "#ffffff" and yellow.readable().hex == "#000000"
         assert navy.readable("#111111", "#eeeeee").hex == "#eeeeee"

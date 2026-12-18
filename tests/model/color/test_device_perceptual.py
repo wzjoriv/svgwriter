@@ -52,8 +52,8 @@ def test_colours_stay_in_their_space_and_change_lightness():
 
 
 def test_mix_converts_the_other_colour_into_this_space():
-    assert svg.Color.parse("white").mix(BLACK).space == "srgb"
-    assert BLACK.mix(svg.Color.parse("white")).space == "cmyk"
+    assert svg.Color.from_string("white").mix(BLACK).space == "srgb"
+    assert BLACK.mix(svg.Color.from_string("white")).space == "cmyk"
 
 
 def test_arrays_match_single_colours():
@@ -64,7 +64,7 @@ def test_arrays_match_single_colours():
 
 
 def test_grey_mix_in_oklab_stays_neutral():
-    grey = svg.Color.parse("#808080").mix("white", 0.5, space="oklab").to("oklab").channels
+    grey = svg.Color.from_string("#808080").mix("white", 0.5, space="oklab").to("oklab").channels
     assert grey[1:] == pytest.approx([0, 0], abs=1e-6)
 
 

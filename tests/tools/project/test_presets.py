@@ -186,7 +186,7 @@ def _contrasts(doc: svg.Document) -> dict[str, float]:
     import numpy as np
 
     def color(pixels: np.ndarray) -> svg.Color:
-        return svg.Color.parse("#" + "".join(f"{round(float(v) * 255):02x}" for v in pixels))
+        return svg.Color.from_string("#" + "".join(f"{round(float(v) * 255):02x}" for v in pixels))
 
     doc = svg.Document.from_string(doc.at(60).to_string())   # every animation settled
     full = doc.rasterize(background="white")

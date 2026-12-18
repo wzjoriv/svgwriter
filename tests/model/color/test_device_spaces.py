@@ -46,11 +46,11 @@ def test_ink_arithmetic_stays_in_cmyk():
     plates = svg.Color(np.ones((2, 2, 4)), space="cmyk") * [1, 1, 1, 0.5]
     assert plates.channels[..., 3].tolist() == [[0.5, 0.5], [0.5, 0.5]]
     with pytest.raises(TypeError, match="cannot multiply a cmyk colour by a srgb colour"):
-        black * svg.Color.parse("red")
+        black * svg.Color.from_string("red")
 
 
 def test_black_converts_to_black_ink_only():
-    ink = svg.Color.parse("black").to("cmyk")
+    ink = svg.Color.from_string("black").to("cmyk")
     assert ink.channels[:3] == pytest.approx([0, 0, 0], abs=1e-3) and ink["k"] > 0.9
 
 
@@ -90,7 +90,7 @@ def test_profile_space_must_match(press):
 
 
 def test_to_a_profile_and_back(press):
-    ink = svg.Color.parse("#e0612a").to(profile=press)
+    ink = svg.Color.from_string("#e0612a").to(profile=press)
     assert ink.space.profile is not None and ink.channels.shape == (4,)
     assert ink.delta("#e0612a") < 0.03
 
@@ -98,7 +98,7 @@ def test_to_a_profile_and_back(press):
 def test_icc_color_text_reads_profile_channels(press):
     ink = svg.Color("#f80 icc-color(press, 0, .47, 1, 0)", profiles={"press": press})
     assert ink.channels.tolist() == [0.0, 0.47, 1.0, 0.0]
-    assert svg.Color("#f80 icc-color(other, 1)", profiles={"press": press}) == svg.Color.parse("#f80")
+    assert svg.Color("#f80 icc-color(other, 1)", profiles={"press": press}) == svg.Color.from_string("#f80")
     with pytest.raises(ValueError, match=r"has 4 channels"):
         svg.Color("icc-color(press, 1)", profiles={"press": press})
 

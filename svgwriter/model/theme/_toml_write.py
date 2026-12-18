@@ -31,7 +31,7 @@ TomlValue = str | int | float | list[float] | list[str] | dict[str, Any]
 
 
 def _color(color: Color) -> str | list[float]:
-    exact = Color.parse(color.hex) == color
+    exact = Color.from_string(color.hex) == color
     return color.hex if exact else list(color.rgba)
 
 

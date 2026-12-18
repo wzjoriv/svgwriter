@@ -5,7 +5,7 @@ import pytest
 
 import svgwriter as svg
 
-TEAL = svg.Color.parse("#0f766e")
+TEAL = svg.Color.from_string("#0f766e")
 
 
 @pytest.mark.parametrize("method", ["tint", "shade"])
@@ -30,14 +30,14 @@ def test_tint_steps_are_even_in_oklab_lightness():
 
 
 def test_tint_of_a_wide_gamut_color_stays_wide():
-    green = svg.Color.parse("color(display-p3 0 1 0)")
+    green = svg.Color.from_string("color(display-p3 0 1 0)")
     assert not green.tint(0.1).in_gamut
     assert green.tint(0.1).space == "oklab"
 
 
 @pytest.mark.parametrize(("steps", "expected"), [(2, "#00ffff"), (3, "#8080ff"), (5, "#4080bf")])
 def test_posterize_rounds_each_channel_to_even_levels(steps, expected):
-    assert svg.Color.parse("#5a9ad0").posterize(steps).hex == expected
+    assert svg.Color.from_string("#5a9ad0").posterize(steps).hex == expected
 
 
 def test_posterize_needs_two_steps():
@@ -61,7 +61,7 @@ def test_gamma_raises_channels_to_a_power():
 
 
 def test_tint_and_shade_take_a_space():
-    blue = svg.Color.parse("blue")
+    blue = svg.Color.from_string("blue")
     assert blue.tint(0.5, space="srgb").hex == "#8080ff"
     assert blue.tint(0.5, space="srgb").hex != blue.tint(0.5).hex
     assert TEAL.shade(0.5, space="srgb").hex == "#083b37"
@@ -76,7 +76,7 @@ def test_tint_space_on_an_array():
 
 @pytest.mark.parametrize("method, args", [("posterize", (3,)), ("sepia", ()), ("gamma", (2,))])
 def test_channel_tones_default_to_srgb_and_take_rgb_spaces(method, args):
-    color = svg.Color.parse("#3366cc")
+    color = svg.Color.from_string("#3366cc")
     assert getattr(color, method)(*args, space="srgb").hex == getattr(color, method)(*args).hex
     assert getattr(color, method)(*args, space="srgb-linear").hex != getattr(color, method)(*args).hex
     assert getattr(color, method)(*args, space="display-p3").a == 1.0
