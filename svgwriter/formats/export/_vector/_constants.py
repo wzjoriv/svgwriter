@@ -23,6 +23,7 @@ __all__ = [
     "BLACK",
     "BOUNDS_RE",
     "BRACKETS",
+    "BRACKET_RE",
     "CAP_NAMES",
     "CHANNEL_MAX",
     "CLIP_TOLERANCE",
@@ -30,6 +31,8 @@ __all__ = [
     "COLORLET_RE",
     "COMMAND_PAINTS",
     "COMMENT_RE",
+    "NODE_FAMILY_KEY",
+    "NODE_FAMILY_RE",
     "COMPONENTS",
     "DASHES",
     "DASH_RE",
@@ -167,6 +170,7 @@ __all__ = [
     "SUBSET_RE",
     "SUPPORTED_BITS",
     "TEX_FAMILIES",
+    "TIKZ_FONT_COMMENT",
     "TEX_PT_PER_EM",
     "TEX_PT_PER_EX",
     "TEX_PT_PER_INCH",
@@ -412,6 +416,10 @@ RGB_SCALE: Final = 255.0
 PERCENT: Final = 100.0
 FULL_TURN: Final = 2 * math.pi
 COMMENT_RE: Final = re.compile(r"(?<!\\)%[^\n]*")
+NODE_FAMILY_KEY: Final = "svg font family"
+"""The option a font comment becomes on its node while reading, so the node keeps the named font."""
+NODE_FAMILY_RE: Final = re.compile(r"^(\s*\\node\[)(.*\};)% font-family: ([^\n]+)$", re.MULTILINE)
+"""A written text node with its trailing font comment: the opening, the rest of the line, the font name."""
 NODE_FONT_SIZE: Final = TEX_PT_PER_EM * PX_PER_TEX_PT
 NODE_BASELINE: Final = 0.35
 NODE_TEXT_HEIGHT: Final = 0.8 * NODE_FONT_SIZE
@@ -444,10 +452,14 @@ DIMENSION_RE: Final = re.compile(r"^\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*([a-z]{2})?\
 PATH_TOKEN_RE: Final = re.compile(r"\s*(\+\+|\+|--|\|-|-\||\.\.|[A-Za-z]+|.)", re.S)
 DASH_RE: Final = re.compile(r"(?:on|off)\s+([+-]?(?:\d+\.?\d*|\.\d+)\s*(?:[a-z]{2}(?![a-z]))?)")
 BRACKETS: Final = {"(": ")", "[": "]", "{": "}"}
+BRACKET_RE: Final = re.compile(r"[{}\[\]()]")
+"""Any bracket, so text without one is split at its commas directly."""
 PDF_LINK_KEY: Final = "SkAnnotationKey_URL"
 LINK_SLACK: Final = 1.0
 """User units an element may reach past a PDF link rectangle and still be read as inside the link."""
 BASE_ANCHORS: Final = {"base west": "start", "base": "middle", "base east": "end"}
+TIKZ_FONT_COMMENT: Final = "font-family: "
+"""Opens the comment after a TikZ text node that names its font, which LaTeX picks only by kind."""
 TEX_FAMILIES: Final = {r"\sffamily": "sans-serif", r"\rmfamily": "serif", r"\ttfamily": "monospace"}
 FONTSIZE_RE: Final = re.compile(r"\\fontsize\{([\d.]+)\}")
 CLIP_TOLERANCE: Final = 1e-3

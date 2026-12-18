@@ -336,14 +336,14 @@ class PathData(PathGeometry, Drawable, Sequence[PathCommand]):
 
     @cached_property
     def bbox(self) -> BBox | None:
-        """Approximate bounding box, or ``None`` for empty data.
+        """Exact bounding box, or ``None`` for empty data.
 
-        Computed from sampled outline points, so curves are approximate.
+        Computed from the segment ends and the analytic extremes of curves and arcs (:meth:`extremes`).
 
         Returns
         -------
         BBox or None
-            The box around the sampled points, or ``None`` when there are none.
+            The box around the outline, or ``None`` when there are no points.
 
         Examples
         --------
@@ -353,7 +353,7 @@ class PathData(PathGeometry, Drawable, Sequence[PathCommand]):
         >>> PathData().bbox is None
         True
         """
-        points = list(self.points())
+        points = list(self.extremes())
         return BBox.from_points(points) if points else None
 
     def __svgwriter__(self) -> Any:

@@ -69,6 +69,7 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
     dropped: list[str] = []
     for scene, (_, equations), animated, boxes, lines in zip(scenes, parts, animations, blocks, guides, strict=True):
         slide = deck.slides.add_slide(deck.slide_layouts[BLANK_LAYOUT])
+        slide.shapes.turbo_add_enabled = True
         place = Place(scale, pad_x + (width - scene.width) / 2, pad_y + (height - scene.height) / 2)
         drawn = drawn_ids([item[0] if isinstance(item, tuple) else item.source for item in scene.painted()]
                           + [run.source for run in scene.texts] + [box.source for box in boxes])

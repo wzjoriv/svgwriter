@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 from .._constants import PRIORITY_MARKUP, SVG_ROOT_RE
 from .._format import Format
 from .._sniff import gunzip_head, text_head
-from ._constants import GZIP_MAGIC, SPRITE_ID
+from ._constants import GZIP_MAGIC, SERIALIZE_OPTIONS, SPRITE_ID, SVG_READ_OPTIONS
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -158,7 +158,8 @@ def read_svg(data: bytes, **options: Any) -> Document:
 
 
 class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svgz",), binary=False,
-                interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP):
+                interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP,
+                write_options=SERIALIZE_OPTIONS, read_options=SVG_READ_OPTIONS):
     def write(self, document: Document, **options: Any) -> str:
         """SVG 1.1 text (links, ``<a>`` and ids preserved); options as :class:`~svgwriter.formats.io.SerializeOptions`."""
         return svg_text(document, **options)
@@ -175,14 +176,14 @@ class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svg
 
 
 class SpriteFormat(Format, name="sprite", extensions=(".sprite.svg",), binary=False, multipage=True,
-                   interactive=True, animated=True, links=True):
+                   interactive=True, animated=True, links=True, write_options=SERIALIZE_OPTIONS):
     def write(self, documents: Document | Sequence[Document], **options: Any) -> str:
         """One SVG holding each document as a ``<symbol>``: an icon sprite for ``<use href="sprite.svg#name"/>``."""
         return sprite(documents, **options)
 
 
 class SvgzFormat(Format, name="svgz", extensions=(".svgz",), interactive=True, animated=True,
-                 links=True):
+                 links=True, write_options=SERIALIZE_OPTIONS):
     def write(self, document: Document, **options: Any) -> bytes:
         """Gzip-compressed SVG."""
         return svgz(document, **options)

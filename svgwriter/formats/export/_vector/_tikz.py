@@ -8,7 +8,7 @@ import math
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._constants import DEFAULT_MITER_LIMIT, PX_PER_INCH
+from ...._internal._constants import DEFAULT_MITER_LIMIT, GENERIC_FAMILIES, PX_PER_INCH
 from ...._internal._flat._flatten import Item, flatten, to_cubic
 from ...._internal._flat._paints import Shading, _paint
 from ...._internal._losses import lost
@@ -26,6 +26,7 @@ from ._constants import (
     SHADING_TOLERANCE,
     TIKZ_CAPS,
     TIKZ_EMOJI_PIXELS,
+    TIKZ_FONT_COMMENT,
     TIKZ_FONT_PRECISION,
     TIKZ_JOINS,
     TIKZ_PRECISION,
@@ -72,8 +73,17 @@ def _family(family: str) -> str:
     return r"\sffamily"
 
 
+def _named_family(family: str) -> str | None:
+    """The first font name of a CSS family list, or None when it starts with a generic family."""
+    first = family.split(",")[0].strip().strip("'\"")
+    return first if first and first.lower() not in GENERIC_FAMILIES else None
+
+
 def _node(run: Any, color: Callable[[Color], str], tex_pt: float, fill: Color | None) -> str:
-    """A text run as a ``\\node`` anchored at its baseline start, sized, coloured (*fill*) and turned like the SVG."""
+    """A text run as a ``\\node`` anchored at its baseline start, sized, coloured (*fill*) and turned like the SVG.
+
+    LaTeX picks the family by kind (serif, sans or monospace); a named font is kept in a trailing comment.
+    """
     matrix = run.matrix
     size = run.size * math.sqrt(abs(matrix.determinant)) / tex_pt
     angle = math.degrees(math.atan2(matrix.b, matrix.a))
@@ -90,7 +100,9 @@ def _node(run: Any, color: Callable[[Color], str], tex_pt: float, fill: Color | 
         options.append(f"text opacity={_n(run.opacity)}")
     if abs(angle) > ANGLE_EPSILON:
         options.append(f"rotate={_n(-angle)}")
-    return f"  \\node[{', '.join(options)}] at ({_n(matrix.e)},{_n(matrix.f)}) {{{_escape(run.text)}}};"
+    named = _named_family(run.family)
+    comment = f"% {TIKZ_FONT_COMMENT}{named}" if named else ""
+    return f"  \\node[{', '.join(options)}] at ({_n(matrix.e)},{_n(matrix.f)}) {{{_escape(run.text)}}};{comment}"
 
 
 def _nodes(runs: list[Any], color: Callable[[Color], str], tex_pt: float, document: Document) -> list[str]:
@@ -215,7 +227,7 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
         return colors[key]
 
     body = []
-    simplified = 0
+    simplified = translucent = 0
     for item in [*scene.items, *color_glyph_cells(document, TIKZ_EMOJI_PIXELS)]:
         if not len(item.data):
             continue
@@ -223,6 +235,7 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
         if item.shading is not None:
             options += _shading_options(item.shading, color)
             simplified += not _shading_exact(item.shading)
+            translucent += any(opacity < 1 for opacity in item.shading.opacities)
             if item.fill_opacity < 1:
                 options.append(f"fill opacity={_n(item.fill_opacity)}")
         elif item.fill is not None:
@@ -251,6 +264,8 @@ def to_tikz(document: Document, *, standalone: bool = False, text: bool = True,
     _report_group_opacity(scene.items)
     lost("gradient reduced to a TikZ shading (two or three evenly spaced colours)",
          "gradients reduced to TikZ shadings (two or three evenly spaced colours)", simplified)
+    lost("gradient stop opacity dropped (TikZ shadings are opaque)",
+         "gradient stop opacities dropped (TikZ shadings are opaque)", translucent)
     # each line ends in % so \input-ing the picture adds no stray spaces before it
     definitions = [f"\\definecolor{{{name}}}{{{model}}}{{{','.join(map(str, values))}}}%"
                    for (model, values), name in colors.items()]

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 import svgwriter as svg
 from tests.conftest import wellformed
 
@@ -32,3 +34,19 @@ def test_one_theme_sheet_for_every_symbol() -> None:
 def test_a_single_document_and_the_file_name() -> None:
     assert "<symbol" in _icon("dot", "shape").export("sprite")
     assert svg.formats.writer("sprite").extensions == (".sprite.svg",)
+
+
+def test_the_sprite_extension_selects_the_sprite_format(tmp_path) -> None:
+    assert svg.formats.writer(tmp_path / "icons.sprite.svg").name == "sprite"
+    assert svg.formats.writer(tmp_path / "my.figure.svg").name == "svg"
+    one = _icon("dot", "shape").save(tmp_path / "one.sprite.svg")
+    assert '<symbol id="dot"' in one.read_text(encoding="utf-8")
+    many = svg.Document.save_all([_icon("a", "shape"), _icon("b", "shape")], tmp_path / "many.sprite.svg")
+    assert many.read_text(encoding="utf-8").count("<symbol") == 2
+    plain = _icon("dot", "shape").save(tmp_path / "plain.svg")
+    assert "<symbol" not in plain.read_text(encoding="utf-8")
+
+
+def test_several_documents_to_a_single_page_format_point_to_the_multi_page_ones(tmp_path) -> None:
+    with pytest.raises(ValueError, match=r"the png format holds one document; .*multi-page format: .*sprite.*pdf"):
+        svg.Document.save_all([_icon("a", "shape"), _icon("b", "shape")], tmp_path / "a.png")

@@ -5,6 +5,7 @@ TikZ source tokenizing: balanced groups, option lists, style definitions and dim
 from __future__ import annotations
 
 from ._constants import (
+    BRACKET_RE,
     BRACKETS,
     DIMENSION_RE,
     MAX_STYLE_DEPTH,
@@ -23,6 +24,9 @@ Pair = tuple[str, str | None]
 def _balanced(text: str, start: int) -> tuple[str, int]:
     """The text inside the bracket opening at *start*, and the index after its closer."""
     opener, closer = text[start], BRACKETS[text[start]]
+    end = text.find(closer, start + 1)
+    if end >= 0 and text.find(opener, start + 1, end) < 0:
+        return text[start + 1:end], end + 1
     depth = 0
     for i in range(start, len(text)):
         depth += (text[i] == opener) - (text[i] == closer)
@@ -41,6 +45,8 @@ def _unbrace(text: str) -> str:
 
 def _split(text: str) -> list[str]:
     """Split *text* at commas outside braces, brackets and parentheses."""
+    if BRACKET_RE.search(text) is None:
+        return [part.strip() for part in text.split(",") if part.strip()]
     parts, depth, current = [], 0, []
     for char in text:
         depth += (char in "{[(") - (char in "}])")

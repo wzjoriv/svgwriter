@@ -4,6 +4,7 @@ Walking, normalizing, sampling and node editing of path data.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterator
 from dataclasses import replace
 from typing import TYPE_CHECKING, Final
@@ -13,8 +14,8 @@ import numpy as np
 from ..transform.matrix import Matrix, Point
 from ..transform.transform import as_transform
 from ._affine import transform_commands
-from ._constants import ARC_SAMPLES, CURVE_SAMPLES
-from .arc import endpoint_to_center
+from ._constants import ARC_SAMPLES, ARC_TURN_SPAN, CURVE_EPSILON, CURVE_SAMPLES
+from .arc import CenterArc, endpoint_to_center
 from .commands import (
     ArcTo,
     ClosePath,
@@ -52,6 +53,37 @@ def _quadratic(p0: Point, p1: Point, p2: Point, t: float) -> Point:
         u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
         u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y,
     )
+
+
+def _cubic_roots(a: float, b: float, c: float, d: float) -> list[float]:
+    """The parameters in (0, 1) where one coordinate of a cubic Bezier with controls *a* to *d* turns."""
+    qa, qb, qc = -a + 3 * b - 3 * c + d, 2 * (a - 2 * b + c), b - a
+    if abs(qa) < CURVE_EPSILON:
+        return [-qc / qb] if abs(qb) > CURVE_EPSILON and 0 < -qc / qb < 1 else []
+    discriminant = qb * qb - 4 * qa * qc
+    if discriminant < 0:
+        return []
+    root = discriminant ** 0.5
+    return [t for t in ((-qb + root) / (2 * qa), (-qb - root) / (2 * qa)) if 0 < t < 1]
+
+
+def _quadratic_root(a: float, b: float, c: float) -> list[float]:
+    """The parameter in (0, 1) where one coordinate of a quadratic Bezier with controls *a* to *c* turns."""
+    denominator = a - 2 * b + c
+    return [(a - b) / denominator] if abs(denominator) > CURVE_EPSILON and 0 < (a - b) / denominator < 1 else []
+
+
+def _arc_turns(arc: CenterArc) -> list[float]:
+    """The parameters in (0, 1) where *arc* reaches its extreme x or y."""
+    phi = math.radians(arc.rotation)
+    cos_phi, sin_phi = math.cos(phi), math.sin(phi)
+    turns = []
+    for base in (math.atan2(-arc.ry * sin_phi, arc.rx * cos_phi), math.atan2(arc.ry * cos_phi, arc.rx * sin_phi)):
+        for k in range(-ARC_TURN_SPAN, ARC_TURN_SPAN + 1):
+            t = (base + k * math.pi - arc.start_angle) / arc.sweep if arc.sweep else -1.0
+            if 0 < t < 1:
+                turns.append(t)
+    return turns
 
 
 def _pairs(command: PathCommand) -> list[tuple[str, str]]:
@@ -297,6 +329,51 @@ class PathGeometry:
             result.append(command)
             previous = command
         return PathData(result)
+
+    def extremes(self) -> Iterator[Point]:
+        """Iterate the points that bound the outline: every segment's ends and the turning points of its curves.
+
+        The box around them is exact: curves contribute the points where their x or y turns, found
+        analytically, instead of samples.
+
+        Yields
+        ------
+        Point
+            Segment ends and curve extremes.
+
+        See Also
+        --------
+        points : Points sampled along the outline.
+
+        Examples
+        --------
+        >>> from svgwriter.model.pathdata import PathData
+        >>> [tuple(p) for p in PathData("M0 0 Q5 10 10 0").extremes()]
+        [(0.0, 0.0), (5.0, 5.0), (10.0, 0.0)]
+        """
+        current = start = ORIGIN
+        for command in self.normalize():
+            if isinstance(command, ClosePath):
+                current = start
+                continue
+            if isinstance(command, MoveTo):
+                start = Point(command.x, command.y)
+            end = Point(command.x, command.y)  # type: ignore[attr-defined]
+            if isinstance(command, CurveTo):
+                c1, c2 = Point(command.x1, command.y1), Point(command.x2, command.y2)
+                for t in (*_cubic_roots(current.x, c1.x, c2.x, end.x), *_cubic_roots(current.y, c1.y, c2.y, end.y)):
+                    yield _cubic(current, c1, c2, end, t)
+            elif isinstance(command, QuadTo):
+                c1 = Point(command.x1, command.y1)
+                for t in (*_quadratic_root(current.x, c1.x, end.x), *_quadratic_root(current.y, c1.y, end.y)):
+                    yield _quadratic(current, c1, end, t)
+            elif isinstance(command, ArcTo):
+                arc = endpoint_to_center(current, end, command.rx, command.ry, command.rotation, command.large_arc,
+                                         command.sweep)
+                if arc is not None:
+                    yield from (arc.at(t) for t in _arc_turns(arc))
+            yield end
+            current = end
 
     def points(self) -> Iterator[Point]:
         """Iterate points sampled along the path's outline.

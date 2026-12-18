@@ -4,7 +4,7 @@ Video files: the document's SMIL animation rendered frame by frame and encoded t
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from .._format import Format
 
@@ -22,7 +22,7 @@ class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m
 
     def write(self, document: Document, *, container: str = "mp4", fps: float | None = None,
               duration: float | None = None, renderer: Renderer | str = "skia", ffmpeg: str | None = None,
-              cache: bool = True, **options: Any) -> bytes:
+              cache: bool = True) -> bytes:
         """Video (MP4, WebM, MOV): the SMIL animation, rendered frame by frame through ffmpeg.
 
         Parameters
@@ -33,8 +33,6 @@ class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m
             ``"mp4"``, ``"webm"``, ``"mov"`` or ``"m4v"``; set by the file extension. Defaults to ``"mp4"``.
         fps, duration, renderer, ffmpeg, cache
             As for :meth:`Document.to_video <svgwriter.Document.to_video>`.
-        **options
-            Not used; given ones raise.
 
         Returns
         -------
@@ -49,8 +47,6 @@ class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m
         >>> doc.save("fade.webm", fps=12)  # doctest: +SKIP
         PosixPath('fade.webm')
         """
-        if options:
-            raise TypeError(f"video export takes no option {next(iter(options))!r}")
         from ...motion.video.animation import DEFAULT_FPS
 
         footage = document.to_video(fps=fps or DEFAULT_FPS, duration=duration, renderer=renderer, format=container,

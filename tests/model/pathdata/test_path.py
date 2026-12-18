@@ -90,6 +90,29 @@ def test_bbox_lines_and_curves() -> None:
     assert bbox.height == pytest.approx(5, abs=0.05)
 
 
+@pytest.mark.parametrize(("d", "expected"), [
+    ("M0 0 Q5 10 10 0", (0, 0, 10, 5)),
+    ("M0 0 C0 -10 10 -10 10 0", (0, -7.5, 10, 7.5)),
+    ("M0 0 C10 0 0 0 10 0", (0, 0, 10, 0)),
+    ("M0 0 A5 5 0 0 1 10 0", (0, -5, 10, 5)),
+    ("M0 0 A5 5 0 1 1 0 10", (0, 0, 5, 10)),
+    ("M5 0 A5 5 0 1 1 0 5", (0, 0, 10, 10)),
+    ("M0 0 A10 5 90 0 1 0 20", (0, 0, 5, 20)),
+])
+def test_bbox_is_exact(d: str, expected: tuple[float, float, float, float]) -> None:
+    box = PathData(d).bbox
+    assert box is not None
+    assert (box.x, box.y, box.width, box.height) == pytest.approx(expected, abs=1e-9)
+
+
+def test_bbox_matches_dense_samples() -> None:
+    data = PathData("M3 4 C40 -30 -20 60 50 10 Q90 -40 70 30 A20 35 30 1 0 10 40 Z")
+    box = data.bbox
+    dense = svg.path(str(data)).exact_bbox
+    assert box is not None
+    assert (box.x, box.y, box.width, box.height) == pytest.approx(tuple(dense), abs=1e-3)
+
+
 def test_arc_center_conversion() -> None:
     arc = endpoint_to_center(Point(0, 0), Point(10, 0), 5, 5, 0, False, True)
     assert arc is not None

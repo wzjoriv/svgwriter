@@ -232,3 +232,30 @@ def test_combined_drawing_renders_alike():
     again = back.rasterize(pixels=SIZE, background="white")[..., :3]
     assert np.abs(original - again).mean() < 0.01
     _stable(text, back)
+
+
+def test_tikz_reports_dropped_stop_opacity() -> None:
+    doc = svg.Document(40, 20)
+    gradient = doc.defs.add(svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue", stop_opacity=0.3), id="g"))
+    doc.rect(0, 0, 40, 20, fill=gradient)
+    with pytest.warns(svg.errors.ExportLossWarning, match="1 gradient stop opacity dropped"):
+        doc.export("tikz")
+    opaque = svg.Document(40, 20)
+    solid = opaque.defs.add(svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"), id="g"))
+    opaque.rect(0, 0, 40, 20, fill=solid)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", svg.errors.ExportLossWarning)
+        opaque.export("tikz")
+
+
+def test_tikz_keeps_a_named_font_in_a_comment_and_reads_it_back() -> None:
+    doc = svg.Document(100, 40)
+    doc.text("Named", x=5, y=20, font_family="DejaVu Serif, serif", font_weight="bold")
+    doc.text("Generic", x=5, y=35, font_family="monospace")
+    source = str(doc.export("tikz"))
+    named, generic = [line for line in source.splitlines() if "\\node" in line]
+    assert named.endswith("{Named};% font-family: DejaVu Serif") and "\\rmfamily\\bfseries" in named
+    assert generic.endswith("{Generic};")
+    texts = [element for element in svg.Document.from_string(source, "tikz").root.iter() if element.tag == "text"]
+    assert [(text.get("font-family"), text.get("font-weight")) for text in texts] == [
+        ("DejaVu Serif, serif", "bold"), ("monospace", None)]
