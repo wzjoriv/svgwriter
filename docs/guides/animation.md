@@ -198,7 +198,7 @@ key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
 ```
 
 Interactions bundle these under a name: `el.interact.button()` dims an element under the pointer and
-flashes it when pressed, and `el.interact.highlight(color=...)` outlines it on hover (`el.interact("button")`
+flashes it when pressed, and `el.interact.highlight(stroke=...)` outlines it on hover (`el.interact("button")`
 takes the name as data). Register your own
 with `@svg.registry.interaction`:
 

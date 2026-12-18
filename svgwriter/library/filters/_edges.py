@@ -77,12 +77,12 @@ def outline(width: float = OUTLINE_WIDTH, *, color: ColorLike | None = None, opa
 
 
 @filter
-def emboss(strength: float = 1.0, **kwargs: Any) -> Filter:
+def emboss(amount: float = 1.0, **kwargs: Any) -> Filter:
     """A stamped-relief look: edges facing the light brighten, the others darken.
 
     Parameters
     ----------
-    strength : float, optional
+    amount : float, optional
         Scale of the relief kernel; 0 leaves the element unchanged. Defaults to 1.
     **kwargs
         Forwarded to :class:`~svgwriter.Filter`.
@@ -99,7 +99,7 @@ def emboss(strength: float = 1.0, **kwargs: Any) -> Filter:
     'feConvolveMatrix'
     """
     centre = len(EMBOSS_KERNEL) // 2
-    kernel = [value * strength if index != centre else 1.0 for index, value in enumerate(EMBOSS_KERNEL)]
+    kernel = [value * amount if index != centre else 1.0 for index, value in enumerate(EMBOSS_KERNEL)]
     return region(FeConvolveMatrix(kernel, 3, divisor=1, preserve_alpha=True), **kwargs)
 
 

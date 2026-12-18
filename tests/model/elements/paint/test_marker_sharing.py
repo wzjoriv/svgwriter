@@ -45,7 +45,7 @@ def test_gradients_patterns_and_filters_share_when_equal():
     doc = svg.Document(40, 20)
     for x in (0, 10, 20):
         doc.rect(x, 0, 10, 10, fill=svg.LinearGradient.horizontal("red", "blue"), filter=svg.filters.blur(2))
-        doc.rect(x, 10, 10, 10, fill=svg.patterns.hatch(gap=2, width=0.5))
+        doc.rect(x, 10, 10, 10, fill=svg.patterns.hatch(gap=2, stroke_width=0.5))
     assert _count(doc, "linearGradient") == 1
     assert _count(doc, "filter") == 1
     assert _count(doc, "pattern") == 1

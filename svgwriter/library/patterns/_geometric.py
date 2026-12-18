@@ -18,10 +18,10 @@ __all__ = ["checker", "crosshatch", "dots", "grid", "hatch", "stripes"]
 
 
 @pattern
-def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: float | None = None,
+def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_width: float | None = None,
             color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
             **kwargs: Any) -> Pattern:
-    """Parallel bands, *width* thick and *gap* apart, turned by *angle* degrees.
+    """Parallel bands, *stroke_width* thick and *gap* apart, turned by *angle* degrees.
 
     Parameters
     ----------
@@ -29,7 +29,7 @@ def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: fl
         Rotation of the bands in degrees; 0 gives vertical bands. Defaults to 45.
     gap : float, optional
         Space between bands, in user units. Defaults to 6.
-    width : float, optional
+    stroke_width : float, optional
         Thickness of a band. Defaults to None, which equals `gap`.
     color : Color or str, optional
         Band color. Defaults to None, which takes the theme `role`.
@@ -57,14 +57,14 @@ def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: fl
     >>> bands.get("width"), bands.get("patternTransform")
     (8, 'rotate(30)')
     """
-    thick = gap if width is None else width
+    thick = gap if stroke_width is None else stroke_width
     period = thick + gap
     return tile(period, period, [ink(Rect(0, 0, thick, period), color, role)], angle=angle, background=background,
                 **kwargs)
 
 
 @pattern
-def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: float = LINE_WIDTH,
+def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_width: float = LINE_WIDTH,
           color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
           **kwargs: Any) -> Pattern:
     """Thin parallel lines, as in a technical drawing's section fill.
@@ -75,7 +75,7 @@ def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: floa
         Rotation of the lines in degrees. Defaults to 45.
     gap : float, optional
         Space between lines. Defaults to 6.
-    width : float, optional
+    stroke_width : float, optional
         Line thickness. Defaults to 1.
     color, role, background, **kwargs
         As for :func:`stripes`.
@@ -95,18 +95,18 @@ def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: floa
     >>> svg.patterns.hatch(gap=3).get("width")
     4.0
     """
-    return stripes(angle=angle, gap=gap, width=width, color=color, role=role, background=background, **kwargs)
+    return stripes(angle=angle, gap=gap, stroke_width=stroke_width, color=color, role=role, background=background, **kwargs)
 
 
-def _lattice(angle: float, gap: float, width: float, color: ColorLike | None, role: str | None,
+def _lattice(angle: float, gap: float, stroke_width: float, color: ColorLike | None, role: str | None,
              background: ColorLike | None, kwargs: dict[str, Any]) -> Pattern:
-    period = gap + width
-    lines = [ink(Rect(0, 0, width, period), color, role), ink(Rect(0, 0, period, width), color, role)]
+    period = gap + stroke_width
+    lines = [ink(Rect(0, 0, stroke_width, period), color, role), ink(Rect(0, 0, period, stroke_width), color, role)]
     return tile(period, period, lines, angle=angle, background=background, **kwargs)
 
 
 @pattern
-def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width: float = LINE_WIDTH,
+def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_width: float = LINE_WIDTH,
                color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
                **kwargs: Any) -> Pattern:
     """Thin lines in two perpendicular directions, turned by *angle* degrees.
@@ -117,7 +117,7 @@ def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width:
         Rotation in degrees. Defaults to 45.
     gap : float, optional
         Space between lines. Defaults to 6.
-    width : float, optional
+    stroke_width : float, optional
         Line thickness. Defaults to 1.
     color, role, background, **kwargs
         As for :func:`stripes`.
@@ -137,11 +137,11 @@ def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, width:
     >>> len(svg.patterns.crosshatch().children)
     2
     """
-    return _lattice(angle, gap, width, color, role, background, kwargs)
+    return _lattice(angle, gap, stroke_width, color, role, background, kwargs)
 
 
 @pattern
-def grid(*, gap: float = 2 * DEFAULT_GAP, width: float = LINE_WIDTH, angle: float = 0.0,
+def grid(*, gap: float = 2 * DEFAULT_GAP, stroke_width: float = LINE_WIDTH, angle: float = 0.0,
          color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
          **kwargs: Any) -> Pattern:
     """Graph paper: horizontal and vertical lines *gap* apart.
@@ -150,7 +150,7 @@ def grid(*, gap: float = 2 * DEFAULT_GAP, width: float = LINE_WIDTH, angle: floa
     ----------
     gap : float, optional
         Cell size between lines. Defaults to 12.
-    width : float, optional
+    stroke_width : float, optional
         Line thickness. Defaults to 1.
     angle : float, optional
         Rotation in degrees. Defaults to 0.
@@ -168,7 +168,7 @@ def grid(*, gap: float = 2 * DEFAULT_GAP, width: float = LINE_WIDTH, angle: floa
     >>> svg.patterns.grid(gap=9).get("height")
     10.0
     """
-    return _lattice(angle, gap, width, color, role, background, kwargs)
+    return _lattice(angle, gap, stroke_width, color, role, background, kwargs)
 
 
 @pattern

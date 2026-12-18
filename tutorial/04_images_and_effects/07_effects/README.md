@@ -55,12 +55,12 @@ shapes
 
 <p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="480"></p>
 
-Effects are looks that combine several things at once: `glass`, `embossed`, `sticker`, `retro_print` and
-`spotlight` each set a gradient or pattern, a stroke, a filter made of filter presets and a small animation.
+Effects are looks that combine several things at once: `glass`, `embossed_metal`, `sticker`, `retro_print` and
+`spotlight_sweep` each set a gradient or pattern, a stroke, a filter made of filter presets and a small animation.
 Any filter also works as an effect of the same name: `el.effect.glow(4)` is `el.filter = svg.filters.glow(4)`.
 
 ```python
-LOOKS = (None, "glass", "embossed", "sticker", "retro_print", "spotlight")
+LOOKS = (None, "glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep")
 
 
 def sample(look: str | None) -> svg.VStack:

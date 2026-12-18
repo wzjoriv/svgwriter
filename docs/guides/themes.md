@@ -283,7 +283,7 @@ fill = {gradient = "theme", angle = 90}
 
 Presets that leave colors to the theme work the same way outside roles: `svg.gradients.theme()`,
 `svg.gradients.blend()`, `svg.gradients.mesh()`, `svg.filters.duotone()` and effects such as `neon`, `glass` or
-`embossed` remember that they read the theme, and a document with another palette rebuilds them from its own
+`embossed_metal` remember that they read the theme, and a document with another palette rebuilds them from its own
 when it is written. A gradient made outside any `with theme:` block is dark in a dark document:
 
 ```python

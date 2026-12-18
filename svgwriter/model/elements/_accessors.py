@@ -339,7 +339,7 @@ class Interactions(PresetAccessor[R_co]):
     >>> key = doc.rect(5, 5, 50, 20, id="key").interact.button()
     >>> "#key:hover" in doc.to_string() and "key.mousedown" in doc.to_string()
     True
-    >>> doc.rect(5, 5, 50, 20).interact("highlight", color="crimson").tag
+    >>> doc.rect(5, 5, 50, 20).interact("highlight", stroke="crimson").tag
     'rect'
     """
 

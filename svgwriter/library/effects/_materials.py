@@ -119,7 +119,7 @@ def wind(element: Element, *, animate: bool = True) -> None:
 
 
 @effect
-def neon(element: Element, *, color: ColorLike | None = None, animate: bool = True) -> None:
+def neon(element: Element, color: ColorLike | None = None, *, blur: float | None = None, animate: bool = True) -> None:
     """A neon tube: the ``neon`` filter in *color*, on a pale core with a colored rim, and the odd flicker.
 
     Builds on :func:`svgwriter.filters.neon` (sized to the element), adding the tube's paint and the flicker.
@@ -130,6 +130,8 @@ def neon(element: Element, *, color: ColorLike | None = None, animate: bool = Tr
         The element, or a range of a text.
     color : Color or str, optional
         Tube color. Defaults to None, the current theme's accent color.
+    blur : float, optional
+        Radius of the tight glow, as in :func:`svgwriter.filters.neon`. Defaults to None, sized to the element.
     animate : bool, optional
         Flicker now and then. Defaults to True.
 
@@ -149,6 +151,6 @@ def neon(element: Element, *, color: ColorLike | None = None, animate: bool = Tr
     element.fill = tube.mix("white", NEON_TUBE)
     element.stroke = tube
     element.stroke_width = size(NEON_STROKE)
-    element.filter = FILTERS.get("neon")(tube, blur=size(NEON_BLUR), **size.area)
+    element.filter = FILTERS.get("neon")(tube, blur=size(NEON_BLUR) if blur is None else blur, **size.area)
     if animate:
         loop(element, "opacity", NEON_FLICKER, NEON_DURATION, discrete=True)

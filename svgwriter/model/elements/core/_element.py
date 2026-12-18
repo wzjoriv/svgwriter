@@ -241,8 +241,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         Examples
         --------
         >>> import svgwriter as svg
-        >>> _ = svg.rect(0, 0, 10, 10).interact.highlight(color="crimson")
-        >>> _ = svg.rect(0, 0, 10, 10).interact("highlight", color="crimson")
+        >>> _ = svg.rect(0, 0, 10, 10).interact.highlight(stroke="crimson")
+        >>> _ = svg.rect(0, 0, 10, 10).interact("highlight", stroke="crimson")
         """
         from .._accessors import Interactions
 

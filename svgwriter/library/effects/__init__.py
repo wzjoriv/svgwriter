@@ -32,14 +32,14 @@ from . import _elements, _looks, _materials  # noqa: F401
 
 if TYPE_CHECKING:
     from ._elements import fire, ice, smoke, snow
-    from ._looks import embossed, glass, retro_print, spotlight, sticker
+    from ._looks import embossed_metal, glass, retro_print, spotlight_sweep, sticker
     from ._materials import metal, neon, wind
 
 __all__ = [
     "get",
     "list",
     "swatches",
-    "embossed",
+    "embossed_metal",
     "fire",
     "glass",
     "ice",
@@ -48,7 +48,7 @@ __all__ = [
     "retro_print",
     "smoke",
     "snow",
-    "spotlight",
+    "spotlight_sweep",
     "sticker",
     "wind",
 ]

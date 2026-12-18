@@ -260,7 +260,7 @@ class TestNeonBuildsOnTheFilter:
             svg.registry.filter.unregister("neon")
 
 
-LOOKS = ("glass", "embossed", "sticker", "retro_print", "spotlight")
+LOOKS = ("glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep")
 
 
 class TestCombinedLooks:
@@ -270,7 +270,7 @@ class TestCombinedLooks:
         assert "feOffset" in _filter_tags(card) and card.fill.element.find(svg.Animate) is not None
 
     def test_embossed(self) -> None:
-        badge = svg.circle(40, 40, 30).effect.embossed(base="gold")
+        badge = svg.circle(40, 40, 30).effect.embossed_metal(base="gold")
         tags = _filter_tags(badge)
         assert badge.fill.element.tag == "linearGradient"
         assert {"feSpecularLighting", "feTurbulence", "feDistantLight", "animate"} <= set(tags)
@@ -290,7 +290,7 @@ class TestCombinedLooks:
         assert turbulence.get("seed") == 2 and turbulence.find(svg.Animate).get("values") == "2;3;4;5"
 
     def test_spotlight_sweeps(self) -> None:
-        stage = svg.rect(0, 0, 80, 40).effect.spotlight()
+        stage = svg.rect(0, 0, 80, 40).effect.spotlight_sweep()
         lamp = stage.get("filter").element.find(svg.FeSpotLight)
         assert {child.get("attributeName") for child in lamp.children} == {"x", "pointsAtX"}
 
