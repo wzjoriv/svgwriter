@@ -133,14 +133,15 @@ Controls for hue; they appear while the notebook runs.
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
 
 Save the sheet, an animation that sweeps through the hues, and the app icons of the logo.
-Next: [10.1 Batches](../../10_advanced/01_batches/) draws thousands of shapes fast.
+This is the last lesson of the course: the [demos](https://github.com/wzjoriv/svgwriter/tree/main/demos) show
+whole projects to explore next.
 
 ```python
 if __name__ == "__main__":
-    sheet().save("04_brand_sheet.svg")
-    svg.sweep(sheet, hue=(0, 360), duration=4, fps=8).save("04_brand_hues.svg")
+    sheet().save("03_brand_sheet.svg")
+    svg.sweep(sheet, hue=(0, 360), duration=4, fps=8).save("03_brand_hues.svg")
     mark = logo(brand(40))
     for size in (32, 180, 512):
-        mark.save(f"04_icon-{size}.png", pixels=size)
-    mark.save("04_favicon.ico", sizes=(16, 32, 48))
+        mark.save(f"03_icon-{size}.png", pixels=size)
+    mark.save("03_favicon.ico", sizes=(16, 32, 48))
 ```

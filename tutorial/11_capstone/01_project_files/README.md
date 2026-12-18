@@ -1,9 +1,9 @@
-# Projects
+# Project files
 
 You will build: a complete design project, social media cards for a book club, started from a preset,
 changed by editing a data file and a theme, and built into PNG and SVG files.
 
-Run it from this folder with ``python projects.py``, or open ``projects.ipynb``. The project is made in a
+Run it from this folder with ``python project_files.py``, or open ``project_files.ipynb``. The project is made in a
 folder called ``01_book_club`` next to this file.
 
 In a terminal the same steps are three commands::
@@ -110,7 +110,7 @@ both
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
 
 Save the picture. Open `01_book_club` in your editor and run `svgwriter preview` inside it to keep going.
-Next: [9.2 Logo](../02_logo/) makes an app logo and every icon file it needs.
+Next: [11.2 Logo](../02_logo/) makes an app logo and every icon file it needs.
 
 ```python
 both.save("01_cards.svg")

@@ -1,18 +1,18 @@
-"""# Logo
+# Logo
 
 You will build: an app logo in light, dark and mono versions, plus the PNG sizes, favicon and app icons made
 from it.
 
 Run it from this folder with ``python logo.py``, or open ``logo.ipynb``.
-"""
 
+```python
 import svgwriter as svg
+```
 
-# %% [markdown]
-# The logo is a function of a theme, so its colours come from the theme's palette. With a single ink
-# (the `mono` theme) the mark is cut out of the tile instead.
+The logo is a function of a theme, so its colours come from the theme's palette. With a single ink
+(the `mono` theme) the mark is cut out of the tile instead.
 
-# %%
+```python
 SIZE = 100.0
 PADDING = 4.0
 VARIANTS = ("light", "dark", "mono")
@@ -44,37 +44,45 @@ def logo(theme: svg.Theme | str = "light") -> svg.Document:
     doc += mark.update(fill=palette.on_primary)
     doc += dot.update(fill=palette.accent)
     return doc
+```
 
+The default light variant.
 
-# %% [markdown]
-# The default light variant.
-
-# %%
+```python
 logo()
+```
 
-# %% [markdown]
-# The dark variant.
+<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
 
-# %%
+The dark variant.
+
+```python
 logo("dark")
+```
 
-# %% [markdown]
-# The mono variant, a single path.
+<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
 
-# %%
+The mono variant, a single path.
+
+```python
 logo("mono")
+```
 
-# %% [markdown]
-# Any theme works, including a variant made on the spot.
+<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
 
-# %%
+Any theme works, including a variant made on the spot.
+
+```python
 logo(svg.themes.get("light").replace(palette={"primary": "#7c3aed", "accent": "#f472b6"}))
+```
 
-# %% [markdown]
-# Every file a project needs comes from that one function: SVG versions, PNGs at many sizes, a favicon
-# and app icons. Next: [9.3 Widgets and explore](../03_widgets/widgets.py) adds sliders and buttons to a drawing.
+<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
 
-# %%
+Every file a project needs comes from that one function: SVG versions, PNGs at many sizes, a favicon
+and app icons. Next: [11.3 Project: brand
+kit](../03_project_brand_kit/) puts the whole course together in a brand kit.
+
+```python
 if __name__ == "__main__":
     for variant in VARIANTS:
         logo(variant).save(f"02_logo-{variant}.svg")
@@ -84,3 +92,4 @@ if __name__ == "__main__":
     light.save("02_favicon.ico", padding=PADDING, sizes=(16, 32, 48))
     light.save("02_logo.icns", padding=PADDING)
     light.save("02_apple-touch-icon.png", padding=PADDING, pixels=180, background=svg.themes.get("light").palette.primary)
+```
