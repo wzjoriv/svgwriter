@@ -41,6 +41,10 @@ class Mesh(Node):
         A name to find the mesh by. Defaults to None.
     visible : bool, optional
         Whether the mesh is drawn. Defaults to True.
+    render_order : int, optional
+        Which of two coplanar faces of different meshes shows: the higher order paints on top, so a
+        decal laid on a wall wins. Ties go to the material :attr:`~svgwriter.scene3d.Material.priority`.
+        Defaults to 0.
 
     Raises
     ------
@@ -56,8 +60,9 @@ class Mesh(Node):
     """
 
     def __init__(self, vertices: ArrayLike, faces: ArrayLike, *, material: Material | str | None = None,
-                 name: str | None = None, visible: bool = True) -> None:
+                 name: str | None = None, visible: bool = True, render_order: int = 0) -> None:
         super().__init__(name=name, visible=visible)
+        self.render_order = int(render_order)
         points = np.array(vertices, dtype=float)
         corners = np.array(faces, dtype=np.intp)
         if points.ndim != 2 or points.shape[1] != 3:
@@ -135,4 +140,5 @@ class Mesh(Node):
         grid = np.asarray(as_matrix_3d(matrix))
         points = transform_points(grid, self._vertices)
         faces = self._faces if np.linalg.det(grid[:3, :3]) >= 0 else self._faces[:, ::-1]
-        return Mesh(points, faces, material=self.material, name=self.name, visible=self.visible)
+        return Mesh(points, faces, material=self.material, name=self.name, visible=self.visible,
+                    render_order=self.render_order)

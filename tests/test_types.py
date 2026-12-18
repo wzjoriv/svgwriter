@@ -20,11 +20,11 @@ ALIASES = {
     "AlphaLike", "Anchor", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "Clock",
     "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EffectFunction",
     "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontVariantLigatures", "FontVariations", "FontWeight",
-    "FrameData", "Geometry", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "LayoutMeasure",
+    "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "LayoutMeasure",
     "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
-    "TransformLike", "Units", "Update", "ViewBoxLike",
+    "TransformLike", "Units", "Update", "ViewBoxLike", "Visibility3D",
 }
 
 ANY_ALLOWED = {

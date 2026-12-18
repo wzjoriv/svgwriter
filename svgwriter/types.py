@@ -91,6 +91,7 @@ __all__ = [
     "FontWeight",
     "FrameData",
     "Geometry",
+    "HiddenFaces",
     "HueMethod",
     "InterpolatorFunction",
     "Join",
@@ -128,6 +129,7 @@ __all__ = [
     "Units",
     "Update",
     "ViewBoxLike",
+    "Visibility3D",
 ]
 
 # geometry
@@ -137,6 +139,10 @@ PointsLike: TypeAlias = np.ndarray | Sequence[Sequence[float]]
 """An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""
 Point3DLike: TypeAlias = "tuple[float, float, float] | Sequence[float] | npt.NDArray[np.floating]"
 """A point or direction in 3D space: an ``(x, y, z)`` triple or a ``(3,)`` array."""
+Visibility3D: TypeAlias = Literal["exact", "sort"]
+"""How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""
+HiddenFaces: TypeAlias = Literal["drop", "keep"]
+"""What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
 PathDataLike: TypeAlias = PathData | str | Iterable[PathCommand]
