@@ -4,10 +4,9 @@ Office Math (OMML) to LaTeX, so equations read from PowerPoint and Word typeset 
 
 from __future__ import annotations
 
-import functools
 from typing import Any
 
-from ._constants import ACCENT_COMMANDS, FUNCTION_NAMES, LATEX_ESCAPES, M_NS
+from ._constants import ACCENT_COMMANDS, FUNCTION_NAMES, LATEX_ESCAPES, LATEX_SYMBOLS, M_NS
 
 __all__ = ["omml_to_latex"]
 
@@ -102,28 +101,8 @@ def _run(node: Any) -> str:
 def _symbol(character: str) -> str:
     if character in LATEX_ESCAPES:
         return LATEX_ESCAPES[character]
-    command = _commands().get(character)
-    return command + " " if command else character
-
-
-@functools.cache
-def _commands() -> dict[str, str]:
-    """LaTeX commands by the character they draw, the shortest spelling of each."""
-    try:
-        from latex2mathml.symbols_parser import SYMBOLS
-    except ImportError:
-        return {}
-    found: dict[str, str] = {}
-    for command, code in SYMBOLS.items():
-        if not (isinstance(code, str) and command.startswith("\\") and command[1:].isalpha()):
-            continue
-        try:
-            character = chr(int(code, 16))
-        except ValueError:
-            continue
-        if not character.isascii() and (character not in found or len(command) < len(found[character])):
-            found[character] = command
-    return found
+    command = LATEX_SYMBOLS.get(character, character)
+    return command + " " if command[:1] == "\\" and command[-1:].isalpha() else command
 
 
 def _fraction(node: Any) -> str:

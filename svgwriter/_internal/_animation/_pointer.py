@@ -11,7 +11,7 @@ from .._constants import NONE, USE_NESTING
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
-    from ...model.transform.matrix import Matrix
+    from ...model.transform.matrix import Matrix, Point
 
 __all__ = ["hit"]
 
@@ -38,8 +38,12 @@ def _number(chain: tuple[Element, ...], name: str, default: float) -> float:
         return default
 
 
-def _over(node: Element, chain: tuple[Element, ...], x: float, y: float) -> bool:
-    """Whether the pointer at local ``(x, y)`` is over *node*, a shape, text or image."""
+def _over(node: Element, chain: tuple[Element, ...], local: Point, outer: Point | None) -> bool:
+    """Whether the pointer is over *node*, a shape, text or image.
+
+    *local* is the pointer in the element's own coordinates (its transform undone) and *outer* the pointer in
+    its parent's, where its outline (own transform and clip applied) lies.
+    """
     from ...model.elements.shapes import Shape
     from ...model.elements.structure import Image
     from ...model.elements.text import Text
@@ -62,14 +66,15 @@ def _over(node: Element, chain: tuple[Element, ...], x: float, y: float) -> bool
             # SVG 1.1 hit-tests text by its character cells: their box, whether the glyphs are filled or stroked.
             use_fill = use_fill or use_stroke
         box = node.local_bbox
-        return use_fill and box is not None and box.x <= x <= box.x + box.width and box.y <= y <= box.y + box.height
+        return (use_fill and box is not None and box.x <= local.x <= box.x + box.width
+                and box.y <= local.y <= box.y + box.height)
     if not isinstance(node, Shape):
         return False
-    if use_fill and contains(node, x, y):
+    if use_fill and outer is not None and contains(node, outer.x, outer.y):
         return True
     if use_stroke:
         width = _number(chain, "stroke-width", _STROKE_WIDTH)
-        return width > 0 and contains(stroked(node, width), x, y)
+        return width > 0 and contains(stroked(node.local_outline(), width), local.x, local.y)
     return False
 
 
@@ -85,14 +90,14 @@ def _walk(node: Element, matrix: Matrix, chain: tuple[Element, ...], x: float, y
     """The chain from the topmost element hit under *node* up to the root, or None."""
     from ...model.elements.structure import Use
     from ...model.transform.matrix import Matrix
+    from .._render._viewports import viewport_matrix
 
     if _value((node,), "display", "inline") == NONE:
         return None
     own = getattr(node, "matrix", None)
-    if node.tag == "svg" and depth == 0:
-        here: Matrix = node.page_matrix  # type: ignore[attr-defined]
-    else:
-        here = matrix @ own if own is not None else matrix
+    here = matrix @ own if own is not None else matrix
+    if node.tag == "svg":
+        here = here @ viewport_matrix(node)
     if isinstance(node, Use):
         shown = node.referenced()
         if shown is None or depth > USE_NESTING:
@@ -105,8 +110,10 @@ def _walk(node: Element, matrix: Matrix, chain: tuple[Element, ...], x: float, y
             if found is not None:
                 return found
         return None
-    point = here.inverse().map(x, y) if here.determinant else None
-    if point is not None and _over(node, chain, point.x, point.y):
+    if not here.determinant:
+        return None
+    outer = matrix.inverse().map(x, y) if matrix.determinant else None
+    if _over(node, chain, here.inverse().map(x, y), outer):
         return chain
     return None
 

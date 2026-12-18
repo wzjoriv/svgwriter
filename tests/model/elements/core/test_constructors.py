@@ -77,3 +77,13 @@ class TestUnknownAttributeHints:
             _ = svg.text("A").fade_ot
         with pytest.raises(AttributeError, match="did you mean 'width'"):
             _ = svg.rect(0, 0, 1, 1).widht
+
+
+@pytest.mark.parametrize("make", [lambda: svg.text("A"), lambda: svg.Text("A"), lambda: svg.tspan("A")])
+def test_text_attribute_points_to_text_content(make) -> None:
+    element = make()
+    with pytest.raises(AttributeError, match="use 'text_content'"):
+        _ = element.text
+    with pytest.raises(AttributeError, match="use 'text_content'"):
+        element.text = "B"
+    assert element.text_content == "A"

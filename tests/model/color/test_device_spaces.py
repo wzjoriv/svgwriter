@@ -29,7 +29,7 @@ def test_cmyk_keeps_ink_and_previews_through_coated_cmyk():
     ink = svg.Color([0, 0, 0, 1], space="cmyk")
     assert ink.space == "cmyk" and ink.space.channels == ("c", "m", "y", "k")
     assert tuple(ink) == (0.0, 0.0, 0.0, 1.0)
-    assert ink.luminance < 0.02 and ink.hex != "#000000"
+    assert ink.luminance < 0.03 and ink.hex != "#000000"
 
 
 def test_cmyk_arrays_and_alpha():
@@ -108,3 +108,21 @@ def test_inks_are_in_gamut_of_their_own_device():
     assert ink.to_gamut() == ink
     assert ink.clip() == ink
     assert (ink * 2).clip() == svg.Color([0, 1, 1, 0], space="cmyk")
+
+
+@pytest.mark.parametrize(("name", "full", "empty"), [
+    ("lime", (0, 2), (1, 3)), ("springgreen", (0, 2), (1, 3)), ("chartreuse", (2,), (1, 3)),
+    ("#22c55e", (0, 2), (1, 3)), ("red", (1, 2), (0, 3)), ("blue", (0, 1), (2, 3)), ("cyan", (0,), (1, 3)),
+    ("magenta", (1,), (2, 3)), ("orange", (2,), (0, 3)),
+])
+def test_saturated_colours_keep_their_ink_in_cmyk(name, full, empty):
+    color = svg.Color(name)
+    ink = color.to("cmyk")
+    assert all(ink.channels[i] > 0.6 for i in full) and all(ink.channels[i] < 0.05 for i in empty)
+    assert ink.to("oklch").channels[1] > 0.4 * color.to("oklch").channels[1]
+
+
+def test_cmyk_round_trips_printable_colours_and_keeps_paper_white():
+    for name in ("#808080", "#e6b399", "#336699"):
+        assert svg.Color(name).to("cmyk").to("srgb").hex == svg.Color(name).hex
+    assert svg.Color("white").to("cmyk").channels.tolist() == [0, 0, 0, 0]

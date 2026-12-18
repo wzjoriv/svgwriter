@@ -44,7 +44,7 @@ def paint_ink(value: Any, precision: int, profiles: Mapping[bytes, str]) -> str 
     >>> from svgwriter.formats.io._color_profiles import paint_ink
     >>> paint_ink(svg.Color([0, 0.6, 0.9, 0], space="cmyk"), 4, {})
     'device-cmyk(0 0.6 0.9 0)'
-    >>> paint_ink("#e57e22 icc-color(press, 0, 0.6, 0.9, 0)", 4, {})
+    >>> paint_ink("#ed862e icc-color(press, 0, 0.6, 0.9, 0)", 4, {})
     'icc-color(press, 0, 0.6, 0.9, 0)'
     """
     if isinstance(value, Color):
@@ -61,8 +61,8 @@ def paint_fallback(value: str) -> str:
     Examples
     --------
     >>> from svgwriter.formats.io._color_profiles import paint_fallback
-    >>> paint_fallback("#e57e22 device-cmyk(0 0.6 0.9 0)")
-    '#e57e22'
+    >>> paint_fallback("#ed862e device-cmyk(0 0.6 0.9 0)")
+    '#ed862e'
     """
     index = _marked(value)
     return value[:index].strip() if index > 0 else value
@@ -128,7 +128,7 @@ def reopen_colors(root: Element) -> None:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.formats.io._color_profiles import reopen_colors
-    >>> rect = svg.rect(0, 0, 1, 1, fill="#e57e22 device-cmyk(0 0.6 0.9 0)")
+    >>> rect = svg.rect(0, 0, 1, 1, fill="#ed862e device-cmyk(0 0.6 0.9 0)")
     >>> reopen_colors(rect)
     >>> rect.attributes["fill"].space
     'cmyk'
