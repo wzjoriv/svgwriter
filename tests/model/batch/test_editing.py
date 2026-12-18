@@ -55,3 +55,18 @@ def test_flips_mirror_each_item_like_single_elements(flip, compact):
     getattr(bars, flip)()
     singles = [getattr(svg.rect(x, y, 10, 2), flip)() for x, y in ((0, 0), (20, 5))]
     assert bars.column("transform").tolist() == [[s.matrix.a, s.matrix.b, s.matrix.c, s.matrix.d, s.matrix.e, s.matrix.f] for s in singles]
+
+
+def test_color_lists_take_color_objects():
+    dots = svg.batch.circles([0, 1], 0, 1, fill=[svg.Color("red"), "blue"])
+    assert dots.column("fill").tolist() == ["#ff0000", "#0000ff"]
+    dots.set(stroke=(svg.Color("green"), svg.Color("#ff000080")))
+    assert dots.column("stroke").tolist() == ["#008000", "#ff0000"]
+    assert dots.column("stroke-opacity").round(2).tolist() == [1.0, 0.5]
+
+
+def test_one_paint_server_per_item_is_refused_clearly():
+    shade = svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"))
+    with pytest.raises(TypeError, match="one linearGradient for all its items"):
+        svg.batch.circles([0, 1], 0, 1, fill=[shade, shade])
+    assert "url(#" in markup(svg.batch.circles([0, 1], 0, 1, fill=shade))

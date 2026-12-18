@@ -110,6 +110,29 @@ def is_color_column(value: Any) -> bool:
     return isinstance(value, (list, tuple)) and not _is_numeric_color(value)
 
 
+def _color_items(value: Any) -> np.ndarray:
+    """A color list as an object array, keeping :class:`Color` objects whole.
+
+    Raises
+    ------
+    TypeError
+        If an item is a paint server (gradient or pattern): a batch takes one for all its items.
+    """
+    from ..elements.core import Element
+
+    if not isinstance(value, (list, tuple)):
+        return np.asarray(value, dtype=object)
+    items = np.empty(len(value), dtype=object)
+    for index, item in enumerate(value):
+        if isinstance(item, Element):
+            raise TypeError(f"a batch takes one {item.tag} for all its items, not one per item; pass it once "
+                            "(fill=gradient), or give each item a color")
+        items[index] = item
+    if any(isinstance(item, (list, tuple)) and not _is_numeric_color(item) for item in value):
+        return np.asarray(value, dtype=object)
+    return items
+
+
 def _unit_rgba(array: np.ndarray) -> np.ndarray:
     scaled = array / CHANNEL_MAX if array.dtype.kind in "iu" else array.astype(float)
     return np.clip(scaled, 0.0, 1.0)
@@ -122,7 +145,7 @@ def rgba_of(value: Any) -> np.ndarray:
         if unit.shape[-1] == RGB:
             unit = np.concatenate([unit, np.ones(unit.shape[:-1] + (1,))], axis=-1)
         return unit
-    items = np.asarray(value, dtype=object)
+    items = _color_items(value)
     flat = items.reshape(-1)
     known: dict[Any, tuple[float, ...]] = {}
     rows = [known[v] if v in known else known.setdefault(v, as_color(v).rgba) for v in flat.tolist()]
@@ -157,7 +180,7 @@ def hex_column(value: Sequence[Any] | np.ndarray) -> tuple[np.ndarray, np.ndarra
         rgba = rgba_of(value)
         alpha = rgba[..., RGB] if value.shape[-1] == RGBA else None
         return _hex(rgba[..., :RGB]), alpha
-    items = np.asarray(value, dtype=object)
+    items = _color_items(value)
     flat = items.reshape(-1)
     known: dict[Any, tuple[str, float]] = {}
     for item in set(flat.tolist()):
