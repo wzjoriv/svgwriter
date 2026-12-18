@@ -277,6 +277,14 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
             raise TypeError(f"a colour array of shape {self.shape} has no single swatch; index one colour first")
         return color_swatch(self)
 
+    def _repr_svg_(self) -> str | None:
+        """The swatch in a notebook; a colour array shows as text (its ``repr``)."""
+        return None if self._channels.ndim != 1 else super()._repr_svg_()
+
+    def _repr_png_(self) -> bytes | None:
+        """The swatch as PNG; None for a colour array."""
+        return None if self._channels.ndim != 1 else super()._repr_png_()
+
 
 def _restore(channels: np.ndarray, alpha: Any, space: ColorSpace, name: str | None, icc: str | None) -> Color:
     if channels.ndim == 1:
