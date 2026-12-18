@@ -16,7 +16,7 @@ from .._constants import (
     LATIN_EXTENDED_ADDITIONAL,
 )
 from .._platform import missing
-from ._font_constants import KERNING_CACHE, KERNING_FEATURES
+from ._font_constants import KERNING_CACHE, KERNING_FEATURES, LIGATURE_FEATURES, LIGATURE_KEYWORDS
 from ._font_match import axis_tag, variation_axes
 from ._fonts import color_font
 from ._outlines import glyph_outline
@@ -24,19 +24,20 @@ from ._outlines import glyph_outline
 if TYPE_CHECKING:
     from ...model.pathdata import PathData
 
-__all__ = ["ColorGlyphs", "harfbuzz", "hb_font", "needs_shaping", "pair_kerning", "shape_run"]
+__all__ = ["ShapedGlyphs", "harfbuzz", "hb_font", "ligature_css", "ligature_features", "needs_shaping", "pair_kerning", "shape_ligatures",
+           "shape_run"]
 
 
 @dataclass(frozen=True)
-class ColorGlyphs:
-    """The shaped glyphs of one cluster in a colour font (an emoji), which have no outline to trace.
+class ShapedGlyphs:
+    """The shaped glyphs of one cluster: a colour font's (an emoji), which have no outline to trace, or a ligature.
 
     Attributes
     ----------
     text : str
         The cluster's characters, for search and copy.
     font : skia.Font
-        The colour font at the text's size.
+        The font at the text's size.
     glyphs : tuple of int
         Glyph ids, usually one for the whole cluster.
     offsets : tuple of (float, float)
@@ -45,8 +46,8 @@ class ColorGlyphs:
     Examples
     --------
     >>> from svgwriter._internal._typography._fonts import font_for
-    >>> from svgwriter._internal._typography._shaping import ColorGlyphs
-    >>> ColorGlyphs("x", font_for("x", "sans-serif", 16), (1,), ((0.0, 0.0),)).glyphs
+    >>> from svgwriter._internal._typography._shaping import ShapedGlyphs
+    >>> ShapedGlyphs("x", font_for("x", "sans-serif", 16), (1,), ((0.0, 0.0),)).glyphs
     (1,)
     """
 
@@ -154,14 +155,14 @@ def needs_shaping(text: str) -> bool:
     return shaped and harfbuzz() is not None
 
 
-def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ColorGlyphs | None]]:
+def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ShapedGlyphs | None]]:
     """Shape *text* with HarfBuzz into one ``(outline, advance, colour glyphs)`` per character.
 
     The first character of each cluster carries its glyphs, already placed
     relative to the run's start; the last character carries the run's whole
     advance, so per-character layout code places the run as one piece. Glyphs
     of a colour font that have no outline (emoji) are returned as
-    :class:`ColorGlyphs` instead, to be drawn as real glyphs.
+    :class:`ShapedGlyphs` instead, to be drawn as real glyphs.
 
     Parameters
     ----------
@@ -172,7 +173,7 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ColorGlyphs |
 
     Returns
     -------
-    list of (PathData, float, ColorGlyphs or None)
+    list of (PathData, float, ShapedGlyphs or None)
         Outline, advance and colour glyphs for each character of *text*.
 
     Raises
@@ -214,7 +215,7 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ColorGlyphs |
             colors.setdefault(info.cluster, []).append((info.codepoint, x, y))
         pen += position.x_advance * scale
     starts = sorted({*outlines, *colors, len(text)})
-    result: list[tuple[PathData, float, ColorGlyphs | None]] = []
+    result: list[tuple[PathData, float, ShapedGlyphs | None]] = []
     for index in range(len(text)):
         parts = outlines.get(index, [])
         shape = sum(parts[1:], parts[0]) if parts else PathData()
@@ -222,6 +223,141 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ColorGlyphs |
         cluster = text[index:next((start for start in starts if start > index), len(text))]
         if index in colors and cluster.strip():
             glyphs = colors[index]
-            color = ColorGlyphs(cluster, font, tuple(g for g, _, _ in glyphs), tuple((x, y) for _, x, y in glyphs))
+            color = ShapedGlyphs(cluster, font, tuple(g for g, _, _ in glyphs), tuple((x, y) for _, x, y in glyphs))
         result.append((shape, pen if index == len(text) - 1 else 0.0, color))
+    return result
+
+
+def ligature_features(value: object) -> dict[str, bool] | None:
+    """HarfBuzz features for a computed ``font-variant-ligatures``, or None when it draws no ligatures.
+
+    ``normal`` turns on common and contextual ligatures; keywords then switch each kind on or off.
+    An unset property (None) also gives None: text then lays out glyph by glyph, without ligatures.
+
+    Parameters
+    ----------
+    value : object
+        The computed value: a keyword, space-separated keywords, a list of them, or None.
+
+    Returns
+    -------
+    dict of str to bool or None
+        Feature switches when a ligature feature is on.
+
+    Raises
+    ------
+    ValueError
+        If a keyword is not a ``font-variant-ligatures`` keyword.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._shaping import ligature_features
+    >>> ligature_features("normal")["liga"], ligature_features(None), ligature_features("none")
+    (True, None, None)
+    >>> ligature_features("no-common-ligatures discretionary-ligatures")["dlig"]
+    True
+    """
+    if value is None:
+        return None
+    features = dict(LIGATURE_FEATURES)
+    for word in ligature_css(value).split():
+        features.update(LIGATURE_KEYWORDS[word])
+    return features if any(features.values()) else None
+
+
+def ligature_css(value: object) -> str:
+    """A ``font-variant-ligatures`` value as CSS text, its keywords checked.
+
+    Parameters
+    ----------
+    value : object
+        A keyword, space-separated keywords, or a list of them.
+
+    Returns
+    -------
+    str
+        The keywords separated by spaces.
+
+    Raises
+    ------
+    ValueError
+        If a keyword is not a ``font-variant-ligatures`` keyword.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._shaping import ligature_css
+    >>> ligature_css(["common-ligatures", "no-contextual"])
+    'common-ligatures no-contextual'
+    """
+    words = (value if isinstance(value, str) else " ".join(map(str, value))).split()  # type: ignore[call-overload]
+    for word in words:
+        if word not in LIGATURE_KEYWORDS:
+            raise ValueError(f"unknown font-variant-ligatures keyword {word!r}; expected one of "
+                             f"{', '.join(LIGATURE_KEYWORDS)}")
+    return " ".join(words)
+
+
+def shape_ligatures(text: str, font: Any, features: dict[str, bool], *,
+                    kerning: bool = True) -> list[tuple[PathData, float, ShapedGlyphs | None]] | None:
+    """Shape *text* with ligature *features* into one ``(outline, advance, ligature)`` per character.
+
+    Each cluster is placed on its own: its first character carries the cluster's
+    outline and advance, and the characters a ligature joins after it carry
+    nothing. A ligature's first character also gets its glyphs as
+    :class:`ShapedGlyphs`, so real-text outputs (PDF) draw the ligature glyph.
+
+    Parameters
+    ----------
+    text : str
+        One run in a single font.
+    font : skia.Font
+        The font that draws the run, at its size.
+    features : dict of str to bool
+        HarfBuzz feature switches, from :func:`ligature_features`.
+    kerning : bool, optional
+        Apply the font's pair kerning. Defaults to True.
+
+    Returns
+    -------
+    list of (PathData, float, ShapedGlyphs or None) or None
+        Outline, advance and ligature glyphs for each character; None when no ligature forms
+        (or without ``uharfbuzz``), so the text keeps its glyph-by-glyph layout.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._typography._fonts import font_for
+    >>> from svgwriter._internal._typography._shaping import ligature_features, shape_ligatures
+    >>> shape_ligatures("ab", font_for("a", "sans-serif", 16), ligature_features("normal")) is None
+    True
+    """
+    from ...model.pathdata import PathData
+    from ...model.transform import Matrix
+
+    hb = harfbuzz()
+    if hb is None:
+        return None
+    shaper, units, _, _ = hb_font(font.getTypeface())
+    buffer = hb.Buffer()
+    buffer.add_str(text)
+    buffer.guess_segment_properties()
+    hb.shape(shaper, buffer, {**features, "kern": kerning})
+    infos, positions = buffer.glyph_infos, buffer.glyph_positions
+    clusters = sorted({info.cluster for info in infos})
+    if len(clusters) == len(text):
+        return None
+    scale = font.getSize() / units
+    glyphs: dict[int, list[tuple[int, float, float]]] = {}
+    advances: dict[int, float] = {}
+    for info, position in zip(infos, positions, strict=True):
+        x = advances.get(info.cluster, 0.0) + position.x_offset * scale
+        glyphs.setdefault(info.cluster, []).append((info.codepoint, x, -position.y_offset * scale))
+        advances[info.cluster] = advances.get(info.cluster, 0.0) + position.x_advance * scale
+    result: list[tuple[PathData, float, ShapedGlyphs | None]] = [(PathData(), 0.0, None)] * len(text)
+    for start, stop in zip(clusters, [*clusters[1:], len(text)], strict=True):
+        parts = [outline.transformed(Matrix.translate(x, y)) for gid, x, y in glyphs[start]
+                 if (outline := glyph_outline(font, gid)) is not None]
+        shape = sum(parts[1:], parts[0]) if parts else PathData()
+        joined = ShapedGlyphs(text[start:stop], font, tuple(g for g, _, _ in glyphs[start]),
+                              tuple((x, y) for _, x, y in glyphs[start])) if stop - start > 1 else None
+        result[start] = (shape, advances[start], joined)
     return result

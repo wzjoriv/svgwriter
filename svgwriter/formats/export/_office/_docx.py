@@ -23,8 +23,10 @@ from ._constants import (
     PIC,
     REL,
     TWIPS_PER_UNIT,
+    W14_NS,
     W_NS,
     WORD_KERN_ALL,
+    WORD_LIGATURES,
     WP,
     WPS,
     Z_ORDER_BASE,
@@ -168,10 +170,40 @@ def _text_run(number: int, run: Any) -> str:
     if run.source is None or kerns(run.source):
         properties += f'<w:kern w:val="{WORD_KERN_ALL}"/>'
     properties += f'<w:sz w:val="{max(round(size * HALF_POINTS_PER_UNIT), 1)}"/>'
+    ligatures = word_ligatures(run.ligatures)
+    if ligatures is not None:
+        properties += f'<w14:ligatures xmlns:w14="{W14_NS}" w14:val="{ligatures}"/>'
     content = (f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="{round(height * TWIPS_PER_UNIT)}" '
                f'w:lineRule="exact"/></w:pPr><w:r><w:rPr>{properties}</w:rPr>'
                f'<w:t xml:space="preserve">{escape(run.text)}</w:t></w:r></w:p>')
     return _anchor(number, "Text", left, top, width, height, angle, _text_shape(content, "t"))
+
+
+def word_ligatures(features: frozenset[str]) -> str | None:
+    """The ``w14:ligatures`` value of a run drawing the OpenType ligature *features*, or None for none.
+
+    Parameters
+    ----------
+    features : frozenset of str
+        The features the run turns on (see :attr:`TextRun.ligatures`).
+
+    Returns
+    -------
+    str or None
+        Word's name for the ligature kinds, such as ``"standardContextual"``, or ``"all"``.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._office._docx import word_ligatures
+    >>> word_ligatures(frozenset({"liga", "clig", "calt"})), word_ligatures(frozenset())
+    ('standardContextual', None)
+    """
+    kinds = [kind for kind, (tags, _) in WORD_LIGATURES.items() if features & set(tags)]
+    if not kinds:
+        return None
+    if len(kinds) == len(WORD_LIGATURES):
+        return "all"
+    return kinds[0] + "".join(kind.capitalize() for kind in kinds[1:])
 
 
 def _text_shape(content: str, anchor: str) -> str:

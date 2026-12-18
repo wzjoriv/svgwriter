@@ -274,9 +274,9 @@ def _layout(text: Element, rules: list[Rule] | None) -> list[GlyphBox]:
         pen_x += lists.value(char, "dx") or 0.0
         pen_y += lists.value(char, "dy") or 0.0
         if index in shaped:
-            outline, advance, color = shaped[index]
+            outline, advance, color, ligature = shaped[index]
         else:
-            (outline, advance), color = glyph_shape(char.char, *key), None
+            (outline, advance), color, ligature = glyph_shape(char.char, *key), None, None
             before, after = kerning.step(source, char.char, key)
             if before:
                 boxes[-1].advance += before
@@ -290,14 +290,14 @@ def _layout(text: Element, rules: list[Rule] | None) -> list[GlyphBox]:
             size = key[1]
             if _upright(char.char, source, rules):  # centred on the column, its em box hanging from the pen
                 boxes.append(GlyphBox(char.char, outline, pen_x - advance / 2 + rise, pen_y + VERTICAL_ASCENT * size,
-                                      angle, size, source, color))
+                                      angle, size, source, color, ligature))
                 pen_y += size + gap
             else:  # turned a quarter clockwise, centred on the column
                 boxes.append(GlyphBox(char.char, outline, pen_x - VERTICAL_CENTER * size + rise, pen_y,
-                                      angle + QUARTER_TURN, advance, source, color))
+                                      angle + QUARTER_TURN, advance, source, color, ligature))
                 pen_y += advance + gap
             continue
-        boxes.append(GlyphBox(char.char, outline, pen_x, pen_y - rise, angle, advance, source, color))
+        boxes.append(GlyphBox(char.char, outline, pen_x, pen_y - rise, angle, advance, source, color, ligature))
         pen_x += advance + gap
     chunks.append(len(boxes))
     fit_lengths(chars, boxes, chunks, lists.reference["x"])
@@ -389,29 +389,58 @@ def _spacing(source: Element, size: float, spacings: dict[int, tuple[float, floa
 
 
 def _shaped_runs(chars: list[Char], lists: Any, fonts: dict[int, tuple[Any, ...]],
-                 rules: list[Rule]) -> dict[int, tuple[Any, float, Any]]:
-    """Shaped ``(outline, advance, colour glyphs)`` by character index, for runs in one font that need a shaper.
+                 rules: list[Rule]) -> dict[int, tuple[Any, float, Any, Any]]:
+    """Shaped ``(outline, advance, colour glyphs, ligature glyphs)`` by character index, for runs in one font
+    that need a shaper.
 
-    Runs in a colour font (emoji) are always shaped, so each emoji cluster becomes one glyph.
+    Runs in a colour font (emoji) are always shaped, so each emoji cluster becomes one glyph; runs whose
+    ``font-variant-ligatures`` asks for ligatures are shaped when a ligature forms in them.
     """
     from ...._internal._typography._fonts import color_font
-    from ...._internal._typography._shaping import needs_shaping, shape_run
+    from ...._internal._typography._shaping import needs_shaping, shape_ligatures, shape_run
 
-    result: dict[int, tuple[Any, float, Any]] = {}
+    result: dict[int, tuple[Any, float, Any, Any]] = {}
+    switches: dict[int, tuple[Any, bool]] = {}
     start = 0
     while start < len(chars):
         key = _font_key(chars[start].chain[0], fonts, rules)
+        features, kerning = _ligatures(chars[start].chain[0], switches, rules)
         stop = start + 1
-        while stop < len(chars) and _font_key(chars[stop].chain[0], fonts, rules) == key and not any(
+        while stop < len(chars) and _font_key(chars[stop].chain[0], fonts, rules) == key and _ligatures(
+                chars[stop].chain[0], switches, rules) == (features, kerning) and not any(
                 lists.value(chars[stop], name) is not None for name in POSITION_NAMES):
             stop += 1
         for first, last, font in _font_segments(chars, start, stop, key):
             run = "".join(char.char for char in chars[first:last])
             if needs_shaping(run) or color_font(font.getTypeface()):
-                for offset, item in enumerate(shape_run(run, font)):
-                    result[first + offset] = item
+                for offset, (outline, advance, color) in enumerate(shape_run(run, font)):
+                    result[first + offset] = (outline, advance, color, None)
+            elif features is not None:
+                for offset, (outline, advance, ligature) in enumerate(
+                        shape_ligatures(run, font, features, kerning=kerning) or ()):
+                    result[first + offset] = (outline, advance, None, ligature)
         start = stop
     return result
+
+
+def _ligatures(source: Element, switches: dict[int, tuple[Any, bool]],
+               rules: list[Rule]) -> tuple[Any, bool]:
+    """The ligature features of *source* (None for none) and whether it kerns, cached in *switches*.
+
+    Letter spacing turns ligatures off, as in CSS.
+    """
+    from ...._internal._typography._font_constants import KERNING_OFF
+    from ...._internal._typography._shaping import ligature_features
+
+    if id(source) not in switches:
+        features = ligature_features(computed(source, "font-variant-ligatures", None, rules))
+        spacing = str(computed(source, "letter-spacing", NORMAL_SPACING, rules)).strip()
+        if spacing not in (NORMAL_SPACING, "0"):
+            features = None
+        kerning = str(computed(source, "font-kerning", "auto", rules)).strip() != KERNING_OFF
+        switches[id(source)] = (tuple(sorted(features.items())) if features else None, kerning)
+    features, kerning = switches[id(source)]
+    return (dict(features) if features else None), kerning
 
 
 def _font_segments(chars: list[Char], start: int, stop: int, key: tuple[Any, ...]) -> list[tuple[int, int, Any]]:
@@ -477,7 +506,7 @@ def _along_paths(chars: list[Char], boxes: list[Any]) -> None:
             box = boxes[index]
             middle = offset + box.x - origin + box.advance / 2
             if not 0 <= middle <= total:
-                box.outline, box.color = PathData(), None
+                box.outline, box.color, box.ligature = PathData(), None, None
                 continue
             point, tangent = at_length(guide, middle), tangent_at_length(guide, middle)
             angle = math.atan2(tangent.y, tangent.x)
