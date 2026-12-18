@@ -22,7 +22,7 @@ Example
 Sub-packages
 ------------
 model
-    The object model: ``elements``, ``attributes``, ``color``, ``pathdata``,
+    The object model: ``elements``, ``attributes``, ``pathdata``,
     ``transform``, ``layout``, ``theme`` and ``batch`` (``svg.Rect``, ``svg.Theme``,
     ``svg.batch.circles``).
 library
@@ -90,7 +90,6 @@ from .library.fonts import FontBuilder
 from .library.paths import drawing
 from .model import attributes as attributes
 from .model import batch as batch
-from .model import color as color
 from .model import elements as elements
 from .model import layout, theme
 from .model import pathdata as pathdata
@@ -168,7 +167,7 @@ _LAZY = {
 _TYPING_NAMES = frozenset({"Any", "TYPE_CHECKING", "annotations"})
 
 _OPEN_HINT = "use svg.Document.open(path)"
-_INSTEAD = {"load": _OPEN_HINT, "open": _OPEN_HINT, "read": _OPEN_HINT, "save": "use doc.save(path)"}
+_INSTEAD = {"color": "use svg.Color(value) or svg.colors", "load": _OPEN_HINT, "open": _OPEN_HINT, "read": _OPEN_HINT, "save": "use doc.save(path)"}
 """Natural guesses that are not top-level names, with what to write instead."""
 
 

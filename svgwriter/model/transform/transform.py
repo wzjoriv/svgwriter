@@ -63,7 +63,7 @@ class Transform(TransformBuilders, Drawable):
 
     @classmethod
     def from_string(cls, text: str) -> Transform:
-        """Parse a ``transform`` attribute value.
+        """A transform list from ``transform`` attribute text.
 
         Parameters
         ----------
@@ -79,10 +79,6 @@ class Transform(TransformBuilders, Drawable):
         ------
         ValueError
             If the text is not a valid transform list.
-
-        See Also
-        --------
-        parse_transform : The equivalent function.
 
         Examples
         --------

@@ -262,7 +262,7 @@ with `k=`), and `blend` any `feBlend` mode (`"normal"`, `"multiply"`, `"screen"`
 add your own by saying how its three channels convert to and from CIE XYZ with the D65 white. Both
 functions take and return numpy arrays with the channels on the last axis, so one call converts a whole
 image. The name then works wherever a space is taken: `Color(values, space=)`, `to()`, `mix`, `tint`,
-`shade`, `svg.color.convert_array` and colour arrays used as gradient stops.
+`shade`, `svg.colors.convert_array` and colour arrays used as gradient stops.
 
 ```python
 import numpy as np
@@ -271,11 +271,11 @@ YCC = np.array([[0.299, 0.587, 0.114], [-0.169, -0.331, 0.5], [0.5, -0.419, -0.0
 
 
 def ycc_to_xyz(values):
-    return svg.color.convert_array(values @ np.linalg.inv(YCC).T, "srgb", "xyz")
+    return svg.colors.convert_array(values @ np.linalg.inv(YCC).T, "srgb", "xyz")
 
 
 def xyz_to_ycc(values):
-    return svg.color.convert_array(values, "xyz", "srgb") @ YCC.T
+    return svg.colors.convert_array(values, "xyz", "srgb") @ YCC.T
 
 
 svg.registry.color_space("ycc", to_xyz=ycc_to_xyz, from_xyz=xyz_to_ycc, channels=("y", "cb", "cr"),
@@ -415,7 +415,7 @@ press pass the printer's ICC profile instead, which goes through LittleCMS:
 ink: `img.color["k"] *= 0.9` changes the black plate alone, `img.encode("tiff")` writes the ink with its
 profile, and a CMYK TIFF opens with its plates and profile. A PDF holds the ink too, with or without
 `icc=`, and reopens with it. Add alpha by
-assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
+assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.colors.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.
 
 #### Channel names

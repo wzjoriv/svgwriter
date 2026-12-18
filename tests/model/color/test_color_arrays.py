@@ -79,7 +79,7 @@ class TestScalarOnly:
         with pytest.raises(ValueError, match=r"one color.*\(2,\)"):
             svg.Rect(0, 0, 1, 1, fill=svg.Color(["red", "blue"]))
         with pytest.raises(ValueError, match="one color"):
-            svg.color.as_color(svg.Color(["red", "blue"]))
+            svg.colors.as_color(svg.Color(["red", "blue"]))
 
     def test_text_output_needs_one_colour(self):
         colors = svg.Color(["red", "blue"])

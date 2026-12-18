@@ -46,10 +46,10 @@ def test_built_in_spaces_are_entries():
 
 def test_registered_space_converts_everywhere(doubled):
     red = svg.Color("red")
-    xyz = svg.color.convert_array([1.0, 0.0, 0.0], "srgb", "xyz")
+    xyz = svg.colors.convert_array([1.0, 0.0, 0.0], "srgb", "xyz")
     assert red.to("doubled").channels == pytest.approx(xyz * 2)
     assert red.to("doubled").space.channels == ("x", "y", "z")
-    assert svg.color.convert_array([[1.0, 0.0, 0.0]], "srgb", "doubled")[0] == pytest.approx(xyz * 2)
+    assert svg.colors.convert_array([[1.0, 0.0, 0.0]], "srgb", "doubled")[0] == pytest.approx(xyz * 2)
     assert red.to("doubled").to("srgb").channels == pytest.approx([1.0, 0.0, 0.0])
     assert red.mix("blue", space="doubled").hex == red.mix("blue", space="xyz").hex
     assert red.tint(0.4, space="doubled").hex == red.tint(0.4, space="xyz").hex
@@ -74,8 +74,8 @@ def test_css_output_falls_back(doubled):
 
 
 def test_hue_channel_of_a_registered_space():
-    svg.registry.color_space("polar", to_xyz=lambda v: svg.color.convert_array(v, "oklch", "xyz"),
-                      from_xyz=lambda v: svg.color.convert_array(v, "xyz", "oklch"), channels=("l", "c", "h"), hue=2)
+    svg.registry.color_space("polar", to_xyz=lambda v: svg.colors.convert_array(v, "oklch", "xyz"),
+                      from_xyz=lambda v: svg.colors.convert_array(v, "xyz", "oklch"), channels=("l", "c", "h"), hue=2)
     try:
         mixed = svg.Color("red").mix("blue", space="polar", hue="longer")
         assert mixed.hex == svg.Color("red").mix("blue", space="oklch", hue="longer").hex
@@ -197,8 +197,8 @@ def test_space_from_a_profile_matches_the_built_in(profile):
     svg.registry.color_space("p3-icc", profile=profile)
     try:
         values = np.random.default_rng(3).random((500, 3))
-        ours = svg.color.convert_array(values, "display-p3", "srgb")
-        assert np.abs(svg.color.convert_array(values, "p3-icc", "srgb") - ours).max() < PROFILE_TOLERANCE
+        ours = svg.colors.convert_array(values, "display-p3", "srgb")
+        assert np.abs(svg.colors.convert_array(values, "p3-icc", "srgb") - ours).max() < PROFILE_TOLERANCE
         assert svg.colors.spaces.get("p3-icc").channels == ("r", "g", "b")
         red = svg.Color("red")
         assert red.to("p3-icc").channels == pytest.approx(red.to("display-p3").channels, abs=PROFILE_TOLERANCE)
