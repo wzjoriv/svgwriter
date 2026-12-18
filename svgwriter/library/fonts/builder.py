@@ -5,8 +5,9 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
+from ..._internal._drawable import Drawable
 from ...model.elements import Element
 from ._compile import FontInfo, GlyphRecord, compile_font
 from ._constants import (
@@ -83,6 +84,13 @@ class FontBuilder:
     >>> round(svg.text("I", font_family=blocks, font_size=1000).to_path().bbox.height)
     700
     """
+
+    def __svgwriter__(self) -> Any:
+        """The glyphs so far as a :meth:`cheatsheet` (``doc.add(builder)``, notebook display)."""
+        return self.cheatsheet()
+
+    _repr_svg_ = Drawable._repr_svg_
+    _repr_png_ = Drawable._repr_png_
 
     def __init__(self, family: str = DEFAULT_FAMILY, style: str = DEFAULT_STYLE, weight: int = DEFAULT_WEIGHT, *,
                  units_per_em: int = DEFAULT_UNITS_PER_EM, ascent: int = DEFAULT_ASCENT,

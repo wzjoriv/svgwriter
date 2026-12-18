@@ -253,6 +253,19 @@ __all__ = [
     "SPECIMEN_FACES",
     "SAMPLE_SIZE",
     "PAGE_PREVIEW",
+    "PICTURE_BOX",
+    "HIGHLIGHT",
+    "METRICS_EM",
+    "METRICS_WIDTH",
+    "METRICS_SAMPLE",
+    "TIMELINE_WIDTH",
+    "TIMELINE_ROW",
+    "TIMELINE_ROWS",
+    "TIMELINE_HORIZON",
+    "ASPECT_VIEWPORT",
+    "ASPECT_CONTENT",
+    "CORNER_RAY",
+    "GUIDE_STROKE",
     "TEXT_TABLE",
     "TEX_SIZE",
     "TIMECOUNT_RE",
@@ -392,6 +405,19 @@ SPECIMEN_TEXT: Final = "The quick brown fox jumps over the lazy dog"
 SPECIMEN_FACES: Final = 8
 SAMPLE_SIZE: Final = 80.0
 PAGE_PREVIEW: Final = 120.0
+PICTURE_BOX: Final = 120.0
+HIGHLIGHT: Final = "#ffd166"
+METRICS_EM: Final = 120.0
+METRICS_WIDTH: Final = 160.0
+METRICS_SAMPLE: Final = "Hxgd"
+TIMELINE_WIDTH: Final = 160.0
+TIMELINE_ROW: Final = 14.0
+TIMELINE_ROWS: Final = 8
+TIMELINE_HORIZON: Final = 60.0
+ASPECT_VIEWPORT: Final = (90.0, 50.0)
+ASPECT_CONTENT: Final = 40.0
+CORNER_RAY: Final = 40.0
+GUIDE_STROKE: Final = "#3f51b5"
 
 TEXT_TABLE = str.maketrans({"&": "&amp;", "<": "&lt;", ">": "&gt;"})
 ATTRIBUTE_TABLE = str.maketrans(

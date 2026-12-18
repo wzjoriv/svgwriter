@@ -12,9 +12,15 @@ import pytest
 import svgwriter as svg
 from svgwriter import Typeface
 from svgwriter._internal._pathbuilder import PathBuilder
+from svgwriter.model.attributes import PreserveAspectRatio
+from svgwriter.model.attributes.reference import IRI, FuncIRI
+from svgwriter.model.color import PaintRef, parse_color
 from svgwriter.model.pathdata import CenterArc, CurveTo, MoveTo
 from svgwriter.model.theme import Palette
 from svgwriter.model.transform import Point, Rotate
+from svgwriter.motion.video import Frame
+from svgwriter.ops import FaceMetrics, corners
+from svgwriter.ops._text_ops import layout_glyphs
 
 # Objects that have no picture, and why. A new public class must preview or be listed here.
 SKIPPED = {
@@ -27,34 +33,18 @@ SKIPPED = {
     "Writer": "serializer state; nothing to draw",
     "SerializeOptions": "serializer settings; nothing to draw",
     "ExportHints": "Inkscape export metadata; nothing to draw",
-    "Guide": "Inkscape guide metadata, shown by Inkscape itself",
     "Attr": "an attribute descriptor on element classes",
     "LengthAttr": "an attribute descriptor on element classes",
     "Rule": "a CSS rule; its text is the clearest view",
     "RuleSet": "CSS rules; their text is the clearest view",
     "Style": "CSS declarations; their text is the clearest view",
     "StyleSheet": "a CSS sheet; its text is the clearest view",
-    "IRI": "a reference by id; the referenced element previews",
-    "FuncIRI": "a reference by id; the referenced element previews",
-    "PaintRef": "a reference to a paint server; the server previews",
-    "PreserveAspectRatio": "an alignment keyword pair; its text is the clearest view",
-    "BatchMotion": "an accessor bound to elements; the elements preview",
-    "Motion": "an accessor bound to an element (element.animate); the element previews",
     "ElementFactory": "builds elements; the elements preview",
-    "EventStart": "an event timing value; its text is the clearest view",
     "Event": "an event name mapping; the event registry lists them",
-    "Character": "a view into a text element; the text previews",
-    "CharacterRange": "a view into a text element; the text previews",
-    "CharacterSelection": "a view into a text element; the text previews",
-    "FontBuilder": "a font under construction; the built Typeface previews",
-    "Corner": "a vertex record from outline analysis; nothing useful to draw alone",
-    "FaceMetrics": "font metric numbers; their text is the clearest view",
-    "Frame": "an encoder-internal rendered frame",
     "Converter": "a conversion plug-in; the converter registry lists them",
     "Project": "project tooling with its own gallery preview",
     "ProjectConfig": "project settings; nothing to draw",
     "Preset": "a project template; nothing to draw",
-    "Preview": "already an HTML gallery of rendered outputs",
     "PreviewConfig": "preview settings; nothing to draw",
     "Interactive": "a live widget; displays through ipywidgets",
     "Recorder": "a live widget; displays through ipywidgets",
@@ -93,24 +83,58 @@ def _public_classes() -> dict[str, type]:
     return found
 
 
+def _previews(cls: type) -> bool:
+    """An SVG preview that can also be drawn (``_repr_svg_`` with ``__svgwriter__``), HTML, or a raster preview."""
+    if hasattr(cls, "_repr_svg_"):
+        return hasattr(cls, "__svgwriter__")
+    return any(hasattr(cls, name) for name in ("_repr_html_", "_repr_png_", "_repr_jpeg_"))
+
+
 def test_every_public_class_previews_or_says_why_not():
     classes = _public_classes()
     missing = sorted(path for path, cls in classes.items() if cls.__name__ not in SKIPPED
-                     and not (hasattr(cls, "_repr_svg_") and hasattr(cls, "__svgwriter__"))
-                     and cls is not svg.Document and not hasattr(cls, "_repr_html_"))
+                     and not _previews(cls) and cls is not svg.Document)
     assert not missing, f"public classes without a preview (add one, or a reason to SKIPPED): {missing}"
 
 
 def test_skip_list_names_real_classes_without_previews():
     names = {cls.__name__: cls for cls in _public_classes().values()}
     assert set(SKIPPED) <= set(names), sorted(set(SKIPPED) - set(names))
-    previewing = [name for name in SKIPPED if hasattr(names[name], "__svgwriter__")]
+    previewing = [name for name in SKIPPED if _previews(names[name])]
     assert not previewing, f"skipped classes that do preview now: {previewing}"
 
 
 def _objects() -> dict[str, object]:
     dark = svg.themes.get("dark")
+    words = svg.text("Hello world", x=0, y=20)
+    dot = svg.circle(10, 10, 5)
+    dot.animate.fade_in(1).pulse(begin=1)
+    dots = svg.batch.circles([10, 30], 10, 5)
+    dots.animate.fade_in(1, stagger=0.5)
+    sunset = svg.registry.gradient.get("sunset")()
+    fonts = svg.FontBuilder()
+    fonts.glyph("o", svg.circle(300, -300, 250))
     objects = {
+        "character": words[1],
+        "character_range": words[2:7],
+        "character_selection": words[[0, 2, 4]],
+        "aspect_meet": PreserveAspectRatio(),
+        "aspect_slice": PreserveAspectRatio.from_string("xMinYMax slice"),
+        "aspect_none": PreserveAspectRatio.from_string("none"),
+        "face_metrics": FaceMetrics(1000, 800, 200, 500, 700),
+        "face_metrics_of_face": Typeface("Arial").faces[0].metrics,
+        "glyph_box": layout_glyphs("g", size=40)[0],
+        "corner": corners("M0 0 L10 0 L10 10")[0],
+        "motion": dot.animate,
+        "batch_motion": dots.animate,
+        "event_start": svg.EventStart(svg.rect(0, 0, 10, 10, id="key"), "click", 0.25),
+        "iri": IRI("#sunset", sunset),
+        "iri_unresolved": IRI("#nowhere"),
+        "func_iri": FuncIRI("#sunset", sunset),
+        "paint_ref": PaintRef(FuncIRI("#sunset", sunset)),
+        "paint_ref_unresolved": PaintRef(FuncIRI("#nowhere"), parse_color("teal")),
+        "guide": svg.Guide(10, 20, 30, label="edge"),
+        "font_builder": fonts,
         "theme": dark,
         "palette": dark.palette,
         "resolved_role": dark.replace(roles={"arrow": {"stroke-width": 3}}).resolve("arrow.head"),
@@ -233,3 +257,33 @@ def test_font_registry_sheet_samples_each_registered_family():
     finally:
         FONTS.restore(state)
     assert "SvgwPreviewBox" in markup and ">Aa<" in markup
+
+
+def test_raw_frame_previews_as_png():
+    frame = Frame(0, 0.0, 2, 1, bytes([255, 0, 0, 255] * 2), png=False)
+    assert frame._repr_png_().startswith(b"\x89PNG")
+
+
+def test_character_preview_highlights_only_its_characters():
+    words = svg.text("Hello", x=0, y=20)
+    group = words[1:3].__svgwriter__()
+    marks = [node for node in group.iter() if node.tag == "rect"]
+    assert len(marks) == 2
+
+
+def test_unresolved_reference_says_so_and_shows_the_fallback():
+    markup = PaintRef(FuncIRI("#nowhere"), parse_color("teal"))._repr_svg_() or ""
+    assert "not resolved" in markup and "fallback" in markup
+
+
+def test_motion_timeline_names_each_animated_attribute():
+    dot = svg.circle(10, 10, 5)
+    dot.animate.fade_in(1).pulse(begin=1)
+    markup = dot.animate._repr_svg_() or ""
+    assert ">opacity<" in markup and ">transform<" in markup and "repeats" in markup
+
+
+def test_face_metrics_preview_draws_sample_letters_and_a_negative_descent():
+    metrics = Typeface("Arial").faces[0].metrics
+    markup = metrics._repr_svg_() or ""
+    assert ">Hxgd<" in markup and f">-{metrics.descent:g}<" in markup

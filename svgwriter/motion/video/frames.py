@@ -79,6 +79,17 @@ class Frame:
     data: bytes
     png: bool
 
+    def _repr_png_(self) -> bytes:
+        """Jupyter display: the frame's pixels as PNG."""
+        if self.png:
+            return self.data
+        import numpy as np
+
+        from ...ops import encode
+
+        pixels = np.frombuffer(self.data, dtype=RGBA_DTYPE).reshape(self.height, self.width, RGBA_CHANNELS)
+        return encode(pixels)
+
 
 def _png_size(data: bytes) -> tuple[int, int]:
     width, height = struct.unpack(">II", data[PNG_SIZE_OFFSET:PNG_SIZE_OFFSET + 8])
