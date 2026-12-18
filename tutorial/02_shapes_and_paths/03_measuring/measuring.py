@@ -54,7 +54,7 @@ print(f"{wet.sum()} of {len(camps)} campsites are in the lake")
 doc
 
 # %% [markdown]
-# Save it. Next: [2.3 Booleans](../03_booleans/booleans.py) merges and cuts shapes.
+# Save it. Next: [2.4 Booleans](../04_booleans/booleans.py) merges and cuts shapes.
 
 # %%
-doc.save("02_measuring.svg")
+doc.save("03_measuring.svg")
