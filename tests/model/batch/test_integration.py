@@ -98,3 +98,11 @@ def test_layout_measures_compact_batches():
     stack = svg.HStack(scatter(5), svg.rect(0, 0, 10, 10), gap=5)
     page(stack).to_string()
     assert stack.bbox.width > 10
+
+
+def test_pptx_keeps_text_batches_editable():
+    labels = svg.batch.texts(["alpha", "beta"], x=[10, 50], y=20, font_size=8)
+    data = page(labels).export("pptx")
+    slide = zipfile.ZipFile(io.BytesIO(data)).read("ppt/slides/slide1.xml").decode()
+    assert "<a:t>alpha</a:t>" in slide and "<a:t>beta</a:t>" in slide
+    assert labels.compact
