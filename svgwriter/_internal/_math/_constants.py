@@ -309,6 +309,7 @@ ASCII_SYMBOLS: Final = {
     'triangle': ('mo', '△'),
     'frown': ('mo', '⌢'),
     '/_': ('mo', '∠'),
+    'angle': ('mo', '∠'),
     '/_\\': ('mo', '△'),
     'square': ('mo', '□'),
     '|__': ('mo', '⌊'),

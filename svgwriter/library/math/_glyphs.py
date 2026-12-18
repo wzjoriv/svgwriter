@@ -130,11 +130,11 @@ def _ziamath_defaults() -> Iterator[None]:
 
 
 def _pieces(node: Any, x: float, y: float) -> list[PlacedGlyph]:
-    """The glyphs a Ziamath glyph node draws at *x*, *y*: itself, or the pieces of an assembly."""
+    """The glyphs a Ziamath glyph node draws at *x*, *y*: itself (a composite glyph is one glyph of the font), or the pieces of an assembly."""
     glyph = node.glyph
     font = str(glyph.font.info.filename)
     color = str(node.style.mathcolor) if node.style.mathcolor else None
-    parts = getattr(glyph, "glyphs", None)
+    parts = getattr(glyph, "glyphs", None) if hasattr(glyph, "offsets") else None
     if parts is None:
         if not glyph.operators:
             return []
@@ -158,7 +158,7 @@ def outline_group(root: Element) -> Group:
     Returns
     -------
     Group
-        Filled outlines, no fonts needed.
+        Filled outlines, no fonts needed. Blank glyphs (spaces) draw nothing.
 
     Examples
     --------
@@ -170,8 +170,11 @@ def outline_group(root: Element) -> Group:
     from ...model.elements.structure import Group
 
     group = Group()
+    empty = {str(element.get("id")) for element in root.iter() if element.tag == "symbol" and not len(element)}
     for element in list(root.iter()):
         if element.tag == "use":
+            if str(element.get("xlink:href") or element.get("href") or "").lstrip("#") in empty:
+                continue
             path = element.to_path()
             color = element.get("fill")
             path.set("fill", None if color in (None, "black") else color)
