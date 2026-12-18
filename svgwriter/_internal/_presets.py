@@ -146,8 +146,8 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     >>> import math
     >>> import svgwriter as svg
     >>> @svg.registry.animation
-    ... def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -> svg.Motion:
-    ...     return motion.move_by(0, -height, dur / 2, begin=begin).move_by(0, height, dur / 2, begin=begin + dur / 2)
+    ... def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1, begin: float = 0) -> svg.Motion:
+    ...     return motion.move_by(0, -height, duration / 2, begin=begin).move_by(0, height, duration / 2, begin=begin + duration / 2)
     >>> dot = svg.circle(10, 10, 4)
     >>> _ = dot.animate.apply(rise, height=4).fade_out(begin=1)
     >>> _ = dot.animate.rise(begin=2)

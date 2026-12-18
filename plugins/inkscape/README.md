@@ -65,7 +65,7 @@ for circle in doc.root.find_all(svg.Circle):
     circle.r *= 2
 
 doc.text("Hello", x=20, y=20, id="title", font_size=8)
-doc["title"].animate.typewriter(dur=2)
+doc["title"].animate.typewriter(duration=2)
 ```
 
 - Elements are found by id or by their Inkscape label (`doc["Logo"]`).

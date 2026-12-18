@@ -44,7 +44,7 @@ frame = Drift().at(1.0)                   # cx 60 from Python, r 20 from SMIL, f
 
 ```python
 doc = svg.Document(100, 100)
-doc.circle(50, 50, 20, fill="tomato").animate.fade_in(dur=1)
+doc.circle(50, 50, 20, fill="tomato").animate.fade_in(duration=1)
 
 # doc.to_video(fps=30).save("fade.mp4")
 # doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v

@@ -46,7 +46,7 @@ stage.at(0.8)       # faded in and part-way through the first spin
 | Groups, text and paths | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of a text, or with `by="subpath"` each piece of a path, starts `step` seconds after the last) |
 | Per-frame (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Per-frame animations](scenes-and-video.md#per-frame-animations)) |
 
-Every preset takes `dur` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
+Every preset takes `duration` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
 state unless `freeze=False`. They are plain SMIL, so they play in browsers and in `doc.at(t)`, video,
 animated GIF, APNG and WebP.
 
@@ -129,7 +129,7 @@ and keeps styled ranges and range effects made before it:
 ```python
 stage = svg.Document(260, 120)
 title = stage.text("Hello there", x=10, y=40, font_size=28)
-title.animate.stagger("fade_in", 0.08, by="letter", dur=0.4)
+title.animate.stagger("fade_in", 0.08, by="letter", duration=0.4)
 line = stage.text("Typed in place", x=10, y=90, font_size=28)
 line[9:14].fill = "tomato"
 line.animate.typewriter(1.5)
@@ -206,7 +206,7 @@ with `@svg.registry.interaction`:
 @svg.registry.interaction
 def nudge(element: svg.Element, *, distance: float = 4) -> None:
     element.interact.hover(opacity=0.9)
-    element.animate.on("click").move_by(0, -distance, dur=0.15)
+    element.animate.on("click").move_by(0, -distance, duration=0.15)
 
 
 tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=6)
@@ -233,10 +233,10 @@ default, and it returns the motion so calls chain:
 
 ```python
 @svg.registry.animation
-def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0,
+def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1, begin: float = 0,
         ease: svg.types.EaseLike | None = None) -> svg.Motion:
     """Rise by *height* and come back down."""
-    half = dur / 2
+    half = duration / 2
     return motion.move_by(0, -height, half, begin=begin, ease=ease).move_by(0, height, half, begin=begin + half,
                                                                             ease=ease)
 
@@ -285,7 +285,7 @@ timing curve for the whole animation. The named curves are the standard cubic b√
 race = svg.Document(200, 40)
 race.rect(10, 18, 180, 4, fill="#ddd")                      # the track
 box = race.rect(10, 10, 20, 20, fill="teal")
-box.animate.move_to(180, 20, dur=1, ease="ease-in-out")
+box.animate.move_to(180, 20, duration=1, ease="ease-in-out")
 box.animate.fade_in(0.5, ease=(0.2, 0.9, 0.3, 1.0))         # a custom b√©zier
 ```
 

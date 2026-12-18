@@ -45,7 +45,7 @@ class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(40, 40)
-        >>> _ = doc.circle(20, 20, 8).animate.fade_in(dur=1)
+        >>> _ = doc.circle(20, 20, 8).animate.fade_in(duration=1)
         >>> doc.save("fade.webm", fps=12)  # doctest: +SKIP
         PosixPath('fade.webm')
         """

@@ -21,7 +21,7 @@ def test_button_adds_a_hover_style_and_a_press_flash():
 def test_user_interactions_register_and_chain():
     @svg.registry.interaction
     def wobble(element, *, angle: float = 5) -> None:
-        element.animate.on("hover").rotate(angle, dur=0.2)
+        element.animate.on("hover").rotate(angle, duration=0.2)
 
     try:
         doc = svg.Document(width=40, height=40)

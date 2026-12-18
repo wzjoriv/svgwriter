@@ -841,7 +841,7 @@ class Output:
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(40, 40)
-        >>> doc.circle(20, 20, 8, fill="tomato").animate.fade_in(dur=1)  # doctest: +ELLIPSIS
+        >>> doc.circle(20, 20, 8, fill="tomato").animate.fade_in(duration=1)  # doctest: +ELLIPSIS
         <...>
         >>> doc.to_video(fps=12).save("fade.mp4")  # doctest: +SKIP
         """

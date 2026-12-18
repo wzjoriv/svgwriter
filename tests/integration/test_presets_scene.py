@@ -16,8 +16,8 @@ def presets():
         return svg.circle(cx, cy, r, **kwargs)
 
     @svg.registry.animation
-    def integration_pop(motion: svg.Motion, *, dur: float = 1.0) -> svg.Motion:
-        return motion.fade_in(dur)
+    def integration_pop(motion: svg.Motion, *, duration: float = 1.0) -> svg.Motion:
+        return motion.fade_in(duration)
 
     @svg.registry.animation(per_frame=True)
     def integration_slide(element: svg.Element, seconds: float, *, dx: float = SLIDE_PX) -> None:
@@ -42,7 +42,7 @@ def scene(badge):
             label = svg.text("Hi", font_size=12).as_role("text")
             self.card = svg.HStack(badge(0, 0, 10), label, gap=6, padding=8, fill="surface")
             doc += self.card
-            label.animate.integration_pop(dur=0.5)
+            label.animate.integration_pop(duration=0.5)
             self.card.animate.integration_slide()
 
     return Card()

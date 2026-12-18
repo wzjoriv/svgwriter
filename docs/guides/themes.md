@@ -362,7 +362,7 @@ also resolves references against the document theme.
 
 ## Motion
 
-The `[motion]` table sets what `element.animate` presets use when the caller gives no `dur` or `ease`: `duration`
+The `[motion]` table sets what `element.animate` presets use when the caller gives no `duration` or `ease`: `duration`
 (seconds, default 1), `easing` (`linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `step-start`,
 `step-end`; default `linear`) and `stagger`, the step of `animate.stagger(...)` (seconds, default 0.2). The theme
 is the element's document theme, else a `with theme:` block's; values a preset is given win.

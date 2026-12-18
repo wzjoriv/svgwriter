@@ -137,7 +137,7 @@ needed), and reading a deck turns them back into `element.animate` presets:
 | scale (`scale`, `grow`, `shrink`, `pulse`) | Grow/Shrink |
 | fill or stroke colour (`tween("fill", ...)`, two-colour `color_cycle`) | colour change of the fill or the line |
 
-`begin`, `dur`, `repeat`, `freeze` and there-and-back values (`pulse`, `color_cycle`) carry over; an
+`begin`, `duration`, `repeat`, `freeze` and there-and-back values (`pulse`, `color_cycle`) carry over; an
 ease becomes PowerPoint's accelerate and decelerate fractions, so curves are approximated. Shapes with
 an entrance effect are drawn in their visible state, since PowerPoint hides them until the effect.
 PowerPoint spins and scales about the shape's centre, so a named or custom pivot (`about=`, `anchor`)

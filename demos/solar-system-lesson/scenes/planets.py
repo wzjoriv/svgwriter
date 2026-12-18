@@ -32,7 +32,7 @@ class Planets(LessonSlide):
             if planet.au > LABELLED:
                 doc.text(planet.name, x=sun_x + radius, y=sun_y + 44 + index % 2 * 26,
                          text_anchor="middle").as_role("caption")
-        orbits.animate.stagger("fade_in", step=0.15, dur=0.6, begin=0.4)
+        orbits.animate.stagger("fade_in", step=0.15, duration=0.6, begin=0.4)
         sun = doc.circle(sun_x, sun_y, 9).as_role("sun")
         sun.filter = svg.filters.glow(6, color=doc.theme.palette["primary"])
         doc.text("Mercury to Mars", x=sun_x, y=sun_y - 70, text_anchor="middle").as_role("caption")

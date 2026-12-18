@@ -42,7 +42,7 @@ def test_typewriter_wipe_morph_and_stagger():
     path.animate.morph(svg.circle(170, 20, 15), 1)
     assert doc.at(1)[2].bbox == pytest.approx((155, 5, 30, 30), abs=0.5)
     row = doc.group(*[svg.rect(i * 10, 50, 5, 5) for i in range(3)])
-    row.animate.stagger("fade_in", step=0.5, dur=0.5)
+    row.animate.stagger("fade_in", step=0.5, duration=0.5)
     assert [float(e.get("opacity")) for e in doc.at(0.5)[3]] == pytest.approx([1, 0, 0])
 
 

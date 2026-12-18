@@ -5,9 +5,9 @@ import pytest
 import svgwriter as svg
 
 
-def rise(motion: svg.Motion, *, height: float = 8.0, dur: float = 1.0, begin: float = 0.0) -> svg.Motion:
-    motion.move_by(0, -height, dur / 2, begin=begin)
-    return motion.move_by(0, height, dur / 2, begin=begin + dur / 2)
+def rise(motion: svg.Motion, *, height: float = 8.0, duration: float = 1.0, begin: float = 0.0) -> svg.Motion:
+    motion.move_by(0, -height, duration / 2, begin=begin)
+    return motion.move_by(0, height, duration / 2, begin=begin + duration / 2)
 
 
 @pytest.fixture
@@ -96,8 +96,8 @@ class TestAnimationPreset:
         svg.registry.animation(name="rise", replace=True)(taller)
         assert svg.registry.animation.get("rise") is taller
 
-        def slow_spin(motion: svg.Motion, *, dur: float = 9.0) -> svg.Motion:
-            return svg.Motion.spin(motion, dur)
+        def slow_spin(motion: svg.Motion, *, duration: float = 9.0) -> svg.Motion:
+            return svg.Motion.spin(motion, duration)
 
         svg.registry.animation(name="spin", replace=True)(slow_spin)
         try:

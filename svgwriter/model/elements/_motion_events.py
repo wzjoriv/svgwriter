@@ -158,7 +158,7 @@ class Triggered:
     def __dir__(self) -> list[str]:
         return dir(self.motion)
 
-    def tween(self, attribute: str, start: Any, end: Any, dur: float | None = None, *, begin: float = 0.0,
+    def tween(self, attribute: str, start: Any, end: Any, duration: float | None = None, *, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Triggered:
         """:meth:`Motion.tween <svgwriter.Motion.tween>` started by the event, a component parameter too.
 
@@ -174,8 +174,8 @@ class Triggered:
 
         if attribute not in parameters_of(self.motion.element):
             started: Callable[..., Triggered] = self.__getattr__("tween")
-            return started(attribute, start, end, dur, begin=begin, repeat=repeat, freeze=freeze, ease=ease)
-        tween_parameter(self.motion.element, attribute, end, dur, begin=begin, start=start, freeze=freeze, ease=ease,
+            return started(attribute, start, end, duration, begin=begin, repeat=repeat, freeze=freeze, ease=ease)
+        tween_parameter(self.motion.element, attribute, end, duration, begin=begin, start=start, freeze=freeze, ease=ease,
                         repeat=repeat, trigger=(self.source, self.event))
         return self
 

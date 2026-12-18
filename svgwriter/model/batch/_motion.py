@@ -42,7 +42,7 @@ class BatchMotion:
     >>> import numpy as np
     >>> import svgwriter as svg
     >>> dots = svg.batch.circles([0, 10], 0, 2)
-    >>> _ = dots.animate.move_to(np.array([5, 15]), 20, dur=1)
+    >>> _ = dots.animate.move_to(np.array([5, 15]), 20, duration=1)
     >>> len(dots[0].children), len(dots[1].children)
     (1, 1)
     """

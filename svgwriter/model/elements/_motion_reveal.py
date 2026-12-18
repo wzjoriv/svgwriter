@@ -30,18 +30,18 @@ class RevealPresets:
     def _add(self, animation: Element) -> Motion:
         raise NotImplementedError
 
-    def draw(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
+    def draw(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
              freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Draw the stroke on from its start, as if by a pen (dash offset from full length to 0)."""
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         from ...ops.measure import length
 
         total = length(self.element.local_outline())  # type: ignore[attr-defined]
         self.element.update(stroke_dasharray=f"{total:.4g} {total:.4g}", stroke_dashoffset=f"{total:.4g}")
         return self._add(Animate(attribute_name="stroke-dashoffset", from_=f"{total:.4g}", to=0,
-                                 **timing(dur, begin, repeat, freeze, ease)))
+                                 **timing(duration, begin, repeat, freeze, ease)))
 
-    def create(self, dur: float | None = None, *, begin: float = 0.0, freeze: bool = True,
+    def create(self, duration: float | None = None, *, begin: float = 0.0, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
         """Draw the outline on, then fade the fill in; a group creates every child at once.
 
@@ -49,26 +49,26 @@ class RevealPresets:
         starts drawing together, at the same pen speed. *ease* shapes the
         drawing and the fade each.
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         for part in parts(self.element):
-            create_part(part, longest_contour(part), ink(part), dur, begin, freeze, ease=ease)
+            create_part(part, longest_contour(part), ink(part), duration, begin, freeze, ease=ease)
         return cast("Motion", self)
 
-    def uncreate(self, dur: float | None = None, *, begin: float = 0.0, freeze: bool = True,
+    def uncreate(self, duration: float | None = None, *, begin: float = 0.0, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
         """The reverse of :meth:`create`: fade the fill out, then draw the outline off."""
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         for part in parts(self.element):
-            create_part(part, longest_contour(part), ink(part), dur, begin, freeze, reverse=True, ease=ease)
+            create_part(part, longest_contour(part), ink(part), duration, begin, freeze, reverse=True, ease=ease)
         return cast("Motion", self)
 
-    def write(self, dur: float | None = None, *, begin: float = 0.0, freeze: bool = True,
+    def write(self, duration: float | None = None, *, begin: float = 0.0, freeze: bool = True,
               ease: EaseLike | None = None) -> Motion:
         """Create a ``<text>`` character by character (a group child by child), each starting before the last ends.
 
         *ease* spaces the starts along the curve and shapes each character's drawing.
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         from .text import TSpan
 
         element = self.element
@@ -85,14 +85,14 @@ class RevealPresets:
                 pieces.append((span, length, paint))
         else:
             pieces = [(part, longest_contour(part), ink(part)) for part in parts(element)]
-        run = dur / (1 + WRITE_LAG * (len(pieces) - 1)) if pieces else dur
+        run = duration / (1 + WRITE_LAG * (len(pieces) - 1)) if pieces else duration
         curve = Ease("linear" if ease is None else ease)
         for index, (piece, length, paint) in enumerate(pieces):
-            start = begin + (dur - run) * curve.time_of(index * WRITE_LAG * run / (dur - run)) if dur > run else begin
+            start = begin + (duration - run) * curve.time_of(index * WRITE_LAG * run / (duration - run)) if duration > run else begin
             create_part(piece, length, paint, run, start, freeze, ease=ease)
         return cast("Motion", self)
 
-    def wipe(self, side: str = "left", dur: float | None = None, *, soft: float = 0.0, out: bool = False,
+    def wipe(self, side: str = "left", duration: float | None = None, *, soft: float = 0.0, out: bool = False,
              begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
              ease: EaseLike | None = None) -> Motion:
         """Reveal the element from one side, or from its centre, behind a moving edge.
@@ -102,7 +102,7 @@ class RevealPresets:
         side : str, optional
             Where the reveal starts: ``"left"``, ``"right"``, ``"top"``, ``"bottom"``, or ``"center"``
             for a circle growing from the middle. Defaults to ``"left"``.
-        dur : float, optional
+        duration : float, optional
             Seconds the reveal takes. Defaults to None, the theme's motion duration (1 s unless set).
         soft : float, optional
             Width of a feathered edge, as a share of the element's size: the element fades in across
@@ -147,7 +147,7 @@ class RevealPresets:
         (True, True)
         >>> _ = svg.circle(0, 0, 10).animate.wipe("center", 0.5, soft=0.5, out=True)
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         from .shapes import Rect
 
         if side not in WIPE_SIDES:
@@ -157,7 +157,7 @@ class RevealPresets:
         box = self.element.local_bbox  # type: ignore[attr-defined]
         if box is None:
             raise TypeError(f"<{self.element.tag}> has no size to wipe")
-        clock = timing(dur, begin, repeat, freeze, ease)
+        clock = timing(duration, begin, repeat, freeze, ease)
         if soft > 0 or side == "center":
             window = soft_window(box, side, soft, out, clock)
             window.__dict__[WIPE_MASK] = True
@@ -188,19 +188,19 @@ class RevealPresets:
         self.element.clip(window)  # type: ignore[attr-defined]
         return cast("Motion", self)
 
-    def typewriter(self, dur: float | None = None, *, begin: float = 0.0,
+    def typewriter(self, duration: float | None = None, *, begin: float = 0.0,
                    ease: EaseLike | None = None) -> Motion:
-        """Show a ``<text>`` one character at a time over *dur* seconds, as if typed.
+        """Show a ``<text>`` one character at a time over *duration* seconds, as if typed.
 
         Each character appears at once (like ``show``) in turn; spaces take a turn too, like a key
-        press, and *ease* spaces the turns over *dur*. The text stays as written: each character is
+        press, and *ease* spaces the turns over *duration*. The text stays as written: each character is
         wrapped in place in a hidden ``<tspan>``, so styled ranges and range effects made earlier
         keep working and type along. On a group, its texts type one after another. Only text types;
         to draw a path piece by piece, use ``stagger("draw", by="subpath")``.
 
         Parameters
         ----------
-        dur : float, optional
+        duration : float, optional
             Seconds the typing takes. Defaults to None, the theme's motion duration (1 s unless set).
         begin : float, optional
             Seconds before the first character shows. Defaults to 0.0.
@@ -228,10 +228,10 @@ class RevealPresets:
         >>> line.children[-1].get("fill")
         'tomato'
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         from .text import Text
 
         curve = Ease("linear" if ease is None else ease)
-        Text._type_out(texts(self.element), lambda fraction: begin + dur * curve.time_of(fraction))
+        Text._type_out(texts(self.element), lambda fraction: begin + duration * curve.time_of(fraction))
         return cast("Motion", self)
 

@@ -43,7 +43,7 @@ doc
 dots = doc.group()
 for index, color in enumerate((CORAL, GOLD, TEAL, "#e5e5e5", "#8ecae6")):
     dots.add(svg.circle(160 + index * 28, 60, 10, fill=color))
-dots.animate.stagger("fade_in", step=0.2, dur=0.3, begin=0.6).stagger("grow", step=0.2, dur=0.5, begin=0.6)
+dots.animate.stagger("fade_in", step=0.2, duration=0.3, begin=0.6).stagger("grow", step=0.2, duration=0.5, begin=0.6)
 doc
 ```
 
