@@ -496,7 +496,7 @@ def test_empty_shapes_survive_layout_fit_and_wireframe() -> None:
     doc = svg.Document(20, 20)
     doc.root.append(svg.Path())
     doc.rect(0, 0, 4, 2)
-    doc.fit()
+    doc.fit_to_content()
     assert "<path" in str(doc.wireframe())
     stack = svg.HStack(svg.Path(), svg.rect(0, 0, 4, 2), gap=1)
     assert stack.bbox.width == 4  # nothing to measure takes no slot

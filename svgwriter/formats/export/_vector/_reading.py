@@ -327,5 +327,5 @@ def to_document(shapes: list[Any], view: tuple[float, float, float, float] | Non
         if shape.clip:
             path.clip(_path(Shape(shape.clip)))
         doc.add(path)
-    return doc.fit() if view is None else doc
+    return doc.fit_to_content() if view is None else doc
 

@@ -71,7 +71,7 @@ class TestAutoSize:
         doc = svg.Document()
         doc.rect(0, 0, 10, 10, stroke="black", stroke_width=2)
         assert doc.content_bbox() == (-1, -1, 12, 12)
-        doc.fit(padding=1)
+        doc.fit_to_content(padding=1)
         assert not doc.auto_size and doc.root.view_box == (-2, -2, 14, 14)
 
     def test_explicit_size_wins_and_empty_document(self) -> None:

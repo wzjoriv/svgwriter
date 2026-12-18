@@ -371,4 +371,4 @@ def flowchart_document(source: str) -> Document:
 
     doc = Document()
     doc.add(draw_flowchart(parse_flowchart(source)))
-    return doc.fit(padding=MARGIN)
+    return doc.fit_to_content(padding=MARGIN)

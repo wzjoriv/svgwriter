@@ -39,7 +39,7 @@ g.vs["name"] = ["a", "b", "c"]
 g.es["weight"] = [1, 2, 3]
 graph = svg.Document()
 graph.add(svg.graphs.draw(g, layout="kamada_kawai", edge_labels=True))
-graph.fit(padding=10)                    # the page wraps the drawing, with a margin
+graph.fit_to_content(padding=10)                    # the page wraps the drawing, with a margin
 ```
 
 Each library reads its own way: networkx node and edge data; igraph vertex and edge attributes, with

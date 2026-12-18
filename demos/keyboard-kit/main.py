@@ -85,7 +85,7 @@ def keyboard_kit(doc: svg.Document, *, theme: svg.Theme | None = None, layout: s
                   lights=(glow if backlight else accent, palette["plate"]))
     body = case(keys, strip, padding=padding, radius=case_radius, glow=glow if backlight else None)
     doc += body
-    doc.fit(padding=PAGE)
+    doc.fit_to_content(padding=PAGE)
 
     presses = [found[letter][0] for letter in typed.upper() if letter in found]
     for step, cap in enumerate(presses):

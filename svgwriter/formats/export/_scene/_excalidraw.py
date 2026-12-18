@@ -186,7 +186,7 @@ def read_excalidraw(text: str) -> Document:
                 groups[group_id] = parent.add(Group(id=f"group-{group_id}"))
             parent = groups[group_id]
         parent.add(A(element, href=item["link"]) if item.get("link") else element)
-    return doc if sized else doc.fit(padding=10)
+    return doc if sized else doc.fit_to_content(padding=10)
 
 
 def _common(rng: random.Random, number: int, link: str | None) -> dict[str, Any]:

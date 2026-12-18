@@ -1,5 +1,5 @@
 """
-Document size: auto-size from content, ``content_bbox`` and ``fit``.
+Document size: auto-size from content, ``content_bbox`` and ``fit_to_content``.
 """
 
 from __future__ import annotations
@@ -162,7 +162,7 @@ class Sizing:
             return None
         return BBox(box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
 
-    def fit(self, *, padding: float = 0.0) -> Self:
+    def fit_to_content(self, *, padding: float = 0.0) -> Self:
         """Set ``viewBox``, ``width`` and ``height`` to the content bounds (plus *padding*) and return ``self``.
 
         Parameters
@@ -185,7 +185,7 @@ class Sizing:
         >>> from svgwriter import Document, Rect
         >>> doc = Document()
         >>> _ = doc.rect(10, 10, 20, 20)
-        >>> doc.fit(padding=2).root.view_box
+        >>> doc.fit_to_content(padding=2).root.view_box
         ViewBox(min_x=8.0, min_y=8.0, width=24.0, height=24.0)
         """
         box = self.content_bbox(padding=padding)
@@ -200,7 +200,7 @@ class Sizing:
             yield
             return
         saved = dict(self.root.attributes)
-        self.fit()
+        self.fit_to_content()
         try:
             yield
         finally:

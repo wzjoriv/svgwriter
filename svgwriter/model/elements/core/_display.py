@@ -164,7 +164,7 @@ class Displayable(_Host):
 
         doc = Document()
         doc.add(cast("Element", self).clone())
-        doc.fit(padding=PREVIEW_PADDING)
+        doc.fit_to_content(padding=PREVIEW_PADDING)
         box = doc.root.view_box
         longest = max(box.width, box.height) if box is not None else 0.0
         if box is not None and 0 < longest < PREVIEW_MIN_PIXELS:

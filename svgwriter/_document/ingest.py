@@ -105,7 +105,7 @@ def from_object(item: Any) -> Any:
         element = result
     document = Document()
     document.add(element)
-    return document.fit()
+    return document.fit_to_content()
 
 
 def _sized_root(document: Any) -> Svg:
@@ -118,7 +118,7 @@ def _sized_root(document: Any) -> Svg:
     root = document.root.clone()
     copy = Document(root=root)
     if copy.auto_size:
-        copy.fit()
+        copy.fit_to_content()
     elif (root.get("width") is None or root.get("height") is None) and root.view_box is not None:
         box = root.view_box
         root.update(width=root.get("width") or box.width, height=root.get("height") or box.height)

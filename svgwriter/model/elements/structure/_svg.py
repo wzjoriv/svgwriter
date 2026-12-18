@@ -262,7 +262,7 @@ class Svg(
         A nested ``<svg>`` takes up its viewport (``x``, ``y``, ``width``, ``height``), as its
         parent measures it. The root has no parent, so its box is its content's, in its own user
         units, like a group's :attr:`~svgwriter.Group.bbox`; ``Document.content_bbox()`` gives the
-        painted bounds (strokes and effects included) and ``Document.fit()`` sizes the canvas to them.
+        painted bounds (strokes and effects included) and ``Document.fit_to_content()`` sizes the canvas to them.
 
         Returns
         -------

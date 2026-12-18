@@ -25,7 +25,7 @@ def _document(geometry: Any, options: dict[str, Any]) -> Document:
     collection = isinstance(geometry, dict) and geometry.get("type") == "FeatureCollection"
     for item in (geometry.get("features") or []) if collection else [geometry]:
         document.add(draw(item, **options))
-    return document.fit()
+    return document.fit_to_content()
 
 
 def _one(document: Document | list[Document]) -> Document:

@@ -107,7 +107,7 @@ row += svg.paths.heart(210, 30, 40, fill="crimson")
 row += svg.paths.spiral(270, 30, turns=3, start_radius=2, end_radius=24, fill="none", stroke="navy")
 row += svg.paths.wave(310, 30, 60, amplitude=8, wavelength=20, fill="none", stroke="tomato")
 row += svg.paths.callout(390, 6, 60, 36, tail=(400, 56), fill="white", stroke="black")
-row.fit(padding=6)
+row.fit_to_content(padding=6)
 star = svg.paths.Star(0, 0, 10)
 star.sides = 6                            # redrawn with six tips
 print(star.sides)

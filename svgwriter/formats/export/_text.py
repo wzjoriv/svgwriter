@@ -134,7 +134,7 @@ def _document(group: Group) -> Document:
 
     doc = Document()
     doc.add(group)
-    return doc.fit(padding=MARGIN)
+    return doc.fit_to_content(padding=MARGIN)
 
 
 def read_text(data: bytes) -> Document:

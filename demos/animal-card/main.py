@@ -49,7 +49,7 @@ def card(doc: svg.Document, *, animal: str = "Fox", accent: str = "#0d9488", rad
     group = card_face(doc, animal, ANIMALS[animal], svg.Color.from_string(accent), width=WIDTH, height=height,
                       radius=radius)
     group.animate.apply(deal)
-    return doc.fit(padding=MARGIN)
+    return doc.fit_to_content(padding=MARGIN)
 
 
 # %% [markdown]
