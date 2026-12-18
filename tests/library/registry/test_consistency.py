@@ -27,7 +27,6 @@ CATALOGUES: dict[str, Callable[[], Any]] = {
     "component": lambda: svg.components,
     "effect": lambda: svg.effects,
     "filter": lambda: svg.filters,
-    "font": lambda: svg.fonts,
     "format": lambda: svg.formats,
     "gradient": lambda: svg.gradients,
     "interaction": lambda: svg.interactions,
@@ -43,7 +42,8 @@ CATALOGUES: dict[str, Callable[[], Any]] = {
 }
 """Where each kind is browsed: an object whose ``list()`` names the registry's entries."""
 
-NO_CATALOGUE = frozenset({"animation", "callout", "converter", "event", "interpolator", "material", "shape_3d"})
+NO_CATALOGUE = frozenset({"animation", "callout", "converter", "event", "font", "interpolator", "material",
+                          "shape_3d"})
 """Kinds browsed only through ``svg.registry.<kind>`` so far."""
 
 NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event", "format", "interaction",
@@ -58,11 +58,11 @@ def test_the_tables_cover_every_kind() -> None:
 
 
 @pytest.mark.parametrize("kind", KINDS)
-def test_registry_and_entry_point_group(kind: str) -> None:
+def test_registry_entry_point_group_and_hint(kind: str) -> None:
     registry = getattr(svg.registry, kind)
     assert isinstance(registry, Registry)
-    assert registry.kind == kind
     assert registry.group == f"svgwriter.{kind}"
+    assert registry.adds == f"svg.registry.{kind}"
 
 
 @pytest.mark.parametrize("kind", sorted(CATALOGUES))
