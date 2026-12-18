@@ -1610,29 +1610,6 @@ verb that changes an element.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.from_array">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.from_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.from_array" title="Link to this definition">¶</a></dt>
-<dd><p>Build a matrix from a 3x3 (or 2x3) array.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>array</strong> (<em>array_like</em>) – Array in <code class="docutils literal notranslate"><span class="pre">[[a,</span> <span class="pre">c,</span> <span class="pre">e],</span> <span class="pre">[b,</span> <span class="pre">d,</span> <span class="pre">f]]</span></code> layout; a third row is ignored.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Matrix</em> – The matrix with those entries.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the array is not 2x3 or 3x3.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">Matrix</span><span class="o">.</span><span class="n">from_array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]))</span>
-<span class="go">'translate(5 6)'</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.flip_x">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flip_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.transform.Matrix.flip_x" title="Link to this definition">¶</a></dt>
 <dd><p>Return a mirror across a vertical line.</p>
@@ -1682,6 +1659,29 @@ verb that changes an element.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">flip_y</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="go">Point(x=1.0, y=9.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.from_array">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.from_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.from_array" title="Link to this definition">¶</a></dt>
+<dd><p>Build a matrix from a 3x3 (or 2x3) array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>array</strong> (<em>array_like</em>) – Array in <code class="docutils literal notranslate"><span class="pre">[[a,</span> <span class="pre">c,</span> <span class="pre">e],</span> <span class="pre">[b,</span> <span class="pre">d,</span> <span class="pre">f]]</span></code> layout; a third row is ignored.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Matrix</em> – The matrix with those entries.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the array is not 2x3 or 3x3.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">Matrix</span><span class="o">.</span><span class="n">from_array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]))</span>
+<span class="go">'translate(5 6)'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1822,23 +1822,6 @@ which is what a person would write. Defaults to None.</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.to_tuple">
-<span class="sig-name descname"><span class="pre">to_tuple</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.to_tuple"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.to_tuple" title="Link to this definition">¶</a></dt>
-<dd><p>Return the entries as <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">d,</span> <span class="pre">e,</span> <span class="pre">f)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>tuple of float</em> – The six matrix entries in SVG <code class="docutils literal notranslate"><span class="pre">matrix()</span></code> order.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_tuple</span><span class="p">()</span>
-<span class="go">(1.0, 0.0, 0.0, 1.0, 5.0, 6.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.translate">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ty</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.transform.Matrix.translate" title="Link to this definition">¶</a></dt>
 <dd><p>Return a translation.</p>
@@ -1859,6 +1842,23 @@ converts as in SVG (96 user units per inch); move elements with
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="go">Point(x=4.0, y=5.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.to_tuple">
+<span class="sig-name descname"><span class="pre">to_tuple</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.to_tuple"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.to_tuple" title="Link to this definition">¶</a></dt>
+<dd><p>Return the entries as <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">d,</span> <span class="pre">e,</span> <span class="pre">f)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple of float</em> – The six matrix entries in SVG <code class="docutils literal notranslate"><span class="pre">matrix()</span></code> order.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_tuple</span><span class="p">()</span>
+<span class="go">(1.0, 0.0, 0.0, 1.0, 5.0, 6.0)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -4017,16 +4017,16 @@ node has both coordinates.</p>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.is_identity"><code class="docutils literal notranslate"><span class="pre">Matrix.is_identity</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.inverse"><code class="docutils literal notranslate"><span class="pre">Matrix.inverse()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.map"><code class="docutils literal notranslate"><span class="pre">Matrix.map()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.from_array"><code class="docutils literal notranslate"><span class="pre">Matrix.from_array()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.flip_x"><code class="docutils literal notranslate"><span class="pre">Matrix.flip_x()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.flip_y"><code class="docutils literal notranslate"><span class="pre">Matrix.flip_y()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.from_array"><code class="docutils literal notranslate"><span class="pre">Matrix.from_array()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.rotate"><code class="docutils literal notranslate"><span class="pre">Matrix.rotate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.scale"><code class="docutils literal notranslate"><span class="pre">Matrix.scale()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.skew_x"><code class="docutils literal notranslate"><span class="pre">Matrix.skew_x()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.skew_y"><code class="docutils literal notranslate"><span class="pre">Matrix.skew_y()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.svg_value"><code class="docutils literal notranslate"><span class="pre">Matrix.svg_value()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.to_tuple"><code class="docutils literal notranslate"><span class="pre">Matrix.to_tuple()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.translate"><code class="docutils literal notranslate"><span class="pre">Matrix.translate()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.to_tuple"><code class="docutils literal notranslate"><span class="pre">Matrix.to_tuple()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.isclose"><code class="docutils literal notranslate"><span class="pre">Matrix.isclose()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.decompose"><code class="docutils literal notranslate"><span class="pre">Matrix.decompose()</span></code></a></li>
 </ul>

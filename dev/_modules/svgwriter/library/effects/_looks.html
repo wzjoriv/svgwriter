@@ -444,9 +444,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FILTERS</span><span class="p">,</span> <span class="n">PATTERNS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_color</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span><span class="p">,</span> <span class="n">FeDistantLight</span><span class="p">,</span> <span class="n">FeOffset</span><span class="p">,</span> <span class="n">FeSpotLight</span><span class="p">,</span> <span class="n">FeTurbulence</span><span class="p">,</span> <span class="n">Filter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeDistantLight</span><span class="p">,</span> <span class="n">FeOffset</span><span class="p">,</span> <span class="n">FeSpotLight</span><span class="p">,</span> <span class="n">FeTurbulence</span><span class="p">,</span> <span class="n">Filter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..gradients</span><span class="w"> </span><span class="kn">import</span> <span class="n">blend</span><span class="p">,</span> <span class="n">metallic</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">effect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -518,6 +517,8 @@
 <span class="sd">    SVG cannot blur what lies behind an element, so the glass is a translucent sheen rather than frosted</span>
 <span class="sd">    backdrop; it reads best over a colorful background.</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+
     <span class="n">size</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
     <span class="n">glass_tint</span> <span class="o">=</span> <span class="n">as_color</span><span class="p">(</span><span class="n">tint</span> <span class="k">if</span> <span class="n">tint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">surface</span><span class="p">)</span>
     <span class="n">clear</span><span class="p">,</span> <span class="n">sheen</span> <span class="o">=</span> <span class="n">GLASS_TINT</span>
@@ -557,6 +558,8 @@
 <span class="sd">    &gt;&gt;&gt; badge.fill.element.tag, "feTurbulence" in [child.tag for child in badge.get("filter").element]</span>
 <span class="sd">    ('linearGradient', True)</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+
     <span class="n">size</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
     <span class="n">metal</span> <span class="o">=</span> <span class="n">as_color</span><span class="p">(</span><span class="n">base</span> <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">muted</span><span class="p">)</span>
     <span class="n">element</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">metallic</span><span class="p">(</span><span class="n">metal</span><span class="p">)</span>
@@ -598,6 +601,8 @@
 <span class="sd">    &gt;&gt;&gt; label.get("paint-order"), label.stroke.hex</span>
 <span class="sd">    ('stroke', '#ffffff')</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+
     <span class="n">size</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">element</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="n">color</span>
@@ -647,6 +652,8 @@
 <span class="sd">    &gt;&gt;&gt; poster.fill.element.tag, poster.stroke.hex</span>
 <span class="sd">    ('pattern', '#dc143c')</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+
     <span class="n">size</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
     <span class="n">color</span> <span class="o">=</span> <span class="n">as_color</span><span class="p">(</span><span class="n">ink</span> <span class="k">if</span> <span class="n">ink</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
     <span class="n">gap</span><span class="p">,</span> <span class="n">radius</span> <span class="o">=</span> <span class="n">RETRO_DOTS</span>
@@ -684,6 +691,8 @@
 <span class="sd">    &gt;&gt;&gt; stage.get("filter").element.children[0].children[0].tag</span>
 <span class="sd">    'feSpotLight'</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+
     <span class="n">light</span> <span class="o">=</span> <span class="n">as_color</span><span class="p">(</span><span class="n">color</span> <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">accent</span><span class="p">)</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">SPOTLIGHT_TINT</span><span class="p">)</span>
     <span class="n">start</span><span class="p">,</span> <span class="n">middle</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">SPOTLIGHT_SWEEP</span>
     <span class="n">y</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">focus</span><span class="p">,</span> <span class="n">cone</span> <span class="o">=</span> <span class="n">SPOTLIGHT_BEAM</span>
@@ -692,6 +701,8 @@
     <span class="n">lamp</span> <span class="o">=</span> <span class="n">_first</span><span class="p">(</span><span class="n">lit</span><span class="p">,</span> <span class="n">FeSpotLight</span><span class="p">)</span>
     <span class="n">lamp</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"pointsAtX"</span><span class="p">,</span> <span class="n">middle</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">animate</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span>
+
         <span class="n">values</span> <span class="o">=</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">SPOTLIGHT_SWEEP</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"pointsAtX"</span><span class="p">):</span>
             <span class="n">lamp</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="n">attribute</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">values</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="n">SPOTLIGHT_DURATION</span><span class="p">,</span>

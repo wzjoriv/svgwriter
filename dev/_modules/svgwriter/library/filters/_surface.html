@@ -454,7 +454,6 @@
     <span class="n">StandardInput</span><span class="p">,</span>
     <span class="n">TurbulenceType</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="nb">filter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ALPHA_ROW</span><span class="p">,</span>
@@ -548,6 +547,8 @@
 <span class="sd">    &gt;&gt;&gt; len(svg.filters.duotone("black", "white").children[0].get("values"))</span>
 <span class="sd">    20</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
+
     <span class="n">palette</span> <span class="o">=</span> <span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">palette</span>
     <span class="n">low</span> <span class="o">=</span> <span class="n">as_color</span><span class="p">(</span><span class="n">dark</span> <span class="k">if</span> <span class="n">dark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
     <span class="n">high</span> <span class="o">=</span> <span class="n">as_color</span><span class="p">(</span><span class="n">light</span> <span class="k">if</span> <span class="n">light</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">palette</span><span class="o">.</span><span class="n">accent</span><span class="p">)</span>
