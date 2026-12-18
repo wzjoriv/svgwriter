@@ -229,7 +229,7 @@ import svgwriter as svg
 
 grow = svg.sweep(badge, size=(10, 80), color=["#0ea5e9", "#f43f5e"], duration=2, fps=12, ease="ease-in-out")
 print(grow.values_at(1.0))
-grow.at(1.0)              # the drawing half way through
+grow.snapshot(1.0)              # the drawing half way through
 grow.save("badge.svg")    # baked SMIL: plays in a browser
 grow.save("badge.gif")    # frame by frame, no ffmpeg needed
 # grow.save("badge.mp4")  # through ffmpeg; .pptx works as well

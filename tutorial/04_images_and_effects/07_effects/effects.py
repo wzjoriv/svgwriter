@@ -87,7 +87,7 @@ with goo.group(fill="#7c3aed") as blobs:
     goo.circle(120, 60, 26)
     for shift in (-70, 70):
         drop = goo.circle(120, 60, 18)
-        drop.animate.move_by(shift, 0, 1.5).move_by(-shift, 0, 1.5, begin=1.5)
+        drop.animate.translate(shift, 0, duration=1.5).translate(-shift, 0, duration=1.5, begin=1.5)
 blobs.filter = svg.filters.goo(10)
 goo.save("07_goo.svg")
 goo.save("07_goo.gif")

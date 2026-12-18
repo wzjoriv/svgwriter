@@ -242,7 +242,7 @@ def run_test(path: Path, reference: Path) -> Outcome:
                 expected = Pixels.decode(reference.read_bytes()).rgba()
                 events = OPERATOR_EVENTS.get(name, [])
                 timed = events or doc.root.find(AnimationElement) is not None
-                shown = _zoom(doc.at(SETTLED_TIME, events=events) if timed else _follow(doc, path, name), name)
+                shown = _zoom(doc.snapshot(SETTLED_TIME, events=events) if timed else _follow(doc, path, name), name)
                 drawn = _rgb(svg.ops.rasterize(shown, pixels=(expected.shape[1], expected.shape[0]), background=BACKGROUND))
                 expected = _rgb(expected)
                 for label in label_boxes(doc, expected.shape):

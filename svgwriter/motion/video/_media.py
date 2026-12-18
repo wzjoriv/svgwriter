@@ -17,8 +17,8 @@ from ._constants import VIDEO_DIGITS, VIDEO_FIT, VIDEO_FLAGS, VIDEO_GEOMETRY, VI
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
-    from .element import Video
-    from .footage import Footage
+    from ._element import Video
+    from ._footage import Footage
 
 __all__ = ["address", "footage_at", "stand_in"]
 
@@ -44,7 +44,7 @@ def address(footage: Footage) -> str | None:
 
 def footage_at(src: str, root: Element | None) -> Footage:
     """The footage *src* names, a relative path read against the file *root* was opened from."""
-    from .footage import Footage
+    from ._footage import Footage
 
     base, _, fragment = src.partition("#")
     parts = urlsplit(base)
@@ -60,7 +60,7 @@ def footage_at(src: str, root: Element | None) -> Footage:
     footage = Footage(path)
     if fragment.startswith(_FRAGMENT[1:]):
         start, _, end = fragment[len(_FRAGMENT) - 1:].partition(",")
-        footage = footage.span(float(start or 0), float(end) if end else None)
+        footage = footage.trim(float(start or 0), float(end) if end else None)
     return footage
 
 

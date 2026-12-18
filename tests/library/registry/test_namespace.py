@@ -14,7 +14,7 @@ from svgwriter._internal._presets import KINDS
 
 
 def _animation(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
-    return motion.move_by(0, -height)
+    return motion.translate(0, -height)
 
 
 def _element(**options: Any) -> svg.Element:

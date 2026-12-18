@@ -37,6 +37,8 @@ E = TypeVar("E", bound=Element)
 _RENAMED_METHODS: dict[str, str] = {
     "render_png": 'doc.export("png") (or doc.rasterize() for the pixels)',
     "style": "doc.add_style(css)",
+    "at": "doc.snapshot(seconds)",
+    "to": "doc.to_object(name)",
 }
 """Document methods of earlier versions and what to write instead."""
 
@@ -258,7 +260,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
             The source; ``str`` is encoded as UTF-8 for formats read as bytes.
         format : str, optional
             A format name or extension (see ``svg.formats.readers()``). Defaults to None: the format
-            the content shows (``svg.formats.identify``), and SVG for markup no format recognizes.
+            the content shows (``svg.formats.detect``), and SVG for markup no format recognizes.
         strictness : Strictness, optional
             How SVG treats unknown elements and unsupported attributes. Defaults to
             ``Strictness.LENIENT``. SVG only.
@@ -276,7 +278,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
 
         Raises
         ------
-        SVGParseError
+        SvgParseError
             If the text is malformed or, when strict, unsupported.
         ValueError
             If the root element is not ``<svg>``, *format* is not a registered importer, or no format
@@ -298,14 +300,15 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         >>> len(chart.root.children) > 0
         True
         """
-        from .formats import detect, identify, reader
+        from .formats import detect, reader
         from .formats.io.parser import Strictness, parse
+        from .library.registry import format as formats
 
         data = text.encode("utf-8") if isinstance(text, str) else text
         if format is None:
             found = detect(data)
             if found is None and not data.lstrip().startswith(b"<"):
-                found = identify(data)
+                found = formats._identify(data)
             format = "svg" if found is None else found.name
         if format.lower() != "svg":
             if strictness is not None or plain:

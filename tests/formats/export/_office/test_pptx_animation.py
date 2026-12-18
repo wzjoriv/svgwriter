@@ -16,12 +16,12 @@ pytest.importorskip("pptx")
 KINDS = {
     "fade_in": lambda m: m.fade_in(1.5, begin=0.5, ease="ease-in-out"),
     "fade_out": lambda m: m.fade_out(1, begin=2),
-    "appear": lambda m: m.show(0.25),
-    "disappear": lambda m: m.hide(3),
-    "motion": lambda m: m.move_by(40, 20, 2, begin=1),
+    "appear": lambda m: m.appear(0.25),
+    "disappear": lambda m: m.disappear(3),
+    "motion": lambda m: m.translate(40, 20, duration=2, begin=1),
     "rotate": lambda m: m.rotate(90, begin=1, repeat=2),
     "scale": lambda m: m.pulse(repeat=3),
-    "color": lambda m: m.tween("fill", "red", "blue", 2, begin=1),
+    "color": lambda m: m.tween("fill", "red", "blue", duration=2, begin=1),
 }
 
 
@@ -67,7 +67,7 @@ class TestExport:
     def test_entrance_shape_rests_visible(self) -> None:
         doc = svg.Document(20, 20)
         rect = doc.rect(0, 0, 5, 5)
-        rect.animate.show(1).fade_in(begin=1)
+        rect.animate.appear(1).fade_in(begin=1)
         copy = slide_animations(doc).document.root.children[0]
         assert copy.get("visibility") is None and copy.get("opacity") is None
         assert rect.get("visibility") == "hidden"
@@ -108,7 +108,7 @@ class TestRoundTrip:
     def test_values_survive(self) -> None:
         doc = svg.Document(200, 100)
         motion = doc.rect(10, 10, 40, 30, fill="red").animate
-        motion.move_by(40, 20).rotate(45).tween("fill", "red", "#0000ff")
+        motion.translate(40, 20).rotate(45).tween("fill", "red", "#0000ff")
         exported = doc.export("pptx")
         found = {e.kind: e for e in _effects(exported)}
         assert found["motion"].points[-1] == pytest.approx((40, 20), abs=0.01)

@@ -36,7 +36,7 @@ class Spin(svg.Scene):
     def build(self, doc):
         self.box = doc.rect(0, 0, 10, 10)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.box.x = 10 * seconds
 
 
@@ -261,7 +261,7 @@ class Spin(svg.Scene):
     def build(self, doc):
         self.box = doc.rect(0, 0, 10, 10)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.box.x = 10 * seconds * self.turns
 
 

@@ -95,7 +95,7 @@ A package adds entries for everyone who installs it through entry points in the 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.format` | an `svg.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | {doc}`../guides/extending/formats` |
-| `svg.registry.converter` | an `svg.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to(name)`, `doc.draw_on(target)` | {doc}`../guides/extending/formats` |
+| `svg.registry.converter` | an `svg.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)` | {doc}`../guides/extending/formats` |
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | {doc}`../guides/extending/formats` |
 | `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`) | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | {doc}`../guides/clipboard` |
 

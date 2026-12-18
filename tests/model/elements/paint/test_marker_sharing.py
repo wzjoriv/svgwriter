@@ -129,7 +129,7 @@ def test_a_marker_preset_name_follows_a_stroke_changed_later():
     assert _count(doc, "marker") == 3
     later.stroke = "red"  # back to red: shares the red head again, the blue one is dropped
     assert _count(doc, "marker") == 2
-    pixels = doc.at(0).rasterize(background="white")
+    pixels = doc.snapshot(0).rasterize(background="white")
     assert pixels[20, 92][0] > 0.8 > pixels[20, 92][2]
 
 

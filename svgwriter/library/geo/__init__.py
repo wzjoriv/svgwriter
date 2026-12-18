@@ -3,7 +3,7 @@ Maps and geometry: GeoJSON and shapely geometries drawn as editable SVG, and dra
 
 ``doc.add(geom)`` draws anything with ``__geo_interface__`` (shapely, geopandas) with the defaults;
 ``draw`` takes the options and GeoJSON mappings too. ``geometry`` goes the other way without shapely;
-``doc.to("shapely")`` wraps it as a shapely geometry. The ``geojson`` and ``wkt`` formats read and
+``doc.to_object("shapely")`` wraps it as a shapely geometry. The ``geojson`` and ``wkt`` formats read and
 write files.
 
 Examples

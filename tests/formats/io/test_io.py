@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 import svgwriter as svg
-from svgwriter.errors import SVGParseError
+from svgwriter.errors import SvgParseError
 from svgwriter.formats.io import (
     SerializeOptions,
     Strictness,
@@ -222,7 +222,7 @@ class TestParser:
             warnings.simplefilter("always")
             svg.io.parse(source, strictness=Strictness.WARN)
         assert len(caught) == 1
-        with pytest.raises(SVGParseError):
+        with pytest.raises(SvgParseError):
             svg.io.parse(source, strictness=Strictness.STRICT)
         assert Strictness.STRICT > Strictness.WARN > Strictness.LENIENT
 
@@ -238,12 +238,12 @@ class TestParser:
         assert 'ns0:b="2"' in rect.to_string(xml_declaration=False)
 
     def test_malformed(self) -> None:
-        with pytest.raises(SVGParseError):
+        with pytest.raises(SvgParseError):
             svg.io.parse("<svg><g></svg>")
 
 
 def test_parse_rejects_non_svg_root_but_accepts_fragments():
-    with pytest.raises(svg.errors.SVGParseError, match="not an SVG element"):
+    with pytest.raises(svg.errors.SvgParseError, match="not an SVG element"):
         svg.io.parse("<html/>")
     assert svg.io.parse('<circle r="2"/>').tag == "circle"
 

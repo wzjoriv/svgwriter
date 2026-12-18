@@ -363,7 +363,7 @@ def figure_of(document: Document, **options: Any) -> Any:
     try:
         from matplotlib.figure import Figure
     except ImportError as error:
-        raise missing("matplotlib", "doc.to('matplotlib')") from error
+        raise missing("matplotlib", "doc.to_object('matplotlib')") from error
 
     from ..model.units import Length, Unit
     from ..ops._render import page_size

@@ -100,7 +100,7 @@ class TestAnimation:
     def test_frames_differ_over_time(self) -> None:
         doc, line = _line()
         svg.effects.glitch(line)
-        first, later = np.asarray(doc.at(0).rasterize()), np.asarray(doc.at(0.5).rasterize())
+        first, later = np.asarray(doc.snapshot(0).rasterize()), np.asarray(doc.snapshot(0.5).rasterize())
         assert (first != later).any()
 
     def test_user_effect_works_on_ranges(self) -> None:
@@ -306,5 +306,5 @@ class TestCombinedLooks:
         doc.rect(0, 0, 160, 100, fill="#7c3aed")
         doc.rect(20, 15, 120, 70, rx=10, fill="#0ea5e9").effect(name)
         doc.text("Hi", x=60, y=60, font_size=24).effect(name)
-        first, later = (svg.Document.from_string(doc.at(time).to_string()).rasterize() for time in (0, 1.0))
+        first, later = (svg.Document.from_string(doc.snapshot(time).to_string()).rasterize() for time in (0, 1.0))
         assert first.shape == (100, 160, 4) and (first != later).any()

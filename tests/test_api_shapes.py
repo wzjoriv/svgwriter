@@ -65,7 +65,7 @@ def test_content_bbox() -> None:
 
 
 def test_scene_still_as_png() -> None:
-    assert svg.Scene(svg.Document(4, 4)).at(0.0).export("png")[:4] == b"\x89PNG"
+    assert svg.Scene(svg.Document(4, 4)).snapshot(0.0).export("png")[:4] == b"\x89PNG"
 
 
 @pytest.mark.parametrize(("call", "message"), [
@@ -79,7 +79,7 @@ def test_scene_still_as_png() -> None:
     (lambda: svg.rect(0, 0, 4, 4).round_corners(1, [0]), "positional"),
     (lambda: svg.ops.round_corners("M0 0 H10 V10", 1, [0]), "positional"),
     (lambda: svg.Matrix().isclose(svg.Matrix(), 1e-3), "positional"),
-    (lambda: list(svg.video.iter_frames(svg.Document(2, 2), 2, 1, "skia")), "positional"),
+    (lambda: list(svg.video.frames(svg.Document(2, 2), 2, 1, "raster")), "positional"),
     (lambda: svg.Document(2, 2).to_video(2), "positional"),
     (lambda: svg.Footage.from_array([[[0]]], 2), "positional"),
     (lambda: svg.Matrix.rotate(90, 5, 5), "positional"),
@@ -95,7 +95,7 @@ def test_keyword_forms_work() -> None:
     assert svg.Color.from_string("red").mix("blue", 0.5, space="oklch").hex
     assert len(svg.rect(0, 0, 4, 4).round_corners(1, where=[0]).corners()) == 3
     assert svg.Matrix().isclose(svg.Matrix.translate(1e-4), tolerance=1e-3)
-    assert [frame.index for frame in svg.video.iter_frames(svg.Document(2, 2), fps=2, duration=1, renderer="skia")] == [0, 1]
+    assert [frame.index for frame in svg.video.frames(svg.Document(2, 2), fps=2, duration=1, renderer="raster")] == [0, 1]
 
 
 def test_rotate_about_a_point() -> None:

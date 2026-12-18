@@ -3,7 +3,7 @@
 
 SMIL can only animate 2D transforms, so ``el.animate.rotate_y(180)`` keeps a :class:`Track3D` on
 the element (the 3D intent) and is played two ways: :func:`play_tracks` applies the tracks at one
-moment (``Document.at``, video, animated rasters), and :func:`sampled_animations` writes them as
+moment (``Document.snapshot``, video, animated rasters), and :func:`sampled_animations` writes them as
 SMIL sampled at 30 per second: an
 affine motion as additive ``animateTransform`` steps on the element, a perspective one as ``d``
 values of its projected outlines (and frames for images).
@@ -211,7 +211,7 @@ def sampled_animations(element: Element) -> list[Element]:
     >>> import svgwriter as svg
     >>> from svgwriter._internal._animation._space import sampled_animations
     >>> card = svg.rect(0, 0, 10, 10)
-    >>> _ = card.animate.rotate_y(180, 1)
+    >>> _ = card.animate.rotate_y(180, duration=1)
     >>> [a.get("type") for a in sampled_animations(card)]
     ['translate', 'scale']
     """
@@ -306,7 +306,7 @@ def projected_frames(element: Element) -> Element | None:
     >>> import svgwriter as svg
     >>> from svgwriter._internal._animation._space import projected_frames
     >>> card = svg.rect(0, 0, 10, 10).perspective(50)
-    >>> _ = card.animate.rotate_y(60, 1)
+    >>> _ = card.animate.rotate_y(60, duration=1)
     >>> projected_frames(card).children[0].get("attributeName")
     'd'
     """

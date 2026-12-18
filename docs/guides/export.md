@@ -123,8 +123,8 @@ chart = svg.Document.from_string("flowchart LR\n  A --> B")   # Mermaid, from it
    a `UserWarning` naming both, since a renamed file is more likely than content that lies.
 
 `Document.from_string(data)` without a format detects the same way and reads unrecognized markup as SVG,
-so SVG parse errors stay as they were; other unrecognized text raises. `svg.formats.identify(data)` is
-`detect` that raises instead of returning `None`.
+so SVG parse errors stay as they were; other unrecognized text raises. `svg.formats.detect(data)` returns the
+format, or `None` when nothing recognizes the content.
 
 Formats are asked by `priority`, highest first: binary signatures (100); markup and structured text
 (SVG, HTML, Excalidraw, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak

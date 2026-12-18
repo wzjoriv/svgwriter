@@ -168,7 +168,7 @@ class Sweep(Scene):
                                 ("viewBox", ViewBox(box.x, box.y, box.width, box.height))):
                 document.root.set(name, value)
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         """Redraw the function for the values at *seconds* onto the scene's drawing.
 
         Parameters
@@ -180,7 +180,7 @@ class Sweep(Scene):
         --------
         >>> import svgwriter as svg
         >>> grow = svg.sweep(lambda r: svg.circle(20, 20, r), r=(2, 20), duration=1)
-        >>> grow.update(1.0)
+        >>> grow.step(1.0)
         >>> grow.document.root[0].get("r")
         20.0
         """
@@ -227,7 +227,7 @@ class Sweep(Scene):
         frames = []
         for seconds in frame_times(rate, length):  # type: ignore[arg-type]
             self._advance(self.document, seconds)
-            frames.append(to_uint8(self.document.at(seconds).rasterize()))
+            frames.append(to_uint8(self.document.snapshot(seconds).rasterize()))
         target.write_bytes(encode_gif_animation(frames, rate))
         return target
 

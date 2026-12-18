@@ -179,7 +179,7 @@ class TestRasterize:
             ops.encode(pixels, "bmp")
 
     def test_bad_svg(self) -> None:
-        with pytest.raises(svg.errors.SVGParseError):
+        with pytest.raises(svg.errors.SvgParseError):
             ops.rasterize("<nope")
 
     def test_markup_and_seconds(self) -> None:

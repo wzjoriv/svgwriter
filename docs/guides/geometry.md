@@ -131,7 +131,7 @@ doc
 
 3D turns animate like the 2D ones: `el.animate.rotate_x`, `rotate_y`, `rotate3d`, `translate_z` and
 `perspective`. SMIL cannot express them, so svgwriter writes them sampled 30 times a second (as
-`animateTransform` steps without perspective, as projected outlines' `d` values with it); `Document.at`,
+`animateTransform` steps without perspective, as projected outlines' `d` values with it); `Document.snapshot`,
 video and animated GIF/APNG play the exact motion.
 
 ```python
@@ -140,8 +140,8 @@ front = svg.rect(0, 0, 80, 100, rx=6, fill="steelblue")
 back = svg.rect(0, 0, 80, 100, rx=6, fill="tomato").rotate_y(180)
 front.backface_visible = back.backface_visible = False
 card = doc.add(svg.group(back, front).translate(30, 15).perspective(250))
-card.animate.rotate_y(180, 2, repeat="indefinite")
-doc.at(0.6)
+card.animate.rotate_y(180, duration=2, repeat="indefinite")
+doc.snapshot(0.6)
 ```
 
 ## Operators

@@ -207,7 +207,7 @@ namespaces and svgwriter's output is the correct one. Files skia cannot read and
 pixels differ. The suite's `$Revision$` label and `DRAFT` watermark are bookkeeping, often newer than
 the reference PNG, so they are not compared; animated tests are drawn once their animations have
 settled, the state the references show. Tests whose reference shows the state after a user action
-are driven with `Document.at(seconds, events=[...])` (clicks, pointer moves), link follows and zooms.
+are driven with `Document.snapshot(seconds, events=[...])` (clicks, pointer moves), link follows and zooms.
 
 | Chapter | Passed | Total |
 | --- | ---: | ---: |

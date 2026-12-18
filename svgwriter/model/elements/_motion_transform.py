@@ -137,14 +137,14 @@ class TransformPresets:
                                                     values=f"{back};{back}", additive="sum", **held),
                                    {"values": [come, come]}))
 
-    def rotate(self, angle: float, duration: float | None = None, *, about: Pivot | None = None,
+    def rotate(self, degrees: float, *, duration: float | None = None, about: Pivot | None = None,
                local: bool = False, begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
-        """Turn by *angle* degrees from wherever the element is, about its anchor.
+        """Turn by *degrees* from wherever the element is, about its anchor.
 
         Parameters
         ----------
-        angle : float
+        degrees : float
             Degrees; positive turns clockwise on screen, as :meth:`Transformable.rotate`.
         duration : float, optional
             Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
@@ -183,7 +183,7 @@ class TransformPresets:
         --------
         >>> import svgwriter as svg
         >>> bar = svg.rect(0, 0, 40, 10)
-        >>> _ = bar.animate.rotate(90, 2).rotate(-45, begin=2)
+        >>> _ = bar.animate.rotate(90, duration=2).rotate(-45, begin=2)
         >>> [a.get("to") for a in bar.children]
         ['90 20 5', '-45 20 5']
         >>> svg.rect(0, 0, 40, 10).animate.rotate(90, about="bottom_left").element.children[0].get("to")
@@ -191,11 +191,11 @@ class TransformPresets:
         """
         duration, ease = motion_defaults(self.element, duration, ease)
         (cx, cy), (lx, ly) = self._pivot_split(about, local)
-        late = {"from": [[(0.0, 0.0), (cx, lx), (cy, ly)]], "to": [[(angle, 0.0), (cx, lx), (cy, ly)]]}
-        return self._transform("rotate", f"0 {_pair(cx, cy)}", f"{angle:g} {_pair(cx, cy)}", duration, begin,
+        late = {"from": [[(0.0, 0.0), (cx, lx), (cy, ly)]], "to": [[(degrees, 0.0), (cx, lx), (cy, ly)]]}
+        return self._transform("rotate", f"0 {_pair(cx, cy)}", f"{degrees:g} {_pair(cx, cy)}", duration, begin,
                                repeat, freeze, ease, late)
 
-    def scale(self, factor: float | tuple[float, float], duration: float | None = None, *,
+    def scale(self, factor: float | tuple[float, float], *, duration: float | None = None,
               about: Pivot | None = None, local: bool = False, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Scale by *factor* from the element's current size, about its anchor.
@@ -235,14 +235,14 @@ class TransformPresets:
         values = f"1;{factor:g}" if isinstance(factor, int | float) else f"1 1;{factor[0]:g} {factor[1]:g}"
         return self._about([("scale", values)], self._pivot_split(about, local), duration, begin, repeat, freeze, ease)
 
-    def skew(self, x: float = 0.0, y: float = 0.0, duration: float | None = None, *,
+    def skew(self, x_degrees: float = 0.0, y_degrees: float = 0.0, *, duration: float | None = None,
              about: Pivot | None = None, local: bool = False, begin: float = 0.0,
              repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
-        """Skew by *x* then *y* degrees from the element's current shape, about its anchor.
+        """Skew by *x_degrees* then *y_degrees* from the element's current shape, about its anchor.
 
         Parameters
         ----------
-        x, y : float, optional
+        x_degrees, y_degrees : float, optional
             Skew angles along x and y, as :meth:`Transformable.skew`. Defaults to 0.
         duration : float, optional
             Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
@@ -268,15 +268,15 @@ class TransformPresets:
         --------
         >>> import svgwriter as svg
         >>> card = svg.rect(0, 0, 20, 10)
-        >>> _ = card.animate.skew(x=30)
+        >>> _ = card.animate.skew(x_degrees=30)
         >>> [a.get("type") for a in card.children]
         ['translate', 'skewX', 'translate']
         """
         duration, ease = motion_defaults(self.element, duration, ease)
-        angles: tuple[tuple[TransformKind, float], ...] = (("skewY", y), ("skewX", x))
+        angles: tuple[tuple[TransformKind, float], ...] = (("skewY", y_degrees), ("skewX", x_degrees))
         steps: list[tuple[TransformKind, str]] = [(kind, f"0;{angle:g}") for kind, angle in angles if angle]
         if not steps:
-            raise ValueError("skew needs an angle: animate.skew(x=20) or animate.skew(y=-10)")
+            raise ValueError("skew needs an angle: animate.skew(x_degrees=20) or animate.skew(y_degrees=-10)")
         return self._about(steps, self._pivot_split(about, local), duration, begin, repeat, freeze, ease)
 
     def _space(self, kind: str, amount: tuple[float, ...], about: Pivot | None, local: bool, duration: float | None,
@@ -294,14 +294,14 @@ class TransformPresets:
                                         freeze, count))
         return self  # type: ignore[return-value]
 
-    def rotate_x(self, angle: float, duration: float | None = None, *, about: Pivot | None = None, local: bool = False,
+    def rotate_x(self, degrees: float, *, duration: float | None = None, about: Pivot | None = None, local: bool = False,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
-        """Turn by *angle* degrees about the horizontal line through the anchor, in 3D (see ``rotate_x``).
+        """Turn by *degrees* about the horizontal line through the anchor, in 3D (see ``rotate_x``).
 
         Parameters
         ----------
-        angle : float
+        degrees : float
             Degrees; positive tips the top away from the viewer, as
             :meth:`Transformable.rotate_x <svgwriter.model.elements.Transformable.rotate_x>`.
         duration : float, optional
@@ -326,7 +326,7 @@ class TransformPresets:
         -----
         SMIL has no 3D transforms, so the turn is kept on the element and written sampled
         (30 samples a second): as additive ``animateTransform`` steps while there is no
-        perspective, else as the projected outlines' ``d`` values. ``Document.at``, video and
+        perspective, else as the projected outlines' ``d`` values. ``Document.snapshot``, video and
         animated raster export play the exact turn. A 3D animation that repeats for ever must
         share its timing with the element's other 3D animations.
 
@@ -335,20 +335,20 @@ class TransformPresets:
         >>> import svgwriter as svg
         >>> doc = svg.Document(40, 40)
         >>> lid = doc.add(svg.rect(10, 10, 20, 20))
-        >>> _ = lid.animate.rotate_x(60, 2)
-        >>> round(doc.at(2).root.children[0].bbox.height, 3)
+        >>> _ = lid.animate.rotate_x(60, duration=2)
+        >>> round(doc.snapshot(2).root.children[0].bbox.height, 3)
         10.0
         """
-        return self._space("rotate3d", (1.0, 0.0, 0.0, angle), about, local, duration, begin, repeat, freeze, ease)
+        return self._space("rotate3d", (1.0, 0.0, 0.0, degrees), about, local, duration, begin, repeat, freeze, ease)
 
-    def rotate_y(self, angle: float, duration: float | None = None, *, about: Pivot | None = None, local: bool = False,
+    def rotate_y(self, degrees: float, *, duration: float | None = None, about: Pivot | None = None, local: bool = False,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
-        """Turn by *angle* degrees about the vertical line through the anchor, in 3D: a card flip.
+        """Turn by *degrees* about the vertical line through the anchor, in 3D: a card flip.
 
         Parameters
         ----------
-        angle : float
+        degrees : float
             Degrees; positive swings the right side away from the viewer.
         duration : float, optional
             Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
@@ -373,22 +373,22 @@ class TransformPresets:
         >>> import svgwriter as svg
         >>> doc = svg.Document(40, 40)
         >>> card = doc.add(svg.rect(10, 10, 20, 20).perspective(80))
-        >>> _ = card.animate.rotate_y(180, 1)
+        >>> _ = card.animate.rotate_y(180, duration=1)
         >>> "<animate" in doc.to_string()
         True
         """
-        return self._space("rotate3d", (0.0, 1.0, 0.0, angle), about, local, duration, begin, repeat, freeze, ease)
+        return self._space("rotate3d", (0.0, 1.0, 0.0, degrees), about, local, duration, begin, repeat, freeze, ease)
 
-    def rotate3d(self, x: float, y: float, z: float, angle: float, duration: float | None = None, *,
+    def rotate3d(self, x: float, y: float, z: float, degrees: float, *, duration: float | None = None,
                   about: Pivot | None = None, local: bool = False, begin: float = 0.0,
                   repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
-        """Turn by *angle* degrees about the axis ``(x, y, z)`` through the anchor, in 3D.
+        """Turn by *degrees* about the axis ``(x, y, z)`` through the anchor, in 3D.
 
         Parameters
         ----------
         x, y, z : float
             Axis direction, as for ``Transformable.rotate3d``.
-        angle : float
+        degrees : float
             Degrees.
         duration : float, optional
             Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
@@ -417,14 +417,14 @@ class TransformPresets:
         --------
         >>> import svgwriter as svg
         >>> tile = svg.rect(0, 0, 10, 10)
-        >>> tile.animate.rotate3d(1, 1, 0, 180, 2) is not None
+        >>> tile.animate.rotate3d(1, 1, 0, 180, duration=2) is not None
         True
         """
         if not (x or y or z):
             raise ValueError("rotate3d needs a non-zero axis")
-        return self._space("rotate3d", (x, y, z, angle), about, local, duration, begin, repeat, freeze, ease)
+        return self._space("rotate3d", (x, y, z, degrees), about, local, duration, begin, repeat, freeze, ease)
 
-    def translate_z(self, dz: float, duration: float | None = None, *, begin: float = 0.0,
+    def translate_z(self, dz: float, *, duration: float | None = None, begin: float = 0.0,
                     repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Glide *dz* units towards the viewer (away when negative); shows with perspective.
 
@@ -451,13 +451,13 @@ class TransformPresets:
         >>> import svgwriter as svg
         >>> doc = svg.Document(40, 40)
         >>> dot = doc.add(svg.rect(10, 10, 20, 20).perspective(100))
-        >>> _ = dot.animate.translate_z(50, 1)
-        >>> round(doc.at(1).root.children[0].bbox.width, 3)
+        >>> _ = dot.animate.translate_z(50, duration=1)
+        >>> round(doc.snapshot(1).root.children[0].bbox.width, 3)
         40.0
         """
         return self._space("translate3d", (0.0, 0.0, dz), None, False, duration, begin, repeat, freeze, ease)
 
-    def perspective(self, distance: float, duration: float | None = None, *, about: Pivot | None = None,
+    def perspective(self, distance: float, *, duration: float | None = None, about: Pivot | None = None,
                     local: bool = False, begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                     ease: EaseLike | None = None) -> Motion:
         """Fade in perspective from none to an eye *distance* units away, after the element's own transform.
@@ -493,16 +493,16 @@ class TransformPresets:
         --------
         >>> import svgwriter as svg
         >>> card = svg.rect(0, 0, 10, 10).rotate_y(50)
-        >>> card.animate.perspective(40, 1) is not None
+        >>> card.animate.perspective(40, duration=1) is not None
         True
         """
         if not distance > 0:
             raise ValueError(f"perspective distance must be positive, got {distance}")
         return self._space("perspective", (float(distance),), about, local, duration, begin, repeat, freeze, ease)
 
-    def move_by(self, dx: float, dy: float = 0.0, duration: float | None = None, *, local: bool = False,
-                begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
-                ease: EaseLike | None = None) -> Motion:
+    def translate(self, dx: float, dy: float = 0.0, *, duration: float | None = None, local: bool = False,
+                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
+                  ease: EaseLike | None = None) -> Motion:
         """Glide by ``(dx, dy)`` from wherever the element is.
 
         Parameters
@@ -524,36 +524,36 @@ class TransformPresets:
 
         See Also
         --------
-        move_to : Glide to a point.
+        place : Glide to a point.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> dot = svg.circle(0, 0, 5)
-        >>> dot.animate.move_by(30, 10).element.children[0].get("to")
+        >>> dot.animate.translate(30, 10).element.children[0].get("to")
         '30 10'
         """
         duration, ease = motion_defaults(self.element, duration, ease)
         (x, late_x), (y, late_y) = split_length(dx, self.element), split_length(dy, self.element)
-        return self._move_by((x, late_x), (y, late_y), duration, local, begin, repeat, freeze, ease)
+        return self._translate((x, late_x), (y, late_y), duration, local, begin, repeat, freeze, ease)
 
-    def _move_by(self, dx: Late, dy: Late, duration: float, local: bool, begin: float, repeat: Any, freeze: bool,
-                 ease: EaseLike | None) -> Motion:
+    def _translate(self, dx: Late, dy: Late, duration: float, local: bool, begin: float, repeat: Any, freeze: bool,
+                   ease: EaseLike | None) -> Motion:
         x, y = self._vector(dx[0], dy[0], local)
         late_x, late_y = self._vector(dx[1], dy[1], local)
         return self._transform("translate", "0 0", _pair(x, y), duration, begin, repeat, freeze, ease,
                                {"to": [[(x, late_x), (y, late_y)]]})
 
-    def move_to(self, x: float, y: float, duration: float | None = None, *, begin: float = 0.0,
-                repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
+    def place(self, x: float, y: float, *, duration: float | None = None, begin: float = 0.0,
+              repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Glide so the element's anchor (its center unless set) ends at ``(x, y)`` in parent coordinates."""
         duration, ease = motion_defaults(self.element, duration, ease)
         element: Any = self.element
         here = element.position if hasattr(element, "position") else self._pivot()
         (tx, late_x), (ty, late_y) = split_length(x, element), split_length(y, element)
         mx, my = element._page_shift() if hasattr(element, "_page_shift") else (0.0, 0.0)
-        return self._move_by((tx - here[0], late_x - mx), (ty - here[1], late_y - my), duration, False, begin, repeat, freeze,
-                             ease)
+        return self._translate((tx - here[0], late_x - mx), (ty - here[1], late_y - my), duration, False, begin, repeat,
+                               freeze, ease)
 
     def slide_in(self, side: str = "left", duration: float | None = None, *, distance: float = 100.0,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
@@ -570,7 +570,7 @@ class TransformPresets:
              ease: EaseLike | None = None) -> Motion:
         """Rotate by *turns* full turns about the anchor (or *about*, as for :meth:`rotate`)."""
         duration, ease = motion_defaults(self.element, duration, ease)
-        return self.rotate(FULL_TURN * turns, duration, about=about, local=local, begin=begin, repeat=repeat,
+        return self.rotate(FULL_TURN * turns, duration=duration, about=about, local=local, begin=begin, repeat=repeat,
                            freeze=freeze, ease=ease)
 
     def grow(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,

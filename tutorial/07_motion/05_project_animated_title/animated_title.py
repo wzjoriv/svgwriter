@@ -103,13 +103,13 @@ class Title(svg.Scene):
 
 
 title = Title()
-title.at(3.0)
+title.snapshot(3.0)
 
 # %% [markdown]
 # A still of any moment with `at(seconds)`: here the first half second, while the ring is drawing.
 
 # %%
-title.at(0.5)
+title.snapshot(0.5)
 
 # %% [markdown]
 # `bake()` turns the Python motion into animation a browser plays on its own.

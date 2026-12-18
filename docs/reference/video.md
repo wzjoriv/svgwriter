@@ -11,7 +11,7 @@ exported at the top level as well.
    svgwriter.motion.video.Scene.bake
    svgwriter.motion.video.Scene.to_video
    svgwriter.motion.video.Footage
-   svgwriter.motion.video.Footage.span
+   svgwriter.motion.video.Footage.trim
    svgwriter.motion.video.Footage.from_array
    svgwriter.motion.video.Video
    svgwriter.motion.video.clear_cache

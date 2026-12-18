@@ -42,7 +42,7 @@ class Betelgeuse(LessonSlide):
         self.counter = Counter(doc, x=self.width - MARGIN - 3 * 40, y=MARGIN + 60, places=3, size=64)
         doc.text("Suns in a row", x=self.width - MARGIN, y=MARGIN + 110, text_anchor="end").as_role("caption")
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         start, length = COUNT
         counted = min(max((seconds * self.speed - start) / length, 0.0), 1.0) * ROW
         while len(self.suns.children) < int(counted):

@@ -13,8 +13,8 @@ Example
 ...     def build(self, doc):
 ...         self.bell = self.attach(doc.rect(10, 10, 20, 20), wiggle, angle=15)
 >>> scene = Alarm()
->>> scene.update(0.0)
->>> scene.at(0.125).export("png")[:4]
+>>> scene.step(0.0)
+>>> scene.snapshot(0.125).export("png")[:4]
 b'\\x89PNG'
 """
 

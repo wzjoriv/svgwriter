@@ -27,7 +27,7 @@ def _grey(group: svg.Group) -> np.ndarray:
     doc = svg.Document(160, 90)
     doc.rect(0, 0, 160, 90, fill="white")
     doc.add(group).place(80, 45)
-    return doc.to("numpy", scale=3)[..., :3].mean(axis=2) * 255
+    return doc.to_object("numpy", scale=3)[..., :3].mean(axis=2) * 255
 
 
 def test_math_namespace_shares_latex_with_the_top_level():
@@ -219,7 +219,7 @@ def test_equations_take_the_colour_set_on_them(engine):
     doc = svg.Document(60, 30)
     doc.rect(0, 0, 60, 30, fill="white")
     doc.add(svg.math.latex(r"\frac{1}{n^2}", engine=engine, display=True).update(fill="#ff0000")).place(30, 15)
-    pixels = (doc.to("numpy", scale=3)[..., :3] * 255).astype(int)
+    pixels = (doc.to_object("numpy", scale=3)[..., :3] * 255).astype(int)
     inked = pixels.sum(axis=2) < 600
     assert inked.any() and (pixels[inked][:, 0] > pixels[inked][:, 1] + 60).mean() > 0.8
 
@@ -232,7 +232,7 @@ def test_tex_formulas_in_one_document_keep_their_own_glyphs():
         doc.rect(0, 0, 200, 120, fill="white")
         for index, source in enumerate(sources):
             doc.add(svg.math.latex(source, engine="tex", display=True)).scale(2).place(100, 30 + 60 * (index + 2 - len(sources)))
-        return doc.to("numpy", scale=2)[120:, :, :3].mean(axis=2) * 255
+        return doc.to_object("numpy", scale=2)[120:, :, :3].mean(axis=2) * 255
 
     second = r"\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}"
     alone, after = drawn(second), drawn(r"\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}", second)

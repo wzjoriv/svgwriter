@@ -21,7 +21,7 @@ class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m
     """Video (MP4, WebM, MOV): the SMIL animation, rendered frame by frame through ffmpeg."""
 
     def write(self, document: Document, *, container: str = "mp4", fps: float | None = None,
-              duration: float | None = None, renderer: Renderer | str = "skia", ffmpeg: str | None = None,
+              duration: float | None = None, renderer: Renderer | str = "raster", ffmpeg: str | None = None,
               cache: bool = True) -> bytes:
         """Video (MP4, WebM, MOV): the SMIL animation, rendered frame by frame through ffmpeg.
 
@@ -47,7 +47,7 @@ class VideoFormat(Format, name="video", extensions=(".mp4", ".webm", ".mov", ".m
         >>> doc.save("fade.webm", fps=12)  # doctest: +SKIP
         PosixPath('fade.webm')
         """
-        from ...motion.video.animation import DEFAULT_FPS
+        from ...motion.video import DEFAULT_FPS
 
         footage = document.to_video(fps=fps or DEFAULT_FPS, duration=duration, renderer=renderer, format=container,
                                     ffmpeg=ffmpeg, cache=cache)

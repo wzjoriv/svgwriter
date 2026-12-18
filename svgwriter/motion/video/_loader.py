@@ -12,7 +12,7 @@ from typing import Any
 
 from ...errors import SceneError
 from ._constants import SCENE_RUN_NAME, SCENE_SCRIPT, SCENE_SVG
-from .scene import Scene
+from ._scene import Scene
 
 __all__ = ["load_scenes"]
 
@@ -88,10 +88,10 @@ def load_scenes(source: str | Path, names: Sequence[str] = ()) -> list[Scene]:
     Examples
     --------
     >>> from svgwriter.motion.video import load_scenes
-    >>> [scene.name for scene in load_scenes("svgwriter.motion.video.scene:Scene")]
+    >>> [scene.name for scene in load_scenes("svgwriter.motion.video._scene:Scene")]
     Traceback (most recent call last):
     ...
-    svgwriter.errors.SceneError: 'Scene' in svgwriter.motion.video.scene is not a scene
+    svgwriter.errors.SceneError: 'Scene' in svgwriter.motion.video._scene is not a scene
     """
     text = str(source)
     if Path(text).suffix.lower() == SCENE_SVG:

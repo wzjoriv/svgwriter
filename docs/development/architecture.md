@@ -60,7 +60,7 @@ A **format** is a file format: a `Format` subclass declares its name and extensi
 writes a `Document`, and registers in `svg.registry.format` (`FORMATS`). `doc.save(path)` picks the format
 from the extension or by sniffing the content. A **converter** moves between a `Document` and a foreign
 Python object (a numpy array, a matplotlib figure, a PIL image, a skia picture, a shapely geometry):
-`doc.to(kind)` and `Document.from_object(obj)` go through `svg.registry.converter`.
+`doc.to_object(kind)` and `Document.from_object(obj)` go through `svg.registry.converter`.
 
 ## The layout pass
 

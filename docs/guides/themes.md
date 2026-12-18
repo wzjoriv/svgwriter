@@ -14,7 +14,7 @@ doc.rect(16, 50, 90, 34, rx=6).as_role("box")
 doc += svg.paths.star(200, 60, 20, 8)          # builder shapes carry roles already
 doc += svg.paths.arrow(110, 67, 160, 67)
 
-dark = doc.at(0)                                  # a still of the dark one, to compare
+dark = doc.snapshot(0)                                  # a still of the dark one, to compare
 doc.theme = "paper"                               # restyle everything
 print(doc.to_string()[:200])
 ```

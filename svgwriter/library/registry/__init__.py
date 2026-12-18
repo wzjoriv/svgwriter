@@ -21,7 +21,7 @@ Example
 >>> import svgwriter as svg
 >>> @svg.registry.animation
 ... def lift(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
-...     return motion.move_by(0, -height)
+...     return motion.translate(0, -height)
 >>> _ = svg.rect(0, 0, 4, 4).animate.lift(height=2)
 >>> "lift" in svg.registry.animation.list()
 True
@@ -60,7 +60,7 @@ material: Final = _presets.MATERIALS
 if TYPE_CHECKING:
     from ...formats import FormatRegistry
     from ...model.theme.theme import THEMES as theme
-    from ...motion.video.animation import RENDERERS as renderer
+    from ...motion.video._animation import RENDERERS as renderer
     from ...tools.clipboard import ClipboardFormats
     from ...tools.project import ProjectPresets
     from ..paths import OUTLINES as callout
@@ -72,7 +72,7 @@ if TYPE_CHECKING:
 _LAZY: Final = {
     "format": ("svgwriter.formats._format", "FORMATS"),
     "theme": ("svgwriter.model.theme.theme", "THEMES"),
-    "renderer": ("svgwriter.motion.video.animation", "RENDERERS"),
+    "renderer": ("svgwriter.motion.video._animation", "RENDERERS"),
     "callout": ("svgwriter.library.paths", "OUTLINES"),
     "clipboard_format": ("svgwriter.tools.clipboard._format", "CLIPBOARD_FORMATS"),
     "project_preset": ("svgwriter.tools.project._presets", "PROJECT_PRESETS"),

@@ -69,7 +69,7 @@ class TestPictures:
 
     def test_animate_show_is_still_the_motion(self) -> None:
         dot = svg.circle(0, 0, 4)
-        assert dot.animate.show(at=1) is not None and dot.get("visibility") == "hidden"
+        assert dot.animate.appear(at=1) is not None and dot.get("visibility") == "hidden"
 
 
 class TestRouting:

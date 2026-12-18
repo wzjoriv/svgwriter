@@ -55,9 +55,9 @@ def test_built_in_converters_in_reading_order():
 
 
 def test_numpy_out_and_in():
-    pixels = _red().to("numpy")
+    pixels = _red().to_object("numpy")
     assert pixels.shape == (2, 4, 4) and pixels[0, 0].tolist() == [1.0, 0.0, 0.0, 1.0]
-    assert _red().to("numpy", scale=2).shape == (4, 8, 4)
+    assert _red().to_object("numpy", scale=2).shape == (4, 8, 4)
     np.testing.assert_array_equal(pixels, _red().rasterize())
     back = svg.Document.from_object(pixels)
     assert (back.root.width, back.root.height) == (4.0, 2.0)
@@ -67,26 +67,26 @@ def test_numpy_out_and_in():
 
 def test_pil_out_and_in():
     image_module = pytest.importorskip("PIL.Image")
-    image = _red().to("pil", scale=2)
+    image = _red().to_object("pil", scale=2)
     assert isinstance(image, image_module.Image) and image.mode == "RGBA" and image.size == (8, 4)
     assert image.getpixel((0, 0)) == (255, 0, 0, 255)
     added = svg.Document(10, 10).add(image)
     assert added.tag == "image"
     back = svg.Document.from_object(image)
     assert (back.root.width, back.root.height) == (8.0, 4.0)
-    assert back.to("pil").getpixel((1, 1)) == (255, 0, 0, 255)
+    assert back.to_object("pil").getpixel((1, 1)) == (255, 0, 0, 255)
 
 
 def test_pil_reads_like_its_png_representation():
     pytest.importorskip("PIL.Image")
-    image = _red().to("pil")
+    image = _red().to_object("pil")
     via_pil = svg.Document(10, 10).add(image)
     via_png = svg.Document(10, 10).add(types.SimpleNamespace(_repr_png_=image._repr_png_))
     assert str(via_pil) == str(via_png)
 
 
 def test_skia_picture_out_and_in():
-    picture = _red().to("skia")
+    picture = _red().to_object("skia")
     assert isinstance(picture, skia.Picture) and picture.cullRect() == skia.Rect(0, 0, 4, 2)
     surface = skia.Surface(4, 2)
     surface.getCanvas().drawPicture(picture)
@@ -144,7 +144,7 @@ def test_missing_pillow_says_what_to_install(monkeypatch):
         monkeypatch.delitem(sys.modules, loaded)
     monkeypatch.setitem(sys.modules, "PIL", None)
     with pytest.raises(ImportError, match=r"needs pillow.*pillow"):
-        _red().to("pil")
+        _red().to_object("pil")
 
 
 def test_graphs_and_repr_objects_still_go_through_add():
@@ -191,15 +191,15 @@ def test_documents_elements_and_protocol_objects_in_from_object():
 
 def test_unknown_and_read_only_converters():
     with pytest.raises(svg.errors.UnknownNameError, match=r"did you mean 'numpy'"):
-        _red().to("numpyy")
+        _red().to_object("numpyy")
     with pytest.raises(TypeError, match="only reads objects; converters that make objects: numpy"):
-        _red().to("graph")
+        _red().to_object("graph")
 
 
 def test_custom_converter_in_and_out(box):
     doc = svg.Document(40, 20)
     assert doc.add(Box(30)).get("width") == 30
-    assert doc.to("box").width == 40 and doc.to("box", scale=2).width == 80
+    assert doc.to_object("box").width == 40 and doc.to_object("box", scale=2).width == 80
     assert svg.Document.from_object(Box(12)).root.view_box == svg.ViewBox(0, 0, 12, 10)
     assert CONVERTERS.get("box").name == "box" and "box" in CONVERTERS.writers()
 
@@ -264,7 +264,7 @@ def test_plugins_load_from_entry_points(monkeypatch):
     monkeypatch.setattr(CONVERTERS, "_plugins_loaded", False)
     try:
         assert svg.Document(30, 10).add(Box(7)).get("width") == 7
-        assert svg.Document(30, 10).to("zz_box").width == 30
+        assert svg.Document(30, 10).to_object("zz_box").width == 30
     finally:
         CONVERTERS.unregister("zz_box")
 

@@ -1,5 +1,5 @@
 """
-Presets that reveal or remove an element: draw-on, create/uncreate, write, wipes and the typewriter.
+Presets that reveal or remove an element: draw-on, create/erase, write, wipes and the typewriter.
 """
 
 from __future__ import annotations
@@ -54,8 +54,8 @@ class RevealPresets:
             create_part(part, longest_contour(part), ink(part), duration, begin, freeze, ease=ease)
         return cast("Motion", self)
 
-    def uncreate(self, duration: float | None = None, *, begin: float = 0.0, freeze: bool = True,
-                 ease: EaseLike | None = None) -> Motion:
+    def erase(self, duration: float | None = None, *, begin: float = 0.0, freeze: bool = True,
+              ease: EaseLike | None = None) -> Motion:
         """The reverse of :meth:`create`: fade the fill out, then draw the outline off."""
         duration, ease = motion_defaults(self.element, duration, ease)
         for part in parts(self.element):
@@ -92,9 +92,8 @@ class RevealPresets:
             create_part(piece, length, paint, run, start, freeze, ease=ease)
         return cast("Motion", self)
 
-    def wipe(self, side: str = "left", duration: float | None = None, *, soft: float = 0.0, out: bool = False,
-             begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
-             ease: EaseLike | None = None) -> Motion:
+    def wipe_in(self, side: str = "left", duration: float | None = None, *, soft: float = 0.0, begin: float = 0.0,
+                repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Reveal the element from one side, or from its center, behind a moving edge.
 
         Parameters
@@ -108,8 +107,6 @@ class RevealPresets:
             Width of a feathered edge, as a share of the element's size: the element fades in across
             its pixels behind the edge instead of appearing under a hard one. ``0`` is a hard edge.
             Defaults to 0.0.
-        out : bool, optional
-            Run backwards, so the element disappears towards *side*. Defaults to False.
         begin : float, optional
             Seconds before it starts. Defaults to 0.0.
         repeat : float or str, optional
@@ -123,6 +120,10 @@ class RevealPresets:
         -------
         Motion
             This object, for chaining.
+
+        See Also
+        --------
+        wipe_out : The reverse: the element disappears towards *side*.
 
         Raises
         ------
@@ -142,11 +143,23 @@ class RevealPresets:
         --------
         >>> import svgwriter as svg
         >>> card = svg.rect(0, 0, 100, 40)
-        >>> _ = card.animate.wipe("left", 1, soft=0.25)
+        >>> _ = card.animate.wipe_in("left", 1, soft=0.25)
         >>> card.get("mask") is not None, card.get("clip-path") is None
         (True, True)
-        >>> _ = svg.circle(0, 0, 10).animate.wipe("center", 0.5, soft=0.5, out=True)
+        >>> _ = svg.circle(0, 0, 10).animate.wipe_out("center", 0.5, soft=0.5)
         """
+        return self._wipe(side, duration, soft, False, begin, repeat, freeze, ease)
+
+    def wipe_out(self, side: str = "left", duration: float | None = None, *, soft: float = 0.0, begin: float = 0.0,
+                 repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
+        """Hide the element towards one side, or into its center, behind a moving edge: :meth:`wipe_in` backwards.
+
+        Takes the same arguments as :meth:`wipe_in`.
+        """
+        return self._wipe(side, duration, soft, True, begin, repeat, freeze, ease)
+
+    def _wipe(self, side: str, duration: float | None, soft: float, out: bool, begin: float,
+              repeat: float | str | None, freeze: bool, ease: EaseLike | None) -> Motion:
         duration, ease = motion_defaults(self.element, duration, ease)
         from .shapes import Rect
 

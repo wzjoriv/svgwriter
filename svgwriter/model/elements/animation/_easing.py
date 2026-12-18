@@ -113,7 +113,7 @@ class Ease(Drawable):
     -----
     Progress at time ``x`` along a bézier is found by solving ``x(s) = x``
     for the curve parameter with Newton's method, falling back to bisection,
-    the same way the SMIL evaluator behind ``doc.at`` plays ``keySplines``.
+    the same way the SMIL evaluator behind ``doc.snapshot`` plays ``keySplines``.
     """
 
     __slots__ = ("_function", "_label", "_spline", "_steps")

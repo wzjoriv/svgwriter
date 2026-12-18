@@ -88,6 +88,8 @@ class Registry(Generic[T], Drawable):
         self.user: dict[str, T] = {}
         self._load_builtins = builtins
         self._plugins_loaded = False
+        self.renamed: dict[str, str] = {}
+        """Former built-in names and their current ones, named by the unknown-name error."""
         REGISTRIES.append(self)
 
     @overload
@@ -257,6 +259,8 @@ class Registry(Generic[T], Drawable):
         >>> svg.registry.effect.unknown("neonn")
         "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"
         """
+        if name in self.renamed and name not in self.user:
+            return f"unknown {self.kind} {name!r}; it is now {self.renamed[name]!r}"
         names = self.list()
         close = difflib.get_close_matches(name, names, n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""

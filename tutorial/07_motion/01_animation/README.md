@@ -31,7 +31,7 @@ Animations chain: the star fades in, `morph`s into a circle and `tween`s its col
 star = svg.Polygon.regular(80, 90, 34, 5, fill=CORAL).to_path()
 doc.add(star)
 star.animate.fade_in(0.4, begin=0.8).morph(svg.circle(80, 90, 30), 1.0, begin=1.4).tween(
-    "fill", CORAL, TEAL, 1.0, begin=1.4)
+    "fill", CORAL, TEAL, duration=1.0, begin=1.4)
 doc
 ```
 
@@ -62,10 +62,10 @@ doc
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="300"></p>
 
-`doc.at(seconds)` is a still picture of any moment: here, after three seconds.
+`doc.snapshot(seconds)` is a still picture of any moment: here, after three seconds.
 
 ```python
-doc.at(3.0)
+doc.snapshot(3.0)
 ```
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="300"></p>
@@ -83,13 +83,13 @@ def sample(name: str) -> svg.Rect:
     card = svg.rect(width=96, height=60, rx=10, fill=TEAL)
     move = card.animate
     if name == "wipe left":
-        move.wipe("left", 1.0, begin=0.3)
+        move.wipe_in("left", 1.0, begin=0.3)
     elif name == "wipe top, soft":
-        move.wipe("top", 1.0, soft=0.4, begin=0.3)
+        move.wipe_in("top", 1.0, soft=0.4, begin=0.3)
     elif name == "wipe center":
-        move.wipe("center", 1.0, soft=0.3, begin=0.3)
+        move.wipe_in("center", 1.0, soft=0.3, begin=0.3)
     elif name == "wipe right, out":
-        move.wipe("right", 1.0, out=True, begin=1.4)
+        move.wipe_out("right", 1.0, begin=1.4)
     elif name == "slide_in":
         move.slide_in("left", 0.8, distance=40, begin=0.3).fade_in(0.8, begin=0.3)
     elif name == "bounce":

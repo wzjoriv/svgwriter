@@ -179,7 +179,7 @@ def rasterize(
         first, as for every output.
     seconds : float, optional
         Draw the moment *seconds* into the animation (SMIL and events applied, as
-        :meth:`Document.at <svgwriter.Document.at>`). Defaults to None (the drawing as written).
+        :meth:`Document.snapshot <svgwriter.Document.snapshot>`). Defaults to None (the drawing as written).
     scale : float, optional
         Pixels per user unit of the document's size (see :func:`document_size`). Defaults to 1.0.
     pixels : (int, int) or int, optional
@@ -224,7 +224,7 @@ def rasterize(
 
     document = Document.from_string(source) if isinstance(source, str) else source
     if seconds is not None:
-        document = document.at(seconds)
+        document = document.snapshot(seconds)
     return document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background, snapshot=snapshot)
 
 

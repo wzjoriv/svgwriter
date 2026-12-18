@@ -6,8 +6,8 @@ import svgwriter as svg
 
 
 def rise(motion: svg.Motion, *, height: float = 8.0, duration: float = 1.0, begin: float = 0.0) -> svg.Motion:
-    motion.move_by(0, -height, duration / 2, begin=begin)
-    return motion.move_by(0, height, duration / 2, begin=begin + duration / 2)
+    motion.translate(0, -height, duration=duration / 2, begin=begin)
+    return motion.translate(0, height, duration=duration / 2, begin=begin + duration / 2)
 
 
 @pytest.fixture
@@ -20,17 +20,17 @@ def registered():
 class TestAnimationPreset:
     def test_apply_without_registering(self) -> None:
         dot = svg.circle(0, 0, 2)
-        motion = dot.animate.apply(rise, height=4, begin=1).fade_in()
+        motion = dot.animate.pipe(rise, height=4, begin=1).fade_in()
         assert isinstance(motion, svg.Motion) and motion.element is dot
         assert [child.tag for child in dot.children] == ["animateTransform", "animateTransform", "animate"]
         assert dot.children[1].get("begin") == "1.5s"
 
     def test_none_return_still_chains(self) -> None:
         def quiet(motion: svg.Motion, *, dx: float = 1.0) -> None:
-            motion.move_by(dx, 0)
+            motion.translate(dx, 0)
 
         dot = svg.circle(0, 0, 2)
-        assert dot.animate.apply(quiet).element is dot
+        assert dot.animate.pipe(quiet).element is dot
 
     def test_by_name(self, registered: str) -> None:
         dot = svg.circle(0, 0, 2)
@@ -41,12 +41,12 @@ class TestAnimationPreset:
     def test_builtins_are_listed(self) -> None:
         names = svg.registry.animation.list()
         assert {"fade_in", "spin", "bounce", "morph"} <= set(names)
-        assert not {"apply", "stagger"} & set(names)
+        assert not {"pipe", "stagger"} & set(names)
 
     def test_named_decorator(self) -> None:
         @svg.registry.animation(name="hop")
         def jump(motion: svg.Motion, *, height: float = 2.0) -> svg.Motion:
-            return motion.move_by(0, -height)
+            return motion.translate(0, -height)
 
         try:
             assert callable(jump)
@@ -62,8 +62,8 @@ class TestAnimationPreset:
 
     def test_snapshot_plays_it(self) -> None:
         doc = svg.Document(20, 20)
-        doc.circle(10, 10, 2).animate.apply(rise, height=6)
-        assert doc.at(0.5).root.to_string() != doc.at(0).root.to_string()
+        doc.circle(10, 10, 2).animate.pipe(rise, height=6)
+        assert doc.snapshot(0.5).root.to_string() != doc.snapshot(0).root.to_string()
 
     @pytest.mark.parametrize("function", [
         lambda: None,
@@ -85,7 +85,7 @@ class TestAnimationPreset:
             svg.registry.animation(name="spin")(rise)
         with pytest.raises(ValueError, match=r"'rise' is already registered by .*rise; pass replace=True"):
             svg.registry.animation(rise)
-        for name in ("two words", "_hidden", "3d", "apply", "stagger"):
+        for name in ("two words", "_hidden", "3d", "pipe", "stagger"):
             with pytest.raises(ValueError, match="identifiers"):
                 svg.registry.animation(name=name)(rise)
 

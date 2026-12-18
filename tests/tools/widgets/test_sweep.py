@@ -65,13 +65,13 @@ class TestScene:
     def test_elements_keep_identity_and_bake(self) -> None:
         sweep = svg.sweep(bar, width=(10, 90), duration=1, fps=4)
         rect = sweep.document.root[0]
-        sweep.update(0.5)
+        sweep.step(0.5)
         assert sweep.document.root[0] is rect and rect.get("width") == 50
         baked = sweep.bake()
         animate = baked.root[0].children[0]
         assert animate.tag == "animate" and animate.get("attributeName") == "width"
         assert animate.get("values").split(";")[0] == "10"
-        assert baked.at(1.0).root[0].get("width") in (90, "90")
+        assert baked.snapshot(1.0).root[0].get("width") in (90, "90")
 
     def test_structure_changes_and_elements(self, tmp_path) -> None:
         def dots(n=1):
@@ -83,7 +83,7 @@ class TestScene:
         sweep = svg.sweep(dots, n=[1, 2, 3], duration=3, fps=2)
         box = sweep.document.root.get("viewBox")
         assert (box.min_x, box.width) == (5, 50) and (sweep.width, sweep.height) == (50, 10)
-        sweep.update(2.9)
+        sweep.step(2.9)
         assert len(sweep.document.root[0]) == 3
         assert repr(sweep) == "<Sweep 'dots' 50x10 at 2 fps>"
         target = sweep.save(tmp_path / "dots.svg")

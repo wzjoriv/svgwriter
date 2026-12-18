@@ -131,7 +131,7 @@ SEEK_LEAD: Final = 0.25
 
 SCENE_WIDTH: Final = 640.0
 SCENE_HEIGHT: Final = 360.0
-SCENE_RENDERER: Final = "skia"
+SCENE_RENDERER: Final = "raster"
 SCENE_FORMAT: Final = "mp4"
 SCENE_RUN_NAME: Final = "__scene__"
 SCENE_SCRIPT: Final = ".py"

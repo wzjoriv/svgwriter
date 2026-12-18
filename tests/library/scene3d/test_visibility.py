@@ -56,7 +56,7 @@ def _ray_cast(world: scene3d.Node, camera: scene3d.PerspectiveCamera, size: int)
 def _mismatch(world: scene3d.Node, camera: scene3d.PerspectiveCamera, **options) -> float:
     doc = svg.Document(SIZE, SIZE)
     doc.add(scene3d.View3D(world, camera, width=SIZE, height=SIZE, background="white", **options))
-    drawn = doc.to("numpy")[..., :3].astype(float) * 255
+    drawn = doc.to_object("numpy")[..., :3].astype(float) * 255
     expected = _ray_cast(world, camera, SIZE)
     same = np.ones(expected.shape[:2], dtype=bool)
     for dy in (-1, 0, 1):

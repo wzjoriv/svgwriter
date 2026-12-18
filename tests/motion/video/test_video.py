@@ -10,9 +10,9 @@ import pytest
 import svgwriter as svg
 from svgwriter import video
 from svgwriter.motion.video import _ffmpeg
+from svgwriter.motion.video._animation import _resolve_renderer
 from svgwriter.motion.video._cache import cache_folder
-from svgwriter.motion.video.animation import _resolve_renderer
-from svgwriter.motion.video.frames import to_frame
+from svgwriter.motion.video._frames import to_frame
 from svgwriter.tools.cli import main
 
 FFMPEG = shutil.which("ffmpeg")
@@ -94,7 +94,7 @@ class TestFrames:
 class TestRenderers:
     def test_resolve(self) -> None:
         assert _resolve_renderer(solid_png) is solid_png
-        assert callable(_resolve_renderer("skia"))
+        assert callable(_resolve_renderer("raster"))
         assert _resolve_renderer("tests.motion.video.test_video:gray_array") is gray_array
         with pytest.raises(ValueError, match="no renderer given"):
             _resolve_renderer(None)
@@ -114,21 +114,21 @@ class TestRenderers:
 
     def test_iter_frames_and_update(self) -> None:
         seen: list[float] = []
-        frames = list(video.iter_frames(_doc(), fps=4, duration=1, renderer=solid_png, update=lambda doc, t: seen.append(t)))
+        frames = list(video.frames(_doc(), fps=4, duration=1, renderer=solid_png, update=lambda doc, t: seen.append(t)))
         assert [f.seconds for f in frames] == seen == [0, 0.25, 0.5, 0.75]
 
     def test_duration_from_smil(self) -> None:
         doc = _doc()
         assert video.animation_duration(doc) is None
         with pytest.raises(ValueError, match="duration"):
-            list(video.iter_frames(doc, fps=4, renderer=solid_png))
+            list(video.frames(doc, fps=4, renderer=solid_png))
         circle = doc.root.find(svg.Circle)
         assert circle is not None
         circle.append(svg.Animate(attribute_name="r", from_=3, to=5, dur=1.5, begin=0.5))
         circle.append(svg.Animate(attribute_name="cx", dur="500ms"))
         circle.append(svg.Animate(attribute_name="cy", dur="indefinite"))
         assert video.animation_duration(doc) == 2.0
-        assert len(list(video.iter_frames(doc, fps=2, renderer=solid_png))) == 4
+        assert len(list(video.frames(doc, fps=2, renderer=solid_png))) == 4
 
 
 class TestFFmpegMissing:
@@ -198,7 +198,7 @@ class TestEncoding:
             def build(self, doc):
                 self.dot = doc.circle(8, 6, 2, fill="red")
 
-            def update(self, seconds):
+            def step(self, seconds):
                 self.dot.r = 2 + 8 * seconds
 
         target = Grow().save(tmp_path / "grow.gif")
@@ -240,7 +240,7 @@ class TestCache:
             def build(self, doc):
                 self.dot = doc.circle(0, 6, 2)
 
-            def update(self, seconds):
+            def step(self, seconds):
                 self.dot.cx = self.speed * seconds
 
         class Faster(Move):
@@ -269,7 +269,7 @@ class Grow(svg.Scene):
     def build(self, doc):
         self.dot = doc.circle(8, 6, 3)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.dot.r = 3 + seconds
 
 class Fade(Grow):
@@ -356,10 +356,10 @@ def test_scene_at_combines_per_frame_animations_update_and_smil() -> None:
             self.dot.append(svg.Animate(attribute_name="cx", from_=0, to=10, dur=2))
             self.spun = self.attach(doc.rect(5, 5, 2, 2), lambda element, seconds: element.set("x", 5 + seconds))
 
-        def update(self, seconds):
+        def step(self, seconds):
             self.box.width = 1 + seconds
 
-    moment = Mixed().at(1)
+    moment = Mixed().snapshot(1)
     box, dot, spun = moment.root[-3:]
     assert (box.get("width"), float(dot.get("cx")), spun.get("x")) == (2, 5.0, 6)
 

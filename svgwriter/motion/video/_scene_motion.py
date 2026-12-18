@@ -9,9 +9,9 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Concatenate, TypeVar
 
 from ..._internal._typing import P
+from ._animation import animation_duration
 from ._bake import bake_document, bake_times
 from ._constants import BAKE_TOLERANCE, LOOP_SLACK
-from .animation import animation_duration
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -33,14 +33,14 @@ class SceneMotion:
         @property
         def document(self) -> Document: ...
 
-        def update(self, seconds: float) -> None: ...
+        def step(self, seconds: float) -> None: ...
 
     def attach(self, element: E, animation: Callable[Concatenate[E, float, P], None], *args: P.args,
                **kwargs: P.kwargs) -> E:
         """Run the per-frame *animation* on *element* before every frame: ``animation(element, seconds, *args, **kwargs)``.
 
         Typed with the animation's own options, so editors complete and check them. Per-frame animations run
-        in the order they were attached, all before :meth:`update`. The first one attached to an element
+        in the order they were attached, all before :meth:`step`. The first one attached to an element
         records its :attr:`~svgwriter.Element.home`. ``element.animate.<name>(...)`` does the same for one
         registered with ``@svg.registry.animation(per_frame=True)``.
 
@@ -73,7 +73,7 @@ class SceneMotion:
         ...     def build(self, doc):
         ...         self.car = self.attach(doc.rect(0, 5, 10, 10), slide, speed=20)
         >>> scene = Train()
-        >>> scene.at(1.0).export("png")[:4]
+        >>> scene.snapshot(1.0).export("png")[:4]
         b'\\x89PNG'
         >>> scene.car.matrix.e
         20.0
@@ -84,26 +84,26 @@ class SceneMotion:
         return element
 
     _advancing: bool = False
-    """True while rendering moves the scene, so its own update calls do not hold a moment."""
+    """True while rendering moves the scene, so its own step calls do not hold a moment."""
 
     def _advance(self, document: Document, seconds: float) -> None:
         self._advancing = True
         try:
             for element, animation, args, kwargs in self._per_frame:
                 animation(element, seconds, *args, **kwargs)
-            self.update(seconds)
+            self.step(seconds)
         finally:
             self._advancing = False
 
     def _moves(self) -> bool:
-        """Whether Python changes the drawing over time (per-frame animations or an overridden update)."""
-        from .scene import Scene
+        """Whether Python changes the drawing over time (per-frame animations or an overridden step)."""
+        from ._scene import Scene
 
-        return bool(self._per_frame) or type(self).update is not Scene.update
+        return bool(self._per_frame) or type(self).step is not Scene.step
 
     def bake(self, fps: float | None = None, *, duration: float | None = None,
              tolerance: float = BAKE_TOLERANCE, loop: bool | None = None) -> Document:
-        """A copy of the document whose SMIL plays what the per-frame animations and :meth:`update` do.
+        """A copy of the document whose SMIL plays what the per-frame animations and :meth:`step` do.
 
         The scene is sampled ``fps`` times a second. Each element's changes become ``<animate>``,
         ``<animateTransform>`` and ``<set>`` children with as few keyframes as keep every sample within
@@ -143,7 +143,7 @@ class SceneMotion:
 
         Notes
         -----
-        Baking runs the per-frame animations and :meth:`update` for every sample, so it leaves the scene at its last
+        Baking runs the per-frame animations and :meth:`step` for every sample, so it leaves the scene at its last
         moment. What is not expressed: an element moved to another parent, changes of an id, CSS
         declarations that are not SVG properties, an attribute removed with no initial value to return to,
         and transforms squashed flat with a skew.
@@ -155,13 +155,13 @@ class SceneMotion:
         ...     width, height, fps, duration = 100, 20, 10, 1.0
         ...     def build(self, doc):
         ...         self.box = doc.rect(0, 5, 10, 10, fill="red")
-        ...     def update(self, seconds):
+        ...     def step(self, seconds):
         ...         self.box.x = 90 * seconds
         >>> baked = Slide().bake()
         >>> animation = baked[0].children[0]
         >>> animation.tag, animation.get("values"), animation.get("keyTimes")
         ('animate', '0;90', '0;1')
-        >>> baked.at(0.5)[0].get("x")
+        >>> baked.snapshot(0.5)[0].get("x")
         '45'
         """
         from ...document import Document

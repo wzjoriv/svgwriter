@@ -11,8 +11,7 @@ import click
 
 from ...document import Document
 from ...errors import FFmpegError, FFmpegNotFoundError, SceneError
-from ...motion.video import Scene, load_scenes
-from ...motion.video.animation import DEFAULT_FPS, renderers
+from ...motion.video import DEFAULT_FPS, Scene, load_scenes, renderers
 from ._basic import emit, output_options
 from ._constants import DEFAULT_FONT, DEFAULT_TEXT_SIZE, EXIT_FAILURE, FRAME_FORMAT, TEXT_MARGIN
 
@@ -106,7 +105,7 @@ def render(source: str, names: tuple[str, ...], output: str | None, seconds: flo
         raise fail(str(exc)) from None
     for scene, target in targets:
         written = target or Path(f"{scene.name}.{FRAME_FORMAT}")
-        written.write_bytes(scene.at(seconds).export("png", scale=scale, background=background))
+        written.write_bytes(scene.snapshot(seconds).export("png", scale=scale, background=background))
         click.echo(written)
 
 

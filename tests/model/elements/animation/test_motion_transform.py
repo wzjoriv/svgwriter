@@ -7,7 +7,7 @@ import svgwriter as svg
 
 
 def _bounds(doc, seconds=5.0):
-    box = doc.at(seconds).root.get_element_by_id("a").bbox
+    box = doc.snapshot(seconds).root.get_element_by_id("a").bbox
     return tuple(round(v, 3) for v in box)
 
 
@@ -26,8 +26,8 @@ BASES = [lambda e: e, lambda e: e.rotate(20).translate(5, 7), lambda e: e.scale(
     (lambda m: m.rotate(-45, about=(0, 0)), lambda e: e.rotate(-45, about=(0, 0))),
     (lambda m: m.rotate(30).rotate(30, begin=1), lambda e: e.rotate(60)),
     (lambda m: m.scale(2), lambda e: e.scale(2)),
-    (lambda m: m.move_by(10, -5), lambda e: e.translate(10, -5)),
-    (lambda m: m.move_to(100, 120), lambda e: e.place(100, 120)),
+    (lambda m: m.translate(10, -5), lambda e: e.translate(10, -5)),
+    (lambda m: m.place(100, 120), lambda e: e.place(100, 120)),
     (lambda m: m.spin(turns=0.25), lambda e: e.rotate(90)),
 ])
 def test_end_state_matches_the_static_transform(base, preset, static):
@@ -51,13 +51,13 @@ def test_presets_pivot_on_a_set_anchor_and_local_points():
     moved = svg.rect(0, 0, 10, 10).translate(100, 0)
     assert moved.animate.rotate(90, about=(100, 0)).element.children[0].get("to") == "90 0 0"
     assert svg.rect(0, 0, 10, 10).animate.rotate(90, about=(3, 4), local=True).element.children[0].get("to") == "90 3 4"
-    assert svg.rect(0, 0, 10, 10).rotate(90).animate.move_by(10, 0, local=True).element.children[0].get("to") == "10 0"
+    assert svg.rect(0, 0, 10, 10).rotate(90).animate.translate(10, 0, local=True).element.children[0].get("to") == "10 0"
 
 
 def test_halfway_and_timing_keywords():
-    doc = _animated(lambda m: m.move_by(100, 0, 2, begin=1, ease="linear"))
+    doc = _animated(lambda m: m.translate(100, 0, duration=2, begin=1, ease="linear"))
     assert _bounds(doc, 0.5)[0] == 40 and _bounds(doc, 2.0)[0] == 90 and _bounds(doc, 9)[0] == 140
-    loose = _animated(lambda m: m.scale(3, 1, freeze=False))
+    loose = _animated(lambda m: m.scale(3, duration=1, freeze=False))
     assert _bounds(loose, 5)[2] == 40
     looping = svg.rect(0, 0, 1, 1).animate.rotate(10, repeat="indefinite").element.children[0]
     assert looping.get("repeatCount") == "indefinite" and looping.get("additive") == "sum"
@@ -65,7 +65,7 @@ def test_halfway_and_timing_keywords():
 
 def test_transform_presets_play_in_gif_frames(tmp_path):
     doc = svg.Document(width=60, height=60)
-    doc.add(svg.rect(20, 25, 20, 10, fill="teal")).animate.rotate(90).scale(1.5, begin=1).skew(x=20, begin=2)
+    doc.add(svg.rect(20, 25, 20, 10, fill="teal")).animate.rotate(90).scale(1.5, begin=1).skew(x_degrees=20, begin=2)
     target = tmp_path / "presets.gif"
     doc.save(target)
     with Image.open(target) as image:
@@ -82,8 +82,8 @@ def test_transform_presets_play_in_gif_frames(tmp_path):
     lambda a, u: a.shake(distance=2 * u),
     lambda a, u: a.bounce(height=3 * u),
     lambda a, u: a.press(depth=2 * u),
-    lambda a, u: a.move_by(4 * u, 1 * u),
-    lambda a, u: a.move_to(10 * u, 5 * u),
+    lambda a, u: a.translate(4 * u, 1 * u),
+    lambda a, u: a.place(10 * u, 5 * u),
     lambda a, u: a.rotate(30, about=(2 * u, 1 * u)),
     lambda a, u: a.scale(2, about=(2 * u, 1 * u)),
 ])

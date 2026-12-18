@@ -86,6 +86,9 @@ INTERACTIONS: Final = InteractionPresets("interaction")
 PATH_EFFECTS: Final = PathEffectPresets("path_effect", lambda: importlib.import_module(PATH_EFFECT_LIBRARY))
 INTERPOLATORS: Final = InterpolatorPresets("interpolator", lambda: importlib.import_module(INTERPOLATOR_LIBRARY))
 FONTS: Final = FontPresets("font")
+ANIMATIONS.renamed.update(move_by="translate", move_to="place", show="appear", hide="disappear", uncreate="erase",
+                          wipe="wipe_in", apply="pipe")
+EFFECTS.renamed.update(embossed="embossed_metal", spotlight="spotlight_sweep")
 EVENTS: Final = EventPresets(
     "event", lambda: [EVENTS.add(name, Event(name, token, BUILTIN_EVENT_BACKS.get(name)))
                        for name, token in BUILTIN_EVENTS.items()])

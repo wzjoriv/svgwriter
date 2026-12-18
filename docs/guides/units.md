@@ -119,7 +119,7 @@ print(auto.content_bbox())                   # the circle only; the backdrop fil
 
 Moves follow the same rule. `translate`, `place`, `align` offsets, `position` and the edge setters
 (`left`, `top`, ...), `rotate`/`scale`/`skew` pivots given as points, and the motion presets
-(`move_by`, `move_to`, `slide_in`, `shake`, `bounce` and pivots of `animate.rotate` or
+(`translate`, `place`, `slide_in`, `shake`, `bounce` and pivots of `animate.rotate` or
 `animate.scale`) take lengths, which count in the page's unit: on a millimeter page `svg.mm(5)` moves
 5 mm. A move made before the element joins the page is rescaled when it is added. A bare
 `svg.Matrix.translate(svg.mm(5))` knows no page and converts as in SVG (96 user units per inch).

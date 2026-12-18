@@ -216,7 +216,7 @@ def geometry(document: Document, *, flip: bool = True, scale: float = 1.0,
 
     Notes
     -----
-    ``doc.to("shapely")`` is ``shapely.geometry.shape`` of this. Text is flattened to outlines; images are
+    ``doc.to_object("shapely")`` is ``shapely.geometry.shape`` of this. Text is flattened to outlines; images are
     skipped.
 
     Examples

@@ -11,11 +11,12 @@ from typing import TYPE_CHECKING, ClassVar
 
 from ..._document.sizes import PageSize, resolve_size
 from ..._internal._animation._scenes import adopt
+from ._animation import DEFAULT_FPS, animation_duration
+from ._animation import frames as document_frames
 from ._constants import SCENE_HEIGHT, SCENE_RENDERER, SCENE_WIDTH
+from ._frames import Frame
 from ._scene_motion import SceneMotion
 from ._scene_output import SceneOutput
-from .animation import DEFAULT_FPS, animation_duration, iter_frames
-from .frames import Frame
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -29,7 +30,7 @@ class Scene(SceneMotion, SceneOutput):
     """An animation: a drawing built once, then changed over time.
 
     Subclass it, set the class attributes and override :meth:`build` and,
-    for procedural motion, :meth:`update`; :meth:`attach` adds reusable
+    for procedural motion, :meth:`step`; :meth:`attach` adds reusable
     per-frame animations. SMIL animations in the drawing play as well. :meth:`to_video` renders it
     into a video; saving as SVG or PowerPoint bakes the Python motion into SMIL (:meth:`bake`). One
     file can hold several scenes; ``svgwriter animate`` renders each one.
@@ -61,7 +62,7 @@ class Scene(SceneMotion, SceneOutput):
         Seconds to render. Default None, the end of the SMIL animations.
     renderer : callable or str
         ``renderer(document, seconds)``, a registered name or
-        ``"module:function"``. Default ``"skia"``.
+        ``"module:function"``. Default ``"raster"``.
     theme : Theme, str or None
         The theme of the document handed to :meth:`build`, as for ``Document(theme=...)``.
         Default None, the current theme.
@@ -76,12 +77,12 @@ class Scene(SceneMotion, SceneOutput):
     :meth:`build` receives an empty document of the class's size rather than
     returning one, so ``width`` and ``height`` mean one thing and the method
     holds only drawing code. It runs when the scene is created, so the
-    elements it stores are there before the first :meth:`update`. Keep the elements that :meth:`update` changes on
-    ``self``. :meth:`update` receives absolute time, so frames can be rendered
+    elements it stores are there before the first :meth:`step`. Keep the elements that :meth:`step` changes on
+    ``self``. :meth:`step` receives absolute time, so frames can be rendered
     in any order and a scene can be saved more than once.
 
     In a notebook a scene shows its animation from the start. Once you move it to a moment
-    yourself (``scene.update(t)``, ``scene.at(t)`` or ``scene.time = t``), it shows that moment
+    yourself (``scene.step(t)``, ``scene.snapshot(t)`` or ``scene.time = t``), it shows that moment
     as a still instead, so what you see matches what you did; ``scene.time = None`` plays it again.
 
     Examples
@@ -91,12 +92,12 @@ class Scene(SceneMotion, SceneOutput):
     ...     width, height, fps, duration = 40, 40, 4, 1.0
     ...     def build(self, doc):
     ...         self.dot = doc.circle(20, 20, 4, fill="tomato")
-    ...     def update(self, seconds):
+    ...     def step(self, seconds):
     ...         self.dot.r = 4 + 12 * seconds
     >>> scene = Grow()
     >>> [frame.index for frame in scene.frames()]
     [0, 1, 2, 3]
-    >>> scene.at(0.5).export("png")[:4]
+    >>> scene.snapshot(0.5).export("png")[:4]
     b'\\x89PNG'
     >>> scene.to_video().save("grow.mp4")  # doctest: +SKIP
     >>> class Story(svg.Scene):
@@ -120,9 +121,11 @@ class Scene(SceneMotion, SceneOutput):
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         super().__init_subclass__(**kwargs)
-        own = cls.__dict__.get("update")
+        if "update" in cls.__dict__:
+            raise TypeError(f"{cls.__name__} defines update(); a scene's per-frame hook is step(self, seconds)")
+        own = cls.__dict__.get("step")
         if own is not None and not getattr(own, "_holds", False):
-            cls.update = _holding(own)  # type: ignore[method-assign]
+            cls.step = _holding(own)  # type: ignore[method-assign]
         if cls.__dict__.get("size") is not None:
             cls.width, cls.height = (side.value for side in resolve_size(cls.size).lengths)  # type: ignore[arg-type]
         elif "width" in cls.__dict__ or "height" in cls.__dict__:
@@ -150,17 +153,17 @@ class Scene(SceneMotion, SceneOutput):
     def __repr__(self) -> str:
         return f"<{type(self).__name__} {self.name!r} {self.width:g}x{self.height:g} at {self.fps:g} fps>"
 
-    def build(self, doc: Document) -> None:
-        """Draw the scene into *doc*; called once, when the scene is created.
+    def build(self, document: Document) -> None:
+        """Draw the scene into *document*; called once, when the scene is created.
 
         Parameters
         ----------
-        doc : Document
+        document : Document
             An empty document of size ``width`` by ``height``.
 
         See Also
         --------
-        update : Change the drawing for each frame.
+        step : Change the drawing for each frame.
 
         Examples
         --------
@@ -173,7 +176,7 @@ class Scene(SceneMotion, SceneOutput):
         1
         """
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         """Set the drawing to its state at *seconds*; called before every frame, after the per-frame animations.
 
         Parameters
@@ -191,10 +194,10 @@ class Scene(SceneMotion, SceneOutput):
         >>> class Slide(svg.Scene):
         ...     def build(self, doc):
         ...         self.box = doc.rect(0, 0, 10, 10)
-        ...     def update(self, seconds):
+        ...     def step(self, seconds):
         ...         self.box.x = 100 * seconds
         >>> scene = Slide()
-        >>> scene.update(0.5)
+        >>> scene.step(0.5)
         >>> scene.box.x
         50.0
         """
@@ -203,7 +206,7 @@ class Scene(SceneMotion, SceneOutput):
     def time(self) -> float | None:
         """The moment the scene was moved to and shows as a still, or None to show the animation.
 
-        Calling :meth:`update` or :meth:`at` yourself sets it; rendering and saving do not.
+        Calling :meth:`step` or :meth:`snapshot` yourself sets it; rendering and saving do not.
         Assigning a time moves the scene there; assigning None shows the animation again.
 
         Examples
@@ -213,12 +216,12 @@ class Scene(SceneMotion, SceneOutput):
         ...     width, height, duration = 40, 10, 1.0
         ...     def build(self, doc):
         ...         self.box = doc.rect(0, 0, 10, 10)
-        ...     def update(self, seconds):
+        ...     def step(self, seconds):
         ...         self.box.x = 30 * seconds
         >>> scene = Slide()
         >>> scene.time is None
         True
-        >>> scene.update(0.5)
+        >>> scene.step(0.5)
         >>> scene.time, "<animate" in scene._repr_svg_()
         (0.5, False)
         >>> scene.time = None
@@ -232,7 +235,7 @@ class Scene(SceneMotion, SceneOutput):
         if value is None:
             self._held = None
             return
-        self.at(value)
+        self.snapshot(value)
 
     @property
     def document(self) -> Document:
@@ -286,11 +289,11 @@ class Scene(SceneMotion, SceneOutput):
         >>> [(f.width, f.height) for f in Blank().frames(fps=2)]
         [(8, 6), (8, 6)]
         """
-        return iter_frames(self.document, fps=fps or self.fps, duration=duration or self.duration,
-                           renderer=renderer or self._renderer(), update=self._advance)
+        return document_frames(self.document, fps=fps or self.fps, duration=duration or self.duration,
+                               renderer=renderer or self._renderer(), update=self._advance)
 
-    def at(self, seconds: float) -> Document:
-        """The scene as it is at *seconds*: per-frame animations and :meth:`update` run, SMIL sampled.
+    def snapshot(self, seconds: float) -> Document:
+        """The scene as it is at *seconds*: per-frame animations and :meth:`step` run, SMIL sampled.
 
         Parameters
         ----------
@@ -300,12 +303,12 @@ class Scene(SceneMotion, SceneOutput):
         Returns
         -------
         Document
-            A still copy, like :meth:`Document.at <svgwriter.Document.at>`; the scene's own document
+            A still copy, like :meth:`Document.snapshot <svgwriter.Document.snapshot>`; the scene's own document
             keeps the Python state of that moment.
 
         See Also
         --------
-        svgwriter.Document.at : The SMIL-only moment of a document.
+        svgwriter.Document.snapshot : The SMIL-only moment of a document.
 
         Examples
         --------
@@ -314,14 +317,14 @@ class Scene(SceneMotion, SceneOutput):
         ...     width, height = 10, 10
         ...     def build(self, doc):
         ...         self.box = doc.rect(0, 0, 1, 1)
-        ...     def update(self, seconds):
+        ...     def step(self, seconds):
         ...         self.box.width = 1 + seconds
-        >>> Grow().at(2).root[-1].get("width")
+        >>> Grow().snapshot(2).root[-1].get("width")
         3
         """
         self._advance(self.document, seconds)
         self._held = seconds
-        return self.document.at(seconds)
+        return self.document.snapshot(seconds)
 
     def _renderer(self) -> Renderer | str:
         """The ``renderer`` setting as given: a function stored on the class is not bound to the scene."""
@@ -331,7 +334,7 @@ class Scene(SceneMotion, SceneOutput):
         """What a notebook displays: the held moment as a still, the baked document when Python moves the
         drawing, else the drawing."""
         if self._held is not None:
-            return self.at(self._held)
+            return self.snapshot(self._held)
         if self._moves() and (self.duration or animation_duration(self.document)):
             return self.bake()
         return self.document
@@ -351,7 +354,7 @@ class Scene(SceneMotion, SceneOutput):
 
 
 def _holding(update: Callable[[Scene, float], None]) -> Callable[[Scene, float], None]:
-    """Wrap a scene class's own ``update`` so a call from user code holds that moment for display."""
+    """Wrap a scene class's own ``step`` so a call from user code holds that moment for display."""
 
     @functools.wraps(update)
     def held(self: Scene, seconds: float) -> None:

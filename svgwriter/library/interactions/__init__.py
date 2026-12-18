@@ -89,7 +89,7 @@ def button(element: Element, *, hover_opacity: float = HOVER_OPACITY, pressed_op
     >>> _ = doc.rect(5, 5, 50, 20, rx=6, fill="teal").interact.button()
     """
     add_hover_style(element, opacity=hover_opacity)
-    element.animate.on("press").tween("opacity", 1, pressed_opacity, press_duration, freeze=False)
+    element.animate.on("press").tween("opacity", 1, pressed_opacity, duration=press_duration, freeze=False)
 
 
 @INTERACTIONS

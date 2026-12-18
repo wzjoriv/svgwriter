@@ -14,14 +14,14 @@ from typing import TYPE_CHECKING, Any, overload
 import numpy as np
 
 from ._constants import FOOTAGE_EMBED_LIMIT, FOOTAGE_MEDIA_TYPES
+from ._frames import to_frame
 from ._sources import ArraySource, FileSource, Source, rgba_stack
 from ._write import write_frames
-from .frames import to_frame
 
 if TYPE_CHECKING:
     from ...model.elements.structure import Image
     from ...types import PathLike
-    from .element import Video
+    from ._element import Video
 
 __all__ = ["Footage"]
 
@@ -30,7 +30,7 @@ class Footage:
     """Video frames, read on demand: ``footage[i]`` is frame *i* as an :class:`~svgwriter.Image`.
 
     A file is described by ffmpeg the first time its size or length is needed, and frames are decoded
-    only when asked for, so long videos cost nothing until used. Slices and :meth:`span` are views
+    only when asked for, so long videos cost nothing until used. Slices and :meth:`trim` are views
     that share the frames; nothing is copied or decoded.
 
     Parameters
@@ -71,7 +71,7 @@ class Footage:
     >>> ramp = svg.Footage.from_array(np.linspace(0, 1, 10)[:, None, None] * np.ones((10, 4, 6)), fps=5)
     >>> len(ramp), ramp.duration, ramp[2].shape
     (10, 2.0, (4, 6))
-    >>> later = ramp.span(1.0, 2.0)
+    >>> later = ramp.trim(1.0, 2.0)
     >>> len(later), bool(later[0].rgba()[0, 0, 0] == ramp[5].rgba()[0, 0, 0])
     (5, True)
     >>> len(ramp[::2])
@@ -198,7 +198,7 @@ class Footage:
         for array in self._arrays():
             yield Image(array)
 
-    def span(self, start: float, end: float | None = None) -> Footage:
+    def trim(self, start: float, end: float | None = None) -> Footage:
         """The frames shown from *start* up to *end* seconds, as a view.
 
         Parameters
@@ -218,14 +218,14 @@ class Footage:
         >>> import numpy as np
         >>> import svgwriter as svg
         >>> footage = svg.Footage.from_array(np.zeros((30, 2, 2)), fps=10)
-        >>> footage.span(0.5, 1.5).duration, footage.span(2.0).duration
+        >>> footage.trim(0.5, 1.5).duration, footage.trim(2.0).duration
         (1.0, 1.0)
         """
         first = max(math.ceil(round(start * self.fps, 6)), 0)
         last = len(self) if end is None else max(math.ceil(round(end * self.fps, 6)), first)
         return self[first:last]
 
-    def at(self, seconds: float) -> Image:
+    def frame(self, seconds: float) -> Image:
         """The frame shown at *seconds* as an image at pixel size; the last frame past the end.
 
         Parameters
@@ -243,7 +243,7 @@ class Footage:
         >>> import numpy as np
         >>> import svgwriter as svg
         >>> footage = svg.Footage.from_array(np.arange(4)[:, None, None] / 3 * np.ones((4, 2, 2)), fps=2)
-        >>> float(footage.at(1.2).rgba()[0, 0, 0]), float(footage.at(9).rgba()[0, 0, 0])
+        >>> float(footage.frame(1.2).rgba()[0, 0, 0]), float(footage.frame(9).rgba()[0, 0, 0])
         (0.6666666865348816, 1.0)
         """
         from ...model.elements.structure import Image
@@ -312,7 +312,7 @@ class Footage:
 
     def __svgwriter__(self) -> Video:
         """A :class:`~svgwriter.Video` playing this footage, for ``doc.add(footage)``."""
-        from .element import Video
+        from ._element import Video
 
         return Video(self)
 

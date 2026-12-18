@@ -180,7 +180,7 @@ def test_view_is_a_group_sized_to_the_viewport() -> None:
     assert all(face.tag == "path" for face in view.faces)
     doc = svg.Document(300, 150)
     doc.add(view)
-    pixels = doc.to("numpy")
+    pixels = doc.to_object("numpy")
     assert pixels.shape[:2] == (150, 300) and pixels[75, 150, 2] > pixels[75, 150, 0]
     with pytest.raises(ValueError, match="positive size"):
         scene3d.View3D(world, _orbit(), width=0)

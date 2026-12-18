@@ -26,7 +26,7 @@ def build(doc: svg.Document) -> None:
     heading.subtitle.animate.fade_in(0.8)
     star = svg.paths.star(box.width / 2, box.height / 2 + 60, 110, 48).as_role("accent")
     doc += star
-    star.animate.apply(rise, height=16)
+    star.animate.pipe(rise, height=16)
 
 
 # %%

@@ -65,7 +65,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     - A keyframe animation, ``function(motion, *, option=default, ...) -> Motion``: the first positional
       parameter is the element's :class:`~svgwriter.Motion`, every option is keyword-only with a default, and
       it returns the motion for chaining (None is accepted). It writes SMIL, so it plays in browsers. The
-      function stays an ordinary typed function, so :meth:`Motion.apply <svgwriter.Motion.apply>` calls it
+      function stays an ordinary typed function, so :meth:`Motion.pipe <svgwriter.Motion.pipe>` calls it
       with full completion, and :meth:`Motion.stagger <svgwriter.Motion.stagger>` takes its name.
     - A per-frame animation (``per_frame=True``), ``function(element, seconds, *, option=default, ...)``:
       Python that a :class:`~svgwriter.Scene` runs before every frame. ``element.animate.<name>(...)``
@@ -83,9 +83,9 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     >>> import svgwriter as svg
     >>> @svg.registry.animation
     ... def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1, begin: float = 0) -> svg.Motion:
-    ...     return motion.move_by(0, -height, duration / 2, begin=begin).move_by(0, height, duration / 2, begin=begin + duration / 2)
+    ...     return motion.translate(0, -height, duration=duration / 2, begin=begin).translate(0, height, duration=duration / 2, begin=begin + duration / 2)
     >>> dot = svg.circle(10, 10, 4)
-    >>> _ = dot.animate.apply(rise, height=4).fade_out(begin=1)
+    >>> _ = dot.animate.pipe(rise, height=4).fade_out(begin=1)
     >>> _ = dot.animate.rise(begin=2)
     >>> [child.tag for child in dot.children]
     ['animateTransform', 'animateTransform', 'animate', 'animateTransform', 'animateTransform']
@@ -105,7 +105,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     ...     width, height, duration = 40, 40, 2.0
     ...     def build(self, doc):
     ...         doc.rect(15, 5, 10, 30).animate.sway(angle=20)
-    >>> Flag().at(0.5).export("png")[:4]
+    >>> Flag().snapshot(0.5).export("png")[:4]
     b'\\x89PNG'
     >>> _ = svg.registry.animation.unregister("sway")
     """

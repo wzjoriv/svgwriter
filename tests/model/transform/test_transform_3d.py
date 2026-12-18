@@ -244,32 +244,32 @@ def test_vector_exports_draw_the_projection(scene: svg.Document, fmt: str, tmp_p
 def test_animation_plays_exactly() -> None:
     doc = svg.Document(40, 40)
     card = doc.add(svg.rect(10, 10, 20, 20))
-    card.animate.rotate_y(60, 2)
-    assert doc.at(0).root.children[0].bbox.width == pytest.approx(20)
-    assert doc.at(1).root.children[0].bbox.width == pytest.approx(20 * math.cos(math.radians(30)))
-    assert doc.at(5).root.children[0].bbox.width == pytest.approx(10)
+    card.animate.rotate_y(60, duration=2)
+    assert doc.snapshot(0).root.children[0].bbox.width == pytest.approx(20)
+    assert doc.snapshot(1).root.children[0].bbox.width == pytest.approx(20 * math.cos(math.radians(30)))
+    assert doc.snapshot(5).root.children[0].bbox.width == pytest.approx(10)
     assert card.matrix3d.is_identity
 
 
 def test_affine_animation_written_as_transform_steps(tmp_path) -> None:
     doc = svg.Document(40, 40)
     card = doc.add(svg.rect(10, 10, 20, 20, id="card"))
-    card.animate.rotate_x(180, 1)
+    card.animate.rotate_x(180, duration=1)
     text = doc.to_string()
     assert 'type="scale"' in text and 'additive="sum"' in text and 'id="card"' in text
     reopened = svg.Document.open(_saved(doc, tmp_path))
-    assert reopened.at(0.5).root.find("rect").bbox.height == pytest.approx(0, abs=0.5)
+    assert reopened.snapshot(0.5).root.find("rect").bbox.height == pytest.approx(0, abs=0.5)
 
 
 def test_perspective_animation_written_as_outlines(tmp_path) -> None:
     doc = svg.Document(60, 60)
     card = doc.add(svg.rect(10, 10, 40, 40).perspective(100))
-    card.animate.rotate_y(70, 1)
+    card.animate.rotate_y(70, duration=1)
     text = doc.to_string()
     assert 'attributeName="d"' in text
     reopened = svg.Document.open(_saved(doc, tmp_path))
-    live = doc.at(0.5).rasterize()
-    replayed = reopened.at(0.5).rasterize()
+    live = doc.snapshot(0.5).rasterize()
+    replayed = reopened.snapshot(0.5).rasterize()
     assert np.abs(np.asarray(live, dtype=float) - np.asarray(replayed, dtype=float)).mean() < 0.02
 
 
@@ -279,24 +279,24 @@ def test_flip_card_visibility() -> None:
     back = svg.rect(0, 0, 40, 40, fill="red").rotate_y(180)
     front.backface_visible = back.backface_visible = False
     card = doc.add(svg.group(back, front).translate(10, 10).perspective(120))
-    card.animate.rotate_y(180, 2)
-    assert "blue" in doc.at(0.2).to_string() and "red" not in doc.at(0.2).to_string()
-    assert "blue" not in doc.at(1.8).to_string() and "red" in doc.at(1.8).to_string()
+    card.animate.rotate_y(180, duration=2)
+    assert "blue" in doc.snapshot(0.2).to_string() and "red" not in doc.snapshot(0.2).to_string()
+    assert "blue" not in doc.snapshot(1.8).to_string() and "red" in doc.snapshot(1.8).to_string()
     assert 'attributeName="visibility"' in doc.to_string()
 
 
 def test_infinite_repeat_needs_shared_timing() -> None:
     card = svg.rect(0, 0, 10, 10)
-    card.animate.rotate_y(180, 2, repeat="indefinite")
+    card.animate.rotate_y(180, duration=2, repeat="indefinite")
     with pytest.raises(ValueError):
-        card.animate.rotate_x(30, 1)
+        card.animate.rotate_x(30, duration=1)
 
 
 def test_animation_counts_in_duration() -> None:
     from svgwriter.motion.video import animation_duration
 
     doc = svg.Document(20, 20)
-    doc.add(svg.rect(0, 0, 10, 10)).animate.translate_z(30, 1.5, begin=0.5)
+    doc.add(svg.rect(0, 0, 10, 10)).animate.translate_z(30, duration=1.5, begin=0.5)
     assert animation_duration(doc) == pytest.approx(2.0)
 
 

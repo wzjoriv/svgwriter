@@ -101,7 +101,7 @@ class Title(svg.Scene):
 
 
 title = Title()
-title.at(3.0)
+title.snapshot(3.0)
 ```
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="400"></p>
@@ -109,7 +109,7 @@ title.at(3.0)
 A still of any moment with `at(seconds)`: here the first half second, while the ring is drawing.
 
 ```python
-title.at(0.5)
+title.snapshot(0.5)
 ```
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="400"></p>

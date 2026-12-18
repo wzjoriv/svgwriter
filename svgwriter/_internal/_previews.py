@@ -472,7 +472,7 @@ def _registry_sample(registry: Any, name: str) -> Any:
         return entry(SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, SAMPLE_SIZE * 0.4, fill="steelblue")
     if kind == "animation":
         square = Rect(0, 0, SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, fill="steelblue")
-        square.animate.apply(entry)
+        square.animate.pipe(entry)
         group = _group()
         group.add(square)
         return group

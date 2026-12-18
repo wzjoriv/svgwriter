@@ -1,7 +1,7 @@
 # Animation
 
 This page covers SMIL: animations written into the SVG for browsers, PowerPoint and GIF to play. To move
-things from Python instead, with `update(t)`, reusable per-frame animations and baking into SMIL (and combining the
+things from Python instead, with `step(t)`, reusable per-frame animations and baking into SMIL (and combining the
 two), see [Scenes and video](scenes-and-video.md). `svg.ops.interpolate` and the easing curves are at the end
 of this page ([Easing](#easing), [Tweening and morphing](#tweening-and-morphing)); your own interpolators
 are in [Extending: motion](extending/motion.md).
@@ -18,7 +18,7 @@ doc = svg.Document(100, 100)
 ball = doc.circle(20, 50, 10, fill="tomato")
 ball += svg.Animate(attribute_name="cx", from_=20, to=80, dur="2s", repeat_count="indefinite")
 doc.save("ball.svg")
-doc.at(1.0)        # the ball halfway along, as a still
+doc.snapshot(1.0)        # the ball halfway along, as a still
 ```
 
 `+=` puts an animation inside the shape it animates (`ball.append(...)` does the same).
@@ -32,29 +32,29 @@ stage = svg.Document(100, 100)
 stage.rect(30, 30, 40, 40, rx=6, fill="none", stroke="#ccc")          # where it starts, for comparison
 logo = stage.rect(30, 30, 40, 40, rx=6, fill="teal")
 logo.animate.fade_in(0.5).spin(2, begin=0.5)
-stage.at(0.8)       # faded in and part-way through the first spin
+stage.snapshot(0.8)       # faded in and part-way through the first spin
 ```
 
 | Group | Presets |
 |---|---|
-| Appear / disappear | `show(at=)`, `hide(at=)` (at once), `fade_in`, `fade_out` (from 0 to the element's own opacity and back), `draw` (stroke draws on), `wipe(side, soft=, out=)` (a hard or feathered edge, or a circle from the `"center"`), `typewriter` (text) |
-| Create | `create` (outline draws on, then the fill fades in), `uncreate` (the reverse), `write` (text character by character, a group child by child) |
-| Motion | `move_by(dx, dy)`, `move_to(x, y)`, `slide_in(side)`, `follow(path)`, `bounce`, `shake`, `press(depth=)` (dip and spring back, like a key) |
-| Turn, scale and skew | `rotate(angle)`, `scale(factor)` (or `(sx, sy)`), `skew(x=, y=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
+| Appear / disappear | `appear(at=)`, `disappear(at=)` (at once), `fade_in`, `fade_out` (from 0 to the element's own opacity and back), `draw` (stroke draws on), `wipe_in(side, soft=)` and `wipe_out` (a hard or feathered edge, or a circle from the `"center"`), `typewriter` (text) |
+| Create | `create` (outline draws on, then the fill fades in), `erase` (the reverse), `write` (text character by character, a group child by child) |
+| Motion | `translate(dx, dy)`, `place(x, y)`, `slide_in(side)`, `follow(path)`, `bounce`, `shake`, `press(depth=)` (dip and spring back, like a key) |
+| Turn, scale and skew | `rotate(degrees)`, `scale(factor)` (or `(sx, sy)`), `skew(x_degrees=, y_degrees=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
 | Color and any attribute | `blink`, `color_cycle(colors)`, `tween(attribute, start, end)` |
 | Shape | `morph(target)` (a `<path>` turning into any shape, contours matched by `interpolate`) |
 | Groups, text and paths | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of a text, or with `by="subpath"` each piece of a path, starts `step` seconds after the last) |
 | Per-frame (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Per-frame animations](scenes-and-video.md#per-frame-animations)) |
 
 Every preset takes `duration` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
-state unless `freeze=False`. They are plain SMIL, so they play in browsers and in `doc.at(t)`, video,
+state unless `freeze=False`. They are plain SMIL, so they play in browsers and in `doc.snapshot(t)`, video,
 animated GIF, APNG and WebP.
 
 The transform presets are relative and add up: each starts from wherever the element is, after its
 own transform and any earlier preset, so `el.animate.rotate(30).rotate(30, begin=1)` ends at 60
 degrees. They pivot like the static methods: `el.rotate(30)` and `el.animate.rotate(30)` both turn
 about `el.anchor` (the bounding-box center unless set), and `about=(x, y)` takes a point in parent
-coordinates (local ones with `local=True`). `move_by` measures along the parent's axes unless
+coordinates (local ones with `local=True`). `translate` measures along the parent's axes unless
 `local=True`.
 
 `about=` also takes a name, read on the element's own box so it moves and resizes with the element:
@@ -71,18 +71,18 @@ door.animate.rotate(-30, about="left")        # swings on its hinge
 needle = stage.rect(78, 20, 4, 40, fill="crimson", anchor="bottom")
 needle.rotate(45)                              # turns about its base
 needle.animate.spin(4, repeat="indefinite")    # and so does the animation
-stage.at(1.0)
+stage.snapshot(1.0)
 ```
 
 ```python
 stage = svg.Document(160, 100)
 stage.rect(20, 20, 60, 30, fill="none", stroke="#ccc")           # the start, for comparison
 card = stage.rect(20, 20, 60, 30, fill="slateblue")
-card.animate.rotate(90).scale(1.5, begin=1).skew(x=20, begin=2).move_by(40, 0, begin=3)
-stage.at(4.0)       # the end of the chain
+card.animate.rotate(90).scale(1.5, begin=1).skew(x_degrees=20, begin=2).translate(40, 0, begin=3)
+stage.snapshot(4.0)       # the end of the chain
 ```
 
-`create`, `uncreate` and `write` animate `stroke-dasharray`/`stroke-dashoffset` and `fill-opacity`.
+`create`, `erase` and `write` animate `stroke-dasharray`/`stroke-dashoffset` and `fill-opacity`.
 A shape without a stroke is drawn with its fill color, every contour of a shape draws at once, and
 `write` starts each character a little before the previous one finishes:
 
@@ -91,24 +91,24 @@ stage = svg.Document(260, 100)
 title = stage.text("Hello", x=10, y=70, font_size=48, fill="tomato")
 title.animate.write(1.5)
 badge = stage.circle(210, 50, 30, fill="teal", stroke="navy", stroke_width=3)
-badge.animate.create(1).uncreate(1, begin=3)
-stage.at(0.6)       # half written; the badge's outline drawn, its fill fading in
-stage.at(1.6)       # written; the badge complete
+badge.animate.create(1).erase(1, begin=3)
+stage.snapshot(0.6)       # half written; the badge's outline drawn, its fill fading in
+stage.snapshot(1.6)       # written; the badge complete
 ```
 
 ### Soft wipes
 
-`wipe(side)` reveals an element behind a hard edge. `soft=` feathers that edge, as a share of the
+`wipe_in(side)` reveals an element behind a hard edge. `soft=` feathers that edge, as a share of the
 element's size, so the element fades in across its pixels; `side="center"` grows a soft circle from
-the middle, and `out=True` runs the wipe backwards to hide the element:
+the middle, and `wipe_out(side)` runs the wipe backwards to hide the element:
 
 ```python
 stage = svg.Document(220, 100)
 photo = stage.rect(10, 10, 90, 80, fill="steelblue")
-photo.animate.wipe("left", 1, soft=0.3)
+photo.animate.wipe_in("left", 1, soft=0.3)
 badge = stage.circle(160, 50, 40, fill="tomato")
-badge.animate.wipe("center", 1, soft=0.5).wipe("center", 1, soft=0.5, out=True, begin=2)
-stage.at(0.5)       # both half revealed, through a feathered edge
+badge.animate.wipe_in("center", 1, soft=0.5).wipe_out("center", 1, soft=0.5, begin=2)
+stage.snapshot(0.5)       # both half revealed, through a feathered edge
 ```
 
 A soft wipe is a mask holding a gradient-painted shape that moves (or a circle that grows), so it
@@ -133,7 +133,7 @@ title.animate.stagger("fade_in", 0.08, by="letter", duration=0.4)
 line = stage.text("Typed in place", x=10, y=90, font_size=28)
 line[9:14].fill = "tomato"
 line.animate.typewriter(1.5)
-stage.at(0.5)       # half the title in; the first words typed
+stage.snapshot(0.5)       # half the title in; the first words typed
 ```
 
 A handwritten word or an icon drawn as one path comes in stroke by stroke with
@@ -153,7 +153,7 @@ doc = svg.Document(width=200, height=60)
 key = doc.rect(10, 10, 40, 40, rx=6, fill="teal")
 key.animate.on("click").pulse(0.3, repeat=1)            # the key bounces when clicked
 lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
-lamp.animate.on("click", key).tween("opacity", 0.3, 1, 0.4)  # the lamp lights up when the key is clicked
+lamp.animate.on("click", key).tween("opacity", 0.3, 1, duration=0.4)  # the lamp lights up when the key is clicked
 ```
 
 A `"hover"` effect undoes itself: it plays while the pointer is over the element and plays back, from
@@ -162,12 +162,12 @@ wherever it got to, when the pointer leaves. `"enter"` plays once when the point
 ```python
 doc = svg.Document(width=120, height=60)
 card = doc.rect(10, 10, 100, 40, rx=6, fill="teal", opacity=0.6, id="card")
-card.animate.on("hover").tween("opacity", 0.6, 1, 0.2)  # brightens on hover, dims again on leave
+card.animate.on("hover").tween("opacity", 0.6, 1, duration=0.2)  # brightens on hover, dims again on leave
 card.animate.on("enter").pulse(0.3, repeat=1)           # bounces each time the pointer arrives
 ```
 
 In SVG the hover is `begin="card.mouseover"` plus a second animation with `begin="card.mouseout"` that
-goes back to the start value; a `set`, a repeating animation or an additive one (`move_by`) stops on
+goes back to the start value; a `set`, a repeating animation or an additive one (`translate`) stops on
 mouseout instead, the additive one playing its keyframes back from the end.
 
 No script is involved: the file stays plain SVG 1.1 and plays in browsers and SVG viewers. PowerPoint
@@ -206,7 +206,7 @@ with `@svg.registry.interaction`:
 @svg.registry.interaction
 def nudge(element: svg.Element, *, distance: float = 4) -> None:
     element.interact.hover(opacity=0.9)
-    element.animate.on("click").move_by(0, -distance, duration=0.15)
+    element.animate.on("click").translate(0, -distance, duration=0.15)
 
 
 tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=6)
@@ -237,24 +237,24 @@ def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1, begin: f
         ease: svg.types.EaseLike | None = None) -> svg.Motion:
     """Rise by *height* and come back down."""
     half = duration / 2
-    return motion.move_by(0, -height, half, begin=begin, ease=ease).move_by(0, height, half, begin=begin + half,
+    return motion.translate(0, -height, duration=half, begin=begin, ease=ease).translate(0, height, duration=half, begin=begin + half,
                                                                             ease=ease)
 
 
 stage = svg.Document(100, 100)
 dot = stage.circle(20, 40, 6, fill="teal")
-dot.animate.apply(rise, height=12).fade_out(begin=1)   # typed: editors complete and check the options
+dot.animate.pipe(rise, height=12).fade_out(begin=1)   # typed: editors complete and check the options
 dot.animate.rise(begin=2)                              # by name, like the built-in presets
 row = stage.group()
 row += [svg.circle(20 + 20 * index, 80, 6, fill="tomato") for index in range(4)]
 row.animate.stagger("rise", step=0.2, height=6)
-stage.at(0.5)       # the dot at the top of its rise, the row part-way through its stagger
+stage.snapshot(0.5)       # the dot at the top of its rise, the row part-way through its stagger
 print(svg.registry.animation.list()[-1])
 svg.registry.animation.unregister("rise")
 ```
 
 The shape is checked when the function is decorated, so a mistake fails at once with a `TypeError`
-showing the expected signature. Returning None is accepted too; `apply` returns the motion either way.
+showing the expected signature. Returning None is accepted too; `pipe` returns the motion either way.
 `@svg.registry.animation(name="hop")` registers under another name. A taken name raises `ValueError` naming
 the function that owns it, built-in presets included; `replace=True` replaces one on purpose (a
 replacement can still call the original as `svg.Motion.spin(motion, ...)`), and unregistering the
@@ -262,14 +262,14 @@ replacement brings the built-in back. `svg.registry.animation.list()` lists the 
 yours, and an unknown name in `el.animate.<name>` raises `AttributeError` suggesting the closest ones.
 `el.animate("spin", 2)` runs a preset whose name is data; `el.effect`, `el.path_effect` and `el.interact`
 answer both forms the same way.
-`Motion.apply` also runs functions that are not registered at all.
+`Motion.pipe` also runs functions that are not registered at all.
 
 In a [project](projects.md), presets live in the `animations/` folder and are registered when it is
 imported.
 
 ## Easing
 
-Every preset with a duration (all but `show` and `hide`), and `Animate`, `AnimateTransform`, `AnimateColor` and `AnimateMotion`, takes `ease=`: a
+Every preset with a duration (all but `appear` and `disappear`), and `Animate`, `AnimateTransform`, `AnimateColor` and `AnimateMotion`, takes `ease=`: a
 timing curve for the whole animation. The named curves are the standard cubic béziers:
 
 | `ease=` | Control points `(x1, y1, x2, y2)` | Feel |
@@ -285,7 +285,7 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 race = svg.Document(200, 40)
 race.rect(10, 18, 180, 4, fill="#ddd")                      # the track
 box = race.rect(10, 10, 20, 20, fill="teal")
-box.animate.move_to(180, 20, duration=1, ease="ease-in-out")
+box.animate.place(180, 20, duration=1, ease="ease-in-out")
 box.animate.fade_in(0.5, ease=(0.2, 0.9, 0.3, 1.0))         # a custom bézier
 ```
 
@@ -298,7 +298,7 @@ def back_out(t):
 entry = svg.Document(200, 40)
 box = entry.rect(90, 10, 20, 20, fill="tomato")
 box.animate.slide_in("left", ease=back_out)
-entry.at(0.5)       # sliding in, overshooting a little
+entry.snapshot(0.5)       # sliding in, overshooting a little
 ```
 
 The curve covers the whole timeline, so a preset with several `values` (`bounce`, `shake`, `pulse`,
@@ -318,17 +318,17 @@ ball.append(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_
 
 ## Playing SMIL
 
-`doc.at(seconds)` returns a static copy with every animation applied at that moment, so SMIL can be
+`doc.snapshot(seconds)` returns a static copy with every animation applied at that moment, so SMIL can be
 inspected, rasterized or exported frame by frame, and `doc.to_video()` plays it as video. It covers `animate`, `set`, `animateColor`, `animateTransform` and `animateMotion` with clock
 timing, repeats, `fill="freeze"`, `values`/`keyTimes`, every `calcMode` (discrete, linear, paced and
 spline with `keySplines`), `keyPoints` and `additive="sum"`, so frames match what browsers play. To turn Python-driven motion into video, GIFs or SMIL, see
 [Scenes and video](scenes-and-video.md).
 
 ```python
-frame = race.at(0.5)         # the box halfway along
+frame = race.snapshot(0.5)         # the box halfway along
 ```
 
-Animations started by events play in `doc.at` too once you say what the viewer did: `events=` lists
+Animations started by events play in `doc.snapshot` too once you say what the viewer did: `events=` lists
 `(where, event, seconds)`, where *where* is an element, its id or a page point. A point goes to the topmost
 element there that takes pointer events (as `pointer-events` and `visibility` allow) and moves the pointer,
 so the element it leaves gets `mouseout` and the new one `mouseover`; an element under the pointer shows its
@@ -338,8 +338,8 @@ so the element it leaves gets `mouseout` and the new one `mouseover`; an element
 doc = svg.Document(width=200, height=60)
 key = doc.rect(10, 10, 40, 40, rx=6, fill="teal", id="key")
 lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
-lamp.animate.on("click", key).tween("opacity", 0.3, 1, 0.4)
-lit = doc.at(2.0, events=[((30, 30), "click", 1.0)])   # clicked at 1 s: the lamp is on
+lamp.animate.on("click", key).tween("opacity", 0.3, 1, duration=0.4)
+lit = doc.snapshot(2.0, events=[((30, 30), "click", 1.0)])   # clicked at 1 s: the lamp is on
 print(lit[1].get("opacity"))
 ```
 
@@ -367,7 +367,7 @@ row = svg.Document(600, 100)              # the morph in six steps
 row += svg.HStack(start, *frames[2:9:2], end, gap=20, padding=10, align="center")
 ```
 
-In an `update` callback this gives morphs and tweens per frame, for instance
+In an `step` callback this gives morphs and tweens per frame, for instance
 `doc[0] = svg.ops.interpolate(start, end, time / duration)`.
 
 Attribute values inside elements that cannot blend (keywords such as `none`, font names, lists of different
