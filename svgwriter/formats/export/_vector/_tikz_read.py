@@ -130,7 +130,7 @@ def _joined_lines(shapes: list[Any]) -> list[Any]:
     """
     out: list[Any] = []
     for shape in shapes:
-        previous = out[-1] if out else None
+        previous: Any = out[-1] if out else None
         if (_line_text(shape) and _line_text(previous) and previous.get("y") == shape.get("y")
                 and float(shape.get("x")) >= float(previous.get("x"))):
             changes = {name: value for name, value in shape.attributes.items()

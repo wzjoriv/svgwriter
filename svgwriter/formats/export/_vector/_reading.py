@@ -335,11 +335,12 @@ def to_elements(shapes: list[Any]) -> list[Element]:
     top: list[Element] = []
     stack: list[tuple[tuple[Any, ...], Any]] = [((), top)]
     for entry in _merged(shapes):
-        shape, masks = (entry.item, entry.masks) if isinstance(entry, Masked) else (entry, ())
+        masks: tuple[Any, ...] = entry.masks if isinstance(entry, Masked) else ()
+        shape = entry.item if isinstance(entry, Masked) else entry
         while len(stack) > 1 and not _starts_with(masks, stack[-1][0]):
             stack.pop()
         while len(stack[-1][0]) < len(masks):
-            chain = masks[:len(stack[-1][0]) + 1]
+            chain: tuple[Any, ...] = masks[:len(stack[-1][0]) + 1]
             group = Group(mask=chain[-1])
             _add(stack[-1][1], group)
             stack.append((chain, group))

@@ -147,7 +147,7 @@ def _tiling(painter: _Painter, pattern: Any, matrix: Matrix) -> Element | None:
     return cell
 
 
-def _faded_gradient(cell: Element) -> Element | None:
+def _faded_gradient(cell: Any) -> Element | None:
     """The gradient of a cell that only paints a gradient under a luminosity mask of the same gradient geometry.
 
     This is how translucent gradient stops are written to PDF; the mask's grey levels become the stop
