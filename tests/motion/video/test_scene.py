@@ -43,7 +43,8 @@ def test_theme_class_attribute_themes_the_built_document() -> None:
 
     night = Night()
     assert night.document.theme.name == "dark"
-    assert night.document.root.get("viewBox").width == 40
+    view_box = night.document.root.get("viewBox")
+    assert view_box is not None and view_box.width == 40
     with svg.themes.get("paper"):
         assert Scene().document.theme.name == "paper"
 
