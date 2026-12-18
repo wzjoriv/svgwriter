@@ -3,7 +3,7 @@ Materials: how the faces of a :class:`~svgwriter.scene3d.Mesh` are painted.
 
 Built in: :class:`Flat` (one color, no light) and :class:`Lambert` (matte, brighter where faces turn to
 the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered
-name (``material="flat"``).
+name (``material="flat"``). The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from .._constants import AMBIENT, DEFAULT_COLOR
 if TYPE_CHECKING:
     from ....types import ColorLike
 
-__all__ = ["Flat", "Lambert", "Material"]
+__all__ = ["Flat", "Lambert", "Material", "get", "list", "swatches"]
 
 
 class Material(Drawable):
@@ -196,3 +196,8 @@ def as_material(value: Material | str | None) -> Material:
     if not isinstance(value, Material):
         raise TypeError(f"material is a Material or a registered name, got {value!r}")
     return value
+
+
+from ...._internal._presets import browsing as _browsing  # noqa: E402
+
+list, get, swatches = _browsing(MATERIALS, __name__, "scene3d.materials")  # noqa: A001

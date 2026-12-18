@@ -198,7 +198,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
             return self._preset(name, function)
         if name in parameters_of(self.element):
             return parameter_preset(self, name)
-        raise ANIMATIONS.missing(name)
+        raise ANIMATIONS._missing(name)
 
     def __dir__(self) -> list[str]:
         return sorted({*super().__dir__(), *ANIMATIONS, *parameters_of(self.element)})
@@ -327,4 +327,4 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 for _presets in (Motion, RevealPresets, ChangePresets, TransformPresets):
     for _name, _member in vars(_presets).items():
         if not _name.startswith("_") and _name not in MOTION_HELPERS and callable(_member):
-            ANIMATIONS.add_builtin(_name, cast("Callable[..., Motion | None]", _member))
+            ANIMATIONS._add_builtin(_name, cast("Callable[..., Motion | None]", _member))

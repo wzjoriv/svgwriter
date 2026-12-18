@@ -147,7 +147,7 @@ class ConverterPresets(Registry[Converter]):
 
     __call__ = register
 
-    def name_of(self, item: object) -> str:
+    def _name_of(self, item: object) -> str:
         label = getattr(item, "name", None)
         if isinstance(label, str) and label:
             return label
@@ -155,7 +155,7 @@ class ConverterPresets(Registry[Converter]):
             return item.__name__.lower()
         raise TypeError(f"converter {item!r} has no name; pass name=")
 
-    def prepare(self, name: str, item: Any) -> Converter:
+    def _prepare(self, name: str, item: Any) -> Converter:
         converter = item() if isinstance(item, type) and issubclass(item, Converter) else item
         if not isinstance(converter, Converter):
             raise TypeError(f"converter {name!r} must be an svg.Converter subclass or instance")

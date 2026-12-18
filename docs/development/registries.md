@@ -57,7 +57,7 @@ A package adds entries for everyone who installs it through entry points in the 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.shape` | a function returning an element | `svg.registry.shape.get(name)`, `svgwriter shapes`, `svgwriter draw` | {doc}`../guides/extending/drawing` |
-| `svg.registry.callout` | `outline(box, tail, radius)` returning a path | `svg.Callout(shape=name)`, `svg.paths.callout(shape=name)` | {doc}`../guides/layout` |
+| `svg.registry.callout` | `outline(box, tail, radius)` returning a path | `svg.Callout(shape=name)`, `svg.paths.callout(shape=name)`, `svg.callouts` | {doc}`../guides/layout` |
 | `svg.registry.component` | an element class or function saved with its arguments and rebuilt on opening (`@svg.component`) | `svg.components`, reopened files | {doc}`../guides/components` |
 | `svg.registry.pattern` | a function returning an `svg.Pattern` | `svg.patterns.<name>()`, `fill=` | {doc}`../guides/extending/drawing` |
 | `svg.registry.gradient` | a function returning a gradient | `svg.gradients.<name>()`, `fill=` | {doc}`../guides/presets` |
@@ -70,17 +70,17 @@ A package adds entries for everyone who installs it through entry points in the 
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`) | `svg.scene3d.<name>()`, saved views | {doc}`../guides/3d` |
-| `svg.registry.material` | a material class, or a function returning a material (`flat`, `lambert`) | `material="name"` on meshes, saved views | {doc}`../guides/3d` |
+| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`) | `svg.scene3d.<name>()`, saved views, `svg.shapes3d` | {doc}`../guides/3d` |
+| `svg.registry.material` | a material class, or a function returning a material (`flat`, `lambert`) | `material="name"` on meshes, saved views, `svg.scene3d.materials` | {doc}`../guides/3d` |
 
 **Motion**: what moves, what starts it, and how values blend.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.animation` | a keyframe animation `f(motion, *, option=default) -> Motion`, or with `per_frame=True` a per-frame one `f(element, seconds, *, option=default)` | `el.animate.<name>()` | {doc}`../guides/extending/motion` |
-| `svg.registry.event` | an `svg.types.Event`: a name and the SVG 1.1 event it starts on (`svg.registry.event(name, svg_event="mousedown")`) | `el.animate.on(name)` | {doc}`../guides/extending/motion` |
+| `svg.registry.animation` | a keyframe animation `f(motion, *, option=default) -> Motion`, or with `per_frame=True` a per-frame one `f(element, seconds, *, option=default)` | `el.animate.<name>()`, `svg.animations` | {doc}`../guides/extending/motion` |
+| `svg.registry.event` | an `svg.types.Event`: a name and the SVG 1.1 event it starts on (`svg.registry.event(name, svg_event="mousedown")`) | `el.animate.on(name)`, `svg.events` | {doc}`../guides/extending/motion` |
 | `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer | `el.interact.<name>()`, `svg.interactions` | {doc}`../guides/extending/drawing` |
-| `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` (a class) or `attribute=` (names) | `svg.ops.interpolate`, `el.animate.tween`, morphs | {doc}`../guides/extending/motion` |
+| `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` (a class) or `attribute=` (names) | `svg.ops.interpolate`, `el.animate.tween`, morphs, `svg.interpolators` | {doc}`../guides/extending/motion` |
 
 **Style**: the look of a whole document.
 
@@ -95,7 +95,7 @@ A package adds entries for everyone who installs it through entry points in the 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.format` | an `svg.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | {doc}`../guides/extending/formats` |
-| `svg.registry.converter` | an `svg.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)` | {doc}`../guides/extending/formats` |
+| `svg.registry.converter` | an `svg.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `svg.converters` | {doc}`../guides/extending/formats` |
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | {doc}`../guides/extending/formats` |
 | `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`) | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | {doc}`../guides/clipboard` |
 

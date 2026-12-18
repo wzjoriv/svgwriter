@@ -215,7 +215,7 @@ class _Sizes(Catalogue[PageSize]):
             for suffix in (LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX):
                 if name.endswith(suffix) and SIZES.find(name, plugins=False) is None:
                     base = name.removesuffix(suffix)
-            raise SIZES.missing(base)
+            raise SIZES._missing(base)
         return page
 
     def __getattr__(self, name: str) -> PageSize:
@@ -246,4 +246,4 @@ def resolve_size(size: str | PageSize | tuple[LengthLike, LengthLike]) -> PageSi
 
 
 for _name, (_width, _height) in BUILTIN_SIZES.items():
-    SIZES.add_builtin(_name, PageSize.of(_width, _height))
+    SIZES._add_builtin(_name, PageSize.of(_width, _height))

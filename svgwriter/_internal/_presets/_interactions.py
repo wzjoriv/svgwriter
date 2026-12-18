@@ -45,7 +45,7 @@ class InteractionPresets(Registry[Callable[..., None]]):
 
     __call__ = register
 
-    def prepare(self, name: str, item: Callable[..., None]) -> Callable[..., None]:
+    def _prepare(self, name: str, item: Callable[..., None]) -> Callable[..., None]:
         if not callable(item):
             raise TypeError(f"interaction {name!r} must be a function taking the element first")
         return item
@@ -86,7 +86,7 @@ class PathEffectPresets(Registry[Callable[..., "PathData"]]):
 
     __call__ = register
 
-    def prepare(self, name: str, item: Callable[..., Any]) -> Callable[..., Any]:
+    def _prepare(self, name: str, item: Callable[..., Any]) -> Callable[..., Any]:
         if not callable(item):
             raise TypeError(f"path effect {name!r} must be a function taking path data first")
         return item

@@ -107,7 +107,7 @@ def test_unregistering_forgets_the_space(doubled):
 
 def test_add_takes_a_space():
     space = svg.types.ColorSpaceDefinition("halved", to_xyz=lambda v: v * 2, from_xyz=lambda v: v / 2, channels=("x", "y", "z"))
-    svg.registry.color_space.add("halved", space)
+    svg.registry.color_space.register(space, name="halved")
     try:
         assert svg.Color("white").to("halved").channels[1] == pytest.approx(0.5)
     finally:

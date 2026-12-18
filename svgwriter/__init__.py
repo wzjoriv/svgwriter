@@ -195,6 +195,7 @@ if TYPE_CHECKING:
     from .aliases import set as set
     from .formats.io.parser import Strictness
     from .library import charts, geo, graphs, math, path_effects, scene3d
+    from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
     from .library.math import latex
     from .model import batch as batch
     from .model import layout, theme
@@ -252,6 +253,12 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "scene3d": ("library.scene3d", None),
     "video": ("motion.video", None),
     "renderers": ("motion.video", "renderers"),
+    "animations": ("library.catalogs", "animations"),
+    "callouts": ("library.catalogs", "callouts"),
+    "converters": ("library.catalogs", "converters"),
+    "events": ("library.catalogs", "events"),
+    "interpolators": ("library.catalogs", "interpolators"),
+    "shapes3d": ("library.catalogs", "shapes3d"),
     "Footage": ("motion.video", "Footage"),
     "Scene": ("motion.video", "Scene"),
     "Video": ("motion.video", "Video"),
@@ -444,6 +451,12 @@ __all__ = [
     "pt",
     "px",
     "renderers",
+    "animations",
+    "callouts",
+    "converters",
+    "events",
+    "interpolators",
+    "shapes3d",
     "Registry",
     "Catalogue",
     "errors",

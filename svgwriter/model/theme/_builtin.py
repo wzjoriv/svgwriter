@@ -16,4 +16,4 @@ def register_builtins() -> None:
     """Register every built-in theme (the theme registry calls it on first use): its palette, font changes and role changes over the standard ones."""
     for name, spec in BUILTIN_THEMES.items():
         base = Theme(name, spec["palette"], Fonts().replace(**spec.get("fonts", {})))
-        THEMES.add_builtin(name, base.replace(roles=spec.get("roles", {})))
+        THEMES._add_builtin(name, base.replace(roles=spec.get("roles", {})))

@@ -38,5 +38,5 @@ class SizePresets(Registry["PageSize"]):
 
         return self.register(PageSize.of(width, height), name=name, replace=replace)
 
-    def name_of(self, item: object) -> str:
+    def _name_of(self, item: object) -> str:
         raise TypeError("sizes register with a name: svg.registry.size(name, width, height)")

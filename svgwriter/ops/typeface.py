@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 
 from .._internal._constants import NORMAL_WEIGHT
 from .._internal._drawable import Drawable
-from .._internal._presets import FONTS
+from .._internal._presets import FONTS as _FONTS
 from .._internal._typography._font_constants import (
     FONT_FILE_SUFFIXES,
 )
@@ -43,7 +43,7 @@ def known_typefaces() -> list[Typeface]:
     >>> serif in known_typefaces()
     True
     """
-    FONTS.list()
+    _FONTS.list()
     return list(_KNOWN.values())
 
 
@@ -258,8 +258,8 @@ class Typeface(Drawable):
         >>> svg.Typeface("serif").register().installed
         True
         """
-        if not self._installed and FONTS.user.get(self._name) is not self:
-            FONTS.add(self._name, self, replace=True)
+        if not self._installed and _FONTS.user.get(self._name) is not self:
+            _FONTS._add(self._name, self, replace=True)
         return self
 
     def face(self, weight: float | str = NORMAL_WEIGHT, style: FontStyle | bool = "normal", *,

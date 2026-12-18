@@ -67,7 +67,7 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
         def decorate(function: Callable[P, E]) -> Callable[P, E]:
             from ...model.elements.core import Element
 
-            label = name or self.name_of(function)
+            label = name or self._name_of(function)
 
             @functools.wraps(function)
             def wrapper(*args: P.args, **kwargs: P.kwargs) -> E:
@@ -79,7 +79,7 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
             built = broadcast_shape(wrapper)
             if ends:
                 built = ended(built)
-            return self.add(label, built if centered is None else centered_shape(centered)(built),  # type: ignore[return-value]
+            return self._add(label, built if centered is None else centered_shape(centered)(built),  # type: ignore[return-value]
                             replace=replace)
 
         return decorate if item is None else decorate(item)

@@ -61,7 +61,7 @@ class DefinitionPresets(Registry[Callable[..., D]]):
 
     __call__ = register
 
-    def prepare(self, name: str, item: Callable[..., D]) -> Callable[..., D]:
+    def _prepare(self, name: str, item: Callable[..., D]) -> Callable[..., D]:
         kind, types = self.kind, self._types
 
         @functools.wraps(item)

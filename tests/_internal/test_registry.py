@@ -32,7 +32,7 @@ class TestRegistry:
 
     def test_taken_names_and_replacements(self) -> None:
         widgets: Registry[object] = Registry("widget")
-        widgets.add_builtin("knob", print)
+        widgets._add_builtin("knob", print)
         with pytest.raises(ValueError, match=r"widget 'knob' is already registered by builtins.print \(built in\)"):
             widgets.register(len, name="knob")
         widgets.register(len, name="knob", replace=True)
@@ -73,7 +73,7 @@ class TestRegistry:
 
     def test_builtin_lookups_skip_entry_points(self, monkeypatch: pytest.MonkeyPatch) -> None:
         widgets: Registry[object] = Registry("widget")
-        widgets.add_builtin("knob", print)
+        widgets._add_builtin("knob", print)
         monkeypatch.setattr(metadata, "entry_points", pytest.fail)
         assert widgets.get("knob") is print
 
@@ -157,4 +157,4 @@ def test_unknown_callout_shape_lists_every_preset(make) -> None:
 
 
 def test_large_registry_suggests_without_listing_every_name() -> None:
-    assert "one of" not in svg.registry.effect.unknown("neonn")
+    assert "one of" not in svg.registry.effect._unknown("neonn")

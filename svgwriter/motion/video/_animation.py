@@ -51,7 +51,7 @@ def _raster(document: Document, seconds: float) -> FrameData:
     return render_frame(document, seconds)
 
 
-RENDERERS.add_builtin("raster", _raster)
+RENDERERS._add_builtin("raster", _raster)
 RENDERERS.renamed.update(skia="raster")
 
 
@@ -104,7 +104,7 @@ def _resolve_renderer(renderer: Renderer | str | None) -> Renderer:
     if not sep:
         found = renderers.find(renderer)
         if found is None:
-            raise RENDERERS.missing(renderer)
+            raise RENDERERS._missing(renderer)
         return found
     found = getattr(importlib.import_module(module_name), attribute)
     if not callable(found):

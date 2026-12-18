@@ -182,7 +182,7 @@ def _profile(profile: Any) -> Any:
         if found is not None:
             return found
         if not Path(profile).is_file():
-            raise PROFILES.missing(profile)
+            raise PROFILES._missing(profile)
     if isinstance(profile, (bytes, bytearray, memoryview)):
         data = bytes(profile)
     elif isinstance(profile, (str, PathLike)):

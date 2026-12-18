@@ -132,7 +132,7 @@ def breathe(element: Transformable, seconds: float, *, amount: float = BREATHE_A
 def _register() -> None:
     for function in (wiggle, bob, breathe):
         function.per_frame = True  # type: ignore[attr-defined]
-        ANIMATIONS.add_builtin(function.__name__, function)
+        ANIMATIONS._add_builtin(function.__name__, function)
 
 
 _register()

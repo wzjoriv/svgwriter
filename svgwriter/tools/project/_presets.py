@@ -85,7 +85,7 @@ class ProjectPresets(Registry[Preset]):
     True
     """
 
-    def prepare(self, name: str, item: Preset) -> Preset:
+    def _prepare(self, name: str, item: Preset) -> Preset:
         path = Path(item.directory)
         if not path.is_dir():
             raise ValueError(f"preset {name!r}: no folder {path}")
@@ -105,7 +105,7 @@ def _find(name: str) -> Preset:
     """The preset registered as *name*; an unknown name raises :class:`ProjectError` listing the presets."""
     found = presets.find(name)
     if found is None:
-        raise ProjectError(f"{PROJECT_PRESETS.unknown(name)}; presets: {', '.join(presets.list())}")
+        raise ProjectError(f"{PROJECT_PRESETS._unknown(name)}; presets: {', '.join(presets.list())}")
     return found
 
 
@@ -188,4 +188,4 @@ def create(path: PathLike, preset: str = "blank", *, notebook: bool = False,
 
 
 for _name, (_description, _extends) in BUILTIN_PRESETS.items():
-    PROJECT_PRESETS.add_builtin(_name, Preset(_name, _description, TEMPLATES / _name, _extends))
+    PROJECT_PRESETS._add_builtin(_name, Preset(_name, _description, TEMPLATES / _name, _extends))

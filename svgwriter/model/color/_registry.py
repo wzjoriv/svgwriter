@@ -190,14 +190,14 @@ class SpaceRegistry(Registry[ColorSpaceDefinition]):
             raise TypeError("a colour space needs to_xyz=, from_xyz= and channels=, or profile=")
         else:
             space = ColorSpaceDefinition(name, to_xyz, from_xyz, tuple(channels), None if ranges is None else tuple(ranges), hue, css)
-        return self.add(name, space, replace=replace)
+        return self._add(name, space, replace=replace)
 
-    def name_of(self, item: object) -> str:
+    def _name_of(self, item: object) -> str:
         if isinstance(item, ColorSpaceDefinition):
             return item.name
         raise TypeError("colour spaces register as svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)")
 
-    def add(self, name: str, item: ColorSpaceDefinition, *, replace: bool = False) -> ColorSpaceDefinition:
+    def _add(self, name: str, item: ColorSpaceDefinition, *, replace: bool = False) -> ColorSpaceDefinition:
         """Store the :class:`ColorSpaceDefinition` *item* as *name* and make every ``space=`` take it."""
         if not isinstance(item, ColorSpaceDefinition):
             raise TypeError(f"a colour space is a svg.types.ColorSpaceDefinition, not {type(item).__name__}")
@@ -208,7 +208,7 @@ class SpaceRegistry(Registry[ColorSpaceDefinition]):
         _check(key, item)
         if item.name != key:
             item = dataclasses.replace(item, name=key)
-        stored = super().add(key, item, replace=replace)
+        stored = super()._add(key, item, replace=replace)
         from ._spaces import install
 
         install(key, stored)
@@ -310,8 +310,8 @@ def _cmyk_entry() -> ColorSpaceDefinition:
 
 def _space_builtins() -> None:
     for name in dict.fromkeys(COLOR_SPACE_NAMES.values()):
-        SPACES.add_builtin(name, _css_entry(name))
-    SPACES.add_builtin("cmyk", _cmyk_entry())
+        SPACES._add_builtin(name, _css_entry(name))
+    SPACES._add_builtin("cmyk", _cmyk_entry())
 
 
 SPACES = SpaceRegistry("colour space", _space_builtins, group="svgwriter.color_space", adds="svg.registry.color_space")
@@ -400,18 +400,18 @@ class ProfileRegistry(Registry[Any]):
         ValueError
             If the name is taken and *replace* is False.
         """
-        return self.add(name, profile, replace=replace)
+        return self._add(name, profile, replace=replace)
 
-    def add(self, name: str, item: ProfileSource, *, replace: bool = False) -> Any:
+    def _add(self, name: str, item: ProfileSource, *, replace: bool = False) -> Any:
         """Store the profile *item* (path, bytes or ``lcms2.Profile``) as *name*; a file is read on first use."""
         if isinstance(item, (str, PathLike)) and not Path(item).is_file():
             raise FileNotFoundError(f"no ICC profile file at {str(item)!r}")
         entry = item if isinstance(item, _Lazy) else _Lazy(bytes(item) if isinstance(item, (bytearray, memoryview)) else item)
-        super().add(name, entry, replace=replace)
+        super()._add(name, entry, replace=replace)
         _forget()
         return item
 
-    def name_of(self, item: object) -> str:
+    def _name_of(self, item: object) -> str:
         raise TypeError("profiles register with a name: svg.registry.profile(name, profile)")
 
     def find(self, name: str, *, plugins: bool = True) -> Any:
@@ -450,7 +450,7 @@ def _builtin_profile(name: str) -> Callable[[], Any]:
 
 def _profile_builtins() -> None:
     for name in (*BUILTIN_PROFILES, "coated-cmyk"):
-        PROFILES.add_builtin(name, _Lazy(None, _builtin_profile(name)))
+        PROFILES._add_builtin(name, _Lazy(None, _builtin_profile(name)))
 
 
 PROFILES = ProfileRegistry("profile", _profile_builtins, group="svgwriter.profile", adds="svg.registry.profile")

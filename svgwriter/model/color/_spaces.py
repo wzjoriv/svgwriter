@@ -315,7 +315,7 @@ def color_space(name: str) -> str:
         return key.lower()
     if entry is not None:
         raise ValueError(f"colour space {name!r} holds device values; this takes a CSS or registered space")
-    raise SPACES.missing(name)
+    raise SPACES._missing(name)
 
 
 def install(name: str, space: Any) -> None:

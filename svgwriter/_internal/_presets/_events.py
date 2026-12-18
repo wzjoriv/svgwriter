@@ -96,7 +96,7 @@ class EventPresets(Registry[Event]):
         """
         return self.register(Event(name, svg_event, back_event), replace=replace)
 
-    def prepare(self, name: str, item: Event) -> Event:
+    def _prepare(self, name: str, item: Event) -> Event:
         if not isinstance(item, Event):
             raise TypeError(f"event {name!r} must be an svg.types.Event; register one with "
                             f"svg.registry.event({name!r}, svg_event='mousedown')")

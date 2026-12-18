@@ -157,6 +157,6 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
 
     __call__ = register
 
-    def prepare(self, name: str, item: Callable[..., Motion | None]) -> Callable[..., Motion | None]:
+    def _prepare(self, name: str, item: Callable[..., Motion | None]) -> Callable[..., Motion | None]:
         _check_motion(name, item)
         return item

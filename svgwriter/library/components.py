@@ -217,7 +217,7 @@ def _resolve(prefix: str, name: str) -> Any:
             return COMPONENTS.get(start + entry)
     if any(entry.startswith(f"{name}.") for entry in local):
         return _ComponentGroup(full)
-    raise COMPONENTS.missing(full)
+    raise COMPONENTS._missing(full)
 
 
 def _listing(prefix: str) -> builtins.list[str]:

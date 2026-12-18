@@ -144,7 +144,7 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
             if not issubclass(item, Element):
                 raise TypeError(f"@svg.component decorates a function or an element class, got {item!r}")
             give_parameters(item)
-            label = name or COMPONENTS.name_of(item)
+            label = name or COMPONENTS._name_of(item)
             old = item.__dict__.get(_NAME)
             if isinstance(old, str) and old != label and COMPONENTS.find(old, plugins=False) is item:
                 COMPONENTS.unregister(old)

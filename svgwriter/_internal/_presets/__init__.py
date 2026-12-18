@@ -73,7 +73,8 @@ __all__ = [
     "catalogue_sheet",
 ]
 
-ANIMATIONS: Final = AnimationPresets("animation")
+ANIMATIONS: Final = AnimationPresets("animation", lambda: [importlib.import_module(f"svgwriter.{name}")
+                                                           for name in ("model.elements._motion", "motion.video.per_frame")])
 SHAPES: Final = ShapePresets("shape")
 SIZES: Final = SizePresets("size")
 PATTERNS: Final[DefinitionPresets[Pattern]] = DefinitionPresets("pattern", _types("Pattern"))
@@ -90,7 +91,7 @@ ANIMATIONS.renamed.update(move_by="translate", move_to="place", show="appear", h
                           wipe="wipe_in", apply="pipe")
 EFFECTS.renamed.update(embossed="embossed_metal", spotlight="spotlight_sweep")
 EVENTS: Final = EventPresets(
-    "event", lambda: [EVENTS.add(name, Event(name, token, BUILTIN_EVENT_BACKS.get(name)))
+    "event", lambda: [EVENTS._add(name, Event(name, token, BUILTIN_EVENT_BACKS.get(name)))
                        for name, token in BUILTIN_EVENTS.items()])
 CONVERTERS: Final = ConverterPresets("converter", lambda: importlib.import_module(CONVERTER_LIBRARY))
 SHAPES3D: Final[Registry[Callable[..., Any]]] = Registry("shape3d", lambda: importlib.import_module(SHAPE_3D_LIBRARY))

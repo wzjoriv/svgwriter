@@ -11,7 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._hover import add_hover_style
-from ..._internal._presets import INTERACTIONS, browsing
+from ..._internal._presets import INTERACTIONS as _INTERACTIONS
+from ..._internal._presets import browsing
 from ._constants import HOVER_OPACITY, HOVER_STROKE_WIDTH, PRESS_OPACITY, PRESS_SECONDS
 
 if TYPE_CHECKING:
@@ -21,7 +22,7 @@ if TYPE_CHECKING:
 __all__ = ["button", "get", "highlight", "hover", "list"]
 
 
-@INTERACTIONS
+@_INTERACTIONS
 def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike | None = None,
           stroke_width: LengthLike | None = None, opacity: float | None = None, fill_opacity: float | None = None,
           stroke_opacity: float | None = None, filter: str | Element | None = None, **properties: Any) -> None:
@@ -66,7 +67,7 @@ def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike 
     add_hover_style(element, **{name: value for name, value in given.items() if value is not None}, **properties)
 
 
-@INTERACTIONS
+@_INTERACTIONS
 def button(element: Element, *, hover_opacity: float = HOVER_OPACITY, pressed_opacity: float = PRESS_OPACITY,
            press_duration: float = PRESS_SECONDS) -> None:
     """Dim under the pointer and flash when pressed, like a push button.
@@ -92,7 +93,7 @@ def button(element: Element, *, hover_opacity: float = HOVER_OPACITY, pressed_op
     element.animate.on("press").tween("opacity", 1, pressed_opacity, duration=press_duration, freeze=False)
 
 
-@INTERACTIONS
+@_INTERACTIONS
 def highlight(element: Element, *, stroke: ColorLike = "#f59e0b", stroke_width: float = HOVER_STROKE_WIDTH) -> None:
     """Outline the element in *stroke* while the pointer is over it.
 
@@ -116,7 +117,7 @@ def highlight(element: Element, *, stroke: ColorLike = "#f59e0b", stroke_width: 
     add_hover_style(element, stroke=stroke, stroke_width=stroke_width)
 
 
-list, get = browsing(INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture
+list, get = browsing(_INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 
