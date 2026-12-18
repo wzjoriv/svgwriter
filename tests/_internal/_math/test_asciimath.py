@@ -47,3 +47,7 @@ def test_asciimath_ragged_rows_stay_brackets():
 
 def test_asciimath_display():
     assert asciimath_to_mathml("x", display=True).startswith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')
+
+
+def test_angle_is_a_symbol_not_ang_le():
+    assert asciimath_to_mathml("angle A") == f"{HEAD}<mo>∠</mo><mi>A</mi></math>"

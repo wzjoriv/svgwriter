@@ -69,9 +69,11 @@ __all__ = [
     "BlendModeName",
     "Cap",
     "Child",
+    "ClipboardPlatform",
     "Clock",
     "ColorLike",
     "ColorSpaceName",
+    "Copyable",
     "ProfileLike",
     "Coordinates",
     "CornerFilter",
@@ -210,6 +212,11 @@ RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 # files
 PathLike: TypeAlias = str | os.PathLike[str]
 """A file system path: a string or a :class:`pathlib.Path` (any ``os.PathLike``)."""
+Copyable: TypeAlias = "Document | Element | str | Sequence[Any] | Any"
+"""What ``svg.clipboard.copy`` takes: a document, an element, text, a list of those, or anything
+:meth:`Document.from_object <svgwriter.Document.from_object>` reads (a matplotlib figure, a pixel array)."""
+ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux"]
+"""A system with a clipboard, as clipboard formats name it."""
 
 # text
 Anchor: TypeAlias = Literal["start", "middle", "end"]

@@ -3,6 +3,8 @@ Working with drawings: the command line, design projects and widgets.
 
 Sub-packages
 ------------
+clipboard
+    Copy drawings to the system clipboard and paste what other applications copied.
 cli
     The ``svgwriter`` and ``python -m svgwriter`` command line.
 project
@@ -15,7 +17,7 @@ widgets
 
 Notes
 -----
-The top-level package re-exports ``project``, ``show`` and ``widgets``, so
+The top-level package re-exports ``clipboard``, ``project``, ``show`` and ``widgets``, so
 ``svg.Project``, ``svg.show`` and ``svg.explore`` work without this path. The group itself
 imports nothing.
 

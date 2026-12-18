@@ -28,7 +28,10 @@ def test_python_blocks_run(page: Path, tmp_path, monkeypatch) -> None:
     if any("footage.mp4" in block for block in blocks):
         _write_footage(tmp_path / "footage.mp4")
     namespace: dict[str, object] = {"__name__": "__docs__"}
-    with warnings.catch_warnings():
+    from svgwriter.tools.clipboard._backends import MemoryBackend, using
+
+    # Examples copy and paste through an in-memory clipboard, never the real one.
+    with warnings.catch_warnings(), using(MemoryBackend()):
         warnings.simplefilter("ignore")
         skipped: list[str] = []
         for index, block in enumerate(blocks):

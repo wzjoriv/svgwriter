@@ -36,7 +36,7 @@ motion
     ``video``: scenes, frame rendering, encoding with ffmpeg and footage.
 tools
     ``cli`` (the ``python -m svgwriter`` command line), ``project`` (design
-    projects) and ``widgets`` (notebook panels and sweeps).
+    projects), ``widgets`` (notebook panels and sweeps) and ``clipboard`` (copy and paste).
 ops
     Boolean operations, text outlines, measurement, rendering and image
     compositing (skia).
@@ -228,7 +228,7 @@ if TYPE_CHECKING:
     from .motion import video
     from .motion.video import Footage, Scene, Video, renderers
     from .ops.typeface import Typeface
-    from .tools import project, widgets
+    from .tools import clipboard, project, widgets
     from .tools.project import Project
     from .tools.widgets import control, controls, explore, sweep
 
@@ -250,6 +250,7 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "Scene": ("motion.video", "Scene"),
     "Video": ("motion.video", "Video"),
     "Typeface": ("ops.typeface", "Typeface"),
+    "clipboard": ("tools.clipboard", None),
     "project": ("tools.project", None),
     "widgets": ("tools.widgets", None),
     "Project": ("tools.project", "Project"),
@@ -351,6 +352,7 @@ __all__ = [
     "latex",
     "math",
     "scene3d",
+    "clipboard",
     "colors",
     "component",
     "charts",

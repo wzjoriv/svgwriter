@@ -7,6 +7,7 @@ from __future__ import annotations
 import difflib
 
 __all__ = [
+    "ClipboardError",
     "ComponentWarning",
     "DiagramToolError",
     "ExportLossWarning",
@@ -351,5 +352,18 @@ class DiagramToolError(RuntimeError):
 
 class OfficeExtraError(ImportError):
     """The library for an Office format is not installed (``pip install "pysvgwriter[office]"``)."""
+
+    __module__ = "svgwriter.errors"
+
+
+class ClipboardError(RuntimeError):
+    """The system clipboard can't be used: no display, no clipboard program, or another program holds it.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> issubclass(svg.errors.ClipboardError, RuntimeError)
+    True
+    """
 
     __module__ = "svgwriter.errors"

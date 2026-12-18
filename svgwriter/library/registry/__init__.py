@@ -4,7 +4,8 @@ Every kind is a registry: animations (keyframe and per-frame), shapes, patterns,
 effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape_3d``) and
 materials register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), colour spaces by a call
-(``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), ICC profiles by a call
+(``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
+(``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
 (``svg.registry.profile(name, path)``), events by a call
 (``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
 components (``svg.registry.component``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
@@ -62,10 +63,12 @@ if TYPE_CHECKING:
     from ...formats import FormatRegistry
     from ...model.theme.theme import THEMES as theme
     from ...motion.video.animation import RENDERERS as renderer
+    from ...tools.clipboard import ClipboardFormats
     from ...tools.project import ProjectPresets
     from ..paths import OUTLINES as callout
 
     format: FormatRegistry  # noqa: A001
+    clipboard_format: ClipboardFormats
     project_preset: ProjectPresets
 
 _LAZY: Final = {
@@ -73,6 +76,7 @@ _LAZY: Final = {
     "theme": ("svgwriter.model.theme.theme", "THEMES"),
     "renderer": ("svgwriter.motion.video.animation", "RENDERERS"),
     "callout": ("svgwriter.library.paths", "OUTLINES"),
+    "clipboard_format": ("svgwriter.tools.clipboard._format", "CLIPBOARD_FORMATS"),
     "project_preset": ("svgwriter.tools.project._presets", "PROJECT_PRESETS"),
 }
 
@@ -81,6 +85,7 @@ __all__ = [
     "Space",
     "animation",
     "callout",
+    "clipboard_format",
     "color_space",
     "component",
     "converter",

@@ -7,6 +7,7 @@ Documents, themes, and getting drawings out as files.
 - {doc}`/guides/projects`: a folder per design with live preview
 - {doc}`/guides/rendering`: render to pixels with skia
 - {doc}`/guides/export`: every format svgwriter reads and writes
+- {doc}`/guides/clipboard`: copy drawings into other applications, paste theirs
 - {doc}`/guides/batches`: thousands of elements, fast
 - {doc}`/guides/print-and-colour`: real sizes on paper and colour for print
 - {doc}`/guides/diagrams-and-office`: diagrams, PowerPoint and Word
@@ -23,6 +24,7 @@ Documents, themes, and getting drawings out as files.
 /guides/projects
 /guides/rendering
 /guides/export
+/guides/clipboard
 /guides/batches
 /guides/print-and-colour
 /guides/diagrams-and-office
