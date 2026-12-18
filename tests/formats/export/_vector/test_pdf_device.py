@@ -1,4 +1,4 @@
-"""Ink and profile colours in PDF and EPS: their own values written directly."""
+"""Ink and profile colors in PDF and EPS: their own values written directly."""
 
 from __future__ import annotations
 

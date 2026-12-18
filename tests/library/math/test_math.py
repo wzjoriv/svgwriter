@@ -10,7 +10,7 @@ pytest.importorskip("ziamath")
 pytest.importorskip("fontTools")
 
 PIXEL_TOLERANCE = 1.0
-"""Largest mean absolute grey difference (0-255) between text and outline renders of one equation."""
+"""Largest mean absolute gray difference (0-255) between text and outline renders of one equation."""
 
 SOURCES = [
     r"\frac{a}{b} + x^2",

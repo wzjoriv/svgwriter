@@ -180,4 +180,4 @@ def test_system_colors_parse_case_insensitively_and_keep_their_name():
     doc.rect(0, 0, 4, 4, fill="ActiveCaption")
     assert 'fill="ActiveCaption"' in doc.to_string()
     pixel = doc.rasterize()[2, 2]
-    assert pixel[2] > 0.4 and pixel[0] < 0.1  # navy, not the black of an unknown colour
+    assert pixel[2] > 0.4 and pixel[0] < 0.1  # navy, not the black of an unknown color

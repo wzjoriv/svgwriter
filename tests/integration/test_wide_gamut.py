@@ -1,4 +1,4 @@
-"""Wide-gamut colours in theme palettes, theme expressions and gradients, through PNG and PDF."""
+"""Wide-gamut colors in theme palettes, theme expressions and gradients, through PNG and PDF."""
 
 import io
 

@@ -1,4 +1,4 @@
-"""Ink and profile colours written as a plain fallback plus svgwriter:<paint>-ink, and read back exactly."""
+"""Ink and profile colors written as a plain fallback plus svgwriter:<paint>-ink, and read back exactly."""
 
 import warnings
 

@@ -1,4 +1,4 @@
-"""A saved ink or profile colour paints its sRGB fallback in a real browser, not black.
+"""A saved ink or profile color paints its sRGB fallback in a real browser, not black.
 
 Skipped unless ``playwright`` and a Chromium-family browser (Chromium, then Edge) are available.
 """

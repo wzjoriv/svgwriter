@@ -1,4 +1,4 @@
-"""Interpolating and morphing themed elements; SMIL and behaviours playing together."""
+"""Interpolating and morphing themed elements; SMIL and behaviors playing together."""
 
 import pytest
 

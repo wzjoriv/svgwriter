@@ -21,7 +21,7 @@ SAMPLES: dict[str, tuple[tuple[Any, ...], dict[str, Any]]] = {
     "spiral": ((0, 0), {"turns": 3, "start_radius": 1, "end_radius": 20}),
     "wave": ((0, 0, 60), {"amplitude": 6, "wavelength": 20}),
 }
-"""Arguments for the shapes that are not drawn from a centre and a size."""
+"""Arguments for the shapes that are not drawn from a center and a size."""
 
 
 def reopened(element: svg.Element) -> tuple[str, svg.Document]:

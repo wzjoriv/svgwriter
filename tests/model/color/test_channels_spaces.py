@@ -1,4 +1,4 @@
-"""A colour keeps the channels of its own space: storage, constructors, equality and errors."""
+"""A color keeps the channels of its own space: storage, constructors, equality and errors."""
 
 from __future__ import annotations
 

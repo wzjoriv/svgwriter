@@ -1,4 +1,4 @@
-"""Batches: broadcasting, colours, markup equal to element-by-element output, expansion and editing."""
+"""Batches: broadcasting, colors, markup equal to element-by-element output, expansion and editing."""
 
 import numpy as np
 import pytest

@@ -1,4 +1,4 @@
-"""svg.charts.Plot: layers on shared axes, merged scales, colours, legends, a right axis, saving and errors."""
+"""svg.charts.Plot: layers on shared axes, merged scales, colors, legends, a right axis, saving and errors."""
 
 from __future__ import annotations
 

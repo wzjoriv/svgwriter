@@ -1,7 +1,7 @@
 """Exact visibility: clipping, plane splitting, coplanar rules, fragment joins, seams and hidden faces.
 
 Rendered views are checked against a ray cast of the same world: at every pixel away from an edge the
-colour must be that of the nearest face the pixel's ray hits.
+color must be that of the nearest face the pixel's ray hits.
 """
 
 import math
@@ -23,7 +23,7 @@ MISMATCH = 0.002
 
 
 def _ray_cast(world: scene3d.Node, camera: scene3d.PerspectiveCamera, size: int) -> np.ndarray:
-    """``(size, size, 3)`` colour of the nearest front face hit through each pixel centre (white for none)."""
+    """``(size, size, 3)`` color of the nearest front face hit through each pixel center (white for none)."""
     view = np.linalg.inv(np.asarray(camera.world_matrix))
     focal = 1.0 / math.tan(math.radians(camera.fov) / 2)
     centres = (np.arange(size) + 0.5) / size * 2 - 1

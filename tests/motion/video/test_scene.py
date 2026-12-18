@@ -144,5 +144,5 @@ def test_frames_keep_the_transform_of_placed_text() -> None:
     info = skia.ImageInfo.MakeN32Premul(expected.width(), expected.height())
     reference = np.empty((expected.height(), expected.width(), 4), np.uint8)
     expected.readPixels(info, reference, info.minRowBytes())
-    assert (reference[..., :3] < 128).any(axis=2).sum() > 100   # the text is drawn
+    assert (reference[..., :3] < 128).any(axis=2).sum() > 100
     assert np.array_equal(pixels[..., :3], reference[..., :3])

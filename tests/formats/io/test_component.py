@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 class Badge(svg.Group):
-    """A labelled square: the test's own component."""
+    """A labeled square: the test's own component."""
 
     def __init__(self, label: str, *, size: float = 10, **kwargs: Any) -> None:
         super().__init__(**kwargs)

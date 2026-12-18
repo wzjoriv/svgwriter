@@ -1,5 +1,5 @@
-"""The colour-space and ICC-profile registries (``svg.registry.color_space``, ``svg.registry.profile``) and their
-catalogues (``svg.colors.spaces``, ``svg.colors.profiles``)."""
+"""The color-space and ICC-profile registries (``svg.registry.color_space``, ``svg.registry.profile``) and their
+catalogs (``svg.colors.spaces``, ``svg.colors.profiles``)."""
 
 import pickle
 
@@ -189,7 +189,7 @@ def test_register_forms(tmp_path):
 
 
 PROFILE_TOLERANCE = 2e-3
-"""How far LittleCMS's profile maths may sit from svgwriter's own maths for the same space (channel units)."""
+"""How far LittleCMS's profile math may sit from svgwriter's own math for the same space (channel units)."""
 
 
 @pytest.mark.parametrize("profile", ["display-p3", Profile.builtin("Display P3")], ids=["name", "profile"])
