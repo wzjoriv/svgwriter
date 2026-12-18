@@ -44,3 +44,14 @@ def test_instance_batches_keep_their_shape_first():
     marks.append(svg.circle(1, 1, 1))
     assert marks.shape is not None
     assert [item.tag for item in marks.items] == ["use", "use", "circle"]
+
+
+@pytest.mark.parametrize("compact", [True, False])
+@pytest.mark.parametrize("flip", ["flip_x", "flip_y"])
+def test_flips_mirror_each_item_like_single_elements(flip, compact):
+    bars = svg.batch.rects([0, 20], [0, 5], 10, 2)
+    if not compact:
+        bars.expand()
+    getattr(bars, flip)()
+    singles = [getattr(svg.rect(x, y, 10, 2), flip)() for x, y in ((0, 0), (20, 5))]
+    assert bars.column("transform").tolist() == [[s.matrix.a, s.matrix.b, s.matrix.c, s.matrix.d, s.matrix.e, s.matrix.f] for s in singles]

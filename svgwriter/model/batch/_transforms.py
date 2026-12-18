@@ -173,6 +173,56 @@ class ItemTransforms:
         zero = np.zeros_like(x)
         return self._linear(np.stack([x, zero, zero, y], axis=1), "scale", (x, y), about)
 
+    def flip_x(self, *, about: tuple[ArrayLike, ArrayLike] | None = None) -> Self:
+        """Mirror every item left-right across the vertical line through its center and return the batch.
+
+        Parameters
+        ----------
+        about : (array_like, array_like), optional
+            Points on the mirror lines, as for :meth:`rotate`. Defaults to each item's center.
+
+        Returns
+        -------
+        Batch
+            This batch.
+
+        See Also
+        --------
+        flip_y : Mirror top-bottom.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.batch.rects([0, 20], 0, 10, 2).flip_x(about=(0, 0)).bbox
+        BBox(x=-30.0, y=0.0, width=30.0, height=2.0)
+        """
+        return self.scale(-1.0, 1.0, about=about)
+
+    def flip_y(self, *, about: tuple[ArrayLike, ArrayLike] | None = None) -> Self:
+        """Mirror every item top-bottom across the horizontal line through its center and return the batch.
+
+        Parameters
+        ----------
+        about : (array_like, array_like), optional
+            Points on the mirror lines, as for :meth:`rotate`. Defaults to each item's center.
+
+        Returns
+        -------
+        Batch
+            This batch.
+
+        See Also
+        --------
+        flip_x : Mirror left-right.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.batch.rects([0, 20], 0, 10, 2).flip_y(about=(0, 0)).bbox
+        BBox(x=0.0, y=-2.0, width=30.0, height=2.0)
+        """
+        return self.scale(1.0, -1.0, about=about)
+
     def _linear(self, linear: np.ndarray, method: str, arguments: tuple[np.ndarray, ...],
                 about: tuple[ArrayLike, ArrayLike] | None) -> Self:
         if not self.compact:  # type: ignore[attr-defined]
