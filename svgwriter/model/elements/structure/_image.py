@@ -288,12 +288,13 @@ class Image(
 
         Examples
         --------
-        >>> import os, tempfile
+        >>> import tempfile
+        >>> from pathlib import Path
         >>> import numpy as np
         >>> import svgwriter as svg
         >>> with tempfile.TemporaryDirectory() as folder:
-        ...     name = os.path.join(folder, "pixel.png")
-        ...     _ = open(name, "wb").write(svg.Image(np.zeros((2, 3, 3))).encode())
+        ...     name = Path(folder) / "pixel.png"
+        ...     _ = name.write_bytes(svg.Image(np.zeros((2, 3, 3))).encode())
         ...     svg.Image.open(name).shape
         (2, 3)
         """
