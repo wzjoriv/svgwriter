@@ -34,13 +34,13 @@ def slide(background: str = PAPER) -> svg.Document:
 
 
 def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: str = INK,
-             size: float = 30) -> svg.Text:
-    """A small accent label in capitals, then one bold line of headline per string, each under the one before.
+             size: float = 30, accent: str = ACCENT) -> svg.Text:
+    """A small label in capitals in the *accent* colour, then one bold line of headline per string, each under the one before.
 
     Returns the last line, so more text can go under it.
     """
     above = doc.text(label.upper(), x=MARGIN, y=y, font_family=FONT, font_size=9, font_weight="bold",
-                     letter_spacing=2, fill=ACCENT)
+                     letter_spacing=2, fill=accent)
     gap = 10
     for line in lines:
         above = doc.text(line, font_family=FONT, font_size=size, font_weight="bold", letter_spacing=-0.5,
@@ -59,14 +59,15 @@ def photo(path: str, width: float, height: float, *, x: float = 0, focus: float 
 ```
 
 The title slide: a full-bleed photo, darkened on the left by a gradient that fades to clear, so the white
-headline reads well and the mountain stays bright.
+headline reads well and the mountain stays bright. The label above it is a pale blue, so it reads on the photo.
 
 ```python
 cover = slide(INK)
 cover += photo("assets/fuji.jpg", WIDTH, HEIGHT, focus=0.35)
 shade = svg.LinearGradient(svg.Stop(0, INK, 0.85), svg.Stop(0.6, INK, 0.25), svg.Stop(1, INK, 0))
 cover.rect(0, 0, WIDTH, HEIGHT, fill=shade)
-headline(cover, "Class 4B  ·  Spring field trip", "Three days", "on the mountain", y=124, color="white", size=34)
+headline(cover, "Class 4B  ·  Spring field trip", "Three days", "on the mountain", y=124, color="white", size=34,
+         accent="#93c5fd")
 cover.text("April 2026", x=MARGIN, y=HEIGHT - 24, font_family=FONT, font_size=10, fill="#d1d5db")
 cover
 ```
@@ -190,7 +191,7 @@ sheet
 ```
 
 ```text
-C:\Users\josue\AppData\Local\Temp\claude\a9c2ec8ea6125d6d\48f10516-b408-4e4c-a73f-d589be936d12\scratchpad\wt-math\svgwriter\_internal\_drawable.py:190: ComponentWarning: Grid was changed by another program after svgwriter saved it; it opened as a plain Group so nothing changes.
+C:\Users\josue\AppData\Local\Temp\claude\a9c2ec8ea6125d6d\48f10516-b408-4e4c-a73f-d589be936d12\scratchpad\wt-vis\svgwriter\_internal\_drawable.py:190: ComponentWarning: Grid was changed by another program after svgwriter saved it; it opened as a plain Group so nothing changes.
   root = parse(markup)
 ```
 
