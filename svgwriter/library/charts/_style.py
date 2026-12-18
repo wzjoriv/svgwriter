@@ -68,7 +68,7 @@ def font_size(role_name: str) -> float:
 
 def text_width(content: str, role_name: str) -> float:
     """Width of *content* in the current theme's font for *role_name*."""
-    from ...ops.text import text_width as measure
+    from ...ops._text_ops import text_width as measure
 
     fonts = Theme.current().fonts
     weight = "bold" if role_name == "chart.title" else "normal"

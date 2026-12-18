@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 import svgwriter as svg
-from svgwriter.ops.text import layout_glyphs
+from svgwriter.ops._text_ops import layout_glyphs
 
 FONT = "Arial, DejaVu Sans, Liberation Sans, sans-serif"
 

@@ -53,7 +53,7 @@ def page_guides(document: Document) -> list[SlideGuide]:
     [('horz', 20.0), ('vert', 30.0)]
     """
     from ...._internal._render._rendering import view_matrix
-    from ....ops.render import page_size
+    from ....ops._render import page_size
 
     found: list[SlideGuide] = []
     angled = 0

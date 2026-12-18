@@ -86,7 +86,7 @@ def _raster(format: str) -> Callable[..., bytes]:
                  icc: IccLike | None = None) -> bytes:
         from ...._internal._codecs._encoders import ENCODERS
         from ...._internal._codecs._rgba import to_uint8
-        from ....ops.render import encode_image
+        from ....ops._render import encode_image
         from ...inkscape import export_hints
 
         if icc is not None and format not in ICC_FORMATS:
@@ -105,7 +105,7 @@ def _raster(format: str) -> Callable[..., bytes]:
             if frames:
                 return _profiled(frames, icc, lambda done: animated[format](done, fps, loop=loop))
         if icc is not None and not _is_srgb(icc):
-            from ....ops.render import encode
+            from ....ops._render import encode
 
             still = [to_uint8(document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background))]
             return _profiled(still, icc, lambda done: encode(done[0], format, quality=quality))

@@ -224,7 +224,7 @@ def _next_line(painter: _Painter, operands: list[Any], resources: dict[str, Any]
 def _show(painter: _Painter, text: str) -> None:
     """Add a ``<text>`` run at the current text position and advance by its measured width."""
     from ....model.elements.text import Text
-    from ....ops.text import text_width
+    from ....ops._text_ops import text_width
     from ._reading import _svg_paint
 
     if not text.strip():
@@ -254,7 +254,7 @@ def _continue_run(painter: _Painter, text: str, style: tuple[Any, ...], size: fl
 
     PDF writers often place every glyph on its own; joining them keeps words as one ``<text>``.
     """
-    from ....ops.text import text_width
+    from ....ops._text_ops import text_width
 
     last = painter.last_text
     if last is None or not painter.shapes or painter.shapes[-1] is not last[0] or last[2] != style:

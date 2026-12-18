@@ -138,7 +138,7 @@ def read_pptx(data: bytes, *, slide: int | None = 0) -> Document | list[Document
 
 def _picture(document: Document) -> tuple[bytes, float, float]:
     """The drawing as PNG bytes plus its size in inches at 96 user units per inch."""
-    from ....ops.render import page_size
+    from ....ops._render import page_size
 
     width, height = page_size(document)
     png = document.export("png", scale=PICTURE_SCALE)

@@ -168,7 +168,7 @@ def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[
                 units_per_inch: float, text: bool, *, press: bool) -> None:
     from ...._internal._render._rendering import view_matrix
     from ...._internal._typography._font_match import static_fonts
-    from ....ops.render import page_size, paint_tree
+    from ....ops._render import page_size, paint_tree
     from .._units import unit_scale
     from ._pdf_boxes import page_points
 

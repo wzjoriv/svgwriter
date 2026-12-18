@@ -11,7 +11,7 @@ import svgwriter as svg
 from svgwriter._internal._typography import _font_match, _fonts
 from svgwriter._internal._typography._settled import settled_text
 from svgwriter._internal._typography._variations import font_axes, variation_css, variation_settings
-from svgwriter.ops.text import glyph_shape
+from svgwriter.ops._text_ops import glyph_shape
 
 EM = 1000
 BAR = 400
@@ -178,8 +178,8 @@ def test_instances_are_cached_by_content_and_position(flex, instance_cache, monk
     calls = []
     made = _font_match._instanced
     monkeypatch.setattr(_font_match, "_instanced", lambda *args: calls.append(args[1]) or made(*args))
-    typeface = svg.ops.text.font_for("A", flex, 20).getTypeface()
-    clone = svg.ops.text.font_for("A", flex, 30, 700).getTypeface()
+    typeface = svg.ops._text_ops.font_for("A", flex, 20).getTypeface()
+    clone = svg.ops._text_ops.font_for("A", flex, 30, 700).getTypeface()
     first = _font_match.static_instance(typeface, {"wght": 700.0})
     assert _font_match.static_instance(clone, {"wght": 700.0}) is first  # clones share the font's digest
     assert len(calls) == 1

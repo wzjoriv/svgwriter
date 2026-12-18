@@ -13,7 +13,7 @@ from ._isolate import RangeEffects
 from ._textlayout import collect, number_list
 
 if TYPE_CHECKING:
-    from ....ops.text import GlyphBox
+    from ....ops._text_ops import GlyphBox
     from ....types import LengthLike, PaintLike
     from ...pathdata.data import BBox
     from ...transform.matrix import Point

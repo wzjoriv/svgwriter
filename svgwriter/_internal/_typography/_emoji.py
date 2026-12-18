@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from ...document import Document
     from ...model.elements.structure import Pixels
     from ...model.transform.matrix import Matrix
-    from ...ops.text import GlyphBox
+    from ...ops._text_ops import GlyphBox
     from .._flat._flatten import Item
     from ._shaping import ColorGlyphs
 
@@ -136,7 +136,7 @@ def color_glyph_boxes(document: Document) -> Iterator[tuple[GlyphBox, Matrix, fl
     from ...model.attributes.rules import rules_of
     from ...model.elements import Text
     from ...model.transform.matrix import Matrix
-    from ...ops.render import page_size
+    from ...ops._render import page_size
     from .._flat._flatten import _hidden, _number
     from .._flat._paints import _paint
     from .._render._layers import ancestry, drawable_order

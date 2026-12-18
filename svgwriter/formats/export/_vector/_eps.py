@@ -151,7 +151,7 @@ def _postscript_font(run: TextRun) -> str:
 
 def _text(run: TextRun, height: float) -> str:
     """A text run as PostScript ``show`` in a standard font, or its glyph outlines when it is not ASCII."""
-    from ....ops.text import text_outline
+    from ....ops._text_ops import text_outline
 
     flip = Matrix(1, 0, 0, -1, 0, height)
     paint = _set_color(run.fill) if run.fill is not None else "0 0 0 setrgbcolor"

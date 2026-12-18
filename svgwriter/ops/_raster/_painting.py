@@ -74,7 +74,7 @@ def render_tree(
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops.render import render_tree
+    >>> from svgwriter.ops._render import render_tree
     >>> doc = svg.Document(4, 2)
     >>> _ = doc.rect(0, 0, 4, 2, fill="red")
     >>> render_tree(doc.root, lambda text: text, 4, 2, viewport=True).shape
@@ -135,7 +135,7 @@ def paint_tree(
     --------
     >>> import skia
     >>> import svgwriter as svg
-    >>> from svgwriter.ops.render import paint_tree
+    >>> from svgwriter.ops._render import paint_tree
     >>> doc = svg.Document(4, 2)
     >>> _ = doc.rect(0, 0, 4, 2, fill="red")
     >>> surface = skia.Surface(4, 2)

@@ -4,7 +4,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.ops import text_outline, text_width
-from svgwriter.ops.text import glyph_shape, layout_glyphs
+from svgwriter.ops._text_ops import glyph_shape, layout_glyphs
 
 
 def advances(text):

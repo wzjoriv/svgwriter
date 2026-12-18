@@ -276,7 +276,7 @@ class Output:
         >>> doc.rasterize(pixels=(64, 64), padding=2).shape
         (64, 64, 4)
         """
-        from ..ops.render import rasterize_prepared
+        from ..ops._render import rasterize_prepared
 
         with self._prepared():
             return rasterize_prepared(cast("Document", self), scale=scale, pixels=pixels, padding=padding, background=background,
@@ -378,7 +378,7 @@ class Output:
         from ..formats.export import dpi_scale
         from ..model.color import as_color
         from ..model.elements.structure import Image
-        from ..ops.render import page_size
+        from ..ops._render import page_size
 
         page = cast("Document", self)
         target = output_profile(icc)
@@ -422,7 +422,7 @@ class Output:
         >>> doc.render_png()[1:4]
         b'PNG'
         """
-        from ..ops.render import encode_image
+        from ..ops._render import encode_image
 
         return encode_image(self.rasterize(scale=scale, background=background, snapshot=True))
 

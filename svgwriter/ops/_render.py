@@ -64,7 +64,7 @@ def document_size(document: Document) -> tuple[float, float]:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops.render import document_size
+    >>> from svgwriter.ops._render import document_size
     >>> document_size(svg.Document(40, 20))
     (40.0, 20.0)
     """
@@ -95,7 +95,7 @@ def page_size(document: Document) -> tuple[float, float]:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops.render import page_size
+    >>> from svgwriter.ops._render import page_size
     >>> [round(v, 2) for v in page_size(svg.Document(210 * svg.mm, 297 * svg.mm))]
     [793.7, 1122.52]
     """
@@ -270,7 +270,7 @@ def encode_image(image: Any, format: str = "png", *, quality: int = DEFAULT_QUAL
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops.render import encode_image, rasterize
+    >>> from svgwriter.ops._render import encode_image, rasterize
     >>> doc = svg.Document(4, 4)
     >>> encode_image(rasterize(doc, snapshot=True), "jpeg")[:2] == bytes.fromhex("ffd8")
     True

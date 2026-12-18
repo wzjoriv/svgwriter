@@ -119,7 +119,7 @@ def render(source: str, names: tuple[str, ...], output: str | None, seconds: flo
 def outline(text: str, font: str, size: float, fill: str, output: str | None, compact: bool, precision: int) -> None:
     """Write text as glyph outlines."""
     from ...model.elements.shapes import Path
-    from ...ops.text import text_outline
+    from ...ops._text_ops import text_outline
 
     path = Path(text_outline(text, font_family=font, size=size), fill=fill)
     box = path.bbox

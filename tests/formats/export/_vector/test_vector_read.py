@@ -327,7 +327,7 @@ def test_tikz_coordinate_names_in_paths():
 
 
 def test_tikz_node_shapes_and_anchors():
-    from svgwriter.ops.text import text_width
+    from svgwriter.ops._text_ops import text_width
 
     doc = tikz_doc(r"\node[draw, circle, fill=yellow, minimum size=20pt] (a) at (10,10) {};"
                    r"\draw (a.east) -- (40,10);"

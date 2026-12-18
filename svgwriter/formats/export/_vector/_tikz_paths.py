@@ -291,7 +291,7 @@ def _multiples(origin: float, step: float, low: float, high: float) -> list[floa
 
 def _geometry(label: str, keys: dict[str, str | None]) -> tuple[str, float, float]:
     """The shape of a node and its half width and half height, from the text size, ``inner sep`` and minimums."""
-    from ....ops.text import text_width
+    from ....ops._text_ops import text_width
 
     sep = _length(keys, "inner sep", INNER_SEP)
     width = (text_width(label, size=NODE_FONT_SIZE) if label else 0.0) + 2 * _length(keys, "inner xsep", sep)

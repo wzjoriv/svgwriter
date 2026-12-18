@@ -355,7 +355,7 @@ def page_box(document: Document, element: Element) -> tuple[BBox | None, float]:
     (BBox(x=2.0, y=2.0, width=8.0, height=8.0), 2.0)
     """
     from ...model.pathdata.data import BBox
-    from ...ops.render import page_size
+    from ...ops._render import page_size
 
     with document._prepared():
         width, height = page_size(document)

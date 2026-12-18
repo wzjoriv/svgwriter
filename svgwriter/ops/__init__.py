@@ -36,8 +36,8 @@ from .measure import (
     tangent_at_length,
 )
 from .parallel import rasterize_many
-from .render import encode, rasterize, render_frame, render_png, render_svg
-from .text import text_outline, text_width
+from ._render import encode, rasterize, render_frame, render_png, render_svg
+from ._text_ops import text_outline, text_width
 from .typeface import Face, FaceMetrics
 from .wireframe import wireframe
 

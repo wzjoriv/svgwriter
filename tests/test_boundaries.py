@@ -10,6 +10,8 @@ import pytest
 
 PACKAGE = Path(__file__).resolve().parent.parent / "svgwriter"
 SHARED = "svgwriter._internal"
+SHARED_PLUMBING = ("svgwriter.ops._render", "svgwriter.ops._text_ops")
+"""Private ops modules whose rendering and text helpers every package may import."""
 
 
 def _module_name(path: Path) -> str:
@@ -39,7 +41,7 @@ def _violates(importer: str, target: str) -> bool:
         if not _private(parts[index]):
             continue
         prefix = ".".join(parts[: index + 1])
-        if prefix == SHARED or prefix.startswith(SHARED + "."):
+        if prefix == SHARED or prefix.startswith(SHARED + ".") or prefix in SHARED_PLUMBING:
             continue
         holder = ".".join(parts[:index])
         owner = holder if _is_package(holder) else holder.rpartition(".")[0]
@@ -95,9 +97,10 @@ def test_internal_imports_no_public_package_at_load() -> None:
 def test_rule_examples() -> None:
     assert _violates("svgwriter.formats.export._flatten", "svgwriter.ops._renderable.Renderable")
     assert not _violates("svgwriter.formats.export._flatten", "svgwriter._internal._drawable.Drawable")
-    assert not _violates("svgwriter.ops.render", "svgwriter.ops._fonts.load")
-    assert _violates("svgwriter.formats.export._flatten", "svgwriter.ops.render._view")
-    assert not _violates("svgwriter.ops.text", "svgwriter.ops.render._view")
+    assert not _violates("svgwriter.ops._render", "svgwriter.ops._fonts.load")
+    assert not _violates("svgwriter.formats.export._flatten", "svgwriter.ops._render.page_size")
+    assert _violates("svgwriter.formats.export._flatten", "svgwriter.ops._raster.paint_tree")
+    assert not _violates("svgwriter.ops._text_ops", "svgwriter.ops._render._view")
 
 
 PUBLIC_MODULES = sorted(name for name in MODULES if not any(_private(part) for part in name.split(".")))

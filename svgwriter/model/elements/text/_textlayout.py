@@ -30,7 +30,7 @@ from ._constants import (
 )
 
 if TYPE_CHECKING:
-    from ....ops.text import GlyphBox
+    from ....ops._text_ops import GlyphBox
     from ..core import Element
 
 __all__ = ["Char", "collect", "layout", "number_list"]
@@ -241,7 +241,7 @@ def layout(text: Element, rules: list[Rule] | None = None) -> list[GlyphBox]:
 def _layout(text: Element, rules: list[Rule] | None) -> list[GlyphBox]:
     """:func:`layout` with the document's own fonts resolvable."""
     from ...._internal._constants import ANCHOR_SHIFT, RTL_ANCHORS
-    from ....ops.text import GlyphBox, glyph_shape
+    from ....ops._text_ops import GlyphBox, glyph_shape
     from ._textfit import fit_lengths
     from ._textkern import Kerning
 
