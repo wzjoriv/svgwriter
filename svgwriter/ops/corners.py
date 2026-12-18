@@ -184,7 +184,7 @@ def _selected(found: list[Corner], where: CornerFilter) -> set[int]:
         return {corner.index for corner in found}
     if callable(where):
         return {corner.index for corner in found if where(corner)}
-    wanted, known = set(where), {corner.index for corner in found}
+    wanted, known = {where} if isinstance(where, int) else set(where), {corner.index for corner in found}
     if wanted - known:
         raise ValueError(f"vertices {sorted(wanted - known)} are not corners; corners are {sorted(known)}")
     return wanted
@@ -251,8 +251,8 @@ def round_corners(item: Geometry, radius: float, *, where: CornerFilter = None, 
         The outline.
     radius : float
         Fillet radius in user units.
-    where : callable, iterable of int or None, optional
-        Which corners: None for all, a predicate taking a `Corner`, or vertex
+    where : callable, int, iterable of int or None, optional
+        Which corners: None for all, a predicate taking a `Corner`, or one or more vertex
         numbers (``Corner.index``). Defaults to None.
     fillet : {"arc", "quad"}, optional
         Draw a circular arc, or a quadratic curve pulled towards the old vertex. Defaults to "arc".
@@ -276,6 +276,8 @@ def round_corners(item: Geometry, radius: float, *, where: CornerFilter = None, 
     >>> from svgwriter.ops import round_corners
     >>> str(round_corners("M0 0 H10 V10", 2))
     'M0 0 L8 0 A2 2 0 0 1 10 2 L10 10'
+    >>> str(round_corners("M0 0 H10 V10 H20", 2, where=2))
+    'M0 0 L10 0 L10 8 A2 2 0 0 0 12 10 L20 10'
     """
     found = corners(item)
     chosen = _selected(found, where)

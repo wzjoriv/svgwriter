@@ -221,7 +221,7 @@ tri = svg.polygon([(0, 0), (60, 0), (0, 40)], fill="gold", stroke="black")
 print([(c.index, round(c.angle.degrees)) for c in tri.corners()])
 soft = tri.round_corners(6)                                  # every corner
 blunt = tri.round_corners(6, where=lambda c: c.angle > svg.deg(120))  # only the sharpest
-one = tri.round_corner(1, 4, fillet="quad")                  # a single vertex
+one = tri.round_corners(4, where=1, fillet="quad")          # a single vertex
 
 shapes = [shape.update(stroke="black") for shape in (tri, soft, blunt, one)]
 labels = [svg.text(label, font_size=12) for label in ("tri", "soft", "blunt", "one")]

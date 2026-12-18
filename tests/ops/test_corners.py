@@ -29,7 +29,7 @@ class TestRounding:
         square = svg.rect(0, 0, 10, 10, fill="red")
         assert [c.point for c in square.round_corners(1, where=lambda c: c.index % 2 == 0).corners()] == [(10, 0), (0, 10)]
         assert [c.point for c in square.round_corners(1, where=[0]).corners()] == [(10, 0), (10, 10), (0, 10)]
-        single = square.round_corner(2, 3)
+        single = square.round_corners(3, where=2)
         assert len(single.corners()) == 3 and single.get("fill") == "red"
         with pytest.raises(ValueError, match="not corners"):
             square.round_corners(1, where=[7])
