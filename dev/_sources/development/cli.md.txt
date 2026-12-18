@@ -79,7 +79,7 @@ $ svgwriter preview --port 8010 --no-open
 ```console
 $ svgwriter presets
 blank        A canvas with a title component and a project animation; SVG and PNG
-poster       An A4 page in millimetres with a bar chart from a CSV file; PDF, SVG and PNG
+poster       An A4 page in millimeters with a bar chart from a CSV file; PDF, SVG and PNG
 ...
 ```
 
@@ -116,7 +116,7 @@ $ svgwriter animate scenes.py Orbit --format gif --fps 24
 | `-o`, `--output FILE` | the output file for a single scene (default: `<Name>.png`) |
 | `--at SECONDS` | the moment to render (default: 0) |
 | `--scale S` | pixels per user unit (default: 1) |
-| `--background C` | the background colour (default: transparent) |
+| `--background C` | the background color (default: transparent) |
 
 ```console
 $ svgwriter render badge.svg --scale 3 --background white -o badge.png
@@ -134,7 +134,7 @@ $ svgwriter render badge.svg --scale 3 --background white -o badge.png
 | Option | Does |
 |---|---|
 | `--size N` | the canvas size (default: 200) |
-| `--fill C`, `--stroke C` | the fill (default: steelblue) and stroke colours |
+| `--fill C`, `--stroke C` | the fill (default: steelblue) and stroke colors |
 | `-o`, `--output FILE` | write here instead of stdout |
 
 ```console
@@ -149,7 +149,7 @@ $ svgwriter draw star --fill gold --stroke black -o star.svg
 |---|---|
 | `--font F` | the font family (default: `sans-serif`) |
 | `--size N` | the font size (default: 48) |
-| `--fill C` | the fill colour (default: black) |
+| `--fill C` | the fill color (default: black) |
 | `-o`, `--output FILE` | write here instead of stdout |
 
 ```console

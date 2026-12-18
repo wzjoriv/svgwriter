@@ -1,6 +1,6 @@
 # Widgets
 
-A drawing function with parameters becomes adjustable: `svg.explore` puts sliders, buttons and colour
+A drawing function with parameters becomes adjustable: `svg.explore` puts sliders, buttons and color
 pickers beside the drawing, in a notebook or in a script's browser tab, `element.explore()` does the same
 for one element's attributes, `svgwriter preview` shows the same controls as a form above a
 project's outputs, and `svg.sweep` steps the parameters over time into an animation. All three read one
@@ -41,9 +41,9 @@ badge(size=60, shape="dot")
 | `Toggle(value=None)`, `Checkbox` | `True` or `False` | a switch, a box |
 | `Segmented(options)` | one option | a row of buttons, every label visible (a menu past six) |
 | `Dropdown(options)` | one option | a menu showing only the chosen label |
-| `Swatches(colors)` | one of the colours, as given | colour chips, no text (labels as tooltips) |
+| `Swatches(colors)` | one of the colors, as given | color chips, no text (labels as tooltips) |
 | `MultiSelect(options)` | a tuple of options | a list to pick from |
-| `ColorPicker(value=None)` | a `svg.Color` | a colour picker |
+| `ColorPicker(value=None)` | a `svg.Color` | a color picker |
 | `ThemeChoice()` | a `svg.Theme` from the project's `[themes]` | a row of buttons with the theme names |
 | `Text(value=None)` | a string | a text field |
 
@@ -55,7 +55,7 @@ option, off, black or empty text.
 
 **Which picker for one choice:** `Segmented` for two to six short labels you want seen at once (`light /
 dark`, `S M L`); `Dropdown` for long lists (layouts, fonts, data sets) where buttons would wrap; `Swatches`
-for a fixed palette, where the colour itself is the label; `ColorPicker` for any colour at all.
+for a fixed palette, where the color itself is the label; `ColorPicker` for any color at all.
 
 ### Defaults live in the function
 
@@ -78,7 +78,7 @@ decorated. Shorthands that are values themselves (`True`, `"#ff0000"`, `"Title"`
 
 `ColorPicker` hands the function a `svg.Color`, so `ink.shade(0.2)` or `ink.readable()` work at once; the
 form, the readout and `.code()` show `#rrggbb`. `Swatches` passes its options exactly as given (give it
-`svg.Color` values to receive colours), and matches values by colour, so `"#f00"` selects a `"red"` swatch.
+`svg.Color` values to receive colors), and matches values by color, so `"#f00"` selects a `"red"` swatch.
 
 Shorthands stand in for controls, as in the table below; `svg.widgets.control(spec)` shows what one
 becomes.
@@ -86,7 +86,7 @@ becomes.
 | Shorthand | Control |
 | --- | --- |
 | `(0, 10)`, `(0, 1, 0.05)` | `Slider` (`IntSlider` when every number is an int) |
-| `(svg.mm(0), svg.mm(20))`, `svg.mm(5)` | `Slider` in millimetres |
+| `(svg.mm(0), svg.mm(20))`, `svg.mm(5)` | `Slider` in millimeters |
 | `40`, `0.5` | a slider from 0 to twice the value |
 | `True`, `False` | `Toggle` |
 | `"#ff6347"`, a `svg.Color` | `ColorPicker` |
@@ -131,7 +131,7 @@ $ uv add "pysvgwriter[widget]"
 ::::
 
 From a script, the controls are HTML inputs beside the picture in the same browser tab `doc.show()` uses
-(see {doc}`documents`): sliders, colour pickers, menus, text boxes and switches, nothing to install. The
+(see {doc}`documents`): sliders, color pickers, menus, text boxes and switches, nothing to install. The
 script keeps serving them when it reaches its end, until Ctrl+C.
 
 ```python
@@ -148,7 +148,7 @@ The panel looks like the preview page: the drawing on the left, the controls in 
 (under the drawing when the cell is narrow), in the notebook's light or dark theme.
 
 Controls are inferred from the function's parameters: a keyword default with a shorthand gives its control
-(`size=40` a slider from 0 to 80, `glow=False` a switch, `"#ff6347"` a colour picker), and a numeric
+(`size=40` a slider from 0 to 80, `glow=False` a switch, `"#ff6347"` a color picker), and a numeric
 parameter without a default (`width: float`) a slider starting at 50, so `svg.explore(svg.rect)` gives `x`,
 `y`, `width` and `height`. Declared controls and those given as keywords (`svg.explore(fn, size=(0, 100))`)
 are added to the inferred ones and win where both name a parameter. A function whose first parameter is not
@@ -189,7 +189,7 @@ print(view.code())  # Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, h
 | --- | --- |
 | a number (`x`, `r`, `stroke_width`) | a slider from 0 to twice the value (0 to 100 from 0) |
 | `opacity`, `fill_opacity`, `stroke_opacity` | a slider from 0 to 1 |
-| `fill`, `stroke`, `stop_color` and other paints | a colour picker (`none` and `url(#...)` are left alone) |
+| `fill`, `stroke`, `stop_color` and other paints | a color picker (`none` and `url(#...)` are left alone) |
 | text it holds directly (`svg.text("Hi")`) | a text box named `text` |
 | a component's parameters | one control per parameter, from its current value |
 
@@ -220,7 +220,7 @@ values that still fit the edited controls. See {doc}`projects`.
 ## Sweeps
 
 `svg.sweep(fn, param=(start, end), duration=2)` calls the function with parameters that change over time. A
-pair of numbers, lengths or colours runs smoothly from one to the other, a list steps through its items,
+pair of numbers, lengths or colors runs smoothly from one to the other, a list steps through its items,
 and a control runs through its range or options; anything else is passed unchanged. The result is a
 `svg.Scene`, so it saves like one:
 

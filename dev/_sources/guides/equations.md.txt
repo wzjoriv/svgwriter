@@ -1,7 +1,7 @@
 # Equations
 
 `svg.math` typesets formulas from LaTeX, MathML or AsciiMath into an equation group you can place,
-scale and colour like any other group. The most common entry, `svg.math.latex`, is also `svg.latex`.
+scale and color like any other group. The most common entry, `svg.math.latex`, is also `svg.latex`.
 
 ```python
 import svgwriter as svg

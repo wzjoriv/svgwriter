@@ -34,7 +34,7 @@ Point(x=180.0, y=146.0) Point(x=100.0, y=36.0) Point(x=260.0, y=256.0)
 :align: center
 ```
 
-Every box has nine named points: its corners, the middles of its edges and its centre. On a copy of the
+Every box has nine named points: its corners, the middles of its edges and its center. On a copy of the
 picture, a dot and the name mark each one. `box.point(name)` looks a point up by its name.
 
 ```python

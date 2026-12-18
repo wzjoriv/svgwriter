@@ -9,14 +9,14 @@ Plain numbers are user units (CSS pixels, 96 per inch) wherever an attribute tak
 rotations read them as degrees. Lengths carry units and combine across them; the result keeps the
 length's unit. A plain number next to a length or angle has a default unit, user units and degrees
 unless you change it; see [Default units](#default-units). Units also size pages and set print resolution; see
-[Print and colour](print-and-color.md).
+[Print and color](print-and-color.md).
 
 ```python
 import svgwriter as svg
 
 width = 5 * svg.inch - 7 * svg.mm            # 4.7244in
 print(width.to("mm"), svg.inch(1) / svg.mm(25.4))
-page = svg.Document(210 * svg.mm, 297 * svg.mm)   # A4; coordinates inside are millimetres
+page = svg.Document(210 * svg.mm, 297 * svg.mm)   # A4; coordinates inside are millimeters
 page.rect(10, 10, 190, 40, fill="steelblue")
 page.text("A4, in mm", x=20, y=36, font_size=18, fill="white")
 # page.save("print.png", dpi=300)
@@ -30,11 +30,11 @@ the page above, counts its user units in that unit. Lengths you give there mean 
 everywhere: `rect(width=svg.mm(20))`, `stroke_width=svg.pt(1)`, layout gaps and path tools such as
 `round_corners(svg.mm(3))` all resolve against the page, so the rectangle is written as
 `width="20"` and prints 20 mm wide in browsers and in every export (writing `20mm` there would make
-browsers scale the millimetres a second time). Lengths set on an element before it joins the page
+browsers scale the millimeters a second time). Lengths set on an element before it joins the page
 convert when it is added; attribute text read from an SVG file keeps its SVG meaning. Lengths compare
 by physical size, and a user-unit length equals the plain number: `svg.Length(5) == 5` and
 `svg.inch(1) == svg.mm(25.4)`. A size given as text works the same way: `svg.Document("60mm", "40mm")`
-gets `viewBox="0 0 60 40"` and counts in millimetres, like `svg.Document(60 * svg.mm, 40 * svg.mm)`.
+gets `viewBox="0 0 60 40"` and counts in millimeters, like `svg.Document(60 * svg.mm, 40 * svg.mm)`.
 
 ## Default units
 
@@ -57,7 +57,7 @@ the angle default, and one of each sets both. Called on its own it applies to th
 every thread:
 
 ```python
-svg.units.default("mm")           # plain numbers next to lengths are millimetres
+svg.units.default("mm")           # plain numbers next to lengths are millimeters
 svg.units.default("rad")          # ... next to angles, radians
 svg.units.default("mm", "rad")    # both at once
 svg.units.default("", "deg")      # back to user units and degrees
@@ -80,7 +80,7 @@ svg.mm(5) == 5            # False again: 5 is user units
 Scaling is unchanged (`svg.mm(10) * 3`, `svg.mm(10) / 4`), a length and an angle never add, and
 relative lengths (`em`, `ex`, `%`) take a plain number only when the default is that same unit. The
 default covers arithmetic, ordering and `==` only: element coordinates and attributes keep reading
-plain numbers as user units (which on a millimetre page, above, already means millimetres), and
+plain numbers as user units (which on a millimeter page, above, already means millimeters), and
 rotations keep reading degrees.
 
 Because `==` follows the default, lengths and angles cannot be dict keys or set members (hashing
@@ -120,7 +120,7 @@ print(auto.content_bbox())                   # the circle only; the backdrop fil
 Moves follow the same rule. `translate`, `place`, `align` offsets, `position` and the edge setters
 (`left`, `top`, ...), `rotate`/`scale`/`skew` pivots given as points, and the motion presets
 (`move_by`, `move_to`, `slide_in`, `shake`, `bounce` and pivots of `animate.rotate` or
-`animate.scale`) take lengths, which count in the page's unit: on a millimetre page `svg.mm(5)` moves
+`animate.scale`) take lengths, which count in the page's unit: on a millimeter page `svg.mm(5)` moves
 5 mm. A move made before the element joins the page is rescaled when it is added. A bare
 `svg.Matrix.translate(svg.mm(5))` knows no page and converts as in SVG (96 user units per inch).
 
@@ -128,14 +128,14 @@ Moves follow the same rule. `translate`, `place`, `align` offsets, `position` an
 page = svg.Document(100 * svg.mm, 50 * svg.mm)
 label = svg.rect(0, 0, 20, 10, fill="teal").translate(svg.mm(5), svg.mm(5))  # not on the page yet
 page.add(label)
-print(label.matrix)                                # translate(5): five millimetres
+print(label.matrix)                                # translate(5): five millimeters
 page.circle(0, 0, 3, fill="tomato").place(svg.cm(5), svg.mm(25)).animate.slide_in(distance=svg.mm(30))
 ```
 
 The everyday units are on `svg` itself: `px`, `pt`, `mm`, `cm`, `inch`, `em`, `percent`, `deg`, `rad` and
-`turn`. Every unit, the rarer ones included, is in `svg.units`: `pc`, `q` (quarter millimetres, written `Q`),
+`turn`. Every unit, the rarer ones included, is in `svg.units`: `pc`, `q` (quarter millimeters, written `Q`),
 `ex`, `grad`, and units SVG has no suffix for, written in the nearest SVG unit: `m`, `km`, `um`
-(micrometres) and `nmi` (nautical miles) as millimetres; `ft`, `yd`, `mi`, `furlong` and `mil`
+(micrometers) and `nmi` (nautical miles) as millimeters; `ft`, `yd`, `mi`, `furlong` and `mil`
 (thousandths of an inch) as inches. A unit on its own is one of itself, so `height=svg.inch` is one
 inch and `svg.turn` is a full turn.
 
@@ -145,13 +145,13 @@ print(svg.units.grad(100).to("deg"))                         # 90deg
 ```
 
 `svg.length(value, unit)` and `svg.angle(value, unit)` take the unit as text, spelled short or in full
-(`"mm"`, `"millimetres"`, `"inches"`, `"degrees"`, `"gon"`, `"turns"`, ...); output always uses the
+(`"mm"`, `"millimeters"`, `"inches"`, `"degrees"`, `"gon"`, `"turns"`, ...); output always uses the
 short suffix. Text also takes units with no factory, written in the nearest unit: lengths `dm`, `dam`,
 `hm`, `nm` and `twip` (a twentieth of a point), angles `arcmin` (`'`), `arcsec` (`"`), `mrad`, `urad`,
-`nrad` and `right` (a right angle), each spelled short or in full (`"arcminutes"`, `"nanometres"`, ...).
+`nrad` and `right` (a right angle), each spelled short or in full (`"arcminutes"`, `"nanometers"`, ...).
 
 ```python
-print(svg.length(1.2, "metres"), svg.length(2, "ft"), svg.Length.from_string("3 inches"))
+print(svg.length(1.2, "meters"), svg.length(2, "ft"), svg.Length.from_string("3 inches"))
 print(svg.angle(0.25, "turns"), svg.angle(100, "gon").to("deg"), svg.Angle.from_string("30'"))
 ```
 
@@ -169,7 +169,7 @@ accepts the dimension it needs, so mistakes surface where the value is used:
 area = svg.mm(30) * svg.mm(20)               # 600mm², dimension length²
 side = area / svg.mm(40)                     # 15mm, a Length again
 ratio = svg.inch(1) / svg.mm(25.4)           # 1.0
-spin = svg.deg(90) / svg.mm(10)              # length⁻¹·angle: turn per millimetre
+spin = svg.deg(90) / svg.mm(10)              # length⁻¹·angle: turn per millimeter
 print(area, side, ratio, spin * svg.mm(5))   # ... 45deg
 box = svg.rect(0, 0, side, side, fill="seagreen")      # 15mm square
 try:
@@ -195,7 +195,7 @@ print(divmod(svg.mm(10), svg.mm(3)), svg.mm(10) // 3, svg.deg(370) % svg.deg(360
 number divides the length as in `length / number`.
 
 A point read from an element counts lengths in that element's user units, so on `svg.Document(size="a4")`
-(millimetre units) `rect.center + (svg.mm(1), svg.mm(1))` moves one unit; plain tuples of numbers stay
+(millimeter units) `rect.center + (svg.mm(1), svg.mm(1))` moves one unit; plain tuples of numbers stay
 user units, and a point with no page converts at 96 per inch.
 
 Angles have helpers for direction work. Positive angles turn from +x towards +y, clockwise on screen;

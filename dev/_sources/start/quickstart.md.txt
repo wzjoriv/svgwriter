@@ -10,7 +10,7 @@ sky = doc.rect(0, 0, 200, 120, fill="ivory")
 sun = doc.circle(160, 30, 18, fill="gold")
 hill = doc.ellipse(60, 120, 90, 40, fill="seagreen")
 title = doc.text("Hello", font_size=24)
-title.center = sky.center                          # centred on the background, whatever its size
+title.center = sky.center                          # centered on the background, whatever its size
 doc.save("hello.svg")
 ```
 
@@ -23,9 +23,9 @@ attributes in Python spelling: `stroke_width` is `stroke-width`, `class_` is `cl
 
 ```python
 sun.translate(-20, 10)          # move
-sun.scale(1.5)                  # about its centre (the anchor)
+sun.scale(1.5)                  # about its center (the anchor)
 hill.rotate(-5)                 # 5 degrees counter-clockwise (positive turns clockwise on screen)
-print(sun.position)             # where its centre is now
+print(sun.position)             # where its center is now
 doc
 ```
 
@@ -68,7 +68,7 @@ svgwriter preview                            # a browser page that reloads on ev
 svgwriter build                              # PDF, SVG and PNG into output/
 ```
 
-Named sizes work in any document: `svg.Document(size="a4")` draws in millimetres. See
+Named sizes work in any document: `svg.Document(size="a4")` draws in millimeters. See
 {doc}`../guides/projects`.
 
 ## Seeing your drawing
@@ -84,7 +84,7 @@ a browser tab that later calls update in place. `svg.explore(fn)` adds sliders a
   PowerPoint and fonts, each a script with a notebook of pictures and each module ending in a project.
 - {doc}`../guides/rendering` and {doc}`../guides/widgets`: pictures in notebooks, `svg.explore` sliders and the live preview.
 - {doc}`../guides/layout` to place things in rows, grids and pages; {doc}`../guides/geometry` to move, rotate and align.
-- {doc}`../guides/text` for type, {doc}`../guides/themes` for colours and roles, {doc}`../guides/animation` to make things move.
+- {doc}`../guides/text` for type, {doc}`../guides/themes` for colors and roles, {doc}`../guides/animation` to make things move.
 - {doc}`../guides/components` to turn a drawing into a reusable piece (`@svg.component`), and
   {doc}`../guides/charts` for bar, line and pie charts (`svg.charts`).
 - {doc}`../guides/presets` for the built-in patterns, filters and effects, and {doc}`../guides/extending/index` to register your own.
