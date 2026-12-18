@@ -75,6 +75,22 @@ class Sizing:
     def height(self, value: LengthLike | None) -> None:
         self._resize(1, value)
 
+    @property
+    def size(self) -> tuple[float | Length | None, float | Length | None]:
+        """The canvas ``(width, height)``, as ``Document(size=...)`` or ``Document(w, h)`` set it.
+
+        Set :attr:`width` and :attr:`height` to resize.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Document(100, 50).size
+        (100.0, 50.0)
+        >>> svg.Document().size
+        (None, None)
+        """
+        return self.width, self.height
+
     def _resize(self, side: int, value: LengthLike | None) -> None:
         """Set the width (*side* 0) or height (1), moving a ``viewBox`` side that matched the old size."""
         from ..model.attributes.viewbox import ViewBox

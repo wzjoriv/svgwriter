@@ -159,3 +159,10 @@ def test_docstring_examples(module_name: str) -> None:
 
     result = doctest.testmod(importlib.import_module(module_name), optionflags=doctest.ELLIPSIS)
     assert result.failed == 0
+
+
+@pytest.mark.parametrize(("name", "hint"), [("load", "svg.Document.open(path)"), ("open", "svg.Document.open(path)"),
+                                            ("read", "svg.Document.open(path)"), ("save", "doc.save(path)")])
+def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
+    with pytest.raises(AttributeError, match=hint.replace("(", r"\(").replace(")", r"\)")):
+        getattr(svg, name)

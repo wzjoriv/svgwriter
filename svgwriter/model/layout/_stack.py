@@ -24,6 +24,7 @@ from ._constants import (
     START,
     STRETCH,
     TOLERANCE,
+    VISUAL,
 )
 from ._layout import Layout
 from ._lengths import resolve
@@ -173,6 +174,9 @@ class Stack(Layout):
     justify : {"start", "center", "end", "space_between", "space_around", "space_evenly"}, optional
         Distribution of free space along the axis when the stack is larger than its content,
         like CSS ``justify-content``. Defaults to ``"start"``.
+    measure : {"visual", "geometry"}, optional
+        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbours
+        keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.
     **kwargs
         `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
 
@@ -182,6 +186,14 @@ class Stack(Layout):
     >>> row = svg.HStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 4), gap=5, align="center")
     >>> row[1].bbox
     BBox(x=15.0, y=3.0, width=10.0, height=4.0)
+
+    A stroked child takes up its stroke too; ``measure="geometry"`` aligns the bare shapes:
+
+    >>> thick = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=8)
+    >>> svg.HStack(thick, svg.rect(0, 0, 10, 10))[0].bbox.x
+    4.0
+    >>> svg.HStack(thick, svg.rect(0, 0, 10, 10), measure="geometry")[0].bbox.x
+    0.0
     """
 
     axis: ClassVar[int] = 0
@@ -195,12 +207,13 @@ class Stack(Layout):
         gap: LayoutLength = 0,
         align: str = STACK_ALIGN,
         justify: str = START,
+        measure: LayoutMeasure = VISUAL,
         **kwargs: Any,
     ) -> None:
         self._gap = gap
         self.align_items = align
         self.justify_content = justify
-        super().__init__(*children, **kwargs)
+        super().__init__(*children, measure=measure, **kwargs)
 
     @property
     def gap(self) -> LayoutLength:

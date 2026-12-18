@@ -349,11 +349,23 @@ class Convertible(Transformable):
             When the element's size is unknown (an ``<image>`` without width
             and height, for instance).
 
+        See Also
+        --------
+        to_image : This element as an ``<image>`` that can be added and saved.
+        svgwriter.Image : Wrap an array (``svg.Image(arr)``) to place or save the pixels.
+
+        Notes
+        -----
+        The result is a plain array, so it has no ``.save``; use :meth:`to_image` or
+        ``svg.Image(arr)`` for an element.
+
         Examples
         --------
         >>> import svgwriter as svg
         >>> svg.rect(0, 0, 8, 4, fill="red").rasterize(scale=2).shape
         (8, 16, 4)
+        >>> svg.Image(svg.rect(0, 0, 8, 4, fill="red").rasterize()).tag
+        'image'
         """
         box = self.visual_bbox
         if box is None:

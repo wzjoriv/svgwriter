@@ -41,6 +41,23 @@ DEFINED: Final = {
     "pattern": ("paint", "Pattern"), "clip_path": ("paint", "ClipPath"), "mask": ("paint", "Mask"),
     "marker": ("paint", "Marker"), "filter": ("filters", "Filter"), "symbol": ("structure", "Symbol"),
 }
+ARGUMENTS: Final = {
+    "rect": "10, 10, 30, 20", "circle": "50, 50, 10", "ellipse": "50, 50, 20, 10", "line": "0, 0, 100, 100",
+    "polyline": "[(0, 0), (50, 20), (100, 0)]", "polygon": "[(0, 0), (50, 20), (100, 0)]", "path": '"M0 0 L100 100"',
+    "connector": "doc.circle(10, 10, 5), doc.circle(90, 10, 5)", "text": '"Hello", x=10, y=20', "link": 'href="https://example.com"',
+    "use": '"#logo"', "image": '"photo.png", width=40, height=30', "video": '"clip.mp4", width=40, height=30',
+    "linear_gradient": "x2=0, y2=1", "pattern": "width=10, height=10",
+}
+"""Arguments for each shortcut's docstring example; the rest are called with none."""
+
+
+def _example(attribute: str, define: bool) -> str:
+    """The Examples section of the shortcut *attribute*: build one element and show where it went."""
+    skip = "  # doctest: +SKIP" if attribute == "video" else ""
+    home = "doc.defs" if define else "doc.root"
+    return (f"\n\nExamples\n--------\n>>> import svgwriter as svg\n>>> doc = svg.Document(100, 100)\n"
+            f">>> added = doc.{attribute}({ARGUMENTS.get(attribute, '')}){skip}\n"
+            f">>> added.parent is {home}{skip}\nTrue\n")
 
 
 class _Shortcut(Generic[P, R]):
@@ -65,7 +82,8 @@ class _Shortcut(Generic[P, R]):
 
         shortcut.__name__ = shortcut.__qualname__ = self.attribute
         shortcut.__doc__ = (f"Add a :class:`~svgwriter.{self.name}` built from the same arguments, {where}.\n\n"
-                            f"Returns the new element; see :class:`~svgwriter.{self.name}` for the parameters.")
+                            f"Returns the new element; see :class:`~svgwriter.{self.name}` for the parameters."
+                            + _example(self.attribute, self.define))
         signature = constructor_signature(cls)
         shortcut.__signature__ = signature.replace(  # type: ignore[attr-defined]
             parameters=[inspect.Parameter("self", inspect.Parameter.POSITIONAL_ONLY), *signature.parameters.values()],

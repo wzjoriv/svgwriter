@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import doctest
 from pathlib import Path
 
 import pytest
 
 import svgwriter as svg
+from svgwriter.model.elements.core._factory import DEFINED, PLACED
 
 
 class TestDocument:
@@ -88,3 +90,11 @@ class TestTextHelpers:
         doc.title("Visible")
         doc.accessible_title("Name")
         assert doc.root[0].tag == "title" and doc.root[0].children == ["Name"]
+
+
+@pytest.mark.parametrize("name", [*PLACED, *DEFINED])
+def test_shortcut_docstring_examples_run(name):
+    runner = doctest.DocTestRunner()
+    for test in doctest.DocTestFinder().find(getattr(svg.Document, name), name, globs={}):
+        runner.run(test)
+    assert runner.summarize(verbose=False).failed == 0

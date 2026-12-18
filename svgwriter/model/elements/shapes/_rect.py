@@ -57,6 +57,8 @@ class Rect(RectConstructors, Shape, tag="rect"):
     ------
     TypeError
         If `width` or `height` is not given (``rect needs width``); the message lists the accepted forms.
+    ValueError
+        If `width` or `height` is negative.
 
     See Also
     --------
@@ -659,6 +661,9 @@ class Rect(RectConstructors, Shape, tag="rect"):
             x, y, width, height = 0, 0, x, x if y is UNSET else y  # type: ignore[assignment]
         x, y = (0 if x is UNSET else x), (0 if y is UNSET else y)
         require_sizes("rect", FORMS, width=width, height=height)
+        for name, value in (("width", width), ("height", height)):
+            if (value < 0 if isinstance(value, (int, float)) else getattr(value, "value", 0) < 0):
+                raise ValueError(f"rect {name} must be >= 0, got {value}; use translate or flip_x/flip_y to mirror")
         self._assign(x=x, y=y, width=width, height=height, rx=rx, ry=ry)
 
     def _local_bbox(self) -> BBox:

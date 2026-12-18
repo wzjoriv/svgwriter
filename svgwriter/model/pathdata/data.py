@@ -12,7 +12,7 @@ from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._drawable import Drawable, box_picture, path_picture
 from ..._internal._numbers import format_number
 from ..transform.matrix import Matrix, Point
-from ._constants import BOX_POINTS, IMPLIED
+from ._constants import BOX_POINTS, IMPLIED, point_name
 from ._geometry import PathGeometry
 from .commands import (
     PathCommand,
@@ -22,7 +22,7 @@ from .parser import parse_path
 if TYPE_CHECKING:
     from ...types import TransformLike
 
-__all__ = ["BBox", "PathData"]
+__all__ = ["BBox", "PathData", "point_name"]
 
 
 def _short_number(text: str) -> str:
@@ -186,7 +186,8 @@ class BBox(NamedTuple):
             ``"center"``, a corner (``"top_left"``, ``"top_right"``,
             ``"bottom_left"``, ``"bottom_right"``), an edge middle
             (``"top_center"``, ``"center_left"``, ...), or an edge name
-            (``"top"``, ``"left"``, ...) meaning that edge's middle.
+            (``"top"``, ``"left"``, ...) meaning that edge's middle. ``centre`` and ``middle``
+            are read as ``center``.
 
         Returns
         -------
@@ -204,9 +205,11 @@ class BBox(NamedTuple):
         >>> box = BBox(0, 0, 4, 2)
         >>> box.point("top_right"), box.point("bottom"), box.bottom_left
         (Point(x=4.0, y=0.0), Point(x=2.0, y=2.0), Point(x=0.0, y=2.0))
+        >>> box.point("centre")
+        Point(x=2.0, y=1.0)
         """
         try:
-            fx, fy = BOX_POINTS[name]
+            fx, fy = BOX_POINTS[point_name(name)]
         except KeyError:
             raise ValueError(f"unknown box point {name!r}; choose one of {', '.join(BOX_POINTS)}") from None
         return Point(self.x + fx * self.width, self.y + fy * self.height)

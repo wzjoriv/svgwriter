@@ -95,3 +95,9 @@ class TestEllipse:
     def test_factories(self):
         doc = svg.Document(10, 10)
         assert str(doc.ellipse(3, 2)) == str(svg.Ellipse(0, 0, 3, 2))
+
+
+@pytest.mark.parametrize("size", [(0, 0, -1, 5), (0, 0, 5, -1), (-3,), (0, 0, svg.mm(-1), 5)])
+def test_rect_negative_size_says_how_to_mirror(size):
+    with pytest.raises(ValueError, match="flip_x"):
+        svg.Rect(*size)
