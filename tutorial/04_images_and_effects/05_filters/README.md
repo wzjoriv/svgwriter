@@ -84,8 +84,8 @@ doc
 
 <p align="center"><img src="outputs/13-1.png" alt="Output of cell 13" width="360"></p>
 
-Save it. Next: [4.5 Presets](../05_presets/) shows every ready-made pattern, gradient, filter and marker.
+Save it. Next: [4.6 Presets](../06_presets/) shows every ready-made pattern, gradient, filter and marker.
 
 ```python
-doc.save("04_filters.svg")
+doc.save("05_filters.svg")
 ```

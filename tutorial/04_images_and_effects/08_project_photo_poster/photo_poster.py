@@ -81,5 +81,5 @@ poster
 # Next: [5.1 Typography](../../05_text/01_typography/typography.py) styles text.
 
 # %%
-poster.save("07_poster.svg")
-poster.save("07_poster.png", scale=2, seconds=4)
+poster.save("08_poster.svg")
+poster.save("08_poster.png", scale=2, seconds=4)

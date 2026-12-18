@@ -72,7 +72,7 @@ doc.circle(50, 170, 30, fill="darkorange", filter=svg.Filter(bump, light, shine,
 doc
 
 # %% [markdown]
-# Save it. Next: [4.5 Presets](../05_presets/presets.py) shows every ready-made pattern, gradient, filter and marker.
+# Save it. Next: [4.6 Presets](../06_presets/presets.py) shows every ready-made pattern, gradient, filter and marker.
 
 # %%
-doc.save("04_filters.svg")
+doc.save("05_filters.svg")
