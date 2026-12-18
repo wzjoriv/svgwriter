@@ -13,6 +13,7 @@ from pptx.oxml import parse_xml  # noqa: E402
 from pptx.util import Emu, Inches, Pt  # noqa: E402
 
 from svgwriter.formats.export._office._constants import A_NS, THEME_RELATIONSHIP  # noqa: E402
+from svgwriter.formats.export._office._pptx_paragraphs import plain_paragraphs  # noqa: E402
 from svgwriter.formats.export._office._pptx_text import PptxText  # noqa: E402
 
 LONG = "A long paragraph that should wrap inside its box rather than run off the edge of the slide."
@@ -258,7 +259,29 @@ def test_text_kerns_in_powerpoint_as_it_was_measured():
     deck = pptx.Presentation(io.BytesIO(doc.export("pptx")))
     kerns = {shape.text_frame.text: shape.text_frame.paragraphs[0].runs[0].font._rPr.get("kern")
              for shape in deck.slides[0].shapes if shape.has_text_frame}
-    assert kerns == {"AVATAR": "0", "To Ty": None}
+    assert kerns == {"AVATAR": "100", "To Ty": "0"}
+
+
+def test_never_kern_reads_back_as_font_kerning_none():
+    def build(slide):
+        for text, kern in (("AVATAR", "0"), ("WAVE", "1200")):
+            run = _box(slide, text).text_frame.paragraphs[0].runs[0]
+            run.font._rPr.set("kern", kern)
+
+    _, blocks = _blocks(_deck(build))
+    kerning = {block.text_content: [span.get("font-kerning") for span in _spans(block)] for block in blocks}
+    assert kerning == {"AVATAR": ["none"], "WAVE": [None]}
+
+
+def test_text_block_kerning_round_trips_through_powerpoint():
+    doc = svg.Document(width=400, height=200)
+    doc.add(PptxText(plain_paragraphs("To Ty", 20, kerning=False), width=200))
+    doc.add(svg.TextBlock("AVATAR", width=200, y=100, style="font-kerning: none"))
+    kerns = [run.get("kern") for body in _body(doc.export("pptx"))
+             for run in body.iter(f"{{{A_NS}}}rPr")]
+    assert kerns == ["0", "0"]
+    _, blocks = _blocks(doc.export("pptx"))
+    assert [span.get("font-kerning") for block in blocks for span in _spans(block)] == ["none", "none"]
 
 
 def _line_ends(block):
