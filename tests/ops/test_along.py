@@ -32,10 +32,10 @@ class TestPositions:
         assert moved.at(1) == (15, 5)
 
     def test_sample_open_and_closed(self):
-        assert svg.line(0, 0, 10, 0).sample(3) == [(0, 0), (5, 0), (10, 0)]
+        assert svg.line(0, 0, 10, 0).sample(3).tolist() == [[0, 0], [5, 0], [10, 0]]
         square = sample(svg.rect(0, 0, 10, 10), 4)
-        assert square == [(0, 0), (10, 0), (10, 10), (0, 10)]
-        assert sample("M0 0 L10 0", 1) == [(0, 0)]
+        assert square.shape == (4, 2) and square.tolist() == [[0, 0], [10, 0], [10, 10], [0, 10]]
+        assert sample("M0 0 L10 0", 1).tolist() == [[0, 0]]
         with pytest.raises(ValueError, match="at least one"):
             sample("M0 0 L10 0", 0)
         with pytest.raises(ValueError, match="zero length"):

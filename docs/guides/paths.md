@@ -204,7 +204,7 @@ ticks = svg.distribute([svg.rect(-1, -4, 2, 8) for _ in range(9)], along=wave)  
 
 board = svg.Document(100, 100)
 board += [wave, middle.update(stroke="crimson", stroke_width=6), *ticks, first.update(stroke="orange", stroke_width=6)]
-board += [svg.circle(*point, 3, fill="gold", stroke="black") for point in points]
+board += [svg.circle(x, y, 3, fill="gold", stroke="black") for x, y in points]
 ```
 
 `normal_at` is the tangent turned a quarter counter-clockwise on screen, which points outwards on

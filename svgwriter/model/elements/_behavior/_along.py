@@ -12,6 +12,8 @@ from ...transform.matrix import Point
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    import numpy as np
+
     from ....ops.corners import Corner
     from ....types import CornerFilter, Fillet, LengthLike, StampOrient
     from .._accessors import PathEffects
@@ -109,7 +111,7 @@ class AlongPath:
         """
         return self.normal_at_length(t * self.length)  # type: ignore[attr-defined, no-any-return]
 
-    def sample(self, count: int) -> list[Point]:
+    def sample(self, count: int) -> np.ndarray:
         """*count* points evenly spaced along the outline.
 
         A closed outline is split into *count* equal steps without repeating
@@ -122,14 +124,14 @@ class AlongPath:
 
         Returns
         -------
-        list of Point
-            The points in drawing order.
+        numpy.ndarray
+            The points in drawing order, shape ``(count, 2)``.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.line(0, 0, 10, 0).sample(3)
-        [Point(x=0.0, y=0.0), Point(x=5.0, y=0.0), Point(x=10.0, y=0.0)]
+        >>> svg.line(0, 0, 10, 0).sample(3).tolist()
+        [[0.0, 0.0], [5.0, 0.0], [10.0, 0.0]]
         """
         from ....ops.along import sample
 

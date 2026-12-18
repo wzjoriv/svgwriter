@@ -334,5 +334,5 @@ class PathGeometry:
             elif isinstance(command, ArcTo):
                 end = Point(command.x, command.y)
                 arc = endpoint_to_center(current, end, command.rx, command.ry, command.rotation, command.large_arc, command.sweep)
-                yield from (arc.sample(ARC_SAMPLES) if arc else [end])
+                yield from ([Point(x, y) for x, y in arc.sample(ARC_SAMPLES).tolist()] if arc else [end])
             current = Point(command.x, command.y)  # type: ignore[attr-defined]
