@@ -154,6 +154,7 @@ in its `ExportLossWarning`.
 | markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | shapes | outlines |
 | LaTeX formulas | outlines | pixels | outlines | outlines | outlines | equations | equations | picture | outlines | outlines |
 | SMIL animation | yes | as written (reported); animated GIF, APNG, WebP play it | as written (reported) | as written (reported) | as written (reported) | slide effects, both ways | as written (reported) | as written (reported) | as written (reported) | as written (reported) |
+| layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | drawn flat | DXF and G-code layers, both ways; HPGL one pass per layer |
 | links | yes | no (reported) | yes, both ways | no (reported) | no (reported) | on shapes, both ways | no (reported) | no (reported) | yes, both ways | no (reported) |
 | page size | yes | in pixels | yes | yes | yes | slide size | height (width ends at the drawing) | picture | yes | yes |
 
@@ -162,7 +163,7 @@ that time instead, and `.mp4`, `.webm` and `.mov` (or `doc.to_video()`) render i
 
 Reading back gives each format's own view of the drawing: SVG, SVGZ and HTML give the same elements;
 PDF, EPS, PowerPoint, Word and Excalidraw give `<path>` outlines with their paints, `<text>`, `<image>`,
-gradients and (PDF) clip paths and patterns, on the same page in pixels (a page in millimetres comes back
+gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimetres comes back
 96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
 record; rasters give one `<image>` (the first frame of an animation). Reading a file and writing it
 again in the same format gives the same drawing.
