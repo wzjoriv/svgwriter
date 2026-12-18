@@ -121,7 +121,7 @@ def test_bad_shapes_raise() -> None:
 
 @pytest.mark.parametrize("shape", SHAPES)
 def test_bubble_is_the_paths_callout(shape: str) -> None:
-    say = svg.Callout("Same shape", shape=shape, tail="right", tail_offset=(20, 6), radius=5)
+    say = svg.Callout("Same shape", shape=shape, tail="right", tail_offset=(20, 6), corner_radius=5)
     say.settle()
     width, height = say._size
     tip = (width + 20, height / 2 + 6)

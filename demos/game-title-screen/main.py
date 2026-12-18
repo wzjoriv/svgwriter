@@ -56,7 +56,7 @@ def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "
     prompt.effect.glow(3)
     prompt.animate.twinkle(low=0.0, duration=1.2)
     block = svg.VStack(heading(title, first, second), tagline, prompt, menu(MENU, effect=buttons), gap=28,
-                       align="center", measure="geometry")   # glows bleed into the gaps
+                       align="center", sizing="geometry")   # glows bleed into the gaps
     doc += block
     block.place(box.width / 2, TOP, at="top")
     doc.text("v1.0", x=INSET + 24, y=box.height - INSET - 16).as_role("caption")

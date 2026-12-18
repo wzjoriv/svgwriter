@@ -110,9 +110,9 @@ PRESETS = ("wipe left", "wipe top, soft", "wipe center", "wipe right, out", "sli
            "bounce", "pulse", "shake", "color_cycle", "draw")
 LABEL = {"font_size": 12, "fill": "#e5e5e5", "font_family": "Arial, Helvetica, sans-serif"}
 presets = svg.Document()
-presets += svg.Grid(*(svg.VStack(sample(name), svg.text(name, **LABEL), gap=10, align="center", measure="geometry")
+presets += svg.Grid(*(svg.VStack(sample(name), svg.text(name, **LABEL), gap=10, align="center", sizing="geometry")
                       for name in PRESETS),
-                    columns=5, gap=(16, 24), padding=24, measure="geometry", fill=NAVY)
+                    columns=5, gap=(16, 24), padding=24, sizing="geometry", fill=NAVY)
 presets
 ```
 

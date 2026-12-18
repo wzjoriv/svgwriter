@@ -76,7 +76,7 @@ def layer_segments(page: Document) -> list[Segment]:
             if run:
                 segments.append(Segment(tuple(run)))
                 run = []
-            segments.append(Segment((element,), element.name or element.id or f"{OC_PREFIX}{len(segments) + 1}",
+            segments.append(Segment((element,), element.label or element.id or f"{OC_PREFIX}{len(segments) + 1}",
                                     element.visible))
         else:
             run.append(element)

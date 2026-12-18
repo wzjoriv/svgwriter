@@ -43,7 +43,7 @@ class Cascade(Layout):
     Each child's center sits `offset` further than the one before; later children paint over earlier
     ones, or under them with `reverse`. `rotate` turns every child by one angle, or each by its own
     angle picked at random in a range (the same angles every time for one `seed`). See :class:`Layout`
-    for `padding`, the size options and the box parameters (`fill`, `stroke`, `radius`, `shadow`).
+    for `padding`, the size options and the box parameters (`fill`, `stroke`, `corner_radius`, `shadow`).
 
     Parameters
     ----------
@@ -245,7 +245,7 @@ class Cascade(Layout):
             prepare(child, (width, height))
             self._turn(child, angle)
             box = self.box_of(child)
-            box = constrain(child, box, (width, height), scale, self.measure)
+            box = constrain(child, box, (width, height), scale, self.sizing)
             placed.append((child, box, index * step[0] - box.width / 2, index * step[1] - box.height / 2))
         if not placed:
             return width or 0.0, height or 0.0
@@ -254,7 +254,7 @@ class Cascade(Layout):
         right = max(x + box.width for _, box, x, _ in placed)
         bottom = max(y + box.height for _, box, _, y in placed)
         for child, _, x, y in placed:
-            self.put(child, x - left, y - top)
+            self.put(child, x=x - left, y=y - top)
         self._paint_in_order(children)
         return (right - left if width is None else width, bottom - top if height is None else height)
 

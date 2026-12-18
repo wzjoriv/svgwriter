@@ -26,7 +26,7 @@ from ._sizing import clamp, constrain, limits, prepare, wraps
 from ._spacer import Spacer
 
 if TYPE_CHECKING:
-    from ...types import Child, LayoutLength, LayoutMeasure
+    from ...types import Child, LayoutLength, SizingMode
 
 __all__ = ["HStack", "Stack", "VStack", "check_choice"]
 
@@ -73,7 +73,7 @@ class Stack(Layout, StackFlow):
     """Children in a row or column, with a gap, alignment across and distribution along the axis.
 
     Use :class:`VStack` or :class:`HStack`; see :class:`Layout` for `padding`, `width`, `height`
-    and the box parameters (`fill`, `stroke`, `radius`, `shadow`).
+    and the box parameters (`fill`, `stroke`, `corner_radius`, `shadow`).
 
     Parameters
     ----------
@@ -88,11 +88,11 @@ class Stack(Layout, StackFlow):
     justify : {"start", "center", "end", "space_between", "space_around", "space_evenly"}, optional
         Distribution of free space along the axis when the stack is larger than its content,
         like CSS ``justify-content``. Defaults to ``"start"``.
-    measure : {"visual", "geometry"}, optional
+    sizing : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors
         keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.
     **kwargs
-        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
+        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `corner_radius`, `shadow`) and ``<g>`` attributes.
 
     Examples
     --------
@@ -101,12 +101,12 @@ class Stack(Layout, StackFlow):
     >>> row[1].bbox
     BBox(x=15.0, y=3.0, width=10.0, height=4.0)
 
-    A stroked child takes up its stroke too; ``measure="geometry"`` aligns the bare shapes:
+    A stroked child takes up its stroke too; ``sizing="geometry"`` aligns the bare shapes:
 
     >>> thick = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=8)
     >>> svg.HStack(thick, svg.rect(0, 0, 10, 10))[0].bbox.x
     4.0
-    >>> svg.HStack(thick, svg.rect(0, 0, 10, 10), measure="geometry")[0].bbox.x
+    >>> svg.HStack(thick, svg.rect(0, 0, 10, 10), sizing="geometry")[0].bbox.x
     0.0
     """
 
@@ -121,13 +121,13 @@ class Stack(Layout, StackFlow):
         gap: LayoutLength = 0,
         align: str = STACK_ALIGN,
         justify: str = START,
-        measure: LayoutMeasure = VISUAL,
+        sizing: SizingMode = VISUAL,
         **kwargs: Any,
     ) -> None:
         self._gap = gap
         self.align_items = align
         self.justify_content = justify
-        super().__init__(*children, measure=measure, **kwargs)
+        super().__init__(*children, sizing=sizing, **kwargs)
 
     @property
     def gap(self) -> LayoutLength:
@@ -190,7 +190,7 @@ class Stack(Layout, StackFlow):
         main, cross = self.axis, 1 - self.axis
         gap = resolve(self._gap, scale)
         given = (width, height)
-        measure = self.measure
+        measure = self.sizing
         fit: list[float | None] = [None, None]
         fit[cross] = given[cross]
         entries: list[list[Any]] = []

@@ -126,7 +126,7 @@ def layouts() -> list[svg.Element]:
         column,
         svg.HStack(svg.circle(0, 0, 4), svg.Spacer(2), svg.rect(0, 0, 5, 5), width=60, align="center"),
         grid,
-        svg.Box(svg.rect(0, 0, 20, 20), svg.circle(0, 0, 3), align="top_right"),
+        svg.Overlay(svg.rect(0, 0, 20, 20), svg.circle(0, 0, 3), align="top_right"),
         svg.TextBlock("a few words to wrap", width=40, max_lines=2, line_height=1.4),
         svg.Cascade(*[svg.rect(0, 0, 20, 30) for _ in range(3)], offset=(6, -4), rotate=(-12, 12), seed=5, reverse=True,
                     padding=3, fill="#eee"),
@@ -600,3 +600,19 @@ def test_str_hides_the_reopen_data_that_saved_files_keep() -> None:
     assert "svgwriter:" not in str(callout)
     assert 'svgwriter:component="callout"' in callout.to_string()
     assert "svgwriter:" not in callout.to_string(reopen=False)
+
+
+def test_a_box_saved_before_the_rename_opens_as_an_overlay() -> None:
+    doc = svg.Document(100, 100)
+    doc.add(svg.Overlay(svg.rect(0, 0, 10, 10), padding=2))
+    text = doc.to_string().replace('component="overlay"', 'component="box"')
+    assert isinstance(svg.Document.from_string(text).root[0], svg.Overlay)
+
+
+def test_layout_parameters_saved_before_the_rename_still_open() -> None:
+    doc = svg.Document(100, 100)
+    doc.add(svg.VStack(svg.rect(0, 0, 10, 10), fill="red", corner_radius=2, sizing="geometry"))
+    text = doc.to_string().replace("corner_radius&quot;", "radius&quot;").replace("sizing&quot;", "measure&quot;")
+    assert "radius&quot;:2" in text and "corner_radius" not in text
+    stack = svg.Document.from_string(text).root[0]
+    assert isinstance(stack, svg.VStack) and stack.corner_radius == 2 and stack.sizing == "geometry"

@@ -69,7 +69,7 @@ class LayoutArranging(LayoutChildren):
         ...     def arrange(self, children, width, height):
         ...         x = 0.0
         ...         for child in children:
-        ...             self.put(child, x, 0)
+        ...             self.put(child, x=x, y=0)
         ...             x += self.box_of(child).width
         ...         return x, max((self.box_of(child).height for child in children), default=0.0)
         >>> Row(svg.rect(0, 0, 4, 2), svg.rect(0, 0, 6, 3)).bbox
@@ -189,7 +189,7 @@ class LayoutArranging(LayoutChildren):
     def _place_pinned(self, pinned: list[Element], pad: Edges, scale: float) -> None:
         width, height = self._size
         inner = (max(width - pad.horizontal, 0.0), max(height - pad.vertical, 0.0))
-        measure = self.measure
+        measure = self.sizing
         for child in pinned:
             prepare(child, (inner[0], inner[1]))
             box = _child_bbox(child, measure)

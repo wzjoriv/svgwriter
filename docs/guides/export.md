@@ -191,11 +191,11 @@ to change it), with curves cut into segments no more than `tolerance` mm off. Gr
 import svgwriter as svg
 
 doc = svg.Document("200mm", "100mm")
-cut = doc.add(svg.Layer(name="Cut"))
+cut = doc.add(svg.Layer(label="Cut"))
 cut.rect(10, 10, 300, 200, fill="none", stroke="red")
-engrave = doc.add(svg.Layer(name="Engrave"))
+engrave = doc.add(svg.Layer(label="Engrave"))
 engrave.text("Hello", x=40, y=120, font_size=48)
-doc.add(svg.Layer(svg.Rect(0, 0, 755, 377, fill="none", stroke="#ccc"), name="Guides", visible=False))
+doc.add(svg.Layer(svg.Rect(0, 0, 755, 377, fill="none", stroke="#ccc"), label="Guides", visible=False))
 
 doc.save("panel.dxf")
 doc.save("panel.gcode", mode="laser", powers={"Engrave": 300, "Cut": 1000})

@@ -24,7 +24,7 @@ from ._stack import check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
 if TYPE_CHECKING:
-    from ...types import Child, LayoutLength, LayoutMeasure, TracksLike
+    from ...types import Child, LayoutLength, SizingMode, TracksLike
 
 __all__ = ["Grid"]
 
@@ -63,7 +63,7 @@ def _offsets(sizes: Sequence[float], start: float, gap: float) -> list[float]:
 class Grid(Layout):
     """Children in rows and columns, filled row by row.
 
-    See :class:`Layout` for `padding`, `width`, `height` and the box (`fill`, `stroke`, `radius`, `shadow`).
+    See :class:`Layout` for `padding`, `width`, `height` and the box (`fill`, `stroke`, `corner_radius`, `shadow`).
 
     Parameters
     ----------
@@ -82,11 +82,11 @@ class Grid(Layout):
         Vertical placement in each cell, like CSS ``align-items``. Defaults to ``"stretch"``.
     justify : {"start", "center", "end", "stretch"}, optional
         Horizontal placement in each cell, like CSS ``justify-items``. Defaults to ``"stretch"``.
-    measure : {"visual", "geometry"}, optional
+    sizing : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors
         keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.
     **kwargs
-        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
+        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `corner_radius`, `shadow`) and ``<g>`` attributes.
 
     Notes
     -----
@@ -115,7 +115,7 @@ class Grid(Layout):
         gap: LayoutLength | tuple[LayoutLength, LayoutLength] = 0,
         align: str = GRID_ALIGN,
         justify: str = GRID_ALIGN,
-        measure: LayoutMeasure = VISUAL,
+        sizing: SizingMode = VISUAL,
         **kwargs: Any,
     ) -> None:
         self.columns = columns
@@ -123,7 +123,7 @@ class Grid(Layout):
         self.gap = gap
         self.align_items = align
         self.justify_items = justify
-        super().__init__(*children, measure=measure, **kwargs)
+        super().__init__(*children, sizing=sizing, **kwargs)
 
     @property
     def columns(self) -> TracksLike:
@@ -291,10 +291,10 @@ class Grid(Layout):
         for child in children:
             if not isinstance(child, Spacer):
                 prepare(child, (width, height))
-                box = _child_bbox(child, self.measure)
+                box = _child_bbox(child, self.sizing)
                 if box is None:
                     continue
-                box = constrain(child, box, (width, height), scale, self.measure)
+                box = constrain(child, box, (width, height), scale, self.sizing)
             else:
                 box = None
             placed.append((child, box, child.__dict__.get(SPAN, (1, 1))))

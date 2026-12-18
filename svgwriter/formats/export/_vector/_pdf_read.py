@@ -114,7 +114,7 @@ def _layered(objects: dict[int, Any], painter: _Painter) -> list[Any]:
         if start < position:
             continue
         items += painter.shapes[position:start]
-        items.append(Layer(*to_elements(painter.shapes[start:end]), name=name, visible=number not in hidden))
+        items.append(Layer(*to_elements(painter.shapes[start:end]), label=name, visible=number not in hidden))
         position = end
     return items + painter.shapes[position:]
 

@@ -66,10 +66,10 @@ def sample(look: str | None) -> svg.VStack:
         card.effect(look)
     label = svg.text(look.replace("_", " ") if look else "plain", font_size=18, font_weight="bold", fill="white")
     label.effect.drop_shadow(1, 1, blur=1)
-    return svg.VStack(card, label, gap=14, align="center", measure="geometry")
+    return svg.VStack(card, label, gap=14, align="center", sizing="geometry")
 
 
-grid = svg.Grid(*(sample(look) for look in LOOKS), columns=3, gap=20, padding=20, measure="geometry",
+grid = svg.Grid(*(sample(look) for look in LOOKS), columns=3, gap=20, padding=20, sizing="geometry",
                 fill=svg.gradients.blend("#1e1b4b", "#4c1d95", "#0e7490", angle=20))
 looks = svg.Document(grid.bbox.width, grid.bbox.height)  # the grid's size: glows may spill, the page does not grow
 looks += grid

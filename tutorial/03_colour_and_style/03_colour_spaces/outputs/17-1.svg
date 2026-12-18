@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="500" height="464.1875" viewBox="0 0 500 464.1875" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:20,&quot;fill&quot;:&quot;white&quot;,&quot;radius&quot;:14,&quot;gap&quot;:14}" svgwriter:hash="22eac6a7c77a9b58">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:20,&quot;fill&quot;:&quot;white&quot;,&quot;corner_radius&quot;:14,&quot;gap&quot;:14}" svgwriter:hash="355b11ffa11e179d">
     <rect x="0" y="0" width="500" height="464.1875" rx="14" fill="white"/>
     <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" transform="translate(20 38.1055)">Gamut card</text>
     <g transform="translate(20 56.3438)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:16}" svgwriter:hash="4d0486a22b5cab5d">
@@ -14,53 +14,53 @@
         <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(23.9263 85.3418)">#00fb29</text>
       </g>
     </g>
-    <g transform="translate(20 157.8047)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:16}" svgwriter:hash="ea50491a0716b80b">
-      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="07f0d7af5bd5af72">
+    <g transform="translate(20 157.8047)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:16}" svgwriter:hash="f31c2c62aef506d9">
+      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="7db563ff90269500">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="dda3192a835a3672">
           <rect x="0" y="0" width="84" height="56" rx="8" fill="dodgerblue"/>
           <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(25.4919 69.958)">screen</text>
           <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#1e90ff</text>
         </g>
-        <g transform="translate(0 97.4609)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="754f7456c08aeefb">
-          <rect x="0" y="0" width="84" height="56" rx="8" fill="#738cb9" svgwriter:fill-ink="device-cmyk(0.5813 0.3365 0.0226 0.0005)"/>
+        <g transform="translate(0 97.4609)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ddea1f0a875d5df6">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="#0071b2" svgwriter:fill-ink="device-cmyk(0.9129 0.4811 0 0)"/>
           <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(28.5508 69.958)">press</text>
-          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.8154 85.3418)">#738cb9</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#0071b2</text>
         </g>
       </g>
-      <g transform="translate(100)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="2e3993e8a4a9c2d1">
+      <g transform="translate(100)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="9f37945f62a9e489">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="99303ff154c9e6a3">
           <rect x="0" y="0" width="84" height="56" rx="8" fill="gold"/>
           <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(25.4919 69.958)">screen</text>
           <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#ffd700</text>
         </g>
-        <g transform="translate(0 97.4609)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b35dd654c4ff973f">
-          <rect x="0" y="0" width="84" height="56" rx="8" fill="#f9d63c" svgwriter:fill-ink="device-cmyk(0.022 0.1201 0.847 0)"/>
+        <g transform="translate(0 97.4609)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="40d4e8df6ff1079b">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="#fbd500" svgwriter:fill-ink="device-cmyk(0.0229 0.1388 0.9672 0.0001)"/>
           <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(28.5508 69.958)">press</text>
-          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(24.207 85.3418)">#f9d63c</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(23.9263 85.3418)">#fbd500</text>
         </g>
       </g>
-      <g transform="translate(200)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="adb2120648e01fee">
+      <g transform="translate(200)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="77d4ec12ff71ac3c">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9db77e3e189505b1">
           <rect x="0" y="0" width="84" height="56" rx="8" fill="orangered"/>
           <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(25.4919 69.958)">screen</text>
           <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#ff4500</text>
         </g>
-        <g transform="translate(0 97.4609)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c146ded46112a7b8">
-          <rect x="0" y="0" width="84" height="56" rx="8" fill="#df6033" svgwriter:fill-ink="device-cmyk(0.0024 0.7371 0.8025 0)"/>
+        <g transform="translate(0 97.4609)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="61e7710a64c30d58">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="#e64a22" svgwriter:fill-ink="device-cmyk(0 0.8729 1 0)"/>
           <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(28.5508 69.958)">press</text>
-          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(23.9263 85.3418)">#df6033</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#e64a22</text>
         </g>
       </g>
-      <g transform="translate(300)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="f713e02e84189a12">
+      <g transform="translate(300)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="b7fbca1a0b32422f">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="21b95545da7b0162">
           <rect x="0" y="0" width="84" height="56" rx="8" fill="magenta"/>
           <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(25.4919 69.958)">screen</text>
           <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(28.2817 85.3418)">#ff00ff</text>
         </g>
-        <g transform="translate(0 97.4609)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0d274b2fca141b12">
-          <rect x="0" y="0" width="84" height="56" rx="8" fill="#ae80a9" svgwriter:fill-ink="device-cmyk(0.3113 0.5302 0.0064 0.0016)"/>
+        <g transform="translate(0 97.4609)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c2763ae85a61de8f">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="#b42383" svgwriter:fill-ink="device-cmyk(0.3252 1 0 0)"/>
           <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(28.5508 69.958)">press</text>
-          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#ae80a9</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#b42383</text>
         </g>
       </g>
     </g>

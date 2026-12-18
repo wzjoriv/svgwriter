@@ -104,7 +104,7 @@ sale = tag("Sale")
 sale.parts.plate.fill = "crimson"     # saved and reopened with the call
 ```
 
-The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Box`, `Cascade`, `TextBlock`,
+The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Overlay`, `Cascade`, `TextBlock`,
 `Spacer`, `Callout`) come back as live layouts, and the shape classes in `svg.paths` (`Star`, `Arc`, `RegularPolygon`,
 `Gear`, `Arrow`, `Heart`, `Spiral`, `Wave`, `Cross`, `RoundedRect`) come back with their parameters, ready to
 edit:

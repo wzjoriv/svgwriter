@@ -13,7 +13,7 @@ from ._lengths import relative
 from ._measure import _child_bbox, release, resizable, resize
 
 if TYPE_CHECKING:
-    from ...types import LayoutMeasure
+    from ...types import SizingMode
 
 __all__ = ["clamp", "constrain", "limits", "prepare", "wraps"]
 
@@ -128,7 +128,7 @@ def prepare(child: Element, reference: tuple[float | None, float | None]) -> Non
 
 
 def constrain(child: Element, box: BBox, reference: tuple[float | None, float | None], scale: float,
-              measure: LayoutMeasure, fit: tuple[float | None, float | None] = (None, None)) -> BBox:
+              measure: SizingMode, fit: tuple[float | None, float | None] = (None, None)) -> BBox:
     """Apply a child layout's limits, and fit wrapping children into *fit*, returning the child's new box.
 
     Parameters

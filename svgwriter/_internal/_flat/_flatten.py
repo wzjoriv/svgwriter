@@ -52,7 +52,7 @@ class LayerRef:
     >>> import svgwriter as svg
     >>> from svgwriter._internal._flat._flatten import flatten
     >>> doc = svg.Document(10, 10)
-    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5), name="Cut", locked=True))
+    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5), label="Cut", locked=True))
     >>> flatten(doc).items[0].layer
     LayerRef(name='Cut', visible=True, locked=True)
     """
@@ -281,7 +281,7 @@ def _layer_refs(root: Element) -> dict[int, LayerRef]:
         if not isinstance(element, Layer):
             continue
         count += 1
-        own = element.name or str(element.get("id") or "") or f"Layer {count}"
+        own = element.label or str(element.get("id") or "") or f"Layer {count}"
         outer = next((refs[id(node)] for node in ancestors(element) if id(node) in refs), None)
         refs[id(element)] = LayerRef(
             name=f"{outer.name}{LAYER_SEPARATOR}{own}" if outer else own,

@@ -97,7 +97,7 @@ __all__ = [
     "InterpolatorFunction",
     "Join",
     "LayoutLength",
-    "LayoutMeasure",
+    "SizingMode",
     "LengthAdjust",
     "LigatureKeyword",
     "LengthLike",
@@ -284,7 +284,7 @@ EventLike: TypeAlias = "EventName | Event | str"
 LayoutLength: TypeAlias = LengthLike
 """A layout size: the same as :data:`LengthLike` (user units, a CSS length string or a :class:`~svgwriter.Length`),
 named for what layouts take it for."""
-LayoutMeasure: TypeAlias = Literal["visual", "geometry"]
+SizingMode: TypeAlias = Literal["visual", "geometry"]
 """What a layout measures: ``"visual"`` boxes (stroke and filter effects included) or ``"geometry"``."""
 PaddingLike: TypeAlias = LayoutLength | Sequence[LayoutLength]
 """One :data:`LayoutLength` for every side, or a CSS-style sequence of 2 or 4."""

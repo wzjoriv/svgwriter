@@ -36,7 +36,7 @@ class LayoutState(Group):
     _border_child: Path | None = None
     """The border path of a stroke whose width differs between sides."""
     _box_options: ClassVar[dict[str, Any]] = {}
-    """The box parameters that are set (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`); replaced, never mutated."""
+    """The box parameters that are set (`fill`, `stroke`, `stroke_width`, `corner_radius`, `shadow`); replaced, never mutated."""
     _stretched: tuple[float | None, float | None] = (None, None)
     _referred: tuple[float | None, float | None] = (None, None)
     _min_width: LayoutLength | None = None
@@ -52,6 +52,6 @@ class LayoutState(Group):
         "min_width": ("min_width", None), "max_width": ("max_width", None), "min_height": ("min_height", None),
         "max_height": ("max_height", None), "aspect_ratio": ("aspect_ratio", None), "clip": ("clipped", False),
         "fill": ("_box_fill", None), "stroke": ("_box_stroke", None), "stroke_width": ("_box_stroke_width", None),
-        "radius": ("radius", None), "shadow": ("shadow", None),
-        "measure": ("measure", VISUAL)}
+        "corner_radius": ("corner_radius", None), "shadow": ("shadow", None),
+        "sizing": ("sizing", VISUAL)}
     """Each constructor argument a layout saves: the property holding it and its default (left out when equal)."""

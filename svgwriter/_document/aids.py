@@ -50,7 +50,7 @@ class DrawingAids:
         for child in self.current:  # type: ignore[attr-defined]
             if isinstance(child, Layer) and child.label == label:
                 return child
-        return self._place(Layer(name=label, **kwargs))  # type: ignore[attr-defined, no-any-return]
+        return self._place(Layer(label=label, **kwargs))  # type: ignore[attr-defined, no-any-return]
 
     @property
     def layers(self) -> dict[str, Layer]:

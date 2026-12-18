@@ -316,17 +316,15 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
 
     @classmethod
     @contextmanager
-    def writing(cls, path: PathLike, width: float, height: float, **kwargs: Any) -> Generator[Document, None, None]:
+    def writing(cls, path: PathLike, **kwargs: Any) -> Generator[Document, None, None]:
         """Build a document and save it to *path* when the block exits.
 
         Parameters
         ----------
         path : str or os.PathLike
             Where to save the document.
-        width, height : float
-            Canvas size.
         **kwargs
-            Forwarded to the constructor; ``options`` (a
+            The constructor's keywords (``width=``, ``height=``, ``size=``, ...); ``options`` (a
             :class:`~svgwriter.formats.io.SerializeOptions`) is used when saving.
 
         Yields
@@ -343,13 +341,13 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         >>> import tempfile, pathlib
         >>> with tempfile.TemporaryDirectory() as folder:
         ...     path = pathlib.Path(folder) / "a.svg"
-        ...     with Document.writing(path, 10, 10) as doc:
+        ...     with Document.writing(path, width=10, height=10) as doc:
         ...         _ = doc.circle(5, 5, 2)
         ...     print("<circle" in path.read_text(encoding="utf-8"))
         True
         """
         options = kwargs.pop("options", None)
-        doc = cls(width, height, **kwargs)
+        doc = cls(**kwargs)
         yield doc
         doc.save(path, options=options)
 

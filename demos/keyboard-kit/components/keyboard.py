@@ -64,7 +64,7 @@ def keyboard(layout: str, make_key: Callable[[dict[str, str]], svg.Element], *, 
     columns = round(max(sum(float(key["width"]) for key in keys if key["row"] == row)
                         for row in {key["row"] for key in keys}) * QUARTERS)
     quarter = (unit - gap * QUARTERS) / QUARTERS    # a 1u key covers 4 quarters and 3 gaps, so its pitch is unit
-    grid = svg.Grid(columns=[quarter] * columns, gap=gap, measure="geometry")
+    grid = svg.Grid(columns=[quarter] * columns, gap=gap, sizing="geometry")
     found: dict[str, list[svg.Element]] = {}
     for key in keys:
         cell = grid.append(svg.Spacer() if key["kind"] == "gap" else make_key(key))
@@ -80,14 +80,14 @@ def case(keys: svg.Element, badge: svg.Element, *, padding: float, radius: float
 
     A *glow* colour lights the well from below the keys, as a backlight would.
     """
-    well = svg.VStack(keys, padding=padding * 0.35, fill="plate", radius=radius * 0.4, measure="geometry")
+    well = svg.VStack(keys, padding=padding * 0.35, fill="plate", corner_radius=radius * 0.4, sizing="geometry")
     if glow is not None:
         well.fill = glow.mix(svg.Color.from_string("black"), 0.35)
         well.box.filter = svg.filters.glow(padding * 0.6, color=glow, opacity=0.7)
-    body = svg.VStack(badge, well, gap=padding * 0.5, padding=padding, align="stretch", measure="geometry",
-                      fill="case", radius=radius)
-    return svg.VStack(body, padding=(0, 0, padding * 0.25, 0), measure="geometry",
-                      fill="case_edge", radius=radius)
+    body = svg.VStack(badge, well, gap=padding * 0.5, padding=padding, align="stretch", sizing="geometry",
+                      fill="case", corner_radius=radius)
+    return svg.VStack(body, padding=(0, 0, padding * 0.25, 0), sizing="geometry",
+                      fill="case_edge", corner_radius=radius)
 
 
 def badge(brand: str, *, size: float, font: str, lights: tuple[svg.Color, svg.Color]) -> svg.HStack:
@@ -97,7 +97,7 @@ def badge(brand: str, *, size: float, font: str, lights: tuple[svg.Color, svg.Co
     """
     name = svg.text(brand, font_family=font, font_weight=700, font_size=size, letter_spacing=size * 0.08)
     plate = svg.HStack(name.as_role("badge_ink"), padding=(size * 0.3, size * 0.7),
-                       fill="badge", radius=size * 0.5)
+                       fill="badge", corner_radius=size * 0.5)
     on, off = lights
     dots = svg.HStack(*(svg.circle(0, 0, size * 0.22, fill=on if i == 0 else off) for i in range(3)),
                       gap=size * 0.5, align="center")

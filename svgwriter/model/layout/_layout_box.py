@@ -1,5 +1,5 @@
 """
-A layout's box: the rect behind its children, drawn from `fill`, `stroke`, `radius` and `shadow`.
+A layout's box: the rect behind its children, drawn from `fill`, `stroke`, `corner_radius` and `shadow`.
 """
 
 from __future__ import annotations
@@ -30,8 +30,8 @@ class LayoutBox(LayoutSizing):
     def box(self) -> Rect | Path | None:
         """The rect behind the children, sized to the layout and drawn first; None until a box parameter makes one.
 
-        `fill`, `stroke` or `shadow` make it (`stroke_width` and `radius` only style it). It is a plain
-        :class:`~svgwriter.Rect` (a :class:`~svgwriter.Path` while `radius` differs between corners)
+        `fill`, `stroke` or `shadow` make it (`stroke_width` and `corner_radius` only style it). It is a plain
+        :class:`~svgwriter.Rect` (a :class:`~svgwriter.Path` while `corner_radius` differs between corners)
         and never a layout slot: set anything the box parameters do not cover on it
         (``card.box.stroke_dasharray = "4 2"``, ``card.box.effect.glass()``) and it stays, since
         arranging only sets its ``x``, ``y``, ``width``, ``height`` and ``rx`` (or ``d``).
@@ -69,7 +69,7 @@ class LayoutBox(LayoutSizing):
                     self.remove(part)
             self._box_child = self._border_child = None
             return
-        kind = Path if is_per_corner(options.get("radius")) else Rect
+        kind = Path if is_per_corner(options.get("corner_radius")) else Rect
         if shape is None:
             shape = Rect(0, 0, 1, 1) if kind is Rect else Path("M0 0Z")
             self._box_child = shape
@@ -186,7 +186,7 @@ class LayoutBox(LayoutSizing):
         self._set_box("stroke_width", check_widths(value))
 
     @property
-    def radius(self) -> RadiusLike | None:
+    def corner_radius(self) -> RadiusLike | None:
         """Corner radius of the layout's :attr:`box`, or None (square, or the radius of the `shadow` role).
 
         One length rounds every corner; four lengths round the top-left, top-right, bottom-right and
@@ -196,18 +196,18 @@ class LayoutBox(LayoutSizing):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, fill="surface", radius=6)
+        >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5, fill="surface", corner_radius=6)
         >>> card.box.rx
         6.0
-        >>> card.radius = (6, 6, 0, 0)
+        >>> card.corner_radius = (6, 6, 0, 0)
         >>> card.box.tag, card.box.bbox
         ('path', BBox(x=0.0, y=0.0, width=40.0, height=20.0))
         """
-        return self._box_options.get("radius")
+        return self._box_options.get("corner_radius")
 
-    @radius.setter
-    def radius(self, value: RadiusLike | None) -> None:
-        self._set_box("radius", check_radius(value))
+    @corner_radius.setter
+    def corner_radius(self, value: RadiusLike | None) -> None:
+        self._set_box("corner_radius", check_radius(value))
 
     @property
     def shadow(self) -> str | None:
@@ -247,7 +247,7 @@ class LayoutBox(LayoutSizing):
 
     def _fit_box(self, shape: Rect | Path) -> None:
         width, height = self._size
-        corners = radii(self._box_options.get("radius"), self._scale)
+        corners = radii(self._box_options.get("corner_radius"), self._scale)
         if isinstance(shape, Rect):
             box = _child_bbox(shape, GEOMETRY)
             if box is not None:
@@ -266,7 +266,7 @@ BOX_GEOMETRY = frozenset({"x", "y", "width", "height", "rx", "ry", "d"})
 """The attributes arranging sets on the box, dropped when it turns from a rect into a path or back."""
 ROLE_PREFIX = "role-"
 """The class prefix of theme roles, which the box's `fill` and `shadow` set on it."""
-"""The box parameters that make a :attr:`Layout.box` (`stroke_width` and `radius` only style one)."""
+"""The box parameters that make a :attr:`Layout.box` (`stroke_width` and `corner_radius` only style one)."""
 
 
 def _is_color(value: str) -> bool:
@@ -323,7 +323,7 @@ def style_border(path: Path, options: dict[str, Any]) -> None:
 
 
 def style_box(rect: Rect | Path, options: dict[str, Any]) -> None:
-    """Give *rect* the roles, paints and radius of the box *options*, leaving its other attributes alone."""
+    """Give *rect* the roles, paints and corner radius of the box *options*, leaving its other attributes alone."""
     fill, shadow = options.get("fill"), options.get("shadow")
     role = fill if isinstance(fill, str) and not _is_color(fill) else None
     kept = [name for name in rect.classes if not name.startswith(ROLE_PREFIX)]
@@ -343,6 +343,6 @@ def style_box(rect: Rect | Path, options: dict[str, Any]) -> None:
         rect.stroke = options.get("stroke")
         rect.stroke_width = single_length(width)
     if isinstance(rect, Rect):
-        rect.rx = single_length(options.get("radius"))
+        rect.rx = single_length(options.get("corner_radius"))
     else:
         rect.attributes.pop("rx", None)

@@ -225,7 +225,7 @@ if TYPE_CHECKING:
         TSpan,
     )
     from .model.elements.structure import Pixels
-    from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
+    from .model.layout import Callout, Cascade, Grid, HStack, Layout, Overlay, Spacer, TextBlock, VStack
     from .model.theme import Theme
     from .model.theme.theme import themes
     from .motion import video
@@ -308,7 +308,7 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "batch": ("model.batch", None),
     "layout": ("model.layout", None),
     "theme": ("model.theme", None),
-    "Box": ("model.layout", "Box"),
+    "Overlay": ("model.layout", "Overlay"),
     "Callout": ("model.layout", "Callout"),
     "Cascade": ("model.layout", "Cascade"),
     "Grid": ("model.layout", "Grid"),
@@ -425,7 +425,7 @@ __all__ = [
     "layout",
     "Grid",
     "HStack",
-    "Box",
+    "Overlay",
     "Callout",
     "Cascade",
     "Layout",

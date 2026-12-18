@@ -78,7 +78,7 @@ board = svg.VStack(
     gap=12,
 )
 doc = svg.Document()
-doc.add(svg.Box(board, padding=(16, 20), fill="background"))
+doc.add(svg.Overlay(board, padding=(16, 20), fill="background"))
 doc
 ```
 

@@ -97,7 +97,7 @@ class TextBlock(Layout, BaselinePoints):
     ...                     width=80)
     >>> column[0].bbox.width <= 80
     True
-    >>> card = svg.TextBlock("Note", text_fill="#57534e", fill="#f5f5f4", padding=6, radius=4)
+    >>> card = svg.TextBlock("Note", text_fill="#57534e", fill="#f5f5f4", padding=6, corner_radius=4)
     >>> str(card.text_fill), str(card.box.fill)
     ('#57534e', '#f5f5f4')
     """

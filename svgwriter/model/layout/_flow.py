@@ -12,7 +12,7 @@ from ._measure import _child_bbox, resizable, resize
 from ._sizing import constrain, limits, wraps
 
 if TYPE_CHECKING:
-    from ...types import LayoutMeasure
+    from ...types import SizingMode
 
 __all__ = ["SLOT_EXTRA", "StackFlow", "distribution"]
 
@@ -44,7 +44,7 @@ class StackFlow:
     axis: ClassVar[int]
 
     def _wrap_to_siblings(self, entries: list[list[Any]], given: tuple[float | None, float | None], scale: float,
-                          measure: LayoutMeasure) -> None:
+                          measure: SizingMode) -> None:
         """In a column sized by its content, wrap text blocks to the widest other child instead of widening it."""
         wrapping = [entry for entry in entries if entry[1] is not None and wraps(entry[0])]
         others = [entry[1].width for entry in entries if entry[1] is not None and not wraps(entry[0])]
@@ -64,7 +64,7 @@ class StackFlow:
         return sum(lengths) + gap * max(len(entries) - 1, 0)
 
     def _flex(self, entries: list[list[Any]], free: float, given: tuple[float | None, float | None], scale: float,
-              measure: LayoutMeasure) -> None:
+              measure: SizingMode) -> None:
         """Narrow text blocks into the room when the content is longer than the stack (*free* negative)."""
         main = self.axis
         for child, _, _ in entries:
@@ -85,7 +85,7 @@ class StackFlow:
             self._lengthen(entry, -take * room[id(entry[0])] / total, given, measure)
 
     def _lengthen(self, entry: list[Any], amount: float, given: tuple[float | None, float | None],
-                  measure: LayoutMeasure) -> None:
+                  measure: SizingMode) -> None:
         if abs(amount) <= TOLERANCE:
             return
         main = self.axis

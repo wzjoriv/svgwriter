@@ -33,6 +33,7 @@ from ..._internal._component import (
     FunctionComponent,
     Maker,
     constructor_signature,
+    current_parameters,
     find_maker,
     maker_of,
 )
@@ -479,7 +480,7 @@ def build(cls: Maker, params: dict[str, Any], *, exact: bool = True) -> tuple[El
             raise TypeError(f"{cls.__name__}.from_params() did not return an element")
         return made, []
     signature = inspect.signature(cls.function) if isinstance(cls, FunctionComponent) else constructor_signature(cls)
-    rest = dict(params)
+    rest = current_parameters(cls, dict(params))
     edits = rest.pop("parts", None) if isinstance(cls, FunctionComponent) and "parts" not in signature.parameters else None
     positional: list[Any] = []
     named: dict[str, Any] = {}

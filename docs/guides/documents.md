@@ -97,7 +97,7 @@ A few things stay put: text nodes, and children that are not drawn (`<defs>`, `<
 `<desc>`, `<metadata>`), so `to_back()` never moves anything in front of the definitions. In a layout
 group (`HStack`, `VStack`, `Grid`, ...), these methods change only the drawing order: the child keeps
 its place in the row or grid, and the frame's background stays behind everything. Use
-`stack.move(child, index)` to change the place (see the [layout guide](layout.md)). Moving an element
+`stack.reorder(child, index)` to change the place (see the [layout guide](layout.md)). Moving an element
 that has no parent, or swapping an element with one it contains, raises `ValueError`.
 
 ## Definitions
@@ -344,7 +344,7 @@ A layer is an `svg.Layer`, a `Group` subclass that writes a `<g>` with `inkscape
 import svgwriter as svg
 
 doc = svg.Document(100, 100)
-doc.add(svg.Layer(svg.Rect(0, 0, 100, 100, fill="navy"), name="Sky", locked=True))
+doc.add(svg.Layer(svg.Rect(0, 0, 100, 100, fill="navy"), label="Sky", locked=True))
 with doc.layer("Notes"):
     doc.text("draft", x=10, y=50)
 doc.layers["Notes"].visible = False       # hidden in Inkscape and in every export
