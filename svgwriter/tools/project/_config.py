@@ -196,7 +196,7 @@ def check_size(source: Path, value: object) -> SizeSpec:
             resolve_size(value)
             return value
         if isinstance(value, list) and len(value) == 2:
-            width, height = (Length.parse(side) if isinstance(side, str) else Length(float(side)) for side in value)
+            width, height = (Length.from_string(side) if isinstance(side, str) else Length(float(side)) for side in value)
             return width, height
     except (ValueError, TypeError) as error:
         raise ProjectError(f"{source}: project.size: {error}") from None

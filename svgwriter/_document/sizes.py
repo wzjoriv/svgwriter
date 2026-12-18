@@ -20,7 +20,7 @@ __all__ = ["PageSize", "resolve_size", "sizes"]
 
 
 def _length(value: LengthLike) -> Length:
-    return value if isinstance(value, Length) else Length.parse(value) if isinstance(value, str) else Length(float(value))
+    return value if isinstance(value, Length) else Length.from_string(value) if isinstance(value, str) else Length(float(value))
 
 
 def _identifier(name: str) -> str:

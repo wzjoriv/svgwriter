@@ -242,5 +242,5 @@ def _size(use: Element, target: Element, name: str, viewport: float, *, own: boo
     value = target.get(name) if value is None else value
     if value is None:
         return viewport if missing is None else missing
-    length = Length.parse(value)
+    length = Length.from_string(value)
     return length.value * viewport / PERCENT if length.unit is Unit.PERCENT else length.to_user_units()

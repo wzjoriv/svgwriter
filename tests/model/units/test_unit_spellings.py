@@ -52,8 +52,8 @@ ANGLES_IN_DEGREES = {
 
 @pytest.mark.parametrize(("spelling", "expected"), [(s, e) for e, spellings in LENGTHS.items() for s in spellings])
 def test_every_length_spelling_parses_to_its_svg_unit(spelling, expected):
-    want = svg.Length.parse(expected)
-    for length in (svg.Length(1, spelling), svg.Length.parse(f"1{spelling}")):
+    want = svg.Length.from_string(expected)
+    for length in (svg.Length(1, spelling), svg.Length.from_string(f"1{spelling}")):
         assert length.unit == want.unit and length.value == pytest.approx(want.value)
 
 

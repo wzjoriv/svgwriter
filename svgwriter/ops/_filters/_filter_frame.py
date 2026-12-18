@@ -25,7 +25,7 @@ def _length(value: object, extent: float, bounding: bool, origin: float) -> floa
     """One region coordinate: a fraction (or percentage) of *extent* past *origin*, or a user length."""
     from ...model.units.lengths import Length, Unit
 
-    length = Length.parse(value)
+    length = Length.from_string(value)
     if bounding:
         fraction = length.value / PERCENT if length.unit is Unit.PERCENT else length.value
         return origin + fraction * extent

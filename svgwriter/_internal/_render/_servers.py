@@ -52,7 +52,7 @@ def _fraction(value: object, default: float) -> tuple[float, bool]:
 
     if value is None:
         return default, False
-    length = Length.parse(value)
+    length = Length.from_string(value)
     return (length.value / PERCENT, True) if length.unit is Unit.PERCENT else (length.to_user_units(), False)
 
 
@@ -133,7 +133,7 @@ def _empty_tile(server: Element) -> bool:
 
     if server.tag != "pattern":
         return False
-    return any(Length.parse(server.get(name, 0)).value == 0 for name in ("width", "height"))
+    return any(Length.from_string(server.get(name, 0)).value == 0 for name in ("width", "height"))
 
 
 def _degenerate(element: Element, server: Element) -> bool:

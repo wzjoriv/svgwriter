@@ -127,7 +127,7 @@ class LengthAttr(Attr["float | Length"]):
         from ..units.lengths import Length, Unit
 
         try:
-            length = Length.parse(raw)
+            length = Length.from_string(raw)
         except (TypeError, ValueError):
             return raw
         return length.value if length.unit is Unit.NONE else length

@@ -31,7 +31,7 @@ class TestLengths:
         ("4 pixels", "4px"), ("5 points", "5pt"), ("1 centimetre", "1cm"), ("7 millimeters", "7mm"), ("10%", "10%"),
     ])
     def test_spelled_units_parse_and_write_canonical_suffixes(self, text, expected):
-        assert str(svg.Length.parse(text)) == expected
+        assert str(svg.Length.from_string(text)) == expected
 
     def test_lowercase_factories_and_input_only_units(self):
         assert svg.length(1.5, "meters") == svg.mm(1500) == svg.units.m(1.5)
@@ -40,7 +40,7 @@ class TestLengths:
         with pytest.raises(ValueError, match="unknown length unit"):
             svg.length(1, "cubit")
         with pytest.raises(ValueError, match="unknown length unit"):
-            svg.Length.parse("3 parsecs")
+            svg.Length.from_string("3 parsecs")
 
 
     def test_a_unit_is_one_of_itself(self):

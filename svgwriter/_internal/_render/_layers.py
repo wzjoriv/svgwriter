@@ -115,7 +115,7 @@ def viewport_size(element: Element) -> tuple[float, float] | None:
     outer: tuple[float, float] | None = None
     sizes = []
     for index, name in enumerate(("width", "height")):
-        length = Length.parse(node.get(name, "100%"))
+        length = Length.from_string(node.get(name, "100%"))
         if length.unit is Unit.PERCENT:
             outer = outer or viewport_size(node)
             if outer is None:
@@ -153,7 +153,7 @@ def viewport_extent(element: Element) -> tuple[float, float]:
 def _number(value: object, default: float = 0.0) -> float:
     from ...model.units.lengths import Length
 
-    return default if value is None else Length.parse(value).to_user_units()
+    return default if value is None else Length.from_string(value).to_user_units()
 
 
 def fit_box(box_w: float, box_h: float, w: float, h: float, ratio: PreserveAspectRatio) -> Matrix:

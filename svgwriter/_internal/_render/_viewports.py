@@ -69,7 +69,7 @@ def clip_images(root: Element) -> None:
 def _length(element: Element, name: str, extent: float, default: str) -> float:
     from ...model.units.lengths import Length, Unit
 
-    length = Length.parse(element.get(name, default))
+    length = Length.from_string(element.get(name, default))
     return length.value * extent / PERCENT if length.unit is Unit.PERCENT else float(length.to_user_units())
 
 
@@ -150,7 +150,7 @@ def absolute_lengths(root: Element) -> None:
             value = shape.attributes.get(name)
             if value is None or "%" not in str(value):
                 continue
-            length = Length.parse(value)
+            length = Length.from_string(value)
             if length.unit is not Unit.PERCENT:
                 continue
             extent = extent or viewport_extent(shape)

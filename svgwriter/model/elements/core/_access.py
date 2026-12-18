@@ -404,7 +404,7 @@ class AttributeAccess(_Host):
             return value
         if isinstance(value, str):
             try:
-                parsed = Length.parse(value)
+                parsed = Length.from_string(value)
             except (TypeError, ValueError):
                 return value
             value = parsed if parsed.absolute and parsed.unit is not Unit.NONE else value

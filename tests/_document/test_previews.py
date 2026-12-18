@@ -125,7 +125,7 @@ def _objects() -> dict[str, object]:
         "transform": svg.Transform.from_string("rotate(20) scale(1.5)"),
         "transform_op": Rotate(30),
         "length": svg.mm(30),
-        "length_relative": svg.Length.parse("50%"),
+        "length_relative": svg.Length.from_string("50%"),
         "length_unit": svg.cm,
         "angle": svg.deg(120),
         "angle_unit": svg.turn,

@@ -54,7 +54,7 @@ class TestAssignmentChecks:
 
     def test_parsing_refuses_the_wrong_dimension(self):
         with pytest.raises(TypeError, match="needs a length, got angle"):
-            svg.Length.parse(svg.deg(3))
+            svg.Length.from_string(svg.deg(3))
         with pytest.raises(TypeError, match="needs an angle, got length"):
             svg.Angle.from_string(svg.mm(3))
         with pytest.raises(TypeError, match="needs an angle, got length·angle"):

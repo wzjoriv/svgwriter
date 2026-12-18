@@ -246,10 +246,10 @@ class Svg(
         """
         from ...units.lengths import Length
 
-        width, height = (Length.parse(side) if isinstance(side, str) else side for side in (width, height))
+        width, height = (Length.from_string(side) if isinstance(side, str) else side for side in (width, height))
         if isinstance(width, Length) or isinstance(height, Length):
             first = width if isinstance(width, Length) else Length(float(width))
-            second = Length.parse(height).to(first.unit) if first.absolute else Length.parse(height)
+            second = Length.from_string(height).to(first.unit) if first.absolute else Length.from_string(height)
             kwargs.setdefault("view_box", (0, 0, first.value, second.value))
         else:
             kwargs.setdefault("view_box", (0, 0, width, height))

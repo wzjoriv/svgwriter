@@ -58,7 +58,7 @@ def _parts(element: Element) -> list[PathData]:
     if _painted(element, "fill", "black"):
         parts.append(outline)
     if _painted(element, "stroke", None):
-        width = Length.parse(element.computed("stroke-width") or 1).to_user_units()
+        width = Length.from_string(element.computed("stroke-width") or 1).to_user_units()
         cap = str(element.computed("stroke-linecap") or "butt")
         join = str(element.computed("stroke-linejoin") or "miter")
         parts.append(stroked(outline, width, cap=cap if cap in ("butt", "round", "square") else "butt",

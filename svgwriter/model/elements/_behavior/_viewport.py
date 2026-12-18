@@ -60,7 +60,7 @@ def user_units(value: Any, element: Element | None = None, axis: Literal["x", "y
     """
     if value is None:
         return 0.0
-    length = Length.parse(value)
+    length = Length.from_string(value)
     if length.unit is Unit.PERCENT and element is not None:
         size = viewport_size(element)
         if size is not None:

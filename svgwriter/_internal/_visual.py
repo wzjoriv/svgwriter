@@ -45,7 +45,7 @@ def _length(value: Any, default: float) -> float:
     if value is None:
         return default
     try:
-        return Length.parse(_text(value)).to_user_units()
+        return Length.from_string(_text(value)).to_user_units()
     except (TypeError, ValueError):
         return default
 

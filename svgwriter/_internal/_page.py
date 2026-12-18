@@ -56,7 +56,7 @@ def page_unit(element: Element) -> tuple[Unit, float] | None:
     if root.tag != "svg" or width is None or box is None:
         return None
     try:
-        length = Length.parse(width)  # type: ignore[arg-type]
+        length = Length.from_string(width)  # type: ignore[arg-type]
     except (TypeError, ValueError):
         return None
     if not length.absolute or length.unit in (Unit.NONE, Unit.PX) or not length.value:
@@ -120,7 +120,7 @@ def to_page(value: Any, element: Element) -> float:
     """
     from ..model.units.lengths import Length
 
-    length = Length.parse(value)
+    length = Length.from_string(value)
     resolved = page_length(length, page_unit(element))
     return resolved.to_user_units() if isinstance(resolved, Length) else resolved
 
@@ -182,7 +182,7 @@ def split_length(value: Any, element: Element) -> tuple[float, float]:
 
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return float(value), 0.0
-    length = Length.parse(value)
+    length = Length.from_string(value)
     unit = page_unit(element)
     if unit is not None:
         return to_page(length, element), 0.0
@@ -249,7 +249,7 @@ def effect_length(value: Any, item: Any, default: float = 0.0) -> float:
         return float(value)
     element = item if isinstance(item, Element) else _ON_PAGE.get()
     if element is None:
-        return float(Length.parse(value).to_user_units())
+        return float(Length.from_string(value).to_user_units())
     return float(to_page(value, element))
 
 

@@ -364,7 +364,7 @@ def figure_of(document: Document, **options: Any) -> Any:
 
     width, height = page_size(document)
     root = document.root
-    units = [Length.parse(root.get(name)).unit if root.get(name) is not None else Unit.NONE
+    units = [Length.from_string(root.get(name)).unit if root.get(name) is not None else Unit.NONE
              for name in ("width", "height")]
     physical = all(unit not in (Unit.NONE, Unit.PX, Unit.PERCENT) for unit in units)
     per_inch = 96.0 if physical else 100.0

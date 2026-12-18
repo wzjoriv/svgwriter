@@ -102,7 +102,7 @@ class Sizing:
         if value is not None and old is not None and box is not None:
             old_length = old if isinstance(old, Length) else Length(float(old))
             if box[2 + side] == old_length.value:
-                new = Length.parse(value) if isinstance(value, str) else value
+                new = Length.from_string(value) if isinstance(value, str) else value
                 new_length = new if isinstance(new, Length) else Length(float(new))
                 if new_length.unit is not old_length.unit and new_length.absolute and old_length.absolute:
                     new_length = new_length.to(old_length.unit)

@@ -77,7 +77,7 @@ def resolve(value: LayoutLength, scale: float = 1.0, reference: float | None = N
     >>> resolve(4), resolve("1in"), resolve("25%", reference=80)
     (4.0, 96.0, 20.0)
     """
-    length = Length.parse(value)
+    length = Length.from_string(value)
     if length.unit is Unit.NONE:
         return length.value
     if length.unit is Unit.PERCENT:
@@ -106,7 +106,7 @@ def is_percent(value: LayoutLength | None) -> bool:
     >>> is_percent("50%"), is_percent(50), is_percent(None)
     (True, False, False)
     """
-    return value is not None and not isinstance(value, (int, float)) and Length.parse(value).unit is Unit.PERCENT
+    return value is not None and not isinstance(value, (int, float)) and Length.from_string(value).unit is Unit.PERCENT
 
 
 def relative(value: LayoutLength | None, scale: float, reference: float | None) -> float | None:

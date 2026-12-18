@@ -55,7 +55,7 @@ def font_size(value: object) -> float:
     if text in FONT_SIZE_KEYWORDS:
         return FONT_SIZE_KEYWORDS[text]
     try:
-        size = Length.parse(value)
+        size = Length.from_string(value)
     except ValueError:
         return DEFAULT_FONT_SIZE
     return size.value * DEFAULT_FONT_SIZE / PERCENT if size.unit is Unit.PERCENT else size.to_user_units()

@@ -254,7 +254,7 @@ def _number(element: Element, name: str, default: float, rules: list) -> float:
 
     value = computed(element, name, default, rules)
     try:
-        return float(Length.parse(value).to_user_units())
+        return float(Length.from_string(value).to_user_units())
     except (TypeError, ValueError):
         return default
 

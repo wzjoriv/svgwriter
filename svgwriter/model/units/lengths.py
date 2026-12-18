@@ -109,7 +109,7 @@ class Length(Drawable):
     >>> from svgwriter.model.units import Length, Unit
     >>> str(Length(2.5, Unit.MM))
     '2.5mm'
-    >>> Length.parse("1in").to_user_units()
+    >>> Length.from_string("1in").to_user_units()
     96.0
     >>> str(Length(1.5, "metres")), str(Length(2, "ft"))
     ('1500mm', '24in')
@@ -147,18 +147,18 @@ class Length(Drawable):
 
     @overload
     @classmethod
-    def parse(cls, text: str) -> Length: ...
+    def from_string(cls, text: str) -> Length: ...
     @overload
     @classmethod
-    def parse(cls, text: float) -> Length: ...
+    def from_string(cls, text: float) -> Length: ...
     @overload
     @classmethod
-    def parse(cls, text: Length) -> Length: ...
+    def from_string(cls, text: Length) -> Length: ...
     @overload
     @classmethod
-    def parse(cls, text: object) -> Length: ...
+    def from_string(cls, text: object) -> Length: ...
     @classmethod
-    def parse(cls, text: object) -> Length:
+    def from_string(cls, text: object) -> Length:
         """Parse length text such as ``"12.5mm"``.
 
         Numbers become unitless lengths and `Length` values pass through unchanged.
@@ -183,9 +183,9 @@ class Length(Drawable):
         Examples
         --------
         >>> from svgwriter.model.units import Length
-        >>> Length.parse("12.5mm")
+        >>> Length.from_string("12.5mm")
         Length(value=12.5, unit=<Unit.MM: 'mm'>)
-        >>> Length.parse(3).value
+        >>> Length.from_string(3).value
         3.0
         """
         if isinstance(text, Length):
@@ -327,7 +327,7 @@ class Length(Drawable):
                 return Length(0.0, self.unit)
             value = Length(float(other), default_unit())
         else:
-            value = Length.parse(other)
+            value = Length.from_string(other)
             if value.unit is Unit.NONE and isinstance(other, str):
                 value = Length(value.value, default_unit())
         if value.unit is self.unit:

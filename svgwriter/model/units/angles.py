@@ -277,7 +277,7 @@ class Angle(Drawable):
         """
         from .lengths import Length
 
-        return Length.parse(radius) * abs(self.radians)
+        return Length.from_string(radius) * abs(self.radians)
 
     def _value(self, other: object) -> float:
         """*other* in this angle's unit; plain numbers and unitless text are in the default angle unit."""

@@ -120,7 +120,7 @@ def _number(marker: Element, name: str, default: float) -> float:
     from ...model.units.lengths import Length
 
     value = marker.get(name)
-    return float(Length.parse(value).to_user_units()) if value is not None else default
+    return float(Length.from_string(value).to_user_units()) if value is not None else default
 
 
 def _content_matrix(marker: Element) -> Matrix:
@@ -224,7 +224,7 @@ def expand_markers(root: Element) -> None:
             shape.attributes.pop(name, None)
         points = vertices(shape.local_outline())  # type: ignore[attr-defined]
         try:
-            stroke_width = float(Length.parse(computed(shape, "stroke-width", 1.0, rules)).to_user_units())
+            stroke_width = float(Length.from_string(computed(shape, "stroke-width", 1.0, rules)).to_user_units())
         except (TypeError, ValueError):
             stroke_width = 1.0
         placed = Group()

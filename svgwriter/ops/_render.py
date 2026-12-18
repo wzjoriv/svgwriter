@@ -41,7 +41,7 @@ DEFAULT_SIZE: Final = 300.0
 def _dimension(value: object, fallback: float) -> float:
     if value is None:
         return fallback
-    length = Length.parse(value)
+    length = Length.from_string(value)
     return fallback if length.unit is Unit.PERCENT else length.to_user_units()
 
 

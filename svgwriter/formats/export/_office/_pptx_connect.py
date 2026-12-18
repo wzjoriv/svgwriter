@@ -206,7 +206,7 @@ def _length(marker: Element, name: str, default: float) -> float:
     from ....model.units.lengths import Length
 
     value = marker.get(name)
-    return float(Length.parse(value).to_user_units()) if value is not None else default
+    return float(Length.from_string(value).to_user_units()) if value is not None else default
 
 
 def _head_size(marker: Element, name: str) -> str:

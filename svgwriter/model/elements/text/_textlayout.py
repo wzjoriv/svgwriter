@@ -75,7 +75,7 @@ class Char:
 
 
 def _units(value: object, reference: float, size: float) -> float:
-    length = Length.parse(value)
+    length = Length.from_string(value)
     if length.unit is Unit.PERCENT:
         return length.value * reference / PERCENT
     return length.to_user_units(font_size=size)
@@ -361,7 +361,7 @@ def _rise(char: Char, rises: dict[int, float], rules: list[Rule]) -> float:
                 rise = float(value[:-1]) / PERCENT * size
             else:
                 try:
-                    rise = Length.parse(value).to_user_units(font_size=size)
+                    rise = Length.from_string(value).to_user_units(font_size=size)
                 except ValueError:
                     rise = 0.0
             rises[id(element)] = rise
@@ -383,7 +383,7 @@ def _spacing(source: Element, size: float, spacings: dict[int, tuple[float, floa
         values = []
         for name in ("letter-spacing", "word-spacing"):
             value = str(computed(source, name, NORMAL_SPACING, rules)).strip()
-            values.append(0.0 if value == NORMAL_SPACING else Length.parse(value).to_user_units(font_size=size))
+            values.append(0.0 if value == NORMAL_SPACING else Length.from_string(value).to_user_units(font_size=size))
         spacings[id(source)] = (values[0], values[1])
     return spacings[id(source)]
 

@@ -24,7 +24,7 @@ def _number(gradient: Element, name: str, default: float, extent: float) -> floa
     raw = gradient.get(name)
     if raw is None:
         return default
-    length = Length.parse(raw)
+    length = Length.from_string(raw)
     if length.unit is Unit.PERCENT:
         return length.value / PERCENT * extent
     return length.to_user_units()

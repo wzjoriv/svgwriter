@@ -49,7 +49,7 @@ def _stops(server: Element, rules: list) -> list[tuple[float, Color]]:
     from ...model.attributes.cascade import computed
     from ...model.units.lengths import Length
 
-    return [(min(max(float(Length.parse(stop.get("offset", 0)).value) / (PERCENT if "%" in str(stop.get("offset", ""))
+    return [(min(max(float(Length.from_string(stop.get("offset", 0)).value) / (PERCENT if "%" in str(stop.get("offset", ""))
              else 1.0), 0.0), 1.0), _stop_color(computed(stop, "stop-color", "black", rules)))
             for stop in server.iter("stop")]
 
@@ -121,7 +121,7 @@ def _shading(element: Element, to_page: Matrix, rules: list) -> Shading | None:
         raw = server.get(name)
         if raw is None:
             return default
-        length = Length.parse(raw)
+        length = Length.from_string(raw)
         return length.value / PERCENT if length.unit.value == "%" else length.value
 
     if server.tag == "linearGradient":
