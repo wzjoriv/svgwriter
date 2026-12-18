@@ -443,6 +443,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._page</span><span class="w"> </span><span class="kn">import</span> <span class="n">effect_length</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">PATH_EFFECTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">DASH_INTERVALS</span><span class="p">,</span>
@@ -694,6 +695,11 @@
     <span class="k">return</span> <span class="n">from_skia</span><span class="p">(</span><span class="n">outline</span><span class="p">)</span></div>
 
 
+
+<span class="n">PATH_EFFECTS</span><span class="p">(</span><span class="n">roughen</span><span class="p">)</span>
+<span class="n">PATH_EFFECTS</span><span class="p">(</span><span class="n">dash</span><span class="p">)</span>
+<span class="n">PATH_EFFECTS</span><span class="p">(</span><span class="n">stamp</span><span class="p">,</span> <span class="n">fills</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">PATH_EFFECTS</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">fills</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
 

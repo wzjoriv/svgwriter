@@ -432,7 +432,6 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
@@ -718,6 +717,8 @@
     <span class="n">importable</span> <span class="o">=</span> <span class="n">_module_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"module"</span><span class="p">])</span>
     <span class="n">version</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">importable</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span>
+
         <span class="k">try</span><span class="p">:</span>
             <span class="n">version</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"distribution"</span><span class="p">])</span>
         <span class="k">except</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">PackageNotFoundError</span><span class="p">:</span>

@@ -451,6 +451,7 @@
     <span class="n">INTERPOLATOR_LIBRARY</span><span class="p">,</span>
     <span class="n">MATERIAL_LIBRARY</span><span class="p">,</span>
     <span class="n">MOTION_HELPERS</span><span class="p">,</span>
+    <span class="n">PATH_EFFECT_LIBRARY</span><span class="p">,</span>
     <span class="n">SHAPE_3D_LIBRARY</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._points</span><span class="w"> </span><span class="kn">import</span> <span class="n">centered</span> <span class="k">as</span> <span class="n">centered_shape</span>
@@ -1640,7 +1641,7 @@
 <span class="n">MARKERS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">DefinitionPresets</span><span class="p">[</span><span class="n">Marker</span><span class="p">]]</span> <span class="o">=</span> <span class="n">DefinitionPresets</span><span class="p">(</span><span class="s2">"marker"</span><span class="p">,</span> <span class="n">_types</span><span class="p">(</span><span class="s2">"Marker"</span><span class="p">))</span>
 <span class="n">EFFECTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">EffectPresets</span><span class="p">(</span><span class="s2">"effect"</span><span class="p">,</span> <span class="n">FILTERS</span><span class="p">)</span>
 <span class="n">INTERACTIONS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">InteractionPresets</span><span class="p">(</span><span class="s2">"interaction"</span><span class="p">)</span>
-<span class="n">PATH_EFFECTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">PathEffectPresets</span><span class="p">(</span><span class="s2">"path_effect"</span><span class="p">)</span>
+<span class="n">PATH_EFFECTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">PathEffectPresets</span><span class="p">(</span><span class="s2">"path_effect"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">PATH_EFFECT_LIBRARY</span><span class="p">))</span>
 <span class="n">INTERPOLATORS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">InterpolatorPresets</span><span class="p">(</span><span class="s2">"interpolator"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">INTERPOLATOR_LIBRARY</span><span class="p">))</span>
 <span class="n">FONTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">FontPresets</span><span class="p">(</span><span class="s2">"font"</span><span class="p">)</span>
 <span class="n">EVENTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">EventPresets</span><span class="p">(</span>
