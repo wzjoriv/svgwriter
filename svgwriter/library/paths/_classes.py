@@ -22,7 +22,7 @@ from ._symbols import cross, heart, rounded_rect
 
 if TYPE_CHECKING:
     from ...model.transform import Matrix
-    from ...types import PointLike
+    from ...types import PointLike, RadiusLike
 
 __all__ = ["Arrow", "Cross", "Gear", "Heart", "RegularPolygon", "RoundedRect", "Spiral", "Wave"]
 
@@ -339,7 +339,7 @@ class RoundedRect(_Parametric, Path):
         Top-left corner.
     width, height : float
         Size.
-    radius : float or tuple of 4 floats, optional
+    radius : length or sequence of 4 lengths, optional
         One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``; radii that do not
         fit shrink together, as CSS ``border-radius`` does. Defaults to 0.
     **kwargs
@@ -363,7 +363,7 @@ class RoundedRect(_Parametric, Path):
     radius = _parameter("radius", "Corner radius, or four: top left, top right, bottom right, bottom left.")
 
     def __init__(self, x: float, y: float, width: float, height: float, *,
-                 radius: float | tuple[float, float, float, float] = 0, **kwargs: Any) -> None:
+                 radius: RadiusLike = 0, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._draw_from({"x": x, "y": y, "width": width, "height": height, "radius": radius})
 

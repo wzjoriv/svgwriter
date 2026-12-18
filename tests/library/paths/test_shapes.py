@@ -264,6 +264,21 @@ class TestRoundedRect:
         tab = builder.rounded_rect(0, 0, 80, 40, radius=(8, 4, 0, 0))
         assert str(tab.d) == "M8 0 L76 0 A4 4 0 0 1 80 4 L80 40 L0 40 L0 8 A8 8 0 0 1 8 0 Z"
 
+    def test_radii_take_length_strings_and_lengths(self) -> None:
+        tab = builder.rounded_rect(0, 0, 200, 200, radius=("1in", svg.Length(8), 0, "0.5in"))
+        assert str(tab.d).count("A") == 3
+        assert str(builder.rounded_rect(0, 0, 200, 200, radius="1in").d) == str(builder.rounded_rect(0, 0, 200, 200, radius=96).d)
+
+    def test_radius_lists_work_like_tuples(self) -> None:
+        assert str(builder.rounded_rect(0, 0, 80, 40, radius=[8, 4, 0, 0]).d) == str(
+            builder.rounded_rect(0, 0, 80, 40, radius=(8, 4, 0, 0)).d)
+
+    def test_wrong_counts_and_negative_radii_raise(self) -> None:
+        with pytest.raises(ValueError, match="one radius or four"):
+            builder.rounded_rect(0, 0, 80, 40, radius=(1, 2))
+        with pytest.raises(ValueError, match="negative"):
+            builder.rounded_rect(0, 0, 80, 40, radius=(1, 2, -3, 4))
+
     def test_square_corners_draw_a_plain_outline(self) -> None:
         assert str(builder.rounded_rect(0, 0, 80, 40).d) == "M0 0 L80 0 L80 40 L0 40 Z"
 
