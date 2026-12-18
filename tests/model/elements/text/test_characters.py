@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 import svgwriter as svg
+from svgwriter.model.elements.text import CharacterRange
 from svgwriter.ops._text_ops import layout_glyphs
 
 FONT = "Arial, DejaVu Sans, Liberation Sans, sans-serif"
@@ -264,7 +265,8 @@ class TestRangeAccessors:
         doc = svg.Document(200, 40)
         line = doc.text("Hello world", x=0, y=30)
         motion = line[6:11].animate.fade_in(1).spin(2)
-        assert motion.element is line[6:11].isolate()
+        word = line[6:11]
+        assert isinstance(word, CharacterRange) and motion.element is word.isolate()
         assert [child.tag for child in motion.element.children if not isinstance(child, str)][-2:] == [
             "animate", "animateTransform"]
         assert not any(getattr(child, "tag", "").startswith("anim") for child in line.children)
@@ -273,7 +275,9 @@ class TestRangeAccessors:
         doc = svg.Document(200, 40)
         line = doc.text("Hello world", x=0, y=30)
         layer = line[0:5].interact.hover(fill="tomato")
-        assert layer is line[0:5].isolate() and layer is not line
+        assert isinstance(layer, svg.Text)
+        hello = line[0:5]
+        assert isinstance(hello, CharacterRange) and layer is hello.isolate() and layer is not line
         assert f"#{layer.id}:hover {{ fill:tomato !important }}" in doc.to_string()
 
     def test_path_effect_reshapes_the_outline_and_leaves_the_text(self):
@@ -286,6 +290,7 @@ class TestRangeAccessors:
     def test_accessors_work_before_the_text_joins_a_document(self):
         line = svg.text("Hello world", x=0, y=30)
         layer = line[6:11].effect.neon(animate=False)
+        assert isinstance(layer, svg.Text)
         line[6:11].animate.fade_in(1)
         doc = svg.Document(200, 40)
         doc.add(line)

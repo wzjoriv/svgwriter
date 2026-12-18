@@ -43,6 +43,7 @@ def _box(slide, text=LONG, *, width=3.0, height=2.0, auto=MSO_AUTO_SIZE.NONE, wr
 
 def _blocks(data):
     doc = svg.formats.reader("pptx").read(data)
+    assert isinstance(doc, svg.Document)
     return doc, [element for element in doc.root.iter() if isinstance(element, PptxText)]
 
 

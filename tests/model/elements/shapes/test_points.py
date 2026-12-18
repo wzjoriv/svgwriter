@@ -43,9 +43,9 @@ def test_a_rect_takes_its_corner_as_a_point():
 def test_text_takes_its_position_as_keywords_only():
     for position in ((P,), (1, 2), ((1, 2),)):
         with pytest.raises(TypeError, match=r"position as x= and y="):
-            svg.Text("a", *position)
+            svg.Text("a", *position)  # type: ignore[arg-type]
     with pytest.raises(TypeError, match=r"TSpan\('Hi', x=10, y=20\)"):
-        svg.TSpan("a", (1, 2))
+        svg.TSpan("a", (1, 2))  # type: ignore[arg-type]
 
 
 def test_use_and_image_take_a_point():

@@ -102,7 +102,7 @@ class TestFilters:
 
     def test_long_shadow_covers_its_length(self) -> None:
         offsets = [p for p in svg.filters.long_shadow(angle=0, length=10) if p.tag == "feOffset"]
-        assert sum(p.get("dx") for p in offsets) == pytest.approx(10)
+        assert sum(float(str(p.get("dx"))) for p in offsets) == pytest.approx(10)
 
     def test_goo_bridges_nearby_shapes(self) -> None:
         doc = svg.Document(80, 40)

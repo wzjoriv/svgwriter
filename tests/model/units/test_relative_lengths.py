@@ -50,13 +50,14 @@ def test_reads_never_fail_unhelpfully(where, kind):
 @pytest.mark.parametrize("fmt", ("svg", "png", "pdf", "eps", "pptx", "docx"))
 def test_every_exporter_writes_relative_content(where, fmt):
     doc, _ = _placed(where, svg.rect(0, 0, "50%", "25%", fill="red"))
-    assert doc.export(fmt)
+    assert doc is not None and doc.export(fmt)
 
 
 @pytest.mark.parametrize("where", ("auto", "sized", "nested"))
 def test_draw_on_matplotlib(where):
     plt = pytest.importorskip("matplotlib.pyplot")
     doc, _ = _placed(where, svg.rect(0, 0, "50%", "25%", fill="red"))
+    assert doc is not None
     figure, axes = plt.subplots()
     try:
         assert doc.draw_on(axes)
@@ -94,7 +95,8 @@ def test_em_and_ex_use_the_inherited_font_size():
     group = svg.group(font_size=10)
     box = group.add(svg.rect(0, 0, "2em", "2ex"))
     assert (box.bbox.width, box.bbox.height) == (20.0, 10.0)
-    assert svg.rect(0, 0, "1em", 1).bbox.width == 16.0
+    one_em = svg.rect(0, 0, "1em", 1).bbox
+    assert one_em is not None and one_em.width == 16.0
 
 
 def test_percent_inside_layouts():

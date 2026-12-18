@@ -1,18 +1,13 @@
 {
  "tests/_document/test_converters.py": {
-  "reportArgumentType": 5,
-  "reportCallIssue": 1
+  "reportArgumentType": 5
  },
  "tests/_document/test_document.py": {
   "reportArgumentType": 3,
   "reportIndexIssue": 1,
   "reportOptionalMemberAccess": 3
  },
- "tests/_document/test_draw_on_fidelity.py": {
-  "reportAttributeAccessIssue": 1
- },
  "tests/_document/test_github_display.py": {
-  "reportAttributeAccessIssue": 2,
   "reportMissingImports": 2
  },
  "tests/_document/test_notebook_markup.py": {
@@ -21,7 +16,7 @@
   "reportOptionalSubscript": 2
  },
  "tests/_document/test_previews.py": {
-  "reportAttributeAccessIssue": 5,
+  "reportAttributeAccessIssue": 1,
   "reportOperatorIssue": 4,
   "reportOptionalMemberAccess": 2
  },
@@ -48,7 +43,6 @@
   "reportOptionalMemberAccess": 4
  },
  "tests/_internal/_animation/test_snapshot.py": {
-  "reportCallIssue": 1,
   "reportOptionalMemberAccess": 2
  },
  "tests/_internal/_color/test_icc_output.py": {
@@ -76,12 +70,6 @@
  },
  "tests/_internal/test_boxes.py": {
   "reportOptionalMemberAccess": 2
- },
- "tests/_internal/test_losses.py": {
-  "reportAttributeAccessIssue": 2
- },
- "tests/_internal/test_registry.py": {
-  "reportAttributeAccessIssue": 1
  },
  "tests/demos/test_notebooks.py": {
   "reportMissingImports": 1
@@ -124,7 +112,6 @@
  },
  "tests/formats/export/_office/test_pptx_text_boxes.py": {
   "reportArgumentType": 25,
-  "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 1
  },
  "tests/formats/export/_office/test_word.py": {
@@ -146,7 +133,6 @@
  },
  "tests/formats/export/_raster/test_raster_formats.py": {
   "reportArgumentType": 10,
-  "reportAttributeAccessIssue": 1,
   "reportOperatorIssue": 2,
   "reportOptionalMemberAccess": 1
  },
@@ -163,7 +149,7 @@
   "reportOperatorIssue": 9
  },
  "tests/formats/export/_vector/test_pdf_device.py": {
-  "reportArgumentType": 103,
+  "reportArgumentType": 100,
   "reportAttributeAccessIssue": 1,
   "reportCallIssue": 3,
   "reportOperatorIssue": 8,
@@ -173,14 +159,13 @@
   "reportOptionalCall": 9
  },
  "tests/formats/export/_vector/test_pdf_paint.py": {
-  "reportArgumentType": 1,
   "reportAttributeAccessIssue": 5
  },
  "tests/formats/export/_vector/test_pdf_sampled.py": {
   "reportArgumentType": 3
  },
  "tests/formats/export/_vector/test_pdf_spaces.py": {
-  "reportArgumentType": 2,
+  "reportArgumentType": 1,
   "reportAttributeAccessIssue": 1
  },
  "tests/formats/export/_vector/test_pdf_static_fonts.py": {
@@ -201,7 +186,6 @@
  },
  "tests/formats/export/_vector/test_tikz_round_trip.py": {
   "reportArgumentType": 2,
-  "reportAttributeAccessIssue": 1,
   "reportOperatorIssue": 3,
   "reportReturnType": 1
  },
@@ -228,9 +212,6 @@
  "tests/formats/export/test_html.py": {
   "reportArgumentType": 4,
   "reportOperatorIssue": 4
- },
- "tests/formats/export/test_image_fallback.py": {
-  "reportAttributeAccessIssue": 1
  },
  "tests/formats/export/test_pages.py": {
   "reportArgumentType": 6,
@@ -270,7 +251,6 @@
  },
  "tests/formats/export/test_vector_fallback.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 1,
   "reportOperatorIssue": 1
  },
  "tests/formats/inkscape/test_extension.py": {
@@ -296,34 +276,26 @@
   "reportCallIssue": 2,
   "reportOptionalMemberAccess": 1
  },
- "tests/integration/conftest.py": {
-  "reportCallIssue": 2
- },
  "tests/integration/test_motion_themes.py": {
   "reportArgumentType": 2,
   "reportOptionalMemberAccess": 5
  },
  "tests/integration/test_path_tools_layout.py": {
-  "reportCallIssue": 1,
-  "reportOptionalMemberAccess": 7
+  "reportOptionalMemberAccess": 2
  },
  "tests/integration/test_presets_scene.py": {
   "reportArgumentType": 79,
-  "reportCallIssue": 1,
   "reportOptionalMemberAccess": 1
  },
  "tests/integration/test_reopened_themed_svg.py": {
-  "reportAttributeAccessIssue": 3,
-  "reportCallIssue": 1
+  "reportAttributeAccessIssue": 3
  },
  "tests/integration/test_themed_layout.py": {
   "reportArgumentType": 9,
-  "reportCallIssue": 2,
-  "reportOptionalMemberAccess": 8
+  "reportOptionalMemberAccess": 6
  },
  "tests/integration/test_typeface_layout.py": {
-  "reportCallIssue": 8,
-  "reportOptionalMemberAccess": 4
+  "reportOptionalMemberAccess": 2
  },
  "tests/integration/test_units_layout.py": {
   "reportArgumentType": 7,
@@ -341,18 +313,16 @@
   "reportOptionalOperand": 1
  },
  "tests/library/effects/test_effects.py": {
-  "reportArgumentType": 90,
-  "reportAttributeAccessIssue": 40,
-  "reportCallIssue": 4,
+  "reportArgumentType": 89,
+  "reportAttributeAccessIssue": 36,
   "reportOptionalMemberAccess": 20
  },
  "tests/library/filters/test_presets.py": {
   "reportArgumentType": 2,
-  "reportAttributeAccessIssue": 48,
+  "reportAttributeAccessIssue": 9,
   "reportOptionalMemberAccess": 1
  },
  "tests/library/fonts/test_builder.py": {
-  "reportCallIssue": 3,
   "reportInvalidTypeForm": 1,
   "reportMissingImports": 1
  },
@@ -386,7 +356,6 @@
  },
  "tests/library/paths/test_multi.py": {
   "reportArgumentType": 78,
-  "reportCallIssue": 1,
   "reportOptionalMemberAccess": 3
  },
  "tests/library/paths/test_parametric.py": {
@@ -405,8 +374,7 @@
   "reportCallIssue": 2
  },
  "tests/library/paths/test_text_motion.py": {
-  "reportAttributeAccessIssue": 9,
-  "reportCallIssue": 1
+  "reportAttributeAccessIssue": 9
  },
  "tests/library/registry/test_events.py": {
   "reportAttributeAccessIssue": 2,
@@ -416,13 +384,10 @@
  "tests/library/test_browsing.py": {
   "reportOptionalOperand": 2
  },
- "tests/library/test_catalogues.py": {
-  "reportAttributeAccessIssue": 2
- },
  "tests/library/test_components.py": {
   "reportArgumentType": 3,
-  "reportAttributeAccessIssue": 6,
-  "reportCallIssue": 13,
+  "reportAttributeAccessIssue": 5,
+  "reportCallIssue": 7,
   "reportGeneralTypeIssues": 1,
   "reportIndexIssue": 1,
   "reportOptionalMemberAccess": 2,
@@ -430,7 +395,7 @@
  },
  "tests/library/test_paints.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 6,
+  "reportAttributeAccessIssue": 3,
   "reportOptionalMemberAccess": 7
  },
  "tests/model/attributes/test_cascade.py": {
@@ -441,7 +406,6 @@
   "reportArgumentType": 3
  },
  "tests/model/attributes/test_style_cache.py": {
-  "reportCallIssue": 1,
   "reportOptionalMemberAccess": 2,
   "reportOptionalSubscript": 1
  },
@@ -466,43 +430,31 @@
   "reportArgumentType": 2,
   "reportOperatorIssue": 2
  },
- "tests/model/elements/_behavior/test_box_cache.py": {
-  "reportAttributeAccessIssue": 1,
-  "reportCallIssue": 1
- },
  "tests/model/elements/_behavior/test_convert.py": {
   "reportArgumentType": 1,
   "reportOptionalMemberAccess": 1
  },
  "tests/model/elements/_behavior/test_coordinate_spaces.py": {
-  "reportArgumentType": 1,
-  "reportCallIssue": 1
+  "reportArgumentType": 1
  },
  "tests/model/elements/_behavior/test_hover_styles.py": {
-  "reportAttributeAccessIssue": 3,
+  "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 3
  },
  "tests/model/elements/_behavior/test_operators.py": {
-  "reportCallIssue": 2,
   "reportOperatorIssue": 1
  },
  "tests/model/elements/_behavior/test_pivots.py": {
   "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 2
  },
- "tests/model/elements/_behavior/test_relative_placement.py": {
-  "reportAttributeAccessIssue": 1,
-  "reportCallIssue": 8,
-  "reportOptionalMemberAccess": 1
- },
  "tests/model/elements/_behavior/test_transformable.py": {
   "reportArgumentType": 8,
-  "reportCallIssue": 2,
   "reportOperatorIssue": 3,
-  "reportOptionalMemberAccess": 8
+  "reportOptionalMemberAccess": 1
  },
  "tests/model/elements/_behavior/test_visual_bbox.py": {
-  "reportAttributeAccessIssue": 8,
+  "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 3
  },
  "tests/model/elements/animation/test_event_animations.py": {
@@ -513,7 +465,6 @@
  },
  "tests/model/elements/animation/test_parameter_animations.py": {
   "reportArgumentType": 8,
-  "reportCallIssue": 1,
   "reportIndexIssue": 3
  },
  "tests/model/elements/animation/test_per_interval_ease.py": {
@@ -525,7 +476,6 @@
  },
  "tests/model/elements/core/test_add_animation.py": {
   "reportArgumentType": 2,
-  "reportCallIssue": 2,
   "reportOptionalMemberAccess": 1
  },
  "tests/model/elements/core/test_adding.py": {
@@ -535,33 +485,20 @@
  "tests/model/elements/core/test_aliases_shortcuts.py": {
   "reportCallIssue": 1
  },
- "tests/model/elements/core/test_constructors.py": {
-  "reportAttributeAccessIssue": 1,
-  "reportCallIssue": 2
- },
- "tests/model/elements/core/test_document_ids.py": {
-  "reportAttributeAccessIssue": 2
- },
- "tests/model/elements/core/test_document_sharing.py": {
-  "reportAttributeAccessIssue": 2
- },
  "tests/model/elements/core/test_drawing_order.py": {
-  "reportAttributeAccessIssue": 1,
-  "reportCallIssue": 1
+  "reportAttributeAccessIssue": 1
  },
  "tests/model/elements/core/test_elements.py": {
   "reportArgumentType": 17,
-  "reportCallIssue": 3,
-  "reportOperatorIssue": 3,
-  "reportOptionalMemberAccess": 2,
+  "reportCallIssue": 2,
+  "reportOptionalMemberAccess": 1,
   "reportOptionalSubscript": 1
  },
  "tests/model/elements/core/test_signatures.py": {
-  "reportArgumentType": 3
+  "reportArgumentType": 1
  },
  "tests/model/elements/filters/test_filter_operators.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 13,
   "reportOptionalMemberAccess": 1
  },
  "tests/model/elements/filters/test_filter_sources.py": {
@@ -571,7 +508,6 @@
   "reportArgumentType": 1
  },
  "tests/model/elements/paint/test_marker_sharing.py": {
-  "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 3
  },
  "tests/model/elements/shapes/test_connector.py": {
@@ -579,7 +515,7 @@
   "reportOptionalMemberAccess": 2
  },
  "tests/model/elements/shapes/test_points.py": {
-  "reportArgumentType": 5,
+  "reportArgumentType": 4,
   "reportOptionalMemberAccess": 2
  },
  "tests/model/elements/shapes/test_short_forms.py": {
@@ -605,14 +541,7 @@
  "tests/model/elements/text/test_characters.py": {
   "reportArgumentType": 1,
   "reportAttributeAccessIssue": 17,
-  "reportCallIssue": 13,
   "reportOptionalMemberAccess": 1
- },
- "tests/model/elements/text/test_text_shaping_extra.py": {
-  "reportCallIssue": 3
- },
- "tests/model/elements/text/test_text_spacing.py": {
-  "reportCallIssue": 2
  },
  "tests/model/elements/text/test_textkern.py": {
   "reportOptionalMemberAccess": 4
@@ -631,7 +560,6 @@
  "tests/model/layout/test_layout.py": {
   "reportArgumentType": 5,
   "reportAttributeAccessIssue": 5,
-  "reportCallIssue": 6,
   "reportGeneralTypeIssues": 2,
   "reportOptionalMemberAccess": 33
  },
@@ -645,7 +573,6 @@
   "reportOptionalMemberAccess": 16
  },
  "tests/model/layout/test_layout_cache.py": {
-  "reportCallIssue": 3,
   "reportOptionalMemberAccess": 2
  },
  "tests/model/layout/test_layout_content.py": {
@@ -657,13 +584,11 @@
  },
  "tests/model/layout/test_layout_order.py": {
   "reportArgumentType": 4,
-  "reportAttributeAccessIssue": 3,
   "reportCallIssue": 3,
   "reportOptionalMemberAccess": 12
  },
  "tests/model/layout/test_layout_sizing.py": {
-  "reportAttributeAccessIssue": 5,
-  "reportCallIssue": 2,
+  "reportAttributeAccessIssue": 2,
   "reportOptionalMemberAccess": 73
  },
  "tests/model/theme/test_dark.py": {
@@ -672,8 +597,7 @@
  },
  "tests/model/theme/test_elevation.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 5,
-  "reportCallIssue": 6,
+  "reportAttributeAccessIssue": 3,
   "reportIndexIssue": 1,
   "reportOptionalMemberAccess": 2
  },
@@ -691,7 +615,7 @@
   "reportAttributeAccessIssue": 10
  },
  "tests/model/theme/test_output.py": {
-  "reportAttributeAccessIssue": 3
+  "reportAttributeAccessIssue": 2
  },
  "tests/model/theme/test_path_effects.py": {
   "reportArgumentType": 1,
@@ -700,7 +624,7 @@
   "reportOptionalSubscript": 2
  },
  "tests/model/theme/test_recipes.py": {
-  "reportAttributeAccessIssue": 7,
+  "reportAttributeAccessIssue": 4,
   "reportOptionalMemberAccess": 3
  },
  "tests/model/theme/test_sheet.py": {
@@ -723,17 +647,8 @@
  "tests/model/transform/test_transform_3d.py": {
   "reportArgumentType": 4,
   "reportAttributeAccessIssue": 9,
-  "reportCallIssue": 1,
   "reportOperatorIssue": 1,
   "reportOptionalMemberAccess": 16
- },
- "tests/model/units/test_quantity.py": {
-  "reportArgumentType": 1,
-  "reportCallIssue": 1
- },
- "tests/model/units/test_relative_lengths.py": {
-  "reportArgumentType": 1,
-  "reportOptionalMemberAccess": 2
  },
  "tests/model/units/test_unit_arrays.py": {
   "reportArgumentType": 1,
@@ -754,12 +669,11 @@
   "reportOptionalMemberAccess": 3
  },
  "tests/motion/video/test_scene.py": {
-  "reportCallIssue": 4,
   "reportOptionalMemberAccess": 2
  },
  "tests/motion/video/test_smil.py": {
   "reportArgumentType": 10,
-  "reportAttributeAccessIssue": 3,
+  "reportAttributeAccessIssue": 2,
   "reportOptionalMemberAccess": 2
  },
  "tests/motion/video/test_video.py": {
@@ -790,18 +704,12 @@
   "reportOperatorIssue": 4,
   "reportOptionalMemberAccess": 1
  },
- "tests/ops/test_fonts.py": {
-  "reportCallIssue": 4
- },
  "tests/ops/test_interpolate.py": {
   "reportAttributeAccessIssue": 5,
   "reportOptionalMemberAccess": 3
  },
  "tests/ops/test_linked_images.py": {
   "reportOptionalMemberAccess": 1
- },
- "tests/ops/test_markers.py": {
-  "reportAttributeAccessIssue": 1
  },
  "tests/ops/test_path_effects.py": {
   "reportArgumentType": 1,
@@ -811,13 +719,10 @@
   "reportReturnType": 1
  },
  "tests/ops/test_typeface.py": {
-  "reportArgumentType": 1,
-  "reportCallIssue": 3,
   "reportOptionalMemberAccess": 2
  },
  "tests/ops/test_wireframe.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 1
  },
  "tests/test_api_shapes.py": {
@@ -857,12 +762,10 @@
  },
  "tests/tools/widgets/test_element.py": {
   "reportAttributeAccessIssue": 1,
-  "reportCallIssue": 2,
   "reportOptionalMemberAccess": 1
  },
  "tests/tools/widgets/test_interact.py": {
   "reportAttributeAccessIssue": 1,
-  "reportCallIssue": 3,
   "reportOperatorIssue": 3
  },
  "tests/tools/widgets/test_sweep.py": {

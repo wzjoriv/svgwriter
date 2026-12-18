@@ -13,6 +13,7 @@ def boxes(*sizes):
 
 def corner(element):
     box = element.bbox
+    assert box is not None
     return (round(box.x, 6), round(box.y, 6))
 
 
@@ -73,6 +74,7 @@ def test_padding_forms(padding, expected):
     (a,) = boxes((10, 10))
     stack = svg.VStack(a, padding=padding)
     box = stack.bbox
+    assert box is not None
     assert (*corner(a), box.width, box.height) == expected
 
 
@@ -317,9 +319,11 @@ def test_grid_placement_errors():
     grid.span(key, columns=2, column=1)
     with pytest.raises(ValueError, match="does not fit"):
         _ = grid.bbox
+        assert _ is not None
     other = grid.add(svg.rect(0, 0, 1, 1))
     grid.span(key, columns=1 / 999)
     grid.span(other, columns=1 / 1000)
     with pytest.raises(ValueError, match="common step"):
         _ = grid.bbox
+        assert _ is not None
     assert auto_place([(1, 1), (1, 1)], 2, [(None, 0), (None, 0)]) == [(0, 0), (1, 0)]

@@ -75,7 +75,7 @@ def test_docx_stacks_text_above_earlier_shapes_in_word_z_order():
 
     doc = svg.Document(100, 50)
     doc.rect(0, 0, 100, 50, fill="#ddeeff")
-    doc.text("Hi", 10, 30)
+    doc.text("Hi", x=10, y=30)
     data = doc.export("docx")
     assert isinstance(data, bytes)
     xml = zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml").decode()

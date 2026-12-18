@@ -58,7 +58,9 @@ def test_non_content_keeps_its_place():
 
 def test_text_nodes_keep_their_places():
     text = svg.text("a", svg.tspan("b"), "c", svg.tspan("d"))
-    text.children[1].to_front()
+    tspan = text.children[1]
+    assert isinstance(tspan, svg.Element)
+    tspan.to_front()
     assert text.text_content == "adcb"
 
 

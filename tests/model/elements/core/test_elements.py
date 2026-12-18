@@ -423,7 +423,7 @@ def test_rasterize_square_size_and_wide_int_pixels() -> None:
 def test_notebook_display_is_a_fitted_standalone_svg_and_png() -> None:
     grad = svg.LinearGradient.horizontal("gold", "red")
     shape = svg.circle(30, 30, 10, fill=grad)
-    text = shape._repr_svg_()
+    text = shape._repr_svg_() or ""
     assert text.startswith("<svg") and "linearGradient" in text and 'viewBox="18 18 24 24"' in text and 'width="200"' in text
     assert shape._repr_png_()[:4] == b"\x89PNG"
     assert shape.parent is None and svg.Svg()._repr_svg_().startswith("<svg")
@@ -436,7 +436,7 @@ def test_notebook_shows_text_for_elements_that_draw_nothing() -> None:
 
 
 def test_notebook_html_keeps_text_selectable() -> None:
-    html = svg.text("Copy me", x=0, y=20)._repr_html_()
+    html = svg.text("Copy me", x=0, y=20)._repr_html_() or ""
     assert html.startswith("<div") and "<text" in html and "Copy me" in html
     assert svg.circle(1, 1, 0)._repr_html_() is None
     doc = svg.Document(40, 20)
