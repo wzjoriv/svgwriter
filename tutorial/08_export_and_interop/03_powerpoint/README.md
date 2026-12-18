@@ -12,7 +12,8 @@ import svgwriter as svg
 
 A slide is a document. The theme gives every slide the same look, and each shape stays editable in PowerPoint.
 This one is the light theme with a white background, near-black ink, one blue accent and a big title.
-`slide` returns the slide and its title, so the rest of the slide can be placed from the title.
+`slide` returns the slide and its title, so the rest of the slide can be placed from the title. The
+subtitle's `baseline_left` goes two subtitle lines under the title's, so every slide has the same spacing.
 
 ```python
 WIDTH, HEIGHT, MARGIN = 480, 270, 36
@@ -25,11 +26,16 @@ THEME = svg.themes.get("light").replace(
 
 def slide(title: str, subtitle: str, *, y: float = 64, size: float = 30,
           subtitle_size: float = 12) -> tuple[svg.Document, svg.Text]:
-    """An empty slide with a bold title, *size* units tall, and a quiet subtitle 12 units under it."""
+    """An empty slide with a bold title, *size* units tall, and a quiet subtitle under it.
+
+    The subtitle hangs from the title's baseline, not its ink, so it sits the same distance under a title
+    with descenders ("How Pip dances") as under one without ("The model").
+    """
     doc = svg.Document(WIDTH, HEIGHT, theme=THEME)
     doc.rect(0, 0, WIDTH, HEIGHT).as_role("background")
     heading = doc.text(title, x=MARGIN, y=y, font_size=size).as_role("title")
-    doc.text(subtitle).as_role("subtitle").update(font_size=subtitle_size).below(heading, gap=12, align="left")
+    line = doc.text(subtitle).as_role("subtitle").update(font_size=subtitle_size)
+    line.baseline_left = heading.baseline_left + (0, 2 * subtitle_size)
     return doc, heading
 ```
 

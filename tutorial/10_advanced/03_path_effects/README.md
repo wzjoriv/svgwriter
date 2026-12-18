@@ -31,7 +31,7 @@ doc
 arrow head every 40 units shows the way.
 
 ```python
-trail = svg.path("M90 170 C130 90 200 200 250 120 S320 80 330 150", fill="none", stroke=INK, stroke_width=2.5)
+trail = svg.path("M90 170 C130 90 200 200 250 120 S310 80 305 145", fill="none", stroke=INK, stroke_width=2.5)
 doc.add(trail.clone().dash(8, 6))
 arrow = svg.polygon([(-5, -5), (6, 0), (-5, 5)])
 doc.add(trail.clone().update(fill=INK).stamp(arrow, 40, offset=20))
@@ -68,7 +68,7 @@ def spikes(data: svg.PathData, *, points: int = 8, depth: float = 0.5) -> svg.Pa
     return svg.polygon(corners).to_path().get("d")
 
 
-compass = svg.circle(360, 50, 30, fill=INK).path_effect("spikes", points=8, depth=0.35)
+compass = svg.circle(380, 48, 26, fill=INK).path_effect("spikes", points=8, depth=0.35)
 doc.add(compass)
 north = doc.text("N", font_size=14, font_weight="bold", fill=INK, font_family="Georgia, serif")
 north.bottom_center = compass.top_center - (0, 4)
@@ -81,7 +81,7 @@ Mark the treasure with an X, roughened like the rest so it looks drawn with the 
 
 ```python
 for dx in (-1, 1):
-    doc.add(svg.line(330 - 10 * dx, 140, 330 + 10 * dx, 160, stroke="#b91c1c", stroke_width=4).roughen(4, 1.5))
+    doc.add(svg.line(305 - 10 * dx, 135, 305 + 10 * dx, 155, stroke="#b91c1c", stroke_width=4).roughen(4, 1.5))
 doc
 ```
 

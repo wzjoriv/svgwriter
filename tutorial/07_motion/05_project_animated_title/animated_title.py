@@ -22,7 +22,7 @@ import svgwriter as svg
 WIDTH, HEIGHT = 400, 225
 SPACE, TEXT, GOLD, MOON = "#0b1026", "#f8fafc", "#fde68a", "#e2e8f0"
 FONT = "Arial, Helvetica, sans-serif"
-CENTER, PLANET_R, RING_R, MOON_R = (102, 114), 40, 70, 88
+CENTER, PLANET_R, RING_R, MOON_R = (102, 114), 40, 70, 82
 TILT, SQUASH = -14, 0.26
 
 
@@ -58,9 +58,10 @@ def orbit(element: svg.Element, seconds: float, *, front: bool = True, period: f
 
 
 # %% [markdown]
-# The scene builds everything once, back to front: the sky, the far half of the ring and the far moon, the
-# planet, then the near half of the ring and the near moon. Both ring halves draw themselves, one after the
-# other, so the ring closes round the planet. The title types out, the subtitle fades in under it and the
+# The scene builds everything once, back to front: the sky and a soft glow, the far half of the ring and the
+# far moon, the planet, then the near half of the ring and the near moon. Each half is a wide faint band under
+# a thin bright line, and the far half is a darker gold, as if in the planet's shadow. Both halves draw
+# themselves, one after the other, so the ring closes round the planet. The title types out, the subtitle fades in under it and the
 # star wobbles with the built-in `wiggle`.
 
 # %%
@@ -74,16 +75,22 @@ class Title(svg.Scene):
             if 196 < x < 392 and 70 < y < 150:  # keep the sky behind the words clear
                 continue
             doc.circle(x, y, 0.6 + index % 3 * 0.4, fill=TEXT, opacity=0.35 + index % 3 * 0.2)
-        ring = {"fill": "none", "stroke": GOLD, "stroke_width": 5, "stroke_linecap": "round"}
-        back = doc.path(half_ring(front=False), opacity=0.75, **ring)
-        doc.circle(0, 0, 8, fill=MOON).animate.orbit(front=False)
-        glow = svg.RadialGradient(svg.Stop(0, "#c4b5fd"), svg.Stop(0.55, "#7c3aed"), svg.Stop(1, "#3b0764"),
-                                  cx=0.35, cy=0.3, r=0.85)
-        doc.circle(*CENTER, PLANET_R, fill=glow)
-        front = doc.path(half_ring(front=True), **ring)
-        doc.circle(0, 0, 8, fill=MOON).animate.orbit(front=True)
-        back.animate.draw(0.7)
-        front.animate.draw(0.7, begin=0.7)
+        halo = svg.RadialGradient(svg.Stop(0.55, "#7c3aed", stop_opacity=0.35), svg.Stop(1, "#7c3aed", stop_opacity=0))
+        doc.circle(*CENTER, PLANET_R * 1.6, fill=halo)
+        moon = svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "#94a3b8"), cx=0.35, cy=0.3)
+        bands = []
+        for front in (False, True):
+            if front:
+                glow = svg.RadialGradient(svg.Stop(0, "#c4b5fd"), svg.Stop(0.55, "#7c3aed"),
+                                          svg.Stop(1, "#3b0764"), cx=0.35, cy=0.3, r=0.85)
+                doc.circle(*CENTER, PLANET_R, fill=glow)
+            colour = GOLD if front else "#b7954a"
+            for width, opacity in ((10, 0.25), (3, 1)):
+                bands.append((front, doc.path(half_ring(front), fill="none", stroke=colour,
+                                              stroke_width=width, opacity=opacity)))
+            doc.circle(0, 0, 7, fill=moon).animate.orbit(front=front)
+        for front, band in bands:
+            band.animate.draw(0.7, begin=0.7 if front else 0)
         title = doc.text("Space Notes", font_size=30, font_weight="bold", fill=TEXT, font_family=FONT)
         title.bottom_left = (204, 110)
         title.animate.typewriter(1.2, begin=0.6)
