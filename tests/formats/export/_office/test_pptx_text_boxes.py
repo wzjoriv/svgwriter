@@ -15,6 +15,7 @@ from pptx.util import Emu, Inches, Pt  # noqa: E402
 from svgwriter.formats.export._office._constants import A_NS, THEME_RELATIONSHIP  # noqa: E402
 from svgwriter.formats.export._office._pptx_paragraphs import plain_paragraphs  # noqa: E402
 from svgwriter.formats.export._office._pptx_text import PptxText  # noqa: E402
+from svgwriter.formats.export._office._pptx_textbox import ascent_share  # noqa: E402
 
 LONG = "A long paragraph that should wrap inside its box rather than run off the edge of the slide."
 
@@ -45,6 +46,12 @@ def _blocks(data):
     return doc, [element for element in doc.root.iter() if isinstance(element, PptxText)]
 
 
+def _ascent(block, size=24):
+    """Where PowerPoint puts the first baseline of *block* below the top inset."""
+    run = block.paragraphs[0].runs[0]
+    return size * 1.2 * ascent_share(run.family, bold=run.bold, italic=run.italic)
+
+
 def _spans(block):
     return [element for element in block.iter() if element.tag == "tspan"]
 
@@ -73,7 +80,7 @@ def test_the_vertical_anchor_places_the_text(anchor, share):
     _, (block,) = _blocks(_deck(build))
     baseline = float(_spans(block)[0].get("y"))
     free = 288 - 9.6 - 24 * 1.2
-    assert baseline == pytest.approx(4.8 + free * share + 24 * 0.9)
+    assert baseline == pytest.approx(4.8 + free * share + _ascent(block))
 
 
 def test_insets_move_the_text():
@@ -84,7 +91,7 @@ def test_insets_move_the_text():
     _, (block,) = _blocks(_deck(build))
     assert block.settings.insets[:2] == (48.0, 24.0)
     first = _spans(block)[0]
-    assert float(first.get("x")) == 48.0 and float(first.get("y")) == pytest.approx(24 + 24 * 0.9)
+    assert float(first.get("x")) == 48.0 and float(first.get("y")) == pytest.approx(24 + _ascent(block))
 
 
 def test_line_spacing_spreads_the_lines():
@@ -362,3 +369,30 @@ def test_title_placeholders_read_in_the_theme_heading_font():
     assert fonts["+mj-lt"] == "Georgia"
     families = {block.lines[0]: block.paragraphs[0].runs[0].family for block in blocks}
     assert families == {"Heading": fonts["+mj-lt"], "Subtitle": fonts["+mn-lt"]}
+
+
+@pytest.mark.parametrize("family", ["Arial", "Times New Roman", "Georgia", "Yu Gothic"])
+def test_free_text_sits_on_its_baseline_by_the_font_ascent_share(family):
+    doc = svg.Document(200, 100)
+    doc.text("H", x=10, y=60, font_size=48, font_family=family)
+    data = svg.export.export(doc, "pptx")
+    assert isinstance(data, bytes)
+    deck = pptx.Presentation(io.BytesIO(data))
+    shape = next(shape for shape in deck.slides[0].shapes if shape.has_text_frame)
+    scale = deck.slide_width / 200
+    assert (shape.top + shape.height * ascent_share(family)) / scale == pytest.approx(60, abs=0.01)
+    end = shape.text_frame._txBody.find(f".//{{{A_NS}}}endParaRPr")
+    assert end.get("sz") == "3600" and end.find(f"{{{A_NS}}}latin").get("typeface") == family
+
+
+def test_box_paragraphs_end_in_their_own_font_and_place_the_first_baseline_by_it():
+    box = PptxText(plain_paragraphs("H", 48, family="Georgia"), width=100, height=100)
+    doc = svg.Document(200, 200)
+    doc.add(box)
+    data = svg.export.export(doc, "pptx")
+    _, (back,) = _blocks(data)
+    baseline = _spans(back)[0].get("y")
+    assert baseline is not None and float(baseline) == pytest.approx(4.8 + _ascent(back, 48), abs=0.01)
+    body = _body(data)[0]
+    end = body.find(f".//{{{A_NS}}}endParaRPr")
+    assert end.find(f"{{{A_NS}}}latin").get("typeface") == "Georgia"

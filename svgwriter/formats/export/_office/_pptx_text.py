@@ -22,6 +22,7 @@ from ._constants import (
     WORD_SPACE_RE,
 )
 from ._pptx_paragraphs import BoxSettings, TextParagraph, TextRun, number_label, plain_paragraphs
+from ._pptx_textbox import ascent_share
 
 __all__ = ["PptxText"]
 
@@ -338,7 +339,9 @@ class PptxText(TextBlock):
             for number, line in enumerate(lines):
                 step = paragraph.line_points if paragraph.line_points is not None else line.size * LINE_HEIGHT * spacing
                 lead = line.pieces[0][1] if line.pieces else (paragraph.runs[0] if paragraph.runs else None)
-                baseline = round(y + step - (LINE_HEIGHT - ASCENT) * line.size, TEXT_DIGITS)
+                below = 1.0 - (ascent_share(lead.family, bold=lead.bold, italic=lead.italic) if lead is not None
+                               else ASCENT / LINE_HEIGHT)
+                baseline = round(y + step - LINE_HEIGHT * below * line.size, TEXT_DIGITS)
                 shift = paragraph.margin + (paragraph.indent if number == 0 else 0.0)
                 free = (across - shift - line.width) if width is not None else 0.0
                 x = round(pad.left + shift + max(free, 0.0) * ALIGN_SHARES.get(paragraph.align, 0.0), TEXT_DIGITS)

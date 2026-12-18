@@ -13,7 +13,7 @@ from ...._internal._math._constants import M_NS
 __all__ = [
     "JUSTIFIED",
 
-    "GUIDE_DIGITS", "TEXT_INSETS", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
+    "GUIDE_DIGITS", "TEXT_INSETS", "OS2_TABLE", "WIN_METRICS", "THEME_BODY_TYPEFACE", "SHARE_CACHE", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
     "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "TITLE_PLACEHOLDERS", "HEADING_FONT", "BODY_FONT", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "Z_ORDER_BASE", "GENERIC_FONTS",
@@ -76,6 +76,14 @@ ROUND_RECT_ADJUST: Final = 16667
 EMU_PER_POINT: Final = round(EMU_PER_INCH / PT_PER_INCH)
 LINE_HEIGHT: Final = 1.2
 ASCENT: Final = 0.9
+OS2_TABLE: Final = "OS/2"
+"""Tag of the font table holding the Windows ascent and descent PowerPoint splits a line by."""
+WIN_METRICS: Final = slice(74, 78)
+"""Bytes of ``usWinAscent`` and ``usWinDescent`` (two big-endian uint16) in the ``OS/2`` table."""
+THEME_BODY_TYPEFACE: Final = "Calibri"
+"""Body typeface of the deck theme, set on runs that name no typeface of their own."""
+SHARE_CACHE: Final = 256
+"""Families whose ascent share is remembered."""
 GENERIC_FONTS: Final = {"sans-serif": "Arial", "serif": "Times New Roman", "monospace": "Courier New",
                         "system-ui": "Segoe UI", "cursive": "Comic Sans MS"}
 A_NS: Final = "http://schemas.openxmlformats.org/drawingml/2006/main"
