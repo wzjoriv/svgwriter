@@ -16,8 +16,8 @@ from .._constants import (
     LATIN_EXTENDED_ADDITIONAL,
 )
 from .._platform import missing
-from ._font_constants import KERNING_CACHE, KERNING_FEATURES, LIGATURE_FEATURES, LIGATURE_KEYWORDS
 from ._bidi import visual_runs
+from ._font_constants import KERNING_CACHE, KERNING_FEATURES, LIGATURE_FEATURES, LIGATURE_KEYWORDS
 from ._font_match import axis_tag, variation_axes
 from ._fonts import color_font
 from ._outlines import glyph_outline
