@@ -66,6 +66,13 @@ A package adds entries for everyone who installs it through entry points in the 
 | `svg.registry.effect` | `f(element, *, option=default)` styling any element | `el.effect.<name>()`, `el.effect(name)`, `svg.effects` | {doc}`../guides/extending/index` |
 | `svg.registry.path_effect` | `f(data, *, option=default) -> PathData`; `fills=True` for outlines to fill | `el.path_effect(name)`, `svg.path_effects` | {doc}`../guides/presets` |
 
+**3D**: meshes and how their faces shade.
+
+| Registry | An entry is | Shows up in | Guide |
+| --- | --- | --- | --- |
+| `svg.registry.shape_3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`) | `svg.scene3d.<name>()`, saved views | {doc}`../guides/3d` |
+| `svg.registry.material` | a material class, or a function returning a material (`flat`, `lambert`) | `material="name"` on meshes, saved views | {doc}`../guides/3d` |
+
 **Motion**: what moves, what starts it, and how values blend.
 
 | Registry | An entry is | Shows up in | Guide |
