@@ -157,18 +157,18 @@ def soft_window(box: Any, side: str, soft: float, out: bool, clock: dict[str, An
 
 
 
-def create_part(element: Element, length: float, paint: tuple[bool, float], dur: float, begin: float,
+def create_part(element: Element, length: float, paint: tuple[bool, float], duration: float, begin: float,
                 freeze: bool,
             *, reverse: bool = False, ease: EaseLike | None = None) -> None:
     """Stroke drawn on (or off) by its dash offset, with the fill faded in after (or out before)."""
     filled, opacity = paint
-    drawing = dur * CREATE_DRAW_SHARE if filled else dur
+    drawing = duration * CREATE_DRAW_SHARE if filled else duration
     dash = f"{length:.4g}"
     element.set("stroke-dasharray", f"{dash} {dash}")
     if not reverse or element.get("stroke-dashoffset") is None:
         element.set("stroke-dashoffset", 0 if reverse else dash)
     if reverse:
-        stroke, fade = (0, dash, begin + dur - drawing), (opacity, 0, begin)
+        stroke, fade = (0, dash, begin + duration - drawing), (opacity, 0, begin)
     else:
         stroke, fade = (dash, 0, begin), (0, opacity, begin + drawing)
         if filled:
@@ -177,5 +177,5 @@ def create_part(element: Element, length: float, paint: tuple[bool, float], dur:
                            **timing(drawing, stroke[2], None, freeze, ease)))
     if filled:
         element.append(Animate(attribute_name="fill-opacity", from_=fade[0], to=fade[1],
-                               **timing(dur - drawing, fade[2], None, freeze, ease)))
+                               **timing(duration - drawing, fade[2], None, freeze, ease)))
 

@@ -59,7 +59,7 @@ def _hue(token: str, text: str) -> float:
     from ..units.angles import Angle
 
     try:
-        return Angle.parse(token).degrees
+        return Angle.from_string(token).degrees
     except ValueError:
         raise ValueError(f"invalid hue {token!r} in {text!r}; use a number of degrees or deg, rad, grad or turn") from None
 

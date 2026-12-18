@@ -42,7 +42,7 @@ def test_typewriter_wipe_morph_and_stagger():
     path.animate.morph(svg.circle(170, 20, 15), 1)
     assert doc.at(1)[2].bbox == pytest.approx((155, 5, 30, 30), abs=0.5)
     row = doc.group(*[svg.rect(i * 10, 50, 5, 5) for i in range(3)])
-    row.animate.stagger("fade_in", step=0.5, dur=0.5)
+    row.animate.stagger("fade_in", step=0.5, duration=0.5)
     assert [float(e.get("opacity")) for e in doc.at(0.5)[3]] == pytest.approx([1, 0, 0])
 
 
@@ -66,7 +66,7 @@ def test_create_draws_the_outline_then_fills():
     doc = svg.Document(100, 100)
     doc.circle(50, 50, 20, fill="teal").animate.create(1)
     start, middle, end = (doc.at(t)[0] for t in (0, 0.3, 1))
-    assert svg.Color.parse(str(start.get("stroke"))).hex == "#008080" and float(start.get("fill-opacity")) == 0
+    assert svg.Color.from_string(str(start.get("stroke"))).hex == "#008080" and float(start.get("fill-opacity")) == 0
     assert 0 < float(middle.get("stroke-dashoffset")) < float(start.get("stroke-dashoffset"))
     assert float(middle.get("fill-opacity")) == 0
     assert float(end.get("stroke-dashoffset")) == 0 and float(end.get("fill-opacity")) == 1

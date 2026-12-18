@@ -60,7 +60,7 @@ def glyph_shape(char: str, font_family: str, size: float, weight: FontWeight = "
 
     Examples
     --------
-    >>> from svgwriter.ops.text import glyph_shape
+    >>> from svgwriter.ops._text_ops import glyph_shape
     >>> outline, advance = glyph_shape("A", "sans-serif", 16)
     >>> advance > 0
     True

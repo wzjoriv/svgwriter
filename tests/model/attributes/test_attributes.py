@@ -62,17 +62,17 @@ class TestLength:
         [("10", 10.0, Unit.NONE), ("2.5mm", 2.5, Unit.MM), ("-3e1px", -30.0, Unit.PX), ("50%", 50.0, Unit.PERCENT), (".5in", 0.5, Unit.IN)],
     )
     def test_parse(self, text: str, value: float, unit: Unit) -> None:
-        assert Length.parse(text) == Length(value, unit)
+        assert Length.from_string(text) == Length(value, unit)
 
     def test_parse_passthrough(self) -> None:
         length = Length(1, Unit.EM)
-        assert Length.parse(length) is length
-        assert Length.parse(3) == Length(3.0)
+        assert Length.from_string(length) is length
+        assert Length.from_string(3) == Length(3.0)
 
     @pytest.mark.parametrize("bad", ["", "abc", "10 px px", "5parsecs"])
     def test_parse_rejects(self, bad: str) -> None:
         with pytest.raises(ValueError):
-            Length.parse(bad)
+            Length.from_string(bad)
 
     def test_str(self) -> None:
         assert str(Length(2.5, Unit.MM)) == "2.5mm"
@@ -108,7 +108,7 @@ class TestLength:
 
 class TestViewBox:
     def test_parse_and_format(self) -> None:
-        box = ViewBox.parse("0, 0 100 50")
+        box = ViewBox.from_string("0, 0 100 50")
         assert box == ViewBox(0, 0, 100, 50)
         assert box.svg_value() == "0 0 100 50"
         assert box.aspect_ratio == 2
@@ -116,13 +116,13 @@ class TestViewBox:
     @pytest.mark.parametrize("bad", ["0 0 10", "0 0 -1 5"])
     def test_rejects(self, bad: str) -> None:
         with pytest.raises(ValueError):
-            ViewBox.parse(bad)
+            ViewBox.from_string(bad)
 
 
 class TestPreserveAspectRatio:
     @pytest.mark.parametrize("text", ["none", "xMinYMax slice", "defer xMidYMid", "xMaxYMin"])
     def test_round_trip(self, text: str) -> None:
-        assert PreserveAspectRatio.parse(text).svg_value() == text
+        assert PreserveAspectRatio.from_string(text).svg_value() == text
 
     def test_defaults(self) -> None:
         par = PreserveAspectRatio()

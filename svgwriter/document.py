@@ -134,7 +134,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         ...     svg.Document(10, 10).sav
         ... except AttributeError as error:
         ...     print(error)
-        'Document' object has no attribute 'sav'; did you mean 'save' or 'save_async'?
+        'Document' object has no attribute 'sav'; did you mean 'save' or 'save_all' or 'save_async'?
         """
         message = f"{type(self).__name__!r} object has no attribute {name!r}"
         if not name.startswith("_"):

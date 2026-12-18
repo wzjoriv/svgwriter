@@ -158,7 +158,7 @@ def export(document: svg.Document | list[svg.Document], fmt: str) -> tuple[bytes
     """The file *document* exports to as *fmt*, and the messages of the loss warnings the export gave."""
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        data = svg.export.export(document, fmt)
+        data = svg.Document.export_all(document, fmt) if isinstance(document, list) else document.export(fmt)
     return data, [str(w.message) for w in caught if issubclass(w.category, svg.errors.ExportLossWarning)]
 
 

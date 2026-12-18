@@ -48,10 +48,10 @@ def _deferred(animation: Element, rows: dict[str, list[list[Late]]]) -> Element:
     return animation
 
 
-def timing(dur: float, begin: float, repeat: float | str | None, freeze: bool,
+def timing(duration: float, begin: float, repeat: float | str | None, freeze: bool,
            ease: EaseLike | None = None) -> dict[str, Any]:
     """SMIL timing keywords shared by every preset."""
-    result: dict[str, Any] = {"dur": dur, "begin": begin, "fill": "freeze" if freeze else None, "ease": ease}
+    result: dict[str, Any] = {"dur": duration, "begin": begin, "fill": "freeze" if freeze else None, "ease": ease}
     if repeat is not None:
         result["repeat_count"] = FOREVER if repeat in (math.inf, FOREVER) else repeat
     return result
@@ -110,21 +110,21 @@ class TransformPresets:
         origin, end = inverse.map(0.0, 0.0), inverse.map(dx, dy)
         return end.x - origin.x, end.y - origin.y
 
-    def _transform(self, kind: TransformKind, start: str, end: str, dur: float, begin: float, repeat: Any, freeze: bool,
+    def _transform(self, kind: TransformKind, start: str, end: str, duration: float, begin: float, repeat: Any, freeze: bool,
                    ease: EaseLike | None, late: dict[str, list[list[Late]]] | None = None) -> Motion:
         animation = AnimateTransform(kind, attribute_name="transform", from_=start, to=end, additive="sum",
-                                     **timing(dur, begin, repeat, freeze, ease))
+                                     **timing(duration, begin, repeat, freeze, ease))
         return self._add(_deferred(animation, late) if late else animation)
 
     def _about(self, steps: list[tuple[TransformKind, str]],
-               pivot: tuple[tuple[float, float], tuple[float, float]], dur: float, begin: float,
+               pivot: tuple[tuple[float, float], tuple[float, float]], duration: float, begin: float,
                repeat: Any, freeze: bool, ease: EaseLike | None) -> Motion:
         """Translate to *pivot*, run each ``(kind, values)`` step, translate back (all additive).
 
         *pivot* carries its part waiting for a page (see ``split_length``).
         """
         (cx, cy), (lx, ly) = pivot
-        held = timing(dur, begin, repeat, freeze)
+        held = timing(duration, begin, repeat, freeze)
         there, back = _pair(cx, cy), _pair(-cx, -cy)
         go = [(cx, lx), (cy, ly)]
         self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=f"{there};{there}",
@@ -137,7 +137,7 @@ class TransformPresets:
                                                     values=f"{back};{back}", additive="sum", **held),
                                    {"values": [come, come]}))
 
-    def rotate(self, angle: float, dur: float | None = None, *, about: Pivot | None = None,
+    def rotate(self, angle: float, duration: float | None = None, *, about: Pivot | None = None,
                local: bool = False, begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
         """Turn by *angle* degrees from wherever the element is, about its anchor.
@@ -146,7 +146,7 @@ class TransformPresets:
         ----------
         angle : float
             Degrees; positive turns clockwise on screen, as :meth:`Transformable.rotate`.
-        dur : float, optional
+        duration : float, optional
             Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
         about : str or (float, float), optional
             Pivot: a name such as ``"bottom"`` or ``"top_left"`` (see
@@ -189,13 +189,13 @@ class TransformPresets:
         >>> svg.rect(0, 0, 40, 10).animate.rotate(90, about="bottom_left").element.children[0].get("to")
         '90 0 10'
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         (cx, cy), (lx, ly) = self._pivot_split(about, local)
         late = {"from": [[(0.0, 0.0), (cx, lx), (cy, ly)]], "to": [[(angle, 0.0), (cx, lx), (cy, ly)]]}
-        return self._transform("rotate", f"0 {_pair(cx, cy)}", f"{angle:g} {_pair(cx, cy)}", dur, begin,
+        return self._transform("rotate", f"0 {_pair(cx, cy)}", f"{angle:g} {_pair(cx, cy)}", duration, begin,
                                repeat, freeze, ease, late)
 
-    def scale(self, factor: float | tuple[float, float], dur: float | None = None, *,
+    def scale(self, factor: float | tuple[float, float], duration: float | None = None, *,
               about: Pivot | None = None, local: bool = False, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Scale by *factor* from the element's current size, about its anchor.
@@ -204,7 +204,7 @@ class TransformPresets:
         ----------
         factor : float or (float, float)
             One factor for both axes, or ``(sx, sy)``; negative values mirror.
-        dur : float, optional
+        duration : float, optional
             Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
         about : str or (float, float), optional
             Fixed point: a name or a point, as for :meth:`rotate`.
@@ -231,11 +231,11 @@ class TransformPresets:
         >>> [a.get("values") for a in dot.children if a.get("type") == "scale"]
         ['1;2', '1 1;1 0.5']
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         values = f"1;{factor:g}" if isinstance(factor, int | float) else f"1 1;{factor[0]:g} {factor[1]:g}"
-        return self._about([("scale", values)], self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
+        return self._about([("scale", values)], self._pivot_split(about, local), duration, begin, repeat, freeze, ease)
 
-    def skew(self, x: float = 0.0, y: float = 0.0, dur: float | None = None, *,
+    def skew(self, x: float = 0.0, y: float = 0.0, duration: float | None = None, *,
              about: Pivot | None = None, local: bool = False, begin: float = 0.0,
              repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Skew by *x* then *y* degrees from the element's current shape, about its anchor.
@@ -244,7 +244,7 @@ class TransformPresets:
         ----------
         x, y : float, optional
             Skew angles along x and y, as :meth:`Transformable.skew`. Defaults to 0.
-        dur : float, optional
+        duration : float, optional
             Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
         about : str or (float, float), optional
             Fixed point: a name or a point, as for :meth:`rotate`.
@@ -272,14 +272,14 @@ class TransformPresets:
         >>> [a.get("type") for a in card.children]
         ['translate', 'skewX', 'translate']
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         angles: tuple[tuple[TransformKind, float], ...] = (("skewY", y), ("skewX", x))
         steps: list[tuple[TransformKind, str]] = [(kind, f"0;{angle:g}") for kind, angle in angles if angle]
         if not steps:
             raise ValueError("skew needs an angle: animate.skew(x=20) or animate.skew(y=-10)")
-        return self._about(steps, self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
+        return self._about(steps, self._pivot_split(about, local), duration, begin, repeat, freeze, ease)
 
-    def _space(self, kind: str, amount: tuple[float, ...], about: Pivot | None, local: bool, dur: float | None,
+    def _space(self, kind: str, amount: tuple[float, ...], about: Pivot | None, local: bool, duration: float | None,
                begin: float, repeat: float | str | None, freeze: bool, ease: EaseLike | None) -> Motion:
         """Keep a 3D track on the element (see :mod:`svgwriter._internal._animation._space`)."""
         from ..._internal._animation._space import Track3D, add_track
@@ -287,14 +287,14 @@ class TransformPresets:
 
         if not hasattr(self.element, "matrix_3d"):
             raise TypeError(f"<{self.element.tag}> has no transform to animate in 3D")
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         pivot = self._pivot(about, local) if kind != "translate_3d" else (0.0, 0.0)
         count = math.inf if repeat in (math.inf, FOREVER) else 1.0 if repeat is None else float(repeat)
-        add_track(self.element, Track3D(kind, amount, pivot, begin, dur, Ease(ease if ease is not None else "linear"),
+        add_track(self.element, Track3D(kind, amount, pivot, begin, duration, Ease(ease if ease is not None else "linear"),
                                         freeze, count))
         return self  # type: ignore[return-value]
 
-    def rotate_x(self, angle: float, dur: float | None = None, *, about: Pivot | None = None, local: bool = False,
+    def rotate_x(self, angle: float, duration: float | None = None, *, about: Pivot | None = None, local: bool = False,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
         """Turn by *angle* degrees about the horizontal line through the anchor, in 3D (see ``rotate_x``).
@@ -304,7 +304,7 @@ class TransformPresets:
         angle : float
             Degrees; positive tips the top away from the viewer, as
             :meth:`Transformable.rotate_x <svgwriter.model.elements.Transformable.rotate_x>`.
-        dur : float, optional
+        duration : float, optional
             Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
         about : str or (float, float), optional
             Pivot, as for :meth:`rotate`. Defaults to the element's anchor.
@@ -339,9 +339,9 @@ class TransformPresets:
         >>> round(doc.at(2).root.children[0].bbox.height, 3)
         10.0
         """
-        return self._space("rotate_3d", (1.0, 0.0, 0.0, angle), about, local, dur, begin, repeat, freeze, ease)
+        return self._space("rotate_3d", (1.0, 0.0, 0.0, angle), about, local, duration, begin, repeat, freeze, ease)
 
-    def rotate_y(self, angle: float, dur: float | None = None, *, about: Pivot | None = None, local: bool = False,
+    def rotate_y(self, angle: float, duration: float | None = None, *, about: Pivot | None = None, local: bool = False,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
         """Turn by *angle* degrees about the vertical line through the anchor, in 3D: a card flip.
@@ -350,7 +350,7 @@ class TransformPresets:
         ----------
         angle : float
             Degrees; positive swings the right side away from the viewer.
-        dur : float, optional
+        duration : float, optional
             Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
         about : str or (float, float), optional
             Pivot, as for :meth:`rotate`. Defaults to the element's anchor.
@@ -377,9 +377,9 @@ class TransformPresets:
         >>> "<animate" in doc.to_string()
         True
         """
-        return self._space("rotate_3d", (0.0, 1.0, 0.0, angle), about, local, dur, begin, repeat, freeze, ease)
+        return self._space("rotate_3d", (0.0, 1.0, 0.0, angle), about, local, duration, begin, repeat, freeze, ease)
 
-    def rotate_3d(self, x: float, y: float, z: float, angle: float, dur: float | None = None, *,
+    def rotate_3d(self, x: float, y: float, z: float, angle: float, duration: float | None = None, *,
                   about: Pivot | None = None, local: bool = False, begin: float = 0.0,
                   repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Turn by *angle* degrees about the axis ``(x, y, z)`` through the anchor, in 3D.
@@ -390,7 +390,7 @@ class TransformPresets:
             Axis direction, as for ``Transformable.rotate_3d``.
         angle : float
             Degrees.
-        dur : float, optional
+        duration : float, optional
             Seconds the turn takes. Defaults to None, the theme's motion duration (1 s unless set).
         about : str or (float, float), optional
             Pivot, as for :meth:`rotate`. Defaults to the element's anchor.
@@ -422,9 +422,9 @@ class TransformPresets:
         """
         if not (x or y or z):
             raise ValueError("rotate_3d needs a non-zero axis")
-        return self._space("rotate_3d", (x, y, z, angle), about, local, dur, begin, repeat, freeze, ease)
+        return self._space("rotate_3d", (x, y, z, angle), about, local, duration, begin, repeat, freeze, ease)
 
-    def translate_z(self, dz: float, dur: float | None = None, *, begin: float = 0.0,
+    def translate_z(self, dz: float, duration: float | None = None, *, begin: float = 0.0,
                     repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Glide *dz* units towards the viewer (away when negative); shows with perspective.
 
@@ -432,7 +432,7 @@ class TransformPresets:
         ----------
         dz : float
             Distance along the element's own z axis.
-        dur : float, optional
+        duration : float, optional
             Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
         begin, repeat, freeze, ease : optional
             Timing, as for :meth:`rotate`.
@@ -455,9 +455,9 @@ class TransformPresets:
         >>> round(doc.at(1).root.children[0].bbox.width, 3)
         40.0
         """
-        return self._space("translate_3d", (0.0, 0.0, dz), None, False, dur, begin, repeat, freeze, ease)
+        return self._space("translate_3d", (0.0, 0.0, dz), None, False, duration, begin, repeat, freeze, ease)
 
-    def perspective(self, distance: float, dur: float | None = None, *, about: Pivot | None = None,
+    def perspective(self, distance: float, duration: float | None = None, *, about: Pivot | None = None,
                     local: bool = False, begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                     ease: EaseLike | None = None) -> Motion:
         """Fade in perspective from none to an eye *distance* units away, after the element's own transform.
@@ -466,7 +466,7 @@ class TransformPresets:
         ----------
         distance : float
             Final eye distance in user units; must be positive.
-        dur : float, optional
+        duration : float, optional
             Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
         about : str or (float, float), optional
             Perspective origin, as for :meth:`rotate`. Defaults to the element's anchor.
@@ -498,9 +498,9 @@ class TransformPresets:
         """
         if not distance > 0:
             raise ValueError(f"perspective distance must be positive, got {distance}")
-        return self._space("perspective", (float(distance),), about, local, dur, begin, repeat, freeze, ease)
+        return self._space("perspective", (float(distance),), about, local, duration, begin, repeat, freeze, ease)
 
-    def move_by(self, dx: float, dy: float = 0.0, dur: float | None = None, *, local: bool = False,
+    def move_by(self, dx: float, dy: float = 0.0, duration: float | None = None, *, local: bool = False,
                 begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                 ease: EaseLike | None = None) -> Motion:
         """Glide by ``(dx, dy)`` from wherever the element is.
@@ -510,7 +510,7 @@ class TransformPresets:
         dx, dy : float
             Offset along the parent's axes (the element's own with *local*).
             *dy* defaults to 0.
-        dur : float, optional
+        duration : float, optional
             Seconds it takes. Defaults to None, the theme's motion duration (1 s unless set).
         local : bool, optional
             Measure along the element's own (rotated, scaled) axes. Defaults to False.
@@ -533,94 +533,94 @@ class TransformPresets:
         >>> dot.animate.move_by(30, 10).element.children[0].get("to")
         '30 10'
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         (x, late_x), (y, late_y) = split_length(dx, self.element), split_length(dy, self.element)
-        return self._move_by((x, late_x), (y, late_y), dur, local, begin, repeat, freeze, ease)
+        return self._move_by((x, late_x), (y, late_y), duration, local, begin, repeat, freeze, ease)
 
-    def _move_by(self, dx: Late, dy: Late, dur: float, local: bool, begin: float, repeat: Any, freeze: bool,
+    def _move_by(self, dx: Late, dy: Late, duration: float, local: bool, begin: float, repeat: Any, freeze: bool,
                  ease: EaseLike | None) -> Motion:
         x, y = self._vector(dx[0], dy[0], local)
         late_x, late_y = self._vector(dx[1], dy[1], local)
-        return self._transform("translate", "0 0", _pair(x, y), dur, begin, repeat, freeze, ease,
+        return self._transform("translate", "0 0", _pair(x, y), duration, begin, repeat, freeze, ease,
                                {"to": [[(x, late_x), (y, late_y)]]})
 
-    def move_to(self, x: float, y: float, dur: float | None = None, *, begin: float = 0.0,
+    def move_to(self, x: float, y: float, duration: float | None = None, *, begin: float = 0.0,
                 repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Glide so the element's anchor (its centre unless set) ends at ``(x, y)`` in parent coordinates."""
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         element: Any = self.element
         here = element.position if hasattr(element, "position") else self._pivot()
         (tx, late_x), (ty, late_y) = split_length(x, element), split_length(y, element)
         mx, my = element._page_shift() if hasattr(element, "_page_shift") else (0.0, 0.0)
-        return self._move_by((tx - here[0], late_x - mx), (ty - here[1], late_y - my), dur, False, begin, repeat, freeze,
+        return self._move_by((tx - here[0], late_x - mx), (ty - here[1], late_y - my), duration, False, begin, repeat, freeze,
                              ease)
 
-    def slide_in(self, side: str = "left", dur: float | None = None, *, distance: float = 100.0,
+    def slide_in(self, side: str = "left", duration: float | None = None, *, distance: float = 100.0,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
                  ease: EaseLike | None = None) -> Motion:
         """Arrive from *distance* units toward a side (``left``, ``right``, ``top``, ``bottom``)."""
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         dx, dy = SIDES[side]
         far, late = split_length(distance, self.element)
-        return self._transform("translate", f"{dx * far:g} {dy * far:g}", "0 0", dur, begin, repeat,
+        return self._transform("translate", f"{dx * far:g} {dy * far:g}", "0 0", duration, begin, repeat,
                                freeze, ease, {"from": [[(dx * far, dx * late), (dy * far, dy * late)]]})
 
-    def spin(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
+    def spin(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
              turns: float = 1.0, about: Pivot | None = None, local: bool = False, freeze: bool = True,
              ease: EaseLike | None = None) -> Motion:
         """Rotate by *turns* full turns about the anchor (or *about*, as for :meth:`rotate`)."""
-        dur, ease = motion_defaults(self.element, dur, ease)
-        return self.rotate(FULL_TURN * turns, dur, about=about, local=local, begin=begin, repeat=repeat,
+        duration, ease = motion_defaults(self.element, duration, ease)
+        return self.rotate(FULL_TURN * turns, duration, about=about, local=local, begin=begin, repeat=repeat,
                            freeze=freeze, ease=ease)
 
-    def grow(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
+    def grow(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
              about: Pivot | None = None, local: bool = False, freeze: bool = True,
              ease: EaseLike | None = None) -> Motion:
         """Scale up from nothing to full size about the anchor (or *about*, as for :meth:`scale`)."""
-        dur, ease = motion_defaults(self.element, dur, ease)
-        return self._about([("scale", "0;1")], self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
+        return self._about([("scale", "0;1")], self._pivot_split(about, local), duration, begin, repeat, freeze, ease)
 
-    def shrink(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
+    def shrink(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
                about: Pivot | None = None, local: bool = False, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
         """Scale down from full size to nothing about the anchor (or *about*, as for :meth:`scale`)."""
-        dur, ease = motion_defaults(self.element, dur, ease)
-        return self._about([("scale", "1;0")], self._pivot_split(about, local), dur, begin, repeat, freeze, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
+        return self._about([("scale", "1;0")], self._pivot_split(about, local), duration, begin, repeat, freeze, ease)
 
-    def pulse(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = FOREVER,
+    def pulse(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = FOREVER,
               scale: float = PULSE_SCALE, about: Pivot | None = None, local: bool = False,
               ease: EaseLike | None = None) -> Motion:
         """Swell slightly and back about the anchor, by default forever."""
-        dur, ease = motion_defaults(self.element, dur, ease)
-        return self._about([("scale", f"1;{scale:g};1")], self._pivot_split(about, local), dur, begin, repeat, False,
+        duration, ease = motion_defaults(self.element, duration, ease)
+        return self._about([("scale", f"1;{scale:g};1")], self._pivot_split(about, local), duration, begin, repeat, False,
                            ease)
 
-    def shake(self, dur: float | None = None, *, begin: float = 0.0, distance: float = SHAKE_DISTANCE,
+    def shake(self, duration: float | None = None, *, begin: float = 0.0, distance: float = SHAKE_DISTANCE,
               repeat: float | str | None = None, ease: EaseLike | None = None) -> Motion:
         """Jitter sideways and settle back."""
-        dur, ease = motion_defaults(self.element, dur, ease, scale=0.5)
+        duration, ease = motion_defaults(self.element, duration, ease, scale=0.5)
         far, late = split_length(distance, self.element)
         values = ";".join(["0 0", *(f"{far if i % 2 == 0 else -far:g} 0" for i in range(SHAKE_STEPS)), "0 0"])
         rest = [(0.0, 0.0), (0.0, 0.0)]
         signs = [1.0 if i % 2 == 0 else -1.0 for i in range(SHAKE_STEPS)]
         rows = [rest, *([(sign * far, sign * late), (0.0, 0.0)] for sign in signs), rest]
         return self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=values,
-                                                    additive="sum", **timing(dur, begin, repeat, False, ease)),
+                                                    additive="sum", **timing(duration, begin, repeat, False, ease)),
                                    {"values": rows}))
 
-    def bounce(self, dur: float | None = None, *, begin: float = 0.0, height: float = BOUNCE_HEIGHT,
+    def bounce(self, duration: float | None = None, *, begin: float = 0.0, height: float = BOUNCE_HEIGHT,
                repeat: float | str | None = None, ease: EaseLike | None = None) -> Motion:
         """Hop up and settle with smaller hops."""
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         high, late = split_length(height, self.element)
         values = ";".join(f"0 {-high * v:g}" for v in BOUNCE_VALUES)
         rows = [[(0.0, 0.0), (-high * v, -late * v)] for v in BOUNCE_VALUES]
         times = ";".join(f"{t:g}" for t in BOUNCE_TIMES)
         return self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=values,
                                                     key_times=times, additive="sum",
-                                                    **timing(dur, begin, repeat, False, ease)), {"values": rows}))
+                                                    **timing(duration, begin, repeat, False, ease)), {"values": rows}))
 
-    def press(self, dur: float | None = None, *, begin: float = 0.0, depth: float = PRESS_DEPTH,
+    def press(self, duration: float | None = None, *, begin: float = 0.0, depth: float = PRESS_DEPTH,
               repeat: float | str | None = None, ease: EaseLike | None = None) -> Motion:
         """Dip down by *depth* and spring back, like a key being pressed (a quarter of the default duration).
 
@@ -632,9 +632,9 @@ class TransformPresets:
         >>> key.children[-1].get("values")
         '0 0;0 2;0 0'
         """
-        dur, ease = motion_defaults(self.element, dur, ease, scale=0.25)
+        duration, ease = motion_defaults(self.element, duration, ease, scale=0.25)
         far, late = split_length(depth, self.element)
         rows = [[(0.0, 0.0), (0.0, 0.0)], [(0.0, 0.0), (far, late)], [(0.0, 0.0), (0.0, 0.0)]]
         return self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=f"0 0;0 {far:g};0 0",
-                                                    additive="sum", **timing(dur, begin, repeat, False, ease)),
+                                                    additive="sum", **timing(duration, begin, repeat, False, ease)),
                                    {"values": rows}))

@@ -39,7 +39,7 @@ def samples() -> dict[str, tuple[str, bytes]]:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         for writer, reader in READER_OF.items():
-            out = svg.export.export(_drawing(), writer)
+            out = _drawing().export(writer)
             found[writer] = (reader, out if isinstance(out, bytes) else out.encode())
     found.update({name: (name, data) for name, data in SOURCES.items()})
     return found
@@ -143,29 +143,29 @@ def test_plugin_format_is_detected() -> None:
 
 
 def test_open_without_extension(tmp_path) -> None:
-    path = svg.export.save(_drawing(), tmp_path / "a.pdf").rename(tmp_path / "drawing")
+    path = _drawing().save(tmp_path / "a.pdf").rename(tmp_path / "drawing")
     assert svg.Document.open(path).root.get("width") == pytest.approx(20)
     assert len(svg.Document.open_all(path)) == 1
 
 
 def test_open_with_unknown_extension(tmp_path) -> None:
-    path = svg.export.save(_drawing(), tmp_path / "a.svg").rename(tmp_path / "drawing.bak")
+    path = _drawing().save(tmp_path / "a.svg").rename(tmp_path / "drawing.bak")
     assert len(svg.Document.open(path)) == 1
 
 
 def test_open_with_wrong_extension_warns_and_reads_content(tmp_path) -> None:
-    path = svg.export.save(_drawing(), tmp_path / "a.png").rename(tmp_path / "drawing.svg")
+    path = _drawing().save(tmp_path / "a.png").rename(tmp_path / "drawing.svg")
     with pytest.warns(UserWarning, match="svg extension but holds image data"):
         doc = svg.Document.open(path)
     assert doc.root.find("image") is not None or any(element.tag == "image" for element in doc)
     with pytest.warns(UserWarning, match="holds pdf"):
-        pages = svg.Document.open_all(svg.export.save([_drawing(), _drawing()], tmp_path / "b.pdf")
+        pages = svg.Document.open_all(svg.Document.save_all([_drawing(), _drawing()], tmp_path / "b.pdf")
                                       .rename(tmp_path / "b.eps"))
     assert len(pages) == 2
 
 
 def test_explicit_format_skips_detection(tmp_path) -> None:
-    path = svg.export.save(_drawing(), tmp_path / "a.svg").rename(tmp_path / "drawing.txt")
+    path = _drawing().save(tmp_path / "a.svg").rename(tmp_path / "drawing.txt")
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         doc = svg.Document.open(path, format="text")
@@ -173,7 +173,7 @@ def test_explicit_format_skips_detection(tmp_path) -> None:
 
 
 def test_matching_extension_does_not_warn(tmp_path) -> None:
-    path = svg.export.save(_drawing(), tmp_path / "a.svg")
+    path = _drawing().save(tmp_path / "a.svg")
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         svg.Document.open(path)

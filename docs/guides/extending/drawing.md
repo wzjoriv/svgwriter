@@ -40,6 +40,28 @@ for kind, name in [("shape", "badge"), ("size", "poster-50x70"), ("pattern", "br
 ```
 
 
+## Element classes
+
+A component or a new element subclasses an element class (see {doc}`../components`). These class-level
+names are the extension API every element carries; anything starting with `_` is internal.
+
+| name | kind | meaning |
+|---|---|---|
+| `tag` | class attribute | the SVG tag the class writes and reads |
+| `category` | class attribute | its `svg.elements.Category` (shape, container, text content, ...) |
+| `namespace` | class attribute | the XML namespace of a foreign element; None for SVG |
+| `geometry_attributes` | class attribute | attributes whose change moves the outline, so cached boxes reset |
+| `point_attributes` | class attribute | `(x, y)` attribute pairs that transforms map as points |
+| `Element.lookup(tag)` | classmethod | the class registered for a tag |
+| `Element.registered(category=None)` | classmethod | every registered class by tag |
+| `element.home` | property | the copy a per-frame animation starts each frame from |
+
+```python
+print(svg.Element.lookup("rect") is svg.Rect, svg.Rect.category, svg.Rect.namespace)
+print(sorted(svg.Rect.geometry_attributes), svg.Line.point_attributes)
+print(len(svg.Element.registered(svg.elements.Category.SHAPE)))
+```
+
 ## Themes
 
 A theme registers as an object, under its own name; {doc}`../themes` covers building one.

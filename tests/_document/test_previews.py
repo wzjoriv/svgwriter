@@ -49,7 +49,6 @@ SKIPPED = {
     "FontBuilder": "a font under construction; the built Typeface previews",
     "Corner": "a vertex record from outline analysis; nothing useful to draw alone",
     "FaceMetrics": "font metric numbers; their text is the clearest view",
-    "GlyphBox": "a glyph measurement record; nothing useful to draw alone",
     "Frame": "an encoder-internal rendered frame",
     "Converter": "a conversion plug-in; the converter registry lists them",
     "Project": "project tooling with its own gallery preview",
@@ -123,10 +122,10 @@ def _objects() -> dict[str, object]:
         "ease_steps": svg.Ease(("steps", 4)),
         "point": Point(3, 4),
         "decomposition": svg.Matrix.rotate(30).decompose(),
-        "transform": svg.Transform.parse("rotate(20) scale(1.5)"),
+        "transform": svg.Transform.from_string("rotate(20) scale(1.5)"),
         "transform_op": Rotate(30),
         "length": svg.mm(30),
-        "length_relative": svg.Length.parse("50%"),
+        "length_relative": svg.Length.from_string("50%"),
         "length_unit": svg.cm,
         "angle": svg.deg(120),
         "angle_unit": svg.turn,
@@ -136,7 +135,7 @@ def _objects() -> dict[str, object]:
         "center_arc": CenterArc(0, 0, 10, 5, 0, 0, 180),
         "page_size": svg.sizes.a4,
         "view_box": svg.ViewBox(0, 0, 100, 50),
-        "color": svg.parse_color("teal"),
+        "color": svg.Color("teal"),
         "matrix": svg.Matrix.rotate(30),
         "path_data": svg.PathData("M0 0 L10 10"),
         "bbox": svg.BBox(0, 0, 10, 5),
@@ -160,7 +159,7 @@ OBJECTS = _objects()
 def test_preview_is_svg_markup(name):
     markup = OBJECTS[name]._repr_svg_()
     assert markup.startswith("<svg")
-    assert svg.parse(markup).tag == "svg"
+    assert svg.io.parse(markup).tag == "svg"
 
 
 @pytest.mark.parametrize("name", list(OBJECTS))
@@ -197,7 +196,7 @@ def test_definitions_draw_a_sample_when_added_and_stay_undrawn_when_defined():
 
 
 def test_definition_preview_scopes_its_ids():
-    markup = svg.filters.glow()._repr_svg_()
+    markup = svg.filters.glow()._repr_svg_() or ""
     ids = re.findall(r'id="([^"]+)"', markup)
     assert ids and all(re.match(r"s[0-9a-f]{6}_", value) for value in ids)
 

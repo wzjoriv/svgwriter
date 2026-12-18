@@ -94,7 +94,7 @@ class Measurement(_Host):
         from ....ops.measure import stroked
         from ...units.lengths import Length
 
-        width = width if width is not None else Length.parse(self.get("stroke-width", 1)).to_user_units()
+        width = width if width is not None else Length.from_string(self.get("stroke-width", 1)).to_user_units()
         data = stroked(
             cast("PathOperand", self),
             width,

@@ -330,7 +330,7 @@ def snapshot(document: Document, time: float,
     refresh_shared(document.root)
     root = document.root.clone()
     if Document(root=root, theme=document.theme).auto_size:
-        Document(root=root, theme=document.theme).fit()
+        Document(root=root, theme=document.theme).fit_to_content()
     settle(root)
     fixed_layouts(root)
     # A moment is frozen: its copies of shared definitions keep their animated values instead of

@@ -112,7 +112,7 @@ class LengthAttr(Attr["float | Length"]):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.Rect(width=5, height=1).width, svg.parse('<rect width="2mm"/>').width
+    >>> svg.Rect(width=5, height=1).width, svg.io.parse('<rect width="2mm"/>').width
     (5.0, Length(value=2.0, unit=<Unit.MM: 'mm'>))
     """
 
@@ -127,7 +127,7 @@ class LengthAttr(Attr["float | Length"]):
         from ..units.lengths import Length, Unit
 
         try:
-            length = Length.parse(raw)
+            length = Length.from_string(raw)
         except (TypeError, ValueError):
             return raw
         return length.value if length.unit is Unit.NONE else length

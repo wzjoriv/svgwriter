@@ -28,7 +28,7 @@ def parameters_of(element: Element) -> tuple[str, ...]:
     return tuple(getattr(cls, "parameters", ())) if callable(getattr(cls, "draw", None)) else ()
 
 
-def tween_parameter(element: Element, name: str, end: Any, dur: float | None = None, *, begin: float = 0.0,
+def tween_parameter(element: Element, name: str, end: Any, duration: float | None = None, *, begin: float = 0.0,
                     start: Any = None, freeze: bool = True, ease: EaseLike | None = None,
                     repeat: float | str | None = None, trigger: tuple[Element, str] | None = None) -> None:
     """Add a tween of parameter *name* to the component's timeline and play it.
@@ -39,21 +39,21 @@ def tween_parameter(element: Element, name: str, end: Any, dur: float | None = N
     Raises
     ------
     ValueError
-        If the component's parameters already animate on another trigger (the clock or another event), *dur*
+        If the component's parameters already animate on another trigger (the clock or another event), *duration*
         or *begin* is negative, or *repeat* is given (a parameter tween plays once).
     """
     if repeat is not None:
         raise ValueError(f"parameter {name!r} tweens once; repeat is for attributes")
-    dur, ease = motion_defaults(element, dur, ease)
-    if dur < 0 or begin < 0:
-        raise ValueError(f"dur and begin must be 0 or more, got dur={dur}, begin={begin}")
+    duration, ease = motion_defaults(element, duration, ease)
+    if duration < 0 or begin < 0:
+        raise ValueError(f"duration and begin must be 0 or more, got duration={duration}, begin={begin}")
     timeline = timeline_of(element)
     if timeline.tracks and not _same_trigger(timeline.trigger, trigger):
         raise ValueError(f"the parameters of {type(element).__name__} already animate "
                          f"{_describe(timeline.trigger)}; one component plays its parameter tweens on the clock "
                          "or after one event, so animate a second copy for the other")
     timeline.trigger = trigger
-    timeline.tracks.append(Track(name, end, begin, dur, Ease(ease if ease is not None else "linear"), start,
+    timeline.tracks.append(Track(name, end, begin, duration, Ease(ease if ease is not None else "linear"), start,
                                  freeze, whole_number(type(element), name)))
     scene = scene_of(element) if trigger is None else None
     if scene is None:
@@ -91,9 +91,9 @@ def parameter_preset(motion: Motion, name: str, trigger: tuple[Element, str] | N
                      ) -> Callable[..., Any]:
     """``element.animate.<parameter>``: tween one parameter of a component to a value."""
 
-    def preset(to: Any, dur: float | None = None, *, begin: float = 0.0, start: Any = None, freeze: bool = True,
+    def preset(to: Any, duration: float | None = None, *, begin: float = 0.0, start: Any = None, freeze: bool = True,
                ease: EaseLike | None = None) -> Any:
-        tween_parameter(motion.element, name, to, dur, begin=begin, start=start, freeze=freeze, ease=ease,
+        tween_parameter(motion.element, name, to, duration, begin=begin, start=start, freeze=freeze, ease=ease,
                         trigger=trigger)
         return motion
 
@@ -110,7 +110,7 @@ def _template() -> None:
     to : object
         The value at the end. Numbers, points, numeric lists and colors blend (an ``int`` parameter stays
         whole); other values switch halfway.
-    dur : float, optional
+    duration : float, optional
         Seconds. Defaults to the theme's motion duration.
     begin : float, optional
         Seconds before it starts. Defaults to 0.

@@ -282,7 +282,7 @@ def corner_radii(width: float, height: float, radius: RadiusLike) -> tuple[float
     (24.0, 0.0, 0.0, 12.0)
     """
     parts = (radius,) * 4 if isinstance(radius, str) or not isinstance(radius, Sequence) else tuple(radius)
-    radii = tuple(Length.parse(part).to_user_units() for part in parts)
+    radii = tuple(Length.from_string(part).to_user_units() for part in parts)
     if len(radii) != 4:  # noqa: PLR2004
         raise ValueError(f"give one radius or four (top left, top right, bottom right, bottom left), got {len(radii)}")
     if min(radii) < 0:

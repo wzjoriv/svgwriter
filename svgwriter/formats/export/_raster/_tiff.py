@@ -62,7 +62,7 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
     >>> import svgwriter as svg
     >>> doc = svg.Document(8, 4)
     >>> _ = doc.rect(0, 0, 8, 4, fill="teal")
-    >>> svg.export.export(doc, "tiff", dpi=300)[:4]
+    >>> doc.export("tiff", dpi=300)[:4]
     b'II*\\x00'
     """
     from ...._internal._codecs._rgba import to_uint8
@@ -140,7 +140,7 @@ def read_tiff(data: bytes) -> Document:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> doc = svg.formats.reader(".tiff").read(svg.export.export(svg.Document(4, 2), "tiff"))
+    >>> doc = svg.formats.reader(".tiff").read(svg.Document(4, 2).export("tiff"))
     >>> doc.root.view_box.width, len(doc)
     (4, 1)
     """

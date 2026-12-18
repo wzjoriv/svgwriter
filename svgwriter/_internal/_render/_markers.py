@@ -120,7 +120,7 @@ def _number(marker: Element, name: str, default: float) -> float:
     from ...model.units.lengths import Length
 
     value = marker.get(name)
-    return float(Length.parse(value).to_user_units()) if value is not None else default
+    return float(Length.from_string(value).to_user_units()) if value is not None else default
 
 
 def _content_matrix(marker: Element) -> Matrix:
@@ -131,12 +131,12 @@ def _content_matrix(marker: Element) -> Matrix:
 
     box = marker.get("viewBox")
     if box is not None and not isinstance(box, ViewBox):
-        box = ViewBox.parse(str(box))
+        box = ViewBox.from_string(str(box))
     if box is None or not box.width or not box.height:
         return IDENTITY
     ratio = marker.get("preserveAspectRatio")
     ratio = ratio if isinstance(ratio, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio)) if ratio is not None else PreserveAspectRatio())
+        PreserveAspectRatio.from_string(str(ratio)) if ratio is not None else PreserveAspectRatio())
     return fit_box(_number(marker, "markerWidth", MARKER_DEFAULT_SIZE),
                    _number(marker, "markerHeight", MARKER_DEFAULT_SIZE),
                    box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)
@@ -224,7 +224,7 @@ def expand_markers(root: Element) -> None:
             shape.attributes.pop(name, None)
         points = vertices(shape.local_outline())  # type: ignore[attr-defined]
         try:
-            stroke_width = float(Length.parse(computed(shape, "stroke-width", 1.0, rules)).to_user_units())
+            stroke_width = float(Length.from_string(computed(shape, "stroke-width", 1.0, rules)).to_user_units())
         except (TypeError, ValueError):
             stroke_width = 1.0
         placed = Group()

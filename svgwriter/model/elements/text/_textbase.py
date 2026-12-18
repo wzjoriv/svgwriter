@@ -7,13 +7,11 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._frames import take_points
-from ...._internal._points import take_position
 from ...._internal._typing import LengthAdjust
 from ..core import Element
 
 if TYPE_CHECKING:
-    from ....types import Child, Coordinates, LengthLike, PointLike
+    from ....types import Child, Coordinates, LengthLike
     from ._text import TextDecoration
 
 __all__: list[str] = []
@@ -30,7 +28,7 @@ class _TextPositioning(Element):
 
     def __init__(
         self,
-        *args: Child | PointLike | float,
+        *content: Child,
         x: Coordinates | None = None,
         y: Coordinates | None = None,
         dx: Coordinates | None = None,
@@ -39,12 +37,12 @@ class _TextPositioning(Element):
         decoration: TextDecoration | str | None = None,
         **kwargs: Any,
     ) -> None:
-        args, at = take_position(tuple(take_points(self, list(args))))
-        if at is not None:
-            if x is not None or y is not None:
-                raise TypeError("a position was given twice: as a point or numbers after the text, and as x= or y=")
-            x, y = at
-        super().__init__(*args, **kwargs)  # type: ignore[arg-type]
+        for item in content:
+            if not isinstance(item, (str, Element)):
+                name = type(self).__name__
+                raise TypeError(f"{name} takes text and elements positionally and the position as x= and y= "
+                                f"({name}('Hi', x=10, y=20)); got {item!r}")
+        super().__init__(*content, **kwargs)
         self._assign(x=_coords(x), y=_coords(y), dx=_coords(dx), dy=_coords(dy), rotate=_coords(rotate))
         if decoration is not None:
             self.set("text-decoration", decoration)
@@ -82,12 +80,12 @@ class _TextPositioning(Element):
 class _TextLength(Element):
     def __init__(
         self,
-        *args: Child | PointLike | float,
+        *content: Child,
         text_length: LengthLike | None = None,
         length_adjust: LengthAdjust | None = None,
         **kwargs: Any,
     ) -> None:
-        super().__init__(*args, **kwargs)  # type: ignore[arg-type]
+        super().__init__(*content, **kwargs)
         self._assign(text_length=text_length, length_adjust=length_adjust)
 
 

@@ -60,7 +60,7 @@ def test_escaping_survives_round_trip() -> None:
     text = sample().to_string()
     node = wellformed(text)
     assert node.find(f"{SVG_NS}title").text == "Sample & <test>"  # type: ignore[union-attr]
-    parsed = svg.parse(text)
+    parsed = svg.io.parse(text)
     assert parsed.find(svg.Text).text_content == 'say "hi"\nnow'  # type: ignore[union-attr]
     assert parsed.to_string() == text
 
@@ -70,7 +70,7 @@ def test_precision_and_compact_paths() -> None:
     text = root.to_string(precision=1, compact_paths=True, pretty=False)
     assert 'transform="translate(1.2 2)"' in text
     assert 'd="M0 0 .5 .2-.5-.2Z"' in text
-    assert svg.parse(text).to_string(precision=1, compact_paths=True, pretty=False) == text
+    assert svg.io.parse(text).to_string(precision=1, compact_paths=True, pretty=False) == text
 
 
 FOREIGN_FILE = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -94,19 +94,19 @@ def test_plain_output_has_no_inkscape_or_sodipodi_data() -> None:
     assert 'inkscape:groupmode="layer"' in default and "sodipodi:insensitive" in default
     plain = doc.to_string(plain=True)
     assert "inkscape" not in plain and "sodipodi" not in plain
-    reread = svg.parse(plain)
+    reread = svg.io.parse(plain)
     assert len(reread.find_all(svg.Rect)) == 1 and len(reread.find_all(svg.Circle)) == 1
     assert doc.to_string(plain=False) == default
 
 
 def test_plain_drops_every_foreign_namespace_and_keeps_the_standard_ones() -> None:
-    parsed = svg.parse(FOREIGN_FILE)
+    parsed = svg.io.parse(FOREIGN_FILE)
     kept = parsed.to_string(plain=True)
     for word in ("inkscape", "sodipodi", "acme", "namedview", "note", "xmlns:"):
         assert word not in kept.replace("xmlns:xlink", "")
     assert 'xlink:href="#a"' in kept and 'xml:space="preserve"' in kept and 'data-x="1"' in kept
     assert 'id="layer"' in kept
-    assert svg.parse(kept).to_string() == kept
+    assert svg.io.parse(kept).to_string() == kept
     assert "inkscape" in parsed.to_string() and "acme:note" in parsed.to_string()
 
 
@@ -123,7 +123,7 @@ def test_doctype_and_declaration() -> None:
     text = svg.Svg().to_string(doctype=True, encoding="utf-8")
     assert "<!DOCTYPE svg PUBLIC" in text
     wellformed(text)
-    assert svg.parse(text).tag == "svg"
+    assert svg.io.parse(text).tag == "svg"
     assert not svg.Rect(0, 0, 1, 1).to_string(xml_declaration=False).startswith("<?xml")
 
 
@@ -133,7 +133,7 @@ def test_options_object_and_init_var() -> None:
     assert SerializeOptions().newline == "\n"
     with pytest.raises(TypeError):
         SerializeOptions(False)  # type: ignore[misc]
-    assert svg.to_string(svg.Rect(0, 0, 1, 1), options=options).count("\n") == 1
+    assert svg.io.to_string(svg.Rect(0, 0, 1, 1), options=options).count("\n") == 1
 
 
 def test_write_to_path_stream_and_str_path(tmp_path: Path) -> None:
@@ -148,7 +148,7 @@ def test_write_to_path_stream_and_str_path(tmp_path: Path) -> None:
     assert (tmp_path / "out2.svg").read_text(encoding="utf-8") == expected
     assert stream.getvalue() == expected
     with pytest.raises(TypeError):
-        svg.write(root, 42)  # type: ignore[arg-type]
+        svg.io.write(root, 42)  # type: ignore[arg-type]
 
 
 def test_iter_chunks_streams() -> None:
@@ -163,7 +163,7 @@ def test_async_helpers(tmp_path: Path) -> None:
     root = sample()
 
     async def run() -> str:
-        await svg.write_async(root, tmp_path / "a.svg")
+        await svg.io.write_async(root, tmp_path / "a.svg")
         count = await write_many_async({tmp_path / "b.svg": root, tmp_path / "c.svg": svg.Svg()})
         assert count == 2
         await svg.Document(root=root).save_async(tmp_path / "d.svg")
@@ -179,13 +179,13 @@ class TestParser:
     def test_parse_file_and_types(self, tmp_path: Path) -> None:
         path = tmp_path / "s.svg"
         sample().save(path)
-        root = svg.parse_file(path)
+        root = svg.io.parse_file(path)
         assert isinstance(root, svg.Svg)
         assert isinstance(root.find("linearGradient"), svg.LinearGradient)
         assert root.get_element_by_id("layer") is not None
 
     def test_bytes_and_unprefixed_input(self) -> None:
-        root = svg.parse(b"<svg><circle r='3'/></svg>")
+        root = svg.io.parse(b"<svg><circle r='3'/></svg>")
         assert isinstance(root.find(svg.Circle), svg.Circle)
 
     def test_xml_and_xlink_attributes(self) -> None:
@@ -193,13 +193,13 @@ class TestParser:
             '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
             '<text xml:space="preserve">  a  </text><use xlink:href="#x"/></svg>'
         )
-        root = svg.parse(source)
+        root = svg.io.parse(source)
         assert root.find(svg.Text).get("xml:space") == "preserve"  # type: ignore[union-attr]
         assert root.find(svg.Text).text_content == "  a  "  # type: ignore[union-attr]
         assert root.find(svg.Use).target == "x"  # type: ignore[union-attr]
 
     def test_whitespace_dropped_between_elements(self) -> None:
-        root = svg.parse("<svg>\n  <g>\n    <rect/>\n  </g>\n</svg>")
+        root = svg.io.parse("<svg>\n  <g>\n    <rect/>\n  </g>\n</svg>")
         assert all(not isinstance(c, str) for c in root.children)
 
     def test_foreign_content_preserved(self) -> None:
@@ -208,44 +208,44 @@ class TestParser:
             '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description about="x"/></rdf:RDF>'
             "</metadata></svg>"
         )
-        root = svg.parse(source)
+        root = svg.io.parse(source)
         rdf = root.find("RDF")
         assert isinstance(rdf, UnknownElement) and rdf.namespace.endswith("rdf-syntax-ns#")  # type: ignore[union-attr]
-        again = svg.parse(root.to_string())
+        again = svg.io.parse(root.to_string())
         assert again.to_string() == root.to_string()
 
     def test_strictness(self) -> None:
         source = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x" x:a="1"><blink/></svg>'
-        root = svg.parse(source)
+        root = svg.io.parse(source)
         assert isinstance(root.find("blink"), UnknownElement)
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
-            svg.parse(source, strictness=Strictness.WARN)
+            svg.io.parse(source, strictness=Strictness.WARN)
         assert len(caught) == 1
         with pytest.raises(SVGParseError):
-            svg.parse(source, strictness=Strictness.STRICT)
+            svg.io.parse(source, strictness=Strictness.STRICT)
         assert Strictness.STRICT > Strictness.WARN > Strictness.LENIENT
 
     def test_foreign_namespace_attributes_round_trip(self) -> None:
         source = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x"><rect x:a="1" width="2"/></svg>'
-        rect = svg.parse(source).find(svg.Rect)
+        rect = svg.io.parse(source).find(svg.Rect)
         assert rect.get("x:a") == "1"
         text = rect.to_string(xml_declaration=False)
         assert 'xmlns:x="urn:x"' in text and 'x:a="1"' in text
-        assert svg.parse(text).get("x:a") == "1"
+        assert svg.io.parse(text).get("x:a") == "1"
         rect.set("{urn:y}b", 2)
         assert 'xmlns:ns0="urn:y"' in rect.to_string(xml_declaration=False)
         assert 'ns0:b="2"' in rect.to_string(xml_declaration=False)
 
     def test_malformed(self) -> None:
         with pytest.raises(SVGParseError):
-            svg.parse("<svg><g></svg>")
+            svg.io.parse("<svg><g></svg>")
 
 
 def test_parse_rejects_non_svg_root_but_accepts_fragments():
     with pytest.raises(svg.errors.SVGParseError, match="not an SVG element"):
-        svg.parse("<html/>")
-    assert svg.parse('<circle r="2"/>').tag == "circle"
+        svg.io.parse("<html/>")
+    assert svg.io.parse('<circle r="2"/>').tag == "circle"
 
 
 def test_path_must_start_with_move_to():

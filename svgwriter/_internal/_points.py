@@ -11,8 +11,7 @@ from typing import Any, TypeVar
 
 from ._frames import common_space, has_space, mark_space
 
-__all__ = ["centered", "center_call", "ended", "end_call", "flatten_coordinates", "is_point", "line_ends", "split_point",
-           "take_position"]
+__all__ = ["centered", "center_call", "ended", "end_call", "flatten_coordinates", "is_point", "line_ends", "split_point"]
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -110,23 +109,6 @@ def line_ends(x1: Any, y1: Any, x2: Any, y2: Any) -> tuple[Any, Any, Any, Any]:
             break
         flat.extend(value) if is_point(value) else flat.append(value)
     return (*flat, *([0] * 4))[:4]  # type: ignore[return-value]
-
-
-def take_position(args: tuple[Any, ...]) -> tuple[tuple[Any, ...], tuple[Any, Any] | None]:
-    """Split a trailing position off positional content: a point, or two numbers after the first item.
-
-    Examples
-    --------
-    >>> from svgwriter._internal._points import take_position
-    >>> take_position(("a", (1, 2))), take_position(("a", 1, 2)), take_position(("a", "b"))
-    ((('a',), (1, 2)), (('a',), (1, 2)), (('a', 'b'), None))
-    """
-    if len(args) > 1 and is_point(args[-1]):
-        return args[:-1], (args[-1][0], args[-1][1])
-    numbers = [isinstance(a, Real) and not isinstance(a, bool) for a in args[-2:]]
-    if len(args) > 2 and all(numbers):
-        return args[:-2], (args[-2], args[-1])
-    return args, None
 
 
 def center_call(args: tuple[Any, ...], kwargs: dict[str, Any], sizes: Sequence[str]) -> tuple[Any, ...]:

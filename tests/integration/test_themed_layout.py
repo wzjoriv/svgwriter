@@ -23,9 +23,9 @@ def test_stacked_text_is_measured_with_the_theme_role_size():
     doc, stack = card()
     title = stack[0]
     themed = doc.theme.replace(fonts={"sizes": {"title": 48}})
-    small = svg.parse(doc.to_string()).find(svg.Rect)
+    small = svg.io.parse(doc.to_string()).find(svg.Rect)
     doc.theme = themed
-    large = svg.parse(doc.to_string()).find(svg.Rect)
+    large = svg.io.parse(doc.to_string()).find(svg.Rect)
     assert title.get("font-size") is None
     assert float(large.get("height")) > float(small.get("height"))
 
@@ -33,7 +33,9 @@ def test_stacked_text_is_measured_with_the_theme_role_size():
 def test_text_without_a_font_size_stacks_at_the_default_size():
     a, b = svg.text("one"), svg.text("two")
     svg.VStack(a, b, gap=2)
-    assert b.bbox.y > a.bbox.y + a.bbox.height
+    a_box, b_box = a.bbox, b.bbox
+    assert a_box is not None and b_box is not None
+    assert b_box.y > a_box.y + a_box.height
 
 
 @pytest.mark.parametrize("theme", ["dark", "print"])
@@ -41,6 +43,7 @@ def test_theme_switch_restyles_without_moving_shapes(theme):
     doc, stack = card()
     bar = stack[2]
     before = bar.bbox
+    assert before is not None
     doc.theme = theme
     text = doc.to_string()
     assert svg.themes.get(theme).palette.surface.hex in text
@@ -77,6 +80,7 @@ def test_bounds_before_output_agree_with_the_output():
     height = title.bbox.height
     doc.theme = doc.theme.replace(fonts={"sizes": {"title": 48}})
     assert title.bbox.height > height
-    written = svg.parse(doc.to_string()).find(svg.Rect)
+    written = svg.io.parse(doc.to_string()).find(svg.Rect)
     box = stack.box.bbox
+    assert box is not None
     assert (float(written.get("width")), float(written.get("height"))) == pytest.approx((box.width, box.height), abs=1e-3)

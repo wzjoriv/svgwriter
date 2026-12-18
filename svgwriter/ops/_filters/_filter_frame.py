@@ -25,7 +25,7 @@ def _length(value: object, extent: float, bounding: bool, origin: float) -> floa
     """One region coordinate: a fraction (or percentage) of *extent* past *origin*, or a user length."""
     from ...model.units.lengths import Length, Unit
 
-    length = Length.parse(value)
+    length = Length.from_string(value)
     if bounding:
         fraction = length.value / PERCENT if length.unit is Unit.PERCENT else length.value
         return origin + fraction * extent
@@ -165,7 +165,7 @@ def _fitted(columns: int, rows: int, area: skia.Rect, ratio_text: object) -> ski
     from ...model.attributes.viewbox import PreserveAspectRatio
 
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
+        PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
     m = fit_box(area.width(), area.height(), columns, rows, ratio)
     return skia.Rect.MakeXYWH(area.left() + m.e, area.top() + m.f, columns * m.a, rows * m.d)
 

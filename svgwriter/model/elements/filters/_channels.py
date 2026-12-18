@@ -61,7 +61,7 @@ class FeFuncR(FeFunc, tag="feFuncR"):
         type, table_values, slope, intercept, amplitude, exponent, offset
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -122,7 +122,7 @@ class FeFuncG(FeFunc, tag="feFuncG"):
         type, table_values, slope, intercept, amplitude, exponent, offset
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -183,7 +183,7 @@ class FeFuncB(FeFunc, tag="feFuncB"):
         type, table_values, slope, intercept, amplitude, exponent, offset
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -244,7 +244,7 @@ class FeFuncA(FeFunc, tag="feFuncA"):
         type, table_values, slope, intercept, amplitude, exponent, offset
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).

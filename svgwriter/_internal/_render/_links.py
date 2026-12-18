@@ -187,7 +187,7 @@ def _absolute_geometry(image: Element) -> None:
         value = image.attributes.get(name)
         if value is None:
             continue
-        length = Length.parse(value)
+        length = Length.from_string(value)
         if length.unit is Unit.PERCENT:
             extent = extent or viewport_extent(image)
             image.attributes[name] = length.value * extent[axis] / PERCENT
@@ -202,6 +202,6 @@ def _length(value: object) -> float:
     from ...model.units.lengths import Length
 
     try:
-        return Length.parse(value).to_user_units() if value is not None else 0.0
+        return Length.from_string(value).to_user_units() if value is not None else 0.0
     except ValueError:
         return 0.0

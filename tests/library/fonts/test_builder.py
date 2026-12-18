@@ -57,7 +57,8 @@ def test_rendered_outline_matches_source_bounds(file_format: str) -> None:
     source = svg.group(svg.rect(0, -600, 200, 600), svg.circle(300, -100, 100))
     fb.glyph("B", source, left=50)
     typeface = svg.Typeface.from_files(fb.to_bytes(file_format))
-    box = svg.text("B", x=0, y=0, font_family=typeface, font_size=1000).to_path().bbox
+    box = svg.text("B", x=0, y=0, font=typeface, font_size=1000).to_path().bbox
+    assert box is not None
     expected = svg.ops.exact_bbox(source)
     assert box.width == pytest.approx(expected.width, abs=2)
     assert box.height == pytest.approx(expected.height, abs=2)
@@ -68,7 +69,8 @@ def test_rendered_outline_matches_source_bounds(file_format: str) -> None:
 def test_baseline_and_scale_options() -> None:
     fb = svg.FontBuilder(family="Offset")
     fb.glyph("x", svg.rect(0, 0, 50, 50), baseline=50, scale=10)
-    box = svg.text("x", font_family=fb.typeface(), font_size=1000).to_path().bbox
+    box = svg.text("x", font=fb.typeface(), font_size=1000).to_path().bbox
+    assert box is not None
     assert (round(box.y), round(box.height)) == (-500, 500)
 
 
@@ -108,7 +110,8 @@ def test_icon_fills_the_em() -> None:
     fb = svg.FontBuilder(family="Fit")
     fb.icon("wide", svg.rect(10, 10, 40, 20))
     assert fb.advance("wide") == 1000
-    box = svg.text(fb.icons["wide"], font_family=fb.typeface(), font_size=1000).to_path().bbox
+    box = svg.text(fb.icons["wide"], font=fb.typeface(), font_size=1000).to_path().bbox
+    assert box is not None
     assert (round(box.x), round(box.width), round(box.height)) == (0, 1000, 500)
     assert round(box.y + box.height / 2) == -300
 

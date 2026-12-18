@@ -61,19 +61,19 @@ class ColorText(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("red").to_css()
+        >>> Color.from_string("red").to_css()
         'red'
-        >>> Color.parse("oklch(0.7 0.1 30)").to_css()
+        >>> Color.from_string("oklch(0.7 0.1 30)").to_css()
         'oklch(0.7 0.1 30)'
         >>> Color("device-cmyk(0 60% 90% 0 / 0.5)").to_css()
         'device-cmyk(0 0.6 0.9 0 / 0.5)'
         >>> Color(1, 0, 0, 0.5).to_css()
         'rgba(255, 0, 0, 0.5)'
-        >>> Color.parse("red").to_css("oklch", precision=2)
+        >>> Color.from_string("red").to_css("oklch", precision=2)
         'oklch(0.63 0.26 29.23)'
-        >>> Color.parse("color(display-p3 1 0 0)").to_css("display-p3")
+        >>> Color.from_string("color(display-p3 1 0 0)").to_css("display-p3")
         'color(display-p3 1 0 0)'
-        >>> Color.parse("blue").with_alpha(0.5).to_css("hsl")
+        >>> Color.from_string("blue").with_alpha(0.5).to_css("hsl")
         'hsl(240 100% 50% / 0.5)'
         """
         if space is None and self._space.device:

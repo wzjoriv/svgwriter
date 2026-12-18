@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pytest
 
 import svgwriter as svg
 from svgwriter._internal._presets import BROWSING
+from svgwriter.model.elements.text import CharacterRange
 
 
 def _line() -> tuple[svg.Document, svg.Text]:
@@ -16,6 +19,7 @@ class TestRanges:
     def test_range_moves_onto_a_layer_above(self) -> None:
         doc, line = _line()
         layer = line[9:13].effect("ice")
+        assert isinstance(layer, svg.Text)
         assert doc.root.children.index(layer) == doc.root.children.index(line) + 1
         assert line.characters == layer.characters == "into the cold night"
         shown = ["".join(map(str, span.children)) for span in line.find_all(svg.TSpan)
@@ -24,7 +28,7 @@ class TestRanges:
 
     def test_stays_text(self) -> None:
         doc, line = _line()
-        svg.effects.fire(line[0:4])
+        svg.effects.fire(cast("CharacterRange", line[0:4]))
         assert doc.root.find(svg.Path) is None and len(doc.root.find_all(svg.Text)) == 2
 
     def test_effects_on_two_ranges(self) -> None:
@@ -42,10 +46,11 @@ class TestRanges:
     def test_unplaced_range_joins_with_its_text(self) -> None:
         line = svg.text("loose", x=0, y=0)
         layer = line[0:2].effect("fire")
-        assert layer.parent is None
+        assert isinstance(layer, svg.Text) and layer.parent is None
         doc = svg.Document(100, 20)
         doc.add(line)
         assert layer.parent is line.parent
+        assert line.parent is not None
         siblings = line.parent.children
         assert siblings.index(layer) == siblings.index(line) + 1
 
@@ -135,6 +140,7 @@ class TestAnyElement:
         area = svg.effects.fire(tall).get("filter").element
         box = tall.local_visible_bbox
         assert area.get("filterUnits") is None   # relative to the text's own box: follows any font
+        assert box is not None and tall.local_bbox is not None
         assert area.get("height") == pytest.approx(2.8 * box.height / tall.local_bbox.height, abs=0.01)
 
     def test_text_region_is_relative_to_the_text(self) -> None:
@@ -240,7 +246,7 @@ class TestNeonBuildsOnTheFilter:
         effect_tags = [child.tag for child in dot.get("filter").element]
         filter_tags = [child.tag for child in svg.filters.neon("deeppink")]
         assert effect_tags == filter_tags
-        assert dot.stroke.hex == "#ff1493" and dot.find(svg.Animate).get("attributeName") == "opacity"
+        assert cast(svg.Color, dot.stroke).hex == "#ff1493" and dot.find(svg.Animate).get("attributeName") == "opacity"
 
     def test_follows_a_replaced_neon_filter(self) -> None:
         @svg.registry.filter(name="neon", replace=True)
@@ -271,7 +277,7 @@ class TestCombinedLooks:
 
     def test_sticker(self) -> None:
         label = svg.text("NEW", x=0, y=30, font_size=30).effect.sticker(color="tomato")
-        assert label.get("paint-order") == "stroke" and label.fill.hex == "#ff6347"
+        assert label.get("paint-order") == "stroke" and cast(svg.Color, label.fill).hex == "#ff6347"
         assert label.stroke.hex == "#ffffff" and "feOffset" in _filter_tags(label)
 
     def test_sticker_keeps_its_fill(self) -> None:

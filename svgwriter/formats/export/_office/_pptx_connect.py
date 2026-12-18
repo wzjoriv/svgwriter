@@ -206,7 +206,7 @@ def _length(marker: Element, name: str, default: float) -> float:
     from ....model.units.lengths import Length
 
     value = marker.get(name)
-    return float(Length.parse(value).to_user_units()) if value is not None else default
+    return float(Length.from_string(value).to_user_units()) if value is not None else default
 
 
 def _head_size(marker: Element, name: str) -> str:
@@ -227,7 +227,7 @@ def _head_kind(marker: Element, name: str) -> str | None:
         return None
     box = marker.get("viewBox")
     if box is not None and not isinstance(box, ViewBox):
-        box = ViewBox.parse(str(box))
+        box = ViewBox.from_string(str(box))
     left, top = (box.min_x, box.min_y) if box is not None else (0.0, 0.0)
     width = box.width if box is not None else _length(marker, "markerWidth", MARKER_DEFAULT_SIZE)
     height = box.height if box is not None else _length(marker, "markerHeight", MARKER_DEFAULT_SIZE)

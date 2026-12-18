@@ -44,7 +44,7 @@ frame = Drift().at(1.0)                   # cx 60 from Python, r 20 from SMIL, f
 
 ```python
 doc = svg.Document(100, 100)
-doc.circle(50, 50, 20, fill="tomato").animate.fade_in(dur=1)
+doc.circle(50, 50, 20, fill="tomato").animate.fade_in(duration=1)
 
 # doc.to_video(fps=30).save("fade.mp4")
 # doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v
@@ -213,7 +213,7 @@ the document. `doc.add(footage)` does the same at the origin.
 ```python
 doc = svg.Document(320, 180)
 clip = doc.video("footage.mp4", 0, 0, 320, 180, start=5, controls=True, loop=True)
-doc.text("Live", 16, 32, fill="white")
+doc.text("Live", x=16, y=32, fill="white")
 doc.save("page.svg")      # plays in a browser
 doc.save("overlay.mp4", duration=3)
 ```

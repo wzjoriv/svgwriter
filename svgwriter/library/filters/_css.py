@@ -155,7 +155,7 @@ def hue_rotate(angle: AngleLike | str = HUE_ANGLE, **kwargs: Any) -> Filter:
     >>> svg.filters.hue_rotate("0.5turn").children[0].get("values")
     180.0
     """
-    return region(FeColorMatrix(ColorMatrixType.HUE_ROTATE, Angle.parse(angle).degrees), **kwargs)
+    return region(FeColorMatrix(ColorMatrixType.HUE_ROTATE, Angle.from_string(angle).degrees), **kwargs)
 
 
 @filter

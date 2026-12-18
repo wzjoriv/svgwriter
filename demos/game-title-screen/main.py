@@ -54,7 +54,7 @@ def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "
     tagline = svg.text("A journey past the last lighthouse", font_size=20, text_anchor="middle").as_role("caption")
     prompt = svg.text("PRESS START", font_size=22, letter_spacing=6, font_weight="bold", text_anchor="middle").as_role("prompt")
     prompt.effect.glow(3)
-    prompt.animate.twinkle(low=0.0, dur=1.2)
+    prompt.animate.twinkle(low=0.0, duration=1.2)
     block = svg.VStack(heading(title, first, second), tagline, prompt, menu(MENU, effect=buttons), gap=28,
                        align="center", measure="geometry")   # glows bleed into the gaps
     doc += block

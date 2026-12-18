@@ -82,7 +82,7 @@ def read_docx(data: bytes) -> Document:
         doc.add(group)
     for element in reader.floating:
         doc.add(element)
-    return doc.fit(padding=MARGIN)
+    return doc.fit_to_content(padding=MARGIN)
 
 
 def _canvas_height(body: Any) -> float | None:

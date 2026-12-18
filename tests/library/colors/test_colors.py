@@ -13,11 +13,11 @@ def test_every_css_name_is_a_color():
         color = getattr(svg.colors, name)
         assert isinstance(color, svg.Color)
         assert color.name == name
-        assert color == svg.parse_color(name)
+        assert color == svg.Color(name)
 
 
 def test_the_catalogue_answers_with_the_color_the_string_gives():
-    assert svg.colors.blue == svg.Color.parse("blue")
+    assert svg.colors.blue == svg.Color.from_string("blue")
     assert svg.colors.tomato.uint8 == (255, 99, 71, 255)
     assert svg.colors.rebeccapurple.hex == "#663399"
     assert str(svg.rect(0, 0, 1, 1, fill=svg.colors.tomato)) == str(svg.rect(0, 0, 1, 1, fill="tomato"))
@@ -51,3 +51,9 @@ def test_the_typed_names_are_every_color():
         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)
     }
     assert typed == set(NAMED_COLORS)
+
+
+def test_lowercase_color_builds_a_color():
+    assert svg.color is svg.Color
+    assert svg.color("teal") == svg.colors.teal
+    assert svg.colors.as_color("teal") == svg.color("#008080")

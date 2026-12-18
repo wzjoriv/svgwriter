@@ -313,7 +313,7 @@ def sheet_theme(root: Element) -> Theme | None:
     >>> from svgwriter.model.theme.sheet import sheet_theme
     >>> doc = svg.Document(10, 10, theme="dark")
     >>> _ = doc.circle(5, 5, 2).as_role("dot")
-    >>> sheet_theme(svg.parse(doc.to_string())).name
+    >>> sheet_theme(svg.io.parse(doc.to_string())).name
     'dark'
     >>> sheet_theme(svg.Svg()) is None
     True
@@ -359,7 +359,7 @@ def release_role_filters(root: Element) -> None:
     >>> from svgwriter.model.theme.sheet import release_role_filters
     >>> doc = svg.Document(60, 40, theme="noir")
     >>> _ = doc.text("Hi", x=5, y=30).as_role("title")
-    >>> root = svg.parse(doc.to_string())
+    >>> root = svg.io.parse(doc.to_string())
     >>> release_role_filters(root)
     >>> root.find(svg.Text).get("filter") is None, root.find(svg.Filter) is None
     (True, True)

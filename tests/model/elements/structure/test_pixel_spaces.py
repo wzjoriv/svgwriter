@@ -156,7 +156,7 @@ class TestChannels:
         img = svg.Image(np.full((2, 2, 3), [1.0, 1.0, 0.0]), 3, 4, alpha=np.array([[1.0, 0.5]]))
         grey = img.grayscale()
         assert grey is not img and img.channels == 3 and grey.channels == 1
-        assert grey.to_array()[0, 0, 0] == pytest.approx(svg.Color.parse("yellow").grayscale().r, abs=3e-3)
+        assert grey.to_array()[0, 0, 0] == pytest.approx(svg.Color.from_string("yellow").grayscale().r, abs=3e-3)
         assert grey.alpha.tolist() == img.alpha.tolist() and (grey.x, grey.y) == (3, 4)
 
     def test_grayscale_keeps_the_jpeg_choice(self):

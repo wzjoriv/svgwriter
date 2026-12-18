@@ -83,7 +83,7 @@ def _document(strokes: list[Stroke], unit_mm: float, page: tuple[float, float] |
         (_layer(doc, layers, states, layer, separator) if layer is not None else doc.root).add(path)
     for name in states:
         _layer(doc, layers, states, name, separator)
-    return doc if page else doc.fit()
+    return doc if page else doc.fit_to_content()
 
 
 def _named(layer: str) -> bool:

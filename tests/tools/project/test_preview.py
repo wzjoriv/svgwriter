@@ -247,7 +247,7 @@ def disc(doc, radius=10):
 @svg.widgets.controls(side=(5, 60), label="Hi")
 def box(doc, side=20, label="Hi"):
     doc.rect(0, 0, side, side)
-    doc.text(label, 0, 0)
+    doc.text(label, x=0, y=0)
 
 
 @svg.widgets.controls(turns=(1, 4))

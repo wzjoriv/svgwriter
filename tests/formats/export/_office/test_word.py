@@ -112,7 +112,7 @@ def _drawing():
 
 
 def test_export_writes_native_shapes_pictures_and_text_boxes():
-    data = svg.export.export(_drawing(), "docx")
+    data = _drawing().export("docx")
     body = etree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml"))
     names = [a.find(f"{WP}docPr").get("name").split()[0] for a in body.iter(f"{WP}anchor")]
     assert names == ["Shape", "Shape", "Picture", "Text"]
@@ -122,7 +122,7 @@ def test_export_writes_native_shapes_pictures_and_text_boxes():
 
 
 def test_export_round_trip():
-    back = READ(svg.export.export(_drawing(), "docx"))
+    back = READ(_drawing().export("docx"))
     paths = [e for e in back if e.tag == "path"]
     assert len(paths) == 2 and paths[0].get("stroke-width") == pytest.approx(4)
     assert paths[0].get("fill-opacity") == pytest.approx(0.5, abs=0.01)
@@ -136,7 +136,7 @@ def test_export_round_trip():
 def test_rotated_text_turns_its_box():
     doc = svg.Document(100, 100)
     doc.text("turn", x=50, y=50, font_size=12).rotate(90, about=(50, 50))
-    body = etree.fromstring(zipfile.ZipFile(io.BytesIO(svg.export.export(doc, "docx"))).read("word/document.xml"))
+    body = etree.fromstring(zipfile.ZipFile(io.BytesIO(doc.export("docx"))).read("word/document.xml"))
     assert body.find(".//{*}xfrm").get("rot") == str(90 * 60000)
 
 
@@ -192,7 +192,7 @@ def test_shape_theme_colours_resolve_from_the_theme():
 
 def test_shape_theme_colours_follow_luminance_tint_and_shade():
     def fill_of(change):
-        return svg.Color.parse(str(_fill(_themed(
+        return svg.Color.from_string(str(_fill(_themed(
             fill=f'<a:solidFill><a:schemeClr val="accent1">{change}</a:schemeClr></a:solidFill>'))[0]))
 
     plain = fill_of("")

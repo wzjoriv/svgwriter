@@ -93,7 +93,11 @@ def test_at_rasterize_animates_shared_gradient_and_light():
     gradient.append(svg.Stop(offset=1, stop_color="green"))
     stop.animate.tween("stop-color", "red", "blue", 2)
     lit = svg.filters.point_light(0.1, 0.1)
-    lit.children[0].children[0].animate.tween("x", 0.1, 0.9, 2)
+    primitive = lit.children[0]
+    assert isinstance(primitive, svg.Element)
+    light = primitive.children[0]
+    assert isinstance(light, svg.Element)
+    light.animate.tween("x", 0.1, 0.9, 2)
     _shared(gradient, "fill")
     _shared(lit, "filter")
     doc = svg.Document(60, 60)

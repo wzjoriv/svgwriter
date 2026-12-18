@@ -12,9 +12,9 @@ import svgwriter as svg
 
 BRAND = "svgwriter"
 """The name on the badge, and the word the keys type in the SVG."""
-ACCENTS = {name: svg.Color.parse(code) for name, code in {"coral": "#f0603c", "teal": "#0f9b8e", "indigo": "#5b5bd6",
+ACCENTS = {name: svg.Color.from_string(code) for name, code in {"coral": "#f0603c", "teal": "#0f9b8e", "indigo": "#5b5bd6",
                                                           "amber": "#e8a317", "graphite": "#4b4f58"}.items()}
-GLOW = svg.Color.parse("#7df9ff")
+GLOW = svg.Color.from_string("#7df9ff")
 """The backlight's starting colour."""
 FONTS = {"grotesk": "'Segoe UI', Helvetica, Arial, sans-serif",
          "mono": "'JetBrains Mono', Consolas, 'DejaVu Sans Mono', Menlo, monospace",
@@ -85,7 +85,7 @@ def keyboard_kit(doc: svg.Document, *, theme: svg.Theme | None = None, layout: s
                   lights=(glow if backlight else accent, palette["plate"]))
     body = case(keys, strip, padding=padding, radius=case_radius, glow=glow if backlight else None)
     doc += body
-    doc.fit(padding=PAGE)
+    doc.fit_to_content(padding=PAGE)
 
     presses = [found[letter][0] for letter in typed.upper() if letter in found]
     for step, cap in enumerate(presses):

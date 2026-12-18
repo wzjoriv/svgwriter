@@ -21,7 +21,7 @@ def _starts(group: svg.Group) -> list[float]:
 def test_stagger_by_letter_skips_spaces_and_keeps_the_text():
     group = svg.group()
     line = group.text("ab c", x=0, y=20)
-    line.animate.stagger("fade_in", 0.25, by="letter", dur=0.5, begin=1)
+    line.animate.stagger("fade_in", 0.25, by="letter", duration=0.5, begin=1)
     assert _starts(group) == [1, 1.25, 1.5]
     assert [layer.text_content for layer in group.children[1:]] == ["a", "b", "c"]  # each layer holds its part
     assert line.text_content == "ab c"
@@ -38,7 +38,7 @@ def test_stagger_counts_words_letters_and_lines(by, count):
 def test_stagger_by_line_follows_a_text_block():
     doc = svg.Document(120, 120)
     block = doc.add(svg.TextBlock("hello there world wide", width=60))
-    block.animate.stagger("fade_in", 0.3, by="line", dur=0.2)
+    block.animate.stagger("fade_in", 0.3, by="line", duration=0.2)
     shown = block.children[1:]
     assert len(shown) == 4
     assert doc.at(0.1).to_string().count("hello") == 2  # the hidden text and the first line's layer
@@ -118,8 +118,8 @@ def test_staggered_text_ends_looking_like_the_text(by):
         line = doc.text("Hi there", x=10, y=80, font_size=18, font_weight="bold", text_anchor="start")
         line[3:8].fill = "tomato"
         if stagger:
-            block.animate.stagger("fade_in", 0.05, by=by, dur=0.1)
-            line.animate.stagger("fade_in", 0.05, by=by, dur=0.1)
+            block.animate.stagger("fade_in", 0.05, by=by, duration=0.1)
+            line.animate.stagger("fade_in", 0.05, by=by, duration=0.1)
         return np.asarray(doc.at(5).rasterize(scale=2, background="white"))
 
     difference = np.abs(draw(True) - draw(False))
@@ -130,7 +130,7 @@ def test_staggered_text_ends_looking_like_the_text(by):
 def test_stagger_by_subpath_draws_a_path_piece_by_piece():
     doc = svg.Document(60, 40)
     word = doc.path("M5 10 L55 10 M5 30 L55 30", stroke="navy", stroke_width=4, id="word")
-    word.animate.stagger("draw", 1, by="subpath", dur=0.5)
+    word.animate.stagger("draw", 1, by="subpath", duration=0.5)
     assert word.get("visibility") == "hidden" and word.parent is doc.root  # still there, still "word"
     ink = [_ink(doc, t) for t in (0.25, 0.75, 1.25, 2)]
     assert 0 < ink[0] < ink[1] < ink[2] < ink[3]

@@ -19,7 +19,7 @@ __all__ = ["LayoutState"]
 class LayoutState(Group):
     """The fields of :class:`Layout` that its parts (size, box, children, arranging) read and set."""
 
-    arranges_children: ClassVar[bool] = True
+    _arranges_children: ClassVar[bool] = True
     _line_boxes: ClassVar[bool] = False
     _pad: Edges = Edges(0.0, 0.0, 0.0, 0.0)
     """The padding in user units during an arrangement."""

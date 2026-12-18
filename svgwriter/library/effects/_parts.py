@@ -75,10 +75,10 @@ def fit(element: Element) -> Fit:
     return Fit(extent / REFERENCE_HEIGHT, area)
 
 
-def loop(element: Element, attribute: str, values: Sequence[str], dur: float, *, discrete: bool = False) -> Element:
+def loop(element: Element, attribute: str, values: Sequence[str], duration: float, *, discrete: bool = False) -> Element:
     """Append an endless ``<animate>`` of *attribute* through *values* to *element* and return *element*."""
     extra: dict[str, Any] = {"calc_mode": DISCRETE} if discrete else {}
-    element.append(Animate(attribute_name=attribute, values=";".join(values), dur=dur, repeat_count=INDEFINITE,
+    element.append(Animate(attribute_name=attribute, values=";".join(values), dur=duration, repeat_count=INDEFINITE,
                            **extra))
     return element
 

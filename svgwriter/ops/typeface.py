@@ -57,7 +57,7 @@ class Typeface(Drawable):
     :meth:`to_css` and :meth:`Document.embed_fonts <svgwriter.Document.embed_fonts>`
     write ``@font-face`` rules so saved SVG files carry the fonts.
 
-    This is not :class:`~svgwriter.Font`, the SVG 1.1 ``<font>`` element that
+    This is not :class:`~svgwriter.model.elements.Font`, the SVG 1.1 ``<font>`` element that
     defines glyphs inside a document.
 
     Parameters

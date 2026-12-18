@@ -31,7 +31,7 @@ def test_round_trip_renders_like_the_original(fmt: str, tolerance: float) -> Non
     original = _sample()
     if fmt == "pptx":
         pytest.importorskip("pptx")
-    data = svg.export.export(original, fmt)
+    data = original.export(fmt)
     back = svg.formats.reader(IMPORTER.get(fmt, fmt)).read(data.encode() if isinstance(data, str) else data)
     if fmt not in SCALED:
         back.root.set("viewBox", original.root.get("viewBox"))
@@ -50,16 +50,16 @@ def _gradients():
 
 
 def test_gradients_become_native_shadings():
-    eps = svg.export.export(_gradients(), "eps")
+    eps = _gradients().export("eps")
     assert eps.count(b"shfill") == 2 and b"%%LanguageLevel: 3" in eps and b"0 0.502 0 setrgbcolor" in eps
-    tikz = svg.export.export(_gradients(), "tikz")
+    tikz = _gradients().export("tikz")
     assert "shading=axis" in tikz and "shading=radial" in tikz and "middle color" in tikz
 
 
 def test_eps_draws_images_in_place():
     doc = svg.Document(*SIZE)
     doc.add(svg.Image(np.ones((2, 2, 3)) * [1, 0, 0], 10, 10, 20, 20)).rotate(30)
-    eps = svg.export.export(doc, "eps")
+    eps = doc.export("eps")
     assert eps.count(b"colorimage") == 1 and b"ff0000ff0000" in eps
 
 
@@ -68,7 +68,7 @@ def test_patterns_survive_vector_export(fmt):
     dots = svg.Pattern(svg.circle(5, 5, 3, fill="crimson"), width=10, height=10, pattern_units="userSpaceOnUse")
     doc = svg.Document(*SIZE)
     doc.circle(30, 30, 25, fill=dots, stroke="black")
-    data = svg.export.export(doc, fmt)
+    data = doc.export(fmt)
     back = svg.formats.reader(fmt).read(data.encode() if isinstance(data, str) else data)
     back.root.set("viewBox", doc.root.get("viewBox"))
     back.root.set("width", SIZE[0])

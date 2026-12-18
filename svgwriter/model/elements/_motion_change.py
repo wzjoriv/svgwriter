@@ -43,35 +43,35 @@ class ChangePresets:
     def _add(self, animation: Element) -> Motion:
         raise NotImplementedError
 
-    def follow(self, path: Element | PathData | str, dur: float | None = None, *, begin: float = 0.0,
+    def follow(self, path: Element | PathData | str, duration: float | None = None, *, begin: float = 0.0,
                repeat: float | str | None = None, rotate: bool = True, freeze: bool = True,
                ease: EaseLike | None = None) -> Motion:
         """Travel along *path* (an element or path data), turning with it when *rotate*."""
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         outline = getattr(path, "outline", None)
         data = outline() if outline is not None else path
         return self._add(AnimateMotion(path=str(data), rotate="auto" if rotate else None,
-                                       **timing(dur, begin, repeat, freeze, ease)))
+                                       **timing(duration, begin, repeat, freeze, ease)))
 
-    def blink(self, dur: float | None = None, *, begin: float = 0.0,
+    def blink(self, duration: float | None = None, *, begin: float = 0.0,
               repeat: float | str | None = FOREVER, ease: EaseLike | None = None) -> Motion:
         """Switch fully off and on again, by default forever."""
-        dur = motion_defaults(self.element, dur, None)[0]
+        duration = motion_defaults(self.element, duration, None)[0]
         return self._add(Animate(attribute_name="opacity", values=BLINK_VALUES, calc_mode="discrete",
-                                 **timing(dur, begin, repeat, False, ease)))
+                                 **timing(duration, begin, repeat, False, ease)))
 
-    def color_cycle(self, colors: list[Any], dur: float | None = None, *, attribute: str = "fill",
+    def color_cycle(self, colors: list[Any], duration: float | None = None, *, attribute: str = "fill",
                     begin: float = 0.0, repeat: float | str | None = FOREVER,
                     ease: EaseLike | None = None) -> Motion:
         """Blend through *colors* (and back to the first), by default forever."""
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         from ..color.color import as_color
 
         values = ";".join(as_color(c).hex for c in [*colors, colors[0]])
         return self._add(Animate(attribute_name=attribute, values=values,
-                                 **timing(dur, begin, repeat, False, ease)))
+                                 **timing(duration, begin, repeat, False, ease)))
 
-    def morph(self, target: Element, dur: float | None = None, *, begin: float = 0.0,
+    def morph(self, target: Element, duration: float | None = None, *, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Turn this ``<path>``'s outline into *target*'s, matching their segments first.
 
@@ -83,7 +83,7 @@ class ChangePresets:
         ----------
         target : Element
             Any shape with an outline (``<rect>``, ``<circle>``, ``<path>``...).
-        dur : float, optional
+        duration : float, optional
             Seconds the morph takes. Defaults to None, the theme's motion duration (1 s unless set).
         begin : float, optional
             Seconds before it starts. Defaults to 0.0.
@@ -106,7 +106,7 @@ class ChangePresets:
 
         See Also
         --------
-        svgwriter.interpolate : The segment matching and blending used here.
+        svgwriter.ops.interpolate : The segment matching and blending used here.
 
         Examples
         --------
@@ -121,7 +121,7 @@ class ChangePresets:
         ...
         TypeError: morph animates a <path>'s d; convert first with element.to_path()
         """
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         from ...ops.interpolate import interpolate
 
         if self.element.tag != "path":
@@ -130,7 +130,7 @@ class ChangePresets:
         end = interpolate(self.element.local_outline(), target.outline(), 1.0)  # type: ignore[attr-defined]
         self.element.set("d", start)
         return self._add(Animate(attribute_name="d", from_=str(start), to=str(end),
-                                 **timing(dur, begin, repeat, freeze, ease)))
+                                 **timing(duration, begin, repeat, freeze, ease)))
 
     def stagger(self, preset: str, step: float | None = None, *, by: str = "child", **options: Any) -> Motion:
         """Run *preset* on each part of the element in turn, each starting *step* seconds after the last.
@@ -178,7 +178,7 @@ class ChangePresets:
         --------
         >>> import svgwriter as svg
         >>> title = svg.group()
-        >>> _ = title.text("Hi all", x=0, y=30).animate.stagger("fade_in", 0.1, by="letter", dur=0.3)
+        >>> _ = title.text("Hi all", x=0, y=30).animate.stagger("fade_in", 0.1, by="letter", duration=0.3)
         >>> [str(layer.children[-1].get("begin")) for layer in title.children[1:]]
         ['0s', '0.1s', '0.2s', '0.3s', '0.4s']
         >>> words = svg.group()
@@ -187,7 +187,7 @@ class ChangePresets:
         ['0s', '0.5s']
         >>> strokes = svg.group()
         >>> word = strokes.path("M0 0 L10 0 M0 5 L10 5", stroke="black")
-        >>> _ = word.animate.stagger("draw", 0.5, by="subpath", dur=0.4)
+        >>> _ = word.animate.stagger("draw", 0.5, by="subpath", duration=0.4)
         >>> [str(piece.get("d")) for piece in strokes.children[1:]], word.get("visibility")
         (['M0 0 L10 0', 'M0 5 L10 5'], 'hidden')
         """

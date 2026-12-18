@@ -156,7 +156,7 @@ class Stop(PresentationAttributes, CoreAttributes, tag="stop", category=Category
         offset, stop_color, stop_opacity
             See the class docstring.
         fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.PresentationAttributes`, :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -214,7 +214,7 @@ class Gradient(
     --------
     >>> import svgwriter as svg
     >>> grad = svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"))
-    >>> isinstance(grad, svg.Gradient), len(grad)
+    >>> isinstance(grad, svg.elements.Gradient), len(grad)
     (True, 2)
     """
 
@@ -234,4 +234,4 @@ class Gradient(
         super().__init__(*_expanded(stops), **kwargs)
         self._assign(gradient_units=gradient_units, spread_method=spread_method)
 
-    transform_attribute: ClassVar[str] = "gradientTransform"
+    _transform_attribute: ClassVar[str] = "gradientTransform"

@@ -46,10 +46,10 @@ def test_built_in_spaces_are_entries():
 
 def test_registered_space_converts_everywhere(doubled):
     red = svg.Color("red")
-    xyz = svg.color.convert_array([1.0, 0.0, 0.0], "srgb", "xyz")
+    xyz = svg.colors.convert_array([1.0, 0.0, 0.0], "srgb", "xyz")
     assert red.to("doubled").channels == pytest.approx(xyz * 2)
     assert red.to("doubled").space.channels == ("x", "y", "z")
-    assert svg.color.convert_array([[1.0, 0.0, 0.0]], "srgb", "doubled")[0] == pytest.approx(xyz * 2)
+    assert svg.colors.convert_array([[1.0, 0.0, 0.0]], "srgb", "doubled")[0] == pytest.approx(xyz * 2)
     assert red.to("doubled").to("srgb").channels == pytest.approx([1.0, 0.0, 0.0])
     assert red.mix("blue", space="doubled").hex == red.mix("blue", space="xyz").hex
     assert red.tint(0.4, space="doubled").hex == red.tint(0.4, space="xyz").hex
@@ -74,8 +74,8 @@ def test_css_output_falls_back(doubled):
 
 
 def test_hue_channel_of_a_registered_space():
-    svg.registry.color_space("polar", to_xyz=lambda v: svg.color.convert_array(v, "oklch", "xyz"),
-                      from_xyz=lambda v: svg.color.convert_array(v, "xyz", "oklch"), channels=("l", "c", "h"), hue=2)
+    svg.registry.color_space("polar", to_xyz=lambda v: svg.colors.convert_array(v, "oklch", "xyz"),
+                      from_xyz=lambda v: svg.colors.convert_array(v, "xyz", "oklch"), channels=("l", "c", "h"), hue=2)
     try:
         mixed = svg.Color("red").mix("blue", space="polar", hue="longer")
         assert mixed.hex == svg.Color("red").mix("blue", space="oklch", hue="longer").hex
@@ -131,14 +131,14 @@ def test_registered_profile_by_name(press):
 def test_profile_name_in_exports(press):
     doc = svg.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill="red")
-    data = svg.export.export(doc, "pdf", icc="press", standard="pdf/x-4")
+    data = doc.export("pdf", icc="press", standard="pdf/x-4")
     assert b"/GTS_PDFXVersion (PDF/X-4)" in data
     svg.registry.profile("wide", Profile.builtin("Display P3"))
     try:
-        png = svg.export.export(doc, "png", icc="wide")
+        png = doc.export("png", icc="wide")
         stored = svg.Pixels.decode(png, profile="srgb").to_array()
         assert b"iCCP" in png
-        assert np.array_equal(stored, svg.Pixels.decode(svg.export.export(doc, "png", icc="display-p3"), profile="srgb").to_array())
+        assert np.array_equal(stored, svg.Pixels.decode(doc.export("png", icc="display-p3"), profile="srgb").to_array())
     finally:
         svg.registry.profile.unregister("wide")
 
@@ -158,7 +158,7 @@ def test_unknown_profiles():
     with pytest.raises(UnknownNameError, match="did you mean 'coated-cmyk'"):
         svg.Color("red").to(profile="coated-cmy")
     with pytest.raises(UnknownNameError, match="unknown profile"):
-        svg.export.export(svg.Document(4, 4), "png", icc="nothing")
+        svg.Document(4, 4).export("png", icc="nothing")
     with pytest.raises(FileNotFoundError):
         svg.registry.profile("gone", "no/such/file.icc")
     with pytest.raises(ValueError, match="already registered"):
@@ -197,8 +197,8 @@ def test_space_from_a_profile_matches_the_built_in(profile):
     svg.registry.color_space("p3-icc", profile=profile)
     try:
         values = np.random.default_rng(3).random((500, 3))
-        ours = svg.color.convert_array(values, "display-p3", "srgb")
-        assert np.abs(svg.color.convert_array(values, "p3-icc", "srgb") - ours).max() < PROFILE_TOLERANCE
+        ours = svg.colors.convert_array(values, "display-p3", "srgb")
+        assert np.abs(svg.colors.convert_array(values, "p3-icc", "srgb") - ours).max() < PROFILE_TOLERANCE
         assert svg.colors.spaces.get("p3-icc").channels == ("r", "g", "b")
         red = svg.Color("red")
         assert red.to("p3-icc").channels == pytest.approx(red.to("display-p3").channels, abs=PROFILE_TOLERANCE)

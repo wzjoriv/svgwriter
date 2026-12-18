@@ -48,7 +48,7 @@ class TestScript:
         script = tmp_path / "title.py"
         script.write_text(
             'doc.text("Hello", x=20, y=20, id="title", font_size=8)\n'
-            'doc["title"].animate.typewriter(dur=2)\n'
+            'doc["title"].animate.typewriter(duration=2)\n'
             "def ring(count):\n"
             "    for k in range(count):\n"
             "        doc.circle(100 + 30 * math.cos(k), 50 + 30 * math.sin(k), 2)\n"

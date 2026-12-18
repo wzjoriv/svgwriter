@@ -8,6 +8,7 @@ import math
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, TypeVar
 
+import numpy as np
 import skia
 
 from ..model.transform.matrix import Point
@@ -84,7 +85,7 @@ def frames(item: Geometry, count: int) -> list[tuple[Point, Point]]:
     return result
 
 
-def sample(item: Geometry, count: int) -> list[Point]:
+def sample(item: Geometry, count: int) -> np.ndarray:
     """*count* points evenly spaced by distance along the outline.
 
     Parameters
@@ -96,8 +97,8 @@ def sample(item: Geometry, count: int) -> list[Point]:
 
     Returns
     -------
-    list of Point
-        The points in drawing order; see `frames` for how closed outlines are split.
+    numpy.ndarray
+        The points in drawing order, shape ``(count, 2)``; see `frames` for how closed outlines are split.
 
     Raises
     ------
@@ -107,12 +108,12 @@ def sample(item: Geometry, count: int) -> list[Point]:
     Examples
     --------
     >>> from svgwriter.ops import sample
-    >>> sample("M0 0 L10 0", 3)
-    [Point(x=0.0, y=0.0), Point(x=5.0, y=0.0), Point(x=10.0, y=0.0)]
-    >>> len(sample("M0 0 H10 V10 H0 Z", 4))
-    4
+    >>> sample("M0 0 L10 0", 3).tolist()
+    [[0.0, 0.0], [5.0, 0.0], [10.0, 0.0]]
+    >>> sample("M0 0 H10 V10 H0 Z", 4).shape
+    (4, 2)
     """
-    return [point for point, _ in frames(item, count)]
+    return np.array([(point.x, point.y) for point, _ in frames(item, count)], dtype=float).reshape(-1, 2)
 
 
 def distribute(shapes: Sequence[T], along: Geometry, *, orient: bool = True) -> list[T]:
@@ -143,7 +144,7 @@ def distribute(shapes: Sequence[T], along: Geometry, *, orient: bool = True) -> 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> dots = svg.distribute([svg.circle(0, 0, 1) for _ in range(3)], along=svg.line(0, 0, 10, 0))
+    >>> dots = svg.ops.distribute([svg.circle(0, 0, 1) for _ in range(3)], along=svg.line(0, 0, 10, 0))
     >>> [dot.position.x for dot in dots]
     [0.0, 5.0, 10.0]
     """

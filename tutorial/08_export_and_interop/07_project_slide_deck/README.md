@@ -190,11 +190,6 @@ sheet += svg.Grid(*DECK, columns=2, gap=12, padding=12, fill="#d1d5db")
 sheet
 ```
 
-```text
-C:\Users\josue\AppData\Local\Temp\claude\a9c2ec8ea6125d6d\48f10516-b408-4e4c-a73f-d589be936d12\scratchpad\wt-vis\svgwriter\_internal\_drawable.py:190: ComponentWarning: Grid was changed by another program after svgwriter saved it; it opened as a plain Group so nothing changes.
-  root = parse(markup)
-```
-
 <p align="center"><img src="outputs/17-1.png" alt="Output of cell 17" width="480"></p>
 
 Save the deck: one PDF page and one PowerPoint slide per document, every shape and line of text still
@@ -204,7 +199,7 @@ the command line.
 ```python
 if __name__ == "__main__":
     sheet.save("07_contact_sheet.svg")
-    svg.export.save(DECK, "07_field_trip.pdf")
+    svg.Document.save_all(DECK, "07_field_trip.pdf")
     if importlib.util.find_spec("pptx") is not None:
-        svg.export.save(DECK, "07_field_trip.pptx")
+        svg.Document.save_all(DECK, "07_field_trip.pptx")
 ```

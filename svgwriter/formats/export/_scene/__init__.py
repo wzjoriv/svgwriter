@@ -36,7 +36,7 @@ def excalidraw(document: Document, **options: Any) -> str:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.export.export(svg.Document(4, 4), "excalidraw").count("excalidraw") > 0
+    >>> svg.Document(4, 4).export("excalidraw").count("excalidraw") > 0
     True
     """
     from ._excalidraw import to_excalidraw
@@ -64,7 +64,7 @@ def read_excalidraw(data: bytes) -> Document:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> data = svg.export.export(svg.Document(4, 4), "excalidraw").encode()
+    >>> data = svg.Document(4, 4).export("excalidraw").encode()
     >>> svg.formats.reader(".excalidraw").read(data).root.tag
     'svg'
     """

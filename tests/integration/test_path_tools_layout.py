@@ -13,19 +13,22 @@ def test_distribute_follows_a_path_placed_by_a_stack():
     rail = svg.path(f"M0 0 H{RAIL_LENGTH}")
     doc = svg.Document(100, 100)
     doc += svg.VStack(svg.rect(0, 0, RAIL_LENGTH, 10), rail, gap=OFFSET - 10)
-    dots = svg.distribute([doc.circle(0, 0, 2) for _ in range(3)], along=rail)
-    centres = [(dot.bbox.x + 2, dot.bbox.y + 2) for dot in dots]
+    dots = svg.ops.distribute([doc.circle(0, 0, 2) for _ in range(3)], along=rail)
+    boxes = [dot.bbox for dot in dots]
+    centres = [(box.x + 2, box.y + 2) for box in boxes if box is not None]
     assert centres == [pytest.approx((x, OFFSET)) for x in (0, RAIL_LENGTH / 2, RAIL_LENGTH)]
 
 
 def test_distributed_group_is_laid_out_by_its_bounds():
     dots = [svg.circle(0, 0, 2) for _ in range(5)]
-    svg.distribute(dots, along=svg.path("M0 0 C 20 -20 40 20 60 0"))
+    svg.ops.distribute(dots, along=svg.path("M0 0 C 20 -20 40 20 60 0"))
     row = svg.group(*dots)
     label = svg.text("Dots", font_size=10)
     stack = svg.VStack(label, row, gap=4)
-    assert row.bbox.y >= label.bbox.y + label.bbox.height + 4
-    assert stack.bbox.width == pytest.approx(row.bbox.width)
+    row_box, label_box, stack_box = row.bbox, label.bbox, stack.bbox
+    assert row_box is not None and label_box is not None and stack_box is not None
+    assert row_box.y >= label_box.y + label_box.height + 4
+    assert stack_box.width == pytest.approx(row_box.width)
 
 
 def test_round_corners_of_a_stretched_box():

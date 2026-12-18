@@ -49,7 +49,7 @@ def _picture(document: Document) -> Any:
 
 
 def _size(document: Document) -> tuple[float, float]:
-    from ..ops.render import document_size
+    from ..ops._render import document_size
 
     return document_size(document)
 
@@ -169,7 +169,7 @@ class SkiaConverter(Converter):
 
     def draw_on(self, document: Document, target: Any) -> None:
         from .._internal._render._rendering import view_matrix
-        from ..ops.render import document_size, paint_tree
+        from ..ops._render import document_size, paint_tree
 
         with document._prepared():
             width, height = document_size(document)

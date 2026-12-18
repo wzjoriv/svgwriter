@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 import svgwriter as svg
 
 
-def starts(**spacing: object) -> list[float]:
+def starts(**spacing: Any) -> list[float]:
     return [box.x for box in svg.text("a b", x=0, y=20, font_size=20, **spacing).layout()]
 
 

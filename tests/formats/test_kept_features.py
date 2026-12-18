@@ -207,7 +207,7 @@ def test_every_page_comes_back_in_order(fmt: str) -> None:
 def test_the_animate_option_decides_whether_animation_is_kept(fmt: str, animate: bool, reported: bool) -> None:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        svg.export.export(rt.animation(), fmt, animate=animate)
+        rt.animation().export(fmt, animate=animate)
     assert any("animation dropped" in str(w.message) for w in caught) is reported
 
 

@@ -111,7 +111,7 @@ picture for a LaTeX paper.
 
 ```python
 DECK = [cover, flow, math]
-svg.export.save(DECK, "03_powerpoint.pptx")
+svg.Document.save_all(DECK, "03_powerpoint.pptx")
 for number, page in enumerate(DECK, start=1):
     page.save(f"03_slide{number}.tikz")
 slides = svg.Document.open_all("03_powerpoint.pptx")

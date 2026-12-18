@@ -31,7 +31,7 @@ def run(count: int = ARRAY) -> list[tuple[str, float, str]]:
     found: list[tuple[str, float, str]] = []
     single = svg.Color(1, 0.5, 0)
     found.append(("scalar construct", _per_call(lambda: svg.Color(1, 0.5, 0), 20_000), "us"))
-    found.append(("scalar parse cached", _per_call(lambda: svg.Color.parse("#ff8000"), 20_000), "us"))
+    found.append(("scalar parse cached", _per_call(lambda: svg.Color.from_string("#ff8000"), 20_000), "us"))
     found.append(("scalar construct + hex", _per_call(lambda: svg.Color(1, 0.5, 0).hex, 20_000), "us"))
     found.append(("scalar hex warm", _per_call(lambda: single.hex, 20_000), "us"))
     found.append(("scalar svg_value", _per_call(single.svg_value, 20_000), "us"))

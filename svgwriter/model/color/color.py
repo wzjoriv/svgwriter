@@ -75,7 +75,7 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     profile=None, profiles=None, alpha=None)`` (a single argument, or values and a space name) takes the general
     form: `values` is colour text, a ``Color``, a list of colours, a dict of channels by name (missing ones 0),
     or channels of shape ``(..., C)`` in `space` (``(..., C + 1)`` with alpha last): ``C`` is 3 for the CSS
-    spaces, in the units of :func:`~svgwriter.color.convert_array`, 4 ink amounts ``0..1`` for ``"cmyk"``, and
+    spaces, in the units of :func:`~svgwriter.colors.convert_array`, 4 ink amounts ``0..1`` for ``"cmyk"``, and
     one per channel of `profile`. Leading shape ``()`` is one colour. Four positional numbers are always RGBA.
 
     Parameters
@@ -136,11 +136,11 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     >>> from svgwriter.model.color import Color
     >>> Color(1, 0.5, 0).hex
     '#ff8000'
-    >>> Color.parse("#f80").uint8
+    >>> Color.from_string("#f80").uint8
     (255, 136, 0, 255)
     >>> Color.from_uint8(255, 0, 0, 128).a
     0.5019607843137255
-    >>> str(Color.parse("red") + "blue"), str(Color.parse("red").mix("blue"))
+    >>> str(Color.from_string("red") + "blue"), str(Color.from_string("red").mix("blue"))
     ('#ff00ff', '#800080')
     >>> Color([0.7, 0.1, 30], "oklch")
     Color([0.7, 0.1, 30.0], space="oklch")
@@ -203,8 +203,8 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
         return made
 
     @classmethod
-    def parse(cls, text: str) -> Color:
-        """Parse a name, hex or CSS Color 4 function (see :func:`parse_color`).
+    def from_string(cls, text: str) -> Color:
+        """A colour from a name, hex or CSS Color 4 function.
 
         Parameters
         ----------
@@ -223,12 +223,12 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
 
         See Also
         --------
-        parse_color : The equivalent function.
+        svgwriter.colors.as_color : Also passes colours and channel tuples through.
 
         Examples
         --------
-        >>> from svgwriter.model.color import Color
-        >>> Color.parse("#f80").hex
+        >>> import svgwriter as svg
+        >>> svg.Color.from_string("#f80").hex
         '#ff8800'
         """
         return parse_color(text)

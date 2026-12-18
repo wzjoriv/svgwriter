@@ -28,7 +28,7 @@ def test_every_element_round_trips(any_tag: str) -> None:
     element = make(any_tag)
     first, second = roundtrip(element)
     assert first == second
-    assert type(svg.parse(first)) is type(element)
+    assert type(svg.io.parse(first)) is type(element)
 
 
 def test_categories() -> None:
@@ -89,7 +89,7 @@ class TestBasicShapes:
         assert not hasattr(svg.Path, "build")
 
     def test_descriptor_reads_parsed_strings(self) -> None:
-        rect = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect x="2mm" width="5" fill="url(#g) red"/></svg>').find(svg.Rect)
+        rect = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect x="2mm" width="5" fill="url(#g) red"/></svg>').find(svg.Rect)
         assert rect is not None
         assert rect.x == Length(2, svg.Unit.MM)
         assert rect.width == 5.0 and isinstance(rect.width, float)
@@ -310,11 +310,11 @@ class TestStructure:
         for name in ("onclick", "onload"):
             with pytest.raises(ValueError, match="static graphics"):
                 svg.Rect(**{name: "x"})
-        parsed = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/><rect onclick="go()" cursor="help"/></svg>')
+        parsed = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/><rect onclick="go()" cursor="help"/></svg>')
         assert isinstance(parsed.children[0], UnknownElement)
         assert parsed.find(svg.Rect).attributes == {"cursor": "help"}  # type: ignore[union-attr]
         with pytest.raises(svg.errors.SVGParseError):
-            svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect onclick="go()"/></svg>', strictness=svg.Strictness.STRICT)
+            svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect onclick="go()"/></svg>', strictness=svg.Strictness.STRICT)
 
 
 class TestText:
@@ -341,10 +341,10 @@ class TestText:
 
 class TestFonts:
     def test_font_with_glyphs_and_kerning(self) -> None:
-        font = svg.Font(svg.FontFace(font_family="Box", units_per_em=1000, ascent=800, descent=-200, panose_1="0 0 0 0 0 0 0 0 0 0"), horiz_adv_x=500, id="box")
-        font.add(svg.MissingGlyph(d="M0 0 h500 v700 h-500 z"))
+        font = svg.elements.Font(svg.elements.FontFace(font_family="Box", units_per_em=1000, ascent=800, descent=-200, panose_1="0 0 0 0 0 0 0 0 0 0"), horiz_adv_x=500, id="box")
+        font.add(svg.elements.MissingGlyph(d="M0 0 h500 v700 h-500 z"))
         glyph = font.glyph("A", svg.path().move_to(0, 0).line_to(250, 700).line_to(500, 0).close(), glyph_name="A")
-        font.add(svg.HKern.pair("A", "V", 80))
+        font.add(svg.elements.HKern.pair("A", "V", 80))
         assert font.glyphs() == {"A": glyph}
         text = font.to_string(xml_declaration=False, pretty=False)
         assert 'units-per-em="1000"' in text and 'panose-1="0 0 0 0 0 0 0 0 0 0"' in text
@@ -352,7 +352,7 @@ class TestFonts:
         assert 'horiz-adv-x="500"' in text
 
     def test_font_face_sources(self) -> None:
-        src = svg.FontFaceSrc(svg.FontFaceUri("fonts.svg#box", svg.FontFaceFormat("svg")), svg.FontFaceName("Box Regular"))
+        src = svg.elements.FontFaceSrc(svg.elements.FontFaceUri("fonts.svg#box", svg.elements.FontFaceFormat("svg")), svg.elements.FontFaceName("Box Regular"))
         text = str(src)
         assert '<font-face-uri xlink:href="fonts.svg#box"><font-face-format string="svg"/></font-face-uri>' in text
         assert '<font-face-name name="Box Regular"/>' in text
@@ -396,7 +396,7 @@ class TestClipping:
 
 class TestErrorMessages:
     def test_add_string_points_to_parse(self) -> None:
-        with pytest.raises(TypeError, match=r"svg\.parse"):
+        with pytest.raises(TypeError, match=r"svg\.io\.parse"):
             svg.Document(5, 5).add("<rect/>")
 
     def test_string_index_points_to_ids(self) -> None:
@@ -423,7 +423,7 @@ def test_rasterize_square_size_and_wide_int_pixels() -> None:
 def test_notebook_display_is_a_fitted_standalone_svg_and_png() -> None:
     grad = svg.LinearGradient.horizontal("gold", "red")
     shape = svg.circle(30, 30, 10, fill=grad)
-    text = shape._repr_svg_()
+    text = shape._repr_svg_() or ""
     assert text.startswith("<svg") and "linearGradient" in text and 'viewBox="18 18 24 24"' in text and 'width="200"' in text
     assert shape._repr_png_()[:4] == b"\x89PNG"
     assert shape.parent is None and svg.Svg()._repr_svg_().startswith("<svg")
@@ -436,7 +436,7 @@ def test_notebook_shows_text_for_elements_that_draw_nothing() -> None:
 
 
 def test_notebook_html_keeps_text_selectable() -> None:
-    html = svg.text("Copy me", x=0, y=20)._repr_html_()
+    html = svg.text("Copy me", x=0, y=20)._repr_html_() or ""
     assert html.startswith("<div") and "<text" in html and "Copy me" in html
     assert svg.circle(1, 1, 0)._repr_html_() is None
     doc = svg.Document(40, 20)

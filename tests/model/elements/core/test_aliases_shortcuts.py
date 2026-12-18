@@ -45,12 +45,16 @@ def _snake(name: str) -> str:
 class TestAliases:
     def test_every_registered_class_has_a_lowercase_alias(self) -> None:
         for cls in Element.registered().values():
+            if getattr(svg, cls.__name__, None) is not cls or cls.__name__.startswith("Fe"):
+                assert not hasattr(aliases, _snake(cls.__name__)), cls.__name__
+                continue
             alias = _snake(cls.__name__)
             assert getattr(svg, alias) is cls, alias
             assert getattr(aliases, alias) is cls
 
     def test_all_exports_skip_builtin_names(self) -> None:
-        assert "circle" in svg.__all__ and "linear_gradient" in svg.__all__ and "fe_gaussian_blur" in svg.__all__
+        assert "circle" in svg.__all__ and "linear_gradient" in svg.__all__ and "FeGaussianBlur" in svg.__all__
+        assert "fe_gaussian_blur" not in svg.__all__ and "font_face" not in svg.__all__ and "Font" not in svg.__all__
         assert "filter" not in svg.__all__ and "set" not in svg.__all__
         assert svg.filter is svg.Filter and svg.set is svg.Set
         namespace: dict[str, object] = {}

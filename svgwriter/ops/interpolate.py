@@ -57,16 +57,16 @@ def interpolate(a: T, b: T, t: float) -> T:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.interpolate(0, 10, 0.25)
+    >>> svg.ops.interpolate(0, 10, 0.25)
     2.5
-    >>> svg.interpolate(svg.Color.parse("red"), svg.Color.parse("blue"), 0.5).hex
+    >>> svg.ops.interpolate(svg.Color.from_string("red"), svg.Color.from_string("blue"), 0.5).hex
     '#800080'
-    >>> svg.interpolate(svg.circle(0, 0, 2), svg.circle(10, 0, 4), 0.5).r
+    >>> svg.ops.interpolate(svg.circle(0, 0, 2), svg.circle(10, 0, 4), 0.5).r
     3.0
-    >>> morph = svg.interpolate(svg.rect(0, 0, 10, 10), svg.circle(5, 5, 5), 0.5)
+    >>> morph = svg.ops.interpolate(svg.rect(0, 0, 10, 10), svg.circle(5, 5, 5), 0.5)
     >>> morph.tag
     'path'
-    >>> svg.interpolate(1, "bold", 0.5)
+    >>> svg.ops.interpolate(1, "bold", 0.5)
     Traceback (most recent call last):
     ...
     TypeError: cannot interpolate int and str; teach it with @svg.registry.interpolator

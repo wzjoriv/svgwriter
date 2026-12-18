@@ -129,7 +129,7 @@ class LayerText:
 def layer_markup(root: Element, wrap: Callable[[str], str], others: list[Element], extra: Element | None = None) -> str:
     """*root* as a complete SVG document with *others* not painted.
 
-    Inside :func:`~svgwriter.ops.render.paint_tree` the text is cut from the pass's one
+    Inside :func:`~svgwriter.ops._render.paint_tree` the text is cut from the pass's one
     serialization of the tree, so each layer costs about its own size; elsewhere the tree is
     written afresh.
 

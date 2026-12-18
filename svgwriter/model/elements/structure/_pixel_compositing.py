@@ -168,7 +168,7 @@ def _backdrop_array(backdrop: object) -> np.ndarray:
     from ...color import Color
 
     if isinstance(backdrop, str):
-        backdrop = Color.parse(backdrop)
+        backdrop = Color.from_string(backdrop)
     if isinstance(backdrop, Color):
         rgba = np.asarray(backdrop.rgba, dtype=np.float32)
         return rgba.reshape(1, 1, 4) if rgba.ndim == 1 else rgba

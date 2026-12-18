@@ -60,7 +60,7 @@ class Angle(Drawable):
     (90.0, '1.5236rad')
     >>> svg.rect(0, 0, 4, 2).rotate(svg.rad(math.pi / 2)).matrix.decompose().angle
     90.0
-    >>> str(Angle(2, "radians")), str(Angle.parse("30'"))
+    >>> str(Angle(2, "radians")), str(Angle.from_string("30'"))
     ('2rad', '0.5deg')
     """
 
@@ -84,7 +84,7 @@ class Angle(Drawable):
         object.__setattr__(self, "unit", unit)
 
     @classmethod
-    def parse(cls, text: str | float | Angle) -> Angle:
+    def from_string(cls, text: str | float | Angle) -> Angle:
         """An angle from ``"45deg"``, ``"1.2rad"``, ``"0.5turn"``, a number (degrees) or an angle.
 
         Parameters
@@ -106,7 +106,7 @@ class Angle(Drawable):
 
         Examples
         --------
-        >>> Angle.parse("0.5turn").degrees
+        >>> Angle.from_string("0.5turn").degrees
         180.0
         """
         if isinstance(text, Angle):
@@ -178,7 +178,7 @@ class Angle(Drawable):
         >>> str(svg.deg(350).diff(10)), str(svg.deg(350).diff(10, ccw=True))
         ('20deg', '-340deg')
         """
-        turn = (Angle.parse(other).degrees - self.degrees) % FULL_TURN_DEGREES
+        turn = (Angle.from_string(other).degrees - self.degrees) % FULL_TURN_DEGREES
         if ccw is None:
             turn = turn - FULL_TURN_DEGREES if turn > HALF_TURN_DEGREES else turn
         elif ccw:
@@ -235,7 +235,7 @@ class Angle(Drawable):
         >>> str(svg.deg(100).clamp(350, 20, circular=True))
         '20deg'
         """
-        start, end = Angle.parse(low), Angle.parse(high)
+        start, end = Angle.from_string(low), Angle.from_string(high)
         if not circular:
             return self._degrees_as_self(min(max(self.degrees, start.degrees), end.degrees))
         width = start.diff(end, ccw=False).degrees
@@ -277,7 +277,7 @@ class Angle(Drawable):
         """
         from .lengths import Length
 
-        return Length.parse(radius) * abs(self.radians)
+        return Length.from_string(radius) * abs(self.radians)
 
     def _value(self, other: object) -> float:
         """*other* in this angle's unit; plain numbers and unitless text are in the default angle unit."""
@@ -288,7 +288,7 @@ class Angle(Drawable):
                 return 0.0
             parsed = Angle(float(other), default_angle_unit())  # type: ignore[arg-type]
         else:
-            parsed = Angle.parse(other)
+            parsed = Angle.from_string(other)
             if isinstance(other, str) and ANGLE_RE.match(other).group(2) is None:  # type: ignore[union-attr]
                 parsed = Angle(parsed.value, default_angle_unit())
         return parsed.degrees / DEGREES_PER[self.unit]

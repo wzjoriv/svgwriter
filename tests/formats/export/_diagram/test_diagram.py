@@ -114,7 +114,7 @@ def test_unknown_engine():
 def test_svg2_href_and_symbols_resolve():
     markup = ('<svg xmlns="http://www.w3.org/2000/svg"><symbol id="s" viewBox="0 0 10 10">'
               '<rect width="10" height="10"/></symbol><use href="#s" x="5" width="20" height="20"/></svg>')
-    use = next(svg.parse(markup).iter("use"))
+    use = next(svg.io.parse(markup).iter("use"))
     assert use.get("xlink:href") is not None and use.to_path().bbox == pytest.approx((5, 0, 20, 20))
 
 

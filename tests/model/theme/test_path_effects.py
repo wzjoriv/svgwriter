@@ -36,7 +36,7 @@ def test_shapes_get_their_own_seed_and_text_is_left_alone() -> None:
     doc.rect(10, 10, 50, 30).as_role("box")
     doc.rect(110, 10, 50, 30).as_role("box").translate(-100, 0)
     doc.text("hi", x=0, y=50).as_role("box")
-    paths = [element for element in svg.parse(doc.to_string()).iter() if element.tag == "path"]
+    paths = [element for element in svg.io.parse(doc.to_string()).iter() if element.tag == "path"]
     assert len(paths) == 2 and str(paths[0].d) != str(paths[1].d)
     assert "<text" in doc.to_string()
 

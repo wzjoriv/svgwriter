@@ -44,7 +44,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("#806060").saturate(0.5).hex
+        >>> Color.from_string("#806060").saturate(0.5).hex
         '#b82828'
         """
         from .color import Color
@@ -68,7 +68,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("red").desaturate(1).hex
+        >>> Color.from_string("red").desaturate(1).hex
         '#808080'
         """
         return self.saturate(-amount)
@@ -89,7 +89,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("red").hue_shift(120).hex
+        >>> Color.from_string("red").hue_shift(120).hex
         '#00ff00'
         """
         from .color import Color
@@ -108,7 +108,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("blue").complement().hex
+        >>> Color.from_string("blue").complement().hex
         '#ffff00'
         """
         return self.hue_shift(HALF_TURN)
@@ -124,7 +124,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("yellow").grayscale().hex
+        >>> Color.from_string("yellow").grayscale().hex
         '#f4f4f4'
         """
         from .color import Color
@@ -144,7 +144,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("#ff8000").invert().hex
+        >>> Color.from_string("#ff8000").invert().hex
         '#007fff'
         """
         from .color import Color
@@ -169,7 +169,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> round(Color.parse("black").contrast("white"), 1)
+        >>> round(Color.from_string("black").contrast("white"), 1)
         21.0
         """
         from .color import as_color
@@ -184,7 +184,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("navy").is_dark, Color.parse("yellow").is_dark
+        >>> Color.from_string("navy").is_dark, Color.from_string("yellow").is_dark
         (True, False)
         """
         return bool(self.luminance < DARK_LUMINANCE)  # type: ignore[attr-defined]
@@ -196,7 +196,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("white").is_light
+        >>> Color.from_string("white").is_light
         True
         """
         return not self.is_dark
@@ -217,9 +217,9 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("#0f766e").readable().hex
+        >>> Color.from_string("#0f766e").readable().hex
         '#ffffff'
-        >>> Color.parse("#fbbf24").readable("#1f2933", "#ffffff").hex
+        >>> Color.from_string("#fbbf24").readable("#1f2933", "#ffffff").hex
         '#1f2933'
         """
         from .color import as_color

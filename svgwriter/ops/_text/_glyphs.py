@@ -52,7 +52,7 @@ class GlyphBox:
 
     Examples
     --------
-    >>> from svgwriter.ops.text import layout_glyphs
+    >>> from svgwriter.ops._text_ops import layout_glyphs
     >>> box = layout_glyphs("A", x=(5.0,), y=(7.0,))[0]
     >>> (box.char, box.x, box.y)
     ('A', 5.0, 7.0)
@@ -77,7 +77,7 @@ class GlyphBox:
 
         Examples
         --------
-        >>> from svgwriter.ops.text import layout_glyphs
+        >>> from svgwriter.ops._text_ops import layout_glyphs
         >>> len(layout_glyphs("A")[0].placed()) > 0
         True
         """
@@ -96,7 +96,7 @@ class GlyphBox:
 
         Examples
         --------
-        >>> from svgwriter.ops.text import layout_glyphs
+        >>> from svgwriter.ops._text_ops import layout_glyphs
         >>> box = layout_glyphs("A", x=[5.0])[0]
         >>> box.placed_bbox() == box.placed().bbox
         True
@@ -162,7 +162,7 @@ def layout_glyphs(
 
     Examples
     --------
-    >>> from svgwriter.ops.text import layout_glyphs
+    >>> from svgwriter.ops._text_ops import layout_glyphs
     >>> boxes = layout_glyphs("ab", x=(0.0,), y=(10.0,), rotate=(90.0,))
     >>> [(b.char, b.angle) for b in boxes]
     [('a', 90.0), ('b', 90.0)]

@@ -19,11 +19,11 @@ def _doc():
 
 
 def test_pptx_shapes_keep_paint_alpha_and_pictures():
-    deck = pptx.Presentation(io.BytesIO(svg.export.export(_doc(), "pptx")))
+    deck = pptx.Presentation(io.BytesIO(_doc().export("pptx")))
     shapes = list(deck.slides[0].shapes)
     kinds = sorted(type(s).__name__ for s in shapes)
     assert kinds == ["Picture", "Shape"]
-    back = svg.formats.reader("pptx").read(svg.export.export(_doc(), "pptx"))
+    back = svg.formats.reader("pptx").read(_doc().export("pptx"))
     path = next(e for e in back if e.tag == "path")
     assert path.get("fill-opacity") == pytest.approx(0.5) and path.get("stroke-width") == pytest.approx(4)
     assert any(e.tag == "image" for e in back)
@@ -49,21 +49,21 @@ def test_pptx_reads_text_boxes_and_presets():
 
 
 def test_excel_holds_a_picture():
-    data = svg.export.export(_doc(), "xlsx")
+    data = _doc().export("xlsx")
     assert data[:2] == b"PK" and len(data) > 1000
 
 
 def test_missing_library_explains_the_extra(monkeypatch):
     monkeypatch.setitem(sys.modules, "docx", None)
     with pytest.raises(ImportError, match=r"svgwriter\[office\]"):
-        svg.export.export(_doc(), "docx")
+        _doc().export("docx")
 
 
 @pytest.mark.parametrize("size", [(136, 59), (200, 100), (6000, 4000), (60000, 40), (40, 60000), (5, 5), (10000, 10000)])
 def test_pptx_read_back_keeps_the_page_size(size):
     doc = svg.Document(*size)
     doc.rect(10, 10, 30, 20, fill="red")
-    data = svg.export.export(doc, "pptx")
+    data = doc.export("pptx")
     back = svg.formats.reader("pptx").read(data)
     assert (back.root.width, back.root.height) == pytest.approx(size)
     path = next(e for e in back if e.tag == "path")
@@ -75,8 +75,8 @@ def test_docx_stacks_text_above_earlier_shapes_in_word_z_order():
 
     doc = svg.Document(100, 50)
     doc.rect(0, 0, 100, 50, fill="#ddeeff")
-    doc.text("Hi", 10, 30)
-    data = svg.export.export(doc, "docx")
+    doc.text("Hi", x=10, y=30)
+    data = doc.export("docx")
     assert isinstance(data, bytes)
     xml = zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml").decode()
     heights = [int(value) for value in re.findall(r'relativeHeight="(\d+)"', xml)]

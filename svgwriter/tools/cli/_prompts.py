@@ -64,7 +64,7 @@ def parse_size(text: str) -> str | list[float | str]:
         return text.strip()
     sides: list[float | str] = []
     for part in text.split(SIZE_SEPARATOR):
-        Length.parse(part.strip())
+        Length.from_string(part.strip())
         try:
             sides.append(float(part))
         except ValueError:
@@ -74,7 +74,7 @@ def parse_size(text: str) -> str | list[float | str]:
 
 def _valid_side(text: str) -> bool | str:
     try:
-        Length.parse(text.strip())
+        Length.from_string(text.strip())
     except ValueError as error:
         return str(error)
     return True

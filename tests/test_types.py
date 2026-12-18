@@ -97,7 +97,7 @@ def test_public_parameters_name_their_types():
 
 
 def test_new_aliases_cover_their_forms():
-    assert set(typing.get_args(svg.types.FilterLike)) == {svg.Filter, svg.FilterPrimitive}
+    assert set(typing.get_args(svg.types.FilterLike)) == {svg.Filter, svg.elements.FilterPrimitive}
     assert "multiply" in typing.get_args(svg.types.BlendModeName)
     assert "ease-in-out" in typing.get_args(svg.types.EaseName)
     from svgwriter._internal._constants import BUILTIN_EVENTS
@@ -116,7 +116,7 @@ def test_named_eases_take_underscores():
 def test_animations_start_on_an_event_object():
     rect = svg.rect(0, 0, 4, 4, id="r")
     rect.animate.on(svg.registry.event.get("click")).pulse()
-    assert "r.click" in svg.to_string(rect)
+    assert "r.click" in svg.io.to_string(rect)
 
 
 def test_types_exports_every_alias():
@@ -171,7 +171,7 @@ ease: svg.types.EaseName = "ease-in"
 reveal_type(ease)
 space: svg.types.ColorSpaceName = "oklch"
 reveal_type(space)
-reveal_type(svg.Color.parse("red").mix("blue", space="hsl", hue="longer"))
+reveal_type(svg.Color.from_string("red").mix("blue", space="hsl", hue="longer"))
 paint: svg.types.PaintLike = "red"
 reveal_type(paint)
 doc = svg.Document(100, 100)

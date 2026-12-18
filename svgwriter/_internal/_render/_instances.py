@@ -203,16 +203,16 @@ def _viewport(use: Element, target: Element, root: Element, serial: int) -> list
     from ._layers import fit_box
 
     view = root.get("viewBox")
-    view = view if isinstance(view, ViewBox) or view is None else ViewBox.parse(str(view))
+    view = view if isinstance(view, ViewBox) or view is None else ViewBox.from_string(str(view))
     width = _size(use, target, "width", view.width if view else 0.0)
     height = _size(use, target, "height", view.height if view else 0.0)
     box = target.get("viewBox")
-    box = box if isinstance(box, ViewBox) or box is None else ViewBox.parse(str(box))
+    box = box if isinstance(box, ViewBox) or box is None else ViewBox.from_string(str(box))
     matrix = IDENTITY
     if box is not None and box.width and box.height and width and height:
         ratio = target.get("preserveAspectRatio")
         ratio = ratio if isinstance(ratio, PreserveAspectRatio) else (
-            PreserveAspectRatio.parse(str(ratio)) if ratio is not None else PreserveAspectRatio())
+            PreserveAspectRatio.from_string(str(ratio)) if ratio is not None else PreserveAspectRatio())
         matrix = fit_box(width, height, box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)
     content = Group(*(_instance(child) for child in target if not isinstance(child, str)))
     content.attributes.update((k, v) for k, v in target.attributes.items()
@@ -242,5 +242,5 @@ def _size(use: Element, target: Element, name: str, viewport: float, *, own: boo
     value = target.get(name) if value is None else value
     if value is None:
         return viewport if missing is None else missing
-    length = Length.parse(value)
+    length = Length.from_string(value)
     return length.value * viewport / PERCENT if length.unit is Unit.PERCENT else length.to_user_units()

@@ -38,7 +38,7 @@ def _press() -> bytes:
 
 
 def test_screen_pdf_writes_ink_as_device_cmyk() -> None:
-    pdf = svg.export.export(_document(), "pdf")
+    pdf = _document().export("pdf")
     content = _streams(pdf)
     assert b"0 0.6 0.9 0 k" in content and b"0 0 0 1 K" in content
     assert b"/ColorSpace /DeviceCMYK" in pdf and b"/C0 [0 0.6 0.9 0]" in pdf
@@ -47,13 +47,13 @@ def test_screen_pdf_writes_ink_as_device_cmyk() -> None:
 def test_profile_colour_is_iccbased_on_screen() -> None:
     doc = svg.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill=svg.Color([1, 0, 0], profile=lcms2.Profile.srgb()))
-    pdf = svg.export.export(doc, "pdf")
+    pdf = doc.export("pdf")
     assert b"/ICCBased" in pdf
     assert b"/SWICC0 cs 1 0 0 scn" in _streams(pdf)
 
 
 def test_press_pdf_keeps_ink_and_black_plate() -> None:
-    pdf = svg.export.export(_document(), "pdf", icc=_press())
+    pdf = _document().export("pdf", icc=_press())
     content = _streams(pdf)
     assert b"0 0.6 0.9 0 k" in content
     assert b"0 0 0 1 K" in content
@@ -63,7 +63,7 @@ def test_press_pdf_keeps_ink_and_black_plate() -> None:
 def test_srgb_only_pdf_is_unchanged() -> None:
     doc = svg.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill="#e57e22")
-    content = _streams(svg.export.export(doc, "pdf"))
+    content = _streams(doc.export("pdf"))
     assert b".898 .4941 .1333 rg" in content and b" k\n" not in content
 
 
@@ -71,11 +71,11 @@ def test_filtered_ink_keeps_its_srgb_view() -> None:
     doc = svg.Document(10, 10)
     blur = doc.add(svg.Filter(svg.FeGaussianBlur(std_deviation=1)))
     doc.rect(0, 0, 10, 10, fill=INK, filter=blur)
-    assert b"0 0.6 0.9 0 k" not in _streams(svg.export.export(doc, "pdf"))
+    assert b"0 0.6 0.9 0 k" not in _streams(doc.export("pdf"))
 
 
 def test_eps_sets_ink_with_setcmykcolor() -> None:
-    text = svg.export.export(_document(), "eps")
+    text = _document().export("eps")
     text = text.decode() if isinstance(text, bytes) else text
     assert "0 0.6 0.9 0 setcmykcolor" in text and "0 0 0 1 setcmykcolor" in text
     assert "/ColorSpace /DeviceCMYK" in text
@@ -105,7 +105,7 @@ def _spot_document(press: bytes) -> svg.Document:
 
 @pytest.mark.parametrize("icc", [None, "press"])
 def test_spot_ink_is_a_devicen_space(spot_press: bytes, icc: str | None) -> None:
-    pdf = svg.export.export(_spot_document(spot_press), "pdf", **({"icc": spot_press} if icc else {}))
+    pdf = _spot_document(spot_press).export("pdf", **({"icc": spot_press} if icc else {}))
     assert b"/DeviceN [/Cyan /Magenta /PANTONE#20185#20C /Black] [/ICCBased" in pdf
     assert b"/SWSPOT0 cs 0 0 0.4 0 scn" in _streams(pdf)
 
@@ -113,7 +113,7 @@ def test_spot_ink_is_a_devicen_space(spot_press: bytes, icc: str | None) -> None
 def test_process_only_profile_has_no_spot_space() -> None:
     doc = svg.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill=svg.Color([0, 0, 0, 1], profile=lcms2.Profile("Coated CMYK")))
-    assert b"/DeviceN" not in svg.export.export(doc, "pdf")
+    assert b"/DeviceN" not in doc.export("pdf")
 
 
 def test_cmyk_image_keeps_its_ink_in_a_press_pdf() -> None:
@@ -124,7 +124,7 @@ def test_cmyk_image_keeps_its_ink_in_a_press_pdf() -> None:
     values[0, 0] = [0.0, 0.6, 0.9, 0.0]
     doc = svg.Document(2, 2)
     doc.add(svg.Image(values, space="cmyk"))
-    pdf = svg.export.export(doc, "pdf", icc=_press())
+    pdf = doc.export("pdf", icc=_press())
     match = re.search(rb"/ColorSpace /DeviceCMYK[^>]*?/Subtype /Image|/Subtype /Image[^>]*?/ColorSpace /DeviceCMYK", pdf)
     assert match is not None
     expected = np.clip(np.rint(values * 255), 0, 255).astype(np.uint8).tobytes()
@@ -132,7 +132,7 @@ def test_cmyk_image_keeps_its_ink_in_a_press_pdf() -> None:
 
 
 def test_tikz_defines_ink_colours_in_cmyk() -> None:
-    text = svg.export.export(_document(), "tikz")
+    text = _document().export("tikz")
     text = text.decode() if isinstance(text, bytes) else text
     assert "{cmyk}{0,0.6,0.9,0}" in text and "{cmyk}{0,0,0,1}" in text
 
@@ -143,7 +143,7 @@ def test_cmyk_tiff_holds_exact_plates_for_ink_fills() -> None:
     doc = svg.Document(20, 10)
     doc.rect(0, 0, 10, 10, fill=svg.Color([0, 0, 0, 0.4], space="cmyk"))
     doc.rect(10, 0, 10, 10, fill="#e57e22")
-    pixels, space, _ = decode_tiff(svg.export.export(doc, "tiff", icc=_press()))
+    pixels, space, _ = decode_tiff(doc.export("tiff", icc=_press()))
     assert space == "CMYK"
     assert pixels[5, 3].tolist() == [0, 0, 0, 102]
     assert pixels[5, 15, :3].any()
@@ -163,7 +163,7 @@ def _ink_image(**profile: bytes) -> tuple[svg.Document, bytes]:
 @pytest.mark.parametrize("icc", [None, "srgb"])
 def test_cmyk_image_keeps_its_ink_in_a_screen_pdf(icc: str | None) -> None:
     doc, expected = _ink_image()
-    pdf = svg.export.export(doc, "pdf", **({"icc": icc} if icc else {}))
+    pdf = doc.export("pdf", **({"icc": icc} if icc else {}))
     assert re.search(rb"/Subtype /Image[^>]*?/ColorSpace /DeviceCMYK|/ColorSpace /DeviceCMYK[^>]*?/Subtype /Image", pdf)
     assert expected in _streams(pdf)
 
@@ -171,7 +171,7 @@ def test_cmyk_image_keeps_its_ink_in_a_screen_pdf(icc: str | None) -> None:
 def test_profiled_cmyk_image_is_iccbased_in_a_screen_pdf() -> None:
     press = _press()
     doc, expected = _ink_image(profile=press)
-    pdf = svg.export.export(doc, "pdf")
+    pdf = doc.export("pdf")
     assert re.search(rb"/ColorSpace \[/ICCBased \d+ 0 R\]", pdf) and b"/DeviceCMYK" not in pdf
     assert expected in _streams(pdf)
 
@@ -181,7 +181,7 @@ def test_rgb_image_stays_rgb_in_a_screen_pdf() -> None:
 
     doc = svg.Document(2, 2)
     doc.add(svg.Image(np.full((2, 2, 3), 0.5)))
-    assert b"/DeviceCMYK" not in svg.export.export(doc, "pdf")
+    assert b"/DeviceCMYK" not in doc.export("pdf")
 
 
 @pytest.mark.parametrize("profiled", [False, True])
@@ -193,7 +193,7 @@ def test_cmyk_image_reopens_as_its_ink(profiled: bool, icc: str | None) -> None:
 
     press = _press()
     doc, expected = _ink_image(**({"profile": press} if profiled else {}))
-    pdf = svg.export.export(doc, "pdf", **({"icc": press} if icc else {}))
+    pdf = doc.export("pdf", **({"icc": press} if icc else {}))
     image = next(e for e in formats.reader("pdf").read(pdf).root.iter() if isinstance(e, svg.Image))
     assert image.pixels.color.space.size == 4
     ink = np.clip(np.rint(image.to_array() * 255), 0, 255).astype(np.uint8)

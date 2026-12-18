@@ -208,7 +208,7 @@ class TestEncoding:
 
     def test_document_saves_video_through_the_formats(self, tmp_path: Path) -> None:
         doc = _doc()
-        doc.root.find(svg.Circle).animate.fade_in(dur=0.5)
+        doc.root.find(svg.Circle).animate.fade_in(duration=0.5)
         written = doc.save(tmp_path / "fade.webm", fps=6)
         assert written == tmp_path / "fade.webm" and svg.Footage(written).fps == 6
         assert doc.export("mp4", fps=6)[4:8] == b"ftyp"
@@ -367,7 +367,7 @@ def test_scene_at_combines_per_frame_animations_update_and_smil() -> None:
 def test_gif_without_ffmpeg_uses_the_built_in_encoder(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
     doc = svg.Document(20, 10)
-    doc.rect(0, 0, 5, 5).animate.fade_in(dur=0.5)
+    doc.rect(0, 0, 5, 5).animate.fade_in(duration=0.5)
     out = doc.to_video(fps=4, format="gif").save(tmp_path / "clip.gif")
     assert out.read_bytes()[:6] == b"GIF89a"
 
@@ -383,7 +383,7 @@ def test_other_formats_still_need_ffmpeg(tmp_path, monkeypatch) -> None:
 def test_video_format_is_timed_and_needs_a_duration_for_a_still() -> None:
     assert svg.formats.writer("x.mp4").timed and not svg.formats.writer("x.gif").timed
     with pytest.raises(ValueError, match="duration"):
-        svg.export.export(_doc(), "mp4")
+        _doc().export("mp4")
 
 
 @needs_ffmpeg

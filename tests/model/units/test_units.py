@@ -31,7 +31,7 @@ class TestLengths:
         ("4 pixels", "4px"), ("5 points", "5pt"), ("1 centimetre", "1cm"), ("7 millimeters", "7mm"), ("10%", "10%"),
     ])
     def test_spelled_units_parse_and_write_canonical_suffixes(self, text, expected):
-        assert str(svg.Length.parse(text)) == expected
+        assert str(svg.Length.from_string(text)) == expected
 
     def test_lowercase_factories_and_input_only_units(self):
         assert svg.length(1.5, "meters") == svg.mm(1500) == svg.units.m(1.5)
@@ -40,7 +40,7 @@ class TestLengths:
         with pytest.raises(ValueError, match="unknown length unit"):
             svg.length(1, "cubit")
         with pytest.raises(ValueError, match="unknown length unit"):
-            svg.Length.parse("3 parsecs")
+            svg.Length.from_string("3 parsecs")
 
 
     def test_a_unit_is_one_of_itself(self):
@@ -62,7 +62,7 @@ class TestLengths:
 
 class TestAngles:
     def test_conversions_and_mixing(self):
-        assert float(svg.turn(0.25)) == 90 and svg.Angle.parse("100grad").degrees == pytest.approx(90)
+        assert float(svg.turn(0.25)) == 90 and svg.Angle.from_string("100grad").degrees == pytest.approx(90)
         assert (svg.rad(math.pi) + svg.deg(30)).to("deg").value == pytest.approx(210)
         assert svg.deg(30) < svg.rad(1) and svg.turn(1) / svg.deg(90) == pytest.approx(4)
 
@@ -71,7 +71,7 @@ class TestAngles:
         ("gradian", "grad"), ("gradians", "grad"), ("turns", "turn"), ("TURN", "turn"),
     ])
     def test_spelled_units_construct_canonical_angles(self, unit, expected):
-        assert svg.angle(1, unit).unit == expected and svg.Angle.parse(f"1 {unit}").unit == expected
+        assert svg.angle(1, unit).unit == expected and svg.Angle.from_string(f"1 {unit}").unit == expected
 
     def test_wrap_diff_and_lerp(self):
         assert svg.deg(-90).wrap() == svg.deg(270) and svg.turn(2.5).wrap().value == pytest.approx(0.5)

@@ -113,7 +113,7 @@ class SpaceRegistry(Registry[Space]):
     Register a space with a call, ``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=, ranges=, hue=,
     css=)``, or with ``add(name, space)`` for a :class:`Space` you made. Its name then works everywhere a
     space is taken: ``Color(values, space=name)``, ``color.to(name)``, ``mix``/``tint``/``shade``
-    ``space=``, :func:`~svgwriter.color.convert_array` and gradients of colours in it. ``to_css()`` writes
+    ``space=``, :func:`~svgwriter.colors.convert_array` and gradients of colours in it. ``to_css()`` writes
     such a colour in its ``css`` fallback space; ``svg.colors.spaces`` browses them. Built-in spaces cannot be replaced or removed. Packages add
     spaces through the ``svgwriter.color_space`` entry-point group, whose object is a :class:`Space`.
 

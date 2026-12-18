@@ -56,7 +56,7 @@ def test_geojson_and_wkt_are_detected_and_excalidraw_is_not_stolen() -> None:
     assert svg.formats.detect(json.dumps(COLLECTION).encode()).name == "geojson"
     assert svg.formats.detect(b"  polygon ((0 0, 1 0, 1 1, 0 0))").name == "wkt"
     assert svg.formats.detect(b"POINT EMPTY").name == "wkt"
-    scene = svg.export.export(svg.Document(4, 4), "excalidraw").encode()
+    scene = svg.Document(4, 4).export("excalidraw").encode()
     assert svg.formats.detect(scene).name == "excalidraw"
     assert not svg.formats.reader("wkt").recognizes(b"POINTS are nice")
     assert not svg.formats.reader("geojson").recognizes(b'{"type": "Topology"}')

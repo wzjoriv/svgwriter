@@ -62,7 +62,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 
     Reach it as ``element.animate``. The SMIL plays in browsers, and
     :meth:`svgwriter.Document.at`, video export and animated GIF/APNG/WebP
-    play it too. Each preset takes ``dur`` (seconds), ``begin`` (seconds),
+    play it too. Each preset takes ``duration`` (seconds), ``begin`` (seconds),
     ``repeat`` (a count, or ``"indefinite"``), ``freeze`` (keep the end
     state; default True) and ``ease``, a timing curve over the whole preset
     (a name such as ``"ease-in-out"``, a bézier 4-tuple, ``("steps", n)`` or
@@ -257,7 +257,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         function(self, *args, **kwargs)
         return self
 
-    def tween(self, attribute: str, start: Any, end: Any, dur: float | None = None, *, begin: float = 0.0,
+    def tween(self, attribute: str, start: Any, end: Any, duration: float | None = None, *, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Change any attribute from *start* to *end* (numbers, lengths, colors, lists).
 
@@ -278,12 +278,12 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         9
         """
         if attribute in parameters_of(self.element):
-            tween_parameter(self.element, attribute, end, dur, begin=begin, start=start, freeze=freeze, ease=ease,
+            tween_parameter(self.element, attribute, end, duration, begin=begin, start=start, freeze=freeze, ease=ease,
                             repeat=repeat)
             return self
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         return self._add(Animate(attribute_name=attribute, from_=start, to=end,
-                                 **timing(dur, begin, repeat, freeze, ease)))
+                                 **timing(duration, begin, repeat, freeze, ease)))
 
     def show(self, at: float = 0.0) -> Motion:
         """Hidden until *at* seconds, then shown at once."""
@@ -294,21 +294,21 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         """Shown until *at* seconds, then hidden at once."""
         return self._add(Set(attribute_name="visibility", to="hidden", begin=at, fill="freeze"))
 
-    def fade_in(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
+    def fade_in(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
                 freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Opacity from 0 to the element's own opacity (1 when it has none, or has 0)."""
-        dur, ease = motion_defaults(self.element, dur, ease)
+        duration, ease = motion_defaults(self.element, duration, ease)
         own = _opacity(self.element) or 1.0
         if begin > 0:
             self.element.set("opacity", 0)
-        return self.tween("opacity", 0, own, dur, begin=begin, repeat=repeat, freeze=freeze,
+        return self.tween("opacity", 0, own, duration, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
-    def fade_out(self, dur: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
+    def fade_out(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
                  freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Opacity from the element's own opacity (1 when it has none) to 0."""
-        dur, ease = motion_defaults(self.element, dur, ease)
-        return self.tween("opacity", _opacity(self.element), 0, dur, begin=begin, repeat=repeat, freeze=freeze,
+        duration, ease = motion_defaults(self.element, duration, ease)
+        return self.tween("opacity", _opacity(self.element), 0, duration, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
 

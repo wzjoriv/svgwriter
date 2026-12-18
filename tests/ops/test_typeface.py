@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import io
 import re
+from typing import Any
 
 import pytest
 import skia
@@ -85,8 +86,9 @@ def test_weights_between_400_and_500_look_up_to_500_first(tmp_path):
 
 def test_text_renders_with_the_face_for_its_weight_and_style(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwRender")
-    widths = [svg.text("A", x=0, y=100, font_size=100, font_family=typeface, **style).to_path().exact_bbox.width
-              for style in ({}, {"font_weight": "bold"}, {"font_style": "italic"}, {"font_weight": 600})]
+    styles: list[dict[str, Any]] = [{}, {"font_weight": "bold"}, {"font_style": "italic"}, {"font_weight": 600}]
+    widths = [svg.text("A", x=0, y=100, font_size=100, font=typeface, **style).to_path().exact_bbox.width
+              for style in styles]
     assert widths == pytest.approx([40, 60, 50, 60], abs=0.5)
 
 
@@ -148,7 +150,7 @@ def test_embed_fonts_writes_only_the_used_faces(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwEmbed")
     doc = svg.Document(100, 100)
     assert doc.embed_fonts(typeface) is None
-    doc.text("A", x=0, y=40, font_family=typeface, font_weight="bold")
+    doc.text("A", x=0, y=40, font=typeface, font_weight="bold")
     doc.text("A", x=0, y=80, font_family=f"{typeface}, serif", font_weight=800)
     doc.style(".note { font-family: SvgwEmbed; font-style: italic }")
     doc.text("A", x=0, y=90, class_="note")
@@ -288,6 +290,7 @@ def test_generic_family_falls_back_when_no_candidate_is_installed(monkeypatch):
 
 
 def test_face_metrics_work_after_text_layout_touched_the_font_manager():
-    assert svg.text("\u0627\u0631\u062f\u0648", x=100, y=40, font_size=24, direction="rtl").bbox.width > 0
+    box = svg.text("\u0627\u0631\u062f\u0648", x=100, y=40, font_size=24, direction="rtl").bbox
+    assert box is not None and box.width > 0
     metrics = svg.Typeface("sans-serif").face().metrics
     assert metrics.ascent > metrics.x_height > 0

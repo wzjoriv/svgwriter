@@ -30,7 +30,7 @@ class Equation(Group):
     >>> formula = svg.math.asciimath("a/b")
     >>> formula.notation, formula.source, formula.to_latex()
     ('asciimath', 'a/b', '\\frac{a}{b}')
-    >>> svg.parse(formula.to_string()).notation
+    >>> svg.io.parse(formula.to_string()).notation
     'asciimath'
     """
 

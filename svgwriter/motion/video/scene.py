@@ -340,7 +340,7 @@ class Scene(SceneMotion, SceneOutput):
         >>> svg.Scene(svg.Document(4, 4)).render_png(scale=2)[:4]
         b'\\x89PNG'
         """
-        from ...ops.render import render_png
+        from ...ops._render import render_png
 
         self._advance(self.document, seconds)
         return render_png(self.document.at(seconds), scale=scale, background=background)

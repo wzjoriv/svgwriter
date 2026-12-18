@@ -42,7 +42,7 @@ class TestNamespaces:
 
     def test_unknown_prefix_kept(self) -> None:
         source = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:serif="http://www.serif.com/"><g serif:id="A"/></svg>'
-        text = svg.parse(source).to_string(xml_declaration=False, pretty=False)
+        text = svg.io.parse(source).to_string(xml_declaration=False, pretty=False)
         assert 'xmlns:serif="http://www.serif.com/"' in text and 'serif:id="A"' in text
 
     def test_path_effect_untouched(self, doc: svg.Document) -> None:

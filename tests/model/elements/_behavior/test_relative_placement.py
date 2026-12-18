@@ -64,8 +64,9 @@ class TestSides:
 
 class TestBaselinePoints:
     def test_text_points_sit_on_the_baseline(self) -> None:
-        t = svg.text("Hello", 10, 30, font_size=12)
+        t = svg.text("Hello", x=10, y=30, font_size=12)
         b = t.bbox
+        assert b is not None
         assert t.baseline_left == (b.x, 30.0)
         assert t.baseline_center.x == pytest.approx(b.x + b.width / 2)
         assert t.baseline_right == (b.x + b.width, 30.0)
@@ -77,7 +78,7 @@ class TestBaselinePoints:
         assert tuple(getattr(t, name)) == pytest.approx((100, 50))
 
     def test_follows_transform(self) -> None:
-        t = svg.text("Hi", 0, 10, font_size=10).translate(0, 5)
+        t = svg.text("Hi", x=0, y=10, font_size=10).translate(0, 5)
         assert t.baseline_left.y == pytest.approx(15)
 
     def test_text_block_uses_first_line(self) -> None:
@@ -86,16 +87,18 @@ class TestBaselinePoints:
         assert 4 < first < 4 + 10 * 1.2
         block.baseline_left = (0, 100)
         assert block.baseline_left.y == pytest.approx(100)
-        assert block.bbox.y == pytest.approx(100 - first)
+        assert block.bbox is not None and block.bbox.y == pytest.approx(100 - first)
 
     def test_lines_up_baselines_side_by_side(self) -> None:
-        name = svg.text("Name", 0, 20, font_size=12)
+        name = svg.text("Name", x=0, y=20, font_size=12)
         value = svg.text("42", font_size=24).right_of(name, gap=6, align="baseline")
         assert value.baseline_left.y == pytest.approx(name.baseline_left.y)
-        assert value.bbox.x == pytest.approx(name.bbox.x + name.bbox.width + 6)
+        value_box, name_box = value.bbox, name.bbox
+        assert value_box is not None and name_box is not None
+        assert value_box.x == pytest.approx(name_box.x + name_box.width + 6)
 
     def test_names_work_as_pivots_and_in_align(self) -> None:
-        t = svg.text("Hi", 0, 10, font_size=10)
+        t = svg.text("Hi", x=0, y=10, font_size=10)
         t.anchor = "baseline_center"
         assert t.anchor.y == pytest.approx(10)
         u = svg.text("Yo", font_size=20).align(t, "baseline_left")

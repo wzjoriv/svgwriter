@@ -9,7 +9,7 @@ SIZE = 10
 
 def themed_card(typeface: svg.Typeface, theme: svg.Theme | str) -> tuple[svg.Document, svg.VStack]:
     doc = svg.Document(200, 100, theme=theme)
-    stack = svg.VStack(svg.text("AAA", font_family=typeface, font_size=SIZE).as_role("title"),
+    stack = svg.VStack(svg.text("AAA", font=typeface, font_size=SIZE).as_role("title"),
                        svg.rect(0, 0, 30, 5).as_role("accent"), gap=3, padding=4, fill="surface")
     doc += stack
     doc.embed_fonts(typeface)

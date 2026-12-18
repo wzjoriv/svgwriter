@@ -35,7 +35,7 @@ def document_of(item: Any, seconds: float | None = None) -> Document:
         except TypeError:
             raise TypeError(f"show() draws documents, elements, components, charts and other objects with a "
                             f"picture; got {type(item).__name__}") from None
-        page.fit()
+        page.fit_to_content()
     return page.at(seconds) if seconds is not None else page
 
 
@@ -47,4 +47,4 @@ def side_by_side(pages: Sequence[Document]) -> Document:
 
     row = Document()
     row.add(HStack(*(page.root.clone() for page in pages), gap=GAP))
-    return row.fit()
+    return row.fit_to_content()

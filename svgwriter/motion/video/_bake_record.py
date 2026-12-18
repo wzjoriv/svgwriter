@@ -52,7 +52,7 @@ def label(element: Element) -> str:
 
 
 def _transform_attribute(element: Element) -> str | None:
-    return getattr(type(element), "transform_attribute", None)
+    return getattr(type(element), "_transform_attribute", None)
 
 
 def _drawn(element: Element) -> bool:

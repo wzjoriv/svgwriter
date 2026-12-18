@@ -91,7 +91,7 @@ def test_component_transfer_and_evaluate() -> None:
     assert b.evaluate(0.5) == pytest.approx(0.5)
     assert a.evaluate(0.4) == 0 and a.evaluate(0.6) == 1
     assert FeFuncR().evaluate(0.3) == 0.3
-    parsed = svg.parse(str(svg.Filter(transfer)))
+    parsed = svg.io.parse(str(svg.Filter(transfer)))
     assert parsed.find(FeFuncG).evaluate(0.5) == pytest.approx(1.0)  # type: ignore[union-attr]
     assert isinstance(FeFuncB(), FeFunc) and isinstance(FeFuncG(), FeFunc)
 

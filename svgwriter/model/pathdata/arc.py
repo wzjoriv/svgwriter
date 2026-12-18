@@ -8,6 +8,8 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
+import numpy as np
+
 from ..._internal._drawable import Drawable
 from ..transform.matrix import Point
 from ._constants import FULL_TURN
@@ -91,7 +93,7 @@ class CenterArc(Drawable):
         y = self.ry * math.sin(angle)
         return Point(cos_phi * x - sin_phi * y + self.cx, sin_phi * x + cos_phi * y + self.cy)
 
-    def sample(self, count: int) -> list[Point]:
+    def sample(self, count: int) -> np.ndarray:
         """Return evenly spaced points along the arc.
 
         Parameters
@@ -101,18 +103,18 @@ class CenterArc(Drawable):
 
         Returns
         -------
-        list of Point
-            Points from the start to the end of the arc.
+        numpy.ndarray
+            Points from the start to the end of the arc, shape ``(count + 1, 2)``.
 
         Examples
         --------
         >>> from svgwriter.model.pathdata import endpoint_to_center
         >>> from svgwriter.model.transform import Point
         >>> arc = endpoint_to_center(Point(0, 0), Point(10, 0), 5, 5, 0, False, True)
-        >>> len(arc.sample(4))
-        5
+        >>> arc.sample(4).shape
+        (5, 2)
         """
-        return [self.at(i / count) for i in range(count + 1)]
+        return np.array([tuple(self.at(i / count)) for i in range(count + 1)], dtype=float)
 
 
 def _angle(ux: float, uy: float, vx: float, vy: float) -> float:

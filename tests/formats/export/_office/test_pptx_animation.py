@@ -28,7 +28,7 @@ KINDS = {
 def _deck(build) -> bytes:
     doc = svg.Document(200, 100)
     build(doc.rect(10, 10, 40, 30, fill="red").animate)
-    return svg.export.export(doc, "pptx")
+    return doc.export("pptx")
 
 
 def _read(data: bytes) -> list:
@@ -77,7 +77,7 @@ class TestExport:
         path = doc.path("M0 0 L5 5")
         path.animate.morph(svg.path("M0 0 L5 0")).draw()
         with pytest.warns(svg.errors.ExportLossWarning, match=r"can't play them\): animate d on <path>, animate stroke-dashoffset") as caught:
-            svg.export.export(doc, "pptx")
+            doc.export("pptx")
         assert len([w for w in caught if w.category is svg.errors.ExportLossWarning]) == 1
 
     def test_motion_in_slide_fractions(self) -> None:
@@ -87,7 +87,7 @@ class TestExport:
     def test_no_animation_no_timing(self) -> None:
         doc = svg.Document(20, 20)
         doc.rect(0, 0, 5, 5)
-        slide = zipfile.ZipFile(io.BytesIO(svg.export.export(doc, "pptx"))).read("ppt/slides/slide1.xml")
+        slide = zipfile.ZipFile(io.BytesIO(doc.export("pptx"))).read("ppt/slides/slide1.xml")
         assert b"<p:timing" not in slide
 
 
@@ -109,7 +109,7 @@ class TestRoundTrip:
         doc = svg.Document(200, 100)
         motion = doc.rect(10, 10, 40, 30, fill="red").animate
         motion.move_by(40, 20).rotate(45).tween("fill", "red", "#0000ff")
-        exported = svg.export.export(doc, "pptx")
+        exported = doc.export("pptx")
         found = {e.kind: e for e in _effects(exported)}
         assert found["motion"].points[-1] == pytest.approx((40, 20), abs=0.01)
         assert found["rotate"].angle == pytest.approx(45)
@@ -119,7 +119,7 @@ class TestRoundTrip:
         doc = svg.Document(200, 100)
         doc.rect(10, 10, 40, 30).animate.grow()
         doc.rect(60, 10, 40, 30).animate.slide_in("left", distance=50)
-        effects = _effects(svg.export.export(doc, "pptx"))
+        effects = _effects(doc.export("pptx"))
         scale = next(e for e in effects if e.kind == "scale")
         assert scale.start == (0, 0) and scale.end == (1, 1)
         motion = next(e for e in effects if e.kind == "motion")
@@ -128,4 +128,4 @@ class TestRoundTrip:
     def test_deck_without_timing_reads(self) -> None:
         doc = svg.Document(20, 20)
         doc.rect(0, 0, 5, 5)
-        assert _read(svg.export.export(doc, "pptx")) == []
+        assert _read(doc.export("pptx")) == []

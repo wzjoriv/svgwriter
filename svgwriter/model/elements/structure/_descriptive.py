@@ -71,7 +71,7 @@ class Desc(_Descriptive, tag="desc"):
         text
             See the class docstring.
         class_, style, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -126,7 +126,7 @@ class Title(_Descriptive, tag="title"):
         text
             See the class docstring.
         class_, style, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -174,7 +174,7 @@ class Metadata(CoreAttributes, tag="metadata", category=Category.DESCRIPTIVE, co
         *children
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).

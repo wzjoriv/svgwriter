@@ -12,6 +12,8 @@ from ...transform.matrix import Point
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    import numpy as np
+
     from ....ops.corners import Corner
     from ....types import CornerFilter, Fillet, LengthLike, StampOrient
     from .._accessors import PathEffects
@@ -109,7 +111,7 @@ class AlongPath:
         """
         return self.normal_at_length(t * self.length)  # type: ignore[attr-defined, no-any-return]
 
-    def sample(self, count: int) -> list[Point]:
+    def sample(self, count: int) -> np.ndarray:
         """*count* points evenly spaced along the outline.
 
         A closed outline is split into *count* equal steps without repeating
@@ -122,14 +124,14 @@ class AlongPath:
 
         Returns
         -------
-        list of Point
-            The points in drawing order.
+        numpy.ndarray
+            The points in drawing order, shape ``(count, 2)``.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.line(0, 0, 10, 0).sample(3)
-        [Point(x=0.0, y=0.0), Point(x=5.0, y=0.0), Point(x=10.0, y=0.0)]
+        >>> svg.line(0, 0, 10, 0).sample(3).tolist()
+        [[0.0, 0.0], [5.0, 0.0], [10.0, 0.0]]
         """
         from ....ops.along import sample
 
@@ -203,9 +205,9 @@ class AlongPath:
         ----------
         radius : float, str or Length
             Fillet radius; fillets shrink where the sides are too short.
-        where : callable, iterable of int or None, optional
+        where : callable, int, iterable of int or None, optional
             Which corners: all (None), those a predicate on `Corner` accepts,
-            or vertex numbers from :meth:`corners`. Defaults to None.
+            or one or more vertex numbers from :meth:`corners`. Defaults to None.
         fillet : {"arc", "quad"}, optional
             A circular arc, or a quadratic curve pulled towards the old vertex. Defaults to "arc".
 
@@ -225,6 +227,8 @@ class AlongPath:
         >>> tri = svg.polygon([(0, 0), (10, 0), (0, 10)])
         >>> len(tri.round_corners(1).corners()), len(tri.round_corners(1, where=lambda c: c.angle > svg.deg(100)).corners())
         (0, 1)
+        >>> str(svg.polyline([(0, 0), (10, 0), (10, 10)]).round_corners(2, where=1).d)
+        'M0 0 L8 0 A2 2 0 0 1 10 2 L10 10'
         """
         from ....ops.corners import round_corners
 
@@ -401,33 +405,3 @@ class AlongPath:
         from ....ops import taper
 
         return self.path_effect.apply(taper, *widths, samples=samples)  # type: ignore[no-any-return]
-
-    def round_corner(self, index: int, radius: LengthLike, *, fillet: Fillet = "arc") -> Path:
-        """A ``<path>`` with the corner at vertex *index* rounded.
-
-        Parameters
-        ----------
-        index : int
-            The vertex number, as :meth:`corners` reports it.
-        radius : float, str or Length
-            Fillet radius.
-        fillet : {"arc", "quad"}, optional
-            A circular arc or a quadratic curve. Defaults to "arc".
-
-        Returns
-        -------
-        Path
-            The outline with that one corner rounded.
-
-        Raises
-        ------
-        ValueError
-            If the vertex is not a corner.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> str(svg.polyline([(0, 0), (10, 0), (10, 10)]).round_corner(1, 2).d)
-        'M0 0 L8 0 A2 2 0 0 1 10 2 L10 10'
-        """
-        return self.round_corners(radius, where=[index], fillet=fillet)

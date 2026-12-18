@@ -5,7 +5,7 @@ from __future__ import annotations
 from .matrix import IDENTITY, Decomposition, Matrix, Point
 from .matrix3d import Matrix3D
 from .ops import MatrixOp, Rotate, Scale, SkewX, SkewY, TransformOp, Translate
-from .transform import Transform, as_transform, parse_transform
+from .transform import Transform, as_transform
 
 __all__ = [
     "IDENTITY",
@@ -22,7 +22,6 @@ __all__ = [
     "TransformOp",
     "Translate",
     "as_transform",
-    "parse_transform",
 ]
 
 

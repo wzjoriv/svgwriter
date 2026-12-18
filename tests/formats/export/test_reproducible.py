@@ -23,13 +23,13 @@ def _linked():
 @pytest.mark.parametrize("fmt", ["pdf", "eps", "pptx", "docx", "xlsx"])
 def test_two_builds_are_identical(fmt):
     pytest.importorskip({"pptx": "pptx", "docx": "docx", "xlsx": "openpyxl"}.get(fmt, "skia"))
-    first = svg.export.export(_document(), fmt)
+    first = _document().export(fmt)
     time.sleep(1.1)
-    assert svg.export.export(_document(), fmt) == first
+    assert _document().export(fmt) == first
 
 
 def test_pdf_link_address_is_kept():
-    data = svg.export.export(_linked(), "pdf")
+    data = _linked().export("pdf")
     assert re.search(rb"/URI \(https://example\.com\)", data)
 
 
@@ -37,7 +37,7 @@ def test_pdf_link_address_is_kept():
 def test_source_date_epoch_stamps_the_package(fmt, monkeypatch):
     pytest.importorskip({"pptx": "pptx", "docx": "docx", "xlsx": "openpyxl"}[fmt])
     monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")
-    archive = zipfile.ZipFile(io.BytesIO(svg.export.export(_document(), fmt)))
+    archive = zipfile.ZipFile(io.BytesIO(_document().export(fmt)))
     assert {entry.date_time for entry in archive.infolist()} == {(2023, 11, 14, 22, 13, 20)}
     assert b"2023-11-14T22:13:20Z" in archive.read("docProps/core.xml")
 
@@ -45,5 +45,5 @@ def test_source_date_epoch_stamps_the_package(fmt, monkeypatch):
 @pytest.mark.parametrize("fmt", ["pptx", "docx", "xlsx"])
 def test_default_stamp_is_1980(fmt):
     pytest.importorskip({"pptx": "pptx", "docx": "docx", "xlsx": "openpyxl"}[fmt])
-    archive = zipfile.ZipFile(io.BytesIO(svg.export.export(_document(), fmt)))
+    archive = zipfile.ZipFile(io.BytesIO(_document().export(fmt)))
     assert {entry.date_time for entry in archive.infolist()} == {(1980, 1, 1, 0, 0, 0)}

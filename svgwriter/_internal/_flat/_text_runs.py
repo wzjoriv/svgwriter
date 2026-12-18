@@ -111,7 +111,7 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
     """
     from ...model.attributes.rules import rules_of
     from ...model.elements import Text
-    from ...ops.render import page_size
+    from ...ops._render import page_size
     from .._render._layers import ancestry
     from .._render._perspective import drawn_flat
     from .._render._rendering import view_matrix

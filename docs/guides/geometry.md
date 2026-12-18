@@ -88,7 +88,7 @@ doc = svg.Document(420, 150)
 for i, (turn, eye) in enumerate([(0, None), (50, None), (50, 300), (50, 120)]):
     card = svg.group(svg.rect(0, 0, 80, 100, rx=6, fill="steelblue"),
                      svg.circle(40, 40, 22, fill="gold"),
-                     svg.text("3D", 40, 88, font_size=18, text_anchor="middle", fill="white"))
+                     svg.text("3D", x=40, y=88, font_size=18, text_anchor="middle", fill="white"))
     card.translate(20 + 100 * i, 25).rotate_y(turn)
     if eye:
         card.perspective(eye)
@@ -113,7 +113,7 @@ rows, columns = np.mgrid[0:60, 0:90]
 checks = ((rows // 10 + columns // 10) % 2)[..., None] * np.array([0.9, 0.5, 0.2]) + 0.1
 floor = doc.add(svg.Image(checks, 20, 30, 320, 110))
 floor.rotate_x(60).perspective(200)
-doc.add(svg.text("rotate_x(60).perspective(200)", 180, 20, font_size=12, text_anchor="middle"))
+doc.add(svg.text("rotate_x(60).perspective(200)", x=180, y=20, font_size=12, text_anchor="middle"))
 doc
 ```
 
@@ -255,7 +255,7 @@ print(b.center, a.to_page(a.center), b.to_page(b.center))
   always was.
 - Points read from an element still print, compare and unpack as `Point(x, y)`, and edges are floats.
   The numbers are those of the space they were read in (`b.center` above prints `(60, -90)`).
-- Shapes built from such points convert too: `line`, `circle`, `ellipse`, `rect`, `image`, `text`,
+- Shapes built from such points convert too: `line`, `circle`, `ellipse`, `rect`, `image`,
   `polyline` and `polygon` points, path commands (`path.move_to(a.center).line_to(b.top_left)`), and the
   `svg.paths` shapes and functions given a point. A shape that already has a parent converts each point
   at once; one still being built converts when it is added, and then plain numbers and relative

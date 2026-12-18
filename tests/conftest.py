@@ -20,8 +20,8 @@ from svgwriter.model.elements import Element  # noqa: E402
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 REQUIRED_ARGS: dict[str, Callable[[], Element]] = {
-    "hkern": lambda: svg.HKern(-10, u1="A", u2="V"),
-    "vkern": lambda: svg.VKern(5, g1="a", g2="b"),
+    "hkern": lambda: svg.elements.HKern(-10, u1="A", u2="V"),
+    "vkern": lambda: svg.elements.VKern(5, g1="a", g2="b"),
     "color-profile": lambda: svg.ColorProfile("sRGB", href="srgb.icc"),
     "rect": lambda: svg.Rect(0, 0, 1, 1),
     "circle": lambda: svg.Circle(0, 0, 1),
@@ -42,7 +42,7 @@ def wellformed(text: str) -> ET.Element:
 
 def roundtrip(element: Element, **options: object) -> tuple[str, str]:
     first = element.to_string(**options)
-    second = svg.parse(first).to_string(**options)
+    second = svg.io.parse(first).to_string(**options)
     return first, second
 
 

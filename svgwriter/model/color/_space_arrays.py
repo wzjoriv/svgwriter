@@ -208,10 +208,10 @@ def convert_array(values: ArrayLike, source: ColorSpaceName | ColorSpace, target
     --------
     >>> import numpy as np
     >>> import svgwriter as svg
-    >>> print(svg.color.convert_array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]], "srgb", "oklab").round(3))
+    >>> print(svg.colors.convert_array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]], "srgb", "oklab").round(3))
     [[ 0.628  0.225  0.126]
      [ 0.452 -0.032 -0.312]]
-    >>> svg.color.convert_array(np.zeros((2, 2, 3)), "lab", "srgb").shape
+    >>> svg.colors.convert_array(np.zeros((2, 2, 3)), "lab", "srgb").shape
     (2, 2, 3)
     """
     data = np.asarray(values)

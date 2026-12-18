@@ -95,7 +95,7 @@ def resolve_colors(root: Element) -> None:
             if text == NONE or LEGACY_COLOR_RE.match(text):
                 continue
             try:
-                color = Color.parse(text)
+                color = Color.from_string(text)
             except ValueError:
                 continue
             element.attributes[name] = color.opaque.hex

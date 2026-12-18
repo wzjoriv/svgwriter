@@ -57,7 +57,7 @@ def test_pdf_x4_has_what_the_standard_requires(cmyk_press):
 
 def test_every_page_gets_its_boxes(cmyk_press):
     pages = [svg.Document(40, 20), svg.Document("30mm", "10mm")]
-    data = svg.export.export(pages, "pdf", icc=cmyk_press, standard="pdf/x-4")
+    data = svg.Document.export_all(pages, "pdf", icc=cmyk_press, standard="pdf/x-4")
     assert len(re.findall(rb"/TrimBox", data)) == 2 and len(re.findall(rb"/BleedBox", data)) == 2
 
 

@@ -40,10 +40,10 @@ def test_a_kind_interpolator_wins_over_the_builtins():
         return Weight(round(a + (b - a) * t, -2))
 
     try:
-        assert svg.interpolate(Weight(400), Weight(700), 0.5) == 600
+        assert svg.ops.interpolate(Weight(400), Weight(700), 0.5) == 600
     finally:
         svg.registry.interpolator.unregister("weight")
-    assert svg.interpolate(Weight(400), Weight(700), 0.5) == 550
+    assert svg.ops.interpolate(Weight(400), Weight(700), 0.5) == 550
 
 
 def test_predicate_kinds():
@@ -52,23 +52,23 @@ def test_predicate_kinds():
         return a if t < 0.5 else b
 
     try:
-        assert svg.interpolate("thin", "bold", 0.7) == "bold"
+        assert svg.ops.interpolate("thin", "bold", 0.7) == "bold"
     finally:
         svg.registry.interpolator.unregister("word")
 
 
 def test_an_attribute_interpolator_changes_a_tween():
     a, b = svg.circle(0, 0, 2, stroke_width=1), svg.circle(10, 0, 4, stroke_width=4)
-    assert svg.interpolate(a, b, 0.4).get("stroke-width") == pytest.approx(2.2)
+    assert svg.ops.interpolate(a, b, 0.4).get("stroke-width") == pytest.approx(2.2)
 
     @svg.registry.interpolator(attribute="stroke_width")
     def stepped(first, second, t):
         return round(first + (second - first) * t)
 
     try:
-        mixed = svg.interpolate(a, b, 0.4)
+        mixed = svg.ops.interpolate(a, b, 0.4)
         assert mixed.get("stroke-width") == 2 and mixed.r == pytest.approx(2.8)
-        morph = svg.interpolate(a, svg.rect(0, 0, 5, 5, stroke_width=4), 0.4)
+        morph = svg.ops.interpolate(a, svg.rect(0, 0, 5, 5, stroke_width=4), 0.4)
         assert morph.tag == "path" and morph.get("stroke-width") == 2
     finally:
         svg.registry.interpolator.unregister("stepped")
@@ -84,7 +84,7 @@ def test_an_attribute_interpolator_reaches_batch_columns():
         return round(first + (second - first) * t)
 
     try:
-        items = svg.interpolate(a, b, 0.4).items
+        items = svg.ops.interpolate(a, b, 0.4).items
         assert [item.get("stroke-width") for item in items] == [2, 2, 2]
         assert items[0].r == pytest.approx(1.4)
     finally:
@@ -97,10 +97,10 @@ def test_replacing_a_builtin_and_restoring_it():
         return a
 
     try:
-        assert svg.interpolate(svg.Color.parse("red"), svg.Color.parse("blue"), 0.9).hex == "#ff0000"
+        assert svg.ops.interpolate(svg.Color.from_string("red"), svg.Color.from_string("blue"), 0.9).hex == "#ff0000"
     finally:
         svg.registry.interpolator.unregister("color")
-    assert svg.interpolate("red", "blue", 0.5).hex == "#800080"
+    assert svg.ops.interpolate("red", "blue", 0.5).hex == "#800080"
 
 
 def test_registering_needs_a_kind_or_attribute():
@@ -120,13 +120,13 @@ def test_plugins_load_from_entry_points(monkeypatch, tmp_path):
     state = INTERPOLATORS.state()
     try:
         a, b = svg.rect(0, 0, 4, 4, opacity=0.2), svg.rect(0, 0, 4, 4, opacity=0.8)
-        assert svg.interpolate(a, b, 0.4).get("opacity") == 0.2
+        assert svg.ops.interpolate(a, b, 0.4).get("opacity") == 0.2
         assert INTERPOLATORS.group == "svgwriter.interpolator" and "halfway" in INTERPOLATORS.list()
     finally:
         INTERPOLATORS.restore(state)
-    assert svg.interpolate(a, b, 0.5).get("opacity") == pytest.approx(0.5)
+    assert svg.ops.interpolate(a, b, 0.5).get("opacity") == pytest.approx(0.5)
 
 
 def test_color_overshoot_is_clamped() -> None:
-    assert svg.interpolate("red", "blue", -0.3).hex == "#ff0000"
-    assert svg.interpolate("red", "blue", 1.3).hex == "#0000ff"
+    assert svg.ops.interpolate("red", "blue", -0.3).hex == "#ff0000"
+    assert svg.ops.interpolate("red", "blue", 1.3).hex == "#0000ff"

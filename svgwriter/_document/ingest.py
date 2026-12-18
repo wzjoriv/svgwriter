@@ -67,7 +67,7 @@ def to_element(item: Any) -> Any:
     if isinstance(item, Document):
         return _nested(_themed_root(item))
     if isinstance(item, str):
-        raise TypeError("add() takes elements, not strings; parse markup first: doc.add(svg.parse('<rect .../>'))")
+        raise TypeError("add() takes elements, not strings; parse markup first: doc.add(svg.io.parse('<rect .../>'))")
     converter = CONVERTERS.reader(item)
     if converter is None:
         return item
@@ -105,7 +105,7 @@ def from_object(item: Any) -> Any:
         element = result
     document = Document()
     document.add(element)
-    return document.fit()
+    return document.fit_to_content()
 
 
 def _sized_root(document: Any) -> Svg:
@@ -118,7 +118,7 @@ def _sized_root(document: Any) -> Svg:
     root = document.root.clone()
     copy = Document(root=root)
     if copy.auto_size:
-        copy.fit()
+        copy.fit_to_content()
     elif (root.get("width") is None or root.get("height") is None) and root.view_box is not None:
         box = root.view_box
         root.update(width=root.get("width") or box.width, height=root.get("height") or box.height)

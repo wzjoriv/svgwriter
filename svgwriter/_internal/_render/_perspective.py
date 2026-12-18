@@ -57,7 +57,7 @@ def drawn_flat(element: Any) -> bool:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter._internal._render._perspective import drawn_flat
-    >>> label = svg.text("hi", 0, 0)
+    >>> label = svg.text("hi", x=0, y=0)
     >>> group = svg.group(label)
     >>> drawn_flat(label), drawn_flat(group.rotate_y(30).perspective(80) and label)
     (True, False)
@@ -391,5 +391,5 @@ def baked_stand_in(element: Any) -> tuple[frozenset[str], dict[str, str], list[E
     if baked is None:
         return omit, data, []
     if element.tag == "g" and baked.tag == "g":
-        return frozenset({element.transform_attribute}), data, [c for c in baked.children if not isinstance(c, str)]
+        return frozenset({element._transform_attribute}), data, [c for c in baked.children if not isinstance(c, str)]
     return omit, data, [baked]

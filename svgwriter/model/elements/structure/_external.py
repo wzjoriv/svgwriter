@@ -72,7 +72,7 @@ class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
         css, type, media, title
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -147,7 +147,7 @@ class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view",
         view_target, zoom_and_pan, view_box, preserve_aspect_ratio
             See the class docstring.
         external_resources_required, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.ExternalResourcesAttribute`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -214,7 +214,7 @@ class ColorProfile(XLinkAttributes, CoreAttributes, tag="color-profile", content
         name, href, local, rendering_intent
             See the class docstring.
         xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.XLinkAttributes`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).

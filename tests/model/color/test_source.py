@@ -17,35 +17,35 @@ P3_GREEN = "color(display-p3 0 1 0)"
     ("color(xyz 0.2 0.3 0.4)", "xyz-d65"),
 ])
 def test_css_functions_keep_their_space_and_exact_channels(text, space):
-    color = svg.Color.parse(text)
+    color = svg.Color.from_string(text)
     assert color.space == space
-    assert color.channels.tolist() == pytest.approx(list(svg.Color.parse(text).channels))
+    assert color.channels.tolist() == pytest.approx(list(svg.Color.from_string(text).channels))
 
 
 @pytest.mark.parametrize("text", ["red", "#ff8000", "rgb(10 20 30)", "hsl(120 50% 50%)", "color(srgb 0.2 0.4 0.6)"])
 def test_srgb_inputs_are_srgb(text):
-    assert svg.Color.parse(text).space == "srgb"
+    assert svg.Color.from_string(text).space == "srgb"
 
 
 def test_hex_and_svg_output_stay_clipped_srgb():
-    green = svg.Color.parse(P3_GREEN)
+    green = svg.Color.from_string(P3_GREEN)
     assert green.hex == "#00ff00"
     assert str(svg.rect(0, 0, 1, 1, fill=green)) == str(svg.rect(0, 0, 1, 1, fill="#00ff00"))
-    assert not green.in_gamut and svg.Color.parse("lime").in_gamut
+    assert not green.in_gamut and svg.Color.from_string("lime").in_gamut
 
 
 def test_mixing_wide_colors_does_not_clip_first():
-    green = svg.Color.parse(P3_GREEN)
+    green = svg.Color.from_string(P3_GREEN)
     mixed = green.mix(P3_GREEN, 0.5, space="display-p3")
     assert mixed.to("display-p3").channels == pytest.approx((0, 1, 0))
     half = green.mix("white", 0.5, space="display-p3")
     assert half.to("display-p3").channels == pytest.approx((0.5, 1, 0.5))
-    assert half.hex != svg.Color.parse("lime").mix("white", 0.5, space="display-p3").hex
+    assert half.hex != svg.Color.from_string("lime").mix("white", 0.5, space="display-p3").hex
 
 
 def test_mixing_srgb_colors_gives_plain_srgb_colors():
     for space in ("srgb", "srgb-linear", "oklab", "oklch", "lab", "lch", "display-p3", "xyz", "xyz-d50", "hsl", "hwb"):
-        assert svg.Color.parse("red").mix("blue", 0.3, space=space).space == "srgb"
+        assert svg.Color.from_string("red").mix("blue", 0.3, space=space).space == "srgb"
 
 
 @pytest.mark.parametrize(("space", "expected"), [
@@ -63,8 +63,8 @@ def test_to_css_writes_each_space(space, expected):
 
 def test_to_css_round_trips_wide_gamut_colors():
     for space in ("display-p3", "rec2020", "oklch", "lab"):
-        green = svg.Color.parse(P3_GREEN)
-        back = svg.Color.parse(green.to_css(space, precision=8))
+        green = svg.Color.from_string(P3_GREEN)
+        back = svg.Color.from_string(green.to_css(space, precision=8))
         assert back.to("display-p3").channels == pytest.approx((0, 1, 0), abs=1e-5)
 
 
@@ -80,6 +80,6 @@ def test_channels_in_a_space_are_kept_exactly():
 
 
 def test_with_alpha_and_icc_keep_the_space():
-    green = svg.Color.parse(P3_GREEN)
+    green = svg.Color.from_string(P3_GREEN)
     assert green.with_alpha(0.5).opaque == green
-    assert svg.Color.parse(P3_GREEN + " icc-color(p, 1)") == green
+    assert svg.Color.from_string(P3_GREEN + " icc-color(p, 1)") == green

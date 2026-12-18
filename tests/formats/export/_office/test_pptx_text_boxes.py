@@ -43,6 +43,7 @@ def _box(slide, text=LONG, *, width=3.0, height=2.0, auto=MSO_AUTO_SIZE.NONE, wr
 
 def _blocks(data):
     doc = svg.formats.reader("pptx").read(data)
+    assert isinstance(doc, svg.Document)
     return doc, [element for element in doc.root.iter() if isinstance(element, PptxText)]
 
 
@@ -213,7 +214,7 @@ def test_round_trip_keeps_one_native_text_box_with_the_same_settings():
 
     data = _deck(build)
     doc, _ = _blocks(data)
-    back = svg.export.export(doc, "pptx")
+    back = doc.export("pptx")
     (before,), (after,) = _body(data), _body(back)
     wanted, _ = _settings(before)
     written, fits = _settings(after)
@@ -241,7 +242,7 @@ def test_round_trip_keeps_one_native_text_box_with_the_same_settings():
 def test_round_trip_keeps_shape_autofit_and_wrap_none(auto, tag):
     data = _deck(lambda slide: _box(slide, "kept", auto=auto, wrap=False))
     doc, _ = _blocks(data)
-    written, fits = _settings(_body(svg.export.export(doc, "pptx"))[0])
+    written, fits = _settings(_body(doc.export("pptx"))[0])
     assert written["wrap"] == "none" and fits == [tag]
 
 
@@ -249,13 +250,13 @@ def test_a_text_block_exports_as_a_wrapping_text_box():
     doc = svg.Document(400, 200)
     doc.add(svg.TextBlock("one two three four five six", width=120, padding=6, align="center",
                           font_size=16, text_fill="red")).translate(20, 30)
-    (body,) = _body(svg.export.export(doc, "pptx"))
+    (body,) = _body(doc.export("pptx"))
     written, _ = _settings(body)
     assert written["wrap"] == "square" and written["lIns"] == str(6 * 9525)
     paragraph = body.find(f"{{{A_NS}}}p")
     assert paragraph.find(f"{{{A_NS}}}pPr").get("algn") == "ctr"
     assert paragraph.find(f"{{{A_NS}}}r/{{{A_NS}}}t").text == "one two three four five six"
-    shape = pptx.Presentation(io.BytesIO(svg.export.export(doc, "pptx"))).slides[0].shapes[0]
+    shape = pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0].shapes[0]
     assert (shape.left, shape.top, shape.width) == (20 * 9525, 30 * 9525, 120 * 9525)
 
 
@@ -375,7 +376,7 @@ def test_title_placeholders_read_in_the_theme_heading_font():
 def test_free_text_sits_on_its_baseline_by_the_font_ascent_share(family):
     doc = svg.Document(200, 100)
     doc.text("H", x=10, y=60, font_size=48, font_family=family)
-    data = svg.export.export(doc, "pptx")
+    data = doc.export("pptx")
     assert isinstance(data, bytes)
     deck = pptx.Presentation(io.BytesIO(data))
     shape = next(shape for shape in deck.slides[0].shapes if shape.has_text_frame)
@@ -389,7 +390,7 @@ def test_box_paragraphs_end_in_their_own_font_and_place_the_first_baseline_by_it
     box = PptxText(plain_paragraphs("H", 48, family="Georgia"), width=100, height=100)
     doc = svg.Document(200, 200)
     doc.add(box)
-    data = svg.export.export(doc, "pptx")
+    data = doc.export("pptx")
     _, (back,) = _blocks(data)
     baseline = _spans(back)[0].get("y")
     assert baseline is not None and float(baseline) == pytest.approx(4.8 + _ascent(back, 48), abs=0.01)

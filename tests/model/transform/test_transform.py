@@ -16,7 +16,6 @@ from svgwriter.model.transform import (
     Transform,
     Translate,
     as_transform,
-    parse_transform,
 )
 
 
@@ -29,15 +28,15 @@ def test_builder_and_str() -> None:
 
 
 def test_parse_all_functions() -> None:
-    t = parse_transform("matrix(1,0,0,1,5,6) translate(3) scale(2, 3) rotate(30 1 1),skewX(1) skewY(2)")
+    t = Transform.from_string("matrix(1,0,0,1,5,6) translate(3) scale(2, 3) rotate(30 1 1),skewX(1) skewY(2)")
     assert [type(op) for op in t] == [MatrixOp, Translate, Scale, Rotate, SkewX, SkewY]
-    assert t == Transform.parse(str(t))
+    assert t == Transform.from_string(str(t))
 
 
 @pytest.mark.parametrize("bad", ["translate(1, 2, 3)", "rotate(1, 2)", "spin(4)", "scale(1) junk"])
 def test_parse_rejects(bad: str) -> None:
     with pytest.raises(ValueError):
-        parse_transform(bad)
+        Transform.from_string(bad)
 
 
 def test_matrix_composition_order() -> None:
@@ -127,8 +126,8 @@ class TestReadableTransformText:
         import svgwriter as svg
 
         circle = svg.circle(50, 50, 10).translate(20, 0).rotate(45)
-        again = svg.parse(f'<svg xmlns="http://www.w3.org/2000/svg">{circle}</svg>')[0]
-        assert svg.Transform.parse(again.get("transform")).to_matrix().to_tuple() == pytest.approx(
+        again = svg.io.parse(f'<svg xmlns="http://www.w3.org/2000/svg">{circle}</svg>')[0]
+        assert svg.Transform.from_string(again.get("transform")).to_matrix().to_tuple() == pytest.approx(
             circle.matrix.to_tuple(), abs=1e-3)
 
 

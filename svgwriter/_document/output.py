@@ -276,7 +276,7 @@ class Output:
         >>> doc.rasterize(pixels=(64, 64), padding=2).shape
         (64, 64, 4)
         """
-        from ..ops.render import rasterize_prepared
+        from ..ops._render import rasterize_prepared
 
         with self._prepared():
             return rasterize_prepared(cast("Document", self), scale=scale, pixels=pixels, padding=padding, background=background,
@@ -378,7 +378,7 @@ class Output:
         from ..formats.export import dpi_scale
         from ..model.color import as_color
         from ..model.elements.structure import Image
-        from ..ops.render import page_size
+        from ..ops._render import page_size
 
         page = cast("Document", self)
         target = output_profile(icc)
@@ -422,7 +422,7 @@ class Output:
         >>> doc.render_png()[1:4]
         b'PNG'
         """
-        from ..ops.render import encode_image
+        from ..ops._render import encode_image
 
         return encode_image(self.rasterize(scale=scale, background=background, snapshot=True))
 
@@ -508,6 +508,88 @@ class Output:
         from ..formats.export import export
 
         return export(cast("Document", self), format, **options)
+
+    @classmethod
+    def save_all(cls, documents: Iterable[Document], target: PathLike, *, format: str | None = None,
+                 **options: Any) -> FilePath:
+        """Write several documents to one file: a PDF page or a PowerPoint slide each.
+
+        Parameters
+        ----------
+        documents : iterable of Document
+            The pages, in order.
+        target : str or os.PathLike
+            Destination path; its extension picks the format unless *format* is given.
+        format : str, optional
+            Format name or extension. Defaults to None.
+        **options
+            Exporter options (``seconds=`` saves the animation frame at that time).
+
+        Returns
+        -------
+        pathlib.Path
+            The file written.
+
+        Raises
+        ------
+        ValueError
+            If there are no documents or the format holds only one.
+
+        See Also
+        --------
+        open_all : Read every page back.
+        save : Write one document.
+
+        Examples
+        --------
+        >>> import tempfile, pathlib
+        >>> import svgwriter as svg
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     path = svg.Document.save_all([svg.Document(10, 10), svg.Document(20, 5)], pathlib.Path(folder) / "a.pdf")
+        ...     len(svg.Document.open_all(path))
+        2
+        """
+        from ..formats.export import save
+
+        return save(list(documents), target, format, **options)
+
+    @classmethod
+    def export_all(cls, documents: Iterable[Document], format: str, **options: Any) -> bytes | str:
+        """Several documents in one multi-page *format* (``"pdf"``, ``"pptx"``, ``"sprite"``, ...).
+
+        Parameters
+        ----------
+        documents : iterable of Document
+            The pages, in order.
+        format : str
+            Format name or extension.
+        **options
+            Exporter options.
+
+        Returns
+        -------
+        bytes or str
+            The encoded file; text formats return ``str``.
+
+        Raises
+        ------
+        ValueError
+            If there are no documents or the format holds only one.
+
+        See Also
+        --------
+        save_all : Write them to a file.
+        export : One document.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Document.export_all([svg.Document(4, 4), svg.Document(8, 2)], "pdf")[:5]
+        b'%PDF-'
+        """
+        from ..formats.export import export
+
+        return export(list(documents), format, **options)
 
     @overload
     def to(self, name: Literal["numpy"], *, scale: float = ..., pixels: tuple[int, int] | int | None = ...,
@@ -673,8 +755,7 @@ class Output:
             The file to read, with an optional ``#fragment``.
         format : str, optional
             Format name or extension. Defaults to None, which follows the
-            content and the extension of `path` (see
-            :func:`svgwriter.formats.export.load`).
+            content and the extension of `path`.
         **options
             Loader options.
 
@@ -736,14 +817,14 @@ class Output:
         See Also
         --------
         open : Read one page.
-        svgwriter.formats.export.save : Writes a list of documents as pages or slides.
+        save_all : Write a list of documents as pages or slides.
 
         Examples
         --------
         >>> import tempfile, pathlib
         >>> import svgwriter as svg
         >>> with tempfile.TemporaryDirectory() as folder:
-        ...     path = svg.export.save([svg.Document(10, 10), svg.Document(20, 5)], pathlib.Path(folder) / "a.pdf")
+        ...     path = svg.Document.save_all([svg.Document(10, 10), svg.Document(20, 5)], pathlib.Path(folder) / "a.pdf")
         ...     [page.root.get("width") for page in svg.Document.open_all(path)]
         [10.0, 20.0]
         """
@@ -841,7 +922,7 @@ class Output:
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(40, 40)
-        >>> doc.circle(20, 20, 8, fill="tomato").animate.fade_in(dur=1)  # doctest: +ELLIPSIS
+        >>> doc.circle(20, 20, 8, fill="tomato").animate.fade_in(duration=1)  # doctest: +ELLIPSIS
         <...>
         >>> doc.to_video(fps=12).save("fade.mp4")  # doctest: +SKIP
         """

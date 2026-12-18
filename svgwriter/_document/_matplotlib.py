@@ -360,11 +360,11 @@ def figure_of(document: Document, **options: Any) -> Any:
         raise missing("matplotlib", "doc.to('matplotlib')") from error
 
     from ..model.units import Length, Unit
-    from ..ops.render import page_size
+    from ..ops._render import page_size
 
     width, height = page_size(document)
     root = document.root
-    units = [Length.parse(root.get(name)).unit if root.get(name) is not None else Unit.NONE
+    units = [Length.from_string(root.get(name)).unit if root.get(name) is not None else Unit.NONE
              for name in ("width", "height")]
     physical = all(unit not in (Unit.NONE, Unit.PX, Unit.PERCENT) for unit in units)
     per_inch = 96.0 if physical else 100.0
@@ -389,7 +389,7 @@ def draw_matplotlib(document: Document, target: Any, *, extent: tuple[float, flo
     from .._internal._flat._text_runs import TextRun
     from .._internal._losses import reporting
     from .._internal._render._rendering import view_matrix
-    from ..ops.render import page_size
+    from ..ops._render import page_size
 
     if fallback not in ("image", "drop"):
         raise ValueError(f"fallback is 'image' or 'drop', not {fallback!r}")

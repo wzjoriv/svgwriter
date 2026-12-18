@@ -254,7 +254,7 @@ def _number(element: Element, name: str, default: float, rules: list) -> float:
 
     value = computed(element, name, default, rules)
     try:
-        return float(Length.parse(value).to_user_units())
+        return float(Length.from_string(value).to_user_units())
     except (TypeError, ValueError):
         return default
 
@@ -407,7 +407,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     from ...model.attributes.cascade import computed
     from ...model.attributes.rules import rules_of
     from ...model.elements import Image, PathOperand, Text
-    from ...ops.render import page_size
+    from ...ops._render import page_size
     from .._render._layers import ancestry, drawable_order, image_matrix
     from .._render._perspective import drawn_flat
     from .._render._rendering import renderable_copy, view_matrix

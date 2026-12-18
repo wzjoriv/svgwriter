@@ -51,7 +51,7 @@ def unit_scale(document: Document, units_per_inch: float = PX_PER_INCH) -> float
         raise ValueError(f"units_per_inch must be above 0, got {units_per_inch}")
     for name in ("width", "height"):
         value = document.root.get(name)
-        if value is not None and Length.parse(value).unit in PHYSICAL_UNITS:
+        if value is not None and Length.from_string(value).unit in PHYSICAL_UNITS:
             return 1.0
     return PX_PER_INCH / units_per_inch
 

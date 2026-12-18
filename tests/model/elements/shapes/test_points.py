@@ -40,10 +40,15 @@ def test_a_rect_takes_its_corner_as_a_point():
     assert str(svg.Rect(P, 0, 5)) == str(svg.Rect(1, 2, 0, 5))
 
 
-def test_text_use_and_image_take_a_point():
-    assert str(svg.Text("a", P)) == str(svg.Text("a", x=1, y=2))
-    assert str(svg.Text("a", 1, 2)) == str(svg.Text("a", x=1, y=2))
-    assert str(svg.TSpan("a", (1, 2))) == str(svg.TSpan("a", x=1, y=2))
+def test_text_takes_its_position_as_keywords_only():
+    for position in ((P,), (1, 2), ((1, 2),)):
+        with pytest.raises(TypeError, match=r"position as x= and y="):
+            svg.Text("a", *position)  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match=r"TSpan\('Hi', x=10, y=20\)"):
+        svg.TSpan("a", (1, 2))  # type: ignore[arg-type]
+
+
+def test_use_and_image_take_a_point():
     assert str(svg.Use("a", P)) == str(svg.Use("a", 1, 2))
     assert str(svg.Image("a.png", P, 3, 4)) == str(svg.Image("a.png", 1, 2, 3, 4))
     assert str(svg.Image("a.png", P, width=3, height=4)) == str(svg.Image("a.png", 1, 2, 3, 4))
@@ -54,7 +59,7 @@ def test_the_document_shortcuts_take_points_too():
     doc.circle(P, 1)
     doc.ellipse(P, 1, 2)
     doc.rect(P, 3, 4)
-    doc.text("a", P)
+    doc.text("a", x=1, y=2)
     doc.line(P, (3, 4))
     text = doc.to_string()
     assert text.count('cx="1" cy="2"') == 2
@@ -87,8 +92,6 @@ def test_a_point_and_a_second_coordinate_conflict():
         svg.Circle(P, 3, 4)
     with pytest.raises(TypeError, match="circle needs r"):
         svg.Circle(P)
-    with pytest.raises(TypeError, match="position was given twice"):
-        svg.Text("a", P, x=1)
 
 
 def test_plain_numbers_write_what_they_always_did():

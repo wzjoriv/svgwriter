@@ -16,13 +16,13 @@ Example
 ...     _ = doc.rect(10, 10, 100, 60, rx=8, fill=grad)
 ...     _ = doc.text("Hello", x=60, y=45, text_anchor="middle")
 >>> g += svg.circle(60, 40, 3)
->>> svg.parse(doc.to_string()).find(svg.Rect).get("rx")
+>>> svg.Document.from_string(doc.to_string()).root.find(svg.Rect).get("rx")
 '8'
 
 Sub-packages
 ------------
 model
-    The object model: ``elements``, ``attributes``, ``color``, ``pathdata``,
+    The object model: ``elements``, ``attributes``, ``pathdata``,
     ``transform``, ``layout``, ``theme`` and ``batch`` (``svg.Rect``, ``svg.Theme``,
     ``svg.batch.circles``).
 library
@@ -45,7 +45,7 @@ types
     Type aliases for every input form (``svg.types.PointLike``, ``svg.types.ColorLike``).
 
 Every sub-package listed above by name is also an attribute of this
-package (``svg.patterns``, ``svg.export``, ``svg.video``), except ``cli``.
+package (``svg.patterns``, ``svg.io``, ``svg.video``), except ``cli`` and ``export``.
 """
 
 from __future__ import annotations
@@ -63,10 +63,9 @@ from .aliases import __all__ as _aliases_all  # noqa: E402
 from .aliases import filter as filter  # noqa: A004, E402
 from .aliases import set as set
 from .document import Document
-from .formats import Format, export
+from .formats import Format
 from .formats import io as io
 from .formats.io.options import SerializeOptions
-from .formats.io.writer import to_string, write
 from .library import charts as charts
 from .library import (
     colors,
@@ -90,7 +89,6 @@ from .library.fonts import FontBuilder
 from .library.paths import drawing
 from .model import attributes as attributes
 from .model import batch as batch
-from .model import color as color
 from .model import elements as elements
 from .model import layout, theme
 from .model import pathdata as pathdata
@@ -106,9 +104,100 @@ from .model.attributes import (
     StyleSheet,
     ViewBox,
 )
-from .model.color import Color, PaintKeyword, parse_color, parse_paint
-from .model.elements import *  # noqa: F403
-from .model.elements import __all__ as _elements_all
+from .model.color import Color, PaintKeyword
+from .model.color import Color as color
+from .model.elements import (  # the drawing elements and their value types; bases and SVG-font elements stay in svg.elements
+    A,
+    Accumulate,
+    Additive,
+    AltGlyph,
+    AltGlyphDef,
+    AltGlyphItem,
+    Animate,
+    AnimateColor,
+    AnimateMotion,
+    AnimateTransform,
+    AnimationFill,
+    BlendMode,
+    CalcMode,
+    Channel,
+    Circle,
+    ClipPath,
+    ColorMatrixType,
+    ColorProfile,
+    CompositeOperator,
+    Connector,
+    Defs,
+    Desc,
+    Ease,
+    EdgeMode,
+    Element,
+    Ellipse,
+    EventStart,
+    FeBlend,
+    FeColorMatrix,
+    FeComponentTransfer,
+    FeComposite,
+    FeConvolveMatrix,
+    FeDiffuseLighting,
+    FeDisplacementMap,
+    FeDistantLight,
+    FeFlood,
+    FeFuncA,
+    FeFuncB,
+    FeFuncG,
+    FeFuncR,
+    FeGaussianBlur,
+    FeImage,
+    FeMerge,
+    FeMergeNode,
+    FeMorphology,
+    FeOffset,
+    FePointLight,
+    FeSpecularLighting,
+    FeSpotLight,
+    FeTile,
+    FeTurbulence,
+    Filter,
+    GlyphRef,
+    Group,
+    Image,
+    Layer,
+    Line,
+    LinearGradient,
+    Marker,
+    Mask,
+    Metadata,
+    MorphologyOperator,
+    Motion,
+    MPath,
+    Path,
+    Pattern,
+    Polygon,
+    Polyline,
+    RadialGradient,
+    Rect,
+    Restart,
+    Set,
+    StandardInput,
+    Stop,
+    StyleTag,
+    Svg,
+    Switch,
+    Symbol,
+    Text,
+    TextDecoration,
+    TextPath,
+    Title,
+    TransferType,
+    TransformType,
+    TRef,
+    TSpan,
+    TurbulenceType,
+    Use,
+    View,
+    XmlSpace,
+)
 from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
 from .model.pathdata import BBox, PathData
 from .model.theme import Theme
@@ -134,10 +223,6 @@ from .model.units import (
 )
 from .motion import video
 from .motion.video import Footage, Scene, Video, renderers
-from .ops import (
-    distribute,
-    interpolate,
-)
 from .ops.typeface import Typeface
 from .tools import project, widgets
 from .tools.project import Project
@@ -146,8 +231,7 @@ from .tools.widgets import control, controls, explore, sweep
 
 if TYPE_CHECKING:
     from ._internal._platform import capabilities
-    from .formats.io import write_async
-    from .formats.io.parser import Strictness, parse, parse_file
+    from .formats.io.parser import Strictness
     from .library.math import latex
     from .model.elements.structure import Pixels
 
@@ -157,18 +241,19 @@ __author__ = "Josue N Rivera"
 _LAZY = {
     "capabilities": ("_internal._platform", "capabilities"),
     "latex": ("library.math", "latex"),
-    "parse": ("formats.io.parser", "parse"),
-    "parse_file": ("formats.io.parser", "parse_file"),
     "Pixels": ("model.elements.structure", "Pixels"),
     "Strictness": ("formats.io.parser", "Strictness"),
-    "write_async": ("formats.io", "write_async"),
 }
 
 
 _TYPING_NAMES = frozenset({"Any", "TYPE_CHECKING", "annotations"})
 
 _OPEN_HINT = "use svg.Document.open(path)"
-_INSTEAD = {"load": _OPEN_HINT, "open": _OPEN_HINT, "read": _OPEN_HINT, "save": "use doc.save(path)"}
+_FROM_STRING_HINT = "use svg.Document.from_string(text) (or svg.io.parse for the root element)"
+_INSTEAD = {"export": "use doc.export(format) or svg.Document.export_all(documents, format)", "load": _OPEN_HINT,
+            "open": _OPEN_HINT, "parse": _FROM_STRING_HINT, "parse_file": _OPEN_HINT, "read": _OPEN_HINT,
+            "save": "use doc.save(path)", "to_string": "use doc.to_string()", "write": "use doc.save(path)",
+            "write_async": "use await doc.save_async(path)"}
 """Natural guesses that are not top-level names, with what to write instead."""
 
 
@@ -207,6 +292,7 @@ __all__ = [
     "Video",
     "Align",
     "Color",
+    "color",
     "Document",
     "FuncIRI",
     "Length",
@@ -244,15 +330,8 @@ __all__ = [
     "rad",
     "turn",
     "mm",
-    "distribute",
-    "interpolate",
     "latex",
     "math",
-    "parse",
-    "parse_color",
-    "parse_file",
-    "parse_paint",
-    "export",
     "colors",
     "component",
     "charts",
@@ -293,7 +372,6 @@ __all__ = [
     "Format",
     "Guide",
     "theme",
-    "to_string",
     "types",
     "units",
     "video",
@@ -303,8 +381,95 @@ __all__ = [
     "explore",
     "show",
     "sweep",
-    "write",
-    "write_async",
-    *_elements_all,
+    "A",
+    "Accumulate",
+    "Additive",
+    "AltGlyph",
+    "AltGlyphDef",
+    "AltGlyphItem",
+    "Animate",
+    "AnimateColor",
+    "AnimateMotion",
+    "AnimateTransform",
+    "AnimationFill",
+    "BlendMode",
+    "CalcMode",
+    "Channel",
+    "Circle",
+    "ClipPath",
+    "ColorMatrixType",
+    "ColorProfile",
+    "CompositeOperator",
+    "Connector",
+    "Defs",
+    "Desc",
+    "Ease",
+    "EdgeMode",
+    "Element",
+    "Ellipse",
+    "EventStart",
+    "FeBlend",
+    "FeColorMatrix",
+    "FeComponentTransfer",
+    "FeComposite",
+    "FeConvolveMatrix",
+    "FeDiffuseLighting",
+    "FeDisplacementMap",
+    "FeDistantLight",
+    "FeFlood",
+    "FeFuncA",
+    "FeFuncB",
+    "FeFuncG",
+    "FeFuncR",
+    "FeGaussianBlur",
+    "FeImage",
+    "FeMerge",
+    "FeMergeNode",
+    "FeMorphology",
+    "FeOffset",
+    "FePointLight",
+    "FeSpecularLighting",
+    "FeSpotLight",
+    "FeTile",
+    "FeTurbulence",
+    "Filter",
+    "GlyphRef",
+    "Group",
+    "Image",
+    "Layer",
+    "Line",
+    "LinearGradient",
+    "MPath",
+    "Marker",
+    "Mask",
+    "Metadata",
+    "MorphologyOperator",
+    "Motion",
+    "Path",
+    "Pattern",
+    "Polygon",
+    "Polyline",
+    "RadialGradient",
+    "Rect",
+    "Restart",
+    "Set",
+    "StandardInput",
+    "Stop",
+    "StyleTag",
+    "Svg",
+    "Switch",
+    "Symbol",
+    "TRef",
+    "TSpan",
+    "Text",
+    "TextDecoration",
+    "TextPath",
+    "Title",
+    "TransferType",
+    "TransformType",
+    "TurbulenceType",
+    "Use",
+    "View",
+    "XmlSpace",
     *[name for name in _aliases_all if name not in _BUILTIN_SHADOWS],
 ]

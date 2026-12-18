@@ -79,7 +79,7 @@ def test_ink_reads_back_as_the_same_colour(cmyk_press):
     doc.rect(0, 0, 10, 10, fill=BLUE)
     ink = [v for v in operators(doc.export("pdf", icc=cmyk_press))["k"] if any(v)][0]
     back = Profile.from_bytes(cmyk_press).transform(np.array(ink, float), Profile.srgb(), intent="relative", normalized=True)
-    assert back.tolist() == pytest.approx(list(svg.model.color.as_color(BLUE).rgb), abs=0.03)
+    assert back.tolist() == pytest.approx(list(svg.colors.as_color(BLUE).rgb), abs=0.03)
 
 
 def test_pure_black_prints_as_black_ink_only(cmyk_press):
@@ -171,7 +171,7 @@ def test_srgb_keeps_rgb_pages(cmyk_press):
 
 
 def test_multipage_files_are_separated(cmyk_press):
-    data = svg.export.export([poster(), poster()], "pdf", icc=cmyk_press)
+    data = svg.Document.export_all([poster(), poster()], "pdf", icc=cmyk_press)
     assert data.count(b"/Type /Page\n") == 2 and "rg" not in operators(data)
     check_xref(data)
 

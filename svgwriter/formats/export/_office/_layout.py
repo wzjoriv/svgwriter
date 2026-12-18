@@ -208,7 +208,7 @@ def _text_box(document: Document, block: Any) -> TextBox | None:
     """The page placement and PowerPoint settings of one text block."""
     from ...._internal._render._layers import ancestry
     from ...._internal._render._rendering import view_matrix
-    from ....ops.render import page_size
+    from ....ops._render import page_size
     from ._pptx_paragraphs import scaled
     from ._pptx_text import PptxText
 
@@ -243,7 +243,7 @@ def _plain_block(block: Any) -> tuple[tuple[Any, ...], Any]:
     size = font_size(text.computed("font-size", DEFAULT_FONT_SIZE))
     family = text.computed("font-family")
     try:
-        fill = Color.parse(str(text.computed("fill", "black")))
+        fill = Color.from_string(str(text.computed("fill", "black")))
     except (ValueError, TypeError):
         fill = None
     words = block.text_content

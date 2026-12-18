@@ -24,7 +24,7 @@ __all__ = ["SpaceMethods"]
 
 
 def _degrees(value: float | Angle) -> float:
-    return float(value) if isinstance(value, Real) else Angle.parse(value).degrees
+    return float(value) if isinstance(value, Real) else Angle.from_string(value).degrees
 
 
 class SpaceMethods(_Host):
@@ -108,7 +108,7 @@ class SpaceMethods(_Host):
             flat = matrix.to_matrix()
         else:
             self.__dict__.pop(MATRIX_3D, None)
-            self.attributes.pop(self.transform_attribute, None)  # type: ignore[attr-defined]
+            self.attributes.pop(self._transform_attribute, None)  # type: ignore[attr-defined]
             anchor = self.anchor
             flat = matrix.affine_at(anchor.x, anchor.y)
         self.matrix = flat  # type: ignore[misc]

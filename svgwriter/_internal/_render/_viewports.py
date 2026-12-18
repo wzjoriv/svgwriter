@@ -69,7 +69,7 @@ def clip_images(root: Element) -> None:
 def _length(element: Element, name: str, extent: float, default: str) -> float:
     from ...model.units.lengths import Length, Unit
 
-    length = Length.parse(element.get(name, default))
+    length = Length.from_string(element.get(name, default))
     return length.value * extent / PERCENT if length.unit is Unit.PERCENT else float(length.to_user_units())
 
 
@@ -80,12 +80,12 @@ def _fit(element: Element, width: float, height: float) -> Matrix | None:
     from ._layers import fit_box
 
     box = element.get("viewBox")
-    box = box if isinstance(box, ViewBox) or box is None else ViewBox.parse(str(box))
+    box = box if isinstance(box, ViewBox) or box is None else ViewBox.from_string(str(box))
     if box is None or not box.width or not box.height:
         return None
     ratio = element.get("preserveAspectRatio")
     ratio = ratio if isinstance(ratio, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio)) if ratio is not None else PreserveAspectRatio())
+        PreserveAspectRatio.from_string(str(ratio)) if ratio is not None else PreserveAspectRatio())
     return fit_box(width, height, box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)
 
 
@@ -150,7 +150,7 @@ def absolute_lengths(root: Element) -> None:
             value = shape.attributes.get(name)
             if value is None or "%" not in str(value):
                 continue
-            length = Length.parse(value)
+            length = Length.from_string(value)
             if length.unit is not Unit.PERCENT:
                 continue
             extent = extent or viewport_extent(shape)

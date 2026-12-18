@@ -19,7 +19,7 @@ from ._selection import CharacterSelection
 from ._textlayout import collect, layout
 
 if TYPE_CHECKING:
-    from ....ops.text import GlyphBox
+    from ....ops._text_ops import GlyphBox
     from ...pathdata.data import BBox, PathData
     from ..shapes import Path
     from ..structure import Group

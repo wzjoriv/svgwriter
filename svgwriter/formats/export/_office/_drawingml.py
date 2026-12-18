@@ -229,7 +229,7 @@ def read_gradient(fill: Any, left: float, top: float, width: float, height: floa
         if rgb is None:
             return None
         alpha = rgb.find(_a("alpha"))
-        color = Color.parse("#" + rgb.get("val"))
+        color = Color.from_string("#" + rgb.get("val"))
         stops.append(Stop(int(entry.get("pos", 0)) / ALPHA_SCALE, color,
                           stop_opacity=int(alpha.get("val")) / ALPHA_SCALE if alpha is not None else None))
     if not stops:

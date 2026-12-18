@@ -141,7 +141,7 @@ class TestOnElements:
         r = svg.Rect(0, 0, 1, 1, fill=(1, 0, 0, 0.5), stroke="rgba(0, 0, 255, 0.25)")
         assert r.get("fill-opacity") == 0.5 and str(r.get("fill")) == "#ff0000"
         assert r.get("stroke") == "rgba(0, 0, 255, 0.25)"
-        r.stroke = Color.parse("rgba(0, 0, 255, 0.25)")
+        r.stroke = Color.from_string("rgba(0, 0, 255, 0.25)")
         assert r.get("stroke-opacity") == 0.25 and str(r.get("stroke")) == "#0000ff"
         assert svg.Stop(0, (0, 1, 0, 0.5)).get("stop-opacity") == 0.5
         assert svg.FeFlood(flood_color=(0, 0, 0, 0.3)).get("flood-opacity") == 0.3

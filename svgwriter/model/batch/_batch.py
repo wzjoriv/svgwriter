@@ -406,7 +406,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
                     item.set(key, None)
 
     def _blend(self, other: Batch, t: float) -> Batch:
-        """The batch a fraction *t* of the way to *other*; :func:`svgwriter.interpolate` calls it."""
+        """The batch a fraction *t* of the way to *other*; :func:`svgwriter.ops.interpolate` calls it."""
         from ._blend import blend
 
         return blend(self, other, t)

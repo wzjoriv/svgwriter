@@ -257,7 +257,7 @@ class Convertible(Transformable):
 
         The geometric box grows by half the stroke width, by markers and by the filter's effects
         (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the
-        union of their children's visual boxes. Layouts and :meth:`Document.fit` measure this box,
+        union of their children's visual boxes. Layouts and :meth:`Document.fit_to_content` measure this box,
         so shadows and glows keep clear of neighbours; :attr:`bbox` stays the geometry.
 
         Returns
@@ -416,7 +416,7 @@ def render_box(element: Element, box: BBox, scale: float, background: ColorLike 
     >>> render_box(svg.rect(0, 0, 4, 4, fill="red"), svg.BBox(0, 0, 8, 4), 1.0).shape
     (4, 8, 4)
     """
-    from ....ops.render import render_tree
+    from ....ops._render import render_tree
     from ...transform.matrix import Matrix
     from ..structure import Group
 

@@ -274,11 +274,11 @@ def resolve_styles(root: Element, *, keep_css: bool = False) -> None:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.attributes.cascade import resolve_styles
-    >>> doc = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect style="fill:red"/></svg>')
+    >>> doc = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect style="fill:red"/></svg>')
     >>> resolve_styles(doc)
     >>> next(doc.iter("rect")).attributes["fill"]
     'red'
-    >>> doc = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect style="fill:red"/></svg>')
+    >>> doc = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect style="fill:red"/></svg>')
     >>> resolve_styles(doc, keep_css=True)
     >>> sorted(next(doc.iter("rect")).attributes)
     ['fill', 'style']

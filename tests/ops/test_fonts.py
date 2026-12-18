@@ -68,7 +68,7 @@ def test_complex_scripts_are_shaped_when_harfbuzz_is_installed():
 def test_missing_glyphs_fall_back_to_a_system_font(char):
     if not _covered(char):
         pytest.skip("no font for this script installed")
-    outline, advance = svg.ops.text.glyph_shape(char, "serif", 20)
+    outline, advance = svg.ops._text_ops.glyph_shape(char, "serif", 20)
     assert len(outline) and advance > 0
 
 
@@ -94,5 +94,5 @@ def test_text_length_stretches_to_the_given_advance(adjust, second_x, scale):
                     font_size=100)
     first, second, third = text.layout()
     assert second.x == pytest.approx(second_x, abs=0.05)
-    assert first.outline.bbox.width == pytest.approx(60 * scale, rel=1e-3)
+    assert first.outline.bbox is not None and first.outline.bbox.width == pytest.approx(60 * scale, rel=1e-3)
     assert third.x == pytest.approx(200, abs=0.05)

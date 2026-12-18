@@ -98,7 +98,7 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.export.export(svg.Document(4, 4), "pdf", title="demo")[:5]
+    >>> svg.Document(4, 4).export("pdf", title="demo")[:5]
     b'%PDF-'
 
     A print-ready CMYK file (here with a generated profile; use your printer's):
@@ -107,12 +107,12 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     >>> press = Profile.from_space(spaces.cmyk).to_bytes()
     >>> doc = svg.Document("50mm", "30mm")
     >>> _ = doc.rect(0, 0, "50mm", "30mm", fill="teal")
-    >>> b"/GTS_PDFX" in svg.export.export(doc, "pdf", icc=press, intent="perceptual")
+    >>> b"/GTS_PDFX" in doc.export("pdf", icc=press, intent="perceptual")
     True
 
     The same file as PDF/X-4, the standard most print shops accept:
 
-    >>> data = svg.export.export(doc, "pdf", icc=press, title="Card", standard="pdf/x-4")
+    >>> data = doc.export("pdf", icc=press, title="Card", standard="pdf/x-4")
     >>> b"/GTS_PDFXVersion (PDF/X-4)" in data
     True
     """
@@ -168,7 +168,7 @@ def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[
                 units_per_inch: float, text: bool, *, press: bool) -> None:
     from ...._internal._render._rendering import view_matrix
     from ...._internal._typography._font_match import static_fonts
-    from ....ops.render import page_size, paint_tree
+    from ....ops._render import page_size, paint_tree
     from .._units import unit_scale
     from ._pdf_boxes import page_points
 
@@ -230,7 +230,7 @@ def tikz(document: Document, *, standalone: bool = False, text: bool = True, uni
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, fill="red")
-    >>> "tikzpicture" in svg.export.export(doc, "tikz")
+    >>> "tikzpicture" in doc.export("tikz")
     True
     """
     from ._tikz import to_tikz
@@ -269,7 +269,7 @@ def eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.export.export(svg.Document(4, 4), "eps")[:4]
+    >>> svg.Document(4, 4).export("eps")[:4]
     b'%!PS'
     """
     from ._eps import to_eps
@@ -315,7 +315,7 @@ def read_pdf(data: bytes, *, page: int | None = 0) -> Document | list[Document]:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, fill="red")
-    >>> data = svg.export.export(doc, "pdf")
+    >>> data = doc.export("pdf")
     >>> svg.formats.reader(".pdf").read(data)[0].get("fill")
     '#ff0000'
     """
@@ -362,7 +362,7 @@ def read_tikz(data: bytes) -> Document:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, fill="red")
-    >>> data = svg.export.export(doc, "tikz").encode()
+    >>> data = doc.export("tikz").encode()
     >>> svg.formats.reader(".tex").read(data)[0].get("fill")
     '#ff0000'
     """
@@ -406,7 +406,7 @@ def read_eps(data: bytes) -> Document:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, fill="red")
-    >>> data = svg.export.export(doc, "eps")
+    >>> data = doc.export("eps")
     >>> svg.formats.reader(".eps").read(data)[0].get("fill")
     '#ff0000'
     """

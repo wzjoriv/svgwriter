@@ -334,7 +334,7 @@ class Face(Drawable):
         >>> face.measure("WW", 20) > face.measure("ii", 20)
         True
         """
-        from ..text import text_width
+        from .._text_ops import text_width
 
         weight = self.axes[AXIS_WEIGHT][1] if AXIS_WEIGHT in self.axes and self.weight[0] != self.weight[1] \
             else self.weight[0]

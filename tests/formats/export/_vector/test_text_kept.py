@@ -7,7 +7,7 @@ import pytest
 import svgwriter as svg
 from svgwriter.formats.export._vector._eps import to_eps
 from svgwriter.formats.export._vector._tikz import to_tikz
-from svgwriter.ops.text import text_outline, text_width
+from svgwriter.ops._text_ops import text_outline, text_width
 
 MIXED = "a 你好 नमस्ते"
 

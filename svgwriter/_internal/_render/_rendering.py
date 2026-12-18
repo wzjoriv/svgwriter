@@ -108,7 +108,7 @@ def fixed_layouts(root: Element) -> None:
     from ...model.elements.structure import Group
 
     for element in root.iter():
-        if element.arranges_children:
+        if element._arranges_children:
             element.__class__ = Group
 
 
@@ -139,7 +139,7 @@ def leaf_visibility(root: Element) -> None:
         if element.tag not in CONTAINERS or VISIBILITY not in element.attributes:
             continue
         value = element.attributes.pop(VISIBILITY)
-        for child in element.children if element.arranges_children else element:  # a layout group's own iteration skips its background
+        for child in element.children if element._arranges_children else element:  # a layout group's own iteration skips its background
             if not isinstance(child, str):
                 child.attributes.setdefault(VISIBILITY, value)
 
@@ -355,7 +355,7 @@ def page_box(document: Document, element: Element) -> tuple[BBox | None, float]:
     (BBox(x=2.0, y=2.0, width=8.0, height=8.0), 2.0)
     """
     from ...model.pathdata.data import BBox
-    from ...ops.render import page_size
+    from ...ops._render import page_size
 
     with document._prepared():
         width, height = page_size(document)

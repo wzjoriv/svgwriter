@@ -21,7 +21,7 @@ def test_ellipse_and_circle_from_bbox() -> None:
 def test_length_reads_are_floats_unless_they_have_units() -> None:
     c = svg.Circle(5, 6, 7)
     assert (c.cx, c.cy, c.r) == (5.0, 6.0, 7.0) and all(isinstance(v, float) for v in (c.cx, c.cy, c.r))
-    parsed = svg.parse('<rect x="3" width="2mm" height="50%"/>')
+    parsed = svg.io.parse('<rect x="3" width="2mm" height="50%"/>')
     assert parsed.x == 3.0 and str(parsed.width) == "2mm" and str(parsed.height) == "50%"
     assert svg.Rect(0, 0, 1, 1).rx is None
 

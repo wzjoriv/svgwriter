@@ -100,7 +100,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
 
     tag: ClassVar[str] = ""
     _auto_id: bool = False
-    arranges_children: ClassVar[bool] = False
+    _arranges_children: ClassVar[bool] = False
     """True for layout groups, which place their children before any child is measured."""
     _id_owner: Element | None = None
     namespace: ClassVar[str | None] = None
@@ -108,7 +108,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
     content: ClassVar[ContentModel] = ContentModel.ELEMENTS
     _registry: ClassVar[dict[str, type[Element]]] = {}
     _forward_common = staticmethod(forward_common)
-    z_attribute: ClassVar[bool] = False
+    _z_attribute: ClassVar[bool] = False
     """True for the light sources whose ``z=`` is the SVG ``z`` attribute; elsewhere ``z=`` sets :attr:`z`."""
 
     def __init_subclass__(
@@ -155,7 +155,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             self.id = id
         for name, value in (attrs or {}).items():
             self.set(name, value)
-        if "z" in extra and not self.z_attribute:
+        if "z" in extra and not self._z_attribute:
             self.z = extra.pop("z")  # type: ignore[assignment]
         for name in extra:
             key = svg_name(name)

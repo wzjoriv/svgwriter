@@ -70,7 +70,7 @@ def test_arguments_broadcast_with_numpy_rules():
     (["red", "#00ff00"], ["#ff0000", "#00ff00"], None),
     (np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]), ["#ff0000", "#0000ff"], None),
     (np.array([[255, 0, 0, 255], [0, 0, 255, 51]]), ["#ff0000", "#0000ff"], [1.0, 0.2]),
-    ([svg.Color.parse("#00000080"), "white"], ["#000000", "#ffffff"], [128 / 255, 1.0]),
+    ([svg.Color.from_string("#00000080"), "white"], ["#000000", "#ffffff"], [128 / 255, 1.0]),
 ])
 def test_colour_columns(fill, expected, alpha):
     batch = svg.batch.circles([0, 1], 0, 1, fill=fill)
@@ -89,7 +89,7 @@ def test_one_value_for_all_sits_on_the_group_when_inherited():
 
 def test_colormaps():
     assert svg.batch.colormap("grays", [0, 1, 2]).tolist() == [[0, 0, 0], [0.5, 0.5, 0.5], [1, 1, 1]]
-    assert svg.batch.colormap("magma", [5], vmin=0, vmax=1)[0] == pytest.approx(svg.Color.parse("#fcfdbf").rgba[:3])
+    assert svg.batch.colormap("magma", [5], vmin=0, vmax=1)[0] == pytest.approx(svg.Color.from_string("#fcfdbf").rgba[:3])
     assert set(svg.batch.colormaps()) >= {"viridis", "plasma", "inferno", "magma", "cividis", "turbo"}
     with pytest.raises(ValueError, match="viridis"):
         svg.batch.colormap("rainbow", [1])

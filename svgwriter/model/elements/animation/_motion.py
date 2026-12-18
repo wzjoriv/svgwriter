@@ -79,7 +79,7 @@ class MPath(XLinkAttributes, ExternalResourcesAttribute, CoreAttributes, tag="mp
         href
             See the class docstring.
         xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.XLinkAttributes`, :class:`~svgwriter.ExternalResourcesAttribute`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -175,7 +175,7 @@ class AnimateMotion(AnimationElement, _ValueAnimation, tag="animateMotion", cont
         *children, path, key_points, rotate, origin, ease, begin, dur, end, min, max, restart, repeat_count, repeat_dur, fill, values, from_, to, by, calc_mode, key_times, key_splines, additive, accumulate
             See the class docstring.
         href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.XLinkAttributes`, :class:`~svgwriter.ConditionalAttributes`, :class:`~svgwriter.ExternalResourcesAttribute`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).

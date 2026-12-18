@@ -104,7 +104,7 @@ def _compatible(a: Batch, b: Batch) -> bool:
 
 
 def blend(a: Batch, b: Batch, t: float) -> Batch:
-    """The batch a fraction *t* of the way from *a* to *b*, as :func:`svgwriter.interpolate` gives it.
+    """The batch a fraction *t* of the way from *a* to *b*, as :func:`svgwriter.ops.interpolate` gives it.
 
     Compact batches of the same kind and size blend every column at once; other pairs of the same
     size, and batches with a column whose attribute has an interpolator of its own

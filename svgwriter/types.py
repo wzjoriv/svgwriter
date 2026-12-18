@@ -148,7 +148,7 @@ Join: TypeAlias = _Join
 """A stroke line join (``stroked(join=)``)."""
 Fillet: TypeAlias = Literal["arc", "quad"]
 """The curve that rounds a corner (``round_corners(fillet=)``): a circular arc or a quadratic curve."""
-CornerFilter: TypeAlias = "Callable[[Corner], bool] | Iterable[int] | None"
+CornerFilter: TypeAlias = "Callable[[Corner], bool] | Iterable[int] | int | None"
 """Which corners to round: a test of each :class:`~svgwriter.ops.Corner`, corner indices, or None for all."""
 StampOrient: TypeAlias = Literal["rotate", "translate", "morph"]
 """How a stamped shape follows the path (``stamp(orient=)``): turned, only moved, or bent along it."""

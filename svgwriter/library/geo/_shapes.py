@@ -135,7 +135,7 @@ def _coordinates(points: Ring) -> list[list[float]]:
 def _parts(document: Document, flip: bool, scale: float, tolerance: float) -> dict[int, list[dict[str, Any]]]:
     """GeoJSON parts of each top-level element, keyed by its index in the root, in root user units."""
     from ..._internal._render._rendering import view_matrix
-    from ...ops.render import page_size
+    from ...ops._render import page_size
 
     with document._sized():  # a document sized to its content is flattened onto that size: undo the same view
         unview = view_matrix(document, *page_size(document)).inverse()

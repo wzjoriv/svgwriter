@@ -348,7 +348,7 @@ class Theme(ThemeFiles, Drawable):
     def motion(self) -> Mapping[str, Any]:
         """Animation defaults: ``duration`` and ``stagger`` (seconds) and ``easing`` (a name).
 
-        ``element.animate`` presets use them when the caller gives no ``dur`` or ``ease``, and
+        ``element.animate`` presets use them when the caller gives no ``duration`` or ``ease``, and
         :meth:`Motion.stagger <svgwriter.Motion.stagger>` when it gives no step; the theme is the element's
         document theme, else :meth:`current`.
 

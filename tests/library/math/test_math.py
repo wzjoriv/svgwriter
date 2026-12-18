@@ -109,7 +109,7 @@ def test_office_exports_write_editable_equations_with_alt_text(fmt, make):
     doc = svg.Document(120, 60)
     doc.rect(0, 0, 20, 10)  # Word writes a lone equation as a paragraph, which has no alt text
     group = doc.add(make()).place(60, 30)
-    archive = zipfile.ZipFile(io.BytesIO(svg.export.export(doc, fmt)))
+    archive = zipfile.ZipFile(io.BytesIO(doc.export(fmt)))
     xml = "".join(archive.read(name).decode("utf-8") for name in archive.namelist() if name.endswith(".xml"))
     assert "<m:f>" in xml and f'descr="{group.get("aria-label")}"' in xml.replace("\\\\", "\\")
 
@@ -126,7 +126,7 @@ def test_asciimath_exports_as_an_office_equation():
     pytest.importorskip("pptx")
     doc = svg.Document(120, 60)
     doc.add(svg.math.asciimath("a/b")).place(60, 30)
-    archive = zipfile.ZipFile(io.BytesIO(svg.export.export(doc, "pptx")))
+    archive = zipfile.ZipFile(io.BytesIO(doc.export("pptx")))
     xml = "".join(archive.read(name).decode("utf-8") for name in archive.namelist() if name.endswith(".xml"))
     assert "<m:f>" in xml and 'descr="a/b"' in xml
 
@@ -159,7 +159,7 @@ def test_equations_convert_between_notations(notation, source):
 def test_equations_reopen_as_equations(notation, source):
     doc = svg.Document(40, 20)
     doc.add(_make(notation, source))
-    back = svg.parse(doc.to_string()).find(svg.math.Equation)
+    back = svg.io.parse(doc.to_string()).find(svg.math.Equation)
     assert back is not None and back.notation == notation and back.source == source
 
 

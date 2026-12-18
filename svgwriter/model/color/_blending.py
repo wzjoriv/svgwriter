@@ -102,7 +102,7 @@ class ColorBlending(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("red").with_alpha(0.5).a
+        >>> Color.from_string("red").with_alpha(0.5).a
         0.5
         """
         from ._vector import checked_alpha, vector
@@ -226,13 +226,13 @@ class ColorBlending(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.parse("red").mix("blue", 0.25).hex
+        >>> Color.from_string("red").mix("blue", 0.25).hex
         '#bf0040'
-        >>> Color.parse("red").mix("blue", 0.5, space="oklch").hex
+        >>> Color.from_string("red").mix("blue", 0.5, space="oklch").hex
         '#ba00c2'
-        >>> Color.parse("red").mix("blue", space="hsl", hue="longer").hex
+        >>> Color.from_string("red").mix("blue", space="hsl", hue="longer").hex
         '#00ff00'
-        >>> p3 = Color.parse("color(display-p3 0 1 0)").mix("white", 0.5, space="display-p3")
+        >>> p3 = Color.from_string("color(display-p3 0 1 0)").mix("white", 0.5, space="display-p3")
         >>> p3.to_css("display-p3")
         'color(display-p3 0.5 1 0.5)'
         """

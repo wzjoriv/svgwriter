@@ -100,13 +100,13 @@ def solid_color(fill: Any, scheme: dict[str, str] | None = None) -> Any:
         return None
     rgb, slot = fill.find(_a("srgbClr")), fill.find(_a("schemeClr"))
     if rgb is not None:
-        value, source = Color.parse("#" + rgb.get("val")), rgb
+        value, source = Color.from_string("#" + rgb.get("val")), rgb
     elif slot is not None and scheme:
         name: str = slot.get("val", "")
         code = scheme.get(SCHEME_ALIASES.get(name, name))
         if code is None:
             return None
-        value, source = Color.parse(code), slot
+        value, source = Color.from_string(code), slot
     else:
         return None
     value = _modified(value, source)

@@ -27,9 +27,9 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._errors import UnknownNameError
 from ..._internal._registry import Catalogue
-from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, parse_color
+from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, as_color, convert_array, parse_color
 
-__all__ = ["get", "list", "profiles", "spaces", "swatches"]
+__all__ = ["as_color", "convert_array", "get", "list", "profiles", "spaces", "swatches"]
 
 spaces: Catalogue[Any] = Catalogue(SPACES)
 """Every colour space by name, built-in and registered (``svg.colors.spaces.oklch``); add one with

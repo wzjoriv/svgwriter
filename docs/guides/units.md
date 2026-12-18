@@ -151,8 +151,8 @@ short suffix. Text also takes units with no factory, written in the nearest unit
 `nrad` and `right` (a right angle), each spelled short or in full (`"arcminutes"`, `"nanometres"`, ...).
 
 ```python
-print(svg.length(1.2, "metres"), svg.length(2, "ft"), svg.Length.parse("3 inches"))
-print(svg.angle(0.25, "turns"), svg.angle(100, "gon").to("deg"), svg.Angle.parse("30'"))
+print(svg.length(1.2, "metres"), svg.length(2, "ft"), svg.Length.from_string("3 inches"))
+print(svg.angle(0.25, "turns"), svg.angle(100, "gon").to("deg"), svg.Angle.from_string("30'"))
 ```
 
 `em`, `ex` and `%` only combine with themselves, because converting them needs a font size or a

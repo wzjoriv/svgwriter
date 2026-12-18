@@ -75,7 +75,7 @@ def test_files_round_trip_the_pairing() -> None:
 
 def test_reopened_paired_drawing_keeps_its_light_side() -> None:
     text = _document().to_string()
-    reopened = svg.Document(root=svg.parse(text))
+    reopened = svg.Document(root=svg.io.parse(text))
     assert str(reopened.theme.style("shape")["fill"]) == "#0f766e"
     assert "prefers-color-scheme" not in reopened.to_string()
 

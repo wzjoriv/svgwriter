@@ -46,7 +46,7 @@ renderers: Final[Catalogue[Callable[[Document, float], FrameData]]] = Catalogue(
 
 
 def _skia(document: Document, seconds: float) -> FrameData:
-    from ...ops.render import render_frame
+    from ...ops._render import render_frame
 
     return render_frame(document, seconds)
 

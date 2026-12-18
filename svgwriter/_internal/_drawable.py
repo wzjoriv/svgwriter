@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import warnings
 from collections.abc import Callable
 from typing import Any, Final
 
@@ -185,9 +186,12 @@ def _sanitizer_safe(markup: str, prefix: str) -> str:
     from ..formats.io.parser import parse
     from ..model.attributes.cascade import resolve_styles, rules_of
     from ..model.elements.structure import StyleTag
+    from ._errors import ComponentWarning
 
     try:
-        root = parse(markup)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", ComponentWarning)
+            root = parse(markup)
     except ValueError:
         return markup
     if "<style" in markup or " style=" in markup:

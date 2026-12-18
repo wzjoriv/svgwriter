@@ -65,17 +65,17 @@ def motion_of(element: Element) -> Mapping[str, Any]:
     return theme.motion
 
 
-def motion_defaults(element: Element, dur: float | None, ease: EaseLike | None,
+def motion_defaults(element: Element, duration: float | None, ease: EaseLike | None,
                     scale: float = 1.0) -> tuple[float, EaseLike | None]:
-    """*dur* and *ease*, or where None the motion defaults of *element*'s document theme (else the current theme).
+    """*duration* and *ease*, or where None the motion defaults of *element*'s document theme (else the current theme).
 
     *scale* multiplies the default duration (a shake takes half of it). A ``linear`` default easing is None, the
     plain SMIL timing.
     """
-    if dur is not None and ease is not None:
-        return dur, ease
+    if duration is not None and ease is not None:
+        return duration, ease
     motion = motion_of(element)
-    duration: float = motion["duration"] * scale if dur is None else dur
+    seconds: float = motion["duration"] * scale if duration is None else duration
     if ease is None and motion["easing"] != _LINEAR:
         ease = motion["easing"]
-    return duration, ease
+    return seconds, ease

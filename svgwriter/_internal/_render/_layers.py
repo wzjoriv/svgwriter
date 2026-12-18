@@ -57,7 +57,7 @@ def drawable_order(root: Element, atomic: Callable[[Element], bool] | None = Non
     order: list[Element] = []
 
     def visit(node: Element) -> None:
-        for child in node.children if node.arranges_children else node:  # a layout group's own iteration skips its background
+        for child in node.children if node._arranges_children else node:  # a layout group's own iteration skips its background
             if isinstance(child, str) or child.tag in NOT_RENDERED:
                 continue
             if child.tag in CONTAINERS and not (atomic is not None and atomic(child)) and not (
@@ -107,7 +107,7 @@ def viewport_size(element: Element) -> tuple[float, float] | None:
     if node is None:
         return None
     box = node.get("viewBox")
-    box = box if isinstance(box, ViewBox) or box is None else ViewBox.parse(str(box))
+    box = box if isinstance(box, ViewBox) or box is None else ViewBox.from_string(str(box))
     if box is not None and box.width and box.height:
         return float(box.width), float(box.height)
     if node.parent is None and node.get("width") is None and node.get("height") is None:
@@ -115,7 +115,7 @@ def viewport_size(element: Element) -> tuple[float, float] | None:
     outer: tuple[float, float] | None = None
     sizes = []
     for index, name in enumerate(("width", "height")):
-        length = Length.parse(node.get(name, "100%"))
+        length = Length.from_string(node.get(name, "100%"))
         if length.unit is Unit.PERCENT:
             outer = outer or viewport_size(node)
             if outer is None:
@@ -153,7 +153,7 @@ def viewport_extent(element: Element) -> tuple[float, float]:
 def _number(value: object, default: float = 0.0) -> float:
     from ...model.units.lengths import Length
 
-    return default if value is None else Length.parse(value).to_user_units()
+    return default if value is None else Length.from_string(value).to_user_units()
 
 
 def fit_box(box_w: float, box_h: float, w: float, h: float, ratio: PreserveAspectRatio) -> Matrix:
@@ -202,7 +202,7 @@ def image_matrix(image: Image) -> Matrix:
     rows, columns = image.shape
     ratio_text = image.get("preserveAspectRatio")
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio()
+        PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio()
     )
     fit = fit_box(_number(image.get("width"), columns), _number(image.get("height"), rows), columns, rows, ratio)
     return Matrix.translate(_number(image.get("x")), _number(image.get("y"))) @ fit

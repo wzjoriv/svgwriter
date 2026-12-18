@@ -172,7 +172,7 @@ def _statement(chart: Flowchart, text: str, stack: list[tuple[str, list[str]]]) 
 
 
 def _measure(chart: Flowchart) -> None:
-    from ....ops.text import text_width
+    from ....ops._text_ops import text_width
 
     for node in chart.nodes.values():
         width = text_width(node.label, "sans-serif", FONT_SIZE) + 2 * PADDING_X
@@ -371,4 +371,4 @@ def flowchart_document(source: str) -> Document:
 
     doc = Document()
     doc.add(draw_flowchart(parse_flowchart(source)))
-    return doc.fit(padding=MARGIN)
+    return doc.fit_to_content(padding=MARGIN)

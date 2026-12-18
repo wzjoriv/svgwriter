@@ -108,7 +108,7 @@ again = svg.Document.from_string(data)                # no format needed for byt
 chart = svg.Document.from_string("flowchart LR\n  A --> B")   # Mermaid, from its first keyword
 ```
 
-`Document.open(path)`, `Document.open_all` and `svg.export.load` choose like this:
+`Document.open(path)` and `Document.open_all` choose like this:
 
 1. `format=` given: that format, no questions asked.
 2. No extension, or one no format reads: the format the content shows; when none recognizes it, a
@@ -275,7 +275,7 @@ colours). The export's `ExportLossWarning` lists each of these, apart from ids, 
 not change the picture.
 
 ```python
-page = svg.export.load("memo.pdf", page=0)
+page = svg.Document.open("memo.pdf", page=0)
 picture = svg.Document.open("memo.tex")
 ```
 
@@ -328,8 +328,8 @@ cover.rect(0, 0, 160, 90, fill="navy")
 cover.text("Results", x=80, y=50, font_size=20, text_anchor="middle", fill="white")
 body = svg.Document(120, 80)
 body.rect(10, 10, 100, 60, rx=8, fill="seagreen")
-svg.export.save([cover, body], "report.pdf")            # two pages, each its own size
-svg.export.save([cover, body], "deck.pptx")             # two slides
+svg.Document.save_all([cover, body], "report.pdf")            # two pages, each its own size
+svg.Document.save_all([cover, body], "deck.pptx")             # two slides
 pages = svg.Document.open_all("report.pdf")             # [Document, Document]
 second = svg.Document.open("deck.pptx", slide=1)        # one slide, as before
 ```

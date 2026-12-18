@@ -222,9 +222,9 @@ def test_encode_unknown_format_still_raises() -> None:
                                              ("a.pnm", b"P6")])
 def test_save_and_load_route_by_extension(tmp_path, name: str, magic: bytes) -> None:
     path = tmp_path / name
-    svg.export.save(_doc(), path)
+    _doc().save(path)
     assert path.read_bytes().startswith(magic)
-    loaded = svg.export.load(path)
+    loaded = svg.Document.open(path)
     assert loaded.root.view_box.width == 16 and len(loaded) == 1
 
 
@@ -232,20 +232,20 @@ def test_save_pgm_and_load(tmp_path) -> None:
     doc = svg.Document(4, 4)
     doc.rect(0, 0, 4, 4, fill="gray")
     path = tmp_path / "g.pgm"
-    svg.export.save(doc, path, background="white")
+    doc.save(path, background="white")
     assert path.read_bytes().startswith(b"P5")
-    assert len(svg.export.load(path)) == 1
+    assert len(svg.Document.open(path)) == 1
 
 
 def test_exporters_accept_png_options() -> None:
     for name in ("bmp", "gif", "ppm"):
-        data = svg.export.export(_doc(), name, scale=2, padding=1, background="white", quality=50)
+        data = _doc().export(name, scale=2, padding=1, background="white", quality=50)
         assert Pixels.decode(data).shape == (20, 36)
-    assert Pixels.decode(svg.export.export(_doc(), "gif", pixels=10)).shape == (10, 10)
+    assert Pixels.decode(_doc().export("gif", pixels=10)).shape == (10, 10)
 
 
 def test_gif_exporter_keeps_transparent_background() -> None:
-    out = _decode(svg.export.export(_doc(), "gif"))
+    out = _decode(_doc().export("gif"))
     assert out[0, 15, 3] == 0 and out[4, 2, 3] == 255
 
 
@@ -256,9 +256,9 @@ def test_animated_documents_export_animated_gifs():
     doc = svg.Document(40, 20)
     ball = doc.circle(4, 10, 4, fill="red")
     ball.append(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
-    animated = svg.export.export(doc, "gif", fps=5)
+    animated = doc.export("gif", fps=5)
     assert animated.count(b"NETSCAPE2.0") == 1 and animated.count(bytes([0x2C, 0, 0, 0, 0])) == 5
-    still = svg.export.export(doc, "gif", animate=False)
+    still = doc.export("gif", animate=False)
     assert b"NETSCAPE2.0" not in still and Pixels.decode(animated).shape == (20, 40)
 
 
@@ -271,8 +271,8 @@ def test_time_option_picks_the_frame_for_still_formats():
     doc = svg.Document(40, 20)
     ball = doc.circle(5, 10, 4, fill="red")
     ball.append(svg.Animate(attribute_name="cx", from_=5, to=35, dur=1, fill="freeze"))
-    start = Pixels.decode(svg.export.export(doc, "png")).rgba()
-    end = Pixels.decode(svg.export.export(doc, "png", seconds=1)).rgba()
+    start = Pixels.decode(doc.export("png")).rgba()
+    end = Pixels.decode(doc.export("png", seconds=1)).rgba()
     assert np.argmax(start[10, :, 3]) < 10 < 30 < np.argmax(end[10, :, 3]) + 5
 
 
@@ -284,8 +284,8 @@ def test_animated_png_and_webp_on_request():
     doc = svg.Document(40, 20)
     ball = doc.circle(4, 10, 4, fill="red")
     ball.append(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
-    apng = svg.export.export(doc, "png", animate=True, fps=4)
+    apng = doc.export("png", animate=True, fps=4)
     assert apng.count(b"fcTL") == 4 and apng.count(b"acTL") == 1
-    webp = svg.export.export(doc, "webp", animate=True, fps=4)
+    webp = doc.export("webp", animate=True, fps=4)
     assert skia.Codec.MakeFromData(skia.Data.MakeWithCopy(webp)).getFrameCount() == 4
-    assert b"acTL" not in svg.export.export(doc, "png")
+    assert b"acTL" not in doc.export("png")

@@ -120,9 +120,9 @@ class ColorDifference(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> round(Color.parse("black").delta("white"), 4)
+        >>> round(Color.from_string("black").delta("white"), 4)
         1.0
-        >>> Color.parse("red").delta("#ff0000")
+        >>> Color.from_string("red").delta("#ff0000")
         0.0
         """
         from .color import as_color
@@ -155,7 +155,7 @@ class ColorDifference(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> round(Color.parse("lab(50 2.6772 -79.7751)").delta_e2000("lab(50 0 -82.7485)"), 4)
+        >>> round(Color.from_string("lab(50 2.6772 -79.7751)").delta_e2000("lab(50 0 -82.7485)"), 4)
         2.0425
         """
         from .color import as_color

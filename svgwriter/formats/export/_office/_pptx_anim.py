@@ -135,7 +135,7 @@ def slide_animations(document: Document) -> SlideAnimations:
     from ...._internal._render._rendering import view_matrix
     from ....document import Document
     from ....model.elements.animation import AnimationElement
-    from ....ops.render import page_size
+    from ....ops._render import page_size
 
     copy = Document(root=document.root.clone(), theme=document.theme)
     result = SlideAnimations(copy)

@@ -46,10 +46,10 @@ WIDTH = 240
 def card(doc: svg.Document, *, animal: str = "Fox", accent: str = "#0d9488", radius: float = 16) -> svg.Document:
     """Draw the card into *doc* and size the page to it, with a clear margin around it."""
     height = WIDTH * ASPECT
-    group = card_face(doc, animal, ANIMALS[animal], svg.Color.parse(accent), width=WIDTH, height=height,
+    group = card_face(doc, animal, ANIMALS[animal], svg.Color.from_string(accent), width=WIDTH, height=height,
                       radius=radius)
     group.animate.apply(deal)
-    return doc.fit(padding=MARGIN)
+    return doc.fit_to_content(padding=MARGIN)
 
 
 # %% [markdown]

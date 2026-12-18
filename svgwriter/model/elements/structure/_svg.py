@@ -178,7 +178,7 @@ class Svg(
         *children, version, base_profile, zoom_and_pan, content_style_type, x, y, width, height, view_box, preserve_aspect_ratio
             See the class docstring.
         fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.PresentationAttributes`, :class:`~svgwriter.StyleAttributes`, :class:`~svgwriter.ConditionalAttributes`, :class:`~svgwriter.ExternalResourcesAttribute`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -246,10 +246,10 @@ class Svg(
         """
         from ...units.lengths import Length
 
-        width, height = (Length.parse(side) if isinstance(side, str) else side for side in (width, height))
+        width, height = (Length.from_string(side) if isinstance(side, str) else side for side in (width, height))
         if isinstance(width, Length) or isinstance(height, Length):
             first = width if isinstance(width, Length) else Length(float(width))
-            second = Length.parse(height).to(first.unit) if first.absolute else Length.parse(height)
+            second = Length.from_string(height).to(first.unit) if first.absolute else Length.from_string(height)
             kwargs.setdefault("view_box", (0, 0, first.value, second.value))
         else:
             kwargs.setdefault("view_box", (0, 0, width, height))
@@ -262,7 +262,7 @@ class Svg(
         A nested ``<svg>`` takes up its viewport (``x``, ``y``, ``width``, ``height``), as its
         parent measures it. The root has no parent, so its box is its content's, in its own user
         units, like a group's :attr:`~svgwriter.Group.bbox`; ``Document.content_bbox()`` gives the
-        painted bounds (strokes and effects included) and ``Document.fit()`` sizes the canvas to them.
+        painted bounds (strokes and effects included) and ``Document.fit_to_content()`` sizes the canvas to them.
 
         Returns
         -------

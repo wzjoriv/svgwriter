@@ -33,7 +33,7 @@ def _tile(pattern: Element, box: BBox | None, extent: tuple[float, float]) -> li
         return None
     values = []
     for name, axis in VIEWPORT_AXES.items():
-        length = Length.parse(pattern.get(name, 0))
+        length = Length.from_string(pattern.get(name, 0))
         if bounding and box is not None:
             fraction = length.value / PERCENT if length.unit is Unit.PERCENT else length.value
             origin = (box.x, box.y)[axis] if name in TILE_OFFSETS else 0.0

@@ -29,7 +29,7 @@ def drawing(gradient: str) -> svg.Document:
 
 
 def pixels(doc: svg.Document, pad: bool) -> np.ndarray:
-    from svgwriter.ops.render import paint_tree
+    from svgwriter.ops._render import paint_tree
 
     surface = skia.Surface(200, 120)
     paint_tree(surface.getCanvas(), doc.root, lambda text: text, 200, 120, viewport=True, pad_spreads=pad)

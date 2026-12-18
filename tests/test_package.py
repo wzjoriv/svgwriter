@@ -35,12 +35,19 @@ def test_all_names_resolve() -> None:
 def test_lazy_module_getattr() -> None:
     import svgwriter.formats.io as io_pkg
 
-    assert "parse" in dir(svg)
-    assert callable(svg.parse) and callable(io_pkg.parse_file)
+    assert "latex" in dir(svg) and callable(svg.latex)
+    assert callable(io_pkg.parse) and callable(io_pkg.parse_file)
     with pytest.raises(AttributeError):
         _ = svg.does_not_exist  # type: ignore[attr-defined]
     with pytest.raises(AttributeError):
         _ = io_pkg.nothing  # type: ignore[attr-defined]
+
+
+@pytest.mark.parametrize(("guess", "hint"), [("parse", "Document.from_string"), ("write", "doc.save"),
+                                             ("export", "doc.export"), ("load", "Document.open")])
+def test_one_way_in_and_out_hints(guess: str, hint: str) -> None:
+    with pytest.raises(AttributeError, match=hint):
+        getattr(svg, guess)
 
 
 def test_sentinel() -> None:

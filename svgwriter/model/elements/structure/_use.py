@@ -29,12 +29,12 @@ def _symbol_outline(symbol: Element, use: Element) -> PathData:
     box = symbol.get("viewBox")
     if box is None:
         return data
-    view = box if isinstance(box, ViewBox) else ViewBox.parse(str(box))
+    view = box if isinstance(box, ViewBox) else ViewBox.from_string(str(box))
     width = user_units(use.get("width"), use, "x") or view.width
     height = user_units(use.get("height"), use, "y") or view.height
     ratio_text = symbol.get("preserveAspectRatio")
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
+        PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
     fit = fit_box(width, height, view.width, view.height, ratio)
     return data.transformed(fit @ Matrix.translate(-view.min_x, -view.min_y))
 

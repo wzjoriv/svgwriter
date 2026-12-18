@@ -52,19 +52,19 @@ ANGLES_IN_DEGREES = {
 
 @pytest.mark.parametrize(("spelling", "expected"), [(s, e) for e, spellings in LENGTHS.items() for s in spellings])
 def test_every_length_spelling_parses_to_its_svg_unit(spelling, expected):
-    want = svg.Length.parse(expected)
-    for length in (svg.Length(1, spelling), svg.Length.parse(f"1{spelling}")):
+    want = svg.Length.from_string(expected)
+    for length in (svg.Length(1, spelling), svg.Length.from_string(f"1{spelling}")):
         assert length.unit == want.unit and length.value == pytest.approx(want.value)
 
 
 @pytest.mark.parametrize(("spelling", "expected"), [(s, e) for e, spellings in ANGLES.items() for s in spellings])
 def test_every_angle_spelling_parses_to_its_unit(spelling, expected):
-    assert str(svg.Angle(1, spelling)) == expected == str(svg.Angle.parse(f"1{spelling}"))
+    assert str(svg.Angle(1, spelling)) == expected == str(svg.Angle.from_string(f"1{spelling}"))
 
 
 @pytest.mark.parametrize(("spelling", "degrees"), [(s, d) for d, spellings in ANGLES_IN_DEGREES.items() for s in spellings])
 def test_small_angle_spellings_keep_degrees_or_radians(spelling, degrees):
-    angle = svg.Angle.parse(f"2{spelling}")
+    angle = svg.Angle.from_string(f"2{spelling}")
     assert angle.unit in ("deg", "rad") and angle.degrees == pytest.approx(2 * degrees)
 
 
