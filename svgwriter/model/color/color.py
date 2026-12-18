@@ -345,7 +345,7 @@ def parse_color(text: str) -> Color:
     space-separated syntax with ``/ alpha`` work; ``none`` stands for a zero channel; hues take
     ``deg``, ``rad``, ``grad`` or ``turn``. Colors outside the sRGB gamut are clipped to it.
     ``device-cmyk()`` keeps its ink amounts in the ``"cmyk"`` space, also after an sRGB fallback
-    (``"#e57e22 device-cmyk(0 0.6 0.9 0)"``, as :meth:`Color.svg_value` writes). A trailing ``icc-color(...)`` is kept as
+    (``"#ed862e device-cmyk(0 0.6 0.9 0)"``, as :meth:`Color.svg_value` writes). A trailing ``icc-color(...)`` is kept as
     text and written back by :meth:`Color.svg_value`; ``Color(text, profiles=)`` reads it as profile channels
     instead. Results are cached.
 
