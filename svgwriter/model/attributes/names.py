@@ -73,7 +73,8 @@ EVENT_ATTRIBUTES: Final = frozenset(
 )
 """Scripting hooks; svgwriter writes static graphics and rejects them."""
 
-CSS_PROPERTIES: Final = frozenset({"font-variation-settings", "font-optical-sizing", "font-kerning"})
+CSS_PROPERTIES: Final = frozenset({"font-variation-settings", "font-optical-sizing", "font-kerning",
+                                    "font-variant-ligatures"})
 """CSS properties beyond SVG 1.1 that svgwriter honours; elements keep them in the inline ``style``."""
 
 UNSUPPORTED_ATTRIBUTES: Final = EVENT_ATTRIBUTES | {"contentScriptType"}
