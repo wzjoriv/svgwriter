@@ -20,7 +20,7 @@ from ._constants import (
     CORNER_RAY,
     DEFAULT_FONT_SIZE,
     GHOST,
-    GUIDE_COLOR,
+    GUIDE_STROKE,
     HIGHLIGHT,
     LABEL_SIZE,
     METRICS_EM,
@@ -270,7 +270,7 @@ def guide_picture(guide: Any) -> Any:
     turn = math.radians(float(guide.angle))
     reach = PICTURE_BOX / 2
     dx, dy = reach * math.cos(turn), reach * math.sin(turn)
-    color = guide.color or GUIDE_COLOR
+    color = guide.color or GUIDE_STROKE
     group = _group()
     group.rect(-reach, -reach, 2 * reach, 2 * reach, fill="none", stroke=GHOST, stroke_width=STROKE / 2,
                stroke_dasharray="3 2")

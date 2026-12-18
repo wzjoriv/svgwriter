@@ -252,6 +252,18 @@ __all__ = [
     "SPECIMEN_FACES",
     "SAMPLE_SIZE",
     "PAGE_PREVIEW",
+    "PICTURE_BOX",
+    "HIGHLIGHT",
+    "METRICS_EM",
+    "METRICS_WIDTH",
+    "TIMELINE_WIDTH",
+    "TIMELINE_ROW",
+    "TIMELINE_ROWS",
+    "TIMELINE_HORIZON",
+    "ASPECT_VIEWPORT",
+    "ASPECT_CONTENT",
+    "CORNER_RAY",
+    "GUIDE_STROKE",
     "TEXT_TABLE",
     "TEX_SIZE",
     "TIMECOUNT_RE",
@@ -402,7 +414,7 @@ TIMELINE_HORIZON: Final = 60.0
 ASPECT_VIEWPORT: Final = (90.0, 50.0)
 ASPECT_CONTENT: Final = 40.0
 CORNER_RAY: Final = 40.0
-GUIDE_COLOR: Final = "#3f51b5"
+GUIDE_STROKE: Final = "#3f51b5"
 
 TEXT_TABLE = str.maketrans({"&": "&amp;", "<": "&lt;", ">": "&gt;"})
 ATTRIBUTE_TABLE = str.maketrans(
