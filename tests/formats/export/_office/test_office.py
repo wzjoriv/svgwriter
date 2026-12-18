@@ -77,6 +77,7 @@ def test_docx_stacks_text_above_earlier_shapes_in_word_z_order():
     doc.rect(0, 0, 100, 50, fill="#ddeeff")
     doc.text("Hi", 10, 30)
     data = svg.export.export(doc, "docx")
+    assert isinstance(data, bytes)
     xml = zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml").decode()
     heights = [int(value) for value in re.findall(r'relativeHeight="(\d+)"', xml)]
     assert len(heights) == 2 and heights == sorted(heights)
