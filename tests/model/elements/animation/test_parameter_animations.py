@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import re
+import subprocess
+import sys
 import warnings
 from collections.abc import Iterator
 
@@ -193,3 +195,12 @@ def test_in_a_scene_the_scene_redraws_each_frame(meter_class: type[svg.Group]) -
         warnings.simplefilter("error")
         baked = scene.bake()
     assert [node.get("values") for node in _animations(baked[0])] == ["0;80"]
+
+
+def test_a_parameter_tween_in_a_fresh_process_loads_its_player():
+    code = ("import sys, svgwriter as svg\n"
+            "bars = svg.charts.Bar([1, 4, 2])\n"
+            "bars.animate.data([3, 2, 4], 0.6)\n"
+            "print('animate' in svg.Document(bars).to_string())")
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert result.stdout.split() == ["True"]
