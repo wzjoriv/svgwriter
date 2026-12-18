@@ -120,7 +120,7 @@ def test_axes_change_measured_width(flex):
 def test_axes_reach_advances_tspans_and_text_width(flex):
     text = svg.Text("AA", x=0, y=50, font_family=flex, font_size=100)
     text[1:].wrap(font_variation_settings={"GRAD": 100})
-    boxes = text.layout()
+    boxes = text.glyph_boxes()
     assert boxes[1].x == _near((BAR + 100) / 10)
     assert text.local_bbox.width == _near((BAR + 100 + BAR + 300) / 10)
     wide = svg.ops.text_width("A", font_family=flex, font_size=100, font_variation_settings={"GRAD": 100})
@@ -240,4 +240,4 @@ def test_settled_text_measures_once_and_forgets_after(flex):
 
 def test_glyph_boxes_match_the_placed_outlines(flex):
     text = svg.Text("AA", x=3, y=50, font_family=flex, font_size=100, rotate=[0, 30])
-    assert text.local_bbox == _near(sum((box.placed() for box in text.layout()), svg.PathData()).bbox)
+    assert text.local_bbox == _near(sum((box.placed() for box in text.glyph_boxes()), svg.PathData()).bbox)

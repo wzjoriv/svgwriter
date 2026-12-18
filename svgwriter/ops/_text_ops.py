@@ -164,7 +164,7 @@ def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, ital
                    font_variant_ligatures=ligatures)
     if kerning == KERNING_OFF:
         element.set("font-kerning", kerning)
-    return element.layout()
+    return element.glyph_boxes()
 
 
 def text_outline(

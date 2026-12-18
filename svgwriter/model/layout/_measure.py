@@ -99,7 +99,7 @@ def text_box(text: Element) -> BBox | None:
 def _text_box(text: Element) -> BBox | None:
     from ..._internal._typography._variations import run_axes
 
-    boxes = text.layout()  # type: ignore[attr-defined]
+    boxes = text.glyph_boxes()  # type: ignore[attr-defined]
     if not boxes:
         return None
     metrics: dict[int, tuple[float, float]] = {}

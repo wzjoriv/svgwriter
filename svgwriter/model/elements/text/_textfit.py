@@ -33,7 +33,7 @@ def fit_lengths(chars: list[Char], boxes: list[Any], chunks: list[int], width: f
     Examples
     --------
     >>> import svgwriter as svg
-    >>> boxes = svg.text("ab", x=0, y=10, text_length=100).layout()
+    >>> boxes = svg.text("ab", x=0, y=10, text_length=100).glyph_boxes()
     >>> round(boxes[-1].x + boxes[-1].advance, 6)
     100.0
     """

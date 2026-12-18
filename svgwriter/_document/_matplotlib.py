@@ -301,7 +301,7 @@ def _drawable_text(text: Any) -> bool:
 
     if not native_text(text):
         return False
-    boxes = text.layout()
+    boxes = text.glyph_boxes()
     return not any(box.color is not None for box in boxes) and not needs_shaping("".join(box.char for box in boxes))
 
 

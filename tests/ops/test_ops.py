@@ -207,7 +207,7 @@ class TestTextRendering:
 
     def test_rendered_text_inherits_font_from_ancestors_and_css(self) -> None:
         doc = svg.Document(200, 60)
-        doc.style(".big { font-size: 40px }")
+        doc.add_style(".big { font-size: 40px }")
         small = svg.Text("Wg", x=0, y=50, class_="big")
         doc.group(font_size=10).add(svg.Text("Wg", x=100, y=50))
         doc += small

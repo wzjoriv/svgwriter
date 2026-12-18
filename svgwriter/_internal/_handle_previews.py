@@ -66,7 +66,7 @@ def fit(parent: Any, picture: Any, x: float, y: float, width: float, height: flo
 
 def characters_picture(text: Any, spans: Iterable[tuple[int, int]], caption: str) -> Any:
     """The owning text with the characters ``[start, stop)`` of each span highlighted, captioned below."""
-    boxes = text.layout()
+    boxes = text.glyph_boxes()
     outlined = [found for found in (box.placed_bbox() for box in boxes) if found is not None]
     size = DEFAULT_FONT_SIZE
     top = min((found.y for found in outlined), default=-size * 0.8)

@@ -83,7 +83,7 @@ def draw_text(canvas: skia.Canvas, text: Text, root: Element, view: Matrix, *, o
             canvas.clipPath(to_skia(clip), doAntiAlias=True)
     pending: list[tuple[Any, Any, skia.RSXform]] = []
     joined = 0
-    for box in text.layout():
+    for box in text.glyph_boxes():
         if box.color is not None:
             _flush(canvas, pending, opacity)
             _draw_color(canvas, box, opacity, searchable)

@@ -105,7 +105,7 @@ def part_layers(text: Element, ranges: Sequence[tuple[int, int]]) -> list[Elemen
     chars = collect(text)
     if any(node.tag == "textPath" for char in chars for node in char.chain) or not ranges:
         return None
-    boxes = text.layout()  # type: ignore[attr-defined]
+    boxes = text.glyph_boxes()  # type: ignore[attr-defined]
     layers: list[Element] = []
     for start, stop in ranges:
         layer = Text("", attrs=_own(text))

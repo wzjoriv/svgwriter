@@ -10,7 +10,7 @@ PAGE = ('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40"><defs><
 
 def _span(text: str = "", path: str = "") -> tuple[float, float]:
     doc = svg.Document.from_string(PAGE.format(text=text, path=path))
-    boxes = [box for box in doc.root.iter() if box.tag == "text"][0].layout()
+    boxes = [box for box in doc.root.iter() if box.tag == "text"][0].glyph_boxes()
     return boxes[0].x, boxes[-1].x + boxes[-1].advance
 
 

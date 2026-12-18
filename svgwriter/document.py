@@ -34,6 +34,13 @@ __all__ = ["Document"]
 E = TypeVar("E", bound=Element)
 
 
+_RENAMED_METHODS: dict[str, str] = {
+    "render_png": 'doc.export("png") (or doc.rasterize() for the pixels)',
+    "style": "doc.add_style(css)",
+}
+"""Document methods of earlier versions and what to write instead."""
+
+
 class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAids, ElementFactory):
     """An SVG document under construction.
 
@@ -139,6 +146,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         'Document' object has no attribute 'sav'; did you mean 'save' or 'save_all' or 'save_async'?
         """
         message = f"{type(self).__name__!r} object has no attribute {name!r}"
+        if name in _RENAMED_METHODS:
+            raise AttributeError(f"{message}; use {_RENAMED_METHODS[name]}", name=name, obj=self)
         if not name.startswith("_"):
             names = [member for member in dir(type(self)) if not member.startswith("_")]
             close = [member for member in names if member.startswith(name)][:SUGGESTIONS] \

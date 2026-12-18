@@ -152,7 +152,7 @@ def test_embed_fonts_writes_only_the_used_faces(family):
     assert doc.embed_fonts(typeface) is None
     doc.text("A", x=0, y=40, font=typeface, font_weight="bold")
     doc.text("A", x=0, y=80, font_family=f"{typeface}, serif", font_weight=800)
-    doc.style(".note { font-family: SvgwEmbed; font-style: italic }")
+    doc.add_style(".note { font-family: SvgwEmbed; font-style: italic }")
     doc.text("A", x=0, y=90, class_="note")
     assert [(face.weight[0], face.style) for face in doc.used_faces(typeface)] == [(700, "normal"), (400, "italic")]
     style = doc.embed_fonts()

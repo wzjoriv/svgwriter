@@ -78,10 +78,10 @@ class TextAccess(_Host):
 
     def _baseline_point(self) -> Point:
         """Start of the first baseline: the first glyph's origin, or ``(0, 0)`` for empty text."""
-        boxes = self.layout()
+        boxes = self.glyph_boxes()
         return Point(boxes[0].x, boxes[0].y) if boxes else Point(0.0, 0.0)
 
-    def layout(self) -> list[GlyphBox]:
+    def glyph_boxes(self) -> list[GlyphBox]:
         """Place every character of the text.
 
         Fonts come from each run's computed style, SVG positioning lists apply
@@ -95,7 +95,7 @@ class TextAccess(_Host):
         Examples
         --------
         >>> from svgwriter.model.elements.text import Text
-        >>> boxes = Text("Hi", x=0, y=20).layout()
+        >>> boxes = Text("Hi", x=0, y=20).glyph_boxes()
         >>> len(boxes)
         2
         """
@@ -122,7 +122,7 @@ class TextAccess(_Host):
 
         left = top = float("inf")
         right = bottom = float("-inf")
-        for box in self.layout():
+        for box in self.glyph_boxes():
             found = box.placed_bbox()
             if found is not None:
                 left, top = min(left, found.x), min(top, found.y)
@@ -145,7 +145,7 @@ class TextAccess(_Host):
         """
         from ...pathdata.data import PathData
 
-        return sum((box.placed() for box in self.layout()), PathData())
+        return sum((box.placed() for box in self.glyph_boxes()), PathData())
 
     def __len__(self) -> int:
         """Number of user-perceived characters (grapheme clusters)."""
@@ -211,7 +211,7 @@ class TextAccess(_Host):
         return (Character(text, i, bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1))
 
     @property
-    def local_visible_bbox(self) -> BBox | None:
+    def _local_visible_bbox(self) -> BBox | None:
         """Tight box, in local coordinates, of the characters not hidden with ``visibility="hidden"``.
 
         Cached like the other boxes (``bbox``, ``local_bbox``, ``visual_bbox``, ``exact_bbox``) and
@@ -232,7 +232,7 @@ class TextAccess(_Host):
         >>> doc = svg.Document(200, 40)
         >>> line = doc.text("Hello world", x=0, y=30)
         >>> layer = line[6:11].isolate()
-        >>> layer.local_visible_bbox.x > line.local_bbox.x
+        >>> layer._local_visible_bbox.x > line.local_bbox.x
         True
         """
         from ...._internal._boxes import cached_box
@@ -283,7 +283,7 @@ class TextAccess(_Host):
         path.attributes.update(self._run_style(source if source is not None else self))
         return path
 
-    def runs(self) -> list[Path]:
+    def run_outlines(self) -> list[Path]:
         """Outline paths split by run.
 
         Consecutive characters that come from the same element share one
@@ -301,7 +301,7 @@ class TextAccess(_Host):
         >>> from svgwriter.model.elements.text import Text
         >>> t = Text("Hi", x=0, y=20)
         >>> span = t.span("yo", fill="red")
-        >>> len(t.runs())
+        >>> len(t.run_outlines())
         2
         """
         from ...pathdata.data import PathData
@@ -309,7 +309,7 @@ class TextAccess(_Host):
         paths: list[Path] = []
         current: Element | None = None
         data = lines = PathData()
-        boxes = self.layout()
+        boxes = self.glyph_boxes()
         for index, box in enumerate(boxes):
             if box.source is not current and (len(data) or len(lines)):
                 paths += self._run_paths(data, lines, current)
@@ -380,7 +380,7 @@ class TextAccess(_Host):
 
         See Also
         --------
-        Text.runs : Outlines merged per run instead.
+        Text.run_outlines : Outlines merged per run instead.
 
         Examples
         --------
@@ -392,7 +392,7 @@ class TextAccess(_Host):
         from ..structure import Group
 
         group = Group(transform=self.matrix)
-        for box in self.layout():
+        for box in self.glyph_boxes():
             data = box.placed()
             if skip_blank and not len(data):
                 continue

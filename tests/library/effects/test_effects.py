@@ -138,7 +138,7 @@ class TestAnyElement:
     def test_text_keeps_its_glyph_sizing(self) -> None:
         tall = svg.text("Wide words here", x=0, y=40, font_size=32)
         area = svg.effects.fire(tall).get("filter").element
-        box = tall.local_visible_bbox
+        box = tall._local_visible_bbox
         assert area.get("filterUnits") is None   # relative to the text's own box: follows any font
         assert box is not None and tall.local_bbox is not None
         assert area.get("height") == pytest.approx(2.8 * box.height / tall.local_bbox.height, abs=0.01)
