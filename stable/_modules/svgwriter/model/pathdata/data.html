@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.pathdata.data - svgwriter 2.34.0</title>
+        <title>svgwriter.model.pathdata.data - svgwriter 2.35.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.35.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.35.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.34.0</span>
+  <span class="sidebar-versions-label">2.35.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -423,7 +423,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span><span class="p">,</span> <span class="n">box_picture</span><span class="p">,</span> <span class="n">path_picture</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_number</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">Point</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOX_POINTS</span><span class="p">,</span> <span class="n">IMPLIED</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOX_POINTS</span><span class="p">,</span> <span class="n">IMPLIED</span><span class="p">,</span> <span class="n">point_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathGeometry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.commands</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">PathCommand</span><span class="p">,</span>
@@ -433,7 +433,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BBox"</span><span class="p">,</span> <span class="s2">"PathData"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BBox"</span><span class="p">,</span> <span class="s2">"PathData"</span><span class="p">,</span> <span class="s2">"point_name"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_short_number</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -607,7 +607,8 @@
 <span class="sd">            ``"center"``, a corner (``"top_left"``, ``"top_right"``,</span>
 <span class="sd">            ``"bottom_left"``, ``"bottom_right"``), an edge middle</span>
 <span class="sd">            (``"top_center"``, ``"center_left"``, ...), or an edge name</span>
-<span class="sd">            (``"top"``, ``"left"``, ...) meaning that edge's middle.</span>
+<span class="sd">            (``"top"``, ``"left"``, ...) meaning that edge's middle. ``centre`` and ``middle``</span>
+<span class="sd">            are read as ``center``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -625,9 +626,11 @@
 <span class="sd">        &gt;&gt;&gt; box = BBox(0, 0, 4, 2)</span>
 <span class="sd">        &gt;&gt;&gt; box.point("top_right"), box.point("bottom"), box.bottom_left</span>
 <span class="sd">        (Point(x=4.0, y=0.0), Point(x=2.0, y=2.0), Point(x=0.0, y=2.0))</span>
+<span class="sd">        &gt;&gt;&gt; box.point("centre")</span>
+<span class="sd">        Point(x=2.0, y=1.0)</span>
 <span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">fx</span><span class="p">,</span> <span class="n">fy</span> <span class="o">=</span> <span class="n">BOX_POINTS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">fx</span><span class="p">,</span> <span class="n">fy</span> <span class="o">=</span> <span class="n">BOX_POINTS</span><span class="p">[</span><span class="n">point_name</span><span class="p">(</span><span class="n">name</span><span class="p">)]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown box point </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; choose one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BOX_POINTS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
         <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">fx</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">fy</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span></div>
@@ -869,7 +872,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=f4216541"></script>
+</div><script src="../../../../_static/documentation_options.js?v=90eeb505"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

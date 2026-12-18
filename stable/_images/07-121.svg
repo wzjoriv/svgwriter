@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
-  <style id="sbd97dc_svgwriter-theme" type="text/css">.sbd97dc_role-background { fill:#ffffff;stroke:none }
-.sbd97dc_role-box { fill:#ffffff;stroke:#d1d5db;stroke-width:1px }
-.sbd97dc_role-arrow-line { fill:none;stroke:#0b0f19;stroke-width:2px }
-.sbd97dc_role-text { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:13px;font-weight:400 }
-.sbd97dc_role-title { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:30px;font-weight:700 }
-.sbd97dc_role-subtitle { fill:#484b52;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }</style>
-  <rect x="0" y="0" width="480" height="270" class="sbd97dc_role-background" fill="#ffffff" stroke="none"/>
-  <text x="36" y="64" style="font-size:30" class="sbd97dc_role-title" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700">How Pip dances</text>
-  <text class="sbd97dc_role-subtitle" style="font-size:12" transform="translate(37.2305 90.9209)" fill="#484b52" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400">Each step is a native shape</text>
-  <rect x="0" y="0" width="112" height="80" rx="10" class="sbd97dc_role-box" transform="translate(38.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
-  <text class="sbd97dc_role-title" style="fill:#2563eb;font-size:20" transform="translate(51.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">01</text>
-  <text class="sbd97dc_role-text" transform="translate(51.3862 184.0239)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">listen</text>
-  <rect x="0" y="0" width="112" height="80" rx="10" class="sbd97dc_role-box" transform="translate(186.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
-  <path d="M158.2559 158.2842 L178.2559 158.2842 M173.0597 161.2842 L178.2559 158.2842 M173.0597 155.2842 L178.2559 158.2842" fill="none" class="sbd97dc_role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
-  <text class="sbd97dc_role-title" style="fill:#2563eb;font-size:20" transform="translate(199.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">02</text>
-  <text class="sbd97dc_role-text" transform="translate(199.8813 184.0366)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">count</text>
-  <rect x="0" y="0" width="112" height="80" rx="10" class="sbd97dc_role-box" transform="translate(334.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
-  <path d="M306.2559 158.2842 L326.2559 158.2842 M321.0597 161.2842 L326.2559 158.2842 M321.0597 155.2842 L326.2559 158.2842" fill="none" class="sbd97dc_role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
-  <text class="sbd97dc_role-title" style="fill:#2563eb;font-size:20" transform="translate(347.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">03</text>
-  <text class="sbd97dc_role-text" transform="translate(347.9004 184.043)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">dance</text>
+  <style id="s235795_svgwriter-theme" type="text/css">.s235795_role-background { fill:#ffffff;stroke:none }
+.s235795_role-box { fill:#ffffff;stroke:#d1d5db;stroke-width:1px }
+.s235795_role-arrow-line { fill:none;stroke:#0b0f19;stroke-width:2px }
+.s235795_role-text { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:13px;font-weight:400 }
+.s235795_role-title { fill:#0b0f19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:30px;font-weight:700 }
+.s235795_role-subtitle { fill:#484b52;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:12px;font-weight:400 }</style>
+  <rect x="0" y="0" width="480" height="270" class="s235795_role-background" fill="#ffffff" stroke="none"/>
+  <text x="36" y="64" style="font-size:30" class="s235795_role-title" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700">How Pip dances</text>
+  <text class="s235795_role-subtitle" style="font-size:12" transform="translate(37.2305 88)" fill="#484b52" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400">Each step is a native shape</text>
+  <rect x="0" y="0" width="112" height="80" rx="10" class="s235795_role-box" transform="translate(38.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
+  <text class="s235795_role-title" style="fill:#2563eb;font-size:20" transform="translate(51.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">01</text>
+  <text class="s235795_role-text" transform="translate(51.3862 184.0239)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">listen</text>
+  <rect x="0" y="0" width="112" height="80" rx="10" class="s235795_role-box" transform="translate(186.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
+  <path d="M158.2559 158.2842 L178.2559 158.2842 M173.0597 161.2842 L178.2559 158.2842 M173.0597 155.2842 L178.2559 158.2842" fill="none" class="s235795_role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
+  <text class="s235795_role-title" style="fill:#2563eb;font-size:20" transform="translate(199.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">02</text>
+  <text class="s235795_role-text" transform="translate(199.8813 184.0366)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">count</text>
+  <rect x="0" y="0" width="112" height="80" rx="10" class="s235795_role-box" transform="translate(334.2559 118.2842)" fill="#ffffff" stroke="#d1d5db" stroke-width="1px"/>
+  <path d="M306.2559 158.2842 L326.2559 158.2842 M321.0597 161.2842 L326.2559 158.2842 M321.0597 155.2842 L326.2559 158.2842" fill="none" class="s235795_role-arrow-line" stroke="#0b0f19" stroke-width="2px"/>
+  <text class="s235795_role-title" style="fill:#2563eb;font-size:20" transform="translate(347.6309 146.542)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700">03</text>
+  <text class="s235795_role-text" transform="translate(347.9004 184.043)" fill="#0b0f19" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="13px" font-weight="400">dance</text>
 </svg>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>8.3 PowerPoint - svgwriter 2.34.0</title>
+        <title>8.3 PowerPoint - svgwriter 2.35.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.35.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.35.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.34.0</span>
+  <span class="sidebar-versions-label">2.35.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -431,7 +431,8 @@ the office extra: <code class="docutils literal notranslate"><span class="pre">p
 </div>
 <p>A slide is a document. The theme gives every slide the same look, and each shape stays editable in PowerPoint.
 This one is the light theme with a white background, near-black ink, one blue accent and a big title.
-<code class="docutils literal notranslate"><span class="pre">slide</span></code> returns the slide and its title, so the rest of the slide can be placed from the title.</p>
+<code class="docutils literal notranslate"><span class="pre">slide</span></code> returns the slide and its title, so the rest of the slide can be placed from the title. The
+subtitle’s <code class="docutils literal notranslate"><span class="pre">baseline_left</span></code> goes two subtitle lines under the title’s, so every slide has the same spacing.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">MARGIN</span> <span class="o">=</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">,</span> <span class="mi">36</span>
 <span class="n">INK</span><span class="p">,</span> <span class="n">ACCENT</span> <span class="o">=</span> <span class="s2">"#0b0f19"</span><span class="p">,</span> <span class="s2">"#2563eb"</span>
 <span class="n">THEME</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
@@ -442,11 +443,16 @@ This one is the light theme with a white background, near-black ink, one blue ac
 
 <span class="k">def</span><span class="w"> </span><span class="nf">slide</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">64</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
           <span class="n">subtitle_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Text</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""An empty slide with a bold title, *size* units tall, and a quiet subtitle 12 units under it."""</span>
+<span class="w">    </span><span class="sd">"""An empty slide with a bold title, *size* units tall, and a quiet subtitle under it.</span>
+
+<span class="sd">    The subtitle hangs from the title's baseline, not its ink, so it sits the same distance under a title</span>
+<span class="sd">    with descenders ("How Pip dances") as under one without ("The model").</span>
+<span class="sd">    """</span>
     <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">THEME</span><span class="p">)</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
     <span class="n">heading</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">MARGIN</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="n">size</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">subtitle</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"subtitle"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">font_size</span><span class="o">=</span><span class="n">subtitle_size</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">heading</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">line</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">subtitle</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"subtitle"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">font_size</span><span class="o">=</span><span class="n">subtitle_size</span><span class="p">)</span>
+    <span class="n">line</span><span class="o">.</span><span class="n">baseline_left</span> <span class="o">=</span> <span class="n">heading</span><span class="o">.</span><span class="n">baseline_left</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">subtitle_size</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">doc</span><span class="p">,</span> <span class="n">heading</span>
 </pre></div>
 </div>
@@ -621,7 +627,7 @@ Next: <a class="reference internal" href="../04_math_and_diagrams/index.html"><s
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
+</div><script src="../../../_static/documentation_options.js?v=90eeb505"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

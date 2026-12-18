@@ -1,3 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-2 -2 14 14" version="1.1">
-  <rect x="0" y="0" width="10" height="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="100" height="100" viewBox="0 0 100 100" version="1.1">
+  <path d="M50 30 L55.8779 41.9098 L69.0211 43.8197 L59.5106 53.0902 L61.7557 66.1803 L50 60 L38.2443 66.1803 L40.4894 53.0902 L30.9789 43.8197 L44.1221 41.9098 Z" sodipodi:type="star" sodipodi:sides="5" sodipodi:cx="50" sodipodi:cy="50" sodipodi:r1="20" sodipodi:r2="10" sodipodi:arg1="-1.570796327" sodipodi:arg2="-0.942477796" inkscape:flatsided="false" inkscape:rounded="0" inkscape:randomized="0"/>
 </svg>

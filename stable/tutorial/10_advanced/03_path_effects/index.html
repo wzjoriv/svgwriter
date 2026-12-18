@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>10.3 Path effects - svgwriter 2.34.0</title>
+        <title>10.3 Path effects - svgwriter 2.35.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.34.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.35.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.34.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.35.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.34.0</span>
+  <span class="sidebar-versions-label">2.35.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -445,7 +445,7 @@ same wobble.</p>
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">dash</span></code> cuts a line into real dashes (pieces of path), and <code class="docutils literal notranslate"><span class="pre">stamp</span></code> repeats a small shape along it. Here an
 arrow head every 40 units shows the way.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">trail</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M90 170 C130 90 200 200 250 120 S320 80 330 150"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">trail</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M90 170 C130 90 200 200 250 120 S310 80 305 145"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">trail</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">dash</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">arrow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)])</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">trail</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">)</span><span class="o">.</span><span class="n">stamp</span><span class="p">(</span><span class="n">arrow</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
@@ -478,7 +478,7 @@ to fill.</p>
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">(</span><span class="n">corners</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"d"</span><span class="p">)</span>
 
 
-<span class="n">compass</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">)</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="s2">"spikes"</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span>
+<span class="n">compass</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">380</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">)</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="s2">"spikes"</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">compass</span><span class="p">)</span>
 <span class="n">north</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"N"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Georgia, serif"</span><span class="p">)</span>
 <span class="n">north</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">=</span> <span class="n">compass</span><span class="o">.</span><span class="n">top_center</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
@@ -489,7 +489,7 @@ to fill.</p>
 </a>
 <p>Mark the treasure with an X, roughened like the rest so it looks drawn with the same pen.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">dx</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">330</span> <span class="o">-</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">330</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#b91c1c"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">))</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">305</span> <span class="o">-</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="mi">135</span><span class="p">,</span> <span class="mi">305</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="mi">155</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#b91c1c"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">))</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -555,7 +555,7 @@ to fill.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=f4216541"></script>
+</div><script src="../../../_static/documentation_options.js?v=90eeb505"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
