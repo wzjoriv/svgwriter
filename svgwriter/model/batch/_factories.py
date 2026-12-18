@@ -6,8 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ..attributes.names import KNOWN_ATTRIBUTES, svg_name
 from ._batch import Batch
 from ._columns import broadcast, frozen
@@ -16,9 +15,12 @@ from ._kinds import CIRCLES, INSTANCES, LINES, POLYGONS, POLYLINES, RECTS, TEXTS
 from ._transforms import compose
 
 if TYPE_CHECKING:
+    import numpy as np
     from numpy.typing import ArrayLike
 
     from ..elements.core import Element
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["circles", "instances", "lines", "points", "polylines", "rects", "texts"]
 

@@ -8,10 +8,9 @@ import colorsys
 import math
 from collections.abc import Callable, Sequence
 from functools import lru_cache
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ._constants import (
     A98_GAMMA,
     A98_TO_XYZ,
@@ -41,6 +40,11 @@ from ._constants import (
     XYZ_TO_LMS,
     XYZ_TO_SRGB,
 )
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = [
     "REGISTERED",
@@ -205,7 +209,14 @@ def _matrix(matrix: Sequence[Sequence[float]]) -> Convert:
 
 
 def _inverse(matrix: Sequence[Sequence[float]]) -> Convert:
-    return _matrix(np.linalg.inv(np.asarray(matrix)).tolist())
+    inverse: list[Sequence[Sequence[float]]] = []
+
+    def convert(values: Sequence[float]) -> Triple:
+        if not inverse:  # inverted on first use, so building the space table needs no numpy
+            inverse.append(np.linalg.inv(np.asarray(matrix)).tolist())
+        return _apply(inverse[0], values)
+
+    return convert
 
 
 def _per_channel(function: Callable[[float], float]) -> Convert:

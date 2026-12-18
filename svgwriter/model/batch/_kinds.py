@@ -6,13 +6,18 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ..elements.core import Element
 from ..elements.shapes import Circle, Line, Polygon, Polyline, Rect
 from ..elements.structure import Use
 from ..elements.text import Text
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["CIRCLES", "INSTANCES", "Kind", "LINES", "POLYGONS", "POLYLINES", "RECTS", "TEXTS", "Geometry"]
 
@@ -26,7 +31,7 @@ class Geometry:
     offsets: np.ndarray | None = None
 
 
-Boxes = Callable[[Geometry], np.ndarray]
+Boxes = Callable[[Geometry], "np.ndarray"]
 
 
 @dataclass(frozen=True)

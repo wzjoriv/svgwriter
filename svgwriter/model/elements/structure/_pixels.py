@@ -6,18 +6,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Literal, TypeAlias
 
-import numpy as np
-
 from ...._internal._drawable import Drawable, pixels_picture
+from ...._internal._lazy import lazy_numpy
 from ._pixel_arrays import PixelArrays
 from ._pixel_compositing import PixelCompositing
 from ._pixel_files import PixelFiles, data_uri_bytes
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ....types import ColorSpaceName
     from ...color import Color, ColorSpace
 
     PixelSpace: TypeAlias = ColorSpaceName | Literal["cmyk"]
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["Pixels"]
 

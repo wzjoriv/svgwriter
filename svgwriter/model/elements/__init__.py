@@ -16,6 +16,9 @@ animation   animate, set, animateMotion, mpath, animateColor, animateTransform
 
 from __future__ import annotations
 
+import importlib
+from typing import TYPE_CHECKING, Any
+
 from ._behavior import (
     BaselinePoints,
     ConditionalAttributes,
@@ -30,24 +33,6 @@ from ._behavior import (
     Transformable,
     XLinkAttributes,
     XmlSpace,
-)
-from ._motion import Motion
-from ._motion_events import EventStart
-from .animation import (
-    Accumulate,
-    Additive,
-    Animate,
-    AnimateColor,
-    AnimateMotion,
-    AnimateTransform,
-    AnimationElement,
-    AnimationFill,
-    CalcMode,
-    Ease,
-    MPath,
-    Restart,
-    Set,
-    TransformType,
 )
 from .core import (
     AttrValue,
@@ -80,27 +65,86 @@ from .structure import (
     Use,
     View,
 )
-from .text import (
-    AltGlyph,
-    AltGlyphDef,
-    AltGlyphItem,
-    Font,
-    FontFace,
-    FontFaceFormat,
-    FontFaceName,
-    FontFaceSrc,
-    FontFaceUri,
-    Glyph,
-    GlyphRef,
-    HKern,
-    MissingGlyph,
-    Text,
-    TextDecoration,
-    TextPath,
-    TRef,
-    TSpan,
-    VKern,
-)
+
+if TYPE_CHECKING:
+    from ._motion import Motion
+    from ._motion_events import EventStart
+    from .animation import (
+        Accumulate,
+        Additive,
+        Animate,
+        AnimateColor,
+        AnimateMotion,
+        AnimateTransform,
+        AnimationElement,
+        AnimationFill,
+        CalcMode,
+        Ease,
+        MPath,
+        Restart,
+        Set,
+        TransformType,
+    )
+    from .text import (
+        AltGlyph,
+        AltGlyphDef,
+        AltGlyphItem,
+        Font,
+        FontFace,
+        FontFaceFormat,
+        FontFaceName,
+        FontFaceSrc,
+        FontFaceUri,
+        Glyph,
+        GlyphRef,
+        HKern,
+        MissingGlyph,
+        Text,
+        TextDecoration,
+        TextPath,
+        TRef,
+        TSpan,
+        VKern,
+    )
+
+_LAZY: dict[str, str] = {
+    "Motion": "._motion",
+    "EventStart": "._motion_events",
+    "Accumulate": ".animation",
+    "Additive": ".animation",
+    "Animate": ".animation",
+    "AnimateColor": ".animation",
+    "AnimateMotion": ".animation",
+    "AnimateTransform": ".animation",
+    "AnimationElement": ".animation",
+    "AnimationFill": ".animation",
+    "CalcMode": ".animation",
+    "Ease": ".animation",
+    "MPath": ".animation",
+    "Restart": ".animation",
+    "Set": ".animation",
+    "TransformType": ".animation",
+    "AltGlyph": ".text",
+    "AltGlyphDef": ".text",
+    "AltGlyphItem": ".text",
+    "Font": ".text",
+    "FontFace": ".text",
+    "FontFaceFormat": ".text",
+    "FontFaceName": ".text",
+    "FontFaceSrc": ".text",
+    "FontFaceUri": ".text",
+    "Glyph": ".text",
+    "GlyphRef": ".text",
+    "HKern": ".text",
+    "MissingGlyph": ".text",
+    "Text": ".text",
+    "TextDecoration": ".text",
+    "TextPath": ".text",
+    "TRef": ".text",
+    "TSpan": ".text",
+    "VKern": ".text",
+}
+"""Text and animation names, imported on first use so ``import svgwriter`` skips their modules."""
 
 __all__ = [
     "A",
@@ -195,6 +239,14 @@ __all__ = [
 ]
 
 
+def __getattr__(name: str) -> Any:
+    if name in _LAZY:
+        value = getattr(importlib.import_module(_LAZY[name], __name__), name)
+        globals()[name] = value
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 
-__dir__ = _public_dir(globals())
+__dir__ = _public_dir(globals(), _LAZY)

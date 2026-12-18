@@ -21,7 +21,6 @@ from ...model.elements import (
     StandardInput,
 )
 from ...model.elements.core import Element
-from ...model.theme import Theme
 from ..gradients import blend, metallic
 from ..registry import effect
 from ._constants import (
@@ -143,6 +142,8 @@ def neon(element: Element, *, color: ColorLike | None = None, animate: bool = Tr
     >>> title.stroke.hex
     '#fbbf24'
     """
+    from ...model.theme import Theme
+
     size = fit(element)
     tube = as_color(color if color is not None else Theme.current().palette.accent)
     element.fill = tube.mix("white", NEON_TUBE)

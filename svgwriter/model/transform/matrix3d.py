@@ -8,16 +8,18 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast, overload
 
-import numpy as np
-
 from ..._internal._drawable import Drawable, matrix_picture
+from ..._internal._lazy import lazy_numpy
 from ._constants import EPSILON
 from .matrix import Matrix, Point
 
 if TYPE_CHECKING:
+    import numpy as np
     from numpy.typing import DTypeLike
 
     from ...types import PointsLike
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["Matrix3D"]
 

@@ -9,8 +9,7 @@ import functools
 from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, Any, cast
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ._array_blending import lighten_array, mix_arrays
 from ._constants import COMPACT_LIMIT, EQUAL_DECIMALS, FLOAT32_TOLERANCE
 from ._space import ColorSpace, css_space
@@ -18,7 +17,11 @@ from ._space_arrays import convert_array
 from ._space_info import SPACE_INFO
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from .color import Color
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["ColorArrays", "as_vector", "bound_colors", "colors_of", "equal", "install", "lighten", "mix", "vector"]
 

@@ -6,15 +6,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ..pathdata.data import BBox, PathData
 from ._constants import HALF
 from ._kinds import INSTANCES, TEXTS, Geometry
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ..elements.core import Element
     from ._kinds import Kind
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["ItemMeasures"]
 

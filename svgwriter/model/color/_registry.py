@@ -16,9 +16,8 @@ from os import PathLike
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
 from ..._internal._drawable import Drawable
+from ..._internal._lazy import lazy_numpy
 from ..._internal._registry import Registry
 from ._constants import (
     BUILTIN_PROFILES,
@@ -35,9 +34,13 @@ from ._constants import (
 __all__ = ["PROFILES", "SPACES", "ProfileRegistry", "Space", "SpaceRegistry"]
 
 if TYPE_CHECKING:
-    from ...types import ProfileLike
+    import numpy as np
 
-ArrayConvert = Callable[[np.ndarray], Any]
+    from ...types import ProfileLike
+else:
+    np = lazy_numpy(globals())
+
+ArrayConvert = Callable[["np.ndarray"], Any]
 Range = tuple[float | None, float | None]
 
 

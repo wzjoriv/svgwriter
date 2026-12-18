@@ -7,8 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Any, cast
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ._constants import COLOR_CHANNELS, COORD_TOLERANCE, DEGREES, GAMUT_EPSILON, GAMUT_JND, GAMUT_STEPS
 from ._device import convert_channels
 from ._space import ColorSpace, css_space
@@ -16,12 +15,16 @@ from ._space_arrays import convert_array
 from ._space_info import SPACE_INFO
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ...types import ArrayLike, ColorSpaceName
     from .color import Color
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["VectorMaths"]
 
-ArrayOperation = Callable[[np.ndarray, np.ndarray], np.ndarray]
+ArrayOperation = Callable[["np.ndarray", "np.ndarray"], "np.ndarray"]
 
 
 def _vector_module() -> Any:
@@ -111,7 +114,7 @@ class VectorMaths:
         if theirs is None:
             return NotImplemented
         mine = colors.channels
-        numpy_operation = _NUMPY[operation.__name__]
+        numpy_operation: ArrayOperation = getattr(np, _NUMPY[operation.__name__])
         result = numpy_operation(theirs, mine) if reflected else numpy_operation(mine, theirs)
         return _vector_module().vector(np.array(result, dtype=float), colors._alpha, colors.space)
 
@@ -158,9 +161,8 @@ class VectorMaths:
         return self.composite(backdrop, mode, opacity=opacity)
 
 
-_NUMPY: dict[str, ArrayOperation] = {"_add": np.add, "_subtract": np.subtract, "_multiply": np.multiply,
-                                     "_divide": np.divide}
-"""The array form of each single-colour channel operation."""
+_NUMPY: dict[str, str] = {"_add": "add", "_subtract": "subtract", "_multiply": "multiply", "_divide": "divide"}
+"""The numpy name of the array form of each single-colour channel operation."""
 _MIXED: dict[str, str] = {"_add": "cannot add a {other} colour to a {mine} colour",
                           "_subtract": "cannot subtract a {other} colour from a {mine} colour",
                           "_multiply": "cannot multiply a {mine} colour by a {other} colour",

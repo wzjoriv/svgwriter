@@ -8,9 +8,8 @@ from collections.abc import Mapping
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any, Literal
 
-import numpy as np
-
 from ..._internal._drawable import Drawable, color_swatch
+from ..._internal._lazy import lazy_numpy
 from ..._internal._typing import N
 from ._adjust import ColorAdjustments
 from ._blending import ColorBlending
@@ -36,7 +35,11 @@ from ._vector import ColorArrays, equal, install
 from ._vector_shapes import VectorShapes
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ...types import AlphaLike, ArrayLike, ColorLike, ColorSpaceName, ProfileLike
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["Color", "as_color", "clamp", "parse_color"]
 

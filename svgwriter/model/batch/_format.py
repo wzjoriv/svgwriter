@@ -4,12 +4,18 @@ Column text: numbers, strings, transforms and point lists formatted for many ite
 
 from __future__ import annotations
 
-import numpy as np
+from typing import TYPE_CHECKING
 
 from ..._internal._escape import escape_attribute
+from ..._internal._lazy import lazy_numpy
 from ..._internal._numbers import format_number
 from ..attributes.values import format_value
 from ._constants import EXACT_INTEGER
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["constant", "matrix_texts", "number_texts", "point_texts", "value_texts"]
 

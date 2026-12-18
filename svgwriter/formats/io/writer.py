@@ -19,12 +19,12 @@ from ..._internal._constants import (
     XLINK_NS,
 )
 from ..._internal._escape import escape_attribute, escape_text
+from ..._internal._lazy import loaded_instance
 from ..._internal._render._perspective import baked_stand_in, needs_baking
 from ..._internal._sentinels import MISSING, MissingType
 from ...model.attributes.protocols import TextSink
 from ...model.attributes.rules import frozen_rules
 from ...model.attributes.values import format_value
-from ...model.batch import Batch
 from ...model.color import Color
 from ...model.elements.core import Element
 from ...model.pathdata.data import PathData
@@ -138,7 +138,8 @@ class Writer:
         namespace = getattr(element, "namespace", None)
         tag = f"{names[namespace]}:{element.tag}" if namespace in names else element.tag
         yield pad + self._open_tag(element, extra, names, tag)
-        items = element.item_markup(opts.precision) if isinstance(element, Batch) else []
+        batch = loaded_instance(element, "svgwriter.model.batch._batch", "Batch")
+        items = element.item_markup(opts.precision) if batch else []
         lead, self._lead = (self._lead, []) if depth == 0 else ([], self._lead)
         if not element.children and not items and not lead:
             yield "/>"

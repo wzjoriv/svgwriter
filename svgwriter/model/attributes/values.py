@@ -7,12 +7,17 @@ from __future__ import annotations
 import enum
 from collections.abc import Mapping
 from functools import singledispatch
-
-import numpy as np
+from typing import TYPE_CHECKING
 
 from ..._internal._constants import DEFAULT_PRECISION
+from ..._internal._lazy import lazy_numpy
 from ..._internal._numbers import format_number
 from .protocols import SupportsSVG
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["format_value"]
 
@@ -50,6 +55,8 @@ def format_value(value: object, precision: int = DEFAULT_PRECISION) -> str:
     >>> format_value([(1, 2), (3, 4)])
     '1,2 3,4'
     """
+    if type(value).__module__ == "numpy" and _register_numpy():
+        return format_value(value, precision)
     if isinstance(value, SupportsSVG):
         return value.svg_value(precision)
     return str(value)
@@ -94,16 +101,23 @@ def _format_sequence(value: tuple[object, ...] | list[object], precision: int = 
     return " ".join(parts)
 
 
-@format_value.register(np.ndarray)
 def _format_array(value: np.ndarray, precision: int = DEFAULT_PRECISION) -> str:
     if value.ndim == 2:
         return " ".join(",".join(format_number(float(v), precision) for v in row) for row in value)
     return " ".join(format_number(float(v), precision) for v in value.ravel())
 
 
-@format_value.register(np.generic)
 def _format_scalar(value: np.generic, precision: int = DEFAULT_PRECISION) -> str:
     return format_value(value.item(), precision)
+
+
+def _register_numpy() -> bool:
+    """Register the array and numpy scalar forms on first sight of one, so importing this module needs no numpy."""
+    if np.ndarray in format_value.registry:
+        return False
+    format_value.register(np.ndarray, _format_array)
+    format_value.register(np.generic, _format_scalar)
+    return True
 
 
 @format_value.register(Mapping)

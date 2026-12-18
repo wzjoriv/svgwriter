@@ -11,9 +11,8 @@ from typing import TYPE_CHECKING
 
 from ..._internal._presets import FILTERS, PATTERNS
 from ...model.color.color import as_color
-from ...model.elements import Animate, FeDistantLight, FeOffset, FeSpotLight, FeTurbulence, Filter
+from ...model.elements import FeDistantLight, FeOffset, FeSpotLight, FeTurbulence, Filter
 from ...model.elements.core import Element
-from ...model.theme import Theme
 from ..gradients import blend, metallic
 from ..registry import effect
 from ._constants import (
@@ -83,6 +82,8 @@ def glass(element: Element, *, tint: ColorLike | None = None, animate: bool = Tr
     SVG cannot blur what lies behind an element, so the glass is a translucent sheen rather than frosted
     backdrop; it reads best over a colorful background.
     """
+    from ...model.theme import Theme
+
     size = fit(element)
     glass_tint = as_color(tint if tint is not None else Theme.current().palette.surface)
     clear, sheen = GLASS_TINT
@@ -119,6 +120,8 @@ def embossed(element: Element, *, base: ColorLike | None = None, animate: bool =
     >>> badge.fill.element.tag, "feTurbulence" in [child.tag for child in badge.get("filter").element]
     ('linearGradient', True)
     """
+    from ...model.theme import Theme
+
     size = fit(element)
     metal = as_color(base if base is not None else Theme.current().palette.muted)
     element.fill = metallic(metal)
@@ -157,6 +160,8 @@ def sticker(element: Element, *, border: ColorLike = STICKER_BORDER, color: Colo
     >>> label.get("paint-order"), label.stroke.hex
     ('stroke', '#ffffff')
     """
+    from ...model.theme import Theme
+
     size = fit(element)
     if color is not None:
         element.fill = color
@@ -203,6 +208,8 @@ def retro_print(element: Element, *, ink: ColorLike | None = None, paper: ColorL
     >>> poster.fill.element.tag, poster.stroke.hex
     ('pattern', '#dc143c')
     """
+    from ...model.theme import Theme
+
     size = fit(element)
     color = as_color(ink if ink is not None else Theme.current().palette.primary)
     gap, radius = RETRO_DOTS
@@ -237,6 +244,8 @@ def spotlight(element: Element, *, color: ColorLike | None = None, animate: bool
     >>> stage.get("filter").element.children[0].children[0].tag
     'feSpotLight'
     """
+    from ...model.theme import Theme
+
     light = as_color(color if color is not None else Theme.current().palette.accent).mix("white", SPOTLIGHT_TINT)
     start, middle, _ = SPOTLIGHT_SWEEP
     y, height, focus, cone = SPOTLIGHT_BEAM
@@ -245,6 +254,8 @@ def spotlight(element: Element, *, color: ColorLike | None = None, animate: bool
     lamp = _first(lit, FeSpotLight)
     lamp.set("pointsAtX", middle)
     if animate:
+        from ...model.elements.animation import Animate
+
         values = ";".join(f"{value:g}" for value in SPOTLIGHT_SWEEP)
         for attribute in ("x", "pointsAtX"):
             lamp.append(Animate(attribute_name=attribute, values=values, dur=SPOTLIGHT_DURATION,
