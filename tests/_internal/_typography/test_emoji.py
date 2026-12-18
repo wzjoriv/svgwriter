@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import zipfile
+from typing import Any
 
 import numpy as np
 import pytest
@@ -30,7 +31,7 @@ pytestmark = pytest.mark.skipif(
     reason="no colour emoji font installed (Segoe UI Emoji, Apple Color Emoji or fonts-noto-color-emoji)")
 
 
-def _doc(text: str = LINE, **attributes: object) -> svg.Document:
+def _doc(text: str = LINE, **attributes: Any) -> svg.Document:
     doc = svg.Document(400, 60)
     doc.text(text, x=10, y=40, font_size=28, **attributes)
     return doc

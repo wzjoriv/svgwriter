@@ -2,13 +2,14 @@
 
 import io
 import zipfile
+from xml.etree import ElementTree
 
 import numpy as np
 import pytest
-from lxml import etree
 
 import svgwriter as svg
 from svgwriter._internal._flat._text_runs import text_runs
+from svgwriter._internal._typography._font_constants import LIGATURE_FEATURES
 from svgwriter._internal._typography._fonts import font_for
 from svgwriter._internal._typography._shaping import harfbuzz, ligature_features, shape_ligatures
 from svgwriter.formats.export._office._docx import word_ligatures
@@ -25,7 +26,7 @@ def _family():
     for family in CANDIDATES:
         font = font_for("f", family, 40)
         if font.getTypeface().getFamilyName() == family and shape_ligatures(
-                "ffi", font, ligature_features("normal")) is not None:
+                "ffi", font, dict(LIGATURE_FEATURES)) is not None:
             return family
     pytest.skip("no installed font with ligatures")
 
@@ -67,9 +68,10 @@ def test_an_unknown_keyword_is_refused():
 
 def test_ligatures_join_letters_into_one_glyph(family):
     joined = _text(family, font_variant_ligatures="normal").layout()
-    starts = [box for box in joined if box.ligature is not None]
-    assert starts and all(box.char == "f" and len(box.ligature.text) > 1 for box in starts)
-    first = joined.index(starts[0])
+    starts = [index for index, box in enumerate(joined) if box.ligature is not None]
+    assert starts and {joined[index].char for index in starts} == {"f"}
+    assert all(len(box.ligature.text) > 1 for box in joined if box.ligature is not None)
+    first = starts[0]
     follower = joined[first + 1]
     assert follower.advance == 0 and not len(follower.outline)
     assert _end(_text(family, font_variant_ligatures="normal")) < _end(_text(family))
@@ -94,8 +96,9 @@ def test_measuring_and_outlines_follow_the_keyword(family):
     width = text_width(SAMPLE, family, 40, font_variant_ligatures="normal")
     assert width == pytest.approx(_end(_text(family, font_variant_ligatures="normal")) - 10)
     assert width < text_width(SAMPLE, family, 40)
-    assert (text_outline(SAMPLE, font_family=family, size=40, font_variant_ligatures="normal").bbox.width
-            < text_outline(SAMPLE, font_family=family, size=40).bbox.width)
+    joined = text_outline(SAMPLE, font_family=family, size=40, font_variant_ligatures="normal").bbox
+    plain = text_outline(SAMPLE, font_family=family, size=40).bbox
+    assert joined is not None and plain is not None and joined.width < plain.width
 
 
 def _document(family, **style):
@@ -114,7 +117,7 @@ def test_png_draws_the_ligature_glyphs(family):
 def test_pdf_draws_the_ligature_glyphs_as_text(family):
     plain = _document(family).export("pdf")
     joined = _document(family, font_variant_ligatures="normal").export("pdf")
-    assert joined != plain and joined.startswith(b"%PDF")
+    assert isinstance(joined, bytes) and joined != plain and joined.startswith(b"%PDF")
 
 
 def test_eps_shares_a_ligature_width_among_its_letters(family):
@@ -145,11 +148,13 @@ def test_word_writes_and_reads_ligatures(value, written, read):
     doc = svg.Document(300, 60)
     doc.add(svg.Text("office", x=10, y=40, font_size=30, font_variant_ligatures=value))
     data = doc.export("docx")
+    assert isinstance(data, bytes)
     with zipfile.ZipFile(io.BytesIO(data)) as package:
-        body = etree.fromstring(package.read("word/document.xml"))
+        body = ElementTree.fromstring(package.read("word/document.xml"))
     w14 = "{http://schemas.microsoft.com/office/word/2010/wordml}"
     assert [node.get(f"{w14}val") for node in body.iter(f"{w14}ligatures")] == ([written] if written else [])
     back = svg.formats.reader("docx").read(data)
+    assert isinstance(back, svg.Document)
     spans = [node for node in back.root.iter() if node.tag == "tspan"]
     found = {str(span.computed("font-variant-ligatures", "")) for span in spans}
     assert found == {read or ""}

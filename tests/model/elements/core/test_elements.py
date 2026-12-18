@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 import svgwriter as svg
@@ -309,7 +311,8 @@ class TestStructure:
         assert not hasattr(svg, "Script") and not hasattr(svg, "ForeignObject") and not hasattr(svg, "Cursor")
         for name in ("onclick", "onload"):
             with pytest.raises(ValueError, match="static graphics"):
-                svg.Rect(**{name: "x"})
+                attributes: dict[str, Any] = {name: "x"}
+                svg.Rect(**attributes)
         parsed = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/><rect onclick="go()" cursor="help"/></svg>')
         assert isinstance(parsed.children[0], UnknownElement)
         assert parsed.find(svg.Rect).attributes == {"cursor": "help"}  # type: ignore[union-attr]
