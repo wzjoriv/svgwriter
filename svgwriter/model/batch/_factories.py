@@ -1,5 +1,5 @@
 """
-Making batches: circles, dots, rects, lines, polylines, texts and instances of any element.
+Making batches: circles, ellipses, dots, rects, lines, polylines, polygons, texts and instances of any element.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from ..attributes.names import KNOWN_ATTRIBUTES, svg_name
 from ._batch import Batch
 from ._columns import broadcast, frozen
 from ._constants import DEFAULT_DOT_SIZE, HALF, IDENTITY_ROW
-from ._kinds import CIRCLES, INSTANCES, LINES, POLYGONS, POLYLINES, RECTS, TEXTS
+from ._kinds import CIRCLES, ELLIPSES, INSTANCES, LINES, POLYGONS, POLYLINES, RECTS, TEXTS
 from ._transforms import compose
 
 if TYPE_CHECKING:
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 else:
     np = lazy_numpy(globals())
 
-__all__ = ["circles", "instances", "lines", "points", "polylines", "rects", "texts"]
+__all__ = ["circles", "ellipses", "instances", "lines", "points", "polygons", "polylines", "rects", "texts"]
 
 
 def _attributes(given: dict[str, Any], **named: Any) -> dict[str, Any]:
@@ -78,6 +78,48 @@ def circles(cx: ArrayLike, cy: ArrayLike, r: ArrayLike = 1.0, *, fill: Any = Non
     columns = broadcast({"cx": cx, "cy": cy, "r": r}, _attributes(attributes, fill=fill, stroke=stroke,
                                                                      opacity=opacity))
     return Batch._create(CIRCLES, columns)
+
+
+def ellipses(cx: ArrayLike, cy: ArrayLike, rx: ArrayLike, ry: ArrayLike, *, fill: Any = None, stroke: Any = None,
+             opacity: ArrayLike | None = None, **attributes: Any) -> Batch:
+    """Many ellipses at once, broadcast as in :func:`circles`.
+
+    Parameters
+    ----------
+    cx, cy : float or array_like
+        Centers.
+    rx, ry : float or array_like
+        Radii along x and y.
+    fill, stroke : paint, list of colors or array, optional
+        As for :func:`circles`. Default to None.
+    opacity : float or array_like, optional
+        Opacity of each item. Defaults to None.
+    **attributes
+        Any other SVG attribute in Python spelling, shared or one value per item.
+
+    Returns
+    -------
+    Batch
+        A compact batch of ``<ellipse>`` items.
+
+    Raises
+    ------
+    ValueError
+        If the arguments do not broadcast together.
+    TypeError
+        If a keyword is not an SVG attribute.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import svgwriter as svg
+    >>> petals = svg.batch.ellipses(np.zeros(6), -6, 2, 6, fill="orchid").rotate(np.arange(6) * 60, about=(0, 0))
+    >>> len(petals), petals.item_markup()[1]
+    (6, '<ellipse cx="0" cy="-6" rx="2" ry="6" transform="matrix(0.5 0.866 -0.866 0.5 0 0)"/>')
+    """
+    columns = broadcast({"cx": cx, "cy": cy, "rx": rx, "ry": ry},
+                        _attributes(attributes, fill=fill, stroke=stroke, opacity=opacity))
+    return Batch._create(ELLIPSES, columns)
 
 
 def points(x: ArrayLike, y: ArrayLike, size: ArrayLike = DEFAULT_DOT_SIZE, *, fill: Any = None,
@@ -185,16 +227,23 @@ def lines(x1: ArrayLike, y1: ArrayLike, x2: ArrayLike, y2: ArrayLike, *, stroke:
     return Batch._create(LINES, columns)
 
 
-def polylines(points: Any, *, closed: bool = False, fill: Any = None, stroke: Any = None,
-              opacity: ArrayLike | None = None, **attributes: Any) -> Batch:
-    """Many polylines (or, *closed*, polygons) with any number of vertices each.
+def _point_lists(points: Any, what: str) -> tuple[np.ndarray, np.ndarray]:
+    vertices = [np.asarray(item, dtype=float).reshape(-1, 2) for item in points]
+    if any(len(item) == 0 for item in vertices):
+        raise ValueError(f"every {what} needs at least one vertex")
+    counts = np.array([len(item) for item in vertices], dtype=np.int64)
+    offsets = frozen(np.concatenate([[0], np.cumsum(counts)]))
+    return frozen(np.concatenate(vertices) if vertices else np.zeros((0, 2))), offsets
+
+
+def polylines(points: Any, *, fill: Any = None, stroke: Any = None, opacity: ArrayLike | None = None,
+              **attributes: Any) -> Batch:
+    """Many open polylines with any number of vertices each.
 
     Parameters
     ----------
     points : array_like or sequence of array_like
         An ``(N, K, 2)`` array, or a list of ``(K_i, 2)`` vertex arrays of different lengths.
-    closed : bool, optional
-        Make ``<polygon>`` items. Defaults to False.
     fill, stroke : paint, list of colors or array, optional
         As for :func:`circles`. Default to None.
     opacity : float or array_like, optional
@@ -205,12 +254,16 @@ def polylines(points: Any, *, closed: bool = False, fill: Any = None, stroke: An
     Returns
     -------
     Batch
-        A compact batch of ``<polyline>`` or ``<polygon>`` items.
+        A compact batch of ``<polyline>`` items.
 
     Raises
     ------
     ValueError
         If an item has no vertices or a vertex is not an ``(x, y)`` pair.
+
+    See Also
+    --------
+    polygons : Closed outlines.
 
     Examples
     --------
@@ -219,14 +272,50 @@ def polylines(points: Any, *, closed: bool = False, fill: Any = None, stroke: An
     >>> marks.item_markup()
     ['<polyline points="0,0 5,5"/>', '<polyline points="0,5 2,0 4,5"/>']
     """
-    vertices = [np.asarray(item, dtype=float).reshape(-1, 2) for item in points]
-    if any(len(item) == 0 for item in vertices):
-        raise ValueError("every polyline needs at least one vertex")
-    counts = np.array([len(item) for item in vertices], dtype=np.int64)
-    offsets = frozen(np.concatenate([[0], np.cumsum(counts)]))
-    flat = frozen(np.concatenate(vertices) if vertices else np.zeros((0, 2)))
-    columns = broadcast({}, _attributes(attributes, fill=fill, stroke=stroke, opacity=opacity), count=len(vertices))
-    return Batch._create(POLYGONS if closed else POLYLINES, columns, points=flat, offsets=offsets)
+    flat, offsets = _point_lists(points, "polyline")
+    columns = broadcast({}, _attributes(attributes, fill=fill, stroke=stroke, opacity=opacity), count=len(offsets) - 1)
+    return Batch._create(POLYLINES, columns, points=flat, offsets=offsets)
+
+
+def polygons(points: Any, *, fill: Any = None, stroke: Any = None, opacity: ArrayLike | None = None,
+             **attributes: Any) -> Batch:
+    """Many closed polygons with any number of vertices each.
+
+    Parameters
+    ----------
+    points : array_like or sequence of array_like
+        An ``(N, K, 2)`` array, or a list of ``(K_i, 2)`` vertex arrays of different lengths.
+    fill, stroke : paint, list of colors or array, optional
+        As for :func:`circles`. Default to None.
+    opacity : float or array_like, optional
+        Opacity of each item. Defaults to None.
+    **attributes
+        Any other SVG attribute in Python spelling, shared or one value per item.
+
+    Returns
+    -------
+    Batch
+        A compact batch of ``<polygon>`` items.
+
+    Raises
+    ------
+    ValueError
+        If an item has no vertices or a vertex is not an ``(x, y)`` pair.
+
+    See Also
+    --------
+    polylines : Open outlines.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> tiles = svg.batch.polygons([[(0, 0), (4, 0), (2, 3)], [(6, 0), (9, 0), (9, 3), (6, 3)]], fill=["gold", "teal"])
+    >>> tiles.item_markup()[1]
+    '<polygon fill="#008080" points="6,0 9,0 9,3 6,3"/>'
+    """
+    flat, offsets = _point_lists(points, "polygon")
+    columns = broadcast({}, _attributes(attributes, fill=fill, stroke=stroke, opacity=opacity), count=len(offsets) - 1)
+    return Batch._create(POLYGONS, columns, points=flat, offsets=offsets)
 
 
 def texts(text: Any, x: ArrayLike, y: ArrayLike, *, fill: Any = None, opacity: ArrayLike | None = None,

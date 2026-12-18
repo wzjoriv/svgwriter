@@ -29,10 +29,12 @@ flattened in order.
 | Factory | Items |
 | --- | --- |
 | `svg.batch.circles(cx, cy, r)` | `<circle>` |
+| `svg.batch.ellipses(cx, cy, rx, ry)` | `<ellipse>` |
 | `svg.batch.points(x, y, size=2)` | dots: circles of diameter `size` |
 | `svg.batch.rects(x, y, width, height, rx=None, ry=None)` | `<rect>` |
 | `svg.batch.lines(x1, y1, x2, y2)` | `<line>` |
-| `svg.batch.polylines(points, closed=False)` | `<polyline>` (`<polygon>` when closed), any vertex count each |
+| `svg.batch.polylines(points)` | `<polyline>`, any vertex count each |
+| `svg.batch.polygons(points)` | `<polygon>`, any vertex count each |
 | `svg.batch.texts(text, x, y)` | `<text>`; the strings broadcast too |
 | `svg.batch.instances(shape, x, y, angle=0, scale=1)` | `<use>` copies of any element |
 

@@ -34,7 +34,9 @@ def pixels(element):
     lambda: svg.batch.points(np.arange(5.5, step=0.5), -1.25, 3, fill="red"),
     lambda: svg.batch.rects(RNG.uniform(0, 99, 8), 2, 5.5, [[1], [2]], rx=1, stroke="navy"),
     lambda: svg.batch.lines(0, 0, RNG.normal(size=6), RNG.normal(size=6), stroke_width=[1, 2, 3, 1, 2, 3]),
-    lambda: svg.batch.polylines([RNG.uniform(0, 9, (k, 2)) for k in (1, 2, 7)], closed=True),
+    lambda: svg.batch.polygons([RNG.uniform(0, 9, (k, 2)) for k in (1, 2, 7)]),
+    lambda: svg.batch.polylines([RNG.uniform(0, 9, (k, 2)) for k in (3, 4)], fill="none", stroke="black"),
+    lambda: svg.batch.ellipses(RNG.uniform(0, 99, 6), 50, RNG.uniform(1, 9, 6), [[2], [4]][0], fill="teal"),
     lambda: svg.batch.texts(["a", "b & c", "<d>"], [0, 10, 20], 5, font_size=7, text_anchor="middle"),
 ])
 def test_compact_markup_matches_elements_made_one_by_one(make):

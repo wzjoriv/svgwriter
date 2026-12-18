@@ -36,7 +36,7 @@ _BESIDE_ITEMS = frozenset({"defs", "desc", "metadata", "script", "style", "title
 
 
 class Batch(ItemTransforms, ItemMeasures, Group):
-    """A ``<g>`` of many similar items (circles, rects, lines, polylines, texts or instances).
+    """A ``<g>`` of many similar items (circles, ellipses, rects, lines, polylines, polygons, texts or instances).
 
     Made by :func:`~svgwriter.model.batch.circles` and the other factories of
     :mod:`svgwriter.batch <svgwriter.model.batch>`. While *compact* the items live as numpy
