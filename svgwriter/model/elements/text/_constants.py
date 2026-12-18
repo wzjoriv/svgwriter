@@ -17,6 +17,7 @@ __all__ = [
     "DEFAULT_FONT_SIZE",
     "DECORATION_OFFSETS",
     "DECORATION_THICKNESS",
+    "GLYPH_PROPERTIES",
     "JOINING_RANGES",
     "NORMAL_SPACING",
     "PERCENT",
@@ -61,3 +62,5 @@ DECORATION_THICKNESS: Final = 1 / 14
 """Thickness of a ``text-decoration`` line, in em."""
 DECORATION_OFFSETS: Final = {"underline": 0.12, "line-through": -0.3, "overline": -0.8}
 """Centre of each ``text-decoration`` line below (positive) or above the baseline, in em."""
+GLYPH_PROPERTIES: Final = frozenset({"paint-order"})
+"""Properties beyond the SVG 1.1 presentation attributes that text outlines carry from their run."""

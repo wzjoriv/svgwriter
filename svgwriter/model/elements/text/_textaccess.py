@@ -14,7 +14,7 @@ from ...transform.matrix import Point
 from ..core import Element
 from ._character import Character, CharacterRange
 from ._clusters import cluster_bounds
-from ._constants import DECORATION_OFFSETS, DECORATION_THICKNESS
+from ._constants import DECORATION_OFFSETS, DECORATION_THICKNESS, GLYPH_PROPERTIES
 from ._parts import part_layers, parts, type_out
 from ._selection import CharacterSelection
 from ._textlayout import collect, layout
@@ -29,6 +29,8 @@ if TYPE_CHECKING:
 
 
 __all__ = ["TextAccess"]
+
+RUN_PROPERTIES = PRESENTATION_ATTRIBUTES | GLYPH_PROPERTIES
 
 
 def _positions(index: Sequence[int] | Sequence[bool], count: int) -> list[int]:
@@ -268,10 +270,10 @@ class TextAccess(_Host):
             chain.append(node)
             node = node.parent
         style = {k: v for k, v in self.attributes.items()
-                 if k in PRESENTATION_ATTRIBUTES and k not in self.geometry_attributes and k != "clip-path"}
+                 if k in RUN_PROPERTIES and k not in self.geometry_attributes and k != "clip-path"}
         for element in reversed(chain):
             style.update((k, v) for k, v in element.attributes.items()
-                         if k in PRESENTATION_ATTRIBUTES and k not in self.geometry_attributes)
+                         if k in RUN_PROPERTIES and k not in self.geometry_attributes)
         return style
 
     def _styled_path(self, data: PathData, source: Element | None = None) -> Path:
