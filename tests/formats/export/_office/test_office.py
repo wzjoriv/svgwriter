@@ -1,5 +1,7 @@
 import io
+import re
 import sys
+import zipfile
 
 import numpy as np
 import pytest
@@ -66,3 +68,18 @@ def test_pptx_read_back_keeps_the_page_size(size):
     assert (back.root.width, back.root.height) == pytest.approx(size)
     path = next(e for e in back if e.tag == "path")
     assert path.bbox.width / back.root.view_box.width * size[0] == pytest.approx(30, rel=0.01)
+
+
+def test_docx_stacks_text_above_earlier_shapes_in_word_z_order():
+    pytest.importorskip("docx")
+
+    doc = svg.Document(100, 50)
+    doc.rect(0, 0, 100, 50, fill="#ddeeff")
+    doc.text("Hi", 10, 30)
+    data = svg.export.export(doc, "docx")
+    assert isinstance(data, bytes)
+    xml = zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml").decode()
+    heights = [int(value) for value in re.findall(r'relativeHeight="(\d+)"', xml)]
+    assert len(heights) == 2 and heights == sorted(heights)
+    assert min(heights) >= 0x0F000000
+    assert 'behindDoc="0"' in xml

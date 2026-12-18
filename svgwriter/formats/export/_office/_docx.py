@@ -25,6 +25,7 @@ from ._constants import (
     WORD_KERN_ALL,
     WP,
     WPS,
+    Z_ORDER_BASE,
 )
 from ._drawingml import gradient_xml, line_style
 from ._pptx_shapes import geometry_xml
@@ -94,7 +95,7 @@ def _anchor(number: int, name: str, x: float, y: float, width: float, height: fl
     uri = PIC if graphic.startswith("<pic:") else WPS
     description = f" descr={quoteattr(alt_text)}" if alt_text else ""
     drawing = (
-        f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{number}" '
+        f'<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="{Z_ORDER_BASE + number}" '
         f'behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/>'
         f'<wp:positionH relativeFrom="column"><wp:posOffset>{left}</wp:posOffset></wp:positionH>'
         f'<wp:positionV relativeFrom="paragraph"><wp:posOffset>{top}</wp:posOffset></wp:positionV>'
