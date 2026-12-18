@@ -11,8 +11,10 @@ from typing import Final
 __all__ = [
     "ARC_FLAG_POSITIONS",
     "ARC_SAMPLES",
+    "ARC_TURN_SPAN",
     "ARITY",
     "BOX_POINTS",
+    "CURVE_EPSILON",
     "CURVE_SAMPLES",
     "FULL_CIRCLE",
     "FULL_TURN",
@@ -29,6 +31,10 @@ QUARTER_TURN: Final = 90.0
 
 CURVE_SAMPLES: Final = 16
 ARC_SAMPLES: Final = 32
+ARC_TURN_SPAN: Final = 4
+"""Half-turns either side of an extreme angle searched for its repeats inside an arc's sweep."""
+CURVE_EPSILON: Final = 1e-12
+"""Below this a curve coefficient counts as zero (the curve is of lower degree along that axis)."""
 IMPLIED: Final = {"M": "L", "m": "l"}
 BOX_POINTS: Final[dict[str, tuple[float, float]]] = {
     "center": (0.5, 0.5),
