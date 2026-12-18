@@ -122,6 +122,7 @@ def _objects() -> dict[str, object]:
         "aspect_slice": PreserveAspectRatio.from_string("xMinYMax slice"),
         "aspect_none": PreserveAspectRatio.from_string("none"),
         "face_metrics": FaceMetrics(1000, 800, 200, 500, 700),
+        "face_metrics_of_face": Typeface("Arial").faces[0].metrics,
         "glyph_box": layout_glyphs("g", size=40)[0],
         "corner": corners("M0 0 L10 0 L10 10")[0],
         "motion": dot.animate,
@@ -280,3 +281,9 @@ def test_motion_timeline_names_each_animated_attribute():
     dot.animate.fade_in(1).pulse(begin=1)
     markup = dot.animate._repr_svg_() or ""
     assert ">opacity<" in markup and ">transform<" in markup and "repeats" in markup
+
+
+def test_face_metrics_preview_draws_sample_letters_and_a_negative_descent():
+    metrics = Typeface("Arial").faces[0].metrics
+    markup = metrics._repr_svg_() or ""
+    assert ">Hxgd<" in markup and f">-{metrics.descent:g}<" in markup

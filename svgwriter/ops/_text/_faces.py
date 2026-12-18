@@ -60,6 +60,9 @@ class FaceMetrics:
         Height of lowercase ``x``.
     cap_height : float
         Height of flat capitals.
+    face : Face, optional
+        The face measured, which the preview draws its sample letters in; ignored when comparing.
+        Defaults to None.
 
     Examples
     --------
@@ -73,6 +76,7 @@ class FaceMetrics:
     descent: float
     x_height: float
     cap_height: float
+    face: Face | None = field(default=None, compare=False, repr=False)
 
     def __svgwriter__(self) -> Any:
         """Lines at the ascent, cap height, x-height, baseline and descent (``doc.add(metrics)``, notebook display)."""
@@ -104,7 +108,7 @@ class FaceMetrics:
         """
         scale = size / self.units_per_em
         return FaceMetrics(self.units_per_em, self.ascent * scale, self.descent * scale,
-                           self.x_height * scale, self.cap_height * scale)
+                           self.x_height * scale, self.cap_height * scale, self.face)
 
 
 def _font_of(typeface: Any, size: float) -> Any:
@@ -275,7 +279,8 @@ class Face(Drawable):
         """
         units = self.typeface.getUnitsPerEm()
         found = _font_of(self.typeface, units).getMetrics()
-        return FaceMetrics(units, *(round(value) for value in (-found.fAscent, found.fDescent, found.fXHeight, found.fCapHeight)))
+        return FaceMetrics(units, round(-found.fAscent), round(found.fDescent), round(found.fXHeight),
+                           round(found.fCapHeight), self)
 
     def at(self, weight: float | None = None, *, axes: Mapping[str, float] | None = None) -> Face:
         """This face pinned to one weight of its range and to other axis values (a variable instance).

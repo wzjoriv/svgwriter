@@ -24,6 +24,7 @@ from ._constants import (
     HIGHLIGHT,
     LABEL_SIZE,
     METRICS_EM,
+    METRICS_SAMPLE,
     METRICS_WIDTH,
     OUTLINE,
     PICTURE_BOX,
@@ -205,20 +206,34 @@ def aspect_picture(rule: Any) -> Any:
 
 
 def metrics_picture(metrics: Any) -> Any:
-    """The em scaled to 160 px with a labelled line at the ascent, cap height, x-height, baseline and descent."""
+    """The em scaled to 120 px with a labelled line at the ascent, cap height, x-height, baseline and descent.
+
+    Metrics read from a face show sample letters in it, resting on the baseline; the descent is written
+    negative, as it lies below the baseline.
+    """
     scale = METRICS_EM / (metrics.units_per_em or 1)
     group = _group()
     lines = (("ascent", -metrics.ascent), ("cap height", -metrics.cap_height), ("x-height", -metrics.x_height),
              ("baseline", 0.0), ("descent", metrics.descent))
     top, bottom = -metrics.ascent * scale, metrics.descent * scale
-    group.rect(0, top, METRICS_WIDTH, bottom - top, fill="#f3f3f3")
+    background = group.rect(0, top, METRICS_WIDTH, bottom - top, fill="#f3f3f3")
+    width = METRICS_WIDTH
+    face = metrics.face
+    if face is not None:
+        weight = face.weight[0] if isinstance(face.weight, tuple) else face.weight
+        sample = group.text(METRICS_SAMPLE, x=LABEL_SIZE, y=0, font_family=face.family, font_size=METRICS_EM,
+                            font_weight=f"{weight:g}", font_style=face.style, fill=OUTLINE, fill_opacity=0.85)
+        box = sample.visual_bbox
+        if box is not None:
+            width = max(width, box.x + box.width + LABEL_SIZE)
+    background.set("width", width)
     for name, value in lines:
         y = value * scale
         strong = name == "baseline"
-        group.line(0, y, METRICS_WIDTH, y, stroke=OUTLINE if strong else GHOST,
+        group.line(0, y, width, y, stroke=OUTLINE if strong else GHOST,
                    stroke_width=STROKE * (1.5 if strong else 1), stroke_dasharray=None if strong else "3 2")
-        _label(group, name, METRICS_WIDTH + LABEL_SIZE / 2, y + LABEL_SIZE * 0.35)
-        _label(group, _number(abs(value)), METRICS_WIDTH + LABEL_SIZE * 6.5, y + LABEL_SIZE * 0.35, fill=GHOST,
+        _label(group, name, width + LABEL_SIZE / 2, y + LABEL_SIZE * 0.35)
+        _label(group, _number(-value + 0.0), width + LABEL_SIZE * 6.5, y + LABEL_SIZE * 0.35, fill=GHOST,
                size=LABEL_SIZE * 0.9)
     _label(group, f"{_number(metrics.units_per_em)} units per em", 0, bottom + LABEL_SIZE * 1.6, fill=GHOST)
     return group
