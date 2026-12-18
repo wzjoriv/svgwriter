@@ -92,3 +92,17 @@ def test_stroked_text_keeps_its_outline_in_powerpoint() -> None:
     with zipfile.ZipFile(io.BytesIO(doc.export("pptx"))) as deck:
         slide = deck.read("ppt/slides/slide1.xml").decode()
     assert '<a:ln w="' in slide and slide.index("<a:ln") < slide.index('<a:solidFill><a:srgbClr val="FFFF00"')
+
+
+def test_typewriter_on_a_shape_says_it_types_text() -> None:
+    with pytest.raises(TypeError, match="<text>.*not <rect>"):
+        svg.rect(0, 0, 4, 4).animate.typewriter(1)
+
+
+def test_unstyled_text_names_the_font_it_is_drawn_in() -> None:
+    doc = svg.Document(40, 20)
+    doc.text("a", x=0, y=10)
+    assert 'font-family="sans-serif"' in doc.to_string() and doc.root.get("font-family") is None
+    styled = svg.Document(40, 20)
+    styled.text("a", x=0, y=10, font_family="serif")
+    assert "sans-serif" not in styled.to_string()
