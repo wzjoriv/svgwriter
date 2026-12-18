@@ -12,7 +12,7 @@ Skills from this module: paths (lesson 1), points along a path (lesson 2) and me
 import svgwriter as svg
 ```
 
-Every icon is drawn on the same 48 by 48 square in one colour, so the set looks like it belongs together.
+Every icon is drawn on the same 48 by 48 square in one color, so the set looks like it belongs together.
 `show` puts one icon on a tile so you can look at it alone.
 
 ```python

@@ -29,7 +29,7 @@ A stack's main axis runs along its children; the cross axis runs across them.
 
 | Argument | Values | Meaning |
 | --- | --- | --- |
-| `gap` | length | space between neighbours |
+| `gap` | length | space between neighbors |
 | `padding` | length, `(vertical, horizontal)` or `(top, right, bottom, left)` | space inside the edges, as in CSS |
 | `align` | `"start"`, `"center"`, `"end"`, `"stretch"` | placement across the axis (CSS `align-items`) |
 | `justify` | `"start"`, `"center"`, `"end"`, `"space_between"`, `"space_around"`, `"space_evenly"` | free space along the axis (CSS `justify-content`) |
@@ -153,9 +153,9 @@ within the box by a point name: `"top_left"`, `"top"`, `"top_right"`, `"left"`, 
 `"right"`, `"bottom_left"`, `"bottom"`, `"bottom_right"`. The box is as large as its largest child.
 
 `layout.pin(child, point)` floats a child over its layout instead of laying it out, so it does not change
-the layout's size or take room from neighbours. `layout.pin(badge, "top-right")` puts the child's top-right
+the layout's size or take room from neighbors. `layout.pin(badge, "top-right")` puts the child's top-right
 corner on the layout's; a pair names the child's point and the layout's point, so
-`layout.pin(badge, ("center", "top-right"))` centres a badge on the corner. `offset=(dx, dy)` shifts it and
+`layout.pin(badge, ("center", "top-right"))` centers a badge on the corner. `offset=(dx, dy)` shifts it and
 `layout.unpin(child)` puts it back in the flow. Pins work in every layout, and they are saved with it.
 
 `clip=True` on any layout group clips its content to its box, and the parent measures it by that box.
@@ -181,7 +181,7 @@ def barcode(seed):
     return svg.HStack(*(svg.rect(0, 0, 1 + (seed * 7 + i * 5) % 3, 16, fill=INK) for i in range(22)), gap=1.2)
 
 
-def tag(name, dollars, cents, unit, ribbon, paper, colour, seed):
+def tag(name, dollars, cents, unit, ribbon, paper, color, seed):
     body = svg.VStack(
         svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),        # the hole punch
                    svg.TextBlock(name.upper(), max_lines=2, align="center", font_size=12, font_weight="700",
@@ -193,7 +193,7 @@ def tag(name, dollars, cents, unit, ribbon, paper, colour, seed):
         gap=6, align="center",
     )
     label = svg.Box(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
-                    padding=(3, 8), fill=colour, radius=3)
+                    padding=(3, 8), fill=color, radius=3)
     card = svg.Box(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
                    radius=8, shadow="raised")
     card.pin(label, "top-left", offset=(8, 8))
@@ -212,7 +212,7 @@ doc += shelf
 
 ## Cascades
 
-`svg.Cascade` piles its children like a fanned deck of cards or a stack of parcels: each child's centre sits
+`svg.Cascade` piles its children like a fanned deck of cards or a stack of parcels: each child's center sits
 `offset` further than the one before, later ones painted over earlier ones. `reverse=True` paints the first
 child on top. `rotate` turns every child by one angle, or each by its own angle picked in a `(min, max)`
 range; `seed` fixes those angles (without one the cascade picks a seed and keeps it, so the pile stays put
@@ -316,7 +316,7 @@ edges, and a rect behind the children sized to the layout, drawn from these para
 
 | Parameter | Values | Meaning |
 | --- | --- | --- |
-| `fill` | role name (`"surface"`), colour (`"#eef"`, `svg.Color`), gradient or pattern | the box's paint; a string that parses as a colour is a colour, any other a theme role |
+| `fill` | role name (`"surface"`), color (`"#eef"`, `svg.Color`), gradient or pattern | the box's paint; a string that parses as a color is a color, any other a theme role |
 | `stroke`, `stroke_width` | paint, length or a length per side | the box's outline |
 | `radius` | length, or four lengths | rounds the box's corners, each its own with four |
 | `shadow` | `"card"`, `"raised"`, `"overlay"` | the theme's elevation at that level; with no `fill`, also that role's panel |
@@ -336,8 +336,8 @@ print(card.box.rx)
 A `Box` with one child is the plain box around it: the rect fits the child plus `padding` and fits
 again whenever the child changes. The shadow tokens are the theme's `card`, `raised` and `overlay`
 [elevation roles](themes.md#elevation), so a theme change restyles them: soft shadows on `light`, solid
-offset ones on `brutalist`, none on `print`. The box paints the layout, not the children: colour the
-children themselves, and give a `TextBlock` its text colour with `text_fill=`.
+offset ones on `brutalist`, none on `print`. The box paints the layout, not the children: color the
+children themselves, and give a `TextBlock` its text color with `text_fill=`.
 
 The named parameters cover the common case; for anything else use `.box`, the rect itself. It is `None`
 until `fill`, `stroke` or `shadow` makes one, it is never a layout slot and is always drawn first, and
@@ -376,7 +376,7 @@ print(tab.box.tag, list(row.parts))
 
 With four different radii the box is a `Path` rather than a `Rect` (one radius, or four equal ones, keep
 the rect). Widths that differ between sides draw a second part, `layout.parts.border`: a path filled with
-the `stroke` paint, centred on the box's edge as a stroke of that width would be, so a side of width 0
+the `stroke` paint, centered on the box's edge as a stroke of that width would be, so a side of width 0
 draws nothing. Both are plain shapes, so every export (SVG, PDF, PNG, PowerPoint, ...) draws them as they
 are; edits to them save with the layout like edits to the box.
 
@@ -421,7 +421,7 @@ A nested `<svg>` is placed by its `x` and `y` (SVG 1.1 gives it no transform) an
 viewport. When pixels are wanted instead, `doc.to_image(scale=2)` is a picture of the page, sized to
 the page in user units.
 
-To scale something into a box, `el.fit(box)` keeps the aspect and centres it (`mode="cover"` fills the
+To scale something into a box, `el.fit(box)` keeps the aspect and centers it (`mode="cover"` fills the
 box, `mode="fill"` stretches; `at="top_left"` and the other point names line it up):
 
 ```python
@@ -433,7 +433,7 @@ page.rect(box.x, box.y, box.width, box.height, fill="none", stroke="gray", strok
 logo = page.group(svg.circle(0, 0, 30), svg.rect(20, -10, 80, 20), fill="teal")   # hangs off the corner
 ```
 
-Fitted into the dashed box, it shrinks to the box's width and sits centred in it:
+Fitted into the dashed box, it shrinks to the box's width and sits centered in it:
 
 ```python
 logo.fit(box)
@@ -480,7 +480,7 @@ print(corners[21])                             # (12.0, 12.0)
 Children are measured by their `visual_bbox`: the geometric `bbox` grown by half the stroke width,
 markers and filter effects such as drop shadows, glows and blurs (clipped to the filter region). A card
 with a shadow therefore keeps its shadow clear of the next card. Pass `measure="geometry"` to lay out
-by the bare geometry instead, letting effects overlap neighbours.
+by the bare geometry instead, letting effects overlap neighbors.
 
 ```python
 import svgwriter as svg
@@ -499,7 +499,7 @@ Because effects take room, an effect on a child grows the group around it: a glo
 the key taller and wider by the glow's reach. Two rules keep sized things at their size:
 
 - A group with a box, or a fixed `width` or `height` (on that axis), counts as its own box in its
-  parent. Its children's glows and shadows paint outside it without moving its neighbours, so a row of
+  parent. Its children's glows and shadows paint outside it without moving its neighbors, so a row of
   keycaps stays evenly spaced however much the legends glow.
 - Inside a group, `measure="geometry"` lays the children out by their geometry, so the effect paints over
   the padding instead of pushing it out. Use it on the key itself to keep the glow from growing the key.
@@ -552,8 +552,8 @@ so a row of `"7"` and `"-"` keys lines up.
 ## Units
 
 Lengths are numbers of user units or lengths with units: `"2mm"`, `svg.mm(2)`, `"0.5in"`. In a document
-whose `viewBox` counts in a physical unit, as `svg.Document(size="a4")` does in millimetres, lengths with
-units convert to that unit, so `gap=svg.mm(2)` is two millimetres on paper, as it is for attributes
+whose `viewBox` counts in a physical unit, as `svg.Document(size="a4")` does in millimeters, lengths with
+units convert to that unit, so `gap=svg.mm(2)` is two millimeters on paper, as it is for attributes
 and path tools.
 
 ```python

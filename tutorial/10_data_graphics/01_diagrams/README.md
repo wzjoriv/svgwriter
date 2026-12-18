@@ -31,7 +31,7 @@ sketch
 
 <p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="340"></p>
 
-A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colours it. For formulas,
+A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colors it. For formulas,
 see [5.5 Math](../../05_text/05_math/).
 
 ```python

@@ -62,7 +62,7 @@ doc
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="320"></p>
 
-Text is a shape too. `text_anchor="middle"` centres it on its `x`.
+Text is a shape too. `text_anchor="middle"` centers it on its `x`.
 
 ```python
 doc.text("Home", x=WIDTH / 2, y=30, text_anchor="middle", font_family="Georgia, serif", font_size=22)
@@ -72,7 +72,7 @@ doc
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
 
 Save the picture as an SVG file next to this script. Next: [1.2 Units](../02_units/) measures in
-millimetres, points and inches.
+millimeters, points and inches.
 
 ```python
 doc.save("01_first_drawing.svg")

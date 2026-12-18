@@ -2,7 +2,7 @@
 
 How to work on svgwriter itself: the development install, the developer commands, the house
 conventions, the rules every public name follows and how closely svgwriter follows SVG. For how the
-package is organised, see {doc}`development/architecture`.
+package is organized, see {doc}`development/architecture`.
 
 ## Developer tools
 
@@ -115,7 +115,7 @@ on arrival.
   (stroke, markers, filter effects), `exact_` the tight outline from the curves. All four (`bbox`,
   `local_bbox`, `visual_bbox`, `exact_bbox`) are properties, kept per element until anything changes;
   `svg.ops.exact_bbox(item)` is the function form. Text adds `local_visible_bbox` (own coordinates, only characters not hidden), cached the same way.
-- **Collections.** Plural module names for catalogues (`svg.paths`, `svg.gradients`, `svg.themes`); inside
+- **Collections.** Plural module names for catalogs (`svg.paths`, `svg.gradients`, `svg.themes`); inside
   them, don't repeat the module name (`svg.graphs.draw`, not `draw_graph`).
 - **Preset names** name the look, so adjectives are fine (`"dashed"`, `"rounded"`).
 
@@ -170,7 +170,7 @@ forms. The point probe has an empty prefix: `at(t)` and `at_length(d)`, next to 
 Every extension point is a `Registry` reached as `svg.registry.<kind>`, with the entry-point group
 `svgwriter.<kind>`. Register with `@svg.registry.<kind>` or `svg.registry.<kind>(item, name=...)`; formats
 register by subclassing `Format`, and components (`svg.registry.component`) with `@svg.component` on an
-element class or a function (any element subclass still saves and reopens as itself, unlisted). There are no ad-hoc `register_x` functions. The plural catalogues
+element class or a function (any element subclass still saves and reopens as itself, unlisted). There are no ad-hoc `register_x` functions. The plural catalogs
 (`svg.filters`, `svg.effects`, `svg.themes`, ...) are for browsing, registries for extending. See
 {doc}`development/architecture`.
 
@@ -231,7 +231,7 @@ are driven with `Document.at(seconds, events=[...])` (clicks, pointer moves), li
 | text | 25 | 39 |
 | types | 1 | 1 |
 
-ICC colour profiles (`<color-profile>`, `icc-color(...)`, profiled images) go through LittleCMS;
+ICC color profiles (`<color-profile>`, `icc-color(...)`, profiled images) go through LittleCMS;
 `color-prof-01-f` passes.
 
 Many of the remaining misses differ by 1-5 % in text: the suite sets its labels in its own SVG font,

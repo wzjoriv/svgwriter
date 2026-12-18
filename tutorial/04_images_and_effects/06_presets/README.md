@@ -38,7 +38,7 @@ patterns
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="480"></p>
 
-Gradients blend colours smoothly, so `blend("red", "blue")` stays vivid through the middle.
+Gradients blend colors smoothly, so `blend("red", "blue")` stays vivid through the middle.
 
 ```python
 gradients = sheet({name: svg.rect(width=CELL, height=CELL, rx=10, fill=svg.gradients.get(name)())
@@ -104,7 +104,7 @@ gallery
 <p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="480"></p>
 
 Markers go on line ends and corners, and turn with the line. Give one by name, as in lesson 2.1, and it
-takes the line's colour.
+takes the line's color.
 
 ```python
 markers = svg.Document(420, 40 * len(svg.markers.list()) + 10)

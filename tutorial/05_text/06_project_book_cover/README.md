@@ -98,7 +98,7 @@ cover
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="360"></p>
 
-The author's name is centred on a gold bar along the bottom and cut out of it like a stencil, so the cover
+The author's name is centered on a gold bar along the bottom and cut out of it like a stencil, so the cover
 shows through the letters.
 
 ```python

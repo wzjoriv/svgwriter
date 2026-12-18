@@ -10,7 +10,7 @@ in ``assets/``.
 import svgwriter as svg
 ```
 
-`Document.open` reads a file made elsewhere. `assets/sign.svg` was laid out in Inkscape, in millimetres,
+`Document.open` reads a file made elsewhere. `assets/sign.svg` was laid out in Inkscape, in millimeters,
 with three layers. It opens as an ordinary document.
 
 ```python
@@ -27,7 +27,7 @@ sign
 
 Inkscape lets its user name objects (the names in its Objects panel). `sign["name"]` finds an element by
 its id or that name, so you can edit the parts the author named. Remove the draft notes layer, change the
-opening hours and recolour the board.
+opening hours and recolor the board.
 
 ```python
 sign.layers["Notes"].remove()

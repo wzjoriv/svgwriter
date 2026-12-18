@@ -32,7 +32,7 @@ city
 ## A word filled with a photo
 
 `image.pixels & shape` keeps the pixels inside the shape. The shape can be anything you can draw, here bold
-text, centred on the photo, so the city shows only through the letters.
+text, centered on the photo, so the city shows only through the letters.
 
 ```python
 BOLD = {"font_family": "Arial, Helvetica, sans-serif", "font_weight": "bold"}
@@ -65,14 +65,14 @@ poster
 
 ## Duotone
 
-Turn the mountain grey and stretch it to the full range, then `composite` it with two colours: `"multiply"`
-tints the light parts coral and `"screen"` lifts the shadows to deep violet. A colour goes in as it is, by
+Turn the mountain gray and stretch it to the full range, then `composite` it with two colors: `"multiply"`
+tints the light parts coral and `"screen"` lifts the shadows to deep violet. A color goes in as it is, by
 name or hex, and lies under every pixel.
 
 ```python
-grey = mountain.to_array().mean(axis=2, keepdims=True)
-grey = (grey - grey.min()) / np.ptp(grey)
-duotone = svg.Image(np.repeat(grey, 3, axis=2)).pixels.composite("#ff8c73", "multiply").composite("#1f1a59", "screen")
+gray = mountain.to_array().mean(axis=2, keepdims=True)
+gray = (gray - gray.min()) / np.ptp(gray)
+duotone = svg.Image(np.repeat(gray, 3, axis=2)).pixels.composite("#ff8c73", "multiply").composite("#1f1a59", "screen")
 print_ = svg.Document(*mountain.shape[::-1])
 print_ += svg.Image(duotone)
 print_
@@ -108,7 +108,7 @@ halftone
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
 
-Save them. Next: [4.3 Photo colours](../03_photo_colours/) changes a photo's colours in OKLCH.
+Save them. Next: [4.3 Photo colors](../03_photo_colours/) changes a photo's colors in OKLCH.
 
 ```python
 filled.save("02_filled.svg")

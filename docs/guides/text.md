@@ -147,24 +147,24 @@ example `"zh"` or `"ja"`) steers that choice for shared CJK characters.
 
 ## Emoji
 
-Emoji come from the system's colour emoji font (Segoe UI Emoji on Windows, Apple Color Emoji on
+Emoji come from the system's color emoji font (Segoe UI Emoji on Windows, Apple Color Emoji on
 macOS, Noto Color Emoji on Linux). Sequences such as skin tones (👍🏽), families joined with ZWJ
 (👨‍👩‍👧), keycaps (1️⃣) and flags (🇯🇵) are shaped as one user-perceived character, drawn as the
-single glyph the font provides. Colour glyphs have no outlines, so each format shows them as well as
+single glyph the font provides. Color glyphs have no outlines, so each format shows them as well as
 it can:
 
 | Format | Emoji |
 | --- | --- |
 | SVG, SVGZ, HTML | Kept as text; the viewer's emoji font draws them. |
-| PNG, JPEG, WebP, GIF, ICO, video and other rasters | Drawn in colour from the emoji font. |
-| PDF | Drawn in colour as one glyph each; copy and search give the emoji's characters. |
+| PNG, JPEG, WebP, GIF, ICO, video and other rasters | Drawn in color from the emoji font. |
+| PDF | Drawn in color as one glyph each; copy and search give the emoji's characters. |
 | EPS | Embedded as masked images (PostScript level 3). |
-| TikZ | Drawn as small filled pixel cells, since LaTeX cannot typeset colour emoji. |
+| TikZ | Drawn as small filled pixel cells, since LaTeX cannot typeset color emoji. |
 | PowerPoint | Kept as text in the text boxes; PowerPoint draws them. |
 | DXF, HPGL, G-code, Excalidraw | Skipped with a warning: these formats hold only outlines. |
 
 `to_path()`, `text_outline()` and boolean operations use outlines, so emoji are left out of them. With
-no colour emoji font installed, emoji fall back to whatever font has the characters.
+no color emoji font installed, emoji fall back to whatever font has the characters.
 
 ## Typography
 
@@ -270,7 +270,7 @@ instead (`local(...)` for installed faces, the file path for file faces), for SV
 doc.embed_fonts(sans)
 ```
 
-Embed only fonts whose licence allows it. For output that needs no fonts at all, convert text to
+Embed only fonts whose license allows it. For output that needs no fonts at all, convert text to
 outlines with `text.to_path()`.
 
 ### Themes and projects
