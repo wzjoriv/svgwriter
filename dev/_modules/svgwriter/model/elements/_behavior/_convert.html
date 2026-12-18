@@ -786,11 +786,23 @@
 <span class="sd">            When the element's size is unknown (an ``&lt;image&gt;`` without width</span>
 <span class="sd">            and height, for instance).</span>
 
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        to_image : This element as an ``&lt;image&gt;`` that can be added and saved.</span>
+<span class="sd">        svgwriter.Image : Wrap an array (``svg.Image(arr)``) to place or save the pixels.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        The result is a plain array, so it has no ``.save``; use :meth:`to_image` or</span>
+<span class="sd">        ``svg.Image(arr)`` for an element.</span>
+
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; svg.rect(0, 0, 8, 4, fill="red").rasterize(scale=2).shape</span>
 <span class="sd">        (8, 16, 4)</span>
+<span class="sd">        &gt;&gt;&gt; svg.Image(svg.rect(0, 0, 8, 4, fill="red").rasterize()).tag</span>
+<span class="sd">        'image'</span>
 <span class="sd">        """</span>
         <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">visual_bbox</span>
         <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>

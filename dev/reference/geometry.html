@@ -2534,7 +2534,8 @@ applied first) and also accepts single operations and matrices.</p>
 <dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>, a corner (<code class="docutils literal notranslate"><span class="pre">&quot;top_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom_right&quot;</span></code>), an edge middle
 (<code class="docutils literal notranslate"><span class="pre">&quot;top_center&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;center_left&quot;</span></code>, …), or an edge name
-(<code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>, …) meaning that edge’s middle.</p>
+(<code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>, …) meaning that edge’s middle. <code class="docutils literal notranslate"><span class="pre">centre</span></code> and <code class="docutils literal notranslate"><span class="pre">middle</span></code>
+are read as <code class="docutils literal notranslate"><span class="pre">center</span></code>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Point</em> – The point in the box’s coordinates.</p>
@@ -2548,6 +2549,8 @@ applied first) and also accepts single operations and matrices.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">BBox</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">box</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"top_right"</span><span class="p">),</span> <span class="n">box</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"bottom"</span><span class="p">),</span> <span class="n">box</span><span class="o">.</span><span class="n">bottom_left</span>
 <span class="go">(Point(x=4.0, y=0.0), Point(x=2.0, y=2.0), Point(x=0.0, y=2.0))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">box</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"centre"</span><span class="p">)</span>
+<span class="go">Point(x=2.0, y=1.0)</span>
 </pre></div>
 </div>
 </dd></dl>

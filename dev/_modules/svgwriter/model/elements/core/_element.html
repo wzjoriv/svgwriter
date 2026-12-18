@@ -462,6 +462,14 @@
 <span class="n">C</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Element | str"</span><span class="p">)</span>
 
 <span class="n">AttrValue</span> <span class="o">=</span> <span class="n">Any</span>
+<span class="sd">"""A value for ``attrs=``, written as the attribute's SVG text.</span>
+
+<span class="sd">Examples</span>
+<span class="sd">--------</span>
+<span class="sd">&gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">&gt;&gt;&gt; svg.rect(0, 0, 4, 4, attrs={"data-kind": "key", "rx": 1}).get("data-kind")</span>
+<span class="sd">'key'</span>
+<span class="sd">"""</span>
 <span class="n">_ABSENT</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
 
 
