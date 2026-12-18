@@ -27,7 +27,7 @@ model
     ``svg.batch.circles``).
 library
     Ready-made content: ``paths``, ``charts``, ``graphs``, ``geo``, ``patterns``, ``gradients``, ``filters``,
-    ``markers``, ``colors``, ``math``, ``effects``, ``interactions``, ``registry`` and ``fonts``
+    ``markers``, ``colors``, ``math``, ``space``, ``effects``, ``interactions``, ``registry`` and ``fonts``
     (``fill=svg.patterns.stripes()``, ``svg.colors.tomato``, ``svg.FontBuilder``).
 formats
     Files: ``export`` (format registry by name or extension), ``io``
@@ -84,6 +84,7 @@ from .library import geo as geo
 from .library import graphs as graphs
 from .library import math as math
 from .library import paths as paths
+from .library import space as space
 from .library.components import component
 from .library.fonts import FontBuilder
 from .library.paths import drawing
@@ -332,6 +333,7 @@ __all__ = [
     "mm",
     "latex",
     "math",
+    "space",
     "colors",
     "component",
     "charts",
