@@ -108,7 +108,7 @@ class TestLength:
 
 class TestViewBox:
     def test_parse_and_format(self) -> None:
-        box = ViewBox.parse("0, 0 100 50")
+        box = ViewBox.from_string("0, 0 100 50")
         assert box == ViewBox(0, 0, 100, 50)
         assert box.svg_value() == "0 0 100 50"
         assert box.aspect_ratio == 2
@@ -116,7 +116,7 @@ class TestViewBox:
     @pytest.mark.parametrize("bad", ["0 0 10", "0 0 -1 5"])
     def test_rejects(self, bad: str) -> None:
         with pytest.raises(ValueError):
-            ViewBox.parse(bad)
+            ViewBox.from_string(bad)
 
 
 class TestPreserveAspectRatio:

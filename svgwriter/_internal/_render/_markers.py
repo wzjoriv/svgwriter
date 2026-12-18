@@ -131,7 +131,7 @@ def _content_matrix(marker: Element) -> Matrix:
 
     box = marker.get("viewBox")
     if box is not None and not isinstance(box, ViewBox):
-        box = ViewBox.parse(str(box))
+        box = ViewBox.from_string(str(box))
     if box is None or not box.width or not box.height:
         return IDENTITY
     ratio = marker.get("preserveAspectRatio")

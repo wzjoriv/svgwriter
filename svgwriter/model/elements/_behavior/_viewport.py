@@ -192,14 +192,14 @@ class FitToViewBox(Element):
         raw = self.attributes.get("viewBox")
         if raw is None or isinstance(raw, ViewBox):
             return raw
-        return ViewBox.parse(str(raw))
+        return ViewBox.from_string(str(raw))
 
     @view_box.setter
     def view_box(self, value: ViewBoxLike | None) -> None:
         if value is None:
             self.attributes.pop("viewBox", None)
         elif isinstance(value, str):
-            self.attributes["viewBox"] = ViewBox.parse(value)
+            self.attributes["viewBox"] = ViewBox.from_string(value)
         else:
             self.attributes["viewBox"] = ViewBox(*value)
 

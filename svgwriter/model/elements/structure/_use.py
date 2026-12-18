@@ -29,7 +29,7 @@ def _symbol_outline(symbol: Element, use: Element) -> PathData:
     box = symbol.get("viewBox")
     if box is None:
         return data
-    view = box if isinstance(box, ViewBox) else ViewBox.parse(str(box))
+    view = box if isinstance(box, ViewBox) else ViewBox.from_string(str(box))
     width = user_units(use.get("width"), use, "x") or view.width
     height = user_units(use.get("height"), use, "y") or view.height
     ratio_text = symbol.get("preserveAspectRatio")

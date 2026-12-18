@@ -80,7 +80,7 @@ def _fit(element: Element, width: float, height: float) -> Matrix | None:
     from ._layers import fit_box
 
     box = element.get("viewBox")
-    box = box if isinstance(box, ViewBox) or box is None else ViewBox.parse(str(box))
+    box = box if isinstance(box, ViewBox) or box is None else ViewBox.from_string(str(box))
     if box is None or not box.width or not box.height:
         return None
     ratio = element.get("preserveAspectRatio")

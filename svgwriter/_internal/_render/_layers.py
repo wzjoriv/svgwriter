@@ -107,7 +107,7 @@ def viewport_size(element: Element) -> tuple[float, float] | None:
     if node is None:
         return None
     box = node.get("viewBox")
-    box = box if isinstance(box, ViewBox) or box is None else ViewBox.parse(str(box))
+    box = box if isinstance(box, ViewBox) or box is None else ViewBox.from_string(str(box))
     if box is not None and box.width and box.height:
         return float(box.width), float(box.height)
     if node.parent is None and node.get("width") is None and node.get("height") is None:

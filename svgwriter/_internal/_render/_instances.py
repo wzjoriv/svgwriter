@@ -203,11 +203,11 @@ def _viewport(use: Element, target: Element, root: Element, serial: int) -> list
     from ._layers import fit_box
 
     view = root.get("viewBox")
-    view = view if isinstance(view, ViewBox) or view is None else ViewBox.parse(str(view))
+    view = view if isinstance(view, ViewBox) or view is None else ViewBox.from_string(str(view))
     width = _size(use, target, "width", view.width if view else 0.0)
     height = _size(use, target, "height", view.height if view else 0.0)
     box = target.get("viewBox")
-    box = box if isinstance(box, ViewBox) or box is None else ViewBox.parse(str(box))
+    box = box if isinstance(box, ViewBox) or box is None else ViewBox.from_string(str(box))
     matrix = IDENTITY
     if box is not None and box.width and box.height and width and height:
         ratio = target.get("preserveAspectRatio")

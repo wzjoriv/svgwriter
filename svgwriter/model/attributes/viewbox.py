@@ -54,7 +54,7 @@ class ViewBox(NamedTuple):
     _repr_png_ = Drawable._repr_png_
 
     @classmethod
-    def parse(cls, text: str) -> ViewBox:
+    def from_string(cls, text: str) -> ViewBox:
         """Parse ``viewBox`` text.
 
         Parameters
@@ -75,7 +75,7 @@ class ViewBox(NamedTuple):
         Examples
         --------
         >>> from svgwriter.model.attributes import ViewBox
-        >>> ViewBox.parse("0,0 100 50")
+        >>> ViewBox.from_string("0,0 100 50")
         ViewBox(min_x=0.0, min_y=0.0, width=100.0, height=50.0)
         """
         parts = [p for p in SEPARATORS.split(text.strip()) if p]
