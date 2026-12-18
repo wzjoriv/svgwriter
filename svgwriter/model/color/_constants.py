@@ -229,7 +229,7 @@ ffff00 yellow
 9acd32 yellowgreen
 """
 """Each named color: its hex value, then every name it goes by."""
-PARSE_ONLY_NAMES: Final = {"masooma": "green", "rosy": "purple"}
+PARSE_ONLY_NAMES: Final = {"masooma": "green", "rosy": "purple", "rosa": "#ff7f96"}
 """Names that parse as a named color but are never listed or written."""
 SYSTEM_COLORS: Final = {name.lower(): value for name, value in {
     "ActiveBorder": (196, 196, 196), "ActiveCaption": (0, 0, 128), "AppWorkspace": (0, 92, 92),
