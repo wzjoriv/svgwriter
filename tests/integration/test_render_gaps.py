@@ -120,3 +120,18 @@ def test_mixed_direction_text_in_pdf_keeps_each_glyph_in_place() -> None:
     columns = (page[..., :3].min(axis=2) < 128).any(axis=0)
     expected = (reference.min(axis=2) < 128).any(axis=0)
     assert (columns & expected).sum() > 0.8 * (columns | expected).sum()
+
+
+RADIAL = ('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><defs><radialGradient id="g" fx="0.3" '
+          'fy="0.4" gradientTransform="rotate(20 0.5 0.5)"><stop offset="0" stop-color="yellow"/><stop offset="1" '
+          'stop-color="blue" stop-opacity="0.2"/></radialGradient></defs><rect width="120" height="60" fill="white"/>'
+          '<ellipse cx="60" cy="30" rx="55" ry="25" fill="url(#g)" stroke="black"/></svg>')
+
+
+@pytest.mark.parametrize("gradient", [RADIAL, RADIAL.replace(' fx="0.3" fy="0.4" gradientTransform="rotate(20 0.5 0.5)"',
+                                                             ' gradientUnits="userSpaceOnUse" cx="60" cy="30" r="40"')])
+def test_a_powerpoint_radial_gradient_keeps_its_shape_and_stop_opacity(gradient: str) -> None:
+    pytest.importorskip("pptx")
+    doc = svg.Document.from_string(gradient)
+    back = svg.Document.from_string(doc.export("pptx"), format="pptx").rasterize(pixels=(120, 60))
+    assert np.abs(back - doc.rasterize(pixels=(120, 60)))[15:45, 25:95].max() < 0.05

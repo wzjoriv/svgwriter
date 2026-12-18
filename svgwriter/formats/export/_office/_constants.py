@@ -25,11 +25,15 @@ __all__ = [
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "Z_ORDER_BASE", "GENERIC_FONTS",
     "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "KERN_NONE", "WORD_KERN_ALL", "WORD_LIGATURES", "W14_NS", "LINE_HEIGHT", "LIST_STYLE", "MARGIN",
     "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT", "QUOTE_STYLES",
-    "PPTX_SIZE_SCALE", "REL",
+    "PPTX_SIZE_SCALE", "REL", "GRADIENT_PIXELS", "GRADIENT_SCALE",
     "MARKER_PROPERTIES", "GUIDE_EMU", "GUIDE_ORIENT", "HEAD_ENDS", "HEAD_OUTLINES", "HEAD_SIZES", "HEAD_TOLERANCE", "LINE_END_TAGS", "P15_NS", "SLIDE_GUIDES_URI", "ROUND_RECT_ADJUST", "SITE_BOTTOM", "SITE_LEFT", "SITE_RIGHT", "SITE_TOP", "SLIDE_MAX_EMU", "SLIDE_MIN_EMU", "TITLE_STYLE", "TWIPS_PER_UNIT", "WP", "WPS", "W_NS"
 ]
 
 PICTURE_SCALE: Final = 2.0
+GRADIENT_PIXELS: Final = 1024
+"""Pixels along the longer side of a gradient PowerPoint gets as a picture because DrawingML can't shape it."""
+GRADIENT_SCALE: Final = 4.0
+"""Most pixels per user unit for such a gradient picture."""
 MOVIE_TYPES: Final = {".mp4": "video/mp4", ".m4v": "video/mp4", ".mov": "video/quicktime", ".webm": "video/webm"}
 """Video files a slide embeds as a movie, with their media types."""
 WP: Final = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"

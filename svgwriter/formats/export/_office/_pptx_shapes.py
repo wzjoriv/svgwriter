@@ -5,21 +5,22 @@ PowerPoint shapes out: outlines as custom-geometry shapes with their paints, and
 from __future__ import annotations
 
 import io
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 from . import require
-from ._constants import A_NS, ALPHA_SCALE, MOVIE_TYPES
-from ._drawingml import _a, gradient_xml, line_style
+from ._constants import A_NS, ALPHA_SCALE, GRADIENT_PIXELS, GRADIENT_SCALE, MOVIE_TYPES
+from ._drawingml import _a, gradient_xml, line_style, shapes_radial
 
 if TYPE_CHECKING:
     from pathlib import Path
 
     from ...._internal._flat._flatten import Item
+    from ...._internal._flat._paints import Shading
     from ....model.color.color import Color
     from ....model.elements.core import Element
     from ....model.elements.structure import Image
-    from ....model.pathdata.data import PathData
+    from ....model.pathdata.data import BBox, PathData
     from ....model.transform.matrix import Matrix
 
 
@@ -49,6 +50,17 @@ def freeform(slide: Any, item: Item, place: Place) -> Any:
     scale = place.scale
     left, top, _, _ = place.emu(box.x, box.y, 0, 0)
     width, height = max(box.width * scale, 1.0), max(box.height * scale, 1.0)
+    geometry = geometry_xml(data, box.x, box.y, scale, round(width), round(height))
+    if item.shading is not None and not shapes_radial(item.shading):
+        image = slide.shapes.add_picture(io.BytesIO(_shading_png(item.shading, box, item.fill_opacity)), left, top,
+                                         round(width), round(height))
+        frame = image._element.spPr
+        frame.replace(frame.find(_a("prstGeom")), oxml.parse_xml(geometry))
+        if item.stroke is None or item.stroke_width <= 0:
+            if item.link:
+                image.click_action.hyperlink.address = item.link
+            return image
+        item = replace(item, shading=None, fill=None)
     shape = slide.shapes.add_shape(shapes_module.MSO_SHAPE.RECTANGLE, left, top, round(width), round(height))
     element = shape._element
     style = element.find("{http://schemas.openxmlformats.org/presentationml/2006/main}style")
@@ -56,8 +68,7 @@ def freeform(slide: Any, item: Item, place: Place) -> Any:
         element.remove(style)
     properties = element.spPr
     preset = properties.find(_a("prstGeom"))
-    geometry = oxml.parse_xml(geometry_xml(data, box.x, box.y, scale, round(width), round(height)))
-    properties.replace(preset, geometry)
+    properties.replace(preset, oxml.parse_xml(geometry))
     paint(shape.fill, item.fill, item.fill_opacity)
     solid = properties.find(_a("solidFill"))
     if item.shading is not None and solid is not None:
@@ -72,6 +83,27 @@ def freeform(slide: Any, item: Item, place: Place) -> Any:
     if item.link:
         shape.click_action.hyperlink.address = item.link
     return shape
+
+
+def _shading_png(shading: Shading, box: BBox, opacity: float) -> bytes:
+    """The gradient *shading* painted over the page box *box* as PNG bytes, for fills DrawingML can't shape."""
+    from ....document import Document
+    from ....model.color.color import Color
+    from ....model.elements.structure import Image
+
+    m = shading.matrix
+    fx, fy, _, cx, cy, radius = shading.coords
+    opacities = shading.opacities or (1.0,) * len(shading.stops)
+    stops = "".join(f'<stop offset="{offset}" stop-color="{Color(*color.rgb).hex}" '
+                    f'stop-opacity="{color.uint8[3] / 255 * alpha * opacity}"/>'
+                    for (offset, color), alpha in zip(shading.stops, opacities, strict=True))
+    markup = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{box.width}" height="{box.height}"><defs>'
+              f'<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="{radius}" fx="{fx}" '
+              f'fy="{fy}" gradientTransform="matrix({m.a} {m.b} {m.c} {m.d} {m.e - box.x} {m.f - box.y})">{stops}'
+              f'</radialGradient></defs><rect width="{box.width}" height="{box.height}" fill="url(#g)"/></svg>')
+    side = max(box.width, box.height) or 1.0
+    pixels = Document.from_string(markup).rasterize(scale=min(GRADIENT_PIXELS / side, GRADIENT_SCALE))
+    return Image(pixels, 0, 0, box.width, box.height).encode("png")
 
 
 def geometry_xml(data: PathData, x0: float, y0: float, scale: float, width: int, height: int) -> str:
