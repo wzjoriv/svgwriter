@@ -1,5 +1,5 @@
 """
-Hit testing: the element a pointer at a page point is over, honouring ``pointer-events``, ``visibility``,
+Hit testing: the element a pointer at a page point is over, honoring ``pointer-events``, ``visibility``,
 ``display`` and what each ``<use>`` shows.
 """
 

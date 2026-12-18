@@ -40,7 +40,7 @@ def soft_mask(painter: _Painter, value: Any) -> Element | None:
     Notes
     -----
     A transfer function is applied only when it inverts (maps 0 to 1 and 1 to 0); other transfer
-    functions are read as the identity. The backdrop colour ``/BC`` is taken as black.
+    functions are read as the identity. The backdrop color ``/BC`` is taken as black.
 
     Examples
     --------

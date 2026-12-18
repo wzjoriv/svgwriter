@@ -1,5 +1,5 @@
 """
-Shading functions rebuilt as sampled functions in another colour space, for those not made of linear pieces.
+Shading functions rebuilt as sampled functions in another color space, for those not made of linear pieces.
 """
 
 from __future__ import annotations

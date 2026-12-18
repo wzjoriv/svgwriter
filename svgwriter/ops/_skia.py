@@ -62,7 +62,7 @@ def geometry_data(item: Geometry) -> tuple[PathData, bool]:
 def to_skia(data: PathData, *, evenodd: bool = False) -> Any:
     """Build a ``skia.Path`` from path data.
 
-    Relative commands, shorthands and arcs are normalised first, so any valid path data
+    Relative commands, shorthands and arcs are normalized first, so any valid path data
     converts.
 
     Parameters

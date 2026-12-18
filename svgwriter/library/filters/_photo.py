@@ -147,12 +147,12 @@ def cool(amount: float = TINT_AMOUNT, **kwargs: Any) -> Filter:
 
 @filter
 def noir(amount: float = 1.6, **kwargs: Any) -> Filter:
-    """Moody black and white film: grey tones with deep shadows and bright highlights.
+    """Moody black and white film: gray tones with deep shadows and bright highlights.
 
     Parameters
     ----------
     amount : float, optional
-        Contrast factor, 1 or more (1 is plain grey). Defaults to 1.6.
+        Contrast factor, 1 or more (1 is plain gray). Defaults to 1.6.
     **kwargs
         Forwarded to :class:`~svgwriter.Filter`.
 
@@ -208,7 +208,7 @@ def chromatic_aberration(shift: float = ABERRATION_SHIFT, **kwargs: Any) -> Filt
 
 @filter
 def sketch(strength: float = SKETCH_STRENGTH, **kwargs: Any) -> Filter:
-    """A pencil sketch: dark grey lines where the picture has edges, on white paper.
+    """A pencil sketch: dark gray lines where the picture has edges, on white paper.
 
     Parameters
     ----------

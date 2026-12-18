@@ -1,7 +1,7 @@
 """Ready-made gradients, used as paints: ``fill=svg.gradients.sunset()``.
 
 Blends between distant colors are sampled in OKLCH, so they stay vivid where a plain sRGB blend turns
-grey. Gradients are in bounding-box units, so one paint stretches to any shape; ``mesh`` is a pattern of
+gray. Gradients are in bounding-box units, so one paint stretches to any shape; ``mesh`` is a pattern of
 layered radial blends. Colors left to the theme follow the theme of the document that writes the gradient.
 Gradients registered with :data:`svgwriter.library.registry.gradient` answer here too.
 

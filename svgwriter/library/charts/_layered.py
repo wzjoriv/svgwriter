@@ -27,7 +27,7 @@ class Plot(Chart):
     Each layer is a chart with axes (:class:`Bar`, :class:`Line`, :class:`Area`, :class:`Scatter`,
     :class:`Histogram`) or an annotation (:class:`Rule`, :class:`Band`, :class:`Note`). The plot takes the
     union of their values on each axis, draws one pair of axes and every layer on it in order, and gives the
-    series of later layers the next theme colours. A layer's own size is not used; its axis titles and formats
+    series of later layers the next theme colors. A layer's own size is not used; its axis titles and formats
     are, unless the plot sets them.
 
     Parameters
@@ -148,7 +148,7 @@ class Plot(Chart):
         return [name for layer in self._layers() for name in layer.series_names()]
 
     def legend(self, *, direction: str = "vertical", swatch: str | None = None) -> Legend:
-        """A legend of every named series, each with its layer's swatch, colour and highlight.
+        """A legend of every named series, each with its layer's swatch, color and highlight.
 
         Parameters
         ----------

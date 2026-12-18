@@ -125,7 +125,7 @@ def convex(polygons: np.ndarray, planes: np.ndarray, epsilon: float) -> bool:
 
 
 def face_planes(polygons: np.ndarray) -> np.ndarray:
-    """The ``(M, 4)`` planes of faces ``(M, K, 3)``: unit Newell normal and offset through the centre.
+    """The ``(M, 4)`` planes of faces ``(M, K, 3)``: unit Newell normal and offset through the center.
 
     Examples
     --------

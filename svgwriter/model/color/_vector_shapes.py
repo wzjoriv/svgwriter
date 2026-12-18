@@ -1,5 +1,5 @@
 """
-Shape tools of colour arrays, numpy style over the leading axes: reshaping, numpy functions, ``mean`` and ``unique``.
+Shape tools of color arrays, numpy style over the leading axes: reshaping, numpy functions, ``mean`` and ``unique``.
 """
 
 from __future__ import annotations
@@ -74,12 +74,12 @@ def _where(condition: Any, first: Any, second: Any) -> Color:
 SINGLE = {"flip": True, "rot90": True, "transpose": True, "swapaxes": True, "moveaxis": True, "broadcast_to": True,
           "reshape": False, "ravel": False, "squeeze": False, "expand_dims": False, "copy": False, "tile": False,
           "repeat": False, "roll": False}
-"""numpy functions (by name) on one colour array, run on each channel plane; True when alpha keeps its broadcast
+"""numpy functions (by name) on one color array, run on each channel plane; True when alpha keeps its broadcast
 form."""
 
 
 class VectorShapes:
-    """numpy-style shape tools mixed into colour arrays."""
+    """numpy-style shape tools mixed into color arrays."""
 
     __slots__ = ()
 
@@ -91,16 +91,16 @@ class VectorShapes:
 
     @property
     def size(self) -> int:  # type: ignore[override]
-        """Number of colours."""
+        """Number of colors."""
         return int(np.prod(cast("Color", self).shape))
 
     def reshape(self, *shape: Any) -> Color:
-        """The colours in a new leading shape, as :meth:`numpy.ndarray.reshape`."""
+        """The colors in a new leading shape, as :meth:`numpy.ndarray.reshape`."""
         target = shape[0] if len(shape) == 1 and isinstance(shape[0], (tuple, list)) else shape
         return _per_plane(cast("Color", self), lambda plane: plane.reshape(target))
 
     def ravel(self) -> Color:
-        """The colours as one axis."""
+        """The colors as one axis."""
         return self.reshape(-1)
 
     flatten = ravel
@@ -134,14 +134,14 @@ class VectorShapes:
         return _vector_module().vector(colors._channels.copy(), alpha, colors._space)
 
     def tolist(self) -> Any:
-        """Nested lists of single colours, as :meth:`numpy.ndarray.tolist`."""
+        """Nested lists of single colors, as :meth:`numpy.ndarray.tolist`."""
         colors = cast("Color", self)
         if colors.ndim == 1:
             return list(colors)
         return [item.tolist() for item in colors]
 
     def compact(self) -> Color:
-        """Keep a uniform alpha array as one float; returns these colours."""
+        """Keep a uniform alpha array as one float; returns these colors."""
         colors = cast("Color", self)
         alpha = colors._alpha
         if isinstance(alpha, np.ndarray) and alpha.size and (alpha == alpha.flat[0]).all():
@@ -149,7 +149,7 @@ class VectorShapes:
         return colors
 
     def mean(self, axis: Any = None) -> Color:
-        """The average colour along leading axes, weighted by alpha, in the colours' own space.
+        """The average color along leading axes, weighted by alpha, in the colors' own space.
 
         A hue channel is averaged round the circle. Alpha is the plain mean of the alphas.
         """
@@ -174,7 +174,7 @@ class VectorShapes:
         return _vector_module().vector(np.stack(planes, axis=-1), alpha, colors._space)
 
     def unique(self) -> Color:
-        """The distinct colours, as a 1-D array sorted by channel."""
+        """The distinct colors, as a 1-D array sorted by channel."""
         colors = cast("Color", self)
         size = colors._space.size
         rows = np.concatenate([colors._channels, colors._opacity()[..., None]], axis=-1).reshape(-1, size + 1)

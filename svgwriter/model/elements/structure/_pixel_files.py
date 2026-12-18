@@ -51,7 +51,7 @@ class PixelFiles:
     def decode(cls, data: bytes, *, profile: bytes | str | None = None, intent: str | None = None) -> Pixels:
         """Decode encoded image bytes.
 
-        Embedded colour information (ICC profile, PNG ``gAMA``/``cHRM``) is applied, so the
+        Embedded color information (ICC profile, PNG ``gAMA``/``cHRM``) is applied, so the
         pixels look as the file intends. ICC profiles go through LittleCMS. A CMYK TIFF keeps its
         ink values, in the space of its embedded profile (or `profile`), or ``"cmyk"`` without one.
 

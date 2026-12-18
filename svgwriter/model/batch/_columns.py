@@ -74,7 +74,7 @@ def broadcast(geometry: Mapping[str, Any], attributes: Mapping[str, Any], *,
     geometry : mapping
         Numeric arguments by SVG name; every one becomes a column.
     attributes : mapping
-        Attributes by Python or SVG name: arrays, colour lists and ``(..., 3|4)`` colour arrays
+        Attributes by Python or SVG name: arrays, color lists and ``(..., 3|4)`` color arrays
         become columns; other values are shared.
     count : int, optional
         The batch's item count, which the result must keep. Defaults to None.

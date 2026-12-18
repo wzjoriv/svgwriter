@@ -380,7 +380,7 @@ class PptxText(TextBlock):
 
 
 def _merged(pieces: list[tuple[str, TextRun]]) -> list[tuple[str, TextRun]]:
-    """Neighbouring pieces in the same run joined into one."""
+    """Neighboring pieces in the same run joined into one."""
     merged: list[tuple[str, TextRun]] = []
     for chunk, run in pieces:
         if merged and merged[-1][1] is run:

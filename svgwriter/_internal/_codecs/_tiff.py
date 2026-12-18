@@ -154,13 +154,13 @@ def decode_tiff(data: bytes) -> tuple[np.ndarray, str, bytes | None]:
     Parameters
     ----------
     data : bytes
-        A TIFF file: grey, RGB, RGBA or CMYK, chunky, 8 bits a sample, uncompressed, PackBits or deflate.
+        A TIFF file: gray, RGB, RGBA or CMYK, chunky, 8 bits a sample, uncompressed, PackBits or deflate.
 
     Returns
     -------
     tuple
         ``(pixels, space, profile)``: ``(H, W, 3)`` RGB or ``(H, W, 4)`` CMYK ``uint8`` values with any alpha
-        channel last, ``"RGB"`` or ``"CMYK"``, and the embedded ICC profile or None. Grey is spread to RGB.
+        channel last, ``"RGB"`` or ``"CMYK"``, and the embedded ICC profile or None. Gray is spread to RGB.
 
     Raises
     ------

@@ -255,7 +255,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         Parameters
         ----------
         stroke : str, optional
-            Outline colour. Defaults to sky blue.
+            Outline color. Defaults to sky blue.
         stroke_width : float, optional
             Outline width in user units. Defaults to None: a hairline scaled to the drawing.
         bounds : bool, optional

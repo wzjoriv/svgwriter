@@ -1,5 +1,5 @@
 """
-The colour-space and ICC-profile registries, ``svg.registry.color_space`` and ``svg.registry.profile``, browsed as
+The color-space and ICC-profile registries, ``svg.registry.color_space`` and ``svg.registry.profile``, browsed as
 ``svg.colors.spaces`` and ``svg.colors.profiles``.
 
 A registered space joins the conversion tree under CIE XYZ (D65), so every place that takes a space name
@@ -46,7 +46,7 @@ Range = tuple[float | None, float | None]
 
 @dataclass(frozen=True)
 class Space(Drawable):
-    """A colour space: how its three channels convert to and from CIE XYZ (D65), and what they are called.
+    """A color space: how its three channels convert to and from CIE XYZ (D65), and what they are called.
 
     Parameters
     ----------
@@ -54,7 +54,7 @@ class Space(Drawable):
         The name every ``space=`` takes once registered.
     to_xyz, from_xyz : callable
         Convert a numpy array of shape ``(..., 3)`` (channels on the last axis) to CIE XYZ with the D65
-        white (Y of white is 1) and back. Both are vectorised: one call converts a whole image.
+        white (Y of white is 1) and back. Both are vectorized: one call converts a whole image.
     channels : sequence of str
         The three channel names, as ``color.space.channels`` lists them and image channel lookups take them.
     ranges : sequence of (float or None, float or None), optional
@@ -63,8 +63,8 @@ class Space(Drawable):
     hue : int, optional
         The index of a hue channel in degrees, which mixing interpolates round the wheel. Defaults to None.
     css : str, optional
-        The CSS space ``to_css()`` writes a colour of this space in, since CSS cannot name it. Defaults to
-        ``"oklch"``, which keeps every colour (it has no gamut).
+        The CSS space ``to_css()`` writes a color of this space in, since CSS cannot name it. Defaults to
+        ``"oklch"``, which keeps every color (it has no gamut).
 
     Examples
     --------
@@ -111,13 +111,13 @@ class Space(Drawable):
 
 
 class SpaceRegistry(Registry[Space]):
-    """Colour spaces by name: the CSS ones built in, and your own, defined by their conversion to XYZ.
+    """Color spaces by name: the CSS ones built in, and your own, defined by their conversion to XYZ.
 
     Register a space with a call, ``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=, ranges=, hue=,
     css=)``, or with ``add(name, space)`` for a :class:`Space` you made. Its name then works everywhere a
     space is taken: ``Color(values, space=name)``, ``color.to(name)``, ``mix``/``tint``/``shade``
-    ``space=``, :func:`~svgwriter.colors.convert_array` and gradients of colours in it. ``to_css()`` writes
-    such a colour in its ``css`` fallback space; ``svg.colors.spaces`` browses them. Built-in spaces cannot be replaced or removed. Packages add
+    ``space=``, :func:`~svgwriter.colors.convert_array` and gradients of colors in it. ``to_css()`` writes
+    such a color in its ``css`` fallback space; ``svg.colors.spaces`` browses them. Built-in spaces cannot be replaced or removed. Packages add
     spaces through the ``svgwriter.color_space`` entry-point group, whose object is a :class:`Space`.
 
     Examples
@@ -145,7 +145,7 @@ class SpaceRegistry(Registry[Space]):
         name : str
             The name ``space=`` takes.
         to_xyz, from_xyz : callable, optional
-            The vectorised conversions to and from CIE XYZ (D65) on ``(..., 3)`` arrays. Required unless
+            The vectorized conversions to and from CIE XYZ (D65) on ``(..., 3)`` arrays. Required unless
             `profile` is given.
         channels : sequence of str, optional
             The three channel names. Required unless `profile` is given, which names them itself.
@@ -315,7 +315,7 @@ def _space_builtins() -> None:
 
 
 SPACES = SpaceRegistry("colour space", _space_builtins, group="svgwriter.color_space", adds="svg.registry.color_space")
-"""Every colour space by name (``svg.registry.color_space``; browsed as ``svg.colors.spaces``)."""
+"""Every color space by name (``svg.registry.color_space``; browsed as ``svg.colors.spaces``)."""
 
 
 ProfileSource = Any

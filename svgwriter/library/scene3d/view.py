@@ -64,8 +64,8 @@ class View3D(Group):
         Faces wholly covered by opaque faces in front are left out (``"drop"``), or kept beneath them,
         for editing the drawing later (``"keep"``). Defaults to ``"drop"``.
     seam : float, optional
-        Width in user units of the same-colour stroke around opaque faces that hides hairline gaps
-        between neighbours; 0 for none. See-through faces never get it. Defaults to 0.25.
+        Width in user units of the same-color stroke around opaque faces that hides hairline gaps
+        between neighbors; 0 for none. See-through faces never get it. Defaults to 0.25.
     **kwargs
         Presentation, core and other SVG attributes of the group in Python spelling (``id``, ``opacity``...).
 

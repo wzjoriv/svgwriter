@@ -1,9 +1,9 @@
 """
 Page units: lengths given in Python resolve against the unit a physically sized document counts in.
 
-A root sized ``210mm`` with a 210-wide ``viewBox`` counts user units in millimetres. Writing
-``width="20mm"`` inside it would make browsers scale the millimetres a second time (20 CSS
-millimetres are 75.6 user units), so lengths given in Python become plain user units of the page:
+A root sized ``210mm`` with a 210-wide ``viewBox`` counts user units in millimeters. Writing
+``width="20mm"`` inside it would make browsers scale the millimeters a second time (20 CSS
+millimeters are 75.6 user units), so lengths given in Python become plain user units of the page:
 ``svg.mm(20)`` is 20 there, ``svg.inch(1)`` is 25.4. Text read from SVG files keeps its SVG meaning.
 """
 

@@ -150,7 +150,7 @@ def _observe(widget: Any, send: Callable[[Any], None], shown_as: Callable[[Any],
 class NotebookBackend:
     """The drawing on the left, fit to its space, with the last error under it and the controls on the right.
 
-    As on the preview page; a cell too narrow for both wraps the controls under the drawing. Colours follow
+    As on the preview page; a cell too narrow for both wraps the controls under the drawing. Colors follow
     the notebook's light or dark theme.
     """
 
@@ -163,7 +163,7 @@ class NotebookBackend:
         self._setters: dict[str, Setter] = {}
 
     def panel(self, controls: Mapping[str, Control], values: Mapping[str, Any], changed: Changed) -> None:
-        """Build one labelled row per control."""
+        """Build one labeled row per control."""
         w = self._w
         rows = []
         for name, control in controls.items():

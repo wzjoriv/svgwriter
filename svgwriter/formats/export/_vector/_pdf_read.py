@@ -54,7 +54,7 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     current fill alpha), the path operators ``m l c v y h re`` and
     ``S s f F f* B B* b b* n``, the state operators ``q Q cm w J j M d`` and
     ``gs`` (``CA``, ``ca``, ``LW``, ``LC``, ``LJ``, ``ML``, ``D``), and the
-    colour operators ``rg RG g G k K`` plus ``cs``/``sc``/``scn`` read by
+    color operators ``rg RG g G k K`` plus ``cs``/``sc``/``scn`` read by
     operand count as gray, RGB or CMYK. Images (JPEG, or Flate-compressed
     gray/RGB/CMYK samples with soft masks) become ``<image>`` elements,
     clipping paths (``W``, ``W*``) become ``clip-path``, and text

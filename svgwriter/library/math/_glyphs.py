@@ -46,7 +46,7 @@ class PlacedGlyph:
     size : float
         Font size, in points.
     color : str or None
-        The ``mathcolor``, or None to take the equation's own colour.
+        The ``mathcolor``, or None to take the equation's own color.
 
     Examples
     --------
@@ -185,7 +185,7 @@ def outline_group(root: Element) -> Group:
 
 
 def _inheriting(element: Element) -> Element:
-    """*element* without Ziamath's default black, so the equation takes the colour set on it."""
+    """*element* without Ziamath's default black, so the equation takes the color set on it."""
     for key in ("fill", "stroke"):
         if element.get(key) == "black":
             element.set(key, None)

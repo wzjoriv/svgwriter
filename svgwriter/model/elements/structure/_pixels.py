@@ -89,12 +89,12 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Drawable):
 
     @property
     def color(self) -> Color:
-        """The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, for colour maths.
+        """The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, for color math.
 
         The color is bound to the pixels: writes through it (``pixels.color[mask] = "red"``,
         ``pixels.color[..., 2] = 0``, ``pixels.color.alpha[mask] = 0.5``) edit the pixels. Assign a
         ``(H, W)`` color in any space to replace them; its alpha replaces theirs when it has one.
-        ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent. Grey pixels are
+        ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent. Gray pixels are
         stored as three channels from the first read.
 
         Examples

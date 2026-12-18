@@ -1,5 +1,5 @@
 """
-Rewriting a PDF skia wrote: finding its objects and colour operators, and writing it back with a fresh
+Rewriting a PDF skia wrote: finding its objects and color operators, and writing it back with a fresh
 cross-reference table.
 """
 
@@ -26,7 +26,7 @@ __all__ = ["Edit", "color_edits", "mask_objects", "object_spans", "page_contents
 
 @dataclass
 class Edit:
-    """A run of colour numbers in a content stream to replace with ink values."""
+    """A run of color numbers in a content stream to replace with ink values."""
 
     start: int
     end: int
@@ -94,7 +94,7 @@ def page_contents(objects: dict[int, Any]) -> set[int]:
 
 
 def color_edits(content: bytes) -> list[Edit]:
-    """The RGB colour operations of a content stream, with the byte span each replacement covers."""
+    """The RGB color operations of a content stream, with the byte span each replacement covers."""
     lexer = _Lexer(content)
     operands: list[tuple[str, bytes, int]] = []
     edits: list[Edit] = []

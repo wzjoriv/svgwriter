@@ -74,7 +74,7 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
     hidden : {"drop", "keep"}, optional
         Leave out faces that end up wholly covered, or keep them beneath. Defaults to ``"drop"``.
     seam : float, optional
-        Width of the same-colour stroke around opaque faces. Defaults to 0.25.
+        Width of the same-color stroke around opaque faces. Defaults to 0.25.
 
     Returns
     -------

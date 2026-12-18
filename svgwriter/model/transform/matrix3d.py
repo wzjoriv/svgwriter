@@ -433,7 +433,7 @@ class Matrix3D:
         Returns
         -------
         Matrix
-            The local linearisation.
+            The local linearization.
 
         Examples
         --------

@@ -135,7 +135,7 @@ ROUND_RADIUS: Final = 0.4
 """A ``"round"`` callout's corner radius, as a fraction of its box's shorter side."""
 
 DEBUG_COLORS: Final = {"content": "#60a5fa", "padding": "#4ade80", "gap": "#f472b6", "outline": "#ef4444"}
-"""Colours of a layout's debug overlay: its content box, padding, gaps, and outline and labels."""
+"""Colors of a layout's debug overlay: its content box, padding, gaps, and outline and labels."""
 DEBUG_OPACITY: Final = 0.3
 """Fill opacity of the debug overlay's areas, so the drawing shows through."""
 DEBUG_FONT_SIZE: Final = 7.0

@@ -1,5 +1,5 @@
 """
-Colour-space conversions over numpy arrays: the conversion tree of :mod:`._spaces`, vectorised.
+Color-space conversions over numpy arrays: the conversion tree of :mod:`._spaces`, vectorized.
 """
 
 from __future__ import annotations
@@ -185,7 +185,7 @@ TREE: dict[str, tuple[ArrayConvert, ArrayConvert]] = {
 
 
 def convert_array(values: ArrayLike, source: ColorSpaceName | ColorSpace, target: ColorSpaceName | ColorSpace) -> np.ndarray:
-    """Convert many colours between two CSS colour spaces at once.
+    """Convert many colors between two CSS color spaces at once.
 
     Parameters
     ----------
@@ -194,7 +194,7 @@ def convert_array(values: ArrayLike, source: ColorSpaceName | ColorSpace, target
         ``0..100``, OKLab and OKLCH lightness ``0..1``, hues in degrees, HSL and HWB percentages
         as ``0..1``, RGB spaces ``0..1``).
     source, target : str
-        CSS colour space names, as in :meth:`Color.mix`: ``"srgb"``, ``"srgb-linear"``,
+        CSS color space names, as in :meth:`Color.mix`: ``"srgb"``, ``"srgb-linear"``,
         ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``, ``"lab"``, ``"lch"``, ``"oklab"``,
         ``"oklch"``, ``"hsl"``, ``"hwb"``, ``"xyz"``, ``"xyz-d65"`` or ``"xyz-d50"``.
 
@@ -211,7 +211,7 @@ def convert_array(values: ArrayLike, source: ColorSpaceName | ColorSpace, target
 
     See Also
     --------
-    Color.to_space : The same conversion for one colour.
+    Color.to_space : The same conversion for one color.
 
     Examples
     --------

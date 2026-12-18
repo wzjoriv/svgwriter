@@ -14,19 +14,19 @@ Mesh
 PerspectiveCamera, OrthographicCamera, Camera
     Where a view looks from; ``orbit`` and ``look_at`` aim them.
 Flat, Lambert, Material
-    How faces are painted: one colour, or matte under the key light.
+    How faces are painted: one color, or matte under the key light.
 View3D
     The rendered element.
 
 Functions
 ---------
 box, sphere, plane
-    Mesh primitives centred on the origin (also ``svg.registry.shape_3d``).
+    Mesh primitives centered on the origin (also ``svg.registry.shape_3d``).
 
 Notes
 -----
 Nothing here is imported until first used. Faces are ordered by the painter's sort (farthest corner
-first, then farthest centre) after back-face culling; faces crossing the camera's near limit are dropped.
+first, then farthest center) after back-face culling; faces crossing the camera's near limit are dropped.
 
 Examples
 --------

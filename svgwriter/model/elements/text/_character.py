@@ -26,7 +26,7 @@ __all__ = ["Character", "CharacterRange"]
 
 
 class _Characters(RangeEffects):
-    """Shared behaviour of the characters ``[start, stop)`` of a text."""
+    """Shared behavior of the characters ``[start, stop)`` of a text."""
 
     __slots__ = ("start", "stop", "text")
 

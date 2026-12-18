@@ -1,6 +1,6 @@
 """
 Built-in interpolators: how ``svg.ops.interpolate``, tweens, morphs and batch blends mix numbers, transforms, path
-data, arrays, batches, elements, sequences and colours; add your own with ``@svg.registry.interpolator``.
+data, arrays, batches, elements, sequences and colors; add your own with ``@svg.registry.interpolator``.
 
 They are tried in that order, after any of your own; the first whose ``kind`` matches both values blends them.
 """
@@ -276,25 +276,25 @@ def sequence(a: Any, b: Any, t: float) -> Any:
 
 @INTERPOLATORS(kind=_is_color)
 def color(a: Any, b: Any, t: float) -> Color:
-    """Colours (or colour strings) channel by channel in RGBA.
+    """Colors (or color strings) channel by channel in RGBA.
 
-    Channels are clamped to 0..1, so easings that overshoot (back, elastic) stay valid colours.
+    Channels are clamped to 0..1, so easings that overshoot (back, elastic) stay valid colors.
 
     Parameters
     ----------
     a, b : Color or str
-        Start and end colours.
+        Start and end colors.
     t : float
         Fraction of the way.
 
     Returns
     -------
     Color
-        The blended colour.
+        The blended color.
 
     See Also
     --------
-    svgwriter.Color.mix : Colour blending on its own.
+    svgwriter.Color.mix : Color blending on its own.
 
     Examples
     --------

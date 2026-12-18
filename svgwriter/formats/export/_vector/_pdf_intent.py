@@ -1,5 +1,5 @@
 """
-PDF output intents: an ICC profile declaring the colour of the page, added as an incremental update.
+PDF output intents: an ICC profile declaring the color of the page, added as an incremental update.
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ def with_output_intent(data: bytes, target: OutputProfile) -> bytes:
     data : bytes
         A PDF with a classic cross-reference table, as skia writes it.
     target : OutputProfile
-        The sRGB profile (a PDF/A-style ``GTS_PDFA1`` intent: the page's DeviceRGB colours are
+        The sRGB profile (a PDF/A-style ``GTS_PDFA1`` intent: the page's DeviceRGB colors are
         sRGB) or a CMYK printing profile (a PDF/X-style ``GTS_PDFX`` intent naming the press
         condition the page's CMYK ink is separated for).
 
@@ -78,8 +78,8 @@ def with_output_intent(data: bytes, target: OutputProfile) -> bytes:
 
     Notes
     -----
-    Skia writes every colour as DeviceRGB in sRGB (CMYK pages are separated before this), so an
-    RGB intent other than sRGB would reinterpret the colours; it is refused rather than silently
+    Skia writes every color as DeviceRGB in sRGB (CMYK pages are separated before this), so an
+    RGB intent other than sRGB would reinterpret the colors; it is refused rather than silently
     shifting them.
 
     Examples

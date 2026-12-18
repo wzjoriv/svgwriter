@@ -174,16 +174,16 @@ class Scale(TransformOp):
 
 @dataclass(frozen=True)
 class Rotate(TransformOp):
-    """Rotate by an angle, optionally about a centre (``rotate``).
+    """Rotate by an angle, optionally about a center (``rotate``).
 
-    The centre is omitted when serialized if it is the origin.
+    The center is omitted when serialized if it is the origin.
 
     Parameters
     ----------
     angle : float
         Angle in degrees; positive is clockwise.
     cx, cy : float, optional
-        Centre of rotation. Default to 0.
+        Center of rotation. Default to 0.
 
     See Also
     --------

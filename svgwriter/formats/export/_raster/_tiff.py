@@ -44,8 +44,8 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
         ``"display-p3"`` or RGB profile bytes convert them, and CMYK profile bytes (a press or
         printer profile) write CMYK ink. Defaults to None, untagged sRGB.
     intent : {"relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric"}, optional
-        How colours outside the profile's range are brought in. Defaults to None, relative
-        colorimetric with black point compensation. Ink and profile colours are not separated: wherever
+        How colors outside the profile's range are brought in. Defaults to None, relative
+        colorimetric with black point compensation. Ink and profile colors are not separated: wherever
         one covers a pixel alone, the pixel holds its press ink (black stays on the black plate).
 
     Returns
@@ -102,10 +102,10 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
 
 def _exact_plates(document: Document, options: dict[str, Any], rendered: np.ndarray, separated: np.ndarray,
                   target: Any) -> np.ndarray:
-    """*separated* with every pixel fully covered by an ink or profile colour set to that colour's press ink.
+    """*separated* with every pixel fully covered by an ink or profile color set to that color's press ink.
 
-    A second render draws each such colour as a stand-in sRGB value; a pixel showing a stand-in there and the
-    colour's preview in *rendered* is that colour alone, while edges, blends and translucent pixels keep their
+    A second render draws each such color as a stand-in sRGB value; a pixel showing a stand-in there and the
+    color's preview in *rendered* is that color alone, while edges, blends and translucent pixels keep their
     separation.
     """
     from ...._internal._codecs._rgba import to_uint8
@@ -131,7 +131,7 @@ def read_tiff(data: bytes) -> Document:
     Parameters
     ----------
     data : bytes
-        A baseline 8-bit TIFF: grey, RGB, RGBA or CMYK, uncompressed, PackBits or deflate.
+        A baseline 8-bit TIFF: gray, RGB, RGBA or CMYK, uncompressed, PackBits or deflate.
 
     Returns
     -------

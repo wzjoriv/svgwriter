@@ -24,7 +24,7 @@ __all__ = ["apply", "profile_key", "srgb_profile", "transform"]
 def transform(source: Any, target: Any, intent: str = "relative", black: bool = False, bpc: bool = False) -> Any:
     """The LittleCMS transform from *source* to *target*, built on first use and kept.
 
-    Building a transform takes milliseconds while applying it to one colour takes microseconds, so every
+    Building a transform takes milliseconds while applying it to one color takes microseconds, so every
     profile conversion asks this table instead of building its own.
 
     Parameters
@@ -62,8 +62,8 @@ def apply(source: Any, target: Any, values: np.ndarray, *, intent: str = "relati
           bpc: bool = False, dtype: Any = None) -> np.ndarray:
     """*values* ``(..., source channels)`` converted to ``(..., target channels)``, channels normalized to ``0..1``.
 
-    Between two profiles this applies the cached :func:`transform`. When an end is a colour space (``lcms2.spaces``)
-    the conversion runs through XYZ with that space's own unbounded maths, so values outside ``0..1`` survive.
+    Between two profiles this applies the cached :func:`transform`. When an end is a color space (``lcms2.spaces``)
+    the conversion runs through XYZ with that space's own unbounded math, so values outside ``0..1`` survive.
     Integer values are read over their type's full range (``uint8`` 255 is 1). `dtype` defaults to ``float64``.
 
     Examples

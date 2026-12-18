@@ -1,5 +1,5 @@
 """
-Built-in mesh primitives, centred on the origin: ``box``, ``sphere`` and ``plane`` (also ``svg.registry.shape_3d``).
+Built-in mesh primitives, centered on the origin: ``box``, ``sphere`` and ``plane`` (also ``svg.registry.shape_3d``).
 """
 
 from __future__ import annotations

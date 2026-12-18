@@ -1,5 +1,5 @@
 """
-The PDF content painter: graphics state, path and colour operators, clipping and forms.
+The PDF content painter: graphics state, path and color operators, clipping and forms.
 """
 
 from __future__ import annotations
@@ -178,7 +178,7 @@ def _ext_gstate(painter: _Painter, operands: list[Any], resources: dict[str, Any
 
 
 def _color(operands: list[Any], space: Space | None = None) -> Paint:
-    """The colour numeric *operands* give in *space*, or by their count as DeviceGray/RGB/CMYK."""
+    """The color numeric *operands* give in *space*, or by their count as DeviceGray/RGB/CMYK."""
     values = [float(v) for v in operands if isinstance(v, (int, float)) and not isinstance(v, bool)]
     if space is not None and len(values) >= space.size:
         return space.read(values[len(values) - space.size:])
@@ -186,7 +186,7 @@ def _color(operands: list[Any], space: Space | None = None) -> Paint:
 
 
 def _set_color(attribute: str, count: int | None) -> Callable[[_Painter, list[Any], dict[str, Any]], None]:
-    """A handler setting the fill or stroke colour from *count* device operands, or in the current space when None."""
+    """A handler setting the fill or stroke color from *count* device operands, or in the current space when None."""
     def handler(painter: _Painter, operands: list[Any], _: dict[str, Any]) -> None:
         state = painter.state
         if count:
@@ -198,7 +198,7 @@ def _set_color(attribute: str, count: int | None) -> Callable[[_Painter, list[An
 
 
 def _fill_paint(painter: _Painter, operands: list[Any], resources: dict[str, Any]) -> None:
-    """``scn``: a pattern name selects a pattern fill; numbers set a plain colour and clear the pattern."""
+    """``scn``: a pattern name selects a pattern fill; numbers set a plain color and clear the pattern."""
     if operands and isinstance(operands[-1], Name):
         painter.state.fill_pattern = painter.resource(resources, "Pattern", operands[-1])
         return
@@ -207,7 +207,7 @@ def _fill_paint(painter: _Painter, operands: list[Any], resources: dict[str, Any
 
 
 def _select_space(painter: _Painter, attribute: str, operands: list[Any], resources: dict[str, Any]) -> None:
-    """``cs``/``CS``: a new colour space, its colour starting at the space's initial value, with no pattern."""
+    """``cs``/``CS``: a new color space, its color starting at the space's initial value, with no pattern."""
     state = painter.state
     space = color_space(painter.objects, resources, operands[-1]) if operands else None
     setattr(state, f"{attribute}_space", space)

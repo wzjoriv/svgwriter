@@ -21,7 +21,7 @@ class _Owner(Protocol):
     def _place(self, element: Any) -> Any: ...
 
 class _Adding:
-    """Names from a catalogue, each one called and its result added to the owner."""
+    """Names from a catalog, each one called and its result added to the owner."""
 
     __slots__ = ("owner",)
 

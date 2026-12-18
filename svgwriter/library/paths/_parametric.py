@@ -61,13 +61,13 @@ class _Shape(Path):
         raise NotImplementedError
 
     def _map_points(self, matrix: Matrix) -> None:
-        """Map the centre by *matrix* and redraw; sizes stay as given."""
+        """Map the center by *matrix* and redraw; sizes stay as given."""
         x, y = matrix.map(self.cx, self.cy)
         self._set_parameters({"sodipodi:cx": x, "sodipodi:cy": y})
 
     @property
     def cx(self) -> float:
-        """Horizontal centre in the path's own coordinates (``sodipodi:cx``)."""
+        """Horizontal center in the path's own coordinates (``sodipodi:cx``)."""
         return self._parameter("sodipodi:cx")
 
     @cx.setter
@@ -76,7 +76,7 @@ class _Shape(Path):
 
     @property
     def cy(self) -> float:
-        """Vertical centre in the path's own coordinates (``sodipodi:cy``)."""
+        """Vertical center in the path's own coordinates (``sodipodi:cy``)."""
         return self._parameter("sodipodi:cy")
 
     @cy.setter
@@ -94,7 +94,7 @@ class Star(_Shape):
     Parameters
     ----------
     cx, cy : float
-        Centre.
+        Center.
     outer : float
         Radius of the tips.
     inner : float, optional
@@ -333,7 +333,7 @@ class Arc(_Shape):
     Parameters
     ----------
     cx, cy : float
-        Centre.
+        Center.
     rx, ry : float
         Radii.
     start, end : float, optional

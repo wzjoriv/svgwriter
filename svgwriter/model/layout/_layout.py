@@ -62,8 +62,8 @@ class Layout(LayoutBounds):
         measures the layout by its box alone. Defaults to False.
     fill : str, Color or paint, optional
         Fill of the layout's :attr:`box`, the rect sized to the layout behind the children: a theme
-        role name (``"surface"``), a colour (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)
-        or a gradient or pattern. A string that parses as a colour is a colour; any other string is
+        role name (``"surface"``), a color (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)
+        or a gradient or pattern. A string that parses as a color is a color; any other string is
         a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.
     stroke : str, Color or paint, optional
         Outline of the box. Defaults to None.
@@ -80,7 +80,7 @@ class Layout(LayoutBounds):
     measure : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` includes what paints outside the geometry
         (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
-        keep clear of neighbours, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`.
+        keep clear of neighbors, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`.
         Defaults to ``"visual"``.
     **kwargs
         Presentation, core and other ``<g>`` attributes in Python spelling.

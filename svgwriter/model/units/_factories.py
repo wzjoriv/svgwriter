@@ -69,7 +69,7 @@ def length(value: float, unit: Unit | str = Unit.NONE) -> Length:
         The magnitude.
     unit : Unit or str, optional
         ``"mm"``, ``"in"``, ``"millimetres"``, ``"inches"``, ``"m"``, ``"ft"``, ...;
-        metres and feet are stored as millimetres and inches. Defaults to user units.
+        meters and feet are stored as millimeters and inches. Defaults to user units.
 
     Returns
     -------
@@ -125,7 +125,7 @@ class LengthUnit(Length):
     """One of a unit, usable as a length or as a factory: ``mm(5)``, ``5 * mm`` and ``height=inch``.
 
     A unit is a `Length` of 1 in that unit, so it goes anywhere a length does. Units SVG has no name
-    for (metres, feet, miles...) are written in the nearest SVG unit.
+    for (meters, feet, miles...) are written in the nearest SVG unit.
 
     Parameters
     ----------
@@ -237,21 +237,21 @@ pt = LengthUnit(Unit.PT)
 pc = LengthUnit(Unit.PC)
 """Picas, 6 per inch: ``pc(5)`` or ``5 * pc``."""
 mm = LengthUnit(Unit.MM)
-"""Millimetres: ``mm(5)`` or ``5 * mm``."""
+"""Millimeters: ``mm(5)`` or ``5 * mm``."""
 q = LengthUnit(Unit.Q)
-"""Quarter millimetres, written ``Q``: ``q(5)`` or ``5 * q``."""
+"""Quarter millimeters, written ``Q``: ``q(5)`` or ``5 * q``."""
 cm = LengthUnit(Unit.CM)
-"""Centimetres: ``cm(5)`` or ``5 * cm``."""
+"""Centimeters: ``cm(5)`` or ``5 * cm``."""
 m = LengthUnit("m")
-"""Metres, written as millimetres: ``m(1)`` is ``1000mm``."""
+"""Meters, written as millimeters: ``m(1)`` is ``1000mm``."""
 inch = LengthUnit(Unit.IN)
 """Inches: ``inch(5)`` or ``5 * inch``."""
 ft = LengthUnit("ft")
 """Feet, written as inches: ``ft(1)`` is ``12in``."""
 km = LengthUnit("km")
-"""Kilometres, written as millimetres."""
+"""Kilometers, written as millimeters."""
 um = LengthUnit("um")
-"""Micrometres, written as millimetres."""
+"""Micrometers, written as millimeters."""
 yd = LengthUnit("yd")
 """Yards, written as inches."""
 mi = LengthUnit("mi")
@@ -261,7 +261,7 @@ furlong = LengthUnit("furlong")
 mil = LengthUnit("mil")
 """Thousandths of an inch (thou)."""
 nmi = LengthUnit("nmi")
-"""Nautical miles (1852 m), written as millimetres."""
+"""Nautical miles (1852 m), written as millimeters."""
 em = LengthUnit(Unit.EM)
 """Font-size multiples: ``em(5)`` or ``5 * em``."""
 ex = LengthUnit(Unit.EX)

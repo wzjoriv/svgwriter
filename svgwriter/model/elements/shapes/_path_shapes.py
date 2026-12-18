@@ -84,7 +84,7 @@ class PathShapes:
         Parameters
         ----------
         cx, cy : float or array_like
-            Centre; arrays broadcast, one circle per item.
+            Center; arrays broadcast, one circle per item.
         r : float or array_like
             Radius.
 
@@ -115,7 +115,7 @@ class PathShapes:
         Parameters
         ----------
         cx, cy : float or array_like
-            Centre; arrays broadcast, one ellipse per item.
+            Center; arrays broadcast, one ellipse per item.
         rx, ry : float or array_like
             Radii along x and y.
 
@@ -214,7 +214,7 @@ class PathShapes:
 
         See Also
         --------
-        regular_polygon : Equal sides around a centre.
+        regular_polygon : Equal sides around a center.
 
         Examples
         --------
@@ -261,7 +261,7 @@ class PathShapes:
         Parameters
         ----------
         cx, cy : float or array_like
-            Centre; arrays broadcast, one star per item.
+            Center; arrays broadcast, one star per item.
         outer : float or array_like
             Radius of the tips.
         inner : float or array_like, optional
@@ -291,9 +291,9 @@ class PathShapes:
         Parameters
         ----------
         cx, cy : float or array_like
-            Centre; arrays broadcast, one polygon per item.
+            Center; arrays broadcast, one polygon per item.
         r : float or array_like
-            Distance from the centre to each corner.
+            Distance from the center to each corner.
         sides : int or array_like
             Number of sides, at least 3.
         rotation : float or array_like, optional
@@ -320,7 +320,7 @@ class PathShapes:
         Parameters
         ----------
         cx, cy : float or array_like
-            Centre; arrays broadcast, one gear per item.
+            Center; arrays broadcast, one gear per item.
         radius : float or array_like
             Radius of the tooth tips.
         teeth : int or array_like, optional
@@ -371,7 +371,7 @@ class PathShapes:
         Parameters
         ----------
         cx, cy : float or array_like
-            Centre; arrays broadcast, one heart per item.
+            Center; arrays broadcast, one heart per item.
         size : float or array_like
             Width of the heart.
 
@@ -424,7 +424,7 @@ class PathShapes:
         Parameters
         ----------
         cx, cy : float or array_like
-            Centre; arrays broadcast, one cross per item.
+            Center; arrays broadcast, one cross per item.
         size : float or array_like
             Width and height.
         thickness : float or array_like, optional
@@ -479,7 +479,7 @@ class PathShapes:
         Parameters
         ----------
         cx, cy : float or array_like
-            Centre; arrays broadcast, one spiral per item.
+            Center; arrays broadcast, one spiral per item.
         turns : float or array_like
             Number of turns.
         start_radius, end_radius : float or array_like

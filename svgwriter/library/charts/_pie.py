@@ -55,7 +55,7 @@ class Pie(Chart):
     hole : float, optional
         Radius of the hole as a share of the radius; above 0 draws a donut. Defaults to 0.
     highlight : int, str or list, optional
-        Slices to show in the accent colour, the rest greyed. Defaults to None.
+        Slices to show in the accent color, the rest grayed. Defaults to None.
     values : bool, optional
         Write each slice's share inside it. Defaults to False.
     names : bool, optional
@@ -66,8 +66,8 @@ class Pie(Chart):
         Format of the slice values (shares from 0 to 1). Defaults to ``"{:.0%}"``.
     caption : str, optional
         Text in the middle of a donut. Defaults to None.
-    colors : list of colour, optional
-        Explicit slice colours instead of the theme's. Defaults to None.
+    colors : list of color, optional
+        Explicit slice colors instead of the theme's. Defaults to None.
 
     Examples
     --------

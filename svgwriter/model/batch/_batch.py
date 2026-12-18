@@ -255,7 +255,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
             One attribute by name, as :meth:`Element.set <svgwriter.model.elements.Element.set>` takes it.
         **attributes
             Attributes in Python spelling: scalars apply to every item (inherited ones go on the
-            ``<g>``), arrays and colour lists broadcast over the items, ``None`` removes.
+            ``<g>``), arrays and color lists broadcast over the items, ``None`` removes.
 
         Returns
         -------

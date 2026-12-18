@@ -107,7 +107,7 @@ class SceneMotion:
 
         The scene is sampled ``fps`` times a second. Each element's changes become ``<animate>``,
         ``<animateTransform>`` and ``<set>`` children with as few keyframes as keep every sample within
-        *tolerance*: numbers and colours interpolate (a path's ``d`` while its commands keep their shape),
+        *tolerance*: numbers and colors interpolate (a path's ``d`` while its commands keep their shape),
         transforms split into translate, rotate, skew and scale, and other values switch with ``<set>``.
         Changing text becomes one copy per text shown in turn, and elements added or removed are shown or
         hidden with ``visibility``. The document's own SMIL is kept and plays on top, as in the video.
@@ -121,7 +121,7 @@ class SceneMotion:
             Seconds to sample. Defaults to the scene's ``duration``, else the end of its SMIL.
         tolerance : float, optional
             Largest difference allowed between the baked animation and a sample, in user units, degrees,
-            scale factors or colour channels (``0..1``). Defaults to 0.01.
+            scale factors or color channels (``0..1``). Defaults to 0.01.
         loop : bool, optional
             Repeat forever: animations that span the whole duration from the start get
             ``repeatCount="indefinite"``, so a seamless scene plays on in browsers and notebooks. Defaults to

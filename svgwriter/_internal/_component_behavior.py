@@ -1,5 +1,5 @@
 """
-The behaviour ``@svg.component`` gives an element class: typed parameters, ``draw()`` and a redraw on set.
+The behavior ``@svg.component`` gives an element class: typed parameters, ``draw()`` and a redraw on set.
 
 The parameters are the class's annotated attributes (a default makes one optional). A class without its own
 ``__init__`` gets a constructor taking them, in order or by name, plus the element's attributes by name.

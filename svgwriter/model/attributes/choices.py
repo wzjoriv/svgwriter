@@ -33,7 +33,7 @@ class _Choice(NamedTuple):
     tags : frozenset of str or None
         The element tags it applies to; None for every element, ``"fe"`` alone for every filter primitive.
     open : bool
-        Other strings are allowed too (``in`` takes result names); only keyword spellings are normalised.
+        Other strings are allowed too (``in`` takes result names); only keyword spellings are normalized.
     source : enum type or None
         The enum listing the keywords, if any.
     """

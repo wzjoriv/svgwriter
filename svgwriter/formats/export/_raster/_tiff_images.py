@@ -63,7 +63,7 @@ def exact_images(document: Document, options: dict[str, Any], rendered: np.ndarr
 
     A second render draws each CMYK image as codes numbering its pixels. A page pixel holding a
     code, where the normal render shows exactly that image pixel's preview, is the image pixel
-    itself: not blended with a neighbour by scaling or rotation, nor covered or faded by anything
+    itself: not blended with a neighbor by scaling or rotation, nor covered or faded by anything
     else. Those take the image's own ink; everything else keeps its separation.
 
     Parameters

@@ -33,7 +33,7 @@ EXACT_INTEGER: Final = 2.0**53
 
 COLOR_ATTRIBUTES: Final = frozenset({"fill", "stroke", "stop-color", "flood-color", "lighting-color", "color"})
 OPACITY_FOR: Final = {"fill": "fill-opacity", "stroke": "stroke-opacity"}
-"""Where the alpha of an RGBA colour column goes."""
+"""Where the alpha of an RGBA color column goes."""
 
 LIST_VALUED: Final = frozenset({"stroke-dasharray", "points", "values", "keyTimes", "keySplines", "rotate", "dx", "dy",
                                 "x", "y", "kernelMatrix", "tableValues", "filterRes"})

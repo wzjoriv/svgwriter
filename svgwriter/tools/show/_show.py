@@ -68,7 +68,7 @@ def show(*items: Any, seconds: float | None = None, window: bool = False,
     ----------
     *items : object
         What to show, side by side: documents, elements, components, charts, presets, scenes, or anything
-        a document can add (figures, images, colours).
+        a document can add (figures, images, colors).
     seconds : float, optional
         Show this moment of the animation as a still. Defaults to None, the drawing as it is.
     window : bool, optional

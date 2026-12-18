@@ -52,7 +52,7 @@ SAMPLE_FILL = "steelblue"
 
 
 def fit(parent: Any, picture: Any, x: float, y: float, width: float, height: float) -> float:
-    """Add *picture* to *parent* scaled into the box at ``(x, y)``, centred across; return the bottom it reaches."""
+    """Add *picture* to *parent* scaled into the box at ``(x, y)``, centered across; return the bottom it reaches."""
     box = getattr(picture, "visual_bbox", None)
     holder = parent.group()
     holder.add(picture)
@@ -206,7 +206,7 @@ def aspect_picture(rule: Any) -> Any:
 
 
 def metrics_picture(metrics: Any) -> Any:
-    """The em scaled to 120 px with a labelled line at the ascent, cap height, x-height, baseline and descent.
+    """The em scaled to 120 px with a labeled line at the ascent, cap height, x-height, baseline and descent.
 
     Metrics read from a face show sample letters in it, resting on the baseline; the descent is written
     negative, as it lies below the baseline.

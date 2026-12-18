@@ -88,7 +88,7 @@ _ROLE_CORNERS: Final = frozenset({"rx", "ry"})
 has none, so checking that a redraw matches leaves them out (the fingerprint keeps them)."""
 _PAINTS: Final = frozenset({"fill", "stroke"})
 _FALLBACK_RE: Final = re.compile(r"(url\([^)]*\))\s+\S+\s*\Z")
-"""A paint reference followed by the solid colour a notebook output adds for viewers without the paint server."""
+"""A paint reference followed by the solid color a notebook output adds for viewers without the paint server."""
 _DIGITS: Final = 2
 """Decimals numbers are compared at, so writing at another precision still matches."""
 _DTYPES: Final = frozenset("biufM")

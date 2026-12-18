@@ -122,7 +122,7 @@ class PageSize(Drawable):
 class _Sizes(Catalogue[PageSize]):
     """The registered sizes: ``svg.sizes.a4``, ``svg.sizes.get("a4-landscape")``, ``svg.sizes.<your own>``.
 
-    A catalogue of :class:`PageSize` values; add sizes with :data:`svgwriter.library.registry.size`. Every
+    A catalog of :class:`PageSize` values; add sizes with :data:`svgwriter.library.registry.size`. Every
     name is also an attribute, turned into an identifier (``"slide-16:9"`` is ``sizes.slide_16_9``), and
     :meth:`get` and :meth:`find` take a ``-landscape`` or ``-portrait`` suffix.
 

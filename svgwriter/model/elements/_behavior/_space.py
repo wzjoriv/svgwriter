@@ -102,7 +102,7 @@ class SpaceMethods(_Host):
             self.__dict__[BACKFACE] = False
 
     def _store_3d(self, matrix: Matrix3D) -> None:
-        """Keep *matrix* and write its flattened (or, with perspective, linearised) map as the 2D transform."""
+        """Keep *matrix* and write its flattened (or, with perspective, linearized) map as the 2D transform."""
         late = self.__dict__.get("_page_late")
         if matrix.is_affine:
             flat = matrix.to_matrix()

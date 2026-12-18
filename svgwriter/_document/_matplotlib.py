@@ -287,8 +287,8 @@ def _picture(image: Image, matrix: Matrix, to_data: Matrix, zorder: float, ax: A
 def _drawable_text(text: Any) -> bool:
     """Whether matplotlib can draw *text* as real text that looks like the renderer's.
 
-    It can when the renderer itself would write real glyphs (plain colours, no decoration or effect)
-    and no character needs a shaper or is a colour glyph; other text is drawn as outlines.
+    It can when the renderer itself would write real glyphs (plain colors, no decoration or effect)
+    and no character needs a shaper or is a color glyph; other text is drawn as outlines.
     """
     from .._internal._render._rendering import native_text
     from .._internal._typography._shaping import needs_shaping

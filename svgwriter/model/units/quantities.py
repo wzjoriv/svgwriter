@@ -76,7 +76,7 @@ def dimension_name(length: int, angle: int) -> str:
 class Quantity:
     """A value of dimension length^n · angle^m, the result of multiplying or dividing lengths and angles.
 
-    Arithmetic works like a maths problem: products add exponents, quotients
+    Arithmetic works like a math problem: products add exponents, quotients
     subtract them, and sums need equal dimensions. Results that are plain
     lengths, angles or numbers come back as `Length`, `Angle` or ``float``,
     in the unit of the first length or angle involved.
@@ -84,7 +84,7 @@ class Quantity:
     Parameters
     ----------
     value : float
-        Magnitude in the labelled units: ``4`` for ``4mm²``, ``0.5`` for ``0.5rad·mm⁻¹``.
+        Magnitude in the labeled units: ``4`` for ``4mm²``, ``0.5`` for ``0.5rad·mm⁻¹``.
     length, angle : int, optional
         Exponents of length and angle. Default to 0.
     length_unit : Unit, optional
@@ -174,7 +174,7 @@ class Quantity:
 
     @property
     def base(self) -> float:
-        """The magnitude in user units^length · radians^angle, whatever the labelled units."""
+        """The magnitude in user units^length · radians^angle, whatever the labeled units."""
         return self.value * self._scale()
 
     @classmethod

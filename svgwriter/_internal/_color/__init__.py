@@ -1,5 +1,5 @@
 """
-ICC colour management: profile loading, embedded profiles, output intents and colour-profile rendering.
+ICC color management: profile loading, embedded profiles, output intents and color-profile rendering.
 """
 
 from __future__ import annotations

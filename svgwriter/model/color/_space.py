@@ -1,5 +1,5 @@
 """
-The colour space a :class:`~svgwriter.model.color.Color` is held in: a CSS space by name, or an ICC profile.
+The color space a :class:`~svgwriter.model.color.Color` is held in: a CSS space by name, or an ICC profile.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ __all__ = ["CMYK", "SRGB", "ColorSpace", "css_space", "forget", "profile_space",
 
 
 class ColorSpace(str):
-    """One colour space: its name, channel names, ICC profile and identity key; interned, so compare freely.
+    """One color space: its name, channel names, ICC profile and identity key; interned, so compare freely.
 
     ``"cmyk"`` holds ink amounts ``0..1`` with no profile of its own: they preview through the built-in Coated
     CMYK press. A CSS space or ``"cmyk"`` *is* its name (``space == "oklch"`` holds and it keys dicts as the plain string); a profile
@@ -36,7 +36,7 @@ class ColorSpace(str):
     key: bytes
     """The identity: the CSS name, or the MD5 of the profile's bytes."""
     device: bool
-    """Whether the channels are device values LittleCMS converts (``"cmyk"`` and profile spaces), not CSS maths."""
+    """Whether the channels are device values LittleCMS converts (``"cmyk"`` and profile spaces), not CSS math."""
 
     def __new__(cls, name: str, profile: Any = None, key: bytes | None = None, device: bool = False) -> ColorSpace:
         made = super().__new__(cls, name)
@@ -60,7 +60,7 @@ class ColorSpace(str):
 
     @property
     def lcms2(self) -> Any:
-        """What LittleCMS converts from and to: the profile, or the ``lcms2.spaces`` colour space."""
+        """What LittleCMS converts from and to: the profile, or the ``lcms2.spaces`` color space."""
         if self.profile is not None:
             return self.profile
         if self.device:
@@ -73,7 +73,7 @@ class ColorSpace(str):
 
     @property
     def size(self) -> int:
-        """How many channels a colour in this space has (alpha aside)."""
+        """How many channels a color in this space has (alpha aside)."""
         return len(self.channels) if self.device else COLOR_CHANNELS
 
     def __eq__(self, other: object) -> bool:

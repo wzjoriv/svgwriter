@@ -28,7 +28,7 @@ __all__ = ["base_uri", "resolve_links"]
 
 
 def base_uri(element: Element) -> str:
-    """The URI that relative references inside *element* resolve against (``xml:base`` honoured)."""
+    """The URI that relative references inside *element* resolve against (``xml:base`` honored)."""
     import os
     from urllib.parse import urljoin
 

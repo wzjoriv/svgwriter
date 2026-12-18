@@ -538,9 +538,9 @@ SERVER_UNITS: Final = {"linearGradient": "gradientUnits", "radialGradient": "gra
 COLOR_PROPERTIES: Final = frozenset({"fill", "stroke", "stop-color", "flood-color", "lighting-color"})
 COLOR_OPACITIES: Final = {"fill": "fill-opacity", "stroke": "stroke-opacity", "stop-color": "stop-opacity",
                           "flood-color": "flood-opacity"}
-"""The opacity property that carries the alpha of each colour property on a render copy."""
+"""The opacity property that carries the alpha of each color property on a render copy."""
 LEGACY_COLOR_RE: Final = re.compile(r"^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|rgb\(\s*[\d.%]+\s*,\s*[\d.%]+\s*,\s*[\d.%]+\s*\))$")
-"""Colour syntaxes every SVG 1.1 renderer reads: short and long hex and comma ``rgb()``. Colour keywords are
+"""Color syntaxes every SVG 1.1 renderer reads: short and long hex and comma ``rgb()``. Color keywords are
 written as hex too, since renderers know different keyword lists (skia lacks ``lightgray``)."""
 PERCENT: Final = 100.0
 DEFAULT_SIZE: Final = 16.0
@@ -622,7 +622,7 @@ MATH_FAMILY: Final = "svgwriter-math-{digest}"
 """The ``@font-face`` family of an embedded math font subset, named by a digest of its bytes."""
 MATH_FONT_FORMAT: Final = "truetype"
 MATH_ROLE: Final = "img"
-"""The ARIA role of an equation group, read as one image labelled by its source."""
+"""The ARIA role of an equation group, read as one image labeled by its source."""
 MATHTEXT_SIZE: Final = 10.0
 DISPLAY_SCALE: Final = 1.2
 MPL_MOVETO: Final = 1
@@ -682,7 +682,7 @@ PATH_EFFECT_LIBRARY: Final = "svgwriter.ops._path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
-"""Where ``Motion.wipe`` starts its reveal: a side, or the centre (a growing circle)."""
+"""Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""
 WIPE_PAD: Final = 0.01
 WIPE_MASK: Final = "_wipe_mask"
 """Set on the mask of a soft wipe, so a later wipe of the same element narrows it instead of replacing it."""

@@ -1,5 +1,5 @@
 """
-``feComponentTransfer`` as an exact per-channel colour filter, evaluated in float for every shade.
+``feComponentTransfer`` as an exact per-channel color filter, evaluated in float for every shade.
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ def _effect(source: str) -> Any:
 
 
 def transfer_filter(primitive: Element) -> Any:
-    """``feComponentTransfer`` as a colour filter computed in float, or None when it cannot be compiled.
+    """``feComponentTransfer`` as a color filter computed in float, or None when it cannot be compiled.
 
     Gamma, table and discrete functions are evaluated per pixel at full precision instead of
     through a 256-entry lookup, so a transfer in linear light keeps the darkest shades apart.
@@ -68,7 +68,7 @@ def transfer_filter(primitive: Element) -> Any:
     Returns
     -------
     skia.ColorFilter or None
-        The filter, acting on unpremultiplied colour as the filter spec asks.
+        The filter, acting on unpremultiplied color as the filter spec asks.
 
     Examples
     --------

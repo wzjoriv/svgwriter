@@ -1,5 +1,5 @@
 """
-Behaviour shared by many element classes: attribute groups, transforms, geometry and conversions.
+Behavior shared by many element classes: attribute groups, transforms, geometry and conversions.
 """
 
 from __future__ import annotations

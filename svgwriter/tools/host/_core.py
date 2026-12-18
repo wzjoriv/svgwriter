@@ -262,7 +262,7 @@ def apply_theme(doc: Document, theme: str | Path | Theme = "light", *, role: str
     Parameters
     ----------
     doc : Document
-        The drawing; elements with roles (``role-*`` classes) take the theme's colours and fonts.
+        The drawing; elements with roles (``role-*`` classes) take the theme's colors and fonts.
     theme : str, Path or Theme, optional
         A built-in theme name, a ``theme.toml`` path or a theme. Defaults to ``"light"``.
     role : str, optional

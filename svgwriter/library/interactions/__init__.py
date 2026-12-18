@@ -101,7 +101,7 @@ def highlight(element: Element, *, color: str = "#f59e0b", width: float = HOVER_
     element : Element
         The element to highlight.
     color : str, optional
-        Outline colour. Defaults to amber.
+        Outline color. Defaults to amber.
     width : float, optional
         Outline width in user units. Defaults to 3.
 
@@ -116,7 +116,7 @@ def highlight(element: Element, *, color: str = "#f59e0b", width: float = HOVER_
     add_hover_style(element, stroke=color, stroke_width=width)
 
 
-list, get = browsing(INTERACTIONS, __name__)[:2]  # pointer behaviour has no still picture
+list, get = browsing(INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 

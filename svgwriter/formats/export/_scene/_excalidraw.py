@@ -211,7 +211,7 @@ def _image(image: Any, matrix: Any, rng: random.Random, number: int, files: dict
 
 
 def _text(run: Any, rng: random.Random, number: int) -> dict[str, Any]:
-    """One text run as an Excalidraw ``text`` element, turned about its centre like the run."""
+    """One text run as an Excalidraw ``text`` element, turned about its center like the run."""
     matrix = run.matrix
     stretch = math.sqrt(abs(matrix.determinant))
     size, width = run.size * stretch, run.width * stretch

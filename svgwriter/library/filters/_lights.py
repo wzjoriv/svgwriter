@@ -90,7 +90,7 @@ def spot_light(x: float = 0.1, y: float = 0.1, *, height: float = LIGHT_HEIGHT, 
     height : float, optional
         Lamp height above the page, as a fraction of the box. Defaults to 0.4.
     focus : float, optional
-        How tightly the light gathers at the centre of the cone (the spot's specular exponent).
+        How tightly the light gathers at the center of the cone (the spot's specular exponent).
         Defaults to 4.
     cone : float, optional
         Half-angle of the cone in degrees; outside it there is no light. Defaults to 35.

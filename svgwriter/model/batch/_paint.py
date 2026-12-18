@@ -1,5 +1,5 @@
 """
-Colour columns: colour lists and RGB(A) arrays as hex text per item, and the built-in colormaps.
+Color columns: color lists and RGB(A) arrays as hex text per item, and the built-in colormaps.
 """
 
 from __future__ import annotations
@@ -46,9 +46,9 @@ def _stops(name: str) -> np.ndarray:
 
 
 def colormap(name: str, values: Any, *, vmin: float | None = None, vmax: float | None = None) -> np.ndarray:
-    """Colours for *values* from a perceptual colormap, as an ``(..., 3)`` RGB array in ``0..1``.
+    """Colors for *values* from a perceptual colormap, as an ``(..., 3)`` RGB array in ``0..1``.
 
-    Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own colour.
+    Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.
 
     Parameters
     ----------
@@ -56,7 +56,7 @@ def colormap(name: str, values: Any, *, vmin: float | None = None, vmax: float |
         A colormap: ``"viridis"``, ``"plasma"``, ``"inferno"``, ``"magma"``, ``"cividis"``,
         ``"turbo"`` or ``"grays"``.
     values : array_like
-        The data to colour, any shape.
+        The data to color, any shape.
     vmin, vmax : float, optional
         Values mapped to the ends of the map; values outside are clipped. Default to the smallest
         and largest of *values*.
@@ -100,7 +100,7 @@ def _is_numeric_color(value: Any) -> bool:
 
 
 def is_color_column(value: Any) -> bool:
-    """Whether *value* gives one colour per item (a list of colours, a colour array or an ``(..., 3|4)`` array)."""
+    """Whether *value* gives one color per item (a list of colors, a color array or an ``(..., 3|4)`` array)."""
     if isinstance(value, Color) and value.shape:
         return True
     if isinstance(value, np.ndarray):
@@ -116,7 +116,7 @@ def _unit_rgba(array: np.ndarray) -> np.ndarray:
 
 
 def rgba_of(value: Any) -> np.ndarray:
-    """A colour column as an ``(..., 4)`` RGBA array in ``0..1``."""
+    """A color column as an ``(..., 4)`` RGBA array in ``0..1``."""
     if isinstance(value, np.ndarray) and value.dtype.kind in "fiu":
         unit = _unit_rgba(value)
         if unit.shape[-1] == RGB:
@@ -138,12 +138,12 @@ def _hex(rgb: np.ndarray) -> np.ndarray:
 
 
 def hex_column(value: Sequence[Any] | np.ndarray) -> tuple[np.ndarray, np.ndarray | None]:
-    """Hex text per item and, when any colour is translucent, its alpha per item.
+    """Hex text per item and, when any color is translucent, its alpha per item.
 
     Parameters
     ----------
     value : sequence, Color or numpy.ndarray
-        Colours (names, hex text or :class:`Color`), a :class:`Color` array in any space, or an
+        Colors (names, hex text or :class:`Color`), a :class:`Color` array in any space, or an
         ``(..., 3|4)`` array, ``0..1`` floats or ``0..255`` integers.
 
     Returns

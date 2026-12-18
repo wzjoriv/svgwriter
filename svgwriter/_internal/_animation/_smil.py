@@ -55,7 +55,7 @@ def _mode(animation: Element) -> str:
 
 
 def _paced_keys(values: list[str]) -> list[float]:
-    """Key times proportional to the distance between neighbouring values (colors in RGB, numbers in space)."""
+    """Key times proportional to the distance between neighboring values (colors in RGB, numbers in space)."""
     from ...model.color.color import as_color
 
     def point(text: str) -> list[float]:
@@ -85,7 +85,7 @@ def _splines(animation: Element) -> list[tuple[float, float, float, float]]:
 
 
 def _segment(animation: Element, values: list[str], p: float) -> tuple[str, str, float]:
-    """The two neighbouring values and the local fraction between them at progress *p*."""
+    """The two neighboring values and the local fraction between them at progress *p*."""
     if len(values) == 1:
         return values[0], values[0], 0.0
     mode = _mode(animation)

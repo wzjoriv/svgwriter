@@ -30,7 +30,7 @@ __all__ = ["ShapedGlyphs", "harfbuzz", "hb_font", "ligature_css", "ligature_feat
 
 @dataclass(frozen=True)
 class ShapedGlyphs:
-    """The shaped glyphs of one cluster: a colour font's (an emoji), which have no outline to trace, or a ligature.
+    """The shaped glyphs of one cluster: a color font's (an emoji), which have no outline to trace, or a ligature.
 
     Attributes
     ----------
@@ -92,7 +92,7 @@ def hb_font(typeface: Any) -> Any:
 
 
 def pair_kerning(font: Any, pair: str) -> tuple[float, float]:
-    """The kerning HarfBuzz puts on the advances of two neighbouring characters, in user units.
+    """The kerning HarfBuzz puts on the advances of two neighboring characters, in user units.
 
     Kerning (OpenType ``kern`` in ``GPOS`` or the legacy ``kern`` table) adjusts mostly the first
     advance and sometimes the second; both come back, at the font's size. Pairs the font draws as
@@ -156,12 +156,12 @@ def needs_shaping(text: str) -> bool:
 
 
 def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ShapedGlyphs | None]]:
-    """Shape *text* with HarfBuzz into one ``(outline, advance, colour glyphs)`` per character.
+    """Shape *text* with HarfBuzz into one ``(outline, advance, color glyphs)`` per character.
 
     The first character of each cluster carries its glyphs, already placed
     relative to the run's start; the last character carries the run's whole
     advance, so per-character layout code places the run as one piece. Glyphs
-    of a colour font that have no outline (emoji) are returned as
+    of a color font that have no outline (emoji) are returned as
     :class:`ShapedGlyphs` instead, to be drawn as real glyphs.
 
     Parameters
@@ -174,7 +174,7 @@ def shape_run(text: str, font: Any) -> list[tuple[PathData, float, ShapedGlyphs 
     Returns
     -------
     list of (PathData, float, ShapedGlyphs or None)
-        Outline, advance and colour glyphs for each character of *text*.
+        Outline, advance and color glyphs for each character of *text*.
 
     Raises
     ------

@@ -44,7 +44,7 @@ class ItemMeasures:
         return Geometry(self._columns, self._points, self._offsets)
 
     def _anchors(self) -> np.ndarray:
-        """Each item's pivot before its transform: its box centre, a text's ``(x, y)``, an instance's shape anchor."""
+        """Each item's pivot before its transform: its box center, a text's ``(x, y)``, an instance's shape anchor."""
         if self._kind is TEXTS:
             assert self._columns is not None
             return np.stack([self._columns["x"], self._columns["y"]], axis=1)

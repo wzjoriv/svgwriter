@@ -88,7 +88,7 @@ def _document(strokes: list[Stroke], unit_mm: float, page: tuple[float, float] |
 
 def _named(layer: str) -> bool:
     """Whether a DXF layer becomes a :class:`~svgwriter.Layer`: any but ``"0"``, AutoCAD's ``Defpoints``
-    and hex colour names."""
+    and hex color names."""
     return layer != OUTSIDE_LAYERS and layer.lower() != DXF_DEFPOINTS and not HEX_RE.match(layer)
 
 
@@ -194,8 +194,8 @@ def _color(layer: str) -> str:
 def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     """Read DXF ``LINE``, ``POLYLINE``, ``LWPOLYLINE`` (with bulges), ``CIRCLE``, ``ARC`` and ``ELLIPSE`` entities.
 
-    Each entity becomes a stroked path, coloured by its true colour (group 420) or else by its layer name
-    when that is a hex colour. Each other layer but ``"0"`` becomes a :class:`~svgwriter.Layer` holding its
+    Each entity becomes a stroked path, colored by its true color (group 420) or else by its layer name
+    when that is a hex color. Each other layer but ``"0"`` becomes a :class:`~svgwriter.Layer` holding its
     entities, hidden when the layer is off or frozen and locked when it is locked; a name with ``"$"``
     (``"Outer$Inner"``, as svgwriter writes nested layers) becomes a layer inside a layer.
 
@@ -204,7 +204,7 @@ def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     text : str
         The DXF text.
     unit_mm : float, optional
-        Millimetres per user unit. Defaults to 25.4 / 96.
+        Millimeters per user unit. Defaults to 25.4 / 96.
 
     Returns
     -------
@@ -284,7 +284,7 @@ def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
 
 
 def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
-    """Read HPGL ``PU``/``PD``/``PA``/``PR``/``SP`` pen moves; pens use the standard colour palette.
+    """Read HPGL ``PU``/``PD``/``PA``/``PR``/``SP`` pen moves; pens use the standard color palette.
 
     A ``CO"name";`` comment, as svgwriter writes before each layer's pass, puts the moves after it in a
     :class:`~svgwriter.Layer` of that name (``"0"`` means outside every layer).
@@ -297,7 +297,7 @@ def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     text : str
         The HPGL text.
     unit_mm : float, optional
-        Millimetres per user unit. Defaults to 25.4 / 96.
+        Millimeters per user unit. Defaults to 25.4 / 96.
 
     Returns
     -------
@@ -369,7 +369,7 @@ def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
 def read_gcode(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     """Read G-code cutting moves (``G1``/``G2``/``G3`` while Z <= 0 or the laser is on) as paths.
 
-    Inch programs (``G20``) are converted to millimetres. A ``(layer <name>)`` comment, as svgwriter writes
+    Inch programs (``G20``) are converted to millimeters. A ``(layer <name>)`` comment, as svgwriter writes
     before each layer's pass, puts the moves after it in a :class:`~svgwriter.Layer` of that name.
 
     Parameters
@@ -377,7 +377,7 @@ def read_gcode(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     text : str
         The G-code text.
     unit_mm : float, optional
-        Millimetres per user unit. Defaults to 25.4 / 96.
+        Millimeters per user unit. Defaults to 25.4 / 96.
 
     Returns
     -------

@@ -47,9 +47,9 @@ class Effect:
     start, end : (float, float)
         Scale factors at the start and the end (the turning point with `reverse`).
     attribute : str
-        ``"fill"`` or ``"stroke"`` for a colour change.
+        ``"fill"`` or ``"stroke"`` for a color change.
     color : str
-        Target colour as ``#rrggbb``.
+        Target color as ``#rrggbb``.
     trigger : str
         Id of the element whose click starts the effect (then `begin` is the delay after the click);
         empty for effects that start with the slide.

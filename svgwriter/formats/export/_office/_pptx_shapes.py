@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 @dataclass(frozen=True)
 class Place:
-    """Maps page user units onto a slide: EMU per unit and the offset that centres the page."""
+    """Maps page user units onto a slide: EMU per unit and the offset that centers the page."""
 
     scale: float
     dx: float = 0.0

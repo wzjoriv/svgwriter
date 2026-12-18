@@ -43,7 +43,7 @@ def layers(root: Element) -> dict[str, Layer]:
     Returns
     -------
     dict of str to Layer
-        Layers by ``inkscape:label`` (their id when unlabelled); when two share a
+        Layers by ``inkscape:label`` (their id when unlabeled); when two share a
         label, the first one is kept.
 
     Examples

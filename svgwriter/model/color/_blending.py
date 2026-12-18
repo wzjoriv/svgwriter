@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 __all__ = ["ColorBlending", "hue_pair"]
 
 ACHROMATIC = 1e-6
-"""Chroma or saturation at or below which a hue is powerless (CSS Color 4: it takes the other colour's hue)."""
+"""Chroma or saturation at or below which a hue is powerless (CSS Color 4: it takes the other color's hue)."""
 
 
 def hue_pair(start: float, end: float, method: str) -> tuple[float, float]:
@@ -115,7 +115,7 @@ class ColorBlending(ColorChannels):
         return type(self)._single(self._channels, float(alpha), self._space, name, self._icc)  # type: ignore[attr-defined, no-any-return]
 
     def lighten(self, amount: Opacity) -> Color:
-        """Raise lightness by an amount: HSL lightness for CSS colours, Oklab lightness for ink and profile colours.
+        """Raise lightness by an amount: HSL lightness for CSS colors, Oklab lightness for ink and profile colors.
 
         Parameters
         ----------
@@ -125,7 +125,7 @@ class ColorBlending(ColorChannels):
         Returns
         -------
         Color
-            The adjusted color. A CMYK or profile colour stays in its space; one with black ink only changes its
+            The adjusted color. A CMYK or profile color stays in its space; one with black ink only changes its
             black ink by `amount` instead, so it stays on the black plate.
 
         See Also
@@ -195,7 +195,7 @@ class ColorBlending(ColorChannels):
             ``"rec2020"``, CIE ``"lab"``, ``"oklab"`` (perceptually even steps), CIE ``"xyz"``
             (``"xyz-d65"``) or ``"xyz-d50"``, or a polar space whose hue travels round the wheel:
             ``"hsl"``, ``"hwb"``, ``"lch"`` or ``"oklch"`` (saturated colors stay saturated).
-            Defaults to None: ``"srgb"``, or ``"oklab"`` for a CMYK or profile colour.
+            Defaults to None: ``"srgb"``, or ``"oklab"`` for a CMYK or profile color.
         hue : {"shorter", "longer", "increasing", "decreasing"}, optional
             The CSS hue interpolation method in a polar space: the shorter or longer way round the
             wheel, or always up or down in degrees. Defaults to ``"shorter"``.
@@ -206,8 +206,8 @@ class ColorBlending(ColorChannels):
             The blended color; alpha is blended linearly and the other channels are weighted by it (premultiplied,
             as CSS does), so a transparent color adds no tint. When either color is in a
             space other than sRGB, both are mixed from their exact values and the result keeps the mixed values in
-            `space`, so nothing is clipped until output. A CMYK or profile colour comes back in its own space,
-            `other` converted into that space first; two colours with black ink only blend their inks linearly,
+            `space`, so nothing is clipped until output. A CMYK or profile color comes back in its own space,
+            `other` converted into that space first; two colors with black ink only blend their inks linearly,
             so the mix stays on the black plate.
 
         Raises
@@ -220,7 +220,7 @@ class ColorBlending(ColorChannels):
         -----
         Colors are interpolated premultiplied by alpha, as CSS Color 4 section 12.3 specifies: a half-transparent
         red mixed with opaque blue leans towards the blue, since the red carries half the weight. Opaque colors
-        are unaffected. Hues follow CSS Color 4: a grey has no hue to travel from, so it takes the other color's
+        are unaffected. Hues follow CSS Color 4: a gray has no hue to travel from, so it takes the other color's
         hue and only lightness and chroma change.
 
         Examples

@@ -1,5 +1,5 @@
 """
-Color adjustments and contrast: saturation, hue, grey, inversion and WCAG contrast.
+Color adjustments and contrast: saturation, hue, gray, inversion and WCAG contrast.
 """
 
 from __future__ import annotations
@@ -114,12 +114,12 @@ class ColorAdjustments:
         return self.hue_shift(HALF_TURN)
 
     def grayscale(self) -> Color:
-        """The grey of the same perceived lightness (OKLab lightness of the exact color, no chroma).
+        """The gray of the same perceived lightness (OKLab lightness of the exact color, no chroma).
 
         Returns
         -------
         Color
-            A neutral grey with the same alpha.
+            A neutral gray with the same alpha.
 
         Examples
         --------

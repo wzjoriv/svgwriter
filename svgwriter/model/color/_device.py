@@ -1,5 +1,5 @@
 """
-Conversions between any two colour spaces: CSS maths between CSS spaces, LittleCMS when an end is device values.
+Conversions between any two color spaces: CSS math between CSS spaces, LittleCMS when an end is device values.
 """
 
 from __future__ import annotations
@@ -29,8 +29,8 @@ def convert_channels(values: np.ndarray, source: ColorSpace, target: ColorSpace)
     """*values* ``(..., source channels)`` in *target*, unclipped between CSS spaces.
 
     A device end (``"cmyk"`` or a profile) converts through LittleCMS with relative colorimetric intent, the
-    intent print exports use: colours the press can print stay exact and the rest clip to the edge of its gamut,
-    so saturated colours stay saturated. Device values to sRGB keep colours outside sRGB, and sRGB to device
+    intent print exports use: colors the press can print stay exact and the rest clip to the edge of its gamut,
+    so saturated colors stay saturated. Device values to sRGB keep colors outside sRGB, and sRGB to device
     values is clipped first. Into a CMYK target pure black stays black ink only and white stays unprinted paper;
     from another CMYK space, black ink alone keeps its amount.
 

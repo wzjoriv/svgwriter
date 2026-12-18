@@ -19,14 +19,14 @@ def proof_pixels(rgba: np.ndarray, target: OutputProfile, intent: str | None = N
     Parameters
     ----------
     rgba : numpy.ndarray
-        Opaque float ``(H, W, 4)`` sRGB pixels, already on the paper colour.
+        Opaque float ``(H, W, 4)`` sRGB pixels, already on the paper color.
     target : OutputProfile
         The output profile (CMYK, RGB or gray).
     intent : str, optional
         The rendering intent of the print. Defaults to relative colorimetric. Absolute
-        colorimetric also shows the paper's own colour.
+        colorimetric also shows the paper's own color.
     warning : (float, float, float), optional
-        An sRGB colour painted flat over pixels the output cannot reproduce. Defaults to None.
+        An sRGB color painted flat over pixels the output cannot reproduce. Defaults to None.
 
     Returns
     -------
@@ -54,9 +54,9 @@ def proof_pixels(rgba: np.ndarray, target: OutputProfile, intent: str | None = N
 
 
 def out_of_gamut(rgb: np.ndarray, target: OutputProfile) -> np.ndarray:
-    """Which sRGB colours the output cannot reproduce within a just-visible difference.
+    """Which sRGB colors the output cannot reproduce within a just-visible difference.
 
-    Each colour is sent to the output colorimetrically, without compression, and read back; a
+    Each color is sent to the output colorimetrically, without compression, and read back; a
     CIEDE2000 difference in chroma and hue above :data:`GAMUT_TOLERANCE` marks it. Lightness is
     left out: every press prints a lighter black than a screen shows, and black point
     compensation maps it, so dark tones are not warnings.

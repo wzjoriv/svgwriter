@@ -36,7 +36,7 @@ def read_text_body(body: Any, left: float, top: float, width: float, height: flo
     left, top, width, height : float
         The shape's box in user units.
     scheme : dict, optional
-        Theme colours by slot, for ``<a:schemeClr>`` text.
+        Theme colors by slot, for ``<a:schemeClr>`` text.
     fonts : dict, optional
         Theme typefaces by reference (``+mj-lt``, ``+mn-lt``, ...), for text set in the theme's fonts. A run
         with no typeface of its own is set in the theme's body font (``+mn-lt``).

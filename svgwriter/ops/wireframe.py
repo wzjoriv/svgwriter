@@ -33,7 +33,7 @@ def wireframe(target: Document | Element, *, stroke: str = WIREFRAME_COLOR, stro
     target : Document or Element
         The drawing.
     stroke : str, optional
-        Outline colour. Defaults to sky blue.
+        Outline color. Defaults to sky blue.
     stroke_width : float, optional
         Outline width in user units. Defaults to None: 1/600 of the drawing's larger side, a hairline at any
         page size.

@@ -48,7 +48,7 @@ def dxf(document: Document, **options: Any) -> str:
 
 
 def hpgl(document: Document, **options: Any) -> str:
-    """HPGL for pen plotters and vinyl cutters, one pen per colour (``tolerance``, ``unit_mm``).
+    """HPGL for pen plotters and vinyl cutters, one pen per color (``tolerance``, ``unit_mm``).
 
     Parameters
     ----------
@@ -145,7 +145,7 @@ def read_dxf(data: bytes, **options: Any) -> Document:
 
 
 def read_hpgl(data: bytes, **options: Any) -> Document:
-    """HPGL pen moves as stroked paths, coloured by pen.
+    """HPGL pen moves as stroked paths, colored by pen.
 
     Parameters
     ----------
@@ -234,11 +234,11 @@ class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority
 class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False, priority=PRIORITY_DIAGRAM,
                  write_options=(f"{CNC_MODULE}:to_hpgl",), read_options=(f"{CNC_READ_MODULE}:read_hpgl",)):
     def write(self, document: Document, **options: Any) -> str:
-        """HPGL for pen plotters and vinyl cutters, one pen per colour (``tolerance``, ``unit_mm``)."""
+        """HPGL for pen plotters and vinyl cutters, one pen per color (``tolerance``, ``unit_mm``)."""
         return hpgl(document, **options)
 
     def read(self, data: bytes, **options: Any) -> Document:
-        """HPGL pen moves as stroked paths, coloured by pen."""
+        """HPGL pen moves as stroked paths, colored by pen."""
         return read_hpgl(data, **options)
 
     def recognizes(self, data: bytes) -> bool:

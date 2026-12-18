@@ -103,7 +103,7 @@ def _values(command: Any) -> tuple[float, ...]:
 
 
 class XYEnd:
-    """Shared behaviour for commands that end at ``(x, y)``."""
+    """Shared behavior for commands that end at ``(x, y)``."""
 
     x: float
     y: float

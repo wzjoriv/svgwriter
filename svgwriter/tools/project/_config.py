@@ -56,7 +56,7 @@ class PreviewConfig:
     pages : tuple of str or None
         The pages and scenes to show, by output name, in this order. None shows all of them.
     background : str
-        Behind the drawing: ``"checker"``, ``"light"``, ``"dark"`` or a colour.
+        Behind the drawing: ``"checker"``, ``"light"``, ``"dark"`` or a color.
     layout : str
         Where the controls sit: ``"auto"`` (right of the drawing on wide windows, below it otherwise),
         ``"right"`` or ``"bottom"``.

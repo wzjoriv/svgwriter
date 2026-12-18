@@ -1,5 +1,5 @@
 """
-What each colour space's channels are: names, nominal ranges and which one is a hue; the one table behind channel
+What each color space's channels are: names, nominal ranges and which one is a hue; the one table behind channel
 lookup by name, ``clip``, hue wrapping and hue interpolation.
 
 Channel names, hue channels and RGB ranges come from ``lcms2`` (read on first use of a space, then kept); this
@@ -23,7 +23,7 @@ Range = tuple[float | None, float | None]
 
 @dataclass(frozen=True)
 class SpaceInfo:
-    """One colour space: its channel names (short name first, then accepted long names), ranges and hue channel.
+    """One color space: its channel names (short name first, then accepted long names), ranges and hue channel.
 
     A channel range is ``(low, high)`` with None for an open end; the hue channel has no range and wraps at 360.
     """
@@ -141,7 +141,7 @@ class _Table(Mapping[str, SpaceInfo]):
 
 
 SPACE_INFO: Final[Mapping[str, SpaceInfo]] = _Table()
-"""Every colour space by canonical name."""
+"""Every color space by canonical name."""
 
 
 def forget(name: str) -> None:
@@ -150,15 +150,15 @@ def forget(name: str) -> None:
 
 
 def space_info(space: str) -> SpaceInfo:
-    """The :class:`SpaceInfo` of a CSS colour space name (``-`` or ``_``); ValueError if unknown."""
+    """The :class:`SpaceInfo` of a CSS color space name (``-`` or ``_``); ValueError if unknown."""
     return SPACE_INFO[color_space(space)]
 
 
 def space_channel_names(space: str) -> tuple[str, ...]:
-    """The short channel names of a CSS colour space, e.g. ``("l", "c", "h")`` for ``"oklch"``."""
+    """The short channel names of a CSS color space, e.g. ``("l", "c", "h")`` for ``"oklch"``."""
     return tuple(names[0] for names in space_info(space).names)
 
 
 def space_channel(space: str, name: str) -> int:
-    """The index of the channel called *name* (any case, short or long) in a CSS colour space; KeyError otherwise."""
+    """The index of the channel called *name* (any case, short or long) in a CSS color space; KeyError otherwise."""
     return space_info(space).channel(name)

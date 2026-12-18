@@ -249,7 +249,7 @@ def _fillet(before: tuple[np.ndarray, np.ndarray], after: tuple[np.ndarray, np.n
 def round_corners(item: Geometry, radius: float, *, where: CornerFilter = None, fillet: Fillet = "arc") -> PathData:
     """Replace sharp corners with fillets of *radius*.
 
-    A fillet shrinks when its neighbours are too short for the radius (sharing
+    A fillet shrinks when its neighbors are too short for the radius (sharing
     a side with another fillet leaves each half of it), so the outline never
     overlaps itself. Fillets between straight sides are exact circular arcs;
     next to curves they are cubic curves that leave and join the curves

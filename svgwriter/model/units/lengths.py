@@ -35,7 +35,7 @@ __all__ = ["Length", "Unit"]
 
 
 class Unit(Keyword):
-    """Length units: SVG 1.1's plus CSS's ``Q`` (quarter millimetres).
+    """Length units: SVG 1.1's plus CSS's ``Q`` (quarter millimeters).
 
     ``NONE`` (also ``USER``) means user units. ``PIXEL`` and ``INCH`` are
     aliases of ``PX`` and ``IN``. ``str(unit)`` gives the suffix as written in SVG.
@@ -86,8 +86,8 @@ _ABSOLUTE_PER_INCH: Final = {
 class Length(Drawable):
     """A number with an optional unit.
 
-    The unit may be spelled out (``"millimetres"``, ``"inches"``); metres and
-    feet are accepted too and stored as millimetres and inches, since SVG has
+    The unit may be spelled out (``"millimetres"``, ``"inches"``); meters and
+    feet are accepted too and stored as millimeters and inches, since SVG has
     no such units. Multiplying or dividing by other lengths and angles gives a
     `~svgwriter.model.units.quantities.Quantity` (an area, for instance) that turns
     back into a length when the dimensions cancel.
@@ -339,7 +339,7 @@ class Length(Drawable):
     def __add__(self, other: Length | float | str) -> Length:
         """``5mm + 1in``; the result keeps this unit, and a plain number is in the default unit (user units).
 
-        The number may be on either side: ``5 + mm(10)`` is millimetres too. See `svg.units.default`.
+        The number may be on either side: ``5 + mm(10)`` is millimeters too. See `svg.units.default`.
 
         Examples
         --------

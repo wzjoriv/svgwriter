@@ -12,7 +12,7 @@ io
 inkscape
     Inkscape-only settings: export hints and the namedview.
 
-The catalogue
+The catalog
 -------------
 The package looks formats up: ``list()``, ``get(name)``, ``find(name)``, ``writer(path)``,
 ``reader(path)``, ``writers()`` and ``readers()``; ``detect(data)`` and ``identify(data)`` find the

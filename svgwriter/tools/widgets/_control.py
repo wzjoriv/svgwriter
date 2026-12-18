@@ -61,7 +61,7 @@ class Control:
         raise NotImplementedError
 
     def check(self, value: Any) -> Any:
-        """Validate *value* and return it in the control's own form (a float, a hex colour, an option).
+        """Validate *value* and return it in the control's own form (a float, a hex color, an option).
 
         Parameters
         ----------

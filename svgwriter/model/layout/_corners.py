@@ -159,7 +159,7 @@ def box_outline(width: float, height: float, corners: Sequence[float]) -> str:
 
 
 def border_outline(width: float, height: float, corners: Sequence[float], sides: Edges) -> str:
-    """Path data of a box's border with a width per side, centred on the box edge like a stroke.
+    """Path data of a box's border with a width per side, centered on the box edge like a stroke.
 
     The border is the ring between the box grown and shrunk by half of each side's width, the
     inner outline running the other way so either fill rule leaves the hole; filled with the stroke

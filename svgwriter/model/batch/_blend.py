@@ -1,5 +1,5 @@
 """
-Interpolating two batches column by column: numbers, colours, point lists and per-item transforms.
+Interpolating two batches column by column: numbers, colors, point lists and per-item transforms.
 """
 
 from __future__ import annotations

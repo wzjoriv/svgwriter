@@ -111,7 +111,7 @@ def accepted(element: Element) -> str:
 
 
 def soft_window(box: Any, side: str, soft: float, out: bool, clock: dict[str, Any]) -> Element:
-    """A ``<mask>`` over *box* whose gradient-painted shape sweeps in from *side* (grows, for the centre).
+    """A ``<mask>`` over *box* whose gradient-painted shape sweeps in from *side* (grows, for the center).
 
     The shape carries an opaque part as large as the box and a fading edge *soft* times the box's size;
     its gradient is in its own bounding box, so moving the shape (or growing the circle) moves the edge.

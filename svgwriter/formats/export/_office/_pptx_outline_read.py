@@ -25,7 +25,7 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
     left, top, width, height : float
         The shape's box on the page, in user units.
     scheme : dict of str to str, optional
-        Theme colours by slot (``accent1``, ``dk1``, ...) for ``<a:schemeClr>`` fills. Defaults to None.
+        Theme colors by slot (``accent1``, ``dk1``, ...) for ``<a:schemeClr>`` fills. Defaults to None.
     style : lxml element, optional
         The shape's ``<p:style>``: its fill and line references paint a shape without its own. Defaults
         to None.
@@ -93,7 +93,7 @@ def outline(properties: Any, left: float, top: float, width: float, height: floa
 
 
 def solid_color(fill: Any, scheme: dict[str, str] | None = None) -> Any:
-    """The colour of an ``<a:solidFill>`` (or a style reference): an RGB value or a theme slot, alpha included."""
+    """The color of an ``<a:solidFill>`` (or a style reference): an RGB value or a theme slot, alpha included."""
     from ....model.color.color import Color
 
     if fill is None:
@@ -115,7 +115,7 @@ def solid_color(fill: Any, scheme: dict[str, str] | None = None) -> Any:
 
 
 def _modified(value: Any, source: Any) -> Any:
-    """*value* with DrawingML's colour changes applied in order: ``lumMod``/``lumOff`` (lighter, darker),
+    """*value* with DrawingML's color changes applied in order: ``lumMod``/``lumOff`` (lighter, darker),
     ``tint`` (towards white) and ``shade`` (towards black)."""
     from ....model.color.color import Color
 

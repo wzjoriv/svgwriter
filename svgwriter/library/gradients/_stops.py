@@ -21,7 +21,7 @@ __all__ = ["linear", "palette_color", "smooth_stops"]
 def smooth_stops(colors: Sequence[ColorLike], samples: int = SAMPLES) -> list[Stop]:
     """Even stops through *colors*, with *samples* extra stops per segment mixed in OKLCH.
 
-    Browsers and renderers interpolate gradients in sRGB, which greys out the middle of a blend between
+    Browsers and renderers interpolate gradients in sRGB, which grays out the middle of a blend between
     distant hues; stops sampled in OKLCH keep the blend vivid and perceptually even.
     """
     points = [as_color(color) for color in colors]

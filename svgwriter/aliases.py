@@ -5,7 +5,7 @@ Filter primitives and the SVG-font elements are reached by their class names onl
 ``svg.elements.Font``).
 
 ``svg.circle`` is ``svg.Circle``, ``svg.linear_gradient`` is
-``svg.LinearGradient`` and so on: the same class under the SVG-flavoured
+``svg.LinearGradient`` and so on: the same class under the SVG-flavored
 snake_case spelling, for code that reads closer to the markup.
 
 ``filter`` and ``set`` shadow builtins, so they are attributes of the

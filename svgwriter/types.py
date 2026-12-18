@@ -183,7 +183,7 @@ ColorSpaceName: TypeAlias = Literal[
     "srgb", "srgb-linear", "display-p3", "a98-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d65", "xyz-d50",
     "hsl", "hwb", "lch", "oklch",
 ] | str
-"""A colour space by its CSS ``color-mix()`` name (``-`` or ``_``) or a name registered in ``svg.registry.color_space``,
+"""A color space by its CSS ``color-mix()`` name (``-`` or ``_``) or a name registered in ``svg.registry.color_space``,
 for ``Color.mix(space=)``, ``color.to()`` and ``to_css()``."""
 ProfileLike: TypeAlias = "bytes | str | os.PathLike[str] | lcms2.Profile"
 """An ICC profile: a name from ``svg.colors.profiles``, its bytes, a path to the file, or a loaded ``lcms2.Profile``

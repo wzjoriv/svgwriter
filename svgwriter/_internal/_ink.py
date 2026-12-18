@@ -1,5 +1,5 @@
 """
-Default ink: lines, polylines and open paths that nothing gives a stroke are drawn in the theme's foreground colour.
+Default ink: lines, polylines and open paths that nothing gives a stroke are drawn in the theme's foreground color.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 __all__ = ["INK_ROLE", "default_ink"]
 
 INK_ROLE = "ink"
-"""The theme role (a ``stroke`` in the foreground colour) given to strokeless lines at write time."""
+"""The theme role (a ``stroke`` in the foreground color) given to strokeless lines at write time."""
 
 _LINE_TAGS = frozenset({"line", "polyline", "path"})
 _SKIPPED = frozenset({"defs", "symbol", "marker", "pattern", "clipPath", "mask", "filter"})
@@ -43,7 +43,7 @@ def default_ink(root: Element, theme: Theme) -> Generator[None, None, None]:
 
     A line, polyline or open path has no stroke when none is set on it or inherited from a group, and no
     class (a theme role or the document's own rules) or ``style`` gives one. It is drawn in the foreground
-    colour at the width in force (1 unless set or inherited); the role class is removed again on exit. Content of ``<defs>``, symbols, markers and
+    color at the width in force (1 unless set or inherited); the role class is removed again on exit. Content of ``<defs>``, symbols, markers and
     patterns is left alone: it is stroked where it is used.
 
     Examples

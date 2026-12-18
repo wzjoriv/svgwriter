@@ -80,7 +80,7 @@ def resolve_servers(root: Element) -> None:
     gradient's focal point outside its circle moves onto the circle. Paint that names a
     gradient without stops becomes ``none``; paint naming no server or a pattern with an empty
     tile, or in bounding-box units on a shape with no width or height, becomes its fallback
-    colour (or ``none``). A link to nothing is ignored.
+    color (or ``none``). A link to nothing is ignored.
 
     Parameters
     ----------

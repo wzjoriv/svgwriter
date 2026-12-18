@@ -40,7 +40,7 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
     Pages have the document's physical size: a user unit (CSS pixel) is 3/4 of a point, 96 per
     inch, so a ``210mm`` by ``297mm`` document prints as an A4 page.
 
-    Text painted with plain colours is written as real text in an embedded font subset, so it can
+    Text painted with plain colors is written as real text in an embedded font subset, so it can
     be selected, searched and copied. Links (``<a href>``) become clickable areas. Text with a gradient or pattern paint, a filter or a mask,
     and characters that need a shaper (Devanagari, Arabic, ...), are drawn as exact glyph outlines.
 
@@ -59,16 +59,16 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         User units per inch of a document sized in pixels or plain numbers: 72 prints one unit as
         one point. Sizes in ``mm``, ``cm``, ``in``, ``pt`` or ``pc`` are kept. Defaults to 96 (CSS).
     icc : {"srgb"} or bytes, optional
-        The colour of the pages. ``"srgb"`` keeps sRGB colours and declares them (as PDF/A
+        The color of the pages. ``"srgb"`` keeps sRGB colors and declares them (as PDF/A
         expects). The bytes of a CMYK printing profile (from your print shop, or a standard such as
         FOGRA39 or GRACoL) make a print-ready file: every fill, stroke, gradient and image is
         converted to the CMYK ink of that press, and the profile is attached as the output intent
         (as PDF/X expects). Text stays text and links stay links. Other RGB profiles are refused.
         Defaults to None, untagged sRGB.
     intent : {"relative-colorimetric", "perceptual", "saturation", "absolute-colorimetric"}, optional
-        How colours the press cannot print are brought into its range, for a CMYK `icc`.
+        How colors the press cannot print are brought into its range, for a CMYK `icc`.
         Defaults to None, relative colorimetric with black point compensation: printable
-        colours stay exact and the darkest black becomes the press's darkest ink.
+        colors stay exact and the darkest black becomes the press's darkest ink.
     standard : {"pdf/x-4"}, optional
         Write a file that conforms to a print standard; needs a CMYK `icc`. ``"pdf/x-4"`` adds
         the version keys, XMP metadata, a trim and bleed box on every page (the page itself) and
@@ -324,7 +324,7 @@ def read_pdf(data: bytes, *, page: int | None = 0) -> Document | list[Document]:
     -----
     Supported: objects found by scanning (no xref table needed), object
     streams, uncompressed and ``/FlateDecode`` content streams, Form XObjects,
-    the path, line-style and colour operators and ``gs`` alpha, images,
+    the path, line-style and color operators and ``gs`` alpha, images,
     clipping, text, shadings and tiling patterns; see
     :func:`~svgwriter.formats.export._vector._pdf_read.read_pdf` for the full subset.
 
@@ -370,7 +370,7 @@ def read_tikz(data: bytes) -> Document:
     Notes
     -----
     Reads what :func:`tikz` writes and common hand-written pictures: straight
-    and Bézier segments, ``cycle``, ``rectangle``, ``circle``, colours with
+    and Bézier segments, ``cycle``, ``rectangle``, ``circle``, colors with
     ``\\definecolor``, ``draw=``, ``fill=``, ``line width=``, opacity and
     dashes, plus nodes, styles, scopes and ``\\foreach`` loops. Macros are not read; see
     :func:`~svgwriter.formats.export._vector._tikz_read.read_tikz` for the full subset.
@@ -414,7 +414,7 @@ def read_eps(data: bytes) -> Document:
     Notes
     -----
     Reads what :func:`eps` writes and simple EPS files: path construction,
-    ``arc``, painting, colours, line styles, ``gsave``/``grestore``,
+    ``arc``, painting, colors, line styles, ``gsave``/``grestore``,
     transforms and procedures defined with ``def``. Unknown operators are
     ignored; text, images, clipping and control flow are not read. See
     :func:`~svgwriter.formats.export._vector._eps_read.read_eps` for the full subset.

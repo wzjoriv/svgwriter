@@ -50,7 +50,7 @@ def linear_rgb_stops(root: Element) -> None:
     Parameters
     ----------
     root : Element
-        A render copy with self-contained gradients and concrete stop colours.
+        A render copy with self-contained gradients and concrete stop colors.
 
     Examples
     --------

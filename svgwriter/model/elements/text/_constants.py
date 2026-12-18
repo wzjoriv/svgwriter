@@ -34,7 +34,7 @@ VERTICAL_MODES: Final = frozenset({"tb", "tb-rl", "tb-lr", "vertical-rl", "verti
 VERTICAL_ASCENT: Final = 0.88
 """Where an upright glyph's baseline sits below the top of its em box in vertical text, in ems."""
 VERTICAL_CENTER: Final = 0.35
-"""How far a turned glyph's baseline sits left of the column's centre, in ems (half its ascent minus descent)."""
+"""How far a turned glyph's baseline sits left of the column's center, in ems (half its ascent minus descent)."""
 QUARTER_TURN: Final = 90.0
 BASELINE_SHIFTS: Final = {BASELINE: 0.0, "sub": -0.3, "super": 0.4}
 """``baseline-shift`` keywords as fractions of the font size (positive raises): the subscript and superscript
