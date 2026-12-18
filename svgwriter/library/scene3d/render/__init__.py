@@ -1,13 +1,17 @@
 """
-Rendering a world to flat faces: camera transform and projection (``project``), back-face culling and
-painter's sort (``visibility``) and SVG paths (``emit``).
+Rendering a world to flat faces.
+
+The steps: meshes to world and camera space (``project``), back-face culling and lighting
+(``visibility``), the painting order (``bsp`` for ``visibility="exact"``, a depth sort for ``"sort"``),
+cutting to the view volume (``clip``), projection, dropping faces that end up wholly covered
+(``occlusion``) and SVG paths (``emit``).
 
 Examples
 --------
 >>> from svgwriter import scene3d
 >>> from svgwriter.library.scene3d.render import render
 >>> faces = render(scene3d.box(), scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20), 100, 100)
->>> len(faces), faces[0].points.shape
+>>> len(faces), faces[0].polygons[0].shape
 (3, (4, 2))
 """
 
@@ -18,20 +22,42 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from ....model.color import Color
-from .._constants import KEY_LIGHT
-from .._math import unit
-from .project import camera_space, collect, to_viewport
+from .._constants import JOIN_CHECKS, KEY_LIGHT, PLANE_TOLERANCE, SEAM_WIDTH
+from .._math import transform_points, unit
+from .bsp import build, cached, convex, face_planes, geometry_key
+from .clip import clip, view_planes
+from .polygons import Polygons
+from .project import collect
 from .visibility import facing, paint_order
 
 if TYPE_CHECKING:
+    from ....types import HiddenFaces, Visibility3D
     from ..camera import Camera
     from ..world import Node
     from .emit import Face
 
-__all__ = ["render"]
+__all__ = ["VISIBILITY_MODES", "HIDDEN_MODES", "render"]
+
+VISIBILITY_MODES = ("exact", "sort")
+HIDDEN_MODES = ("drop", "keep")
 
 
-def render(root: Node, camera: Camera, width: float, height: float) -> list[Face]:
+def check_modes(visibility: str, hidden: str) -> None:
+    """Raise ValueError unless *visibility* and *hidden* are known modes.
+
+    Examples
+    --------
+    >>> from svgwriter.library.scene3d.render import check_modes
+    >>> check_modes("sort", "keep")
+    """
+    if visibility not in VISIBILITY_MODES:
+        raise ValueError(f"visibility is one of {', '.join(map(repr, VISIBILITY_MODES))}, got {visibility!r}")
+    if hidden not in HIDDEN_MODES:
+        raise ValueError(f"hidden is one of {', '.join(map(repr, HIDDEN_MODES))}, got {hidden!r}")
+
+
+def render(root: Node, camera: Camera, width: float, height: float, *, visibility: Visibility3D = "exact",
+           hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH) -> list[Face]:
     """The visible faces of *root* and the nodes below it, farthest first, in viewport coordinates.
 
     Parameters
@@ -42,31 +68,179 @@ def render(root: Node, camera: Camera, width: float, height: float) -> list[Face
         Where to look from.
     width, height : float
         Viewport size in user units; y grows down, as on the page.
+    visibility : {"exact", "sort"}, optional
+        ``"exact"`` splits faces by each other's planes for an order that is always right; ``"sort"``
+        paints by distance, faster but wrong where faces interleave. Defaults to ``"exact"``.
+    hidden : {"drop", "keep"}, optional
+        Leave out faces that end up wholly covered, or keep them beneath. Defaults to ``"drop"``.
+    seam : float, optional
+        Width of the same-colour stroke around opaque faces. Defaults to 0.25.
 
     Returns
     -------
     list of Face
         Faces in painting order.
+
+    Raises
+    ------
+    ValueError
+        If a mode is unknown.
     """
     from .emit import Face
 
+    check_modes(visibility, hidden)
     view = np.linalg.inv(np.asarray(camera.world_matrix))
     light = unit(np.asarray(KEY_LIGHT, dtype=float))
     aspect = width / height
-    found: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]] = []
+    parts: list[Polygons] = []
+    planes: list[np.ndarray] = []
+    shown: list[np.ndarray] = []
+    colors: list[np.ndarray] = []
+    opacity: list[np.ndarray] = []
+    clusters: list[np.ndarray] = []
+    keys: list[tuple[np.ndarray, np.ndarray, np.ndarray, float, float]] = []
+    orders: list[np.ndarray] = []
+    priorities: list[np.ndarray] = []
+    total = 0
     for mesh, matrix in collect(root):
-        polygons = camera_space(view @ matrix, mesh.vertices, mesh.faces, mirrored=np.linalg.det(matrix[:3, :3]) < 0)
-        keep, normals = facing(polygons, camera, double_sided=mesh.material.double_sided)
-        if not keep.any():
+        count = len(mesh.faces)
+        if not count:
             continue
-        polygons = polygons[keep]
-        colors = np.clip(mesh.material.shade(normals[keep], light), 0.0, 1.0)
-        depth = np.stack([-polygons[..., 2].min(axis=1), -polygons[..., 2].mean(axis=1)], axis=-1)
-        for polygon, color, distance in zip(to_viewport(polygons, camera, aspect, width, height), colors, depth,
-                                            strict=True):
-            found.append((polygon, color, distance, mesh.material.opacity))
-    if not found:
+        faces = transform_points(matrix, mesh.vertices)[mesh.faces]
+        if np.linalg.det(matrix[:3, :3]) < 0:
+            faces = faces[:, ::-1]
+        keep, normals = facing(transform_points(view, faces.reshape(-1, 3)).reshape(faces.shape), camera,
+                               double_sided=mesh.material.double_sided)
+        here = face_planes(faces)
+        material = mesh.material
+        parts.append(Polygons.from_faces(faces, np.arange(total, total + count)))
+        planes.append(here)
+        shown.append(keep & (np.abs(here[:, :3]).sum(axis=1) > 0))
+        colors.append(np.clip(material.shade(normals, light), 0.0, 1.0))
+        opacity.append(np.full(count, material.opacity))
+        orders.append(np.full(count, mesh.render_order))
+        priorities.append(np.full(count, material.priority))
+        clusters.append(np.arange(total, total + count))
+        keys.append((mesh.vertices, mesh.faces, matrix, mesh.render_order, material.priority))
+        total += count
+    if not total:
         return []
-    hexes = Color(np.array([color for _, color, _, _ in found])).hex
-    order = paint_order(np.array([distance for _, _, distance, _ in found]))
-    return [Face(found[i][0], str(np.ravel(hexes)[i]), found[i][3]) for i in order]
+    world = Polygons.join(parts)
+    face_plane = np.concatenate(planes)
+    show = np.concatenate(shown)
+    alpha = np.concatenate(opacity)
+    epsilon = PLANE_TOLERANCE * max(float(np.ptp(world.points, axis=0).max()), 1.0)
+    if visibility == "exact":
+        def make() -> object:
+            for part, plane, group in zip(parts, planes, clusters, strict=True):
+                faces = part.points.reshape(len(part), -1, 3)
+                if convex(faces, plane, epsilon):
+                    group[:] = group[0]
+            ranks = np.empty(total, dtype=np.intp)
+            ranks[np.lexsort((np.concatenate(priorities), np.concatenate(orders)))] = np.arange(total)
+            valid = np.abs(face_plane[:, :3]).sum(axis=1) > 0
+            return build(world.take(valid), np.concatenate(clusters), ranks, epsilon, face_plane)
+
+        tree = cached(geometry_key(keys), make)  # type: ignore[arg-type]
+        frame = np.asarray(camera.world_matrix)
+        eye = frame[:, 3] if _perspective(camera) else frame[:, 2] * np.array([1.0, 1.0, 1.0, 0.0])
+        fragments = tree.fragments.take(tree.order(eye))
+        fragments = fragments.take(show[fragments.source])
+        fragments = Polygons(transform_points(view, fragments.points), fragments.counts, fragments.source)
+        fragments = clip(fragments, view_planes(camera, aspect), epsilon)
+    else:
+        fragments = world.take(show)
+        fragments = clip(Polygons(transform_points(view, fragments.points), fragments.counts, fragments.source),
+                         view_planes(camera, aspect), epsilon)
+        depth = -fragments.points[:, 2]
+        farthest = fragments.extent(depth)[1] if len(fragments) else np.zeros(0)
+        centre = np.add.reduceat(depth, fragments.starts) / fragments.counts if len(fragments) else np.zeros(0)
+        fragments = fragments.take(paint_order(np.stack([farthest, centre], axis=-1)))
+    if not len(fragments):
+        return []
+    flat = Polygons(_to_viewport(fragments.points, camera, aspect, width, height), fragments.counts, fragments.source)
+    pieces = np.bincount(flat.source, minlength=total)
+    if hidden == "drop":
+        from .occlusion import hidden as covered
+
+        gone = covered(flat, alpha[flat.source] >= 1, 1e-9 * max(width, height))
+        flat = flat.take(~gone)
+        fragments = fragments.take(~gone)
+    if not len(flat):
+        return []
+    hexes = np.ravel(Color(np.concatenate(colors)).hex)
+    polygons = flat.split_list()
+    groups = _join_runs(flat, polygons, 1e-9 * max(width, height))
+    whole = _whole_faces(world, [int(flat.source[group[0]]) for group in groups
+                                 if len(group) > 1 and len(group) == pieces[flat.source[group[0]]]],
+                         view, camera, aspect, width, height, epsilon)
+    faces_out: list[Face] = []
+    for group in groups:
+        index = int(flat.source[group[0]])
+        outline = whole.get(index) if len(group) > 1 and len(group) == pieces[index] else None
+        shapes = (outline,) if outline is not None else tuple(polygons[i] for i in group)
+        faces_out.append(Face(shapes, str(hexes[index]), float(alpha[index]), seam))
+    return faces_out
+
+
+def _join_runs(flat: Polygons, polygons: list[np.ndarray], epsilon: float) -> list[list[int]]:
+    """Pieces in painting order gathered into paths: one per run of the same face, and runs of one face
+    joined where nothing painted between them overlaps the run that moves, so cuts leave no hairlines."""
+    from .occlusion import apart
+
+    source = flat.source
+    runs = [run.tolist() for run in np.split(np.arange(len(source)), np.flatnonzero(np.diff(source)) + 1)]
+    low, high = flat.extent(flat.points)
+    by_face: dict[int, list[int]] = {}
+    for position, run in enumerate(runs):
+        by_face.setdefault(int(source[run[0]]), []).append(position)
+
+    place = np.repeat(np.arange(len(runs)), [len(run) for run in runs])
+
+    def clear(run: list[int], first: int, last: int) -> bool:
+        lo, hi = low[run].min(axis=0), high[run].max(axis=0)
+        near = np.flatnonzero((place > first) & (place < last) & (low < hi - epsilon).all(axis=1)
+                              & (high > lo + epsilon).all(axis=1))
+        if len(near) * len(run) > JOIN_CHECKS:
+            return False
+        return all(apart(polygons[i], polygons[j], epsilon) for i in near.tolist() for j in run)
+
+    for positions in by_face.values():
+        anchor = positions[0]
+        for later in positions[1:]:
+            if clear(runs[later], anchor, later):
+                place[runs[later]] = anchor
+                runs[anchor] += runs[later]
+                runs[later] = []
+            elif clear(runs[anchor], anchor, later):
+                place[runs[anchor]] = later
+                runs[later] = runs[anchor] + runs[later]
+                runs[anchor] = []
+                anchor = later
+            else:
+                anchor = later
+    return [run for run in runs if run]
+
+
+def _perspective(camera: Camera) -> bool:
+    from ..camera import PerspectiveCamera
+
+    return isinstance(camera, PerspectiveCamera)
+
+
+def _to_viewport(points: np.ndarray, camera: Camera, aspect: float, width: float, height: float) -> np.ndarray:
+    flat = camera.project(points, aspect)
+    return np.stack([(flat[:, 0] + 1.0) / 2.0 * width, (1.0 - flat[:, 1]) / 2.0 * height], axis=-1)
+
+
+def _whole_faces(world: Polygons, sources: list[int], view: np.ndarray, camera: Camera, aspect: float, width: float,
+                 height: float, epsilon: float) -> dict[int, np.ndarray]:
+    """Faces whose pieces all paint together, as one clipped outline each (no cuts left in the path)."""
+    if not sources:
+        return {}
+    faces = world.take(np.array(sources))
+    faces = clip(Polygons(transform_points(view, faces.points), faces.counts, faces.source), view_planes(camera, aspect),
+                 epsilon)
+    points = _to_viewport(faces.points, camera, aspect, width, height)
+    outlines = np.split(points, np.cumsum(faces.counts)[:-1]) if len(faces) else []
+    return dict(zip(faces.source.tolist(), outlines, strict=True))

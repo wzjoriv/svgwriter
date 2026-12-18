@@ -24,6 +24,8 @@ from svgwriter.ops._text_ops import layout_glyphs
 
 # Objects that have no picture, and why. A new public class must preview or be listed here.
 SKIPPED = {
+    "Polygons": "flat corner arrays inside the 3D renderer; the faces they become preview as a View3D",
+    "Tree": "the 3D renderer's plane partition, ordering data with no shape of its own",
     "BaselinePoints": "a mixin giving Text and TextBlock their baseline points; nothing to draw on its own",
     "ComponentGroup": "a namespace of component names (svg.components.charts); its listing is its repr",
     "Quantity": "a product or ratio of units (area, speed) has no shape; its text repr is the value",

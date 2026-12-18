@@ -9,6 +9,7 @@ import math
 from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, Final
 
+from ..._internal._constants import DEFAULT_FPS
 from ..._internal._registry import Catalogue, Registry
 from ._constants import TIME_SCALE, TIMECOUNT_RE
 from .frames import Frame, frame_times, to_frame
@@ -26,7 +27,6 @@ __all__ = [
 ]
 
 
-DEFAULT_FPS: Final = 30.0
 
 RENDERERS: Final[Registry[Callable[[Document, float], FrameData]]] = Registry("renderer")
 """The renderer registry, ``svg.registry.renderer``: ``@svg.registry.renderer(name=)`` adds one.

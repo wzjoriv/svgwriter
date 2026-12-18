@@ -28,6 +28,27 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
+- **clipboard**: `svg.clipboard` on macOS, through pyobjc's Cocoa bindings ({doc}`../guides/clipboard`). Windows needs nothing extra, and Linux uses the `wl-clipboard` or `xclip` program; on those systems the extra installs nothing.
+  **Not in Pyodide**: no system clipboard yet.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[clipboard]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[clipboard]"
+  ```
+  :::
+  ::::
+
 - **cli**: arrow-key prompts in `svgwriter new` (preset, script or notebook, theme, page size) through [questionary](https://questionary.readthedocs.io/). Without it, `svgwriter new` asks with a numbered menu.
   **Not in Pyodide**: no terminal.
 

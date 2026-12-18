@@ -146,9 +146,9 @@ class Registry(Generic[T], Drawable):
         A library entry registered while its module is being imported (one imported for another registry
         included, before or after it sets off the loading of the built-ins) is stored as built in with them.
         """
-        self._builtins()
         if importing_library(item) and name not in self.builtins:
             return self.add_builtin(name, item)
+        self._builtins()
         current = self.user.get(name, self.builtins.get(name))
         if current is not None and not replace:
             built_in = " (built in)" if name in self.builtins and name not in self.user else ""

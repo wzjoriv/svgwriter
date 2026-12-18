@@ -11,9 +11,9 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
 import numpy as np
 
+from .._internal._constants import DEFAULT_FPS
 from .._internal._drawable import notebook_markup
 from ..model.elements.core import Element
-from ..motion.video.animation import DEFAULT_FPS
 from ._constants import INLINE_STYLE, SVG_SUFFIX
 
 if TYPE_CHECKING:

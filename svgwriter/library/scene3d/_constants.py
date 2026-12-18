@@ -8,6 +8,9 @@ from typing import Final
 
 __all__ = [
     "AMBIENT",
+    "BSP_CACHE_SIZE",
+    "BSP_CANDIDATES",
+    "BSP_SPLIT_COST",
     "DEFAULT_COLOR",
     "DEFAULT_DISTANCE",
     "DEFAULT_FOV",
@@ -18,7 +21,12 @@ __all__ = [
     "DEFAULT_UP",
     "DEFAULT_WIDTH",
     "EPSILON",
+    "HIDDEN_AREA",
+    "HIDDEN_BLOCK",
+    "HIDDEN_PIECES",
+    "JOIN_CHECKS",
     "KEY_LIGHT",
+    "PLANE_TOLERANCE",
     "PREVIEW_AZIMUTH",
     "PREVIEW_ELEVATION",
     "PREVIEW_FOV",
@@ -41,9 +49,9 @@ KEY_LIGHT: Final = (-0.45, 0.65, 0.6)
 DEFAULT_FOV: Final = 50.0
 """Vertical field of view of a perspective camera, in degrees."""
 DEFAULT_NEAR: Final = 0.1
-"""Near plane distance; faces with a corner nearer than this are dropped."""
+"""Near plane distance; faces are cut off where they come nearer than this."""
 DEFAULT_FAR: Final = 1000.0
-"""Far plane distance; faces whose centre is farther than this are dropped."""
+"""Far plane distance; faces are cut off where they go farther than this."""
 DEFAULT_DISTANCE: Final = 5.0
 """Camera distance from its target when none is given."""
 DEFAULT_ORTHOGRAPHIC_HEIGHT: Final = 4.0
@@ -55,8 +63,25 @@ DEFAULT_WIDTH: Final = 400.0
 """View width in user units."""
 DEFAULT_HEIGHT: Final = 300.0
 """View height in user units."""
-SEAM_WIDTH: Final = 0.6
+SEAM_WIDTH: Final = 0.75
 """Width of the same-colour stroke around each opaque face that hides hairline seams between neighbours."""
+
+BSP_CACHE_SIZE: Final = 8
+"""Partition trees kept for reuse while only the camera moves."""
+BSP_CANDIDATES: Final = 6
+"""Face planes tried as the splitter of each partition node."""
+BSP_SPLIT_COST: Final = 4
+"""Cost of splitting one face, against one object of imbalance between the sides, when choosing a splitter."""
+PLANE_TOLERANCE: Final = 1e-7
+"""Distance, relative to the size of the scene, within which a point counts as on a plane."""
+HIDDEN_AREA: Final = 1e-4
+"""Area in square user units below which what is left of a face counts as hidden."""
+HIDDEN_BLOCK: Final = 256
+"""Faces tested together for hiding, bounding memory to this many times the face count."""
+HIDDEN_PIECES: Final = 16
+"""Visible pieces of one face beyond which it is kept without further testing (and a quarter of the cuts allowed)."""
+JOIN_CHECKS: Final = 16
+"""Overlap tests allowed when joining two runs of one face's pieces into one path; more keeps them apart."""
 
 SPHERE_SEGMENTS: Final = 32
 """Segments around a sphere's equator."""
