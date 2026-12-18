@@ -115,7 +115,6 @@ def _rasterize(document: Document) -> np.ndarray:
 
 
 def _render_export(name: str, data: bytes | str, work: Path, document: Document) -> tuple[np.ndarray | None, str]:
-    import svgwriter as svg
 
     raw = data.encode() if isinstance(data, str) else data
     if name in (*RASTERS, "ico", "icns"):

@@ -16,7 +16,9 @@ False
 from __future__ import annotations
 
 from ._path_effects import dash, roughen, stamp, taper
+from ._render import encode, rasterize, render_frame, render_png, render_svg
 from ._skia import from_skia, to_skia
+from ._text_ops import text_outline, text_width
 from .along import distribute, frames, sample
 from .boolean import BooleanOp, combine, difference, intersection, simplify, union, xor
 from .composite import composite_rgba
@@ -36,8 +38,6 @@ from .measure import (
     tangent_at_length,
 )
 from .parallel import rasterize_many
-from ._render import encode, rasterize, render_frame, render_png, render_svg
-from ._text_ops import text_outline, text_width
 from .typeface import Face, FaceMetrics
 from .wireframe import wireframe
 
