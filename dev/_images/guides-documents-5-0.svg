@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90" version="1.1" font-family="sans-serif">
   <circle cx="90" cy="45" r="30" fill="tomato"/>
   <circle cx="140" cy="45" r="30" fill="teal"/>
   <circle cx="40" cy="45" r="30" fill="gold"/>

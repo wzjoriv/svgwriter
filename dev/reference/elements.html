@@ -5319,7 +5319,8 @@ as PNG. <code class="docutils literal notranslate"><span class="pre">&quot;jpeg&
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.pixels">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pixels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.elements.structure.Pixels" title="svgwriter.model.elements.structure._pixels.Pixels"><span class="pre">Pixels</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements.structure.Image.pixels" title="Link to this definition">¶</a></dt>
 <dd><p>The embedded <a class="reference internal" href="#svgwriter.model.elements.structure.Pixels" title="svgwriter.model.elements.structure.Pixels"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pixels</span></code></a>, or None for a linked image.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI read from a document is decoded on first use.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI read from a document is decoded on first use; an SVG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI is an
+embedded document, not pixels, so it gives None like a link.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="s2">"photo.png"</span><span class="p">)</span><span class="o">.</span><span class="n">pixels</span> <span class="ow">is</span> <span class="kc">None</span>
@@ -6588,11 +6589,11 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
-  <style id="s6cd24d_svgwriter-hover" type="text/css">#s6cd24d_text2:hover { fill:tomato !important } #s6cd24d_text1:hover { fill:tomato !important }</style>
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1" font-family="sans-serif">
+  <style id="s8c12c6_svgwriter-hover" type="text/css">#s8c12c6_text2:hover { fill:tomato !important } #s8c12c6_text1:hover { fill:tomato !important }</style>
   <text x="0" y="30"><tspan visibility="hidden">H</tspan>ello <tspan visibility="hidden">w</tspan>orld</text>
-  <text id="s6cd24d_text2" x="0" y="30"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan></text>
-  <text id="s6cd24d_text1" x="0" y="30">H<tspan visibility="hidden">ello world</tspan></text>
+  <text id="s8c12c6_text2" x="0" y="30"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan></text>
+  <text id="s8c12c6_text1" x="0" y="30">H<tspan visibility="hidden">ello world</tspan></text>
 </svg>
 </div></figure>
 <dl class="field-list simple">
