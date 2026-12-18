@@ -68,8 +68,8 @@ doc
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="400"></p>
 
-Save it. Next: [2.4 Path effects](../04_path_effects/) makes outlines wobble, dash and taper.
+Save it. Next: [2.5 Path effects](../05_path_effects/) makes outlines wobble, dash and taper.
 
 ```python
-doc.save("03_booleans.svg")
+doc.save("04_booleans.svg")
 ```

@@ -93,7 +93,7 @@ for name, (share, color) in SHARES.items():
 pie
 
 # %% [markdown]
-# Save both. Next: [2.2 Measuring](../02_measuring/measuring.py) measures paths and finds points on them.
+# Save both. Next: [2.2 Reuse](../02_reuse/reuse.py) draws a shape once and places copies of it.
 
 # %%
 trail.save("01_trail.svg")
