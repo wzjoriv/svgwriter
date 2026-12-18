@@ -427,7 +427,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._character</span><span class="w"> </span><span class="kn">import</span> <span class="n">CharacterRange</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">PaintLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FontKerning</span><span class="p">,</span> <span class="n">FontVariantLigatures</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">PaintLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.._accessors</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathEffects</span><span class="p">,</span> <span class="n">SelectionEffects</span><span class="p">,</span> <span class="n">SelectionInteractions</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.._motion</span><span class="w"> </span><span class="kn">import</span> <span class="n">Motion</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -537,6 +537,8 @@
     <span class="n">font_size</span><span class="p">:</span> <span class="n">LengthLike</span>
     <span class="n">font_weight</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span>
     <span class="n">font_style</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">font_kerning</span><span class="p">:</span> <span class="n">FontKerning</span>
+    <span class="n">font_variant_ligatures</span><span class="p">:</span> <span class="n">FontVariantLigatures</span>
     <span class="n">text_decoration</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">letter_spacing</span><span class="p">:</span> <span class="n">LengthLike</span>
     <span class="n">baseline_shift</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="nb">str</span>

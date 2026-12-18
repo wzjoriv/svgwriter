@@ -691,6 +691,19 @@ for <code class="docutils literal notranslate"><span class="pre">Color.mix(space
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.FontVariantLigatures">
+<span class="sig-name descname"><span class="pre">FontVariantLigatures</span></span><a class="headerlink" href="#svgwriter.types.FontVariantLigatures" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> draws the font’s common and contextual ligatures (<code class="docutils literal notranslate"><span class="pre">fi</span></code>, <code class="docutils literal notranslate"><span class="pre">ffl</span></code>),
+<code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> none; a list of keywords picks each kind (<code class="docutils literal notranslate"><span class="pre">[&quot;common-ligatures&quot;,</span> <span class="pre">&quot;discretionary-ligatures&quot;]</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">font-variant-ligatures</span></code></p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘normal’, ‘none’, ‘common-ligatures’, ‘no-common-ligatures’, ‘discretionary-ligatures’, ‘no-discretionary-ligatures’, ‘historical-ligatures’, ‘no-historical-ligatures’, ‘contextual’, ‘no-contextual’] | <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘normal’, ‘none’, ‘common-ligatures’, ‘no-common-ligatures’, ‘discretionary-ligatures’, ‘no-discretionary-ligatures’, ‘historical-ligatures’, ‘no-historical-ligatures’, ‘contextual’, ‘no-contextual’]]</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.FontVariations">
 <span class="sig-name descname"><span class="pre">FontVariations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">collections.abc.Mapping[str,</span> <span class="pre">float]</span> <span class="pre">|</span> <span class="pre">str</span></span><a class="headerlink" href="#svgwriter.types.FontVariations" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">{&quot;wght&quot;:</span> <span class="pre">650,</span> <span class="pre">&quot;GRAD&quot;:</span> <span class="pre">50}</span></code> or the CSS text <code class="docutils literal notranslate"><span class="pre">'&quot;wght&quot;</span> <span class="pre">650,</span> <span class="pre">&quot;GRAD&quot;</span> <span class="pre">50'</span></code>.</p>
@@ -800,6 +813,13 @@ named for what layouts take it for.</p>
 </dd>
 </dl>
 <p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘spacing’, ‘spacingAndGlyphs’]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.LigatureKeyword">
+<span class="sig-name descname"><span class="pre">LigatureKeyword</span></span><a class="headerlink" href="#svgwriter.types.LigatureKeyword" title="Link to this definition">¶</a></dt>
+<dd><p>One <code class="docutils literal notranslate"><span class="pre">font-variant-ligatures</span></code> keyword.</p>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘normal’, ‘none’, ‘common-ligatures’, ‘no-common-ligatures’, ‘discretionary-ligatures’, ‘no-discretionary-ligatures’, ‘historical-ligatures’, ‘no-historical-ligatures’, ‘contextual’, ‘no-contextual’]</p>
 </dd></dl>
 
 <dl class="py data">
@@ -1162,6 +1182,7 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.FilterLike"><code class="docutils literal notranslate"><span class="pre">FilterLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontKerning"><code class="docutils literal notranslate"><span class="pre">FontKerning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontSource"><code class="docutils literal notranslate"><span class="pre">FontSource</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.FontVariantLigatures"><code class="docutils literal notranslate"><span class="pre">FontVariantLigatures</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontVariations"><code class="docutils literal notranslate"><span class="pre">FontVariations</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontWeight"><code class="docutils literal notranslate"><span class="pre">FontWeight</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FrameData"><code class="docutils literal notranslate"><span class="pre">FrameData</span></code></a></li>
@@ -1172,6 +1193,7 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.LayoutLength"><code class="docutils literal notranslate"><span class="pre">LayoutLength</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LayoutMeasure"><code class="docutils literal notranslate"><span class="pre">LayoutMeasure</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LengthAdjust"><code class="docutils literal notranslate"><span class="pre">LengthAdjust</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.LigatureKeyword"><code class="docutils literal notranslate"><span class="pre">LigatureKeyword</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LengthLike"><code class="docutils literal notranslate"><span class="pre">LengthLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.MarkerOrient"><code class="docutils literal notranslate"><span class="pre">MarkerOrient</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.NumbersLike"><code class="docutils literal notranslate"><span class="pre">NumbersLike</span></code></a></li>

@@ -615,6 +615,24 @@ sit closer than their plain advances and measured widths match what a browser dr
 <img alt="What the code above draws" src="../_images/guides-text-8-1.svg" />
 </figcaption>
 </figure>
+<p>Ligatures join letters such as <code class="docutils literal notranslate"><span class="pre">fi</span></code>, <code class="docutils literal notranslate"><span class="pre">ffl</span></code> and <code class="docutils literal notranslate"><span class="pre">ff</span></code> into one glyph in fonts that have them (Calibri,
+for example). They are drawn when <code class="docutils literal notranslate"><span class="pre">font_variant_ligatures</span></code> asks for them: <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> draws the
+font’s common and contextual ligatures, and a list of the CSS keywords picks each kind
+(<code class="docutils literal notranslate"><span class="pre">[&quot;common-ligatures&quot;,</span> <span class="pre">&quot;discretionary-ligatures&quot;]</span></code>). Text without the property is laid out letter
+by letter, without ligatures, in measurement and every export (browsers showing the SVG apply
+common ligatures by default). PNG and PDF draw the ligature glyphs (a PDF still copies the letters),
+Word gets its ligature setting, EPS in the standard PostScript fonts and PowerPoint draw the letters
+one by one at the same width; <code class="docutils literal notranslate"><span class="pre">text_width</span></code> and <code class="docutils literal notranslate"><span class="pre">text_outline</span></code> take the keyword too.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plain</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"office affine fluffy"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Calibri"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">)</span>
+<span class="n">joined</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"office affine fluffy"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Calibri"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span>
+                  <span class="n">font_variant_ligatures</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-text-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-9-1.svg" />
+</figcaption>
+</figure>
 </section>
 <section id="fonts-and-scripts">
 <h2>Fonts and scripts<a class="headerlink" href="#fonts-and-scripts" title="Link to this heading">¶</a></h2>
@@ -683,7 +701,7 @@ variable font covering a whole range). It works like a CSS <code class="docutils
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-10-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">from_files</span></code> reads each face’s family, weight (OS/2 weight class), style and width from inside the
 file, never from its name: the typographic family comes first, so “Inter SemiBold” files join “Inter”,
@@ -726,7 +744,7 @@ small text gets the sturdier shapes made for it. <code class="docutils literal n
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-12-0.svg" />
 </figure>
 <p>Both properties inherit and cascade like the other font properties: set them on a group, a <code class="docutils literal notranslate"><span class="pre">tspan</span></code>
 (<code class="docutils literal notranslate"><span class="pre">text[0:4].wrap(font_variation_settings={&quot;wght&quot;:</span> <span class="pre">800})</span></code>), a theme role or a CSS rule. Layout,
@@ -788,7 +806,7 @@ of the same name, and every <code class="docutils literal notranslate"><span cla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-text-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-text-15-0.svg" />
 </figure>
 <p>Packages ship fonts through the <code class="docutils literal notranslate"><span class="pre">svgwriter.font</span></code> entry-point group: the object is a path, a list of
 paths or a function returning them, registered under the entry point’s name when a family is first
