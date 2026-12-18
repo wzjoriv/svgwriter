@@ -5,11 +5,20 @@ PowerPoint shapes out: outlines as custom-geometry shapes with their paints, and
 from __future__ import annotations
 
 import io
+import math
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 from . import require
-from ._constants import A_NS, ALPHA_SCALE, GRADIENT_PIXELS, GRADIENT_SCALE, MOVIE_TYPES
+from ._constants import (
+    A_NS,
+    ALPHA_SCALE,
+    BLOCK_PIXELS,
+    BLOCK_SCALE,
+    GRADIENT_PIXELS,
+    GRADIENT_SCALE,
+    MOVIE_TYPES,
+)
 from ._drawingml import _a, gradient_xml, line_style, shapes_radial
 
 if TYPE_CHECKING:
@@ -163,12 +172,29 @@ def picture(slide: Any, image: Image, matrix: Matrix, place: Place) -> Any:
     """An image as a picture, or as a movie with the image as its poster when it is a video PowerPoint can play."""
     from ...._internal._render._layers import pixel_box
 
-    box = place.emu(*pixel_box(image, matrix))
+    area = pixel_box(image, matrix)
+    box = place.emu(*area)
     movie = _movie_file(image)
     if movie is not None:
         return slide.shapes.add_movie(str(movie[0]), *box, poster_frame_image=io.BytesIO(image.encode("png")),
                                       mime_type=movie[1])
-    return slide.shapes.add_picture(io.BytesIO(image.encode("png")), *box)
+    return slide.shapes.add_picture(io.BytesIO(_blocky_png(image, area.width, area.height)), *box)
+
+
+def _blocky_png(image: Image, width: float, height: float) -> bytes:
+    """*image* as PNG bytes; a pixelated one enlarged by whole pixels so smoothing keeps its squares hard."""
+    from ...._internal._render._layers import pixelated
+    from ....model.elements.structure import Image
+
+    if not pixelated(image):
+        return image.encode("png")
+    rgba = image.rgba()
+    rows, columns = rgba.shape[:2]
+    wanted = max(width * BLOCK_SCALE / columns, height * BLOCK_SCALE / rows)
+    factor = max(1, min(math.ceil(wanted), BLOCK_PIXELS // max(rows, columns, 1)))
+    if factor == 1:
+        return image.encode("png")
+    return Image(rgba.repeat(factor, axis=0).repeat(factor, axis=1)).encode("png")
 
 
 def _movie_file(image: Element) -> tuple[Path, str] | None:

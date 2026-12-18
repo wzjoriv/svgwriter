@@ -135,3 +135,32 @@ def test_a_powerpoint_radial_gradient_keeps_its_shape_and_stop_opacity(gradient:
     doc = svg.Document.from_string(gradient)
     back = svg.Document.from_string(doc.export("pptx"), format="pptx").rasterize(pixels=(120, 60))
     assert np.abs(back - doc.rasterize(pixels=(120, 60)))[15:45, 25:95].max() < 0.05
+
+
+def _checkers(rendering: str) -> svg.Document:
+    pixels = np.zeros((4, 4, 3))
+    pixels[::2, ::2] = pixels[1::2, 1::2] = 1
+    doc = svg.Document(40, 40)
+    doc.add(svg.Image(pixels, 0, 0, 40, 40, image_rendering=rendering))
+    return doc
+
+
+@pytest.mark.parametrize("format", ["pdf", "eps"])
+@pytest.mark.parametrize("rendering", ["pixelated", "crisp-edges", "optimizeSpeed"])
+def test_a_pixelated_image_stays_pixelated(format: str, rendering: str) -> None:
+    data = _checkers(rendering).export(format)
+    assert (b"/Interpolate false" in data) if isinstance(data, bytes) else ("/Interpolate false" in data)
+    back = svg.Document.from_string(data, format=format)
+    assert [str(image.get("image-rendering")) for image in back.root.iter() if image.tag == "image"] == ["pixelated"]
+
+
+@pytest.mark.parametrize("format", ["pdf", "eps"])
+def test_a_smooth_image_asks_to_be_smoothed(format: str) -> None:
+    data = _checkers("auto").export(format)
+    assert (b"/Interpolate true" in data) if isinstance(data, bytes) else ("/Interpolate true" in data)
+
+
+def test_a_pixelated_powerpoint_picture_keeps_hard_edges() -> None:
+    pytest.importorskip("pptx")
+    back = svg.Document.from_string(_checkers("pixelated").export("pptx"), format="pptx").rasterize(pixels=(40, 40))
+    assert back[12, 8, 0] == pytest.approx(0, abs=0.02) and back[8, 8, 0] == pytest.approx(1, abs=0.02)

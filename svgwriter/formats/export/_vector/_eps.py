@@ -67,8 +67,16 @@ def _packed(data: bytes) -> list[str]:
     return [(" " if text[i] == "%" else "") + text[i:i + HEX_LINE] for i in range(0, len(text), HEX_LINE)]
 
 
+def _interpolate(image: Any) -> str:
+    """``/Interpolate`` for *image*: false for pixelated images, true for those a browser smooths."""
+    from ...._internal._render._layers import pixelated
+
+    nearest = getattr(image, "tag", None) == "image" and pixelated(image)
+    return f"/Interpolate {'false' if nearest else 'true'}"
+
+
 def _image(image: Any, matrix: Matrix, height: float) -> str:
-    """An embedded image as ``colorimage`` in its pixel grid; alpha is composited onto white (EPS has none)."""
+    """An embedded image as an RGB ``image`` in its pixel grid; alpha is composited onto white (EPS has none)."""
     rgba = image.rgba()
     rgb = rgba[..., :3] * rgba[..., 3:] + (1.0 - rgba[..., 3:])
     data = np.clip(np.rint(rgb * EPS_CHANNEL_MAX), 0, EPS_CHANNEL_MAX).astype(np.uint8).tobytes()
@@ -76,7 +84,10 @@ def _image(image: Any, matrix: Matrix, height: float) -> str:
     flip = Matrix(1, 0, 0, -1, 0, height) @ matrix
     return "\n".join([
         "gsave", f"[{' '.join(_n(v) for v in flip.to_tuple())}] concat",
-        f"{columns} {rows} 8 [1 0 0 1 0 0] currentfile /ASCII85Decode filter /FlateDecode filter false 3 colorimage",
+        "/DeviceRGB setcolorspace",
+        f"<< /ImageType 1 /Width {columns} /Height {rows} /ImageMatrix [1 0 0 1 0 0] /BitsPerComponent 8",
+        f"/Decode [0 1 0 1 0 1] {_interpolate(image)}",
+        "/DataSource currentfile /ASCII85Decode filter /FlateDecode filter >> image",
         *_packed(data), "grestore",
     ])
 
@@ -100,7 +111,7 @@ def _masked_image(image: Any, matrix: Matrix, height: float) -> str:
         "<< /ImageType 3 /InterleaveType 3",
         f"/MaskDict << /ImageType 1 {grid} /BitsPerComponent 1 /Decode [1 0] /DataSource",
         "<~" + "\n".join(_packed(mask)) + " /FlateDecode filter >>",
-        f"/DataDict << /ImageType 1 {grid} /BitsPerComponent 8 /Decode [0 1 0 1 0 1]",
+        f"/DataDict << /ImageType 1 {grid} /BitsPerComponent 8 /Decode [0 1 0 1 0 1] {_interpolate(image)}",
         "/DataSource currentfile /ASCII85Decode filter /FlateDecode filter >>",
         ">> image", *_packed(color), "grestore",
     ])
