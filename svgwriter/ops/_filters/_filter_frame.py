@@ -48,8 +48,9 @@ def _rect(element: Element, box: BBox | None, viewport: tuple[float, float], bou
     return skia.Rect.MakeXYWH(values["x"], values["y"], values["width"], values["height"])
 
 
-def filter_region(filter_element: Element, box: BBox | None, viewport: tuple[float, float]) -> skia.Rect | None:
-    """The filter region in the filtered element's user space, or None when it cannot be placed.
+def filter_region(filter_element: Element, box: BBox | None, viewport: tuple[float, float],
+                  units: str = "filterUnits") -> skia.Rect | None:
+    """The filter (or mask) region in the filtered element's user space, or None when it cannot be placed.
 
     Parameters
     ----------
@@ -59,6 +60,9 @@ def filter_region(filter_element: Element, box: BBox | None, viewport: tuple[flo
         The filtered element's bounding box in its user space.
     viewport : tuple of (float, float)
         The viewport size percentages in user units resolve against.
+    units : str, optional
+        The attribute naming the region's units: ``"filterUnits"`` or ``"maskUnits"``.
+        Defaults to ``"filterUnits"``.
 
     Returns
     -------
@@ -73,7 +77,7 @@ def filter_region(filter_element: Element, box: BBox | None, viewport: tuple[flo
     >>> filter_region(svg.Filter(), BBox(0, 0, 10, 10), (100, 100)).width()
     12.0
     """
-    bounding = str(filter_element.get("filterUnits", OBJECT_BOUNDING_BOX)) != USER_SPACE
+    bounding = str(filter_element.get(units, OBJECT_BOUNDING_BOX)) != USER_SPACE
     if bounding and box is None:
         return None
     start, size = FILTER_REGION_DEFAULT

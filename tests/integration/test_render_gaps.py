@@ -8,8 +8,6 @@ import pytest
 import svgwriter as svg
 
 
-@pytest.mark.xfail(strict=True, reason="mask content is drawn by skia's SVG pass, which cannot draw embedded images: "
-                                       "a mask holding an <image> masks everything out")
 def test_an_image_inside_a_mask_masks_by_its_luminance() -> None:
     doc = svg.Document(60, 60)
     mask = doc.mask(svg.Image(np.ones((4, 4, 3)), 0, 0, 30, 60), mask_units="userSpaceOnUse", x=0, y=0, width=60,
