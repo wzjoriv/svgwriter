@@ -90,7 +90,7 @@ doc
 :align: center
 ```
 
-Save it. Next: [2.4 Project: icon set](../04_project_icon_set/index.md) puts this module together in an icon set.
+Save it. Next: [2.4 Path effects](../04_path_effects/index.md) makes outlines wobble, dash and taper.
 
 ```python
 doc.save("03_booleans.svg")

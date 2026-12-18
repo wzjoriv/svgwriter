@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="260" height="60" viewBox="0 0 260 60" version="1.1">
-  <rect x="0" y="0" width="260" height="60" fill="white"/>
-  <g font-family="Georgia, serif" font-size="12" transform="translate(20 14)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:220,&quot;text&quot;:&quot;Every spring the river wakes up. Snow melts on the hills, streams join one by one, and the water rises over the old stepping stones. Herons wait on the bank and the first swallows skim the surface. By June the river is calm again, warm enough for children to wade in up to their knees.&quot;,&quot;max_lines&quot;:2,&quot;text_fill&quot;:&quot;#57534e&quot;}" svgwriter:hash="b47289fff326a82c">
-    <text fill="#57534e"><tspan x="0" y="11.3865">Every spring the river wakes up. Snow</tspan><tspan x="0" y="25.7865">melts on the hills, streams join one by&#8230;</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="97.2989" viewBox="-2 -2 188 91.4609" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:16}" svgwriter:hash="533cd18b373158ca">
+    <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3fd42022fa858300">
+      <rect x="0" y="0" width="84" height="56" rx="8" fill="#00ff00"/>
+      <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(24.5708 69.958)">clipped</text>
+      <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#00ff00</text>
+    </g>
+    <g transform="translate(100)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cb16a13cc3323ff4">
+      <rect x="0" y="0" width="84" height="56" rx="8" fill="#00fb29"/>
+      <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(15.405 69.958)">to_gamut()</text>
+      <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(23.9263 85.3418)">#00fb29</text>
+    </g>
   </g>
 </svg>

@@ -1,34 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="320" viewBox="0 0 260 320" version="1.1">
-  <style id="sc69133_svgwriter-theme" type="text/css">.sc69133_role-background { fill:#111827;stroke:none }
-.sc69133_role-box { fill:#1f2937;stroke:#515662;stroke-width:1px }
-.sc69133_role-text { fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400 }
-.sc69133_role-caption { fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }</style>
-  <defs>
-    <clipPath id="sc69133_clipPath1">
-      <rect x="0" y="0" width="260" height="320" rx="18"/>
-    </clipPath>
-    <linearGradient id="sc69133_linearGradient1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#99f6e4"/>
-      <stop offset="1" stop-color="#538a7f"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="260" height="320" rx="18" class="sc69133_role-background" fill="#111827" stroke="none"/>
-  <rect x="0" y="0" width="260" height="110" fill="url(#sc69133_linearGradient1) #76c0b2" clip-path="url(#sc69133_clipPath1)"/>
-  <text x="20" y="60" fill="#042f2e" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold">Tomato soup</text>
-  <text fill="#042f2e" font-family="Helvetica, Arial, sans-serif" font-size="13" transform="translate(19.7905 85.0059)">Serves 4  &#183;  30 min</text>
-  <rect x="0" y="0" width="220" height="44" rx="10" class="sc69133_role-box" transform="translate(20 140)" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
-  <circle cx="0" cy="0" r="13" fill="#d9fcf4" transform="translate(42 162)"/>
-  <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(39.0896 166.6021)">1</text>
-  <text style="font-weight:bold" class="sc69133_role-text" transform="translate(65.3711 159.0674)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="bold">Chop</text>
-  <text class="sc69133_role-caption" transform="translate(65.6562 172.8901)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">2 tomatoes, 1 onion</text>
-  <rect x="0" y="0" width="220" height="44" rx="10" class="sc69133_role-box" transform="translate(20 196)" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
-  <circle cx="0" cy="0" r="13" fill="#d9fcf4" transform="translate(42 218)"/>
-  <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(38.4421 222.6243)">2</text>
-  <text style="font-weight:bold" class="sc69133_role-text" transform="translate(64.9336 214.9854)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="bold">Fry</text>
-  <text class="sc69133_role-caption" transform="translate(65.6455 228.8901)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">5 minutes in olive oil</text>
-  <rect x="0" y="0" width="220" height="44" rx="10" class="sc69133_role-box" transform="translate(20 252)" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
-  <circle cx="0" cy="0" r="13" fill="#d9fcf4" transform="translate(42 274)"/>
-  <text fill="black" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" transform="translate(38.4771 278.51)">3</text>
-  <text style="font-weight:bold" class="sc69133_role-text" transform="translate(65.4258 273.7402)" fill="#e5e7eb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="14px" font-weight="bold">Simmer</text>
-  <text class="sc69133_role-caption" transform="translate(65.6562 284.917)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400">20 minutes, then salt</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" version="1.1">
+  <rect x="0" y="0" width="96" height="96" rx="16" fill="#eff6ff"/>
+  <path d="M24 6 L6 22 L10 22 L10 42 L20 42 L20 28 L28 28 L28 42 L38 42 L38 22 L42 22 L24 6 Z" fill="#1e3a8a" transform="matrix(1.5 0 0 1.5 12 12)"/>
 </svg>

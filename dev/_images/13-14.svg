@@ -1,11 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="130" viewBox="0 0 420 130" version="1.1">
-  <rect x="0" y="0" width="420" height="130" fill="#f8fafc"/>
-  <text x="20" y="45" fill="#1c1917" font-family="Arial" font-size="22" font-weight="300">Aa 300</text>
-  <text x="107.7275" y="45" fill="#1c1917" font-family="Arial" font-size="22" font-weight="400">Aa 400</text>
-  <text x="195.4551" y="45" fill="#1c1917" font-family="Arial" font-size="22" font-weight="700">Aa 700</text>
-  <text x="284.3965" y="45" fill="#1c1917" font-family="Arial" font-size="22" font-weight="900">Aa 900</text>
-  <line x1="20" y1="110" x2="400" y2="110" stroke="#78716c" stroke-width="0.75"/>
-  <line x1="20" y1="87.1836" x2="400" y2="87.1836" stroke="#0f766e" stroke-width="0.75"/>
-  <line x1="20" y1="78.5039" x2="400" y2="78.5039" stroke="#be123c" stroke-width="0.75"/>
-  <text x="20" y="110" fill="#1c1917" font-family="Arial" font-size="44" font-weight="700">Hxg</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="41.4634" viewBox="-2 -2 164 34" version="1.1">
+  <g>
+    <rect x="0" y="0" width="10" height="10" fill="#000000"/>
+    <rect x="10" y="0" width="10" height="10" fill="#111111"/>
+    <rect x="20" y="0" width="10" height="10" fill="#222222"/>
+    <rect x="30" y="0" width="10" height="10" fill="#333333"/>
+    <rect x="40" y="0" width="10" height="10" fill="#444444"/>
+    <rect x="50" y="0" width="10" height="10" fill="#555555"/>
+    <rect x="60" y="0" width="10" height="10" fill="#666666"/>
+    <rect x="70" y="0" width="10" height="10" fill="#777777"/>
+    <rect x="80" y="0" width="10" height="10" fill="#888888"/>
+    <rect x="90" y="0" width="10" height="10" fill="#999999"/>
+    <rect x="100" y="0" width="10" height="10" fill="#aaaaaa"/>
+    <rect x="110" y="0" width="10" height="10" fill="#bbbbbb"/>
+    <rect x="120" y="0" width="10" height="10" fill="#cccccc"/>
+    <rect x="130" y="0" width="10" height="10" fill="#dddddd"/>
+    <rect x="140" y="0" width="10" height="10" fill="#eeeeee"/>
+    <rect x="150" y="0" width="10" height="10" fill="#ffffff"/>
+    <rect x="0" y="10" width="10" height="10" fill="#80ab00"/>
+    <rect x="10" y="10" width="10" height="10" fill="#80a500"/>
+    <rect x="20" y="10" width="10" height="10" fill="#80a000"/>
+    <rect x="30" y="10" width="10" height="10" fill="#809a00"/>
+    <rect x="40" y="10" width="10" height="10" fill="#809416"/>
+    <rect x="50" y="10" width="10" height="10" fill="#808e34"/>
+    <rect x="60" y="10" width="10" height="10" fill="#808852"/>
+    <rect x="70" y="10" width="10" height="10" fill="#808270"/>
+    <rect x="80" y="10" width="10" height="10" fill="#7f7d8f"/>
+    <rect x="90" y="10" width="10" height="10" fill="#7f77ad"/>
+    <rect x="100" y="10" width="10" height="10" fill="#7f71cb"/>
+    <rect x="110" y="10" width="10" height="10" fill="#7f6be9"/>
+    <rect x="120" y="10" width="10" height="10" fill="#7f65ff"/>
+    <rect x="130" y="10" width="10" height="10" fill="#7f5fff"/>
+    <rect x="140" y="10" width="10" height="10" fill="#7f5aff"/>
+    <rect x="150" y="10" width="10" height="10" fill="#7f54ff"/>
+    <rect x="0" y="20" width="10" height="10" fill="#00db7f"/>
+    <rect x="10" y="20" width="10" height="10" fill="#00ce7f"/>
+    <rect x="20" y="20" width="10" height="10" fill="#00c27f"/>
+    <rect x="30" y="20" width="10" height="10" fill="#14b67f"/>
+    <rect x="40" y="20" width="10" height="10" fill="#2caa7f"/>
+    <rect x="50" y="20" width="10" height="10" fill="#449e7f"/>
+    <rect x="60" y="20" width="10" height="10" fill="#5c927f"/>
+    <rect x="70" y="20" width="10" height="10" fill="#74867f"/>
+    <rect x="80" y="20" width="10" height="10" fill="#8b7980"/>
+    <rect x="90" y="20" width="10" height="10" fill="#a36d80"/>
+    <rect x="100" y="20" width="10" height="10" fill="#bb6180"/>
+    <rect x="110" y="20" width="10" height="10" fill="#d35580"/>
+    <rect x="120" y="20" width="10" height="10" fill="#eb4980"/>
+    <rect x="130" y="20" width="10" height="10" fill="#ff3d80"/>
+    <rect x="140" y="20" width="10" height="10" fill="#ff3180"/>
+    <rect x="150" y="20" width="10" height="10" fill="#ff2480"/>
+  </g>
 </svg>

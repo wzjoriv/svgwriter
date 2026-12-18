@@ -1,18 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="s44f158_link" width="1200" height="630" viewBox="0 0 1200 630" version="1.1">
-  <style id="s44f158_svgwriter-theme" type="text/css">.s44f158_role-background { fill:#fff7ed;stroke:none }
-.s44f158_role-shape { fill:#9a3412;stroke:none }
-.s44f158_role-accent { fill:#ea580c;stroke:none }
-.s44f158_role-title { fill:#9a3412;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
-.s44f158_role-subtitle { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:18px;font-weight:400 }
-.s44f158_role-caption { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
-.s44f158_role-eyebrow { fill:#ea580c;font-weight:bold }</style>
-  <g>
-    <rect x="0" y="0" width="1200" height="630" class="s44f158_role-background" fill="#fff7ed" stroke="none"/>
-    <rect x="0" y="607.95" width="1200" height="22.05" class="s44f158_role-accent" fill="#ea580c" stroke="none"/>
-    <circle cx="1109.6" cy="90.4" r="40" class="s44f158_role-shape" fill="#9a3412" stroke="none"/>
-    <text x="50.4" y="80.4" style="letter-spacing:3;font-size:26" class="s44f158_role-eyebrow" fill="#ea580c" font-weight="bold" letter-spacing="3" font-size="26">NEW RELEASE</text>
-    <text x="50.4" y="335" style="font-size:96" class="s44f158_role-title" fill="#9a3412" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96" font-weight="700">01_book_club</text>
-    <text x="50.4" y="405" style="font-size:34" class="s44f158_role-subtitle" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="400">Made with svgwriter, sized for every feed</text>
-    <text x="50.4" y="582.75" style="font-size:26" class="s44f158_role-caption" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="400">@your-handle</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="632" height="200" viewBox="0 0 632 200" version="1.1">
+  <style id="s3e7cd1_svgwriter-theme" type="text/css">.s3e7cd1_role-shape { fill:#0f766e;stroke:none }</style>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:16}" svgwriter:hash="fc2b0f85ae7747b0">
+    <svg width="200" height="200" viewBox="-45.3333 -45.3333 90.6667 90.6667" version="1.1">
+      <g>
+        <circle cx="0" cy="0" r="40" fill="white" stroke="#2563eb" stroke-width="6.6667"/>
+        <polygon points="0,-20 5.2248,-7.1913 19.0211,-6.1803 8.4538,2.7468 11.7557,16.1803 0,8.8889 -11.7557,16.1803 -8.4538,2.7468 -19.0211,-6.1803 -5.2248,-7.1913" style="fill:#2563eb" class="s3e7cd1_role-shape" fill="#2563eb" stroke="none"/>
+      </g>
+    </svg>
+    <svg x="216" y="0" width="200" height="200" viewBox="-45.3333 -45.3333 90.6667 90.6667" version="1.1">
+      <g>
+        <circle cx="0" cy="0" r="40" fill="white" stroke="#16a34a" stroke-width="6.6667"/>
+        <polygon points="0,-20 5.2248,-7.1913 19.0211,-6.1803 8.4538,2.7468 11.7557,16.1803 0,8.8889 -11.7557,16.1803 -8.4538,2.7468 -19.0211,-6.1803 -5.2248,-7.1913" style="fill:#16a34a" class="s3e7cd1_role-shape" fill="#16a34a" stroke="none"/>
+      </g>
+    </svg>
+    <svg x="432" y="0" width="200" height="200" viewBox="-45.3333 -45.3333 90.6667 90.6667" version="1.1">
+      <g>
+        <circle cx="0" cy="0" r="40" fill="white" stroke="#dc2626" stroke-width="6.6667"/>
+        <polygon points="0,-20 5.2248,-7.1913 19.0211,-6.1803 8.4538,2.7468 11.7557,16.1803 0,8.8889 -11.7557,16.1803 -8.4538,2.7468 -19.0211,-6.1803 -5.2248,-7.1913" style="fill:#dc2626" class="s3e7cd1_role-shape" fill="#dc2626" stroke="none"/>
+      </g>
+    </svg>
   </g>
 </svg>
