@@ -53,7 +53,7 @@ def _eps_pictures(data: bytes) -> list[tuple[float, float, float, float]]:
     """User-space boxes of the masked (fallback) images in an EPS file."""
     found = []
     for match in re.finditer(rb"\[([^\]]+)\] concat\n/DeviceRGB setcolorspace\n<< /ImageType 3 /InterleaveType 3\n"
-                             rb"/DataDict << /ImageType 1 /Width (\d+) /Height (\d+)", data):
+                             rb"/MaskDict << /ImageType 1 /Width (\d+) /Height (\d+)", data):
         a, b, c, d, e, f = map(float, match.group(1).split())
         columns, rows = int(match.group(2)), int(match.group(3))
         xs = [a * u + c * v + e for u, v in ((0, 0), (columns, 0), (0, rows), (columns, rows))]

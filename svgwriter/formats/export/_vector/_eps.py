@@ -4,7 +4,9 @@ Encapsulated PostScript output from a flattened scene.
 
 from __future__ import annotations
 
+import base64
 import math
+import zlib
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -27,13 +29,14 @@ from ._constants import (
     EPS_PRECISION,
     HEX_LINE,
     LEVEL_LINE,
-    MASK_THRESHOLD,
+    MASK_COVERAGE,
     MONOSPACE_WORDS,
     POSTSCRIPT_FONTS,
     PS_ESCAPES,
     RADIAL,
     SERIF_WORDS,
     SHADING_LEVEL,
+    ZLIB_LEVEL,
 )
 
 if TYPE_CHECKING:
@@ -58,40 +61,48 @@ def _path(item: Item, height: float) -> str:
     return "\n".join(parts)
 
 
+def _packed(data: bytes) -> list[str]:
+    """*data* Flate-compressed and ASCII85-encoded in lines, ending with ``~>``; no line starts a DSC comment."""
+    text = base64.a85encode(zlib.compress(data, ZLIB_LEVEL)).decode("ascii") + "~>"
+    return [(" " if text[i] == "%" else "") + text[i:i + HEX_LINE] for i in range(0, len(text), HEX_LINE)]
+
+
 def _image(image: Any, matrix: Matrix, height: float) -> str:
     """An embedded image as ``colorimage`` in its pixel grid; alpha is composited onto white (EPS has none)."""
     rgba = image.rgba()
     rgb = rgba[..., :3] * rgba[..., 3:] + (1.0 - rgba[..., 3:])
-    data = np.clip(np.rint(rgb * EPS_CHANNEL_MAX), 0, EPS_CHANNEL_MAX).astype(np.uint8).tobytes().hex()
+    data = np.clip(np.rint(rgb * EPS_CHANNEL_MAX), 0, EPS_CHANNEL_MAX).astype(np.uint8).tobytes()
     rows, columns = rgba.shape[:2]
     flip = Matrix(1, 0, 0, -1, 0, height) @ matrix
-    lines = [data[i:i + HEX_LINE] for i in range(0, len(data), HEX_LINE)]
     return "\n".join([
         "gsave", f"[{' '.join(_n(v) for v in flip.to_tuple())}] concat",
-        f"{columns} {rows} 8 [1 0 0 1 0 0] currentfile /ASCIIHexDecode filter false 3 colorimage",
-        *lines, ">", "grestore",
+        f"{columns} {rows} 8 [1 0 0 1 0 0] currentfile /ASCII85Decode filter /FlateDecode filter false 3 colorimage",
+        *_packed(data), "grestore",
     ])
 
 
 def _masked_image(image: Any, matrix: Matrix, height: float) -> str:
-    """Pixels with transparency (an emoji or a fallback picture) as a level 3 masked ``image``: alpha below one half is left unpainted."""
+    """Pixels with transparency (an emoji or a fallback picture) as a level 3 masked ``image``.
+
+    PostScript masks are one bit deep: fully transparent pixels are left unpainted, and partly
+    transparent ones are composited onto white, which looks right on white paper.
+    """
     rgba = image.rgba()
     rows, columns = rgba.shape[:2]
-    color = np.clip(np.rint(rgba[..., :3] * EPS_CHANNEL_MAX), 0, EPS_CHANNEL_MAX).astype(np.uint8).tobytes().hex()
-    mask = np.packbits(rgba[..., 3] >= MASK_THRESHOLD, axis=1).tobytes().hex()
+    alpha = rgba[..., 3:]
+    rgb = rgba[..., :3] * alpha + (1.0 - alpha)
+    color = np.clip(np.rint(rgb * EPS_CHANNEL_MAX), 0, EPS_CHANNEL_MAX).astype(np.uint8).tobytes()
+    mask = np.packbits(rgba[..., 3] >= MASK_COVERAGE, axis=1).tobytes()
     flip = Matrix(1, 0, 0, -1, 0, height) @ matrix
-
-    def source(data: str) -> str:
-        return "<" + "\n".join(data[i:i + HEX_LINE] for i in range(0, len(data), HEX_LINE)) + ">"
-
     grid = f"/Width {columns} /Height {rows} /ImageMatrix [1 0 0 1 0 0]"
     return "\n".join([
         "gsave", f"[{' '.join(_n(v) for v in flip.to_tuple())}] concat", "/DeviceRGB setcolorspace",
         "<< /ImageType 3 /InterleaveType 3",
-        f"/DataDict << /ImageType 1 {grid} /BitsPerComponent 8 /Decode [0 1 0 1 0 1] /DataSource",
-        source(color), ">>",
-        f"/MaskDict << /ImageType 1 {grid} /BitsPerComponent 1 /Decode [1 0] /DataSource", source(mask), ">>",
-        ">> image", "grestore",
+        f"/MaskDict << /ImageType 1 {grid} /BitsPerComponent 1 /Decode [1 0] /DataSource",
+        "<~" + "\n".join(_packed(mask)) + " /FlateDecode filter >>",
+        f"/DataDict << /ImageType 1 {grid} /BitsPerComponent 8 /Decode [0 1 0 1 0 1]",
+        "/DataSource currentfile /ASCII85Decode filter /FlateDecode filter >>",
+        ">> image", *_packed(color), "grestore",
     ])
 
 
@@ -210,7 +221,10 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
 
     Notes
     -----
-    PostScript has no transparency; translucent paints are written opaque.
+    PostScript has no transparency; translucent paints are written opaque. Image data is
+    Flate-compressed and ASCII85-encoded, so a file with images needs PostScript level 3. Pictures
+    with transparency carry a one-bit mask: fully transparent pixels stay unpainted and partly
+    transparent ones are blended onto white.
 
     Examples
     --------
@@ -243,6 +257,7 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
                 level = SHADING_LEVEL
                 lines.append(_masked_image(*item, scene.height))
             else:
+                level = SHADING_LEVEL
                 lines.append(_image(*item, scene.height))
             continue
         if not len(item.data):

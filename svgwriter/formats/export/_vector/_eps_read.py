@@ -57,8 +57,11 @@ def read_eps(data: bytes) -> Document:
     reads as far as this subset reaches.
 
     Also read: 8-bit ``image`` (gray, five operands) and ``colorimage``
-    (gray, RGB, CMYK; one source or one per component) from ``currentfile``
-    with ``/ASCIIHexDecode filter`` or from procedures returning strings,
+    (gray, RGB, CMYK; one source or one per component), and ``image``
+    with an ``ImageType 1`` dictionary or an ``ImageType 3`` dictionary
+    with a one-bit mask (separate mask source), from ``currentfile``
+    (ASCII-hex or ASCII85 data, ``/FlateDecode`` and ``/RunLengthDecode``
+    filters), strings (``<~...~>`` included) or procedures returning strings,
     placed as ``<image>`` through the current transform and the image
     matrix; text with ``findfont scalefont makefont setfont selectfont`` and
     ``show ashow widthshow awidthshow xyshow`` as ``<text>`` at the current
@@ -66,7 +69,7 @@ def read_eps(data: bytes) -> Document:
     style, advance from the measured width); and ``clip``/``eoclip``,
     intersected with the current clip and kept by ``gsave``/``grestore``
     (``eoclip`` clips with the nonzero rule). Image data inline in a
-    procedure body, other bit depths and image dictionaries are skipped, as
+    procedure body, other bit depths and interleaved masks are skipped, as
     is control flow (``if``, ``loop``, ...).
 
     Examples

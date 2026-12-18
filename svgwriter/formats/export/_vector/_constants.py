@@ -12,6 +12,12 @@ from typing import Final
 from ...._internal._constants import CM_PER_INCH, MM_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
+    "MASK_COVERAGE",
+    "RUN_LENGTH_SPAN",
+    "RUN_LENGTH_END",
+    "MASKED_IMAGE",
+    "A85_END",
+    "ZLIB_LEVEL",
     "LINE_RESETS",
     "TEXT_DIGITS",
     "SPACE_FRACTION",
@@ -93,7 +99,6 @@ __all__ = [
     "LITERALS",
     "MACRO_RE",
     "MARKUP_RE",
-    "MASK_THRESHOLD",
     "MATRIX_TOLERANCE",
     "MAX_ARC_SEGMENT",
     "MAX_IMAGE_CALLS",
@@ -211,7 +216,8 @@ LEVEL_LINE: Final = 4
 EPS_CHANNEL_MAX: Final = 255
 HEX_LINE: Final = 120
 SHADING_LEVEL: Final = 3
-MASK_THRESHOLD: Final = 0.5
+ZLIB_LEVEL: Final = 9
+MASK_COVERAGE: Final = 0.5 / 255
 TIKZ_EMOJI_PIXELS: Final = 24
 AXIAL: Final = 2
 RADIAL: Final = 3
@@ -243,6 +249,10 @@ MAX_IMAGE_CALLS: Final = 100_000
 IMAGE_OPERATORS: Final = (b"image", b"colorimage")
 INLINE_LOOKBACK: Final = 8
 HEX_END: Final = b">"
+A85_END: Final = b"~>"
+MASKED_IMAGE: Final = 3
+RUN_LENGTH_END: Final = 128
+RUN_LENGTH_SPAN: Final = 257
 DEFAULT_FONT: Final = "serif"
 HEX_DIGITS_RE: Final = re.compile(rb"[^0-9A-Fa-f]")
 ESCAPE_RE: Final = re.compile(rb"\\([0-7]{1,3}|\r\n|\n|\r|.)", re.S)
