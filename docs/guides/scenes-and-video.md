@@ -65,7 +65,8 @@ A stalled ffmpeg is stopped, with every process it started, after two minutes wi
 ## Scenes
 
 A `svg.Scene` subclass is one animation: class attributes set `width`, `height`, `fps`, `duration` and
-`renderer` (defaults 640 by 360, 30 fps, the SMIL length, `"skia"`), `build(doc)` draws into an empty
+`renderer` (defaults 640 by 360, 30 fps, the SMIL length, `"skia"`), and `theme` the document's
+[theme](themes.md) (`theme = "dark"`; default the current one), `build(doc)` draws into an empty
 document of that size once, and `update(seconds)` sets the state for each frame. SMIL animations in
 the drawing play as well, so a scene can use presets, Python, or both.
 
