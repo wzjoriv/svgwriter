@@ -104,7 +104,8 @@ def test_copy_format_not_written_on_this_platform_raises(board):
 
 
 def test_copy_on_macos_uses_type_identifiers_and_pdf():
-    with using(MemoryBackend("macos")) as backend:
+    backend = MemoryBackend("macos")
+    with using(backend):
         written = svg.clipboard.copy(_drawing())
     assert written == ["image/svg+xml", "application/pdf", "image/png", "text/html", "text/plain"]
     assert list(backend.data) == ["public.svg-image", "com.adobe.pdf", "public.png", "public.html",
@@ -113,7 +114,8 @@ def test_copy_on_macos_uses_type_identifiers_and_pdf():
 
 
 def test_copy_on_a_single_format_clipboard_writes_the_richest():
-    with using(MemoryBackend("linux", single=True)) as backend:
+    backend = MemoryBackend("linux", single=True)
+    with using(backend):
         assert svg.clipboard.copy(_drawing()) == ["image/svg+xml"]
         assert svg.clipboard.copy("hi") == ["text/plain"]
     assert backend.data == {"text/plain;charset=utf-8": b"hi"}
@@ -243,12 +245,12 @@ def test_format_checks_its_mime_type_and_platforms():
     with pytest.raises(ValueError, match="MIME type"):
         svg.clipboard.ClipboardFormat("PNG")
     with pytest.raises(ValueError, match="unknown platform 'amiga'"):
-        svg.clipboard.ClipboardFormat("image/x-test", platforms=("amiga",))
+        svg.clipboard.ClipboardFormat("image/x-test", platforms=("amiga",))  # type: ignore[arg-type]
 
 
 def test_registry_rejects_other_objects():
     with pytest.raises(TypeError, match="ClipboardFormat"):
-        svg.registry.clipboard_format.register(object(), name="image/x-test")
+        svg.registry.clipboard_format.register(object(), name="image/x-test")  # type: ignore[arg-type]
 
 
 def test_known_formats_are_ranked():
@@ -270,7 +272,7 @@ def test_clipboard_module_is_lazy():
 
 def test_clip_preview_shows_a_table_and_a_thumbnail(board):
     svg.clipboard.copy(_drawing(), formats=["image/svg+xml", "text/plain"])
-    markup = svg.clipboard.paste()._repr_svg_()
+    markup = svg.clipboard.paste()._repr_svg_() or ""
     assert "image/svg+xml" in markup and "CF_UNICODETEXT" in markup and "gold" in markup
 
 
