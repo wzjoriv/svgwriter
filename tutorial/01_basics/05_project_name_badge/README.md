@@ -93,6 +93,6 @@ Next: [2.1 Paths](../../02_shapes_and_paths/01_paths/) draws your own shapes, li
 curve.
 
 ```python
-doc.save("04_name_badge.svg")
-doc.save("04_name_badge.png", scale=2)
+doc.save("05_name_badge.svg")
+doc.save("05_name_badge.png", scale=2)
 ```

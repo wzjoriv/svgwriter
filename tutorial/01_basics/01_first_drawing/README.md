@@ -71,8 +71,8 @@ doc
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
 
-Save the picture as an SVG file next to this script. Next: [1.2 Transforms](../02_transforms/) turns,
-flips and moves shapes.
+Save the picture as an SVG file next to this script. Next: [1.2 Units](../02_units/) measures in
+millimetres, points and inches.
 
 ```python
 doc.save("01_first_drawing.svg")

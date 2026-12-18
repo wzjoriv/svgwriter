@@ -83,5 +83,5 @@ doc
 # curve.
 
 # %%
-doc.save("04_name_badge.svg")
-doc.save("04_name_badge.png", scale=2)
+doc.save("05_name_badge.svg")
+doc.save("05_name_badge.png", scale=2)

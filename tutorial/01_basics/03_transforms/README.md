@@ -1,7 +1,8 @@
 # Transforms
 
 You will build: a potted flower whose petals are one petal and its linked clones turned round the centre,
-whose two leaves are one leaf and its mirror image, and whose pot is drawn once and moved into place.
+whose two leaves are one leaf and its mirror image, and whose pot is drawn once and moved into place. Then a
+row of playing cards tilted in 3D.
 
 Run it from this folder with ``python transforms.py``, or open ``transforms.ipynb``.
 
@@ -100,10 +101,57 @@ doc
 
 <p align="center"><img src="outputs/17-1.svg" alt="Output of cell 17" width="320"></p>
 
-Save an SVG and a PNG at twice the size. Next: [1.3 Alignment and points](../03_alignment/) lines shapes
+## Turning in 3D
+
+`rotate` turns a shape flat on the page. `rotate_y` turns it about an upright line, like a door on its hinge,
+and `rotate_x` tips it forwards or back. `perspective(distance)` then views it from that far in front of the
+page: the side that comes towards you grows. Each card is one group, turned as a whole.
+
+```python
+def card(name: str, fill: str = "#eef2ff") -> svg.Group:
+    """A small card with *name* on it."""
+    face = svg.group()
+    face.rect(0, 0, 90, 120, rx=10, fill=fill, stroke="#4338ca", stroke_width=2)
+    face.text(name, x=45, y=66, font_size=16, text_anchor="middle", fill="#312e81",
+              font_family="Arial, Helvetica, sans-serif")
+    return face
+
+
+flat = card("flat")
+door = card("rotate_y").rotate_y(45).perspective(300)
+tipped = card("rotate_x").rotate_x(45).perspective(300)
+both = card("both").rotate_x(25).rotate_y(-35).perspective(300)
+cards = svg.Document()
+cards += svg.HStack(flat, door, tipped, both, gap=24, padding=20, align="center")
+cards
+```
+
+<p align="center"><img src="outputs/19-1.svg" alt="Output of cell 19" width="466"></p>
+
+A card turned more than 90 degrees shows its back. `backface_visible = False` hides a shape whose back faces
+you, so a front and a back stacked together make a card that flips: here turned 30 and 150 degrees.
+
+```python
+def flip_card(turn: float) -> svg.Group:
+    """A two-sided card turned *turn* degrees about its upright middle."""
+    front, back = card("front"), card("back", fill="#fef3c7")
+    back.rotate_y(180)
+    front.backface_visible = back.backface_visible = False
+    return svg.group(back, front).rotate_y(turn).perspective(300)
+
+
+flips = svg.Document()
+flips += svg.HStack(flip_card(30), flip_card(150), gap=24, padding=20, align="center")
+flips
+```
+
+<p align="center"><img src="outputs/21-1.svg" alt="Output of cell 21" width="223"></p>
+
+Save an SVG and a PNG at twice the size. Next: [1.4 Alignment and points](../04_alignment/) lines shapes
 up with each other.
 
 ```python
-doc.save("02_transforms.svg")
-doc.save("02_transforms.png", scale=2)
+doc.save("03_transforms.svg")
+doc.save("03_transforms.png", scale=2)
+cards.save("03_cards_3d.svg")
 ```
