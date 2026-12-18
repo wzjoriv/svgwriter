@@ -1,0 +1,56 @@
+"""
+The system clipboard of the running platform, picked once per call; tests swap in a fake with :func:`using`.
+"""
+
+from __future__ import annotations
+
+import contextlib
+from collections.abc import Iterator
+
+from ...._internal._errors import ClipboardError
+from ...._internal._platform import has_display, system
+from ._base import Backend
+from ._memory import MemoryBackend
+
+__all__ = ["Backend", "MemoryBackend", "current", "using"]
+
+_override: list[Backend] = []
+
+
+def current() -> Backend:
+    """The backend for this machine, or the one :func:`using` installed.
+
+    Raises
+    ------
+    ClipboardError
+        Without a display (``SVGWRITER_HEADLESS`` set, a server, Pyodide) or a way to reach the clipboard.
+    """
+    if _override:
+        return _override[-1]
+    if not has_display():
+        raise ClipboardError("no clipboard here: there is no display (SVGWRITER_HEADLESS is set, or no "
+                             "desktop session is running)")
+    found = system().os
+    if found == "windows":
+        from ._windows import WindowsBackend
+
+        return WindowsBackend()
+    if found == "macos":
+        from ._macos import MacBackend
+
+        return MacBackend()
+    if found == "linux":
+        from ._linux import LinuxBackend
+
+        return LinuxBackend()
+    raise ClipboardError(f"no clipboard support on {found}")
+
+
+@contextlib.contextmanager
+def using(backend: Backend) -> Iterator[Backend]:
+    """Use *backend* instead of the system clipboard inside the block (for tests and other hosts)."""
+    _override.append(backend)
+    try:
+        yield backend
+    finally:
+        _override.remove(backend)

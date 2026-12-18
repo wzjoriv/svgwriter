@@ -1,0 +1,186 @@
+"""
+Copy to, paste from and clear the system clipboard.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+from typing import TYPE_CHECKING, Any
+
+from ..._internal._errors import ClipboardError
+from . import _backends
+from ._clip import Clip
+from ._format import CLIPBOARD_FORMATS, ClipboardFormat
+
+if TYPE_CHECKING:
+    from ...types import Copyable
+
+__all__ = ["clear", "copy", "paste"]
+
+
+def _source(item: Any) -> Any:
+    """A document for drawable things, the text itself for a ``str``."""
+    from ...document import Document
+    from ...model.elements import Element
+    from ...model.elements.structure import Group
+
+    if isinstance(item, (str, Document)):
+        return item
+    if isinstance(item, (list, tuple)):
+        group = Group()
+        for part in item:
+            group.add(part.copy() if isinstance(part, Element) else Document.from_object(part).root)
+        return Document.from_object(group)
+    return Document.from_object(item)
+
+
+def copy(obj: Copyable, formats: Sequence[str] | None = None) -> list[str]:
+    """Put *obj* on the system clipboard, in every format that fits so each application pastes its favourite.
+
+    A drawing goes on as SVG, Office drawing data (editable shapes in PowerPoint and Word, on Windows),
+    PDF (macOS), PNG, HTML (an image) and text (the SVG markup); a ``str`` as text. The Linux clipboard
+    programs hold one format per copy, so there the richest one goes on.
+
+    Parameters
+    ----------
+    obj : Document, Element, Image, str or list
+        What to copy: a document, an element (an image included), anything
+        :meth:`Document.from_object <svgwriter.Document.from_object>` reads, a list of those (copied
+        together as one group), or text.
+    formats : sequence of str, optional
+        The MIME types to write (``["image/png"]``), in any order; ``svg.clipboard.known`` lists them.
+        Defaults to None: every registered format with a writer for this system.
+
+    Returns
+    -------
+    list of str
+        The MIME types written, richest first.
+
+    Raises
+    ------
+    ClipboardError
+        If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program), a named format
+        does not fit *obj*, or none does.
+    UnknownNameError
+        If a name in *formats* is not a registered clipboard format.
+
+    See Also
+    --------
+    paste : Read the clipboard back.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.tools.clipboard._backends import MemoryBackend, using
+    >>> with using(MemoryBackend()):
+    ...     svg.clipboard.copy(svg.rect(0, 0, 20, 10), formats=["text/plain", "image/svg+xml"])
+    ['image/svg+xml', 'text/plain']
+    """
+    backend = _backends.current()
+    chosen = None if formats is None else [CLIPBOARD_FORMATS.get(mime) for mime in formats]
+    entries = [entry for entry in CLIPBOARD_FORMATS.ranked() if entry.offered_on(backend.platform)]
+    if chosen is not None:
+        missing = [entry.mime for entry in chosen if not entry.offered_on(backend.platform)]
+        if missing:
+            raise ClipboardError(f"{', '.join(missing)} can't be written on {backend.platform}")
+        entries = sorted(chosen, key=lambda entry: -entry.rank)
+    source = _source(obj)
+    items: list[tuple[str, bytes]] = []
+    written: list[str] = []
+    for entry in entries:
+        data = _written(entry, source, strict=chosen is not None)
+        if data is None:
+            continue
+        written.append(entry.mime)
+        items += [(name, data) for name in entry.names(backend.platform)]
+        if backend.single:
+            break
+    if not items:
+        raise ClipboardError(f"no clipboard format fits {type(obj).__name__}")
+    backend.write(items)
+    return written
+
+
+def _written(entry: ClipboardFormat, source: Any, *, strict: bool) -> bytes | None:
+    """The bytes *entry* writes for *source*; a format that can't (a missing extra) is skipped unless named."""
+    assert entry.write is not None
+    try:
+        data = entry.write(source)
+    except ImportError:
+        if strict:
+            raise
+        return None
+    if data is None and strict:
+        raise ClipboardError(f"{entry.mime} does not fit {type(source).__name__}")
+    return data
+
+
+def paste() -> Clip:
+    """The clipboard now: every format on offer, raw, read when first used.
+
+    Returns
+    -------
+    Clip
+        The formats (empty when the clipboard is); ``clip[mime]`` reads one and ``clip.to(svg.Document)``
+        converts the richest that can.
+
+    Raises
+    ------
+    ClipboardError
+        If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program).
+
+    See Also
+    --------
+    copy : Put a drawing on the clipboard.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.tools.clipboard._backends import MemoryBackend, using
+    >>> with using(MemoryBackend()):
+    ...     _ = svg.clipboard.copy("hello")
+    ...     svg.clipboard.paste().to(str)
+    'hello'
+    """
+    backend = _backends.current()
+    known: dict[str, tuple[int, ClipboardFormat]] = {}
+    for entry in CLIPBOARD_FORMATS.ranked():
+        for preference, name in enumerate(entry.names(backend.platform)):
+            known.setdefault(name, (preference, entry))
+    best: dict[str, tuple[int, str, ClipboardFormat]] = {}
+    unknown: list[tuple[str, str, None]] = []
+    for name in _unique(backend.names()):
+        if name in known:
+            preference, entry = known[name]
+            if entry.mime not in best or preference < best[entry.mime][0]:
+                best[entry.mime] = (preference, name, entry)
+        else:
+            unknown.append((name, name, None))
+    ranked = [entry.mime for entry in CLIPBOARD_FORMATS.ranked()]
+    entries = [(mime, name, entry) for mime, (_, name, entry) in sorted(best.items(), key=lambda kv: ranked.index(kv[0]))]
+    return Clip(backend, [*entries, *unknown])
+
+
+def _unique(names: Iterable[str]) -> list[str]:
+    return list(dict.fromkeys(names))
+
+
+def clear() -> None:
+    """Empty the system clipboard.
+
+    Raises
+    ------
+    ClipboardError
+        If there is no clipboard (no display, ``SVGWRITER_HEADLESS`` set, no clipboard program).
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.tools.clipboard._backends import MemoryBackend, using
+    >>> with using(MemoryBackend()):
+    ...     _ = svg.clipboard.copy("hello")
+    ...     svg.clipboard.clear()
+    ...     len(svg.clipboard.paste())
+    0
+    """
+    _backends.current().clear()
