@@ -211,14 +211,15 @@ def _served(source: Element | None) -> frozenset[str]:
                      if "url(" in str(computed(source, name, "black" if name == "fill" else "none", [])))
 
 
-def _pixels(pixels: np.ndarray, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any, alpha: float = 1.0) -> Any:
+def _pixels(pixels: np.ndarray, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any, alpha: float = 1.0,
+            interpolation: str = "antialiased") -> Any:
     """An image artist for *pixels* placed by *matrix* (pixel grid to page)."""
     from matplotlib.image import AxesImage
     from matplotlib.transforms import Affine2D
 
     rows, columns = pixels.shape[:2]
     placed = to_data @ matrix
-    artist = AxesImage(ax, interpolation="antialiased", origin="upper", extent=(0, columns, rows, 0), zorder=zorder)
+    artist = AxesImage(ax, interpolation=interpolation, origin="upper", extent=(0, columns, rows, 0), zorder=zorder)
     artist.set_data(pixels)
     if alpha < 1:
         artist.set_alpha(alpha)
@@ -281,7 +282,12 @@ def _shape(item: Item, view: Matrix, resolution: float, to_data: Matrix, points:
 
 
 def _picture(image: Image, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any) -> Any:
-    return _pixels(image.rgba(), matrix, to_data, zorder, ax)
+    """An ``<image>`` as an artist, smoothed when enlarged unless its ``image-rendering`` keeps pixels sharp."""
+    from ..model.attributes.cascade import computed
+    from ..ops._constants import NEAREST_RENDERING
+
+    sharp = str(computed(image, "image-rendering", "auto", [])) in NEAREST_RENDERING
+    return _pixels(image.rgba(), matrix, to_data, zorder, ax, interpolation="nearest" if sharp else "bilinear")
 
 
 def _drawable_text(text: Any) -> bool:
