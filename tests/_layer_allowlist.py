@@ -64,7 +64,7 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter._internal._flat._patterns", "svgwriter.ops.boolean"): 1,
     ("svgwriter._internal._flat._text_runs", "svgwriter.model.attributes.cascade"): 4,
     ("svgwriter._internal._flat._text_runs", "svgwriter.model.attributes.rules"): 1,
-    ("svgwriter._internal._flat._text_runs", "svgwriter.model.elements"): 3,
+    ("svgwriter._internal._flat._text_runs", "svgwriter.model.elements"): 2,
     ("svgwriter._internal._flat._text_runs", "svgwriter.model.transform.matrix"): 1,
     ("svgwriter._internal._flat._text_runs", "svgwriter.ops._render"): 1,
     ("svgwriter._internal._frames", "svgwriter.model.elements"): 3,
