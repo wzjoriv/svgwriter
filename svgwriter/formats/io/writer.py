@@ -16,6 +16,7 @@ from ..._internal._constants import (
     DOCTYPE,
     INKSCAPE_NS,
     STAND_IN_HOOK,
+    WRITTEN_TAG,
     XLINK_NS,
 )
 from ..._internal._escape import escape_attribute, escape_text
@@ -136,7 +137,8 @@ class Writer:
             return
         pad = "" if inline else opts.indent * depth
         namespace = getattr(element, "namespace", None)
-        tag = f"{names[namespace]}:{element.tag}" if namespace in names else element.tag
+        local = getattr(type(element), WRITTEN_TAG, element.tag)
+        tag = f"{names[namespace]}:{local}" if namespace in names else local
         yield pad + self._open_tag(element, extra, names, tag)
         batch = loaded_instance(element, "svgwriter.model.batch._batch", "Batch")
         items = element.item_markup(opts.precision) if batch else []
