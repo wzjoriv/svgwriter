@@ -9,6 +9,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter import scene3d
+from svgwriter.library.scene3d.materials import Material
 
 WIDTH, HEIGHT = 320.0, 240.0
 SIZE_OVERHEAD = 0.2
@@ -46,6 +47,7 @@ def _same_nodes(left: scene3d.Node, right: scene3d.Node) -> None:
     assert type(left) is type(right) and left.name == right.name and left.visible == right.visible
     assert left.t == right.t and len(left.children) == len(right.children)
     if isinstance(left, scene3d.Mesh):
+        assert isinstance(right, scene3d.Mesh)
         assert np.array_equal(left.vertices, right.vertices) and np.array_equal(left.faces, right.faces)
         assert type(left.material) is type(right.material) and vars(left.material) == vars(right.material)
     for a, b in zip(left.children, right.children, strict=True):
@@ -58,7 +60,7 @@ def test_a_saved_view_opens_as_a_view_with_its_world_and_camera() -> None:
     opened, view = _saved(world, camera, background="white")
     assert type(opened) is scene3d.View3D
     _same_nodes(opened.world, world)
-    assert opened.world.background == world.background
+    assert isinstance(opened.world, scene3d.World) and opened.world.background == world.background
     assert type(opened.camera) is scene3d.PerspectiveCamera and opened.camera.t == camera.t
     assert (opened.camera.fov, opened.camera.near, opened.camera.far) == (40.0, 0.5, 50.0)
     assert opened.camera.target == camera.target and opened.camera.up == camera.up
@@ -85,7 +87,8 @@ def test_a_reopened_view_renders_again_and_its_camera_still_moves() -> None:
 def test_a_camera_inside_the_world_stays_inside_it() -> None:
     world = _world()
     rig = world.add(scene3d.Group3D(name="rig")).translate(0, 1, 0)
-    camera = rig.add(scene3d.PerspectiveCamera(name="eye")).orbit(azimuth=-30, elevation=10, distance=5)
+    camera = scene3d.PerspectiveCamera(name="eye").orbit(azimuth=-30, elevation=10, distance=5)
+    rig.add(camera)
     opened, view = _saved(world, camera)
     assert opened.camera is opened.world["eye"] and opened.to_string() == view.to_string()
 
@@ -111,7 +114,7 @@ def test_saved_mesh_data_is_compact() -> None:
 
 
 def test_unregistered_materials_save_the_view_as_plain_svg() -> None:
-    class Glow(scene3d.Flat):
+    class Glow(Material):
         pass
 
     doc = svg.Document(WIDTH, HEIGHT)
