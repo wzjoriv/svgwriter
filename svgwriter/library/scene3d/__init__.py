@@ -31,13 +31,13 @@ first, then farthest centre) after back-face culling; faces crossing the camera'
 Examples
 --------
 >>> import svgwriter as svg
->>> from svgwriter import space
->>> world = space.World()
->>> _ = world.add(space.plane(4, 4))
->>> _ = world.add(space.box(material=space.Lambert("tomato"))).translate(0, 0.5, 0)
->>> camera = space.PerspectiveCamera(fov=40).orbit(azimuth=35, elevation=25, distance=6)
+>>> from svgwriter import scene3d
+>>> world = scene3d.World()
+>>> _ = world.add(scene3d.plane(4, 4))
+>>> _ = world.add(scene3d.box(material=scene3d.Lambert("tomato"))).translate(0, 0.5, 0)
+>>> camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=35, elevation=25, distance=6)
 >>> doc = svg.Document(320, 240)
->>> view = doc.add(space.View3D(world, camera, width=320, height=240))
+>>> view = doc.add(scene3d.View3D(world, camera, width=320, height=240))
 >>> len(view.faces)
 4
 """

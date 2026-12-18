@@ -22,7 +22,7 @@ def as_point_3d(value: Point3DLike, what: str = "point") -> np.ndarray:
 
     Examples
     --------
-    >>> from svgwriter.library.space._math import as_point_3d
+    >>> from svgwriter.library.scene3d._math import as_point_3d
     >>> as_point_3d((1, 2, 3)).tolist()
     [1.0, 2.0, 3.0]
     """
@@ -37,7 +37,7 @@ def as_matrix_3d(value: Matrix3D | ArrayLike) -> Matrix3D:
 
     Examples
     --------
-    >>> from svgwriter.library.space._math import as_matrix_3d
+    >>> from svgwriter.library.scene3d._math import as_matrix_3d
     >>> as_matrix_3d([[1, 0, 0, 2], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]).values[3]
     2.0
     """
@@ -50,7 +50,7 @@ def unit(vector: np.ndarray) -> np.ndarray:
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.space._math import unit
+    >>> from svgwriter.library.scene3d._math import unit
     >>> unit(np.array([3.0, 0.0, 4.0])).tolist()
     [0.6, 0.0, 0.8]
     """
@@ -65,7 +65,7 @@ def transform_points(matrix: np.ndarray, points: np.ndarray) -> np.ndarray:
     --------
     >>> import numpy as np
     >>> import svgwriter as svg
-    >>> from svgwriter.library.space._math import transform_points
+    >>> from svgwriter.library.scene3d._math import transform_points
     >>> transform_points(np.asarray(svg.Matrix3D.translate(1, 2, 3)), np.zeros((1, 3))).tolist()
     [[1.0, 2.0, 3.0]]
     """
@@ -78,7 +78,7 @@ def face_normals(polygons: np.ndarray) -> np.ndarray:
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.space._math import face_normals
+    >>> from svgwriter.library.scene3d._math import face_normals
     >>> face_normals(np.array([[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]], dtype=float)).tolist()
     [[0.0, 0.0, 2.0]]
     """
@@ -101,7 +101,7 @@ def frame_at(eye: np.ndarray, target: np.ndarray, up: np.ndarray) -> np.ndarray:
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.space._math import frame_at
+    >>> from svgwriter.library.scene3d._math import frame_at
     >>> frame_at(np.array([0.0, 0, 5]), np.zeros(3), np.array([0.0, 1, 0]))[:3, 3].tolist()
     [0.0, 0.0, 5.0]
     """

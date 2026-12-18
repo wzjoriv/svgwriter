@@ -26,7 +26,7 @@ class Face(Drawable):
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.space.render.emit import Face
+    >>> from svgwriter.library.scene3d.render.emit import Face
     >>> Face(np.zeros((3, 2)), "#ff0000", 1.0).fill
     '#ff0000'
     """
@@ -46,7 +46,7 @@ def face_path(face: Face) -> Path:
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.space.render.emit import Face, face_path
+    >>> from svgwriter.library.scene3d.render.emit import Face, face_path
     >>> face_path(Face(np.array([[0, 0], [4, 0], [0, 3.5]]), "#00ff00", 0.5)).d
     PathData('M0 0 L4 0 L0 3.5 Z')
     """

@@ -26,11 +26,11 @@ def collect(root: Node) -> Iterator[tuple[Mesh, np.ndarray]]:
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> from svgwriter.library.space.render.project import collect
-    >>> world = space.World()
-    >>> lid = world.add(space.box(name="lid"))
-    >>> _ = world.add(space.Group3D(visible=False)).add(space.sphere())
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.render.project import collect
+    >>> world = scene3d.World()
+    >>> lid = world.add(scene3d.box(name="lid"))
+    >>> _ = world.add(scene3d.Group3D(visible=False)).add(scene3d.sphere())
     >>> [mesh.name for mesh, _ in collect(world)]
     ['lid']
     """
@@ -64,7 +64,7 @@ def camera_space(matrix: np.ndarray, vertices: np.ndarray, faces: np.ndarray, *,
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.space.render.project import camera_space
+    >>> from svgwriter.library.scene3d.render.project import camera_space
     >>> camera_space(np.eye(4), np.eye(3), np.array([[0, 1, 2]])).shape
     (1, 3, 3)
     """
@@ -78,9 +78,9 @@ def to_viewport(polygons: np.ndarray, camera: Camera, aspect: float, width: floa
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter import space
-    >>> from svgwriter.library.space.render.project import to_viewport
-    >>> camera = space.OrthographicCamera(height=2)
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.render.project import to_viewport
+    >>> camera = scene3d.OrthographicCamera(height=2)
     >>> to_viewport(np.array([[[0.0, 1.0, -1.0], [1.0, -1.0, -1.0], [0.0, 0.0, -1.0]]]), camera, 1.0, 100, 100).tolist()
     [[[50.0, 0.0], [100.0, 100.0], [50.0, 50.0]]]
     """

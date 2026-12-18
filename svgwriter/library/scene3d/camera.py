@@ -1,7 +1,7 @@
 """
-Cameras: where a :class:`~svgwriter.space.View3D` looks from and how depth shrinks with distance.
+Cameras: where a :class:`~svgwriter.scene3d.View3D` looks from and how depth shrinks with distance.
 
-A camera is a :class:`~svgwriter.space.Node` that looks down its own -z axis with +y up the picture.
+A camera is a :class:`~svgwriter.scene3d.Node` that looks down its own -z axis with +y up the picture.
 """
 
 from __future__ import annotations
@@ -53,8 +53,8 @@ class Camera(Node):
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> space.PerspectiveCamera(position=(0, 3, 4)).target
+    >>> from svgwriter import scene3d
+    >>> scene3d.PerspectiveCamera(position=(0, 3, 4)).target
     (0.0, 0.0, 0.0)
     """
 
@@ -82,8 +82,8 @@ class Camera(Node):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.PerspectiveCamera().look_at((1, 0, 0)).target
+        >>> from svgwriter import scene3d
+        >>> scene3d.PerspectiveCamera().look_at((1, 0, 0)).target
         (1.0, 0.0, 0.0)
         """
         return self._target
@@ -106,8 +106,8 @@ class Camera(Node):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.OrthographicCamera(position=(0, 5, 0), up=(0, 0, -1)).look_at((0, 0, 0)).position
+        >>> from svgwriter import scene3d
+        >>> scene3d.OrthographicCamera(position=(0, 5, 0), up=(0, 0, -1)).look_at((0, 0, 0)).position
         (0.0, 5.0, 0.0)
         """
         point = as_point_3d(target, "target")
@@ -140,8 +140,8 @@ class Camera(Node):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.PerspectiveCamera().orbit(azimuth=90, distance=3).position
+        >>> from svgwriter import scene3d
+        >>> scene3d.PerspectiveCamera().orbit(azimuth=90, distance=3).position
         (3.0, 0.0, 0.0)
         """
         center = as_point_3d(self.target if target is None else target, "target")
@@ -172,8 +172,8 @@ class Camera(Node):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter import space
-        >>> space.OrthographicCamera(height=2).project(np.array([[1.0, 1.0, -3.0]]), 1.0).tolist()
+        >>> from svgwriter import scene3d
+        >>> scene3d.OrthographicCamera(height=2).project(np.array([[1.0, 1.0, -3.0]]), 1.0).tolist()
         [[1.0, 1.0]]
         """
         raise NotImplementedError
@@ -205,8 +205,8 @@ class PerspectiveCamera(Camera):
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter import space
-    >>> camera = space.PerspectiveCamera(fov=90)
+    >>> from svgwriter import scene3d
+    >>> camera = scene3d.PerspectiveCamera(fov=90)
     >>> camera.project(np.array([[1.0, 0.0, -1.0], [1.0, 0.0, -2.0]]), 1.0).round(6).tolist()
     [[1.0, 0.0], [0.5, 0.0]]
     """
@@ -252,8 +252,8 @@ class OrthographicCamera(Camera):
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> space.OrthographicCamera(height=10).orbit(azimuth=45, elevation=35.264, distance=20).height
+    >>> from svgwriter import scene3d
+    >>> scene3d.OrthographicCamera(height=10).orbit(azimuth=45, elevation=35.264, distance=20).height
     10.0
     """
 

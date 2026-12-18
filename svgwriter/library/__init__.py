@@ -9,8 +9,8 @@ geo
     Maps and geometry: GeoJSON and shapely geometries in and out (``svg.geo.draw``).
 math
     Equations from LaTeX and MathML, as outlines or embedded-font text (``svg.math.latex``).
-space
-    3D worlds of meshes seen through a camera, drawn as vector paths (``svg.space.View3D``).
+scene3d
+    3D worlds of meshes seen through a camera, drawn as vector paths (``svg.scene3d.View3D``).
 graphs
     Node-link diagrams from networkx, igraph and rustworkx graphs (``svg.graphs.draw``).
 patterns, gradients, filters, markers, effects

@@ -40,7 +40,7 @@ class View3D(Group):
     Parameters
     ----------
     world : Node
-        What to draw: a :class:`~svgwriter.space.World`, or any node with what is below it.
+        What to draw: a :class:`~svgwriter.scene3d.World`, or any node with what is below it.
     camera : Camera
         Where to look from.
     width, height : float, optional
@@ -58,12 +58,12 @@ class View3D(Group):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter import space
-    >>> world = space.World()
-    >>> _ = world.add(space.box())
-    >>> camera = space.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=4)
+    >>> from svgwriter import scene3d
+    >>> world = scene3d.World()
+    >>> _ = world.add(scene3d.box())
+    >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=4)
     >>> doc = svg.Document(200, 150)
-    >>> view = doc.add(space.View3D(world, camera, width=200, height=150))
+    >>> view = doc.add(scene3d.View3D(world, camera, width=200, height=150))
     >>> view.tag, len(view.faces), view.bbox
     ('g', 3, BBox(x=0.0, y=0.0, width=200.0, height=150.0))
     """
@@ -94,9 +94,9 @@ class View3D(Group):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> ball = space.sphere()
-        >>> space.View3D(ball, space.PerspectiveCamera()).world is ball
+        >>> from svgwriter import scene3d
+        >>> ball = scene3d.sphere()
+        >>> scene3d.View3D(ball, scene3d.PerspectiveCamera()).world is ball
         True
         """
         return self._world
@@ -107,9 +107,9 @@ class View3D(Group):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> camera = space.OrthographicCamera()
-        >>> space.View3D(space.box(), camera).camera is camera
+        >>> from svgwriter import scene3d
+        >>> camera = scene3d.OrthographicCamera()
+        >>> scene3d.View3D(scene3d.box(), camera).camera is camera
         True
         """
         return self._camera
@@ -120,8 +120,8 @@ class View3D(Group):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> len(space.View3D(space.sphere(segments=8, rings=4), space.PerspectiveCamera()).faces) > 0
+        >>> from svgwriter import scene3d
+        >>> len(scene3d.View3D(scene3d.sphere(segments=8, rings=4), scene3d.PerspectiveCamera()).faces) > 0
         True
         """
         return [child for child in self.children if isinstance(child, Path)]
@@ -147,9 +147,9 @@ def preview(node: Node) -> View3D:
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> from svgwriter.library.space.view import preview
-    >>> len(preview(space.box()).faces)
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.view import preview
+    >>> len(preview(scene3d.box()).faces)
     3
     """
     return _framing(node)
@@ -171,9 +171,9 @@ def camera_preview(camera: Camera) -> View3D:
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> from svgwriter.library.space.view import camera_preview
-    >>> len(camera_preview(space.PerspectiveCamera(position=(3, 3, 5))).faces) > 3
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.view import camera_preview
+    >>> len(camera_preview(scene3d.PerspectiveCamera(position=(3, 3, 5))).faces) > 3
     True
     """
     return View3D(_sample_world(), camera, width=PREVIEW_SIZE, height=PREVIEW_SIZE)
@@ -184,9 +184,9 @@ def material_preview(material: Material) -> View3D:
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> from svgwriter.library.space.view import material_preview
-    >>> len(material_preview(space.Flat("gold")).faces) > 3
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.view import material_preview
+    >>> len(material_preview(scene3d.Flat("gold")).faces) > 3
     True
     """
     from .mesh.primitives import box, sphere

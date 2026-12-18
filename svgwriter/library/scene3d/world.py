@@ -42,8 +42,8 @@ class Node(Drawable):
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> node = space.Node(name="pivot").translate(1, 2, 3).rotate_y(90)
+    >>> from svgwriter import scene3d
+    >>> node = scene3d.Node(name="pivot").translate(1, 2, 3).rotate_y(90)
     >>> node.position
     (1.0, 2.0, 3.0)
     """
@@ -81,9 +81,9 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> world = space.World()
-        >>> lid = world.add(space.box(name="lid"))
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> lid = world.add(scene3d.box(name="lid"))
         >>> world["lid"] is lid
         True
         """
@@ -112,9 +112,9 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> world = space.World()
-        >>> world.add(space.sphere()).translate(0, 1, 0).position
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> world.add(scene3d.sphere()).translate(0, 1, 0).position
         (0.0, 1.0, 0.0)
         """
         ancestor: Node | None = self
@@ -138,9 +138,9 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> world = space.World()
-        >>> ball = world.add(space.sphere())
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> ball = world.add(scene3d.sphere())
         >>> world.remove(ball) is ball, len(world)
         (True, 0)
         """
@@ -155,9 +155,9 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> world = space.World()
-        >>> _ = world.add(space.Group3D()).add(space.box())
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> _ = world.add(scene3d.Group3D()).add(scene3d.box())
         >>> [type(node).__name__ for node in world.walk()]
         ['World', 'Group3D', 'Mesh']
         """
@@ -171,9 +171,9 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> outer = space.Group3D().translate(1, 0, 0)
-        >>> inner = outer.add(space.Node().translate(0, 2, 0))
+        >>> from svgwriter import scene3d
+        >>> outer = scene3d.Group3D().translate(1, 0, 0)
+        >>> inner = outer.add(scene3d.Node().translate(0, 2, 0))
         >>> inner.world_matrix.values[3], inner.world_matrix.values[7]
         (1.0, 2.0)
         """
@@ -190,8 +190,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.Node().translate(2, 0, -1).position
+        >>> from svgwriter import scene3d
+        >>> scene3d.Node().translate(2, 0, -1).position
         (2.0, 0.0, -1.0)
         """
         values = self.t.values
@@ -219,8 +219,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.Node().rotate_y(90).translate(1, 0, 0, local=True).position
+        >>> from svgwriter import scene3d
+        >>> scene3d.Node().rotate_y(90).translate(1, 0, 0, local=True).position
         (0.0, 0.0, -1.0)
         """
         self._compose(Matrix3D.translate(dx, dy, dz), local, pivot=False)
@@ -240,8 +240,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> node = space.Node().rotate_x(90)
+        >>> from svgwriter import scene3d
+        >>> node = scene3d.Node().rotate_x(90)
         >>> [round(v) for v in node.t.values[:3]], [round(v) for v in node.t.values[8:11]]
         ([1, 0, 0], [0, 1, 0])
         """
@@ -262,8 +262,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.Node().translate(1, 0, 0).rotate_y(90).position
+        >>> from svgwriter import scene3d
+        >>> scene3d.Node().translate(1, 0, 0).rotate_y(90).position
         (1.0, 0.0, 0.0)
         """
         self._compose(Matrix3D.rotate_y(_degrees(degrees)), local)
@@ -283,8 +283,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> [round(v) for v in space.Node().rotate_z(90).t.values[:3]]
+        >>> from svgwriter import scene3d
+        >>> [round(v) for v in scene3d.Node().rotate_z(90).t.values[:3]]
         [0, -1, 0]
         """
         self._compose(Matrix3D.rotate_z(_degrees(degrees)), local)
@@ -309,8 +309,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> [round(v) for v in space.Node().rotate_3d(0, 1, 0, 90).t.values[:3]]
+        >>> from svgwriter import scene3d
+        >>> [round(v) for v in scene3d.Node().rotate_3d(0, 1, 0, 90).t.values[:3]]
         [0, 0, 1]
         """
         self._compose(Matrix3D.rotate_3d(x, y, z, _degrees(degrees)), local)
@@ -330,8 +330,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.Node().scale(2).t.values[10]
+        >>> from svgwriter import scene3d
+        >>> scene3d.Node().scale(2).t.values[10]
         2.0
         """
         self._compose(Matrix3D.scale(sx, sx if sy is None else sy, sx if sz is None else sz), local)
@@ -352,8 +352,8 @@ class Node(Drawable):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> from svgwriter import space
-        >>> space.Node().apply(svg.Matrix3D.translate(0, 0, 4)).position
+        >>> from svgwriter import scene3d
+        >>> scene3d.Node().apply(svg.Matrix3D.translate(0, 0, 4)).position
         (0.0, 0.0, 4.0)
         """
         self._compose(as_matrix_3d(matrix), local, pivot=False)
@@ -364,8 +364,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.Node().translate(1, 2, 3).reset().t.is_identity
+        >>> from svgwriter import scene3d
+        >>> scene3d.Node().translate(1, 2, 3).reset().t.is_identity
         True
         """
         self.t = Matrix3D()
@@ -391,8 +391,8 @@ class Node(Drawable):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> node = space.Node().translate(0, 0, 5).look_at((0, 0, 0))
+        >>> from svgwriter import scene3d
+        >>> node = scene3d.Node().translate(0, 0, 5).look_at((0, 0, 0))
         >>> node.position, node.t.values[10]
         ((0.0, 0.0, 5.0), 1.0)
         """
@@ -412,9 +412,9 @@ class Group3D(Node):
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> pair = space.Group3D(name="pair")
-    >>> _ = pair.add(space.box()), pair.add(space.sphere(radius=0.4)).translate(0, 1, 0)
+    >>> from svgwriter import scene3d
+    >>> pair = scene3d.Group3D(name="pair")
+    >>> _ = pair.add(scene3d.box()), pair.add(scene3d.sphere(radius=0.4)).translate(0, 1, 0)
     >>> len(pair), pair.rotate_y(30).name
     (2, 'pair')
     """
@@ -423,7 +423,7 @@ class Group3D(Node):
 class World(Group3D):
     """The root of a 3D scene: every node to draw, and how the space around them looks.
 
-    Draw it into a document through :class:`~svgwriter.space.View3D` with a camera.
+    Draw it into a document through :class:`~svgwriter.scene3d.View3D` with a camera.
 
     Parameters
     ----------
@@ -435,11 +435,11 @@ class World(Group3D):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter import space
-    >>> world = space.World(background="white")
-    >>> _ = world.add(space.box())
-    >>> camera = space.PerspectiveCamera().orbit(azimuth=30, elevation=20, distance=4)
-    >>> len(space.View3D(world, camera, width=120, height=90).faces)
+    >>> from svgwriter import scene3d
+    >>> world = scene3d.World(background="white")
+    >>> _ = world.add(scene3d.box())
+    >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20, distance=4)
+    >>> len(scene3d.View3D(world, camera, width=120, height=90).faces)
     3
     """
 

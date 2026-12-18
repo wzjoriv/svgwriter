@@ -1,7 +1,7 @@
 """
-Meshes: vertices, polygon faces and a material, placed in a world like any :class:`~svgwriter.space.Node`.
+Meshes: vertices, polygon faces and a material, placed in a world like any :class:`~svgwriter.scene3d.Node`.
 
-Primitives (``box``, ``sphere``, ``plane``) live in :mod:`svgwriter.library.space.mesh.primitives` and in
+Primitives (``box``, ``sphere``, ``plane``) live in :mod:`svgwriter.library.scene3d.mesh.primitives` and in
 ``svg.registry.shape_3d``.
 """
 
@@ -36,7 +36,7 @@ class Mesh(Node):
     faces : array_like
         Vertex indices, shape ``(M, K)`` with ``K >= 3``.
     material : Material or str, optional
-        A material, or the name of a registered one. Defaults to None, a :class:`~svgwriter.space.Lambert`.
+        A material, or the name of a registered one. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
     name : str, optional
         A name to find the mesh by. Defaults to None.
     visible : bool, optional
@@ -49,8 +49,8 @@ class Mesh(Node):
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> triangle = space.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], material="flat")
+    >>> from svgwriter import scene3d
+    >>> triangle = scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], material="flat")
     >>> triangle.face_normals.tolist()
     [[0.0, 0.0, 1.0]]
     """
@@ -82,8 +82,8 @@ class Mesh(Node):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.box().vertices.shape
+        >>> from svgwriter import scene3d
+        >>> scene3d.box().vertices.shape
         (8, 3)
         """
         return self._vertices
@@ -94,8 +94,8 @@ class Mesh(Node):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.box().faces.shape
+        >>> from svgwriter import scene3d
+        >>> scene3d.box().faces.shape
         (6, 4)
         """
         return self._faces
@@ -106,8 +106,8 @@ class Mesh(Node):
 
         Examples
         --------
-        >>> from svgwriter import space
-        >>> space.plane().face_normals.tolist()
+        >>> from svgwriter import scene3d
+        >>> scene3d.plane().face_normals.tolist()
         [[0.0, 1.0, 0.0]]
         """
         return unit(face_normals(self._vertices[self._faces]))
@@ -128,8 +128,8 @@ class Mesh(Node):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> from svgwriter import space
-        >>> space.box().transformed(svg.Matrix3D.scale(2, 2, 2)).vertices.max().item()
+        >>> from svgwriter import scene3d
+        >>> scene3d.box().transformed(svg.Matrix3D.scale(2, 2, 2)).vertices.max().item()
         1.0
         """
         grid = np.asarray(as_matrix_3d(matrix))

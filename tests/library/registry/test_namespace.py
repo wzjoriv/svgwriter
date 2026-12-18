@@ -43,11 +43,11 @@ class _Converter(svg.Converter):
 
 
 def _shape_3d(**options: Any) -> Any:
-    return svg.space.box(**options)
+    return svg.scene3d.box(**options)
 
 
 def _material() -> Any:
-    return svg.space.Flat("teal")
+    return svg.scene3d.Flat("teal")
 
 
 ENTRIES: dict[str, Any] = {

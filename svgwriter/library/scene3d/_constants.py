@@ -1,5 +1,5 @@
 """
-Constants for ``svgwriter.library.space``: camera defaults, the default light, seams and previews.
+Constants for ``svgwriter.library.scene3d``: camera defaults, the default light, seams and previews.
 """
 
 from __future__ import annotations
