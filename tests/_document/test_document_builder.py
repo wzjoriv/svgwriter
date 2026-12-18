@@ -95,6 +95,6 @@ class TestTextHelpers:
 @pytest.mark.parametrize("name", [*PLACED, *DEFINED])
 def test_shortcut_docstring_examples_run(name):
     runner = doctest.DocTestRunner()
-    for test in doctest.DocTestFinder().find(getattr(svg.Document, name), name, globs={}):
-        runner.run(test)
+    docstring = getattr(svg.Document, name).__doc__ or ""
+    runner.run(doctest.DocTestParser().get_doctest(docstring, {}, name, None, 0))
     assert runner.summarize(verbose=False).failed == 0
