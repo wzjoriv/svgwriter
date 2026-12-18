@@ -13,6 +13,7 @@ from ..._internal._lazy import lazy_numpy
 from ..attributes.cascade import INHERITED
 from ..attributes.names import PRESENTATION_ATTRIBUTES, svg_name
 from ..elements.core import Element
+from ..units.lengths import Length
 from ._constants import COLOR_ATTRIBUTES, LIST_VALUED, OPACITY_FOR
 from ._paint import hex_column, is_color_column
 
@@ -91,7 +92,7 @@ def broadcast(geometry: Mapping[str, Any], attributes: Mapping[str, Any], *,
     ValueError
         If the shapes do not broadcast, or do not give *count* items.
     """
-    arrays: dict[str, np.ndarray] = {name: np.asarray(value, dtype=float) for name, value in geometry.items()}
+    arrays: dict[str, np.ndarray] = {name: _numbers(value) for name, value in geometry.items()}
     scalars: dict[str, Any] = {}
     for key, value in attributes.items():
         name = svg_name(key)
@@ -123,6 +124,16 @@ def broadcast(geometry: Mapping[str, Any], attributes: Mapping[str, Any], *,
         else:
             columns.items[name] = frozen(np.broadcast_to(np.asarray(value, dtype=_dtype(value)), (total,)))
     return columns
+
+
+def _numbers(value: Any) -> np.ndarray:
+    """Geometry as floats: numbers, :class:`Length` objects and unit strings (``"2mm"``) in user units."""
+    if isinstance(value, str):
+        return np.asarray(float(Length.from_string(value)))
+    if isinstance(value, (list, tuple)) and any(isinstance(item, str) for item in value):
+        return np.asarray([float(Length.from_string(item)) if isinstance(item, str) else item for item in value],
+                          dtype=float)
+    return np.asarray(value, dtype=float)
 
 
 def _dtype(value: Any) -> Any:
