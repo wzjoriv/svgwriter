@@ -15,6 +15,8 @@ __all__ = [
     "BASELINE_SHIFTS",
     "DEFAULT_FONT_FAMILY",
     "DEFAULT_FONT_SIZE",
+    "DECORATION_OFFSETS",
+    "DECORATION_THICKNESS",
     "JOINING_RANGES",
     "NORMAL_SPACING",
     "PERCENT",
@@ -55,3 +57,7 @@ JOINING_RANGES: Final = (
     (0x20E3, 0x20E3),  # combining keycap
 )
 REGIONAL_INDICATORS: Final = (0x1F1E6, 0x1F1FF)
+DECORATION_THICKNESS: Final = 1 / 14
+"""Thickness of a ``text-decoration`` line, in em."""
+DECORATION_OFFSETS: Final = {"underline": 0.12, "line-through": -0.3, "overline": -0.8}
+"""Centre of each ``text-decoration`` line below (positive) or above the baseline, in em."""

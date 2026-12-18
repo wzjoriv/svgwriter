@@ -14,6 +14,7 @@ from ...transform.matrix import Point
 from ..core import Element
 from ._character import Character, CharacterRange
 from ._clusters import cluster_bounds
+from ._constants import DECORATION_OFFSETS, DECORATION_THICKNESS
 from ._parts import part_layers, parts, type_out
 from ._selection import CharacterSelection
 from ._textlayout import collect, layout
@@ -284,7 +285,9 @@ class TextAccess(_Host):
         """Outline paths split by run.
 
         Consecutive characters that come from the same element share one
-        ``<path>``, styled like that element.
+        ``<path>``, styled like that element. A run with ``text-decoration`` lines
+        (its own or its ``tspan`` and ``<text>`` ancestors') is followed by a
+        ``<path>`` of those lines in the same style.
 
         Returns
         -------
@@ -303,16 +306,58 @@ class TextAccess(_Host):
 
         paths: list[Path] = []
         current: Element | None = None
-        data = PathData()
-        for box in self.layout():
-            if box.source is not current and len(data):
-                paths.append(self._styled_path(data, current))
-                data = PathData()
+        data = lines = PathData()
+        boxes = self.layout()
+        for index, box in enumerate(boxes):
+            if box.source is not current and (len(data) or len(lines)):
+                paths += self._run_paths(data, lines, current)
+                data = lines = PathData()
             current = box.source
             data = data + box.placed()
-        if len(data):
-            paths.append(self._styled_path(data, current))
+            lines = lines + self._decoration_lines(box, boxes[index + 1] if index + 1 < len(boxes) else None)
+        if len(data) or len(lines):
+            paths += self._run_paths(data, lines, current)
         return paths
+
+    def _run_paths(self, data: PathData, lines: PathData, source: Element | None) -> list[Path]:
+        """The outline path of a run, then its decoration lines (when it has any)."""
+        return [self._styled_path(part, source) for part in (data, lines) if len(part)]
+
+    def _decoration_lines(self, box: GlyphBox, following: GlyphBox | None) -> PathData:
+        """The ``text-decoration`` lines under one glyph box, placed like its outline.
+
+        A line reaches on to the *following* box on the same upright baseline, bridging letter and
+        word spacing.
+        """
+        from ...._internal._constants import DECORATION_LINES, DEFAULT_SIZE
+        from ...._internal._typography._fonts import font_size
+        from ...attributes.cascade import computed
+        from ...pathdata.data import PathData
+        from ...transform.matrix import Matrix
+
+        source = box.source if isinstance(box.source, Element) else self
+        found: set[str] = set()
+        node: Element | None = source
+        while node is not None:
+            found |= set(str(computed(node, "text-decoration", "", []) or "").split()) & DECORATION_LINES
+            if node is self:
+                break
+            node = node.parent
+        if not found or not box.advance:
+            return PathData()
+        size = font_size(computed(source, "font-size", DEFAULT_SIZE, []))
+        thickness = size * DECORATION_THICKNESS
+        length = box.advance
+        if following is not None and box.angle == following.angle == 0 and following.y == box.y:
+            gap = following.x - box.x - box.advance
+            if 0 < gap < size:
+                length += gap
+        place = Matrix.translate(box.x, box.y) @ Matrix.rotate(box.angle)
+        lines = PathData()
+        for name in sorted(found):
+            top = size * DECORATION_OFFSETS[name] - thickness / 2
+            lines = lines + PathData(f"M0 {top}h{length}v{thickness}h{-length}z").transformed(place)
+        return lines
 
     def glyphs(self, *, skip_blank: bool = False) -> Group:
         """One outline ``<path>`` per character, in a ``<g>`` carrying this text's transform.
