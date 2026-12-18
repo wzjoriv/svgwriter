@@ -124,7 +124,7 @@ def signatures(action: str = typer.Argument(..., help="write: regenerate; check:
 
 
 @app.command("typing")
-def typing_gate(kind: str = typer.Argument(..., help="sources: the package against the baseline; stubs: the generated stubs."),
+def typing_gate(kind: str = typer.Argument(..., help="sources: the package against the baseline; stubs: the generated stubs; tests: the test files, reported only."),
            update: bool = typer.Option(False, help="sources: rewrite the baseline with the current counts."),
            show: bool = typer.Option(False, help="List every error, not only the counts that changed.")) -> None:
     """Run pyright (basic): the sources may not add errors over the baseline; the generated stubs may have none."""
@@ -132,9 +132,14 @@ def typing_gate(kind: str = typer.Argument(..., help="sources: the package again
 
     from ._typing import BASELINE, compare, counts, describe, run
 
-    if kind not in ("sources", "stubs"):
-        raise typer.BadParameter("use sources or stubs", param_hint="KIND")
+    if kind not in ("sources", "stubs", "tests"):
+        raise typer.BadParameter("use sources, stubs or tests", param_hint="KIND")
     found = run(kind)
+    if kind == "tests":  # informational: the tests are not gated yet
+        for diagnostic in found if show else ():
+            typer.echo(describe(diagnostic))
+        typer.echo(f"tests: {len(found)} pyright errors")
+        return
     if show or kind == "stubs":
         for diagnostic in found:
             typer.echo(describe(diagnostic))
