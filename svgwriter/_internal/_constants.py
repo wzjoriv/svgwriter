@@ -92,6 +92,7 @@ __all__ = [
     "INKSCAPE_NS",
     "HIDDEN_VISIBILITY",
     "NO_DECORATION",
+    "DECORATION_LINES",
     "TEXT_EFFECTS",
     "JOIN_TOLERANCE",
     "KNOWN_NAMESPACES",
@@ -510,6 +511,7 @@ written as hex too, since renderers know different keyword lists (skia lacks ``l
 PERCENT: Final = 100.0
 DEFAULT_SIZE: Final = 16.0
 NO_DECORATION: Final = ("", "none")
+DECORATION_LINES: Final = frozenset({"underline", "overline", "line-through"})
 """``text-decoration`` values that draw nothing."""
 
 TEXT_EFFECTS: Final = ("filter", "mask")

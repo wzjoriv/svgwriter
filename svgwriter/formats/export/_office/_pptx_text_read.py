@@ -15,6 +15,7 @@ from ._constants import (
     KERN_NONE,
     LEVEL_INDENT,
     LINE_HEIGHT,
+    NO_LINE_VALUES,
     POINTS_PER_UNIT,
     PPTX_SIZE_SCALE,
     TEXT_INSETS,
@@ -163,7 +164,9 @@ def _run(node: Any, text: str, scheme: dict[str, str] | None, fonts: dict[str, s
     elif family.startswith("+"):
         family = fonts.get(family)
     fill = solid_color(properties.find(_a("solidFill")), scheme) if properties is not None else None
+    lines = {name for key, name in (("u", "underline"), ("strike", "line-through"))
+             if attributes.get(key, "none") not in NO_LINE_VALUES}
     return TextRun(text, size / POINTS_PER_UNIT, family, attributes.get("b") in ("1", "true"),
                    attributes.get("i") in ("1", "true"), fill,
-                   attributes.get("kern") != KERN_NONE)
+                   attributes.get("kern") != KERN_NONE, tuple(sorted(lines)))
 

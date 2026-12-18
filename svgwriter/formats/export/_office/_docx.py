@@ -25,6 +25,7 @@ from ._constants import (
     TWIPS_PER_UNIT,
     W_NS,
     WORD_KERN_ALL,
+    WORD_UNDERLINE,
     WP,
     WPS,
     Z_ORDER_BASE,
@@ -161,7 +162,9 @@ def _text_run(number: int, run: Any) -> str:
     left, top, width, height, angle, size = text_box(run, ASCENT / LINE_HEIGHT)
     family = escape(office_family(run.family), {'"': "&quot;"})
     properties = (f'<w:rFonts w:ascii="{family}" w:hAnsi="{family}" w:cs="{family}"/>'
-                  f'{"<w:b/>" if run.bold else ""}{"<w:i/>" if run.italic else ""}')
+                  f'{"<w:b/>" if run.bold else ""}{"<w:i/>" if run.italic else ""}'
+                  f'{"<w:strike/>" if "line-through" in run.decorations else ""}'
+                  f"{WORD_UNDERLINE if 'underline' in run.decorations else ''}")
     if run.fill is not None:
         red, green, blue, _ = run.fill.uint8
         properties += f'<w:color w:val="{red:02X}{green:02X}{blue:02X}"/>'

@@ -8,7 +8,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from .._constants import DEFAULT_SIZE, HIDDEN_VISIBILITY, JOIN_TOLERANCE
+from .._constants import DECORATION_LINES, DEFAULT_SIZE, HIDDEN_VISIBILITY, JOIN_TOLERANCE
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -55,6 +55,9 @@ class TextRun:
     advances : tuple of float
         Each character's laid-out advance (kerning included) in the run's frame; empty when the
         characters and glyph boxes do not pair up one to one.
+    decorations : frozenset of str
+        The ``text-decoration`` lines over the run (``"underline"``, ``"overline"``,
+        ``"line-through"``), from its element and every element up to its ``<text>``.
     """
 
     text: str
@@ -72,6 +75,7 @@ class TextRun:
     stroke_opacity: float = 1.0
     stroke_width: float = 0.0
     advances: tuple[float, ...] = field(default=(), compare=False, repr=False)
+    decorations: frozenset[str] = frozenset()
 
 
 def _font(source: Element, rules: list[Any]) -> tuple[str, float, bool, bool]:
@@ -239,7 +243,22 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
     advances = tuple(b.advance for b in boxes[:len(text)]) if all(len(b.char) == 1 for b in boxes) else ()
     return TextRun(text, frame, size, family, bold, italic, fill, alpha, width,
                    _text_of(first.source), face, stroke, outline,
-                   number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0, advances)
+                   number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0, advances,
+                   _decorations(first.source, rules))
+
+
+def _decorations(source: Element, rules: list[Any]) -> frozenset[str]:
+    """The decoration lines drawn over *source*: its own and its ancestors' up to the ``<text>``."""
+    from ...model.attributes.cascade import computed
+
+    found: set[str] = set()
+    node: Any = source
+    while node is not None:
+        found |= set(str(computed(node, "text-decoration", "", rules) or "").split()) & DECORATION_LINES
+        if getattr(node, "tag", None) == "text":
+            break
+        node = node.parent
+    return frozenset(found)
 
 
 def _text_of(element: Element) -> Element:

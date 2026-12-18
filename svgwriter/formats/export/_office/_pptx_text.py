@@ -421,6 +421,8 @@ def _apply(span: TSpan, run: TextRun, scale: float) -> None:
         span.set("fill", run.fill)
     if not run.kerning:
         span.set("font-kerning", KERNING_OFF)
+    if run.decorations:
+        span.set("text-decoration", " ".join(run.decorations))
 
 
 describe_component(PptxText, category="office",
