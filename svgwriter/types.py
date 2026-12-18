@@ -109,6 +109,7 @@ __all__ = [
     "PathDataLike",
     "PathLike",
     "Pivot",
+    "Point3DLike",
     "PointLike",
     "PointsLike",
     "RadiusLike",
@@ -134,6 +135,8 @@ PointLike: TypeAlias = tuple[float, float] | Point
 """A :class:`~svgwriter.Point` or an ``(x, y)`` pair."""
 PointsLike: TypeAlias = np.ndarray | Sequence[Sequence[float]]
 """An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""
+Point3DLike: TypeAlias = "tuple[float, float, float] | Sequence[float] | npt.NDArray[np.floating]"
+"""A point or direction in 3D space: an ``(x, y, z)`` triple or a ``(3,)`` array."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
 PathDataLike: TypeAlias = PathData | str | Iterable[PathCommand]

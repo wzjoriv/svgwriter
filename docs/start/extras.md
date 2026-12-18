@@ -8,6 +8,26 @@ svgwriter itself does not run in Pyodide (in the browser) yet, as skia-python ha
 marked **Not in Pyodide** need something the browser cannot provide, so they will not work there even then.
 
 
+- **3d**: 3D worlds drawn as vector SVG ({doc}`../guides/3d`), with numpy and pillow.
+
+  ::::{tab-set}
+  :sync-group: installer
+  :::{tab-item} pip
+  :sync: pip
+
+  ```console
+  $ pip install "pysvgwriter[3d]"
+  ```
+  :::
+  :::{tab-item} uv
+  :sync: uv
+
+  ```console
+  $ uv add "pysvgwriter[3d]"
+  ```
+  :::
+  ::::
+
 - **cli**: arrow-key prompts in `svgwriter new` (preset, script or notebook, theme, page size) through [questionary](https://questionary.readthedocs.io/). Without it, `svgwriter new` asks with a numbered menu.
   **Not in Pyodide**: no terminal.
 

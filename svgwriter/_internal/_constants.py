@@ -22,6 +22,8 @@ __all__ = [
     "BUILTIN_EVENTS",
     "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
+    "MATERIAL_LIBRARY",
+    "SHAPE_3D_LIBRARY",
     "ID_ATTRIBUTE_RE",
     "TIMING_ATTRIBUTE_RE",
     "PAGE_LENGTH_DIGITS",
@@ -635,6 +637,10 @@ ENTRY_POINT_PREFIX: Final = "svgwriter."
 INTERPOLATOR_LIBRARY: Final = "svgwriter.library.interpolators"
 CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 """The module that registers the built-in converters of ``svg.registry.converter``."""
+SHAPE_3D_LIBRARY: Final = "svgwriter.library.space.mesh.primitives"
+"""The module that registers the built-in mesh primitives of ``svg.registry.shape_3d``."""
+MATERIAL_LIBRARY: Final = "svgwriter.library.space.materials"
+"""The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
