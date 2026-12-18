@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import cast
 
 import numpy as np
@@ -194,3 +195,18 @@ def test_powerpoint_text_strokes_under_its_fill_in_paint_order() -> None:
     under, over = runs("stroke")
     assert "<a:ln" in under and "<a:noFill/>" in under and "<a:ln" not in over and 'val="FFD700"' in over
     assert len(runs(None)) == 1
+
+
+@pytest.mark.parametrize("limit", [1.5, 4, 10])
+@pytest.mark.parametrize("ratio", [0.97, 1.03])
+def test_pdf_miter_joins_cut_off_where_svg_does(limit: float, ratio: float) -> None:
+    pdfium = pytest.importorskip("pypdfium2")
+    half = math.asin(1 / (ratio * limit))
+    dx, dy = 40 * math.sin(half), 40 * math.cos(half)
+    doc = svg.Document(100, 100)
+    doc.rect(0, 0, 100, 100, fill="white")
+    doc.path(f"M {50 - dx} {20 + dy} L 50 20 L {50 + dx} {20 + dy}", fill="none", stroke="black", stroke_width=6,
+             stroke_miterlimit=limit)
+    page = pdfium.PdfDocument(doc.export("pdf"))[0].render(scale=16 / 3).to_numpy()[..., 0] / 255
+    reference = doc.rasterize(scale=4)[..., 0]
+    assert abs(int(np.argmax((page < 0.5).any(axis=1))) - int(np.argmax((reference < 0.5).any(axis=1)))) <= 1
