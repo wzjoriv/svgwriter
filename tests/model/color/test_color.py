@@ -180,10 +180,10 @@ def test_system_colors_parse_case_insensitively_and_keep_their_name():
     doc.rect(0, 0, 4, 4, fill="ActiveCaption")
     assert 'fill="ActiveCaption"' in doc.to_string()
     pixel = doc.rasterize()[2, 2]
-    assert pixel[2] > 0.4 and pixel[0] < 0.1  # navy, not the black of an unknown colour
+    assert pixel[2] > 0.4 and pixel[0] < 0.1  # navy, not the black of an unknown color
 
 
-def test_a_colour_array_previews_as_text_not_an_error() -> None:
+def test_a_color_array_previews_as_text_not_an_error() -> None:
     ramp = svg.Color(["red", "green", "blue"])
     assert ramp._repr_svg_() is None and ramp._repr_png_() is None
     assert ramp[0]._repr_svg_().startswith("<svg")

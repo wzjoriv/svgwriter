@@ -1,10 +1,10 @@
-"""Every CSS named colour as a :class:`~svgwriter.Color`: ``svg.colors.tomato``, ``svg.colors.rebeccapurple``.
+"""Every CSS named color as a :class:`~svgwriter.Color`: ``svg.colors.tomato``, ``svg.colors.rebeccapurple``.
 
 The names are the CSS color keywords (the 147 of SVG 1.1 and ``rebeccapurple``), in lower case. Each answers with
 the same immutable color the string form gives, so ``fill=svg.colors.tomato`` and ``fill="tomato"`` write the same
-file; the catalogue is for completion, previews and arithmetic (``svg.colors.tomato.lighten(0.2)``).
+file; the catalog is for completion, previews and arithmetic (``svg.colors.tomato.lighten(0.2)``).
 
-Two catalogues browse the colour registries: ``svg.colors.spaces``, the colour spaces every ``space=`` takes, and
+Two catalogs browse the color registries: ``svg.colors.spaces``, the color spaces every ``space=`` takes, and
 ``svg.colors.profiles``, the ICC profiles every ``profile=`` and ``icc=`` takes by name. Add to them through
 ``svg.registry.color_space`` and ``svg.registry.profile``.
 
@@ -32,7 +32,7 @@ from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, as_color, conv
 __all__ = ["as_color", "convert_array", "get", "list", "profiles", "spaces", "swatches"]
 
 spaces: Catalogue[Any] = Catalogue(SPACES)
-"""Every colour space by name, built-in and registered (``svg.colors.spaces.oklch``); add one with
+"""Every color space by name, built-in and registered (``svg.colors.spaces.oklch``); add one with
 ``svg.registry.color_space``."""
 profiles: Catalogue[Any] = Catalogue(PROFILES)
 """Every ICC profile by name, each answered as a loaded ``lcms2.Profile``; add one with ``svg.registry.profile``."""

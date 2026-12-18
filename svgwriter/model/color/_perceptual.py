@@ -1,6 +1,6 @@
 """
-Perceptual operations on device colours (``"cmyk"``, profiles): worked in Oklab, brought back into the colour's own
-space, with black-ink-only colours kept on the black plate.
+Perceptual operations on device colors (``"cmyk"``, profiles): worked in Oklab, brought back into the color's own
+space, with black-ink-only colors kept on the black plate.
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ def black_index(space: ColorSpace) -> int | None:
 
 
 def _black_only(channels: np.ndarray, black: int) -> np.ndarray:
-    """Whether each colour has ink on its black channel only."""
+    """Whether each color has ink on its black channel only."""
     others = np.delete(channels, black, axis=-1)
     return (np.abs(others) <= INK_TOLERANCE).all(axis=-1)
 
@@ -36,7 +36,7 @@ def _black_only(channels: np.ndarray, black: int) -> np.ndarray:
 def device_lighten(colors: Color, amount: Any) -> Color:
     """*colors* with Oklab lightness raised by *amount*, in their own device space.
 
-    A colour with black ink only changes its black ink by *amount* instead, so grey ramps stay one plate.
+    A color with black ink only changes its black ink by *amount* instead, so gray ramps stay one plate.
     """
     from ._vector import vector
 
@@ -57,7 +57,7 @@ def device_lighten(colors: Color, amount: Any) -> Color:
 def device_mix(colors: Color, other: Any, weight: Any, space: str, hue: Any) -> Color:
     """*colors* mixed with *other* in *space*, the result in *colors*' own device space.
 
-    *other* is converted into that space first. Where both colours have black ink only, their inks blend
+    *other* is converted into that space first. Where both colors have black ink only, their inks blend
     linearly, so the result stays on the black plate.
     """
     from ._vector import as_vector, mix, vector

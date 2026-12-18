@@ -1,7 +1,7 @@
 """
-Inkscape rotation centres: ``inkscape:transform-center-x/y`` read into anchors and written back from them.
+Inkscape rotation centers: ``inkscape:transform-center-x/y`` read into anchors and written back from them.
 
-Inkscape stores the centre as an offset from the middle of the bounding box, in user units, with
+Inkscape stores the center as an offset from the middle of the bounding box, in user units, with
 the y axis pointing up; anchors are points in the element's own coordinates.
 """
 

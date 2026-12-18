@@ -72,14 +72,14 @@ def clamp(value: N, low: N, high: N) -> N:
 
 class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjustments, ColorTones, ColorDifference,
             Drawable, ColorArrays, VectorShapes):
-    """A colour, or many at once: channels in one colour space with straight alpha kept apart.
+    """A color, or many at once: channels in one color space with straight alpha kept apart.
 
-    ``Color(r, g, b, a=1.0)`` is one sRGB colour, every channel in ``0..1``. ``Color(values, space="srgb", *,
+    ``Color(r, g, b, a=1.0)`` is one sRGB color, every channel in ``0..1``. ``Color(values, space="srgb", *,
     profile=None, profiles=None, alpha=None)`` (a single argument, or values and a space name) takes the general
-    form: `values` is colour text, a ``Color``, a list of colours, a dict of channels by name (missing ones 0),
+    form: `values` is color text, a ``Color``, a list of colors, a dict of channels by name (missing ones 0),
     or channels of shape ``(..., C)`` in `space` (``(..., C + 1)`` with alpha last): ``C`` is 3 for the CSS
     spaces, in the units of :func:`~svgwriter.colors.convert_array`, 4 ink amounts ``0..1`` for ``"cmyk"``, and
-    one per channel of `profile`. Leading shape ``()`` is one colour. Four positional numbers are always RGBA.
+    one per channel of `profile`. Leading shape ``()`` is one color. Four positional numbers are always RGBA.
 
     Parameters
     ----------
@@ -88,13 +88,13 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     a : float, optional
         Alpha (opacity) in ``0..1``; 1 is opaque. Defaults to 1.0.
     space : str, optional
-        The colour space of `values` in the general form: a CSS space or ``"cmyk"`` (ink amounts previewed
+        The color space of `values` in the general form: a CSS space or ``"cmyk"`` (ink amounts previewed
         through the built-in Coated CMYK press). Defaults to None, sRGB or the space of `profile`.
     profile : bytes or path or lcms2.Profile, optional
         An ICC profile whose device values `values` are, named by its inks; with `space` too, the two must agree.
         Defaults to None.
     profiles : mapping of str to profile, optional
-        Profiles by name, so colour text ending in ``icc-color(name, ...)`` gives that profile's channels.
+        Profiles by name, so color text ending in ``icc-color(name, ...)`` gives that profile's channels.
         Defaults to None.
     alpha : float or array-like, optional
         Opacity in the general form. Defaults to None (opaque).
@@ -116,23 +116,23 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     CSS string, a ``Color``, or a 3/4-tuple of floats in ``0..1`` (as in
     matplotlib). Use :meth:`from_uint8` for ``0..255`` values.
 
-    A colour keeps the channels of its own :attr:`space`, unclipped: :attr:`channels` is the truth, and
+    A color keeps the channels of its own :attr:`space`, unclipped: :attr:`channels` is the truth, and
     ``oklch(...)`` or ``color(display-p3 ...)`` text keeps exactly what it says. :attr:`r`, :attr:`g`, :attr:`b`,
     :attr:`rgb`, :attr:`hex` and SVG output are an sRGB view for display, clipped to its gamut and worked out
-    once per single colour. ``+ - * /`` act on the channels in the colour's own space (:meth:`mix` and
+    once per single color. ``+ - * /`` act on the channels in the color's own space (:meth:`mix` and
     :meth:`scale` blend and scale). ``==`` and ``hash`` compare the space, the channels (to 9 decimals) and alpha,
-    so a colour and the same colour converted to another space differ. Iterating one colour, or ``np.asarray``
+    so a color and the same color converted to another space differ. Iterating one color, or ``np.asarray``
     of it, gives its channels, then alpha only when it is set. SVG 1.1 has no alpha in colors, so a translucent
     ``fill``/``stroke``/``stop-color``/``flood-color`` also writes the matching ``*-opacity`` attribute.
 
-    A colour array has a :attr:`shape` (the leading axes), :attr:`channels` and :attr:`alpha` kept
-    apart, as image pixels are, so ``alpha=0.5`` stays one float however many colours there are.
-    :meth:`to`, :meth:`lighten`, :meth:`darken` and :meth:`mix` are vectorised and give what the
-    single-colour methods give colour by colour; the other adjustments and measures run colour by
-    colour. Indexing, ``len`` and iteration follow numpy over the leading axes, and an index that
-    reaches one colour returns a single colour. ``==`` compares colour by colour into a bool array.
-    Attributes (``fill=``), themes and text output need one colour; batches take colour arrays.
-    A single colour is immutable; an array can be written in place.
+    A color array has a :attr:`shape` (the leading axes), :attr:`channels` and :attr:`alpha` kept
+    apart, as image pixels are, so ``alpha=0.5`` stays one float however many colors there are.
+    :meth:`to`, :meth:`lighten`, :meth:`darken` and :meth:`mix` are vectorized and give what the
+    single-color methods give color by color; the other adjustments and measures run color by
+    color. Indexing, ``len`` and iteration follow numpy over the leading axes, and an index that
+    reaches one color returns a single color. ``==`` compares color by color into a bool array.
+    Attributes (``fill=``), themes and text output need one color; batches take color arrays.
+    A single color is immutable; an array can be written in place.
 
     Examples
     --------
@@ -186,7 +186,7 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
     @classmethod
     def _single(cls, channels: Any, alpha: Any, space: ColorSpace, name: str | None = None,
                 icc: str | None = None) -> Color:
-        """One colour over a read-only copy of *channels*; an alpha of 1 is no alpha."""
+        """One color over a read-only copy of *channels*; an alpha of 1 is no alpha."""
         made = object.__new__(cls)
         data = np.array(channels, dtype=np.float64)
         data.flags.writeable = False
@@ -199,7 +199,7 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
 
     @classmethod
     def _of(cls, channels: np.ndarray, alpha: Any, space: ColorSpace, owner: Any = None) -> Color:
-        """Colours over *channels* as given, no copy."""
+        """Colors over *channels* as given, no copy."""
         made = object.__new__(cls)
         made._channels, made._alpha, made._space, made._owner = channels, alpha, space, owner
         made._name = made._icc = made._memo = made._hex = None
@@ -207,7 +207,7 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
 
     @classmethod
     def from_string(cls, text: str) -> Color:
-        """A colour from a name, hex or CSS Color 4 function.
+        """A color from a name, hex or CSS Color 4 function.
 
         Parameters
         ----------
@@ -226,7 +226,7 @@ class Color(ColorConstructors, ColorMaths, ColorText, ColorBlending, ColorAdjust
 
         See Also
         --------
-        svgwriter.colors.as_color : Also passes colours and channel tuples through.
+        svgwriter.colors.as_color : Also passes colors and channel tuples through.
 
         Examples
         --------

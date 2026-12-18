@@ -1,5 +1,5 @@
 """
-Controls that pick: on/off switches, one option, several options, colours and text.
+Controls that pick: on/off switches, one option, several options, colors and text.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ __all__ = ["Checkbox", "ColorPicker", "Dropdown", "MultiSelect", "Segmented", "S
 
 
 def hex_color(value: Any) -> str:
-    """*value* (a colour name, CSS syntax or :class:`~svgwriter.Color`) as ``#rrggbb`` or ``#rrggbbaa``."""
+    """*value* (a color name, CSS syntax or :class:`~svgwriter.Color`) as ``#rrggbb`` or ``#rrggbbaa``."""
     if isinstance(value, Color):
         return value.hex
     try:
@@ -114,7 +114,7 @@ class Dropdown(Control):
     See Also
     --------
     Segmented : The same as a row of buttons, every option visible at once.
-    Swatches : The same for colours, as colour chips.
+    Swatches : The same for colors, as color chips.
 
     Examples
     --------
@@ -228,24 +228,24 @@ class Segmented(Dropdown):
 
 @dataclass(frozen=True)
 class Swatches(Dropdown):
-    """One of several colours, as a row of colour chips: the colours themselves, no text.
+    """One of several colors, as a row of color chips: the colors themselves, no text.
 
     Suits a fixed palette (brand accents). The function receives the option exactly as given (a ``"#rrggbb"``
-    string stays a string, a :class:`~svgwriter.Color` stays a ``Color``); a ``{label: colour}`` mapping names
-    each chip in its tooltip. Values match swatches by colour, so ``"#f00"`` picks a ``"red"`` swatch. For any
-    colour at all use :class:`ColorPicker`.
+    string stays a string, a :class:`~svgwriter.Color` stays a ``Color``); a ``{label: color}`` mapping names
+    each chip in its tooltip. Values match swatches by color, so ``"#f00"`` picks a ``"red"`` swatch. For any
+    color at all use :class:`ColorPicker`.
 
     Parameters
     ----------
-    options : sequence or mapping of colour
-        The colours, or ``{label: colour}``, as given to the drawing function.
-    value : colour, optional
-        The starting colour. Defaults to None: the function's default for the parameter, else the first.
+    options : sequence or mapping of color
+        The colors, or ``{label: color}``, as given to the drawing function.
+    value : color, optional
+        The starting color. Defaults to None: the function's default for the parameter, else the first.
 
     Raises
     ------
     ValueError
-        If an option is not a colour, or two options are the same colour in any spelling.
+        If an option is not a color, or two options are the same color in any spelling.
 
     Examples
     --------
@@ -265,16 +265,16 @@ class Swatches(Dropdown):
 
     @property
     def chips(self) -> tuple[str, ...]:
-        """The colours as ``#rrggbb``, for drawing the chips."""
+        """The colors as ``#rrggbb``, for drawing the chips."""
         return tuple(hex_color(color) for color in self.values)
 
     def index(self, value: Any) -> int:
-        """The position of the swatch of colour *value*, in any spelling (``"red"``, ``"#f00"``, a ``Color``).
+        """The position of the swatch of color *value*, in any spelling (``"red"``, ``"#f00"``, a ``Color``).
 
         Parameters
         ----------
         value : str or Color
-            A colour.
+            A color.
 
         Returns
         -------
@@ -284,7 +284,7 @@ class Swatches(Dropdown):
         Raises
         ------
         ValueError
-            If no swatch has that colour.
+            If no swatch has that color.
 
         Examples
         --------
@@ -339,7 +339,7 @@ class MultiSelect(Dropdown):
 
 @dataclass(frozen=True)
 class ColorPicker(Control):
-    """Any colour, from a colour picker; the drawing function receives a :class:`~svgwriter.Color`.
+    """Any color, from a color picker; the drawing function receives a :class:`~svgwriter.Color`.
 
     Values in forms, readouts and :meth:`Interactive.code <svgwriter.tools.widgets.Interactive.code>` are
     ``#rrggbb`` text (``#rrggbbaa`` when translucent); only the argument is a ``Color``, so methods such as
@@ -348,7 +348,7 @@ class ColorPicker(Control):
     Parameters
     ----------
     value : str or Color, optional
-        The starting colour. Defaults to None: the function's default for the parameter, else black.
+        The starting color. Defaults to None: the function's default for the parameter, else black.
 
     Examples
     --------

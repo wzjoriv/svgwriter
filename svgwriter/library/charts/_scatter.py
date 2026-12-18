@@ -33,7 +33,7 @@ __all__ = ["Histogram", "Scatter"]
 
 @component("charts.scatter")
 class Scatter(Chart):
-    """A scatter chart of points, optionally sized and coloured by values; many points are one numpy batch.
+    """A scatter chart of points, optionally sized and colored by values; many points are one numpy batch.
 
     Parameters
     ----------
@@ -41,13 +41,13 @@ class Scatter(Chart):
         Point positions.
     size : float or list of float, optional
         Dot diameter, or one value per point scaled to diameters from 4 to 22 by area. Defaults to None (6).
-    color : colour or list of float, optional
-        One colour for every dot, or one value per point coloured with `colormap`. Defaults to None (the
-        theme's first series colour).
+    color : color or list of float, optional
+        One color for every dot, or one value per point colored with `colormap`. Defaults to None (the
+        theme's first series color).
     width, height : float, optional
         Size of the whole chart. Defaults to 360 by 220.
     colormap : str, optional
-        Colour map for `color` values (``svg.batch.colormaps()`` lists them). Defaults to "viridis".
+        Color map for `color` values (``svg.batch.colormaps()`` lists them). Defaults to "viridis".
     log_x, log_y : bool, optional
         Log axes. Defaults to False.
     x_label, y_label : str, optional
@@ -179,8 +179,8 @@ class Histogram(Chart):
         Axis titles. Defaults to None.
     ticks : int, optional
         About how many ticks each axis shows. Defaults to 5.
-    colors : list of colour, optional
-        Explicit series colours instead of the theme's. Defaults to None.
+    colors : list of color, optional
+        Explicit series colors instead of the theme's. Defaults to None.
 
     Examples
     --------

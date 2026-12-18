@@ -209,7 +209,7 @@ def dots(*, gap: float = DEFAULT_GAP, radius: float = DOT_RADIUS, stagger: bool 
     Parameters
     ----------
     gap : float, optional
-        Space between neighbouring dots in a row. Defaults to 6.
+        Space between neighboring dots in a row. Defaults to 6.
     radius : float, optional
         Dot radius. Defaults to 1.5.
     stagger : bool, optional

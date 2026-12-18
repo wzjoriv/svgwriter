@@ -1,4 +1,4 @@
-"""CMYK and ICC profile colours: device values kept, converted through LittleCMS only on request."""
+"""CMYK and ICC profile colors: device values kept, converted through LittleCMS only on request."""
 
 from __future__ import annotations
 

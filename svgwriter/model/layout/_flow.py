@@ -37,7 +37,7 @@ def distribution(justify: str, free: float, count: int) -> tuple[float, float]:
 
 
 class StackFlow:
-    """The steps of a stack's layout that fit children to the main axis: wrapping, narrowing and totalling."""
+    """The steps of a stack's layout that fit children to the main axis: wrapping, narrowing and totaling."""
 
     __slots__ = ()
 

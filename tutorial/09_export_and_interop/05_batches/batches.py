@@ -1,6 +1,6 @@
 """# Batches
 
-You will build: a scatter plot of 20,000 coloured points and a spiral of 1,500 arrows that move, turn and
+You will build: a scatter plot of 20,000 colored points and a spiral of 1,500 arrows that move, turn and
 fade one by one.
 
 Run it from this folder with ``python batches.py``, or open ``batches.ipynb``.
@@ -12,7 +12,7 @@ import svgwriter as svg
 
 # %% [markdown]
 # Two clusters of 10,000 points each. `svg.batch.points` takes the coordinate arrays as they are; the
-# colormap turns each point's distance from the centre into a colour, and the shared opacity applies to
+# colormap turns each point's distance from the center into a color, and the shared opacity applies to
 # every dot, so dense regions come out darker.
 
 # %%
@@ -42,7 +42,7 @@ svg.Image(plot.rasterize(scale=0.4))
 
 # %% [markdown]
 # A particle field: one arrow repeated 1,500 times with `svg.batch.instances`. Each copy sits on a spiral,
-# turns along it and takes a colour from the plasma map.
+# turns along it and takes a color from the plasma map.
 
 # %%
 count = 1500
@@ -57,7 +57,7 @@ field
 
 # %% [markdown]
 # Vectorized transforms move every particle by its own amount: a radial push that grows outwards, a
-# random turn and a size that shrinks towards the centre. `set` fades the inner particles.
+# random turn and a size that shrinks towards the center. `set` fades the inner particles.
 
 # %%
 push = rng.uniform(0, 1, count) * radius / 20

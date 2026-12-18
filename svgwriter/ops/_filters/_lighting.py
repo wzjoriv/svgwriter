@@ -19,7 +19,7 @@ __all__ = ["lighting_filter"]
 
 
 def _color(primitive: Element, linear: bool) -> int:
-    """The ``lighting-color`` of *primitive* as a skia colour, in linear light when *linear*."""
+    """The ``lighting-color`` of *primitive* as a skia color, in linear light when *linear*."""
     from ...model.attributes.cascade import computed
     from ...model.color.color import as_color
 
@@ -60,7 +60,7 @@ def lighting_filter(primitive: Element, first: Any, frame: Frame, linear: bool) 
     frame : Frame
         The filter's frame; light positions follow ``primitiveUnits``.
     linear : bool
-        Colours mix in linear light, so ``lighting-color`` is converted.
+        Colors mix in linear light, so ``lighting-color`` is converted.
 
     Returns
     -------

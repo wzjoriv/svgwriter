@@ -87,7 +87,7 @@ def test_box_shorthands_draw_a_rounded_card():
     assert box.tag == "rect" and box.rx == 8
     assert str(box.fill) == "white" and box.stroke_width == 2
     assert box.bbox == svg.BBox(0, 0, 52, 22)
-    assert card.get("fill") is None  # the group itself is not painted
+    assert card.get("fill") is None
 
 
 def test_radius_rounds_a_role_background_and_setters_rebuild():

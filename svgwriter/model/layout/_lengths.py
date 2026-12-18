@@ -22,7 +22,7 @@ __all__ = ["Edges", "edges", "is_percent", "pair", "relative", "resolve", "user_
 def user_scale(element: Element) -> float:
     """User units per CSS pixel in the document holding *element*.
 
-    A root sized ``148mm`` with a 148-wide ``viewBox`` counts user units in millimetres, so a
+    A root sized ``148mm`` with a 148-wide ``viewBox`` counts user units in millimeters, so a
     layout length of ``2mm`` there is 2 user units; anywhere else lengths convert as CSS pixels.
 
     Parameters

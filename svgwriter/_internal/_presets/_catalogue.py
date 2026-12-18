@@ -1,4 +1,4 @@
-"""The browsing functions (``list``, ``get``, ``swatches``) and attribute lookup of catalogue modules."""
+"""The browsing functions (``list``, ``get``, ``swatches``) and attribute lookup of catalog modules."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 def catalogue(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any], Callable[[], list[str]]]:
-    """``__getattr__`` and ``__dir__`` for a catalogue module answering with *registry*'s presets by name.
+    """``__getattr__`` and ``__dir__`` for a catalog module answering with *registry*'s presets by name.
 
     Looking presets up at access time keeps replacements (``replace=True``) and user presets visible.
     """
@@ -35,7 +35,7 @@ def catalogue(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any
 
 
 BROWSING: Final = ("get", "list", "swatches")
-"""The browsing functions every catalogue module has: ``list()``, ``get(name)`` and ``swatches()``."""
+"""The browsing functions every catalog module has: ``list()``, ``get(name)`` and ``swatches()``."""
 
 
 def catalogue_sheet(registry: Registry[Any]) -> Document:
@@ -54,9 +54,9 @@ def catalogue_sheet(registry: Registry[Any]) -> Document:
 
 def browsing(registry: Registry[Any], module: str) -> tuple[
         Callable[[], list[str]], Callable[[str], Any], Callable[[], Document]]:
-    """``list``, ``get`` and ``swatches`` for the catalogue module *module* over *registry*.
+    """``list``, ``get`` and ``swatches`` for the catalog module *module* over *registry*.
 
-    Every catalogue module (``svg.patterns``, ``svg.filters``, ``svg.paths``, ...) browses the same way as
+    Every catalog module (``svg.patterns``, ``svg.filters``, ``svg.paths``, ...) browses the same way as
     ``svg.colors`` and ``svg.themes``: ``list()`` names the entries, ``get(name)`` looks one up from a variable
     and ``swatches()`` is a sheet of them all.
     """

@@ -95,9 +95,9 @@ def test_matplotlib_extent_flips_y_and_keeps_the_aspect(plt):
     ax.set_ylim(0, 10)
     ax.set_aspect("equal")
     doc = svg.Document(200, 100)
-    doc.rect(0, 0, 20, 10, fill="red")  # the top-left corner
+    doc.rect(0, 0, 20, 10, fill="red")
     [corner] = doc.draw_on(ax, extent=(0, 10, 0, 10))
-    # 200 x 100 page in a 10 x 10 box keeps 2:1, centred: y from 2.5 to 7.5
+    # 200 x 100 page in a 10 x 10 box keeps 2:1, centered: y from 2.5 to 7.5
     assert corner.get_path().get_extents().bounds == pytest.approx((0, 7, 1, 0.5))
     [stretched] = doc.draw_on(ax, extent=(0, 10, 0, 10), keep_aspect=False)
     assert stretched.get_path().get_extents().bounds == pytest.approx((0, 9, 1, 1))

@@ -90,7 +90,7 @@ class BBox(NamedTuple):
 
     @property
     def center(self) -> Point:
-        """The centre of the box.
+        """The center of the box.
 
         Examples
         --------
@@ -167,7 +167,7 @@ class BBox(NamedTuple):
         Returns
         -------
         tuple of str
-            Centre, corners, edge middles and edge names.
+            Center, corners, edge middles and edge names.
 
         Examples
         --------

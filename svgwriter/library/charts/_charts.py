@@ -48,7 +48,7 @@ def bars(x: np.ndarray, y: np.ndarray, w: np.ndarray, h: np.ndarray, index: int,
 
 def value_axes(log: bool, low: float, high: float, label: str | None, format: str | None,  # noqa: A002
                 ticks: int, grid: bool = True, labelled: bool = False) -> Axes:
-    """The value axis from *low* to *high*; *labelled* leaves headroom past the ends for value labels."""
+    """The value axis from *low* to *high*; *labeled* leaves headroom past the ends for value labels."""
     if labelled and not log:
         pad = (high - low) * VALUE_HEADROOM
         low, high = (low - pad if low < 0 else low), (high + pad if high > 0 else high)
@@ -78,7 +78,7 @@ class Bar(Chart):
     stacked : bool, optional
         Stack the series in one bar per category rather than side by side. Defaults to False.
     highlight : int, str or list, optional
-        Bars to show in the theme's accent colour with the rest greyed: categories (by index or label) for one
+        Bars to show in the theme's accent color with the rest grayed: categories (by index or label) for one
         series, series (by index or name) for several. Defaults to None.
     values : bool, optional
         Write each bar's value at its end (each stack's total when stacked). Defaults to False.
@@ -90,8 +90,8 @@ class Bar(Chart):
         Axis titles. Defaults to None.
     ticks : int, optional
         About how many value ticks to show. Defaults to 5.
-    colors : list of colour, optional
-        Explicit series colours instead of the theme's. Defaults to None.
+    colors : list of color, optional
+        Explicit series colors instead of the theme's. Defaults to None.
 
     Examples
     --------
@@ -259,7 +259,7 @@ class Line(Chart):
     markers : bool, optional
         Draw a dot on each point. Defaults to False.
     highlight : int, str or list, optional
-        Series to draw in the accent colour, the rest greyed. Defaults to None.
+        Series to draw in the accent color, the rest grayed. Defaults to None.
     values : bool, optional
         Write each point's value above it. Defaults to False.
     log : bool, optional
@@ -270,8 +270,8 @@ class Line(Chart):
         Axis titles. Defaults to None.
     ticks : int, optional
         About how many value ticks to show. Defaults to 5.
-    colors : list of colour, optional
-        Explicit series colours instead of the theme's. Defaults to None.
+    colors : list of color, optional
+        Explicit series colors instead of the theme's. Defaults to None.
 
     Examples
     --------

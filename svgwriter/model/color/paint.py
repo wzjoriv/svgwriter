@@ -67,7 +67,7 @@ class PaintRef:
     fallback: Color | PaintKeyword | None = None
 
     def __svgwriter__(self) -> Any:
-        """A sample painted with the server, or a placeholder and the fallback colour (``doc.add(paint)``, notebook display)."""
+        """A sample painted with the server, or a placeholder and the fallback color (``doc.add(paint)``, notebook display)."""
         from ..._internal._handle_previews import reference_picture
 
         return reference_picture(str(self), self.iri.element, self.fallback)

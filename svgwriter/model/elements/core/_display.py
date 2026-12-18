@@ -124,7 +124,7 @@ class Displayable(_Host):
         """Controls that edit this element, beside its picture: in a notebook panel, else in the live browser tab.
 
         Numbers get sliders around their current values, opacities sliders from 0 to 1, fill and stroke
-        colour pickers, and text the element holds a text box; a component gets one control per parameter
+        color pickers, and text the element holds a text box; a component gets one control per parameter
         instead. Every change is applied to this element.
 
         Parameters

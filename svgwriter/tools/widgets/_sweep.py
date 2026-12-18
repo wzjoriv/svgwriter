@@ -236,7 +236,7 @@ def sweep(function: Callable[..., Any], *, duration: float = SWEEP_DURATION, fps
           ease: EaseLike | None = None, name: str | None = None, **params: Any) -> Sweep:
     """Step *function*'s parameters over time and return the animation as a scene.
 
-    Each keyword is a parameter: ``(start, end)`` of numbers, lengths or colours runs smoothly from one to
+    Each keyword is a parameter: ``(start, end)`` of numbers, lengths or colors runs smoothly from one to
     the other (whole numbers when the parameter is declared with an :class:`IntSlider`); a list steps
     through its items; a slider runs from its ``min`` to its ``max``, options and
     toggles step through their values. Anything else is passed unchanged, and parameters with declared

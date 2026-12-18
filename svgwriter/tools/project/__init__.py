@@ -2,7 +2,7 @@
 
 ``svgwriter new NAME --preset poster`` starts one from a preset, ``svgwriter build`` writes its outputs and
 ``svgwriter preview`` shows them on a live page that redraws as controls move and files change. In Python,
-:class:`Project` does the same: ``svg.Project.load().build()``. Presets are a catalogue (:data:`presets`);
+:class:`Project` does the same: ``svg.Project.load().build()``. Presets are a catalog (:data:`presets`);
 ``svg.registry.project_preset`` adds one.
 
 Example

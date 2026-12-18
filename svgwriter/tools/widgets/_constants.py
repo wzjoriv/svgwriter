@@ -56,7 +56,7 @@ FRACTION_SPAN: Final = 1
 NUMBER_TYPES: Final = frozenset({"int", "float", "Real", "Number", "Length", "LengthLike"})
 """Annotation names that make a parameter without a default numeric, so it gets a starting value."""
 PAINT_NAMES: Final = frozenset({"fill", "stroke", "color", "stop-color", "flood-color", "lighting-color"})
-"""Attributes that get a colour picker in ``element.explore()``."""
+"""Attributes that get a color picker in ``element.explore()``."""
 TEXT_CONTROL: Final = "text"
 """The control ``element.explore()`` gives the text an element holds."""
 OPACITY_NAMES: Final = frozenset({"opacity", "fill-opacity", "stroke-opacity", "stop-opacity", "flood-opacity"})

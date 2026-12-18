@@ -250,7 +250,7 @@ def _on(properties: Any, tag: str) -> bool:
 
 
 def _run_style(properties: Any, scheme: dict[str, str] | None = None) -> tuple[dict[str, Any], float | None]:
-    """A run's bold, italic, underline, strike, size, colour and font as tspan attributes, plus its size."""
+    """A run's bold, italic, underline, strike, size, color and font as tspan attributes, plus its size."""
     if properties is None:
         return {}, None
     style: dict[str, Any] = {}
@@ -337,7 +337,7 @@ def _picture(holder: Any, parts: Any, x: float, y: float, width: float, height: 
 def _shape(holder: Any, scheme: dict[str, str], x: float, y: float, width: float, height: float) -> Any:
     """A ``<path>`` for a Word shape (preset or custom geometry) with its fill and outline, or None.
 
-    Theme colours come from *scheme*, for the shape's own fills and for its ``<wps:style>`` references.
+    Theme colors come from *scheme*, for the shape's own fills and for its ``<wps:style>`` references.
     """
     properties = next(holder.iter(f"{{{WPS}}}spPr"), None)
     if properties is None:
@@ -346,7 +346,7 @@ def _shape(holder: Any, scheme: dict[str, str], x: float, y: float, width: float
 
 
 def _colour(node: Any, scheme: dict[str, str]) -> str | None:
-    """A run's ``<w:color>`` as ``#rrggbb``: its theme colour (with ``themeTint`` and ``themeShade``) or its value."""
+    """A run's ``<w:color>`` as ``#rrggbb``: its theme color (with ``themeTint`` and ``themeShade``) or its value."""
     if node is None:
         return None
     slot = node.get(_w("themeColor"))

@@ -85,7 +85,7 @@ class TextAccess(_Host):
         """Place every character of the text.
 
         Fonts come from each run's computed style, SVG positioning lists apply
-        (innermost ``tspan`` first) and ``text-anchor`` is honoured per text chunk.
+        (innermost ``tspan`` first) and ``text-anchor`` is honored per text chunk.
 
         Returns
         -------

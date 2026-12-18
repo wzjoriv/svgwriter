@@ -117,7 +117,7 @@ def _rgb(color: Color, ink: bool | None = None) -> str:
 
 
 def _set_color(color: Color) -> str:
-    """``setcmykcolor`` for ink, ``setrgbcolor`` for every other colour."""
+    """``setcmykcolor`` for ink, ``setrgbcolor`` for every other color."""
     return f"{_rgb(color)} {'setcmykcolor' if _ink(color) else 'setrgbcolor'}"
 
 
@@ -192,8 +192,8 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
            dpi: float = FALLBACK_DPI) -> str:
     """EPS (PostScript level 2) at the document's physical size, 96 user units per inch (3/4 point each).
 
-    The document is flattened first, so gradients become solid colours. Images are embedded, and
-    emoji are drawn as masked images (PostScript level 3) since PostScript has no colour fonts.
+    The document is flattened first, so gradients become solid colors. Images are embedded, and
+    emoji are drawn as masked images (PostScript level 3) since PostScript has no color fonts.
 
     Parameters
     ----------

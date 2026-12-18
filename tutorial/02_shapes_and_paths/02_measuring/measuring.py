@@ -1,6 +1,6 @@
 """# Measuring
 
-You will build: a trail with a marker every kilometre, and a lake that knows which campsites are on its shore.
+You will build: a trail with a marker every kilometer, and a lake that knows which campsites are on its shore.
 
 Run it from this folder with ``python measuring.py``, or open ``measuring.ipynb``.
 """
@@ -29,8 +29,8 @@ length = trail.length
 print(f"the trail is {length:.0f} units long")
 
 # %% [markdown]
-# `at_length(d)` finds the point `d` units along the trail. If 60 units is one kilometre, a numbered marker goes
-# every 60 units, its number centred on it as in lesson 1.4.
+# `at_length(d)` finds the point `d` units along the trail. If 60 units is one kilometer, a numbered marker goes
+# every 60 units, its number centered on it as in lesson 1.4.
 
 # %%
 KM = 60
@@ -42,7 +42,7 @@ doc
 
 # %% [markdown]
 # `contains` tests points against a shape, many at once. Forty spots near the lake are picked at random as
-# campsites; the ones that fall in the water are greyed out, the dry ones stay green.
+# campsites; the ones that fall in the water are grayed out, the dry ones stay green.
 
 # %%
 rng = np.random.default_rng(3)

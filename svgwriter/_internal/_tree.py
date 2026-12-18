@@ -27,7 +27,7 @@ def resolve(element: Element, value: Any, *, paint: bool = False) -> Element | N
     value : object
         A reference, ``#id``, ``url(#id)`` text (a paint fallback after it is ignored), or None.
     paint : bool, optional
-        *value* is a paint, so only ``url(#id)`` refers to an element and ``#rrggbb`` stays a colour.
+        *value* is a paint, so only ``url(#id)`` refers to an element and ``#rrggbb`` stays a color.
         Defaults to False.
 
     Returns

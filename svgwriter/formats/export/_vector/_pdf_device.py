@@ -1,7 +1,7 @@
 """
-Ink and profile colours in PDF: the stand-in sRGB colours skia wrote, replaced by device values.
+Ink and profile colors in PDF: the stand-in sRGB colors skia wrote, replaced by device values.
 
-A screen PDF writes ``"cmyk"`` colours as ``DeviceCMYK`` and profile colours in an ``ICCBased`` space holding their
+A screen PDF writes ``"cmyk"`` colors as ``DeviceCMYK`` and profile colors in an ``ICCBased`` space holding their
 profile; a PDF for a press profile writes them as that press's ink (see :mod:`._pdf_cmyk`).
 """
 
@@ -69,7 +69,7 @@ class _Spaces:
         return self.spots[key]
 
     def space(self, color: Color) -> tuple[str, Any] | None:
-        """The resource name and colour space *color* is written in, or None for ``DeviceCMYK``/sRGB."""
+        """The resource name and color space *color* is written in, or None for ``DeviceCMYK``/sRGB."""
         inks = spot_inks(color)
         if inks:
             return self.spot(color, inks)
@@ -119,7 +119,7 @@ def _screen_color(color: Color, stroke: bool, spaces: _Spaces, names: dict[str, 
 
 def shading_colors(objects: dict[int, Any], shading: dict[str, Any], table: DeviceTable,
                    ) -> tuple[list[Color] | None, bool]:
-    """The colours a shading's stand-ins name, and whether all its colours are stand-ins of one space."""
+    """The colors a shading's stand-ins name, and whether all its colors are stand-ins of one space."""
     from ._pdf_rewrite import resolved
 
     values: list[Any] = []
@@ -211,7 +211,7 @@ def _screen_shading(objects: dict[int, Any], value: dict[str, Any], table: Devic
 
 def device_pdf(data: bytes, table: DeviceTable | None, *, spot_only: bool = False,
                kept: dict[bytes, Any] | None = None) -> bytes:
-    """Rewrite a skia PDF so the stand-ins of *table* become device colours, and CMYK images their ink.
+    """Rewrite a skia PDF so the stand-ins of *table* become device colors, and CMYK images their ink.
 
     Spot inks are written in a ``Separation`` or ``DeviceN`` space; with *spot_only* the other stand-ins and the
     images are left for press separation. Otherwise an image whose *kept* entry (see

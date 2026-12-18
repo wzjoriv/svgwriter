@@ -31,7 +31,7 @@ __all__: list[str] = []
 
 @dataclass(frozen=True)
 class _Place:
-    """A named node or coordinate: its centre and, for shaped nodes, the half sizes of its border."""
+    """A named node or coordinate: its center and, for shaped nodes, the half sizes of its border."""
 
     x: float
     y: float
@@ -51,7 +51,7 @@ class _Place:
 
 @dataclass
 class _Context:
-    """What a picture shares between its commands: colours, styles and the nodes named so far."""
+    """What a picture shares between its commands: colors, styles and the nodes named so far."""
 
     colors: dict[str, RGB]
     styles: dict[str, list[Pair]]

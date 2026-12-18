@@ -1,5 +1,5 @@
 """
-Constants for the filter primitives: colour-matrix size, luma weights and the filter operators.
+Constants for the filter primitives: color-matrix size, luma weights and the filter operators.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-CMYK pages: the sRGB colours, gradients and images skia writes, separated through a print profile.
+CMYK pages: the sRGB colors, gradients and images skia writes, separated through a print profile.
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ _RGB, _CMYK = Name("DeviceRGB"), Name("DeviceCMYK")
 
 @dataclass
 class _Separation:
-    """One export's colour work: the conversions made and the objects to add."""
+    """One export's color work: the conversions made and the objects to add."""
 
     target: OutputProfile
     intent: str | None
@@ -58,7 +58,7 @@ class _Separation:
     profiles: dict[bytes, Ref] = field(default_factory=dict)
 
     def profile(self, data: bytes, components: int) -> list[Any]:
-        """An ``ICCBased`` colour space for profile *data*, its stream added once."""
+        """An ``ICCBased`` color space for profile *data*, its stream added once."""
         if data not in self.profiles:
             self.profiles[data] = self.add(stream_object({"N": components}, data, compress=True))
         return [Name("ICCBased"), self.profiles[data]]
@@ -69,13 +69,13 @@ class _Separation:
         return Ref(self.first_new + len(self.added) - 1)
 
     def srgb(self) -> list[Any]:
-        """The sRGB colour space, for what cannot be separated here and is left to the press."""
+        """The sRGB color space, for what cannot be separated here and is left to the press."""
         from ...._internal._color._icc_output import output_profile
 
         return self.profile(output_profile("srgb").data, 3)
 
     def ink(self, rgb: Iterable[tuple[float, float, float]]) -> None:
-        """Convert every colour not seen yet in one LittleCMS call."""
+        """Convert every color not seen yet in one LittleCMS call."""
         from ...._internal._color._icc_output import colors_to_profile
 
         missing = sorted({color for color in rgb if color not in self.colors
@@ -139,7 +139,7 @@ def kept_images(documents: Iterable[Document], *, ink_only: bool = False) -> dic
 
 def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
             kept: dict[bytes, Any] | None = None, device: DeviceTable | None = None) -> bytes:
-    """Rewrite a skia PDF so its page colours are CMYK ink for *target*.
+    """Rewrite a skia PDF so its page colors are CMYK ink for *target*.
 
     Solid fills and strokes (``rg``/``RG``) become ``k``/``K``, gradient shadings and images
     become ``DeviceCMYK``; the profile itself is declared by the output intent added after this.
@@ -158,7 +158,7 @@ def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
     kept : dict of bytes to bytes, optional
         Original JPEG files by pixel digest, from :func:`kept_images`. Defaults to None.
     device : DeviceTable, optional
-        The stand-ins of ink and profile colours, written as *target* ink directly. Defaults to None.
+        The stand-ins of ink and profile colors, written as *target* ink directly. Defaults to None.
 
     Returns
     -------
@@ -328,7 +328,7 @@ def kept_original(stream: Stream, kept: dict[bytes, Any]) -> Any:
 
 
 def ink_stream(info: dict[str, Any], pixels: Any, space: Any) -> bytes:
-    """An image stream holding CMYK *pixels* as 8-bit ink in colour *space*."""
+    """An image stream holding CMYK *pixels* as 8-bit ink in color *space*."""
     values = np.clip(np.rint(pixels.to_array() * 255.0), 0, 255).astype(np.uint8)
     plain = {key: value for key, value in info.items() if key not in ("Filter", "Length", "DecodeParms")}
     return stream_object({**plain, "ColorSpace": space}, np.ascontiguousarray(values).tobytes(), compress=True)
@@ -392,7 +392,7 @@ def _kept_jpeg(info: dict[str, Any], jpeg: bytes, separation: _Separation) -> by
 
 
 def _jpeg_layout(data: bytes) -> tuple[int, bool]:
-    """The number of colour components of a JPEG and whether an Adobe marker says CMYK is stored inverted."""
+    """The number of color components of a JPEG and whether an Adobe marker says CMYK is stored inverted."""
     position, components, adobe = 2, 0, False
     while position + 4 <= len(data) and data[position] == 0xFF:
         marker = data[position + 1]

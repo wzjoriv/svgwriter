@@ -73,7 +73,7 @@ def transform_points(matrix: np.ndarray, points: np.ndarray) -> np.ndarray:
 
 
 def face_normals(polygons: np.ndarray) -> np.ndarray:
-    """Unnormalised normals of polygons ``(M, K, 3)`` by Newell's method (counter-clockwise faces point at you).
+    """Unnormalized normals of polygons ``(M, K, 3)`` by Newell's method (counter-clockwise faces point at you).
 
     Examples
     --------

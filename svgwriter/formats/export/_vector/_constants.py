@@ -307,7 +307,7 @@ SAMPLES_PER_UNIT: Final = 1024
 SAMPLES_RANGE: Final = (256, 32768)
 """The fewest and most samples along one input of a rebuilt function."""
 SAMPLED_GRID: Final = 256
-"""Samples along each input of a two-input function whose colour depends on both."""
+"""Samples along each input of a two-input function whose color depends on both."""
 SAMPLED_BITS: Final = 16
 MASK_LUMA: Final = (0.3, 0.59, 0.11)
 """The weights of red, green and blue in the luminosity of a soft mask (PDF's DeviceRGB to DeviceGray)."""
@@ -354,7 +354,7 @@ ROOT_RE: Final = re.compile(rb"/Root\s+(\d+)\s+0\s+R")
 TRAILER_SIZE_RE: Final = re.compile(rb"/Size\s+(\d+)")
 TRAILER_INFO_RE: Final = re.compile(rb"/Info\s+\d+\s+0\s+R")
 PDF_OUTPUT_INTENTS: Final = {"RGB": (b"GTS_PDFA1", b"sRGB IEC61966-2.1"), "CMYK": (b"GTS_PDFX", b"Custom")}
-"""Per profile colour space: the output intent subtype and its output condition identifier."""
+"""Per profile color space: the output intent subtype and its output condition identifier."""
 PDF_ICC_COMPONENTS: Final = {"RGB": 3, "CMYK": 4}
 RGB_COLOR_OPERATORS: Final = frozenset({b"rg", b"RG"})
 SPACE_OPERATORS: Final = frozenset({b"cs", b"CS"})

@@ -1,6 +1,6 @@
 """# Custom themes
 
-You will build: your own brand theme made from a built-in one, with colours that follow each other, and a
+You will build: your own brand theme made from a built-in one, with colors that follow each other, and a
 theme kept in a TOML file.
 
 Run it from this folder with ``python custom_themes.py``, or open ``custom_themes.ipynb``.
@@ -47,9 +47,9 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
 card("dark")
 
 # %% [markdown]
-# `replace` makes a new theme from an existing one: here the dark theme with a pink main colour and a serif font.
+# `replace` makes a new theme from an existing one: here the dark theme with a pink main color and a serif font.
 # A value starting with `=` works like a spreadsheet formula, so `"=readable({palette.primary})"` picks a text
-# colour that stays readable on the pink. A role can carry an `effect` too: the title gets a short long shadow
+# color that stays readable on the pink. A role can carry an `effect` too: the title gets a short long shadow
 # and the cards float higher, with a pink edge. Roles nest: inside `"arrow"`, the mappings `"line"` and `"head"` are
 # the roles `arrow.line` and `arrow.head`, and both inherit the `opacity` set on `arrow` itself.
 

@@ -242,26 +242,26 @@ SYSTEM_COLORS: Final = {name.lower(): value for name, value in {
     "ThreeDLightShadow": (255, 255, 255), "ThreeDShadow": (148, 148, 148), "Window": (223, 223, 223),
     "WindowFrame": (196, 196, 196), "WindowText": (0, 0, 0),
 }.items()}
-"""The CSS2 system colours SVG 1.1 accepts (``fill="ButtonFace"``), which follow the viewer's interface; a still
+"""The CSS2 system colors SVG 1.1 accepts (``fill="ButtonFace"``), which follow the viewer's interface; a still
 picture has none, so they take one neutral light theme. Keys are lower case, as the names are case-insensitive."""
 
 CHANNEL_MAX: Final = 255
 COLOR_CHANNELS: Final = 3
 CMYK_CHANNELS: Final = ("c", "m", "y", "k")
-"""The channels of ``"cmyk"`` colours: cyan, magenta, yellow and black ink."""
+"""The channels of ``"cmyk"`` colors: cyan, magenta, yellow and black ink."""
 BLACK_NAMES: Final = frozenset({"k", "black"})
 """Channel names (any case) that are black ink, kept alone on its plate by perceptual operations."""
 INK_TOLERANCE: Final = 1e-6
-"""Ink at or below which a channel counts as empty, so a colour is black ink only."""
+"""Ink at or below which a channel counts as empty, so a color is black ink only."""
 COMPACT_LIMIT: Final = 4096
-"""Largest 1-D alpha array checked for being uniform (and then kept as one float) when a colour array is made."""
+"""Largest 1-D alpha array checked for being uniform (and then kept as one float) when a color array is made."""
 EQUAL_DECIMALS: Final = 9
-"""Decimals channels and alpha are rounded to for ``==`` and ``hash``, so float noise does not split equal colours."""
+"""Decimals channels and alpha are rounded to for ``==`` and ``hash``, so float noise does not split equal colors."""
 FLOAT32_TOLERANCE: Final = 1e-6
 """How far apart ``float32`` channels (image pixels) may be and still compare equal."""
-"""Channels of a colour in any CSS colour space, before alpha."""
+"""Channels of a color in any CSS color space, before alpha."""
 GAMUT_JND: Final = 0.02
-"""Just noticeable OKLab distance below which CSS Color 4 gamut mapping accepts a clipped colour."""
+"""Just noticeable OKLab distance below which CSS Color 4 gamut mapping accepts a clipped color."""
 GAMUT_EPSILON: Final = 0.0001
 """Chroma precision at which CSS Color 4 gamut mapping stops its search."""
 GAMUT_STEPS: Final = 24
@@ -278,9 +278,9 @@ LUMA_WEIGHTS: Final = (0.2126, 0.7152, 0.0722)
 FUNCTION_RE: Final = re.compile(r"^(rgba?|hsla?|hsva?|hwb|lab|lch|oklab|oklch|color|device-cmyk)\(\s*(.*?)\s*\)$")
 ICC_RE: Final = re.compile(r"\s+(icc-color\([^)]*\))\s*$")
 ICC_FUNCTION: Final = "icc-color("
-"""How colour text that is only an ICC colour starts."""
+"""How color text that is only an ICC color starts."""
 DEVICE_CMYK: Final = "device-cmyk("
-"""How the ink part of colour text starts, alone or after an sRGB fallback."""
+"""How the ink part of color text starts, alone or after an sRGB fallback."""
 
 SRGB_DECODE_THRESHOLD: Final = 0.04045
 SRGB_ENCODE_THRESHOLD: Final = 0.0031308
@@ -296,18 +296,18 @@ PERCENT_REFERENCE: Final = {
 COLOR_SPACES: Final = frozenset({"srgb", "srgb-linear", "display-p3", "a98-rgb", "rec2020", "xyz", "xyz-d65",
                                  "xyz-d50"})
 CSS_SPACE_NAMES: Final = {"xyz": "xyz-d65"}
-"""``color()`` spaces CSS names differently from the colour space they mean."""
+"""``color()`` spaces CSS names differently from the color space they mean."""
 COLOR_SPACE_NAMES: Final = {"srgb": "srgb", "srgb-linear": "srgb-linear", "display-p3": "display-p3",
                             "a98-rgb": "a98-rgb", "rec2020": "rec2020", "lab": "lab", "oklab": "oklab",
                             "xyz": "xyz-d65", "xyz-d65": "xyz-d65", "xyz-d50": "xyz-d50", "hsl": "hsl", "hwb": "hwb",
                             "lch": "lch", "oklch": "oklch"}
-"""Each CSS ``color-mix()`` space name and the colour space it means."""
+"""Each CSS ``color-mix()`` space name and the color space it means."""
 CSS_FALLBACK_SPACE: Final = "oklch"
-"""Where ``to_css()`` writes a colour of a registered space CSS cannot name: it has no gamut, so nothing is lost."""
+"""Where ``to_css()`` writes a color of a registered space CSS cannot name: it has no gamut, so nothing is lost."""
 PROFILE_SPACE_INTENT: Final = "relative"
-"""The LittleCMS intent of a colour space made from an ICC profile: colorimetric, so values round-trip."""
+"""The LittleCMS intent of a color space made from an ICC profile: colorimetric, so values round-trip."""
 SPACE_PREVIEW_STEPS: Final = 16
-"""Swatches per channel in a colour space's preview."""
+"""Swatches per channel in a color space's preview."""
 SPACE_PREVIEW_CELL: Final = 10
 """The side of one preview swatch, in px."""
 BUILTIN_PROFILES: Final = {"srgb": "sRGB", "display-p3": "Display P3"}

@@ -65,7 +65,7 @@ def spaced_point_type() -> type:
 
         Arithmetic keeps the space, so ``a.center + (0, 8)`` still converts on assignment; mixing points of
         two different spaces gives a plain point. Lengths added to it count in the space's user units, so
-        on a millimetre page ``a.center + (mm(1), mm(1))`` moves one unit.
+        on a millimeter page ``a.center + (mm(1), mm(1))`` moves one unit.
         """
 
         _space: Any
@@ -130,7 +130,7 @@ class SpacedFloat(float):
 
 
 def _in_space(other: object, point: Any) -> object:
-    """*other* with its lengths turned into the user units of *point*'s space (a millimetre page counts mm)."""
+    """*other* with its lengths turned into the user units of *point*'s space (a millimeter page counts mm)."""
     from ..model.units.lengths import Length
 
     items = other if isinstance(other, (tuple, list)) else (other,)

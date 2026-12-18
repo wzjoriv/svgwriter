@@ -1,4 +1,4 @@
-"""Color with a shape: arrays of colours matching single colours element by element."""
+"""Color with a shape: arrays of colors matching single colors element by element."""
 
 from __future__ import annotations
 

@@ -201,7 +201,7 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
     classes, so the result can be edited and written back out. Attributes in
     other namespaces keep the prefix the source declared (``inkscape:label``),
     and those declarations stay on the root, so writing the tree again uses the
-    same prefixes. Inkscape rotation centres (``inkscape:transform-center-x`` and
+    same prefixes. Inkscape rotation centers (``inkscape:transform-center-x`` and
     ``-y``) become the element's :attr:`~svgwriter.model.elements.Transformable.anchor`. Equation groups (``data-latex``, ``data-mathml``,
     ``data-asciimath``) open as :class:`~svgwriter.math.Equation`. Inkscape layers open
     as :class:`~svgwriter.Layer`, connectors as :class:`~svgwriter.Connector`, and stars, polygons and

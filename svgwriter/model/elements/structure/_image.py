@@ -68,7 +68,7 @@ class Image(
     alpha : array or float, optional
         Separate alpha, broadcastable to ``(H, W)``. Defaults to None.
     space : str, optional
-        The colour space of an array `source`: a CSS space such as ``"display-p3"``, ``"lab"`` or
+        The color space of an array `source`: a CSS space such as ``"display-p3"``, ``"lab"`` or
         ``"oklch"`` in its CSS units, or ``"cmyk"``; see :meth:`Pixels.from_array`. Pixels are
         stored as sRGB. Defaults to ``"srgb"``.
     profile : bytes, optional
@@ -92,7 +92,7 @@ class Image(
     Notes
     -----
     The channels are stored as ``float32`` ``(H, W, C)`` sRGB (``C`` is 1 for grayscale,
-    else 3; read with :meth:`to_array`), kept unclipped so colours outside the sRGB gamut survive edits
+    else 3; read with :meth:`to_array`), kept unclipped so colors outside the sRGB gamut survive edits
     until the pixels are encoded, and ``alpha`` is the scalar ``1.0`` when fully opaque, else a float or a
     ``float32`` array that broadcasts against the pixels, kept in the shape
     given (a row, column or full grid). :attr:`color` is the pixels as a ``(H, W)``
@@ -452,12 +452,12 @@ class Image(
 
     def to_array(self, space: PixelSpace | None = None, *, alpha: bool = False, profile: bytes | None = None,
                  channel: str | None = None) -> np.ndarray:
-        """Read the pixels back as an array in a colour space.
+        """Read the pixels back as an array in a color space.
 
         Parameters
         ----------
         space : str, optional
-            A CSS colour space such as ``"oklch"`` or ``"lab"``, or ``"cmyk"``. Defaults to None, the
+            A CSS color space such as ``"oklch"`` or ``"lab"``, or ``"cmyk"``. Defaults to None, the
             pixels' own space: the stored channels (one for grayscale sRGB).
         alpha : bool, optional
             Append alpha as the last channel. Defaults to False.

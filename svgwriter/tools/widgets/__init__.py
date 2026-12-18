@@ -3,7 +3,7 @@
 A control is pure data (:class:`Slider`, :class:`Segmented`, :class:`ColorPicker`, ...), so one declaration
 drives a notebook panel (:func:`explore`, the ``widget`` extra), the form of ``svgwriter preview`` and an
 animation over time (:func:`sweep`). Shorthands stand in for controls: ``(0, 10)`` is a slider,
-``["a", "b"]`` a row of buttons, ``True`` a toggle and ``"#ff6347"`` a colour picker.
+``["a", "b"]`` a row of buttons, ``True`` a toggle and ``"#ff6347"`` a color picker.
 
 Example
 -------

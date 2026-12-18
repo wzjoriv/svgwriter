@@ -1,4 +1,4 @@
-"""Physical units through layout, attributes and export: an A4 page laid out in millimetres."""
+"""Physical units through layout, attributes and export: an A4 page laid out in millimeters."""
 
 import io
 import re

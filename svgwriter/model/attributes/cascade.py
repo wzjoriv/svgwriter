@@ -106,7 +106,7 @@ _NONE: Final[dict[str, str]] = {}
 
 
 def _declarations(element: Element, rules: RuleSet) -> dict[str, str]:
-    """The matched declarations, shared and read-only; memoised on the element while nothing they depend on changes."""
+    """The matched declarations, shared and read-only; memoized on the element while nothing they depend on changes."""
     if not rules:
         return _NONE
     attributes = element.attributes

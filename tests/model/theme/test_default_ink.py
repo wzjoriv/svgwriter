@@ -1,4 +1,4 @@
-"""Lines nothing strokes are drawn in the theme's foreground colour when the document is written."""
+"""Lines nothing strokes are drawn in the theme's foreground color when the document is written."""
 
 import numpy as np
 

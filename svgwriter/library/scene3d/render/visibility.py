@@ -1,7 +1,7 @@
 """
 Which faces turn to the camera (back-face culling), and the painter's sort of ``visibility="sort"``.
 
-The sort paints by the distance of each face's farthest corner, farthest first (then by its centre), so
+The sort paints by the distance of each face's farthest corner, farthest first (then by its center), so
 large floors and walls go down before what stands on them. It is right for separate convex objects on a
 ground and can be wrong for long faces that interleave; ``visibility="exact"`` (:mod:`.bsp`) is always right.
 """
@@ -53,9 +53,9 @@ def facing(polygons: np.ndarray, camera: Camera, *, double_sided: bool = False) 
 
 
 def paint_order(distances: np.ndarray) -> np.ndarray:
-    """Indices that paint faces farthest first, from rows of ``(farthest corner, centre)`` distances.
+    """Indices that paint faces farthest first, from rows of ``(farthest corner, center)`` distances.
 
-    Ties on the farthest corner go to the farther centre; full ties keep their order.
+    Ties on the farthest corner go to the farther center; full ties keep their order.
 
     Examples
     --------

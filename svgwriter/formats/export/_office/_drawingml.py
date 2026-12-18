@@ -25,7 +25,7 @@ def _a(tag: str) -> str:
 
 
 def _at(stops: list[tuple[float, Rgba]], t: float) -> Rgba:
-    """The padded colour of a stop list at offset *t*."""
+    """The padded color of a stop list at offset *t*."""
     if t <= stops[0][0]:
         return stops[0][1]
     for (o0, c0), (o1, c1) in zip(stops, stops[1:], strict=False):
@@ -64,7 +64,7 @@ def gradient_xml(shading: Shading, box: BBox, opacity: float) -> str:
     -------
     str
         The fill, with its namespace declared. Linear gradients are exact;
-        radial ones are centred on the gradient centre and reach its radius.
+        radial ones are centered on the gradient center and reach its radius.
 
     Examples
     --------

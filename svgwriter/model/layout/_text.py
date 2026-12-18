@@ -58,7 +58,7 @@ class TextBlock(Layout, BaselinePoints):
     Words wrap at spaces to the block's `width`, its `max_width`, or the width a stack gives it
     (a :class:`VStack` with a width, a crowded :class:`HStack`); newlines always
     break. Lines are measured with the font that renders them. Font settings (``font_size``,
-    ``font_family``, ...) go on the block and the text inherits them; the text colour is
+    ``font_family``, ...) go on the block and the text inherits them; the text color is
     `text_fill`, since `fill` and `stroke` paint the block's box as on every layout. See
     :class:`Layout` for `padding`, the size options and the box parameters.
 

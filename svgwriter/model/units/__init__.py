@@ -1,7 +1,7 @@
 """
 Lengths, angles and their units: ``svg.mm(5)``, ``5 * svg.inch``, ``svg.Length``, ``svg.Angle``, ``svg.Quantity``.
 
-Units SVG has no suffix for (metres, feet, miles, ...) are written in the nearest SVG unit, so every value
+Units SVG has no suffix for (meters, feet, miles, ...) are written in the nearest SVG unit, so every value
 converts back to SVG.
 """
 

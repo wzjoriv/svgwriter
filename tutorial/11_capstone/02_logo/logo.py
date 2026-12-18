@@ -9,7 +9,7 @@ Run it from this folder with ``python logo.py``, or open ``logo.ipynb``.
 import svgwriter as svg
 
 # %% [markdown]
-# The logo is a function of a theme, so its colours come from the theme's palette. With a single ink
+# The logo is a function of a theme, so its colors come from the theme's palette. With a single ink
 # (the `mono` theme) the mark is cut out of the tile instead.
 
 # %%
@@ -29,7 +29,7 @@ def logo(theme: svg.Theme | str = "light") -> svg.Document:
     Returns
     -------
     Document
-        A ``SIZE x SIZE`` drawing centred on the origin.
+        A ``SIZE x SIZE`` drawing centered on the origin.
     """
     palette = svg.Theme.of(theme).palette
     doc = svg.Document(root=svg.Svg(view_box=(-SIZE / 2, -SIZE / 2, SIZE, SIZE)))

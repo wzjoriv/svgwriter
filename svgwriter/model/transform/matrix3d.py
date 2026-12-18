@@ -69,8 +69,6 @@ class Matrix3D:
             raise ValueError(f"a Matrix3D has 16 entries, got {len(values)}")
         object.__setattr__(self, "values", values)
 
-    # constructors -------------------------------------------------------------------------------
-
     @classmethod
     def from_array(cls, array: object) -> Matrix3D:
         """A matrix from a ``(4, 4)`` array (rows first).
@@ -308,8 +306,6 @@ class Matrix3D:
             raise ValueError(f"perspective distance must be positive, got {distance}")
         return cls((1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0 / distance, 1.0))
 
-    # algebra --------------------------------------------------------------------------------------
-
     def __array__(self, dtype: DTypeLike | None = None, copy: object = None) -> np.ndarray:
         return np.array(self.values, dtype=dtype or float).reshape(4, 4)
 
@@ -433,7 +429,7 @@ class Matrix3D:
         Returns
         -------
         Matrix
-            The local linearisation.
+            The local linearization.
 
         Examples
         --------

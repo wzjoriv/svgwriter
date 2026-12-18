@@ -101,7 +101,7 @@ def paint_tree(
     """Paint the tree under *root* onto any skia canvas (raster, PDF, ...).
 
     Text becomes outlines (or real glyphs with *native_text*) and embedded images are drawn in
-    paint order; colour glyphs (emoji), which have no outlines, are always drawn as real glyphs.
+    paint order; color glyphs (emoji), which have no outlines, are always drawn as real glyphs.
     The other arguments match :func:`render_tree`.
 
     Parameters
@@ -121,7 +121,7 @@ def paint_tree(
     view_box : ViewBox, optional
         Replace the root's ``viewBox`` while drawing. Defaults to None.
     native_text : bool, optional
-        Draw text that a canvas can reproduce exactly (plain colours, no filter or mask) as real
+        Draw text that a canvas can reproduce exactly (plain colors, no filter or mask) as real
         glyphs, so a PDF canvas keeps it selectable. Defaults to False.
     pad_spreads : bool, optional
         Unroll reflecting and repeating gradients into plain stops, which a PDF canvas writes as

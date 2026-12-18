@@ -45,7 +45,7 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
     document : Document or sequence of Document
         The drawing, or several drawings for one slide each. A deck has a
         single slide size, so it fits the widest and tallest drawing and
-        smaller drawings are centred on their slides.
+        smaller drawings are centered on their slides.
     fallback : {"image", "drop"}, optional
         What happens to filters and masks, which PowerPoint cannot draw: ``"image"`` places a picture of the
         element as it looks, ``"drop"`` keeps it as a shape without the effect. Defaults to "image".
@@ -72,7 +72,7 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
     Patterns become their tiles, as in the other vector exports; pictures keep
     their place among the shapes. SMIL animations become slide effects that
     start with the slide at their own ``begin``: fades, show and hide, motion
-    (translations and paths), rotation, scale and fill or stroke colour
+    (translations and paths), rotation, scale and fill or stroke color
     changes, with duration, repeats and an approximated ease. Shapes with an
     entrance effect are drawn visible, as PowerPoint hides them until it plays.
     PowerPoint draws no ligatures, so ``font_variant_ligatures`` has no effect
@@ -101,7 +101,7 @@ def read_pptx(data: bytes, *, slide: int | None = 0) -> Document | list[Document
     Freeform and preset shapes (rectangles, rounded rectangles, ellipses,
     lines) become paths with their solid fill and outline, pictures become
     images and text boxes become text, and slide effects (fades, appear and
-    disappear, motion paths, spins, grow and shrink, colour changes) become
+    disappear, motion paths, spins, grow and shrink, color changes) become
     ``element.animate`` presets timed from the start of the slide, click
     steps following one another.
 
@@ -248,7 +248,7 @@ def read_docx(data: bytes) -> Document:
     ``Title`` and ``Heading 1``-``6`` paragraphs are bold at the heading
     sizes, bulleted and numbered list paragraphs get a bullet or their
     number indented by list level, and line breaks start new lines. Each
-    run's bold, italics, underline, strike-through, size, colour and font
+    run's bold, italics, underline, strike-through, size, color and font
     become a styled ``<tspan>``. Inline pictures and shapes take their
     place in the flow; floating (anchored) ones keep their offset, and
     the text of floating text boxes comes back where the box sat.

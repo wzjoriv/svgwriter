@@ -119,7 +119,7 @@ def sample(item: Geometry, count: int) -> np.ndarray:
 def distribute(shapes: Sequence[T], along: Geometry, *, orient: bool = True) -> list[T]:
     """Move shapes to evenly spaced places along a path.
 
-    Each shape's anchor (its centre unless set otherwise) lands on its place;
+    Each shape's anchor (its center unless set otherwise) lands on its place;
     places are spaced as in `sample`. The shapes are moved in place.
 
     Parameters

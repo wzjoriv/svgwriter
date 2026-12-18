@@ -32,7 +32,7 @@ F = TypeVar("F", bound=Callable[..., Any])
 
 
 def is_color(value: Any) -> bool:
-    """Whether *value* is a :class:`~svgwriter.Color` or a ``#``-colour string."""
+    """Whether *value* is a :class:`~svgwriter.Color` or a ``#``-color string."""
     if isinstance(value, Color):
         return True
     if not isinstance(value, str) or not value.startswith("#"):
@@ -84,12 +84,12 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     a :class:`Control`                           itself
     ``True`` / ``False``                         :class:`Toggle`
     ``(0, 10)``, ``(0, 1, 0.1)``                 :class:`Slider` (:class:`IntSlider` for ints)
-    ``(svg.mm(0), svg.mm(20))``                  :class:`Slider` in millimetres
+    ``(svg.mm(0), svg.mm(20))``                  :class:`Slider` in millimeters
     ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value, at least 100 (1 for a fraction)
     ``"#ff6347"``, a :class:`~svgwriter.Color`   :class:`ColorPicker`
     any other str                                :class:`Text`
     ``["a", "b"]``, ``{"label": value}``         :class:`Segmented` up to 4 options, else :class:`Dropdown`
-    a list of colours                            :class:`Swatches`
+    a list of colors                             :class:`Swatches`
     ===========================================  ==========================================
 
     Parameters
@@ -259,7 +259,7 @@ def _inferred(parameters: Mapping[str, inspect.Parameter]) -> dict[str, Control]
 
 
 def controls_of(function: Callable[..., Any], *, infer: bool = True, **specs: Any) -> dict[str, Control]:
-    """The controls of *function*: those declared with :func:`controls`, then *specs*, labelled by name.
+    """The controls of *function*: those declared with :func:`controls`, then *specs*, labeled by name.
 
     With *infer*, controls are also inferred from the function's keyword defaults where a shorthand matches
     (``size=40`` gives a slider, ``glow=False`` a toggle); declared and given controls win over inferred ones

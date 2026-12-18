@@ -1,5 +1,5 @@
 """
-Arrays in and out of :class:`~svgwriter.model.elements.structure.Pixels`: any colour space, split or joined alpha.
+Arrays in and out of :class:`~svgwriter.model.elements.structure.Pixels`: any color space, split or joined alpha.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ __all__ = ["PixelArrays", "PixelSpace"]
 
 
 class PixelArrays:
-    """Making pixels from arrays and colours, and reading them back in any colour space."""
+    """Making pixels from arrays and colors, and reading them back in any color space."""
 
     __slots__ = ()
 
@@ -53,7 +53,7 @@ class PixelArrays:
             A ``(H, W)`` :class:`~svgwriter.Color` array, which brings its own space and alpha, or
             ``(H, W)`` or ``(H, W, 1|2|3|4)`` sRGB values, floats or ``uint8``
             (``0..255``). Two and four channels carry alpha last. Floats may
-            leave ``0..1`` (colours outside the sRGB gamut); they are kept
+            leave ``0..1`` (colors outside the sRGB gamut); they are kept
             and only clipped when encoded. Pixels are copied, keeping their
             alpha unless `alpha` replaces it. In another `space` the array is
             ``(H, W, n)`` or ``(H, W, n + 1)`` with alpha last.
@@ -64,7 +64,7 @@ class PixelArrays:
             broadcasts against ``(H, W, 1)``. Kept in the shape given.
             Defaults to None.
         space : str, optional
-            The colour space of the array: a CSS space (``"srgb"``,
+            The color space of the array: a CSS space (``"srgb"``,
             ``"srgb-linear"``, ``"display-p3"``, ``"a98-rgb"``, ``"rec2020"``,
             ``"lab"``, ``"lch"``, ``"oklab"``, ``"oklch"``, ``"hsl"``,
             ``"hwb"``, ``"xyz"``, ``"xyz-d65"``, ``"xyz-d50"``) in its CSS
@@ -162,12 +162,12 @@ class PixelArrays:
 
     def to_array(self, space: PixelSpace | None = None, *, alpha: bool = False, profile: bytes | None = None,
                  channel: str | None = None) -> np.ndarray:
-        """Read the pixels back as an array in a colour space.
+        """Read the pixels back as an array in a color space.
 
         Parameters
         ----------
         space : str, optional
-            A CSS colour space or ``"cmyk"``, as in :meth:`from_array`. Defaults to None, the pixels' own
+            A CSS color space or ``"cmyk"``, as in :meth:`from_array`. Defaults to None, the pixels' own
             space: the stored channels (one for grayscale sRGB). Other spaces are converted, with three
             channels (CMYK four).
         alpha : bool, optional
@@ -183,7 +183,7 @@ class PixelArrays:
         -------
         numpy.ndarray
             A new ``float32`` ``(H, W, C)`` array in the space's units (``(H, W)`` with `channel`). Nothing is
-            clipped, so wide-gamut colours survive a round trip through :meth:`from_array`.
+            clipped, so wide-gamut colors survive a round trip through :meth:`from_array`.
 
         Raises
         ------
@@ -227,7 +227,7 @@ class PixelArrays:
         return np.concatenate([values, plane], axis=2)
 
     def grayscale(self) -> Pixels:
-        """The grey of the same perceived lightness, pixel by pixel, as one channel.
+        """The gray of the same perceived lightness, pixel by pixel, as one channel.
 
         Each pixel keeps its OKLab lightness and loses its chroma, as in
         :meth:`Color.grayscale`; alpha is kept.

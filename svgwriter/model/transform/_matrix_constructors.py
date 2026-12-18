@@ -83,7 +83,7 @@ class MatrixConstructors:
         degrees : float
             Angle in degrees; positive is clockwise in SVG's y-down coordinates.
         about : (float, float) or Point, optional
-            Centre of rotation. Defaults to the origin.
+            Center of rotation. Defaults to the origin.
 
         Returns
         -------

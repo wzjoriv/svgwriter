@@ -183,7 +183,7 @@ def rasterize(
         viewport size in user units. Defaults to None.
     padding : float, optional
         Margin around the drawing in its own (``viewBox``) units; with
-        *pixels* the padded drawing is fitted and centred. Defaults to 0.0.
+        *pixels* the padded drawing is fitted and centered. Defaults to 0.0.
     background : color, optional
         Painted under the drawing; transparent when omitted. Defaults to None.
     snapshot : bool, optional

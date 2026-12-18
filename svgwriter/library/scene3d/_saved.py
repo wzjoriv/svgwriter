@@ -41,12 +41,12 @@ def _kinds() -> dict[str, type]:
 
 
 def value_data(value: Any) -> Any:
-    """A colour or plain attribute value as JSON data (colours as ``{"rgba": [...]}``, tuples as lists).
+    """A color or plain attribute value as JSON data (colors as ``{"rgba": [...]}``, tuples as lists).
 
     Raises
     ------
     TypeError
-        If the value is not a number, text, boolean, None, colour or tuple of numbers.
+        If the value is not a number, text, boolean, None, color or tuple of numbers.
 
     Examples
     --------

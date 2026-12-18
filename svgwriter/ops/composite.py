@@ -107,7 +107,7 @@ def _resolve_operator(operator: Operator) -> CompositeOperator | BlendMode:
 
 
 def _rgba(value: object) -> np.ndarray:
-    """Straight RGBA of an array, :class:`Pixels` or colour array (alpha 1 where none is given)."""
+    """Straight RGBA of an array, :class:`Pixels` or color array (alpha 1 where none is given)."""
     if isinstance(value, Pixels):
         return value.rgba()
     if isinstance(value, Color):
@@ -131,9 +131,9 @@ def composite_rgba(
     Parameters
     ----------
     source : numpy.ndarray, Color or Pixels
-        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms), or colours or pixels.
+        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms), or colors or pixels.
     backdrop : numpy.ndarray, Color or Pixels
-        ``(..., 4)`` RGBA underneath (``B``), or colours or pixels.
+        ``(..., 4)`` RGBA underneath (``B``), or colors or pixels.
     operator : CompositeOperator, BlendMode or str, optional
         How to combine them, as in ``feComposite`` and ``feBlend``. Defaults to ``"over"``.
     k : sequence of float, optional

@@ -123,7 +123,7 @@ def read_slide_guides(slide: Any) -> list[Guide]:
     Returns
     -------
     list of Guide
-        Horizontal and vertical guides with their labels and colours, in the order stored.
+        Horizontal and vertical guides with their labels and colors, in the order stored.
 
     Examples
     --------

@@ -99,7 +99,7 @@ def test_a_marker_preset_name_takes_the_line_stroke_and_still_shares():
     doc = svg.Document(100, 30)
     for y, color in ((5, "red"), (15, "blue"), (25, "red")):
         doc.line(0, y, 90, y, stroke=color, stroke_width=4, marker_end="arrow")
-    doc.to_string()  # the colours are settled when the document is written
+    doc.to_string()  # the colors are settled when the document is written
     heads = [marker[0] for marker in doc.root.find_all(svg.Marker)]
     assert [head.fill.hex for head in heads] == ["#ff0000", "#0000ff"]
     pixels = doc.rasterize(background="white")

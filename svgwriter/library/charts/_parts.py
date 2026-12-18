@@ -220,7 +220,7 @@ def _swatch(shape: str, index: int, x: float, y: float, highlight: set[int]) -> 
 
 @component("charts.legend")
 class Legend(Group):
-    """Swatches and names of chart series, in the same theme colours as the chart.
+    """Swatches and names of chart series, in the same theme colors as the chart.
 
     Parameters
     ----------
@@ -231,13 +231,13 @@ class Legend(Group):
     direction : {"vertical", "horizontal"}, optional
         Entries in a column or a row. Defaults to "vertical".
     highlight : int, str or list, optional
-        Series to show in the accent colour, the rest greyed, as the chart's own ``highlight``.
+        Series to show in the accent color, the rest grayed, as the chart's own ``highlight``.
         Defaults to None.
     series : list of int, optional
-        Colour slot of each entry (0 is ``chart.series.1``). Defaults to None (entry order).
+        Color slot of each entry (0 is ``chart.series.1``). Defaults to None (entry order).
     highlight_among : list of int, optional
-        Positions of the entries `highlight` acts on: those it does not pick are greyed, the others keep their
-        colour (a plot's legend, where one layer highlights). Defaults to None (every entry).
+        Positions of the entries `highlight` acts on: those it does not pick are grayed, the others keep their
+        color (a plot's legend, where one layer highlights). Defaults to None (every entry).
 
     Examples
     --------

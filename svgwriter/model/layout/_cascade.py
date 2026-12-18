@@ -40,7 +40,7 @@ def _angles(rotate: float | tuple[float, float]) -> float | tuple[float, float]:
 class Cascade(Layout):
     """Children piled one over the next with a step between them, like a fanned deck of cards or a stack of parcels.
 
-    Each child's centre sits `offset` further than the one before; later children paint over earlier
+    Each child's center sits `offset` further than the one before; later children paint over earlier
     ones, or under them with `reverse`. `rotate` turns every child by one angle, or each by its own
     angle picked at random in a range (the same angles every time for one `seed`). See :class:`Layout`
     for `padding`, the size options and the box parameters (`fill`, `stroke`, `radius`, `shadow`).
@@ -50,12 +50,12 @@ class Cascade(Layout):
     *children : Element
         The content, first at the start of the pile.
     offset : (length, length), optional
-        Step from one child's centre to the next, right and down; negative steps pile up or left.
+        Step from one child's center to the next, right and down; negative steps pile up or left.
         Defaults to ``(8, 8)``.
     reverse : bool, optional
         Paint earlier children over later ones, so the first child is on top. Defaults to False.
     rotate : float or (float, float), optional
-        Angle in degrees (clockwise) every child turns by about its centre, or a ``(min, max)`` range
+        Angle in degrees (clockwise) every child turns by about its center, or a ``(min, max)`` range
         each child's angle is picked from. Defaults to 0.
     seed : int, optional
         Seed of the random angles. Defaults to None: the cascade picks one and keeps it, so the
@@ -111,7 +111,7 @@ class Cascade(Layout):
 
     @property
     def offset(self) -> tuple[LayoutLength, LayoutLength]:
-        """Step from one child's centre to the next, right and down.
+        """Step from one child's center to the next, right and down.
 
         Examples
         --------
@@ -216,7 +216,7 @@ class Cascade(Layout):
         return [pick.uniform(*rotate) for _ in range(count)]
 
     def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
-        """Pile the children, each centre `offset` past the one before, and return the pile's size.
+        """Pile the children, each center `offset` past the one before, and return the pile's size.
 
         Parameters
         ----------

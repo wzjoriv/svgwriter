@@ -1,5 +1,5 @@
 """
-Colour-space conversions of CSS Color 4: sRGB transfer, XYZ, Lab/LCH, OKLab/OKLCH and the wide-gamut RGB spaces.
+Color-space conversions of CSS Color 4: sRGB transfer, XYZ, Lab/LCH, OKLab/OKLCH and the wide-gamut RGB spaces.
 """
 
 from __future__ import annotations
@@ -292,13 +292,13 @@ def _lineage(space: str) -> list[str]:
 
 
 def color_space(name: str) -> str:
-    """The colour space a CSS ``color-mix()`` space name (``-`` or ``_``) or a registered one means.
+    """The color space a CSS ``color-mix()`` space name (``-`` or ``_``) or a registered one means.
 
     Raises
     ------
     ValueError
         If the name is unknown (an ``UnknownNameError`` suggesting the closest names), or is ``"cmyk"``, which
-        holds inks rather than CSS maths.
+        holds inks rather than CSS math.
     """
     key = name.replace("_", "-") if isinstance(name, str) else name
     found = COLOR_SPACE_NAMES.get(key)
@@ -357,7 +357,7 @@ def uninstall(name: str) -> None:
 
 @lru_cache(maxsize=CONVERT_CACHE)
 def convert(values: Triple, source: str, target: str) -> Triple:
-    """Convert a colour between two spaces, unclipped, through their nearest common space.
+    """Convert a color between two spaces, unclipped, through their nearest common space.
 
     Parameters
     ----------

@@ -42,7 +42,7 @@ def _filters(info: dict[str, Any]) -> list[str]:
 
 
 def _image_space(painter: _Painter, value: Any) -> tuple[int | None, dict[str, Any]]:
-    """The channel count of an image colour space, and the ``Image`` keywords keeping four-channel ink."""
+    """The channel count of an image color space, and the ``Image`` keywords keeping four-channel ink."""
     from ._pdf_objects import Stream, _decode, _resolve
 
     space = _resolve(painter.objects, value)

@@ -1,5 +1,5 @@
 """
-Arithmetic, clipping, gamut mapping and compositing of colour arrays, with numpy.
+Arithmetic, clipping, gamut mapping and compositing of color arrays, with numpy.
 """
 
 from __future__ import annotations
@@ -34,13 +34,13 @@ def _vector_module() -> Any:
 
 
 def mixed_spaces(operation: Any, other: str, mine: str) -> TypeError:
-    """The error for channel arithmetic between colours of two spaces."""
+    """The error for channel arithmetic between colors of two spaces."""
     text = _MIXED[operation.__name__].format(other=other, mine=mine)
     return TypeError(f"{text}; convert one first, e.g. other.to({str(mine)!r})")
 
 
 def _operand(other: Any, space: ColorSpace, operation: Any) -> np.ndarray | None:
-    """*other* as channels to combine with colours in *space*: a colour in that space, numbers per colour or channel."""
+    """*other* as channels to combine with colors in *space*: a color in that space, numbers per color or channel."""
     from .color import Color
 
     if isinstance(other, (Color, str)):
@@ -103,7 +103,7 @@ def gamut_map(oklch: np.ndarray, gamut: ColorSpaceName | ColorSpace) -> np.ndarr
 
 
 class VectorMaths:
-    """Arithmetic and compositing of colour arrays, overriding the single-colour forms."""
+    """Arithmetic and compositing of color arrays, overriding the single-color forms."""
 
     __slots__ = ()
 
@@ -162,9 +162,9 @@ class VectorMaths:
 
 
 _NUMPY: dict[str, str] = {"_add": "add", "_subtract": "subtract", "_multiply": "multiply", "_divide": "divide"}
-"""The numpy name of the array form of each single-colour channel operation."""
+"""The numpy name of the array form of each single-color channel operation."""
 _MIXED: dict[str, str] = {"_add": "cannot add a {other} colour to a {mine} colour",
                           "_subtract": "cannot subtract a {other} colour from a {mine} colour",
                           "_multiply": "cannot multiply a {mine} colour by a {other} colour",
                           "_divide": "cannot divide a {mine} colour by a {other} colour"}
-"""What each channel operation says when the two colours are in different spaces."""
+"""What each channel operation says when the two colors are in different spaces."""

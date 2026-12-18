@@ -32,7 +32,7 @@ for path in sorted(FOLDER.rglob("*")):
 
 # %% [markdown]
 # Every project has the same layout: `svgwriter.toml` says what to build, `main.py` draws, `theme.toml` holds
-# the colours and fonts, `components/` the reusable pieces and `assets/data/` the words and numbers.
+# the colors and fonts, `components/` the reusable pieces and `assets/data/` the words and numbers.
 # Build it as it comes: `build` returns the files it wrote into `output/`.
 
 # %%
@@ -55,7 +55,7 @@ link_card = project.build(["svg"])[0]
 svg.Document.open(link_card)
 
 # %% [markdown]
-# The colours live in `theme.toml`. Change the palette there and every card follows.
+# The colors live in `theme.toml`. Change the palette there and every card follows.
 
 # %%
 theme_file = FOLDER / "theme.toml"

@@ -226,7 +226,7 @@ def _math(equation: Equation) -> str:
 
 
 def _equation_shape(equation: Equation) -> str:
-    """A text box with *equation* centred in it."""
+    """A text box with *equation* centered in it."""
     content = (f'<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr>'
                f"{_math(equation)}</w:p>")
     return _text_shape(content, "ctr")

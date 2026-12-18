@@ -27,7 +27,7 @@ sketch = svg.Document.open("assets/sketch.excalidraw")
 sketch
 
 # %% [markdown]
-# A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colours it. For formulas,
+# A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colors it. For formulas,
 # see [5.5 Math](../../05_text/05_math/math_text.py).
 
 # %%

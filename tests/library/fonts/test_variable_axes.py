@@ -83,9 +83,6 @@ def _width(family: str, **style: Any) -> float:
     return svg.Text("A", x=0, y=50, font_family=family, font_size=100, **style).local_bbox.width
 
 
-# --- font-variation-settings values ----------------------------------------------------------------------
-
-
 def test_settings_parse_css_and_mappings_alike():
     assert variation_settings('"wght" 650, "GRAD" 50') == variation_settings({"GRAD": 50, "wght": 650})
     assert variation_settings('"wght" 300, "wght" 500') == (("wght", 500.0),)
@@ -108,9 +105,6 @@ def test_attributes_live_in_the_inline_style_and_inherit():
     assert "font-variation-settings:" in group.to_string() and "font-optical-sizing:none" in group.to_string()
     assert text.computed("font-variation-settings") == '"wght" 700'
     assert "font-variation-settings" not in group.attributes
-
-
-# --- axis effects on layout, measurement and output ------------------------------------------------------
 
 
 def test_axes_change_measured_width(flex):
@@ -171,9 +165,6 @@ def test_svg_output_without_the_new_properties_is_unchanged(flex):
     assert "font-optical-sizing" not in doc.to_string()
 
 
-# --- static instance caches ------------------------------------------------------------------------------
-
-
 def test_instances_are_cached_by_content_and_position(flex, instance_cache, monkeypatch):
     pytest.importorskip("fontTools.varLib.instancer")
     calls = []
@@ -217,9 +208,6 @@ def test_corrupt_or_failed_cache_entries_are_safe(instance_cache, monkeypatch):
     monkeypatch.setattr(_font_match, "_instanced", lambda *args: None)
     assert _font_match.static_instance(typeface, {"wght": 300.0}) is None
     assert any(path.stat().st_size == 0 for path in instance_cache.glob("*.ttf"))  # the failure is remembered
-
-
-# --- text measurement caches -----------------------------------------------------------------------------
 
 
 def test_glyph_cache_keys_hold_everything_that_changes_geometry(flex):

@@ -63,7 +63,7 @@ def exact_bbox(item: Geometry) -> BBox:
 
 
 def contains(item: Geometry, x: float, y: float) -> bool:
-    """Whether ``(x, y)`` is inside the filled outline (honours ``fill-rule``).
+    """Whether ``(x, y)`` is inside the filled outline (honors ``fill-rule``).
 
     Parameters
     ----------

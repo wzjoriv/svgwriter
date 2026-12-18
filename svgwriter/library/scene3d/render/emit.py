@@ -1,5 +1,5 @@
 """
-Faces to SVG: one ``<path>`` per visible face (one subpath per piece of it), filled with its shaded colour.
+Faces to SVG: one ``<path>`` per visible face (one subpath per piece of it), filled with its shaded color.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ class Face(Drawable):
     """One visible face ready to paint: its pieces in viewport coordinates, a ``#rrggbb`` fill and an opacity.
 
     A face cut by other faces' planes keeps its pieces that paint together in one path, so the cuts
-    leave no hairlines; *seam* is the width of the same-colour stroke that covers the edges it shares
+    leave no hairlines; *seam* is the width of the same-color stroke that covers the edges it shares
     with other faces (none when 0 or when the face is see-through).
 
     Examples
@@ -46,7 +46,7 @@ class Face(Drawable):
 
 
 def face_path(face: Face) -> Path:
-    """The face as a closed path, a subpath per piece; opaque faces get the thin same-colour seam stroke.
+    """The face as a closed path, a subpath per piece; opaque faces get the thin same-color seam stroke.
 
     Examples
     --------

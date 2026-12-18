@@ -74,12 +74,12 @@ def _n(value: float) -> str:
 
 
 def to_dxf(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm: float = MM_PER_USER_UNIT) -> str:
-    """AutoCAD DXF R12: one ``POLYLINE`` per subpath, in millimetres, y up, on named layers.
+    """AutoCAD DXF R12: one ``POLYLINE`` per subpath, in millimeters, y up, on named layers.
 
     A document with :class:`~svgwriter.Layer` elements writes each one as a DXF layer of the same name
     (a layer inside a layer as ``"Outer$Inner"``, as DXF forbids ``/`` in names): hidden layers are written switched off and frozen,
-    locked layers locked, shapes outside every layer go on layer ``"0"`` and each shape keeps its colour
-    as a true colour. A document without layers puts each colour on a layer named by its hex code.
+    locked layers locked, shapes outside every layer go on layer ``"0"`` and each shape keeps its color
+    as a true color. A document without layers puts each color on a layer named by its hex code.
 
     Parameters
     ----------
@@ -88,7 +88,7 @@ def to_dxf(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm:
     tolerance : float, optional
         Maximum deviation (mm) when curves become line segments. Defaults to 0.05.
     unit_mm : float, optional
-        Millimetres per user unit. Defaults to 25.4 / 96 (96 user units per inch).
+        Millimeters per user unit. Defaults to 25.4 / 96 (96 user units per inch).
 
     Returns
     -------
@@ -132,7 +132,7 @@ def to_dxf(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm:
 
 def _dxf_polyline(lines: list[str], scene: Scene, color: Color | None, points: list[Point], closed: bool,
                   named: str | None, unit_mm: float) -> None:
-    """Append one ``POLYLINE`` on layer *named*, or on its colour's layer when *named* is None."""
+    """Append one ``POLYLINE`` on layer *named*, or on its color's layer when *named* is None."""
     if named is None:
         layer = color.hex[1:].upper() if color is not None else "0"
         lines += ["0", "POLYLINE", "8", layer, "66", "1", "70", "1" if closed else "0"]
@@ -149,12 +149,12 @@ def _dxf_polyline(lines: list[str], scene: Scene, color: Color | None, points: l
 
 def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm: float = MM_PER_USER_UNIT,
             pens: Mapping[str, int] | None = None) -> str:
-    """HPGL for pen plotters and cutters: one pen per layer, or per distinct colour (40 units/mm, y up).
+    """HPGL for pen plotters and cutters: one pen per layer, or per distinct color (40 units/mm, y up).
 
     A document with :class:`~svgwriter.Layer` elements plots one pass per layer, in the order the layers
     are first drawn, each with its own pen (1, 2, ... unless *pens* says otherwise) and announced by an
     HP-GL/2 comment ``CO"name";``; shapes outside every layer make the pass named ``"0"`` and hidden
-    layers are left out. Without layers each distinct colour
+    layers are left out. Without layers each distinct color
     gets the next pen.
 
     The page is recorded as the scaling points ``IP0,0,width,height``, which change nothing without an
@@ -167,7 +167,7 @@ def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm
     tolerance : float, optional
         Maximum deviation (mm) when curves become line segments. Defaults to 0.05.
     unit_mm : float, optional
-        Millimetres per user unit. Defaults to 25.4 / 96 (96 user units per inch).
+        Millimeters per user unit. Defaults to 25.4 / 96 (96 user units per inch).
     pens : mapping of str to int, optional
         Pen number for each layer, by layer name (``"Outer/Inner"`` for a layer in a layer, ``"0"`` for
         shapes outside every layer); layers not named keep their place in the order. Defaults to None.
@@ -236,7 +236,7 @@ def to_gcode(
     feeds: Mapping[str, float] | None = None,
     powers: Mapping[str, float] | None = None,
 ) -> str:
-    """G-code toolpaths along every outline (millimetres, absolute, y up).
+    """G-code toolpaths along every outline (millimeters, absolute, y up).
 
     A document with :class:`~svgwriter.Layer` elements cuts one pass per layer, in the order the layers
     are first drawn, each opened by a ``(layer <name>)`` comment; shapes outside every layer make the pass
@@ -250,7 +250,7 @@ def to_gcode(
     tolerance : float, optional
         Maximum deviation (mm) when curves become line segments. Defaults to 0.05.
     unit_mm : float, optional
-        Millimetres per user unit (96 user units per inch by default). Defaults to 25.4 / 96.
+        Millimeters per user unit (96 user units per inch by default). Defaults to 25.4 / 96.
     feed : float, optional
         Cutting feed rate in mm/min. Defaults to 1000.0.
     travel_z, cut_z : float, optional

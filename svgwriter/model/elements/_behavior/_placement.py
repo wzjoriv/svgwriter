@@ -62,7 +62,7 @@ class Placement(Points, _Host):
 
     @property
     def anchor(self) -> Point:
-        """Pivot in local coordinates; the bounding-box centre unless set.
+        """Pivot in local coordinates; the bounding-box center unless set.
 
         Assign a point, or a name read on the element's own box each time,
         so it follows edits: ``"center"``, ``"top"``, ``"bottom"``,
@@ -70,7 +70,7 @@ class Placement(Points, _Host):
         ``"bottom_left"``, ``"bottom_right"`` (and the other
         :meth:`BBox.point` names), ``"origin"`` for local ``(0, 0)``, or,
         on text, ``"baseline"`` for the start of its first baseline.
-        Assign ``None`` to go back to the centre. The same names work as
+        Assign ``None`` to go back to the center. The same names work as
         ``about=`` in every transform method and animation preset.
 
         Raises
@@ -347,7 +347,7 @@ class Placement(Points, _Host):
         geometry, before :attr:`t`). A point read from an element
         (``a.center``, ``a.top_left``) already knows its space and is
         converted from there, so ``a.to_page(a.center)`` is the page position
-        of *a*'s centre.
+        of *a*'s center.
 
         Parameters
         ----------

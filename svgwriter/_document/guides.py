@@ -31,7 +31,7 @@ class Guide:
     label : str, optional
         The name shown next to the guide. Defaults to None.
     color : str, optional
-        Guide colour, as Inkscape writes it (``"#0000ff"``). Defaults to None.
+        Guide color, as Inkscape writes it (``"#0000ff"``). Defaults to None.
     locked : bool, optional
         Whether the guide can be dragged. Defaults to False.
 
@@ -60,7 +60,7 @@ class Guide:
     locked: bool = False
 
     def __svgwriter__(self) -> Any:
-        """The line through its point at its angle, labelled (``doc.add(guide)``, notebook display)."""
+        """The line through its point at its angle, labeled (``doc.add(guide)``, notebook display)."""
         from .._internal._handle_previews import guide_picture
 
         return guide_picture(self)

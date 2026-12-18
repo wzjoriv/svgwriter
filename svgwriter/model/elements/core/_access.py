@@ -65,13 +65,13 @@ def _marker_preset(text: str) -> Any:
 
 
 FOLLOWS_STROKE = "_follows_stroke"
-"""Set on a marker built from a preset name: written in the stroke colour of each shape using it."""
+"""Set on a marker built from a preset name: written in the stroke color of each shape using it."""
 STROKE_VARIANTS = "_stroke_markers"
-"""On a document root: the coloured copies of stroke-following markers, by (marker, colour)."""
+"""On a document root: the colored copies of stroke-following markers, by (marker, color)."""
 
 
 def _stroke_color(element: Element) -> Color | None:
-    """*element*'s own plain stroke colour, or None (no stroke, ``none``, a gradient, a theme role)."""
+    """*element*'s own plain stroke color, or None (no stroke, ``none``, a gradient, a theme role)."""
     stroke = element.style.get("stroke", element.attributes.get("stroke"))
     if stroke is None:
         return None
@@ -101,12 +101,12 @@ def _colored(marker: Element, color: Color) -> Element:
 
 
 def follow_strokes(root: Element) -> None:
-    """Point every shape using a marker given by preset name (``marker_end="arrow"``) at one in its stroke colour.
+    """Point every shape using a marker given by preset name (``marker_end="arrow"``) at one in its stroke color.
 
     Runs when the document is written or drawn, so a stroke changed after the marker was set (by hand or by
-    an effect) is followed. Shapes of the same colour share one marker; a stroke that is no plain colour
-    keeps the marker's theme colour. A marker no shape uses any more leaves ``<defs>``, and the first
-    colour of a marker takes over its place and id.
+    an effect) is followed. Shapes of the same color share one marker; a stroke that is no plain color
+    keeps the marker's theme color. A marker no shape uses any more leaves ``<defs>``, and the first
+    color of a marker takes over its place and id.
     """
     owner, variants = root.__dict__.get(STROKE_VARIANTS, (None, {}))
     if owner is not root:  # a copy of another document starts its own

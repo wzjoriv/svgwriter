@@ -50,7 +50,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         A ``(width, height)`` pair of numbers, lengths or length text (``(800, 600)``,
         ``(svg.mm(210), "297mm")``), a :class:`~svgwriter.PageSize` (``svg.sizes.a4``), or a named size instead of `width` and `height`: ``"a4"``, ``"letter"``,
         ``"slide-16:9"``, ``"instagram-post"``, ... (see :data:`~svgwriter.sizes`), with
-        ``-landscape`` or ``-portrait`` appended to turn it. Paper sizes are in millimetres or
+        ``-landscape`` or ``-portrait`` appended to turn it. Paper sizes are in millimeters or
         inches, so the ``viewBox`` counts in those units. Defaults to None.
     root : Svg, optional
         Use an existing root instead of creating one. Defaults to None.

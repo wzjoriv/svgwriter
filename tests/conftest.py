@@ -58,8 +58,8 @@ def any_tag(request: pytest.FixtureRequest) -> str:
 def cmyk_press() -> bytes:
     """A CMYK printing profile with a narrower gamut than sRGB, generated offline.
 
-    Its inks print each colour at 60% of the sRGB saturation, so vivid sRGB colours are out of
-    gamut while greys, black and white are not.
+    Its inks print each color at 60% of the sRGB saturation, so vivid sRGB colors are out of
+    gamut while grays, black and white are not.
     """
     import numpy as np
     from lcms2 import Profile, spaces
@@ -124,7 +124,7 @@ def _no_browser(monkeypatch: pytest.MonkeyPatch) -> object:
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
     """Skip ``ffmpeg`` tests without the program; keep each file on one worker under ``--dist loadgroup``.
 
-    Module-scoped fixtures (demo builds, preset catalogues) are expensive, so tests without an explicit
+    Module-scoped fixtures (demo builds, preset catalogs) are expensive, so tests without an explicit
     ``xdist_group`` join a group named after their module, which makes ``loadgroup`` as safe as ``loadfile``.
     """
     import shutil

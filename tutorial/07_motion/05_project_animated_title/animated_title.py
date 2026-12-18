@@ -15,7 +15,7 @@ import math
 import svgwriter as svg
 
 # %% [markdown]
-# The colours and the size of the title card. The ring is tipped by `TILT` degrees and is `SQUASH` times as
+# The colors and the size of the title card. The ring is tipped by `TILT` degrees and is `SQUASH` times as
 # tall as it is wide, as if we saw it from just above.
 
 # %%

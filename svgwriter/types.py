@@ -133,7 +133,6 @@ __all__ = [
     "Visibility3D",
 ]
 
-# geometry
 PointLike: TypeAlias = tuple[float, float] | Point
 """A :class:`~svgwriter.Point` or an ``(x, y)`` pair."""
 if TYPE_CHECKING:  # built on first use (see __getattr__), so svg.types needs no numpy
@@ -166,7 +165,6 @@ CornerFilter: TypeAlias = "Callable[[Corner], bool] | Iterable[int] | int | None
 StampOrient: TypeAlias = Literal["rotate", "translate", "morph"]
 """How a stamped shape follows the path (``stamp(orient=)``): turned, only moved, or bent along it."""
 
-# units
 LengthLike: TypeAlias = Length | float | int | str
 """A :class:`~svgwriter.Length`, a number of user units, or a length string (``"5mm"``)."""
 AngleLike: TypeAlias = Angle | float
@@ -174,7 +172,6 @@ AngleLike: TypeAlias = Angle | float
 Coordinates: TypeAlias = LengthLike | Sequence[LengthLike]
 """One length or a list of them (``x=``, ``dy=`` on text)."""
 
-# paint and style
 ColorLike: TypeAlias = Color | str | Sequence[float]
 """A :class:`~svgwriter.Color`, a color string, or a 3/4-sequence of floats in ``0..1``."""
 PaintLike: TypeAlias = Paint | str | Element | Sequence[float] | None
@@ -183,7 +180,7 @@ ColorSpaceName: TypeAlias = Literal[
     "srgb", "srgb-linear", "display-p3", "a98-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d65", "xyz-d50",
     "hsl", "hwb", "lch", "oklch",
 ] | str
-"""A colour space by its CSS ``color-mix()`` name (``-`` or ``_``) or a name registered in ``svg.registry.color_space``,
+"""A color space by its CSS ``color-mix()`` name (``-`` or ``_``) or a name registered in ``svg.registry.color_space``,
 for ``Color.mix(space=)``, ``color.to()`` and ``to_css()``."""
 ProfileLike: TypeAlias = "bytes | str | os.PathLike[str] | lcms2.Profile"
 """An ICC profile: a name from ``svg.colors.profiles``, its bytes, a path to the file, or a loaded ``lcms2.Profile``
@@ -215,7 +212,6 @@ PaletteSource: TypeAlias = "ColorLike | Callable[[Palette], ColorLike]"
 RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 """A theme role: a style, or a function of the theme that returns one."""
 
-# files
 PathLike: TypeAlias = str | os.PathLike[str]
 """A file system path: a string or a :class:`pathlib.Path` (any ``os.PathLike``)."""
 Copyable: TypeAlias = "Document | Element | str | Sequence[Any] | Any"
@@ -224,7 +220,6 @@ Copyable: TypeAlias = "Document | Element | str | Sequence[Any] | Any"
 ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux"]
 """A system with a clipboard, as clipboard formats name it."""
 
-# text
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""
 FontWeight: TypeAlias = int | Literal["normal", "bold"]
@@ -247,7 +242,6 @@ OpticalSizing: TypeAlias = Literal["auto", "none"]
 LengthAdjust: TypeAlias = _LengthAdjust
 """How text stretches to its ``text_length``: spacing only, or spacing and glyphs."""
 
-# arrays and pixels
 ArrayLike: TypeAlias = "npt.ArrayLike"
 """Anything numpy turns into an array: an array, nested sequences of numbers, or a scalar."""
 AlphaLike: TypeAlias = "float | npt.ArrayLike"
@@ -255,13 +249,11 @@ AlphaLike: TypeAlias = "float | npt.ArrayLike"
 NumbersLike: TypeAlias = "float | npt.ArrayLike"
 """One number, or numbers to broadcast (numpy rules): shape functions then draw one subpath per item."""
 
-# structure
 Child: TypeAlias = Element | str
 """A child of an element: another element or a text node."""
 SortKey: TypeAlias = Callable[[Element], Any] | str
 """A drawing-order key: a function of each element, or an attribute name (``"y"``, ``"opacity"``)."""
 
-# animation
 EaseName: TypeAlias = Literal["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]
 """A named ease (``-`` or ``_``): the CSS curves and the one-step jumps."""
 if TYPE_CHECKING:  # built on first use (see __getattr__), so svg.types does not load the animation elements
@@ -289,7 +281,6 @@ EventName: TypeAlias = Literal[
 EventLike: TypeAlias = "EventName | Event | str"
 """What starts an animation (``el.animate.on(...)``): a built-in event name, a registered one, or an ``Event``."""
 
-# layout
 LayoutLength: TypeAlias = LengthLike
 """A layout size: the same as :data:`LengthLike` (user units, a CSS length string or a :class:`~svgwriter.Length`),
 named for what layouts take it for."""
@@ -304,7 +295,6 @@ TrackLike: TypeAlias = LengthLike
 TracksLike: TypeAlias = int | str | Sequence[TrackLike]
 """A track count, a track string, or a sequence of :data:`TrackLike`."""
 
-# registries
 StylerFunction: TypeAlias = Callable[Concatenate[Element, _P], object]
 """What ``@svg.registry.effect`` decorates: a function that styles an element in place, with its own options."""
 EffectFunction: TypeAlias = Callable[Concatenate["Element | CharacterRange | Character", _P], Element]

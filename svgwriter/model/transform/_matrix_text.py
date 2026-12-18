@@ -36,7 +36,7 @@ class MatrixText:
             Maximum number of decimal places. Defaults to the library default precision.
         anchor : (float, float), optional
             The element's anchor. When a pure rotation's
-            centre would fall outside *box*, the text becomes
+            center would fall outside *box*, the text becomes
             ``translate(dx dy) rotate(a px py)`` about this point instead,
             which is what a person would write. Defaults to None.
         box : BBox, optional

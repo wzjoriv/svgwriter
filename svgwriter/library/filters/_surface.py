@@ -44,7 +44,7 @@ __all__ = ["bevel", "duotone", "grain", "relief"]
 @filter
 def grain(amount: float = GRAIN_AMOUNT, *, frequency: float = GRAIN_FREQUENCY, seed: int = 0,
           **kwargs: Any) -> Filter:
-    """Film grain: grey fractal noise mixed into the element's colors, inside its shape.
+    """Film grain: gray fractal noise mixed into the element's colors, inside its shape.
 
     Parameters
     ----------

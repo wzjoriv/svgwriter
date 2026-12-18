@@ -1,5 +1,5 @@
 """
-Constants for the shared element behaviour: attributes left out of copies and the default stroke width and the
+Constants for the shared element behavior: attributes left out of copies and the default stroke width and the
 non-box pivot names.
 """
 

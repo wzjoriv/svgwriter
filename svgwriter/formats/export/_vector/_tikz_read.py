@@ -52,16 +52,16 @@ def read_tikz(text: str) -> Document:
     default) or with ``pt bp mm cm in pc`` units. Path operations are ``--``,
     ``|-``, ``-|``, ``.. controls .. and ..``, ``cycle``, ``rectangle``,
     ``circle``/``ellipse`` with ``(r)``, ``(a and b)`` or ``[radius=r]``.
-    Options are colour names and xcolor mixes
+    Options are color names and xcolor mixes
     (``red!30!blue``), ``draw=``, ``fill=``, ``color=``, ``line width=`` and
     the named widths, ``opacity``, ``fill opacity``, ``draw opacity``,
     ``dashed``/``dotted``/``dash pattern=``, ``line cap``, ``line join``,
-    ``miter limit`` and ``even odd rule``; colours come from
+    ``miter limit`` and ``even odd rule``; colors come from
     ``\\definecolor`` (``RGB``, ``rgb``, ``HTML``, ``gray``, ``cmyk``) and
     ``\\colorlet``.
 
     Nodes (``\\node``, ``\\coordinate`` and ``node``/``coordinate`` inside a
-    path) become centred ``<text>`` coloured by ``color``/``text``, with
+    path) become centered ``<text>`` colored by ``color``/``text``, with
     simple markup removed. A node sits ``at (x,y)``, at the current path
     point, or along the segment before it for ``pos=t``, ``midway``,
     ``near start`` and the like; ``above``, ``below``, ``left``, ``right``
@@ -74,7 +74,7 @@ def read_tikz(text: str) -> Document:
     ``\\tikzset{name/.style={...}}``, ``/.append style``, ``\\tikzstyle`` and
     the picture's own ``name/.style`` define styles, expanded where the name is
     an option, with ``every node`` and ``every path``. ``scope`` options
-    (colours, widths, ``shift``, ``xshift``, ``yshift``, ``scale``,
+    (colors, widths, ``shift``, ``xshift``, ``yshift``, ``scale``,
     ``xscale``, ``yscale``, ``rotate``) apply to the commands inside, nested.
     ``\\foreach \\x in {1,2,3}``, ``{0,...,4}``, ``{1,3,...,9}`` and
     ``\\x/\\y in {1/a,2/b}`` are unrolled by substituting the variables

@@ -18,9 +18,6 @@ def _close(a: object, b: object, tol: float = 1e-9) -> bool:
     return bool(np.allclose(np.asarray(a, dtype=float), np.asarray(b, dtype=float), atol=tol))
 
 
-# Matrix3D ---------------------------------------------------------------------------------------
-
-
 @pytest.mark.parametrize("make", [
     lambda: Matrix3D.rotate_x(33), lambda: Matrix3D.rotate_y(-71), lambda: Matrix3D.rotate_z(12),
     lambda: Matrix3D.rotate_3d(1, 2, 3, 40), lambda: Matrix3D.translate(1, 2, 3), lambda: Matrix3D.scale(2, 3, 4),
@@ -79,9 +76,6 @@ def test_matrix3d_text_and_arrays() -> None:
     with pytest.raises(ValueError):
         Matrix3D((1, 2, 3))
     assert m.map([[0, 0], [1, 1]]).shape == (2, 2)
-
-
-# element methods --------------------------------------------------------------------------------
 
 
 def test_orthographic_turns_are_exact_affine() -> None:
@@ -157,9 +151,6 @@ def test_perspective_bbox_encloses_projection() -> None:
     assert box.x + box.width >= exact.x + exact.width - 1e-6
 
 
-# projection -------------------------------------------------------------------------------------
-
-
 def test_lines_project_exactly() -> None:
     h = (Matrix3D.perspective(120) @ Matrix3D.rotate_y(40)).homography
     data = project_data(svg.PathData("M0 0 L30 0 L30 20 Z"), h)
@@ -213,9 +204,6 @@ def test_backface_hidden() -> None:
     assert "<rect" in doc.to_string()
 
 
-# output -----------------------------------------------------------------------------------------
-
-
 @pytest.fixture
 def scene() -> svg.Document:
     doc = svg.Document(120, 80)
@@ -253,9 +241,6 @@ def test_vector_exports_draw_the_projection(scene: svg.Document, fmt: str, tmp_p
     assert np.abs(_pixels(scene) - _pixels(reopened)).mean() < 0.03
 
 
-# animation --------------------------------------------------------------------------------------
-
-
 def test_animation_plays_exactly() -> None:
     doc = svg.Document(40, 40)
     card = doc.add(svg.rect(10, 10, 20, 20))
@@ -263,7 +248,7 @@ def test_animation_plays_exactly() -> None:
     assert doc.at(0).root.children[0].bbox.width == pytest.approx(20)
     assert doc.at(1).root.children[0].bbox.width == pytest.approx(20 * math.cos(math.radians(30)))
     assert doc.at(5).root.children[0].bbox.width == pytest.approx(10)
-    assert card.matrix_3d.is_identity  # the element itself is unchanged
+    assert card.matrix_3d.is_identity
 
 
 def test_affine_animation_written_as_transform_steps(tmp_path) -> None:

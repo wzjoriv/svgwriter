@@ -274,7 +274,7 @@ class Filter(
             coordinates.
         preserve_aspect_ratio : str, optional
             How a picture fits the region (``"none"`` stretches it). Defaults to None, which keeps an
-            :class:`~svgwriter.Image`'s own setting, else centres and fits (``xMidYMid meet``).
+            :class:`~svgwriter.Image`'s own setting, else centers and fits (``xMidYMid meet``).
         **kwargs
             Region and other :class:`Filter` attributes. The picture fills the filter region, so
             ``x=0, y=0, width=1, height=1`` lays it exactly over the element's box.

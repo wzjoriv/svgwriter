@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 
 
 _SCHEMES: weakref.WeakKeyDictionary[Any, dict[str, str]] = weakref.WeakKeyDictionary()
-"""Theme colour schemes read so far, by slide master part; dropped with the deck."""
+"""Theme color schemes read so far, by slide master part; dropped with the deck."""
 _FONTS: weakref.WeakKeyDictionary[Any, dict[str, str]] = weakref.WeakKeyDictionary()
 """Theme font schemes read so far, by slide master part; dropped with the deck."""
 
@@ -162,7 +162,7 @@ def _outline(shape: Any, left: float, top: float, width: float, height: float) -
 
 
 def _scheme(shape: Any) -> dict[str, str]:
-    """The theme colour scheme of the slide holding *shape* (``accent1``, ``dk1``, ...) as ``#rrggbb``."""
+    """The theme color scheme of the slide holding *shape* (``accent1``, ``dk1``, ...) as ``#rrggbb``."""
     master = _master(shape)
     if master is None:
         return {}
@@ -237,7 +237,7 @@ def read_theme_fonts(master: Any) -> dict[str, str]:
 
 
 def read_scheme(master: Any) -> dict[str, str]:
-    """The colour scheme of the theme related to a slide master or document part, by slot, as ``#rrggbb``."""
+    """The color scheme of the theme related to a slide master or document part, by slot, as ``#rrggbb``."""
     from lxml import etree  # type: ignore[attr-defined]
 
     theme = _theme(master)
@@ -276,7 +276,7 @@ def _title(shape: Any) -> bool:
 
 
 def _equation(shape: Any, left: float, top: float, group: Any) -> Any:
-    """An equation box typeset again as math, at the equation's own size and centred in the box.
+    """An equation box typeset again as math, at the equation's own size and centered in the box.
 
     Equations that do not typeset (no math engine, unknown structure) come back as their characters.
     """

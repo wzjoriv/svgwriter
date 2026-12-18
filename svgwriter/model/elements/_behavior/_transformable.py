@@ -108,7 +108,7 @@ class Transformable(Placement, TransformMethods, Element):
     t : Transform, Matrix or str, optional
         Initial transform (``transform=`` is accepted as an alias). Defaults to None.
     anchor : (float, float), optional
-        Pivot in local coordinates. Defaults to the bounding-box centre.
+        Pivot in local coordinates. Defaults to the bounding-box center.
 
     See Also
     --------

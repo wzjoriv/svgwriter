@@ -75,7 +75,7 @@ def element_controls(element: Element) -> dict[str, Control]:
     """The controls *element* gives from what it holds now, by keyword name.
 
     A component gives one per parameter whose value has a shorthand; another element one per number
-    (opacities from 0 to 1), one colour picker per paint, and a text box for text it holds directly.
+    (opacities from 0 to 1), one color picker per paint, and a text box for text it holds directly.
 
     Parameters
     ----------
@@ -85,7 +85,7 @@ def element_controls(element: Element) -> dict[str, Control]:
     Returns
     -------
     dict of str to Control
-        Labelled by name, starting at the current values.
+        Labeled by name, starting at the current values.
 
     Examples
     --------

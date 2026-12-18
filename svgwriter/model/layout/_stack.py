@@ -80,7 +80,7 @@ class Stack(Layout, StackFlow):
     *children : Element
         The content, in order; :class:`Spacer` children take the free space.
     gap : length, optional
-        Space between neighbours. Defaults to 0.
+        Space between neighbors. Defaults to 0.
     align : {"start", "center", "end", "stretch"}, optional
         Placement across the axis, like CSS ``align-items``. ``"stretch"`` resizes rects,
         images and layout groups to the stack's cross size; other children stay at the start.
@@ -89,7 +89,7 @@ class Stack(Layout, StackFlow):
         Distribution of free space along the axis when the stack is larger than its content,
         like CSS ``justify-content``. Defaults to ``"start"``.
     measure : {"visual", "geometry"}, optional
-        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbours
+        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors
         keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.
     **kwargs
         `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
@@ -131,7 +131,7 @@ class Stack(Layout, StackFlow):
 
     @property
     def gap(self) -> LayoutLength:
-        """Space between neighbouring children.
+        """Space between neighboring children.
 
         Examples
         --------

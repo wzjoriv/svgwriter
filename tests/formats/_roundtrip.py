@@ -21,7 +21,7 @@ READER = {"svgz": "svg", "png": "image", "jpeg": "image", "webp": "image", "bmp"
 RASTER = ("png", "jpeg", "webp", "bmp", "gif", "tiff", "ppm", "ico", "icns")
 # Formats whose files hold the drawing as outlines, text and pictures read back as SVG elements.
 VECTOR = ("svg", "svgz", "html", "pdf", "eps", "pptx", "docx", "excalidraw")
-# Plotter formats keep outlines only: one colour of pen, no fills.
+# Plotter formats keep outlines only: one color of pen, no fills.
 PLOTTER = ("dxf", "hpgl", "gcode")
 # Formats a drawing can be split over as pages or slides.
 MULTIPAGE = ("pdf", "pptx")

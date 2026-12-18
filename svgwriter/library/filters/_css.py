@@ -53,7 +53,7 @@ def _channels(kwargs: dict[str, Any], **function: Any) -> Filter:
 
 @filter
 def grayscale(amount: float = 1, **kwargs: Any) -> Filter:
-    """Shades of grey, like CSS ``grayscale()``: 1 is fully grey, 0 leaves the colors.
+    """Shades of gray, like CSS ``grayscale()``: 1 is fully gray, 0 leaves the colors.
 
     Parameters
     ----------
@@ -109,7 +109,7 @@ def sepia(amount: float = 1, **kwargs: Any) -> Filter:
 
 @filter
 def saturate(amount: float = SATURATE_AMOUNT, **kwargs: Any) -> Filter:
-    """Stronger or weaker colors, like CSS ``saturate()``: 1 leaves them, 0 is grey, above 1 is more vivid.
+    """Stronger or weaker colors, like CSS ``saturate()``: 1 leaves them, 0 is gray, above 1 is more vivid.
 
     Parameters
     ----------
@@ -186,12 +186,12 @@ def brightness(amount: float = BRIGHTNESS_AMOUNT, **kwargs: Any) -> Filter:
 
 @filter
 def contrast(amount: float = CONTRAST_AMOUNT, **kwargs: Any) -> Filter:
-    """More or less contrast, like CSS ``contrast()``: channels spread away from (or toward) middle grey.
+    """More or less contrast, like CSS ``contrast()``: channels spread away from (or toward) middle gray.
 
     Parameters
     ----------
     amount : float, optional
-        Factor, 0 or more: 0 is flat grey, 1 leaves the colors. Defaults to 1.5 (CSS's default, 1, would
+        Factor, 0 or more: 0 is flat gray, 1 leaves the colors. Defaults to 1.5 (CSS's default, 1, would
         change nothing).
     **kwargs
         Forwarded to :class:`~svgwriter.Filter`.
@@ -212,7 +212,7 @@ def contrast(amount: float = CONTRAST_AMOUNT, **kwargs: Any) -> Filter:
 
 @filter
 def invert(amount: float = 1, **kwargs: Any) -> Filter:
-    """Inverted colors, like CSS ``invert()``: 1 is a full negative, 0.5 flat grey, 0 leaves the colors.
+    """Inverted colors, like CSS ``invert()``: 1 is a full negative, 0.5 flat gray, 0 leaves the colors.
 
     Parameters
     ----------

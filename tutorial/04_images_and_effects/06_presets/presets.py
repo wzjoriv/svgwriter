@@ -36,7 +36,7 @@ patterns.save("06_patterns.svg")
 patterns
 
 # %% [markdown]
-# Gradients blend colours smoothly, so `blend("red", "blue")` stays vivid through the middle.
+# Gradients blend colors smoothly, so `blend("red", "blue")` stays vivid through the middle.
 
 # %%
 gradients = sheet({name: svg.rect(width=CELL, height=CELL, rx=10, fill=svg.gradients.get(name)())
@@ -97,7 +97,7 @@ gallery
 
 # %% [markdown]
 # Markers go on line ends and corners, and turn with the line. Give one by name, as in lesson 2.1, and it
-# takes the line's colour.
+# takes the line's color.
 
 # %%
 markers = svg.Document(420, 40 * len(svg.markers.list()) + 10)

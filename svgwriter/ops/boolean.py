@@ -63,7 +63,7 @@ def combine(first: Geometry, second: Geometry, op: BooleanOp) -> PathData:
     ----------
     first, second : shape, text, PathData or str
         Outlines in user units; each element's own ``transform`` and
-        ``fill-rule`` are honoured.
+        ``fill-rule`` are honored.
     op : BooleanOp
         The operation.
 

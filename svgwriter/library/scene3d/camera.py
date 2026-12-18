@@ -155,7 +155,7 @@ class Camera(Node):
         self.look_at(center)
 
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:
-        """Camera-space points ``(N, 3)`` to normalised view coordinates ``(N, 2)``, -1..1 across the view.
+        """Camera-space points ``(N, 3)`` to normalized view coordinates ``(N, 2)``, -1..1 across the view.
 
         Parameters
         ----------

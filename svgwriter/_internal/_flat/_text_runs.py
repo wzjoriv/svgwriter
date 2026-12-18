@@ -1,5 +1,5 @@
 """
-Text kept as text for vector exports: laid-out runs with their font, colour and page placement.
+Text kept as text for vector exports: laid-out runs with their font, color and page placement.
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ class TextRun:
         The font the renderer draws the run with (fallback, weight and variation axes applied); runs
         split where the font changes. None for runs made without fonts.
     stroke : Color or None
-        Outline colour; None for unstroked text.
+        Outline color; None for unstroked text.
     stroke_opacity : float
         Outline opacity with group opacity included.
     stroke_width : float

@@ -1,5 +1,5 @@
 """
-The array side of :class:`~svgwriter.model.color.Color`: building colours with a shape, indexing, equality and the
+The array side of :class:`~svgwriter.model.color.Color`: building colors with a shape, indexing, equality and the
 numpy forms of ``to``, ``lighten`` and ``mix``.
 """
 
@@ -27,15 +27,15 @@ __all__ = ["ColorArrays", "as_vector", "bound_colors", "colors_of", "equal", "in
 
 PER_COLOR = ("saturate", "desaturate", "hue_shift", "complement", "grayscale", "invert", "readable", "tint",
              "shade", "posterize", "sepia", "gamma", "scale")
-"""Color methods applied colour by colour on an array, giving a colour array of the same shape."""
+"""Color methods applied color by color on an array, giving a color array of the same shape."""
 KEEP_SPACE = frozenset(PER_COLOR) - {"readable"}
-"""The colour-by-colour methods whose result an ink or profile colour brings back into its own space."""
+"""The color-by-color methods whose result an ink or profile color brings back into its own space."""
 PER_NUMBER = ("contrast", "delta", "delta_e2000")
-"""Color methods applied colour by colour on an array, giving an array of numbers of the same shape."""
+"""Color methods applied color by color on an array, giving an array of numbers of the same shape."""
 PER_PROPERTY = ("luminance", "is_dark", "is_light", "in_gamut", "hsl", "uint8")
-"""Color properties read colour by colour on an array into an array of the leading shape (plus a channel axis)."""
+"""Color properties read color by color on an array into an array of the leading shape (plus a channel axis)."""
 SCALAR_ONLY = ("to_css", "svg_value")
-"""Color methods that only make sense for one colour."""
+"""Color methods that only make sense for one color."""
 
 
 def _color() -> type[Color]:
@@ -59,7 +59,7 @@ def checked_alpha(alpha: Any, shape: tuple[int, ...]) -> float | np.ndarray:
 
 
 def vector(channels: np.ndarray, alpha: Any, space: ColorSpace, owner: Any = None) -> Color:
-    """Colours over *channels*, kept as given (no copy) unless they hold one colour with one alpha."""
+    """Colors over *channels*, kept as given (no copy) unless they hold one color with one alpha."""
     if isinstance(alpha, np.ndarray) and alpha.ndim == 0:
         alpha = float(alpha)
     if channels.ndim == 1:
@@ -94,7 +94,7 @@ def _by_name(values: dict[str, Any], target: ColorSpace) -> np.ndarray:
 
 
 def colors_of(values: Any, space: str | ColorSpace = "srgb", *, alpha: Any = None) -> Color:
-    """The colour or colours in *values*: what ``Color(values, space, alpha=)`` builds."""
+    """The color or colors in *values*: what ``Color(values, space, alpha=)`` builds."""
     from .color import as_color
 
     target = css_space(space)
@@ -135,7 +135,7 @@ def colors_of(values: Any, space: str | ColorSpace = "srgb", *, alpha: Any = Non
 
 
 def as_vector(value: Any) -> Color:
-    """*value* as colours of any shape: colours and colour text are accepted, raw numeric arrays are not."""
+    """*value* as colors of any shape: colors and color text are accepted, raw numeric arrays are not."""
     from .color import as_color
 
     if isinstance(value, _color()):
@@ -170,7 +170,7 @@ def mix(colors: Color, other: Any, weight: Any, space: str, hue: Any) -> Color:
 
 
 def equal(first: Color, other: Any) -> Any:
-    """Colour by colour, whether *first* and *other* are the same space with the same channels and alpha."""
+    """Color by color, whether *first* and *other* are the same space with the same channels and alpha."""
     partner = as_vector(other)
     shape = np.broadcast_shapes(first.shape, partner.shape)
     if first._space != partner._space:
@@ -185,7 +185,7 @@ def equal(first: Color, other: Any) -> Any:
 
 
 class ScalarAlpha(float):
-    """One alpha shared by every colour of an array; ``colors.alpha[mask] = 0.5`` spreads it into an array first."""
+    """One alpha shared by every color of an array; ``colors.alpha[mask] = 0.5`` spreads it into an array first."""
 
     owner: Color
 
@@ -210,7 +210,7 @@ class ColorArrays:
 
     @property
     def alpha(self) -> Any:
-        """Opacity: the float :attr:`a` for one colour; for a colour array None (opaque), a float or an array
+        """Opacity: the float :attr:`a` for one color; for a color array None (opaque), a float or an array
         that broadcasts against :attr:`shape`. Arrays take a new alpha by assignment.
 
         Examples
@@ -238,7 +238,7 @@ class ColorArrays:
             self._owner._bind_alpha(alpha)
 
     def full_alpha(self) -> np.ndarray:
-        """Alpha spread over :attr:`shape` as a writable array, stored so later writes reach the colours."""
+        """Alpha spread over :attr:`shape` as a writable array, stored so later writes reach the colors."""
         colors = cast("Color", self)
         if not (isinstance(self._alpha, np.ndarray) and self._alpha.shape == colors.shape):
             self._set_alpha(np.array(colors._opacity()))
@@ -365,7 +365,7 @@ def _scalar_only(name: str, single: Callable[..., Any]) -> Callable[..., Any]:
 
 
 def install(cls: type[Color]) -> None:
-    """Give *cls* the array forms of its single-colour methods: colour by colour, or refusing arrays."""
+    """Give *cls* the array forms of its single-color methods: color by color, or refusing arrays."""
     for name in (*PER_COLOR, *PER_NUMBER):
         setattr(cls, name, _per_color(name, getattr(cls, name)))
     for name in PER_PROPERTY:
@@ -375,5 +375,5 @@ def install(cls: type[Color]) -> None:
 
 
 def bound_colors(channels: np.ndarray, alpha: Any, space: str, owner: Any) -> Color:
-    """Colours viewing *channels* in place, writing alpha changes back to *owner* (an image's pixels)."""
+    """Colors viewing *channels* in place, writing alpha changes back to *owner* (an image's pixels)."""
     return _color()._of(channels, alpha, css_space(space), owner)

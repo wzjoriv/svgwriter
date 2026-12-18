@@ -95,7 +95,7 @@ class RevealPresets:
     def wipe(self, side: str = "left", duration: float | None = None, *, soft: float = 0.0, out: bool = False,
              begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
              ease: EaseLike | None = None) -> Motion:
-        """Reveal the element from one side, or from its centre, behind a moving edge.
+        """Reveal the element from one side, or from its center, behind a moving edge.
 
         Parameters
         ----------
@@ -133,7 +133,7 @@ class RevealPresets:
 
         Notes
         -----
-        A hard edge is a growing clip. A soft edge, and the centre, are a ``<mask>`` holding a shape
+        A hard edge is a growing clip. A soft edge, and the center, are a ``<mask>`` holding a shape
         painted with a gradient (white behind the edge, fading to transparent across it); the shape
         moves, or the circle grows, by animating its plain position or radius, which every SVG viewer
         plays. Equal gradients are written once.

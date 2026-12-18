@@ -80,7 +80,7 @@ class TransformBuilders:
         degrees : float
             Angle in degrees; positive is clockwise.
         about : (float, float) or Point, optional
-            Centre of rotation. Defaults to the origin.
+            Center of rotation. Defaults to the origin.
 
         Returns
         -------

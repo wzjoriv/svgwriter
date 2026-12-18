@@ -48,9 +48,6 @@ def _png(height=3, width=5):
     return svg.Image(np.full((height, width, 3), 0.5)).encode()
 
 
-# Copying -------------------------------------------------------------------------------------------------
-
-
 def test_copy_writes_every_fitting_format_richest_first(board):
     pytest.importorskip("pptx")
     written = svg.clipboard.copy(_drawing())
@@ -130,9 +127,6 @@ def test_copy_elements_images_and_lists(board):
     assert svg.clipboard.paste().to(svg.Image).shape == (4, 6)
 
 
-# Pasting -------------------------------------------------------------------------------------------------
-
-
 def test_paste_maps_system_names_to_mime_types_and_keeps_unknown_ones(board):
     board.data = {"Chromium internal": b"x", "CF_UNICODETEXT": b"hi", "PNG": _png(), "CF_DIBV5": b"dib"}
     clip = svg.clipboard.paste()
@@ -183,9 +177,6 @@ def test_clear_empties_the_clipboard(board):
     assert len(svg.clipboard.paste()) == 0
 
 
-# Converting ----------------------------------------------------------------------------------------------
-
-
 def test_to_uses_the_richest_format_that_converts(board):
     svg.clipboard.copy(_drawing(), formats=["image/svg+xml", "image/png", "text/plain"])
     clip = svg.clipboard.paste()
@@ -222,9 +213,6 @@ def test_pasted_bitmaps_decode_from_every_picture_format(board):
     jpeg = svg.Image(np.full((3, 5, 3), 0.5)).encode("jpeg")
     board.data = {"JFIF": jpeg}
     assert svg.clipboard.paste().to(svg.Image).shape == (3, 5)
-
-
-# Registry ------------------------------------------------------------------------------------------------
 
 
 def test_registered_format_round_trips(board):
@@ -267,9 +255,6 @@ def test_clipboard_module_is_lazy():
     assert subprocess.run([sys.executable, "-c", code], check=False).returncode == 0
 
 
-# Previews ------------------------------------------------------------------------------------------------
-
-
 def test_clip_preview_shows_a_table_and_a_thumbnail(board):
     svg.clipboard.copy(_drawing(), formats=["image/svg+xml", "text/plain"])
     markup = svg.clipboard.paste()._repr_svg_() or ""
@@ -281,9 +266,6 @@ def test_clip_preview_shows_a_table_and_a_thumbnail(board):
                                   svg.clipboard.known])
 def test_previews(item):
     assert "image/png" in item._repr_svg_()
-
-
-# Platforms -----------------------------------------------------------------------------------------------
 
 
 def test_headless_raises_without_waiting(monkeypatch):
@@ -342,9 +324,6 @@ def test_backend_override_is_scoped():
     assert fake not in _backends._override
 
 
-# Windows encodings ---------------------------------------------------------------------------------------
-
-
 def test_html_fragment_offsets_point_at_the_fragment():
     data = html_fragment("<p>héllo</p>".encode())
     header = dict(line.split(":", 1) for line in data.decode().split("\r\n")[1:5])
@@ -373,9 +352,6 @@ def test_plain_24_bit_dib_decodes():
     assert np.allclose(pixels[..., 0], 1) and np.allclose(pixels[..., 3], 1)
 
 
-# Office drawing data -------------------------------------------------------------------------------------
-
-
 def test_office_drawing_data_is_a_locked_canvas_package():
     pytest.importorskip("pptx")
     from svgwriter.tools.clipboard._gvml import gvml
@@ -395,9 +371,6 @@ def test_office_drawing_data_is_a_locked_canvas_package():
     rels = package.read("clipboard/drawings/_rels/drawing1.xml.rels").decode()
     assert "../media/" in rels and "../theme/theme1.xml" in rels
     assert "Extension=\"png\"" in package.read("[Content_Types].xml").decode()
-
-
-# The real clipboard --------------------------------------------------------------------------------------
 
 
 def _saved_windows_clipboard():

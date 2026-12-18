@@ -64,7 +64,7 @@ class TransformPresets:
     transform and after earlier transform presets, so they compose: two
     ``rotate(30)`` one after the other end at 60 degrees. Pivots follow the
     static transform methods: the element's :attr:`~svgwriter.model.elements.Transformable.anchor`
-    (its bounding-box centre unless set), ``about="bottom"`` and the other
+    (its bounding-box center unless set), ``about="bottom"`` and the other
     anchor names, or ``about=(x, y)`` in parent coordinates (local ones
     with ``local=True``).
 
@@ -546,7 +546,7 @@ class TransformPresets:
 
     def move_to(self, x: float, y: float, duration: float | None = None, *, begin: float = 0.0,
                 repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
-        """Glide so the element's anchor (its centre unless set) ends at ``(x, y)`` in parent coordinates."""
+        """Glide so the element's anchor (its center unless set) ends at ``(x, y)`` in parent coordinates."""
         duration, ease = motion_defaults(self.element, duration, ease)
         element: Any = self.element
         here = element.position if hasattr(element, "position") else self._pivot()

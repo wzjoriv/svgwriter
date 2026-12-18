@@ -48,7 +48,7 @@ __all__ = ["OPERATORS"]
 
 @dataclass
 class _State:
-    """The PostScript graphics state the reader tracks; one colour serves fill and stroke."""
+    """The PostScript graphics state the reader tracks; one color serves fill and stroke."""
 
     ctm: Matrix
     color: RGB = BLACK
@@ -121,7 +121,7 @@ class _Machine:
         return values
 
     def paint(self, fill: bool, evenodd: bool = False, ops: list | None = None) -> None:
-        """Paint *ops* (the current path, consumed, when None) with the current colour."""
+        """Paint *ops* (the current path, consumed, when None) with the current color."""
         state = self.state
         ops = self.outline.take() if ops is None else ops
         scale = math.sqrt(abs(state.ctm.determinant))

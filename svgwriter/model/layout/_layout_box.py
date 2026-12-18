@@ -127,9 +127,9 @@ class LayoutBox(LayoutSizing):
 
     @property
     def fill(self) -> Any:  # type: ignore[override]
-        """Fill of the layout's :attr:`box`: a role name, colour or paint, or None.
+        """Fill of the layout's :attr:`box`: a role name, color or paint, or None.
 
-        A :class:`~svgwriter.TextBlock`'s text colour is its ``text_fill``.
+        A :class:`~svgwriter.TextBlock`'s text color is its ``text_fill``.
 
         Examples
         --------
@@ -168,7 +168,7 @@ class LayoutBox(LayoutSizing):
 
         One length strokes every side alike; a CSS-style sequence of two (vertical, horizontal) or
         four (top, right, bottom, left) gives each side its own width, drawn as a filled border path
-        centred on the edge like a stroke (``(0, 0, 2, 0)`` underlines the box).
+        centered on the edge like a stroke (``(0, 0, 2, 0)`` underlines the box).
 
         Examples
         --------
