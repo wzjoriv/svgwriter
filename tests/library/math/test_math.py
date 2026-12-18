@@ -249,3 +249,9 @@ def test_ziamath_settings_made_elsewhere_do_not_change_equations(monkeypatch, as
     monkeypatch.setattr(config, "svg2", False)
     assert svg.math.latex("a+b", engine="ziamath", as_text=as_text).to_string() == before
     assert config.math.variant == "sans" and not config.svg2
+
+
+@pytest.mark.parametrize("as_text", [False, True])
+@pytest.mark.parametrize("source", ["ldots", "a quad b", "dot x", "a quad b quad c"])
+def test_composite_and_blank_glyphs_typeset(source, as_text):
+    assert len(svg.math.asciimath(source, as_text=as_text)) >= 2
