@@ -18,7 +18,9 @@ def test_decoration_lines_are_drawn(line: str) -> None:
 def test_underline_bridges_letter_spacing() -> None:
     text = svg.Text("AV", x=5, y=20, font_size=16, letter_spacing=6, decoration="underline")
     boxes = text.layout()
-    assert text.runs()[1].bbox.width == pytest.approx(boxes[-1].x + boxes[-1].advance - boxes[0].x)
+    lines = text.runs()[1].bbox
+    assert lines is not None
+    assert lines.width == pytest.approx(boxes[-1].x + boxes[-1].advance - boxes[0].x)
 
 
 def test_tspan_decoration_marks_only_its_run() -> None:

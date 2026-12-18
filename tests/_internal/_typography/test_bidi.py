@@ -25,5 +25,9 @@ def test_visual_runs(text: str, rtl: bool, expected: list[tuple[int, int, bool]]
 def test_numbers_and_latin_inside_right_to_left_text_read_left_to_right(script: str, direction: str) -> None:
     pytest.importorskip("uharfbuzz")
     boxes = svg.Text(f"{script} 12 ab", x=0, y=20, font_size=20, direction=direction).layout()
-    left = {box.char: box.placed().bbox.x for box in boxes if box.char in "12ab"}
+    left: dict[str, float] = {}
+    for box in boxes:
+        bbox = box.placed().bbox
+        if box.char in "12ab" and bbox is not None:
+            left[box.char] = bbox.x
     assert left["1"] < left["2"] and left["a"] < left["b"]
