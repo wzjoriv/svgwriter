@@ -370,6 +370,10 @@ class AttributeAccess(_Host):
             from ...._internal._typography._variations import variation_css
 
             value = variation_css(value)
+        elif key == "font-variant-ligatures":
+            from ...._internal._typography._shaping import ligature_css
+
+            value = ligature_css(value)
         check_dimension(key, value)
         if isinstance(value, str) and key in choices():
             value = normalize_choice(self.tag, key, value)

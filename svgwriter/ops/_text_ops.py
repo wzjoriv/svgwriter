@@ -20,7 +20,7 @@ from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
 from ._text import GlyphBox, layout_glyphs
 
 if TYPE_CHECKING:
-    from ..types import Anchor, FontKerning, FontVariations, FontWeight, OpticalSizing
+    from ..types import Anchor, FontKerning, FontVariantLigatures, FontVariations, FontWeight, OpticalSizing
 
 __all__ = [
     "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_width",
@@ -86,6 +86,7 @@ def text_width(
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing = "auto",
     font_kerning: FontKerning = "auto",
+    font_variant_ligatures: FontVariantLigatures | None = None,
 ) -> float:
     """Advance width of *text* set in the given font.
 
@@ -107,6 +108,9 @@ def text_width(
         ``"auto"`` sets a font's ``opsz`` axis to the size. Defaults to "auto".
     font_kerning : {"auto", "normal", "none"}, optional
         ``"none"`` turns off the font's pair kerning, as the CSS property. Defaults to "auto".
+    font_variant_ligatures : str or sequence of str, optional
+        Ligatures to draw, as the CSS property: ``"normal"`` joins ``fi``, ``ffl`` and the like in
+        fonts that have them. Defaults to None (none).
 
     Returns
     -------
@@ -124,28 +128,31 @@ def text_width(
     True
     >>> text_width("AV", size=100) < text_width("AV", size=100, font_kerning="none")
     True
+    >>> text_width("office", font_variant_ligatures="normal") <= text_width("office")
+    True
     """
-    if text.isascii():
+    if text.isascii() and font_variant_ligatures is None:
         axes = font_axes(font_variation_settings, font_optical_sizing, size)
         font = resolve_font(font_family, size, weight, italic, axes)
         kerned = 0.0 if font_kerning == KERNING_OFF else sum(
             sum(pair_kerning(font, text[index:index + 2])) for index in range(len(text) - 1))
         return float(font.measureText(text)) + kerned
     boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing,
-                      font_kerning)
+                      font_kerning, font_variant_ligatures)
     return float(boxes[-1].x + boxes[-1].advance - boxes[0].x) if boxes else 0.0
 
 
 def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, italic: bool,
               variations: FontVariations | None = None, optical_sizing: OpticalSizing = "auto",
-              kerning: FontKerning = "auto") -> list[Any]:
+              kerning: FontKerning = "auto", ligatures: FontVariantLigatures | None = None) -> list[Any]:
     """Glyph boxes from the full text engine (per-character font fallback and shaping included)."""
     from ..model.elements.text import Text
 
     element = Text(text, x=0, y=0, font_family=font_family, font_size=size, xml_space="preserve",
                    font_weight=None if weight == "normal" else weight, font_style="italic" if italic else None,
                    font_variation_settings=variations or None,
-                   font_optical_sizing=None if optical_sizing == "auto" else optical_sizing)
+                   font_optical_sizing=None if optical_sizing == "auto" else optical_sizing,
+                   font_variant_ligatures=ligatures)
     if kerning == KERNING_OFF:
         element.set("font-kerning", kerning)
     return element.layout()
@@ -164,6 +171,7 @@ def text_outline(
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing = "auto",
     font_kerning: FontKerning = "auto",
+    font_variant_ligatures: FontVariantLigatures | None = None,
 ) -> PathData:
     """Glyph outlines of *text* as path data, baseline at ``(x, y)``.
 
@@ -192,6 +200,9 @@ def text_outline(
         ``"auto"`` sets a font's ``opsz`` axis to the size. Defaults to "auto".
     font_kerning : {"auto", "normal", "none"}, optional
         ``"none"`` turns off the font's pair kerning, as the CSS property. Defaults to "auto".
+    font_variant_ligatures : str or sequence of str, optional
+        Ligatures to draw, as the CSS property: ``"normal"`` joins ``fi``, ``ffl`` and the like in
+        fonts that have them. Defaults to None (none).
 
     Returns
     -------
@@ -212,7 +223,7 @@ def text_outline(
     'path'
     """
     boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing,
-                      font_kerning)
+                      font_kerning, font_variant_ligatures)
     if not boxes:
         return PathData()
     width = boxes[-1].x + boxes[-1].advance - boxes[0].x

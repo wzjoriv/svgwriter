@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 from ._character import CharacterRange
 
 if TYPE_CHECKING:
-    from ....types import LengthLike, PaintLike
+    from ....types import FontKerning, FontVariantLigatures, LengthLike, PaintLike
     from .._accessors import PathEffects, SelectionEffects, SelectionInteractions
     from .._motion import Motion
     from ..shapes import Path
@@ -119,6 +119,8 @@ class CharacterSelection:
     font_size: LengthLike
     font_weight: str | int
     font_style: str
+    font_kerning: FontKerning
+    font_variant_ligatures: FontVariantLigatures
     text_decoration: str
     letter_spacing: LengthLike
     baseline_shift: LengthLike | str

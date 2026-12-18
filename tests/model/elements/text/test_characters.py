@@ -171,6 +171,22 @@ class TestRanges:
         span = t[0:5].wrap(font_weight="bold")
         assert span.text_content == "Hello" and t.children[0] is span
 
+    def test_several_properties_on_one_range_share_one_tspan(self) -> None:
+        t = svg.Text("Hello world")
+        t[6:].font_family = "Georgia"
+        t[6:].font_weight = "bold"
+        t[6:].font_kerning = "none"
+        t[6:8].fill = "red"
+        t[6:8].stroke = "blue"
+        assert str(t) == ('<text>Hello <tspan font-family="Georgia" font-weight="bold" style="font-kerning:none">'
+                          '<tspan fill="red" stroke="blue">wo</tspan>rld</tspan></text>')
+
+    def test_selection_runs_reuse_their_tspans(self) -> None:
+        t = svg.Text("Hello")
+        t[[0, 4]].fill = "red"
+        t[[0, 4]].font_variant_ligatures = "none"
+        assert str(t).count("<tspan") == 2 and str(t).count("font-variant-ligatures:none") == 2
+
     def test_wrap_errors(self) -> None:
         t = text("Hello world")
         t[6:11].fill = "red"

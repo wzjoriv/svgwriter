@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import zlib
+from typing import Any
 
 import pytest
 
@@ -156,7 +157,8 @@ def _ink_image(**profile: bytes) -> tuple[svg.Document, bytes]:
     values[..., 3] = 1.0
     values[0, 0] = [0.0, 0.6, 0.9, 0.0]
     doc = svg.Document(2, 2)
-    doc.add(svg.Image(values, **({"profile": profile["profile"]} if profile else {"space": "cmyk"})))
+    extra: dict[str, Any] = {"profile": profile["profile"]} if profile else {"space": "cmyk"}
+    doc.add(svg.Image(values, **extra))
     return doc, np.clip(np.rint(values * 255), 0, 255).astype(np.uint8).tobytes()
 
 

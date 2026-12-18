@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -35,7 +36,7 @@ class TestPaths:
 
     def test_shapes_registered_later_show_up(self) -> None:
         @svg.registry.shape
-        def disc(cx: float, cy: float, r: float, **kwargs: object) -> svg.Circle:
+        def disc(cx: float, cy: float, r: float, **kwargs: Any) -> svg.Circle:
             return svg.Circle(cx, cy, r, **kwargs)
 
         try:

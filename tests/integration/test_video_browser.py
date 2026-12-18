@@ -6,6 +6,7 @@ Skipped unless ``playwright``, ffmpeg and a Chromium-family browser (Chromium, t
 from __future__ import annotations
 
 import io
+from typing import Any
 
 import numpy as np
 import pytest
@@ -37,8 +38,8 @@ def test_video_plays_over_its_poster(tmp_path, suffix: str, filtered: bool) -> N
     svg.Footage.from_array(np.ones((12, 32, 64, 3)) * np.array(BLUE), fps=6).save(tmp_path / f"blue{suffix}")
     doc = svg.Document(100, 50)
     doc.rect(0, 0, 100, 50, fill="white")
-    video = doc.video(tmp_path / f"blue{suffix}", 10, 10, 64, 32,
-                      src=f"blue{suffix}", **({"filter": doc.filter(RED)} if filtered else {}))
+    extra: dict[str, Any] = {"filter": doc.filter(RED)} if filtered else {}
+    video = doc.video(tmp_path / f"blue{suffix}", 10, 10, 64, 32, src=f"blue{suffix}", **extra)
     video.attributes["xlink:href"] = svg.Image(np.full((32, 64, 3), 0.3)).pixels
     doc.save(tmp_path / "page.svg")
     with sync_api.sync_playwright() as p:

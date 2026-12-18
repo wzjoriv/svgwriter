@@ -34,6 +34,8 @@ __all__ = [
     "KERNING_CACHE",
     "KERNING_FEATURES",
     "KERNING_OFF",
+    "LIGATURE_FEATURES",
+    "LIGATURE_KEYWORDS",
     "HEAD_TABLE",
     "MATCH_WEIGHT_HIGH",
     "MATCH_WEIGHT_LOW",
@@ -86,6 +88,16 @@ KERNING_FEATURES: Final = {"liga": False, "clig": False, "dlig": False, "calt": 
 """HarfBuzz features when reading pair kerning: everything browsers apply except what joins or swaps glyphs."""
 KERNING_OFF: Final = "none"
 """The ``font-kerning`` value that turns kerning off (``auto`` and ``normal`` keep it on, as in browsers)."""
+LIGATURE_FEATURES: Final = {"liga": True, "clig": True, "calt": True, "dlig": False, "hlig": False}
+"""HarfBuzz ligature features of ``font-variant-ligatures: normal``: common and contextual on, the rest off."""
+LIGATURE_KEYWORDS: Final = {
+    "common-ligatures": {"liga": True, "clig": True}, "no-common-ligatures": {"liga": False, "clig": False},
+    "discretionary-ligatures": {"dlig": True}, "no-discretionary-ligatures": {"dlig": False},
+    "historical-ligatures": {"hlig": True}, "no-historical-ligatures": {"hlig": False},
+    "contextual": {"calt": True}, "no-contextual": {"calt": False},
+    "normal": {}, "none": {"liga": False, "clig": False, "calt": False, "dlig": False, "hlig": False},
+}
+"""What each ``font-variant-ligatures`` keyword changes in :data:`LIGATURE_FEATURES`."""
 KERNING_CACHE: Final = 65536
 """Character pairs whose kerning is kept per face; the cache starts over when it fills."""
 PATH_EM: Final = 64.0

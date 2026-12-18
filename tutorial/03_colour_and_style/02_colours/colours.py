@@ -104,7 +104,8 @@ blend.below(tones[0], gap=16, align="left")
 card
 
 # %% [markdown]
-# Save the card. Next: [3.3 Themes](../03_themes/themes.py) restyles a whole drawing at once.
+# Save the card. Next: [3.3 Colour spaces and profiles](../03_colour_spaces/colour_spaces.py) converts colours
+# between spaces and checks what a printer can reach.
 
 # %%
 card.save("02_colours.svg")

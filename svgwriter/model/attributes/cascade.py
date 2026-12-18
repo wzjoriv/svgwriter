@@ -30,7 +30,7 @@ INHERITED: Final = frozenset({
     "clip-rule", "color", "color-interpolation", "color-interpolation-filters", "color-profile", "color-rendering",
     "cursor", "direction", "fill", "fill-opacity", "fill-rule", "font", "font-family", "font-size",
     "font-kerning", "font-optical-sizing", "font-size-adjust", "font-stretch", "font-style", "font-variant",
-    "font-variation-settings",
+    "font-variant-ligatures", "font-variation-settings",
     "font-weight", "glyph-orientation-horizontal",
     "glyph-orientation-vertical", "image-rendering", "kerning", "letter-spacing", "marker", "marker-end",
     "marker-mid", "marker-start", "pointer-events", "shape-rendering", "stroke", "stroke-dasharray",

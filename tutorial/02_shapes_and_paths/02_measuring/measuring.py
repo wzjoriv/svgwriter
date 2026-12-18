@@ -30,7 +30,7 @@ print(f"the trail is {length:.0f} units long")
 
 # %% [markdown]
 # `at_length(d)` finds the point `d` units along the trail. If 60 units is one kilometre, a numbered marker goes
-# every 60 units, its number centred on it as in lesson 1.3.
+# every 60 units, its number centred on it as in lesson 1.4.
 
 # %%
 KM = 60

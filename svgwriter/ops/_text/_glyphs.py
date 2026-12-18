@@ -18,7 +18,7 @@ from ...model.transform.matrix import Matrix
 from .._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE
 
 if TYPE_CHECKING:
-    from ..._internal._typography._shaping import ColorGlyphs
+    from ..._internal._typography._shaping import ShapedGlyphs
     from ...types import Anchor, FontKerning, FontWeight
 
 __all__ = ["GlyphBox", "layout_glyphs"]
@@ -42,9 +42,12 @@ class GlyphBox:
         Advance width of the glyph.
     source : object, optional
         The element the character came from, if any. Defaults to None.
-    color : ColorGlyphs, optional
+    color : ShapedGlyphs, optional
         Colour glyphs (an emoji) drawn for the cluster this character starts, which have no
         outline. Defaults to None.
+    ligature : ShapedGlyphs, optional
+        The ligature glyph drawn for the characters starting here, when ``font-variant-ligatures``
+        joins them; the characters it joins after this one have no outline. Defaults to None.
 
     See Also
     --------
@@ -65,7 +68,8 @@ class GlyphBox:
     angle: float
     advance: float
     source: Any = None
-    color: ColorGlyphs | None = None
+    color: ShapedGlyphs | None = None
+    ligature: ShapedGlyphs | None = None
 
     def placed(self) -> PathData:
         """The outline rotated by ``angle`` and moved to ``(x, y)``.

@@ -42,10 +42,19 @@ class _Converter(svg.Converter):
         return "converted"
 
 
+def _shape_3d(**options: Any) -> Any:
+    return svg.scene3d.box(**options)
+
+
+def _material() -> Any:
+    return svg.scene3d.Flat("teal")
+
+
 ENTRIES: dict[str, Any] = {
     "animation": _animation, "shape": _element, "pattern": _definition,
     "filter": _definition, "gradient": _definition, "marker": _definition, "effect": _effect,
     "interaction": _interaction, "path_effect": _path_effect, "converter": _Converter,
+    "shape_3d": _shape_3d, "material": _material,
 }
 """A sample entry per decorator kind (sizes, fonts, events and interpolators register differently)."""
 
