@@ -7,7 +7,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ....model.transform.matrix import Matrix
-from ._constants import AXIAL, EXPONENTIAL, IDENTITY_MATRIX, RADIAL, SHADING, STITCHING, TILING
+from ._constants import (
+    AXIAL,
+    EXPONENTIAL,
+    FADE_DIGITS,
+    FADE_TOLERANCE,
+    GRADIENT_GEOMETRY,
+    IDENTITY_MATRIX,
+    MASK_LUMA,
+    RADIAL,
+    SHADING,
+    STITCHING,
+    TILING,
+)
 from ._pdf_spaces import Space, color_space
 
 if TYPE_CHECKING:
@@ -113,7 +125,7 @@ def _tiling(painter: _Painter, pattern: Any, matrix: Matrix) -> Element | None:
     from ....model.elements.paint import Pattern
     from ._pdf_objects import _decode, _resolve
     from ._pdf_painter import _Painter
-    from ._reading import Shape, _path
+    from ._reading import to_elements
 
     info = pattern.info
     box = [float(v) for v in _resolve(painter.objects, info.get("BBox")) or [0, 0, 1, 1]]
@@ -123,12 +135,47 @@ def _tiling(painter: _Painter, pattern: Any, matrix: Matrix) -> Element | None:
     resources = _resolve(painter.objects, info.get("Resources"))
     inner.run(_decode(pattern), resources if isinstance(resources, dict) else {})
     cell = Pattern(x=box[0], y=box[1], width=abs(step_x), height=abs(step_y), pattern_units="userSpaceOnUse")
-    for item in inner.shapes:
-        cell.add(_path(item) if isinstance(item, Shape) else item)
+    for element in to_elements(inner.shapes):
+        cell.add(element)
     if not len(cell):
         return None
+    faded = _faded_gradient(cell)
+    if faded is not None:
+        faded.matrix = matrix @ faded.matrix
+        return faded
     cell.matrix = matrix
     return cell
+
+
+def _faded_gradient(cell: Element) -> Element | None:
+    """The gradient of a cell that only paints a gradient under a luminosity mask of the same gradient geometry.
+
+    This is how translucent gradient stops are written to PDF; the mask's grey levels become the stop
+    opacities again. None when the cell is anything else.
+    """
+    from ....model.color.color import Color
+
+    group = cell[0] if len(cell) == 1 else None
+    mask = getattr(group.get("mask"), "element", group.get("mask")) if group is not None else None
+    if group is None or mask is None or len(group) != 1 or len(mask) != 1:
+        return None
+    painted, shade = group[0], mask[0]
+    paint, gray = painted.get("fill"), shade.get("fill")
+    paint, gray = getattr(paint, "element", paint), getattr(gray, "element", gray)
+    if (getattr(paint, "tag", None) not in ("linearGradient", "radialGradient") or getattr(gray, "tag", None) != paint.tag
+            or str(painted.get("d")) != str(shade.get("d")) or len(paint) != len(gray)
+            or any(paint.get(name) != gray.get(name) for name in GRADIENT_GEOMETRY)
+            or paint.matrix != gray.matrix):
+        return None
+    for stop, level in zip(paint, gray, strict=True):
+        if stop.get("offset") != level.get("offset"):
+            return None
+        tone = level.get("stop-color")
+        tone = tone if isinstance(tone, Color) else Color.from_string(str(tone))
+        opacity = float(tone.r * MASK_LUMA[0] + tone.g * MASK_LUMA[1] + tone.b * MASK_LUMA[2])
+        if opacity < 1 - FADE_TOLERANCE:
+            stop.set("stop-opacity", round(opacity, FADE_DIGITS))
+    return paint
 
 
 def fill_with_pattern(painter: _Painter, ops: list[Any], evenodd: bool, stroke: bool) -> bool:

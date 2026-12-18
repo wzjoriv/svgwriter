@@ -61,7 +61,10 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     ``TJ``, ``'``, ``"``) becomes ``<text>`` in the font family named by the
     font, decoded as single-byte text. Axial and radial shadings (``sh`` and
     shading patterns) become linear and radial gradients, and tiling
-    patterns become ``<pattern>`` elements. Blend modes, mesh shadings and
+    patterns become ``<pattern>`` elements. Soft masks (``/SMask`` in an
+    ``/ExtGState``, luminosity or alpha) become ``<mask>`` elements over a
+    group, and a gradient faded by a mask of the same geometry comes back
+    as one gradient with stop opacities. Blend modes, mesh shadings and
     ``/Rotate`` are ignored. ``/Link`` annotations with a ``/URI`` action wrap the elements inside their
     rectangle in ``<a>``.
 
