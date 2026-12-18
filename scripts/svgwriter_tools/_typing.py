@@ -2,7 +2,8 @@
 
 Pyright prefers a ``.pyi`` next to its ``.py``, and the generated stubs leave out the private names the
 package's own modules import, so each check runs on a copy of ``svgwriter`` holding only one of the two:
-``sources`` copies the ``.py`` files, ``stubs`` the ``.pyi`` files (what an installed wheel shows users).
+``sources`` copies the ``.py`` files, ``stubs`` the ``.pyi`` files (what an installed wheel shows users). ``tests`` checks the ``tests`` folder against
+the copied sources.
 The settings come from ``[tool.pyright]`` in pyproject.toml.
 """
 
@@ -31,8 +32,8 @@ def _settings() -> dict:
 
 
 def run(kind: str) -> list[dict]:
-    """Return pyright's error diagnostics for ``sources`` (``.py``) or ``stubs`` (``.pyi``), paths relative to the package."""
-    suffix = {"sources": ".py", "stubs": ".pyi"}[kind]
+    """Return pyright's error diagnostics for ``sources`` (``.py``), ``stubs`` (``.pyi``) or ``tests`` (the test files), paths relative to the project."""
+    suffix = {"sources": ".py", "stubs": ".pyi", "tests": ".py"}[kind]
     with tempfile.TemporaryDirectory(prefix="svgwriter-pyright-") as tmp:
         work = Path(tmp)
         for path in (ROOT / PACKAGE).rglob("*"):
@@ -40,7 +41,12 @@ def run(kind: str) -> list[dict]:
                 target = work / path.relative_to(ROOT)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, target)
-        config = {**_settings(), "include": [PACKAGE]}
+        if kind == "tests":  # the test files, checked against the package sources copied beside them
+            for path in (ROOT / "tests").rglob("*.py"):
+                target = work / path.relative_to(ROOT)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, target)
+        config = {**_settings(), "include": ["tests" if kind == "tests" else PACKAGE]}
         (work / "pyrightconfig.json").write_text(json.dumps(config), encoding="utf-8")
         done = subprocess.run([sys.executable, "-m", "pyright", "--outputjson", "--pythonpath", sys.executable],
                               cwd=work, capture_output=True, text=True, encoding="utf-8")
