@@ -7,8 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ._constants import (
     A98_GAMMA,
     A98_TO_XYZ,
@@ -38,14 +37,17 @@ from ._constants import (
 from ._spaces import REC2020_KNEE, REC2020_SLOPE, _lineage, color_space
 
 if TYPE_CHECKING:
+    import numpy as np
     from numpy.typing import ArrayLike
 
     from ...types import ColorSpaceName
     from ._space import ColorSpace
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["convert_array"]
 
-ArrayConvert = Callable[[np.ndarray], np.ndarray]
+ArrayConvert = Callable[["np.ndarray"], "np.ndarray"]
 HUE_SECTOR = DEGREES / 6
 
 
@@ -73,13 +75,20 @@ _encode_rec2020 = _piecewise(REC2020_BETA, REC2020_SLOPE,
                              lambda c: REC2020_ALPHA * c ** (1 / REC2020_GAMMA) - (REC2020_ALPHA - 1))
 
 
-def _matrix(matrix: object) -> ArrayConvert:
-    transposed = np.asarray(matrix, dtype=np.float64).T
-    return lambda values: values @ transposed.astype(values.dtype, copy=False)
+def _matrix(matrix: object, *, invert: bool = False) -> ArrayConvert:
+    transposed: list[np.ndarray] = []
+
+    def convert(values: np.ndarray) -> np.ndarray:
+        if not transposed:  # built on first use, so importing the space table needs no numpy
+            array = np.asarray(matrix, dtype=np.float64)
+            transposed.append((np.linalg.inv(array) if invert else array).T)
+        return values @ transposed[0].astype(values.dtype, copy=False)
+
+    return convert
 
 
 def _inverse(matrix: object) -> ArrayConvert:
-    return _matrix(np.linalg.inv(np.asarray(matrix, dtype=np.float64)))
+    return _matrix(matrix, invert=True)
 
 
 def _lab_to_xyz(lab: np.ndarray) -> np.ndarray:

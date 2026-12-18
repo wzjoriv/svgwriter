@@ -7,8 +7,7 @@ from __future__ import annotations
 import colorsys
 from typing import TYPE_CHECKING, Any, Literal
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ._constants import (
     CHANNEL_MAX,
     COLOR_CHANNELS,
@@ -25,9 +24,12 @@ from ._space import SRGB, ColorSpace, css_space, space_of
 from ._spaces import convert
 
 if TYPE_CHECKING:
+    import numpy as np
     from typing_extensions import Self
 
     from ...types import ColorSpaceName, ProfileLike
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["ColorChannels"]
 

@@ -7,15 +7,19 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ..attributes.cascade import INHERITED
 from ..attributes.names import PRESENTATION_ATTRIBUTES, svg_name
 from ..elements.core import Element
 from ._constants import COLOR_ATTRIBUTES, LIST_VALUED, OPACITY_FOR
 from ._paint import hex_column, is_color_column
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["Columns", "broadcast", "frozen"]
 

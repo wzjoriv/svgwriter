@@ -9,8 +9,7 @@ from collections.abc import Iterator
 from dataclasses import replace
 from typing import TYPE_CHECKING, Final
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ..transform.matrix import Matrix, Point
 from ..transform.transform import as_transform
 from ._affine import transform_commands
@@ -31,8 +30,12 @@ from .commands import (
 )
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ...types import TransformLike
     from .data import PathData
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["PathGeometry"]
 

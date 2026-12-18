@@ -7,15 +7,18 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
 from ..._internal._generation import Attributes, Children
+from ..._internal._lazy import lazy_numpy
 from ..transform.matrix import Matrix
 from ._kinds import INSTANCES, TEXTS
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ..elements.core import Element
     from ._batch import Batch
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["build_items", "item_markup_names", "ordered_columns"]
 

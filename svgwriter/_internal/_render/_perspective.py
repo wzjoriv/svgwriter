@@ -13,8 +13,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from .._constants import (
     BACKFACE,
     MATRIX_3D,
@@ -27,7 +26,11 @@ from .._constants import (
 )
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ...model.elements.core import Element
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["bake", "bake_tree", "baked_stand_in", "drawn_flat", "needs_baking", "warp_image"]
 

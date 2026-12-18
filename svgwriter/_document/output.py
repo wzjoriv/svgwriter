@@ -9,16 +9,16 @@ from collections.abc import Callable, Iterable
 from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
-import numpy as np
-
 from .._internal._constants import DEFAULT_FPS
 from .._internal._drawable import notebook_markup
+from .._internal._lazy import lazy_numpy
 from ..model.elements.core import Element
 from ._constants import INLINE_STYLE, SVG_SUFFIX
 
 if TYPE_CHECKING:
     from contextlib import AbstractContextManager
 
+    import numpy as np
     import skia
 
     from .._internal._color._icc_output import IccLike, RenderingIntent
@@ -27,6 +27,8 @@ if TYPE_CHECKING:
     from ..model.elements.structure import Image, Svg
     from ..motion.video.footage import Footage
     from ..types import ColorLike, EventLike, PathLike, PointLike, Renderer
+else:
+    np = lazy_numpy(globals())
 
 
 E = TypeVar("E", bound=Element)

@@ -6,12 +6,16 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from functools import lru_cache
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ._icc_constants import DEFAULT_INTENT, INTENTS, PROFILE_CACHE
 from ._transforms import apply, srgb_profile
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["channel_index", "channel_names", "coated_cmyk", "color_to_srgb", "colorant_names", "load_profile",
            "normalized_domain", "pixels_to_srgb", "srgb_to_values", "values_to_srgb"]

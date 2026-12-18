@@ -7,17 +7,20 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Any, cast
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ._constants import DEGREES
 from ._space_info import SPACE_INFO
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from .color import Color
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["VectorShapes"]
 
-Plane = Callable[[np.ndarray], np.ndarray]
+Plane = Callable[["np.ndarray"], "np.ndarray"]
 
 
 def _vector_module() -> Any:
@@ -68,10 +71,11 @@ def _where(condition: Any, first: Any, second: Any) -> Color:
     return module.vector(np.array(channels), alpha, one.space)
 
 
-SINGLE = {np.flip: True, np.rot90: True, np.transpose: True, np.swapaxes: True, np.moveaxis: True,
-          np.broadcast_to: True, np.reshape: False, np.ravel: False, np.squeeze: False, np.expand_dims: False,
-          np.copy: False, np.tile: False, np.repeat: False, np.roll: False}
-"""numpy functions on one colour array, run on each channel plane; True when alpha keeps its broadcast form."""
+SINGLE = {"flip": True, "rot90": True, "transpose": True, "swapaxes": True, "moveaxis": True, "broadcast_to": True,
+          "reshape": False, "ravel": False, "squeeze": False, "expand_dims": False, "copy": False, "tile": False,
+          "repeat": False, "roll": False}
+"""numpy functions (by name) on one colour array, run on each channel plane; True when alpha keeps its broadcast
+form."""
 
 
 class VectorShapes:
@@ -179,10 +183,10 @@ class VectorShapes:
         return _vector_module().vector(found[:, :size], alpha, colors._space)
 
     def __array_function__(self, func: Any, types: Any, args: Any, kwargs: Any) -> Any:
-        if func in SINGLE and args and args[0] is self:
+        if func.__name__ in SINGLE and getattr(np, func.__name__) is func and args and args[0] is self:
             rest = args[1:]
             return _per_plane(cast("Color", self), lambda plane: func(plane, *rest, **kwargs),
-                              keeps_form=SINGLE[func])
+                              keeps_form=SINGLE[func.__name__])
         if func in (np.concatenate, np.stack):
             return _joined(args[0], lambda planes: func(planes, *args[1:], **kwargs))
         if func is np.where and len(args) == 3:

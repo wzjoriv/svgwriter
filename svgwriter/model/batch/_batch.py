@@ -7,9 +7,8 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, overload
 
-import numpy as np
-
 from ..._internal._generation import bump
+from ..._internal._lazy import lazy_numpy
 from ..._internal._typing import Self
 from ..attributes.cascade import INHERITED
 from ..attributes.names import svg_name
@@ -23,8 +22,12 @@ from ._measure import ItemMeasures
 from ._transforms import ItemTransforms
 
 if TYPE_CHECKING:
+    import numpy as np
+
     from ...types import SortKey
     from ._motion import BatchMotion
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["Batch"]
 

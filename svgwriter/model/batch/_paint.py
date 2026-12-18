@@ -7,12 +7,16 @@ from __future__ import annotations
 from collections.abc import Sequence
 from functools import cache
 from numbers import Real
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import numpy as np
-
+from ..._internal._lazy import lazy_numpy
 from ..color.color import Color, as_color
 from ._constants import CHANNEL_MAX, COLORMAPS, RGB, RGBA
+
+if TYPE_CHECKING:
+    import numpy as np
+else:
+    np = lazy_numpy(globals())
 
 __all__ = ["colormap", "colormaps", "hex_column", "is_color_column", "rgba_of"]
 
