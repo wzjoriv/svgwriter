@@ -234,4 +234,4 @@ class Gradient(
         super().__init__(*_expanded(stops), **kwargs)
         self._assign(gradient_units=gradient_units, spread_method=spread_method)
 
-    transform_attribute: ClassVar[str] = "gradientTransform"
+    _transform_attribute: ClassVar[str] = "gradientTransform"

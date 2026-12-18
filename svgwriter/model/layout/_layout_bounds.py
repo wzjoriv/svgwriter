@@ -147,7 +147,7 @@ class LayoutBounds(LayoutArranging):
             yield
             return
         top: Element = self
-        while top.parent is not None and top.parent.arranges_children:
+        while top.parent is not None and top.parent._arranges_children:
             top = top.parent
         with layout_pass():
             top.settle()  # type: ignore[attr-defined]

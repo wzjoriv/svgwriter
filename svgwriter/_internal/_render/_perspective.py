@@ -391,5 +391,5 @@ def baked_stand_in(element: Any) -> tuple[frozenset[str], dict[str, str], list[E
     if baked is None:
         return omit, data, []
     if element.tag == "g" and baked.tag == "g":
-        return frozenset({element.transform_attribute}), data, [c for c in baked.children if not isinstance(c, str)]
+        return frozenset({element._transform_attribute}), data, [c for c in baked.children if not isinstance(c, str)]
     return omit, data, [baked]

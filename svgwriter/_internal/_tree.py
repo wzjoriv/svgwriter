@@ -247,7 +247,7 @@ def settle_parent(element: Element) -> None:
     Point(x=5.0, y=0.0)
     """
     parent = element.parent
-    if parent is not None and parent.arranges_children:
+    if parent is not None and parent._arranges_children:
         parent.settle()  # type: ignore[attr-defined]
 
 

@@ -223,7 +223,7 @@ class Pattern(
         super().__init__(*children, **kwargs)
         self._assign(pattern_units=pattern_units, pattern_content_units=pattern_content_units)
 
-    transform_attribute: ClassVar[str] = "patternTransform"
+    _transform_attribute: ClassVar[str] = "patternTransform"
 
     def _local_bbox(self) -> BBox | None:
         """Box of one tile from its ``x``, ``y``, ``width`` and ``height``.

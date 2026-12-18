@@ -169,7 +169,7 @@ class PatternTiling(_Host):
         content = self._tile_document(tile).root
         content.discard("width")
         content.discard("height")
-        group = Group(transform=self.matrix) if self.get(self.transform_attribute) is not None else Group()
+        group = Group(transform=self.matrix) if self.get(self._transform_attribute) is not None else Group()
         for row in range(first_y, last_y):
             for column in range(first_x, last_x):
                 cell = content.clone()

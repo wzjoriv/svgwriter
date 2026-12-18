@@ -99,7 +99,7 @@ class PathOperand(BooleanOps, Measurement, AlongPath, Element):
             from ...._internal._projection import project_data
 
             return project_data(data, space.homography)
-        raw = self.attributes.get(self.transform_attribute)  # type: ignore[attr-defined]
+        raw = self.attributes.get(self._transform_attribute)  # type: ignore[attr-defined]
         return data if raw is None else data.transformed(as_transform(raw))
 
     def to_path(self, **kwargs: Any) -> Path:

@@ -121,7 +121,7 @@ class LayoutArranging(LayoutChildren):
             return self
         if open_pass.get() is None:
             top: Element = self
-            while top.parent is not None and top.parent.arranges_children:
+            while top.parent is not None and top.parent._arranges_children:
                 top = top.parent
             if top is not self:
                 with layout_pass():

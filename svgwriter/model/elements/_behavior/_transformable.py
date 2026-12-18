@@ -79,7 +79,7 @@ def children_bbox(element: Element) -> BBox | None:
     from ._viewport import positioned_bbox
 
     result: BBox | None = None
-    for child in element.children if element.arranges_children else element:  # a layout group's own iteration skips its background
+    for child in element.children if element._arranges_children else element:  # a layout group's own iteration skips its background
         if isinstance(child, str):
             continue
         if isinstance(child, Transformable):
@@ -127,7 +127,7 @@ class Transformable(Placement, TransformMethods, Element):
     Point(x=60.0, y=50.0)
     """
 
-    transform_attribute: ClassVar[str] = "transform"
+    _transform_attribute: ClassVar[str] = "transform"
     __array_ufunc__ = None
     _anchor: tuple[float, float] | str | None = None
 
@@ -156,7 +156,7 @@ class Transformable(Placement, TransformMethods, Element):
         >>> svg.rect(0, 0, 1, 1).translate(2, 3).matrix.map(0, 0)
         Point(x=2.0, y=3.0)
         """
-        raw = self.attributes.get(self.transform_attribute)
+        raw = self.attributes.get(self._transform_attribute)
         if raw is None:
             return IDENTITY
         return raw if isinstance(raw, Matrix) else as_transform(raw).to_matrix()
@@ -167,9 +167,9 @@ class Transformable(Placement, TransformMethods, Element):
         self.__dict__.pop("_page_late", None)
         self.__dict__.pop(MATRIX_3D, None)
         if matrix is None or matrix.is_identity:
-            self.attributes.pop(self.transform_attribute, None)
+            self.attributes.pop(self._transform_attribute, None)
         else:
-            self.attributes[self.transform_attribute] = matrix
+            self.attributes[self._transform_attribute] = matrix
 
     @property
     def transform(self) -> Matrix:

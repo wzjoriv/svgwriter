@@ -119,7 +119,7 @@ class _Baker:
         if singular:
             self.issues.append(f"{label(target)} transform collapsing to a line at "
                                f"{number(self.times[singular[0]])} s")
-        attribute = type(element).transform_attribute  # type: ignore[attr-defined]
+        attribute = type(element)._transform_attribute  # type: ignore[attr-defined]
 
         def make(kind: TransformKind, vectors: Sequence[Vector], additive: Literal["sum"] | None = "sum") -> Element:
             return AnimateTransform(kind, attribute_name=attribute, additive=additive, **self.keyframes(

@@ -71,7 +71,7 @@ def limits(child: Element, axis: int, reference: float | None, scale: float) -> 
     (0.0, 20.0)
     """
     own = getattr(child, "_limits", None)
-    if own is None or not getattr(type(child), "arranges_children", False):
+    if own is None or not getattr(type(child), "_arranges_children", False):
         return 0.0, float("inf")
     low, high = own[axis]
     lowest = relative(low, scale, reference)

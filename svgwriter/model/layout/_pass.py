@@ -105,7 +105,7 @@ def settle(root: Element) -> None:
         return
     with layout_pass():
         for element in root.iter():
-            if getattr(type(element), "arranges_children", False):
+            if getattr(type(element), "_arranges_children", False):
                 cast("Any", element).settle()
 
 
@@ -142,6 +142,6 @@ def settled(root: Element) -> Generator[None, None, None]:
     with layout_pass() as done:
         settle(root)
         for element in root.iter():
-            if getattr(type(element), "arranges_children", False):
+            if getattr(type(element), "_arranges_children", False):
                 done.setdefault(id(element), element)
         yield
