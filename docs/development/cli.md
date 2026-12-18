@@ -79,7 +79,7 @@ $ svgwriter preview --port 8010 --no-open
 ```console
 $ svgwriter presets
 blank        A canvas with a title component and a project animation; SVG and PNG
-poster       An A4 page in millimetres with a bar chart from a CSV file; PDF, SVG and PNG
+poster       An A4 page in millimeters with a bar chart from a CSV file; PDF, SVG and PNG
 ...
 ```
 
@@ -116,7 +116,7 @@ $ svgwriter animate scenes.py Orbit --format gif --fps 24
 | `-o`, `--output FILE` | the output file for a single scene (default: `<Name>.png`) |
 | `--at SECONDS` | the moment to render (default: 0) |
 | `--scale S` | pixels per user unit (default: 1) |
-| `--background C` | the background colour (default: transparent) |
+| `--background C` | the background color (default: transparent) |
 
 ```console
 $ svgwriter render badge.svg --scale 3 --background white -o badge.png
@@ -134,7 +134,7 @@ $ svgwriter render badge.svg --scale 3 --background white -o badge.png
 | Option | Does |
 |---|---|
 | `--size N` | the canvas size (default: 200) |
-| `--fill C`, `--stroke C` | the fill (default: steelblue) and stroke colours |
+| `--fill C`, `--stroke C` | the fill (default: steelblue) and stroke colors |
 | `-o`, `--output FILE` | write here instead of stdout |
 
 ```console
@@ -149,7 +149,7 @@ $ svgwriter draw star --fill gold --stroke black -o star.svg
 |---|---|
 | `--font F` | the font family (default: `sans-serif`) |
 | `--size N` | the font size (default: 48) |
-| `--fill C` | the fill colour (default: black) |
+| `--fill C` | the fill color (default: black) |
 | `-o`, `--output FILE` | write here instead of stdout |
 
 ```console
@@ -190,9 +190,10 @@ a1                   594mm x 841mm
 
 `svgwriter doctor` checks the optional libraries (skia, harfbuzz, lcms2, fontTools, ipywidgets,
 matplotlib, ...) and external programs (ffmpeg, LaTeX with dvisvgm, the Mermaid CLI, Graphviz, PlantUML,
-D2, Inkscape), and prints one line for each: its version when present, otherwise what it is for and the
-command that installs it on this OS and Linux distribution (`apt`, `dnf`, `pacman`, `zypper`, `brew` or
-`winget`). The last line counts the installed font families and names what `sans-serif`, `serif`,
+D2, Inkscape, and the Linux clipboard programs `wl-clipboard` and `xclip`), and prints one line for each:
+its version when present, otherwise what it is for and the command that installs it on this OS and Linux
+distribution (`apt`, `dnf`, `pacman`, `zypper`, `apk`, `nix`, `brew` or `winget`; derivatives such as Linux
+Mint, Rocky or Manjaro are read from `ID_LIKE`). Root needs no `sudo`, so the hints leave it out there. The last line counts the installed font families and names what `sans-serif`, `serif`,
 `monospace` and emoji resolve to; on Linux with few fonts or no emoji font it adds the distribution's
 font packages.
 

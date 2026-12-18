@@ -53,7 +53,7 @@ animated GIF, APNG and WebP.
 The transform presets are relative and add up: each starts from wherever the element is, after its
 own transform and any earlier preset, so `el.animate.rotate(30).rotate(30, begin=1)` ends at 60
 degrees. They pivot like the static methods: `el.rotate(30)` and `el.animate.rotate(30)` both turn
-about `el.anchor` (the bounding-box centre unless set), and `about=(x, y)` takes a point in parent
+about `el.anchor` (the bounding-box center unless set), and `about=(x, y)` takes a point in parent
 coordinates (local ones with `local=True`). `move_by` measures along the parent's axes unless
 `local=True`.
 
@@ -354,7 +354,7 @@ needed); `.png` and `.webp` become APNG and animated WebP with `animate=True`. O
 colors, matrices (rotation, scale and skew blended separately, turning the short way), path data and
 whole elements. Elements of the same kind blend their attributes and transform; different shapes morph
 as outlines, and paint blends along the way. Outlines pair with outlines and holes with holes, nearest
-first; a contour without a partner grows from (or shrinks to) its centre, so a `B` with two holes can
+first; a contour without a partner grows from (or shrinks to) its center, so a `B` with two holes can
 become a ring with one. Each pair is resampled to the same number of points, keeping sharp corners, and
 started where the points have least distance to travel, so the in-between shapes do not twist.
 

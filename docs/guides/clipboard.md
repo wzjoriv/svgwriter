@@ -20,7 +20,7 @@ svg.clipboard.copy(doc)
 
 `copy` takes a document, an element (an image included), a list of elements (copied as one group), anything
 {meth}`Document.from_object <svgwriter.Document.from_object>` reads (a matplotlib figure, a pixel array), or
-a `str`. It writes every format that fits at once, and each application pastes its favourite:
+a `str`. It writes every format that fits at once, and each application pastes its favorite:
 
 | Format | Written as | Pastes as |
 | --- | --- | --- |

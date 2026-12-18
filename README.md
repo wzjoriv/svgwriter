@@ -73,11 +73,13 @@ ring.center = (190, 30)
 | Placement | One affine `el.matrix`; `translate`, `rotate`, `scale`, `place(x, y)`; edges and points as attributes (`a.top = b.bottom + 4`, `a.center = b.center`) that line up across moved and scaled groups; `el * 2`, `el @ 30` ([Geometry](https://wzjoriv.github.io/svgwriter/stable/guides/geometry.html)) |
 | Booleans and paths | `a \| b`, `a & b`, `a - b`, `a ^ b` on shapes and text; fluent `svg.path()`, `roughen`, `dash`, `svg.paths.star()`, `length`, `contains` ([Paths](https://wzjoriv.github.io/svgwriter/stable/guides/paths.html)) |
 | Text | `text[i]` and `text[a:b]` move or style characters while staying real text; `text.glyphs()` for outlines; custom and icon fonts ([Text](https://wzjoriv.github.io/svgwriter/stable/guides/text.html)) |
-| Colors and images | 0-1 `Color` with alpha, every CSS color by name (`svg.colors.tomato`), OKLCH mixing, `Image(numpy_array)` in any colour space (`space="oklch"`), Porter-Duff `a \| b`, `a.composite(b, "screen")`, `svg.types` for typed values ([Colors and images](https://wzjoriv.github.io/svgwriter/stable/guides/colors-and-images.html)) |
+| Colors and images | 0-1 `Color` with alpha, every CSS color by name (`svg.colors.tomato`), OKLCH mixing, `Image(numpy_array)` in any color space (`space="oklch"`), Porter-Duff `a \| b`, `a.composite(b, "screen")`, `svg.types` for typed values ([Colors and images](https://wzjoriv.github.io/svgwriter/stable/guides/colors-and-images.html)) |
 | Documents and layers | `doc["logo"]`, `doc.layers`, auto-size, `doc.add(fig)` for matplotlib, PIL or anything with `_repr_svg_`; `doc.to("pil")` out, `Document.from_object(x)` in ([Documents](https://wzjoriv.github.io/svgwriter/stable/guides/documents.html#python-objects)) |
 | Layout and units | `VStack`, `HStack` and `Grid` that size themselves and hold figures or other documents, cards in one call (`padding=12, fill="white", radius=10`), `el.fit(box)`; real units: `Document(size="a4")`, `svg.mm` ([Layout](https://wzjoriv.github.io/svgwriter/stable/guides/layout.html)) |
 | Components | Subclass any element (`class Badge(svg.Group)`), save, open the file again and get your `Badge` back; the file stays plain SVG ([Components](https://wzjoriv.github.io/svgwriter/stable/guides/components.html)) |
-| Charts | `svg.charts.Bar`, `Line`, `Area`, `Scatter`, `Histogram`, `Pie` and `Donut` from lists, dicts, numpy or pandas; real text, theme colours, `highlight=`, and `chart.data = new` redraws ([Charts](https://wzjoriv.github.io/svgwriter/stable/guides/charts.html)) |
+| Charts | `svg.charts.Bar`, `Line`, `Area`, `Scatter`, `Histogram`, `Pie` and `Donut` from lists, dicts, numpy or pandas; real text, theme colors, `highlight=`, and `chart.data = new` redraws ([Charts](https://wzjoriv.github.io/svgwriter/stable/guides/charts.html)) |
+| Equations | `svg.latex(r"e^{i\pi} + 1 = 0")`, MathML and AsciiMath as real outlines, with or without a TeX install ([Equations](https://wzjoriv.github.io/svgwriter/stable/guides/equations.html)) |
+| 3D | `svg.scene3d`: meshes, cameras and materials drawn as vector paths with correct overlaps; saved files reopen as live views (`pip install "pysvgwriter[3d]"`) ([3D](https://wzjoriv.github.io/svgwriter/stable/guides/3d.html)) |
 | Themes | `svg.Theme` palettes and role styles with `el.as_role("box")`; light, dark, sketch, paper and more built in; TOML theme files ([Themes](https://wzjoriv.github.io/svgwriter/stable/guides/themes.html)) |
 | Presets | `svg.patterns.hatch()`, `svg.gradients.sunset()`, `svg.markers.arrow()` (or `marker_end="arrow"`), 44 filters (`el.filter = svg.filters.long_shadow()`, chain with `f >> g`) ([Presets](https://wzjoriv.github.io/svgwriter/stable/guides/presets.html)) |
 | Effects | `shape.effect("neon")`, `text[4:9].effect("fire")`: glass, sticker, neon, smoke and more; text stays text; animated for GIF and video ([Filters](https://wzjoriv.github.io/svgwriter/stable/guides/filters.html)) |
@@ -85,12 +87,13 @@ ring.center = (190, 30)
 | Widgets | `svg.explore(fn)` and `element.explore()` with sliders and toggles in a notebook or a browser tab, `svg.sweep(fn, hue=(0, 360))` bakes them into a GIF or MP4 ([Widgets](https://wzjoriv.github.io/svgwriter/stable/guides/widgets.html)) |
 | Formats | `doc.save("x.pdf")` (CMYK with `icc=`), `Document.open("x.pptx")`: 30+ formats chosen by name or extension, with format detection ([Export](https://wzjoriv.github.io/svgwriter/stable/guides/export.html)) |
 | Extending | `svg.registry.<kind>` adds formats, filters, themes, effects and converters with a decorator, or from a package ([Extending](https://wzjoriv.github.io/svgwriter/stable/guides/extending/index.html)) |
+| Clipboard | `svg.clipboard.copy(doc)` puts a drawing on the system clipboard for other applications; `svg.clipboard.paste()` reads what they copied ([Clipboard](https://wzjoriv.github.io/svgwriter/stable/guides/clipboard.html)) |
 | Previews | `doc.show()` shows a drawing now, inline in a notebook or in a live browser tab from a script; colors, themes, easings, filters and registries all display as pictures ([Documents](https://wzjoriv.github.io/svgwriter/stable/guides/documents.html#seeing-objects-in-notebooks)) |
 | Projects | `svgwriter new my-poster --preset poster`, then `svgwriter build` and `svgwriter preview`; poster, slides, logo, icons, diagram and chart presets ([Projects](https://wzjoriv.github.io/svgwriter/stable/guides/projects.html)) |
 
 ## Tutorial
 
-The [`tutorial/`](https://github.com/wzjoriv/svgwriter/tree/main/tutorial) is a course of eleven modules, from a first drawing to shapes, colour, images, text, layout, animation, interactivity, export and data graphics, ending in a capstone, plus a short path for people in a hurry; each lesson is a runnable script with a Jupyter notebook next to it that shows the results as pictures (see the [index](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/README.md), or read the course [on the docs site](https://wzjoriv.github.io/svgwriter/stable/tutorial/index.html)).
+The [`tutorial/`](https://github.com/wzjoriv/svgwriter/tree/main/tutorial) is a course of eleven modules, from a first drawing to shapes, color, images, text, layout, animation, interactivity, export and data graphics, ending in a capstone, plus a short path for people in a hurry; each lesson is a runnable script with a Jupyter notebook next to it that shows the results as pictures (see the [index](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/README.md), or read the course [on the docs site](https://wzjoriv.github.io/svgwriter/stable/tutorial/index.html)).
 
 | | | | |
 |:---:|:---:|:---:|:---:|
@@ -120,4 +123,4 @@ What each format keeps and its options are in the [Export and import guide](http
 
 ## Learn more
 
-[Documentation](https://wzjoriv.github.io/svgwriter) · [Guides](https://wzjoriv.github.io/svgwriter/stable/guides/documents.html) · [Contributing](https://wzjoriv.github.io/svgwriter/stable/contributing.html) · [MIT licence](https://github.com/wzjoriv/svgwriter/blob/main/LICENSE)
+[Documentation](https://wzjoriv.github.io/svgwriter) · [Guides](https://wzjoriv.github.io/svgwriter/stable/guides/documents.html) · [Contributing](https://wzjoriv.github.io/svgwriter/stable/contributing.html) · [MIT license](https://github.com/wzjoriv/svgwriter/blob/main/LICENSE)

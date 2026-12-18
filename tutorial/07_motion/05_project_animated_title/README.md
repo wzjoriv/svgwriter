@@ -15,7 +15,7 @@ import math
 import svgwriter as svg
 ```
 
-The colours and the size of the title card. The ring is tipped by `TILT` degrees and is `SQUASH` times as
+The colors and the size of the title card. The ring is tipped by `TILT` degrees and is `SQUASH` times as
 tall as it is wide, as if we saw it from just above.
 
 ```python
@@ -82,9 +82,9 @@ class Title(svg.Scene):
                 glow = svg.RadialGradient(svg.Stop(0, "#c4b5fd"), svg.Stop(0.55, "#7c3aed"),
                                           svg.Stop(1, "#3b0764"), cx=0.35, cy=0.3, r=0.85)
                 doc.circle(*CENTER, PLANET_R, fill=glow)
-            colour = GOLD if front else "#b7954a"
+            color = GOLD if front else "#b7954a"
             for width, opacity in ((10, 0.25), (3, 1)):
-                bands.append((front, doc.path(half_ring(front), fill="none", stroke=colour,
+                bands.append((front, doc.path(half_ring(front), fill="none", stroke=color,
                                               stroke_width=width, opacity=opacity)))
             doc.circle(0, 0, 7, fill=moon).animate.orbit(front=front)
         for front, band in bands:

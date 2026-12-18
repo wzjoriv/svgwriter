@@ -1,6 +1,6 @@
 # Widgets
 
-You will build: a playing card with buttons for rank and suit, sliders for colour and corners and a glow
+You will build: a playing card with buttons for rank and suit, sliders for color and corners and a glow
 switch, plus a still per suit and an animation that sweeps through the settings.
 
 Run it from this folder with ``python widgets.py``, or open ``widgets.ipynb`` to use the controls.

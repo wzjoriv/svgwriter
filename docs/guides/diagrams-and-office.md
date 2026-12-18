@@ -24,7 +24,7 @@ conversions are in [Equations](equations.md).
 ## Graphs
 
 networkx, python-igraph and rustworkx graphs draw themselves: `doc.add(G)`, or
-`svgwriter.graphs.draw(G, layout="circular", node_radius=8)` for options. Install the library
+`svg.graphs.draw(G, layout="circular", node_radius=8)` for options. Install the library
 with `pysvgwriter[graph]` (all three), or install just the one you use.
 Nodes are circles with ids `node-<name>`, edges are lines (arcs when a directed edge runs both ways)
 with arrowheads for directed graphs, and node or edge attributes (`fill`, `radius`, `label`,
@@ -60,9 +60,9 @@ returning them. `seed=` makes random layouts reproducible.
   (curves, solid or gradient fill, outline with dashes, caps and joins, transparency, hyperlink), text
   as editable text boxes, images as pictures and SMIL as slide effects. Connectors are native connectors
   glued to the shapes at their ends and kept in drawing order; their arrowheads, dots and diamonds become
-  PowerPoint line ends (sized small, medium or large, whichever is nearest) when they are the line's colour,
+  PowerPoint line ends (sized small, medium or large, whichever is nearest) when they are the line's color,
   and other markers are drawn as shapes. Horizontal and vertical guides become the slide's guides, with
-  their labels and colours. In: shapes, pictures, text
+  their labels and colors. In: shapes, pictures, text
   boxes and effects of a slide (`svg.Document.open("deck.pptx", slide=2)`) as native SVG elements and
   presets, with the same paints and links.
   Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
@@ -71,12 +71,12 @@ returning them. `seed=` makes random layouts reproducible.
   are approximate), and the flowchart shapes (process, alternate process, decision, terminator, document,
   multiple documents, data, predefined process, manual input, preparation, connector, off-page connector,
   delay, display, merge, extract, sort, collate, or, summing junction, magnetic disk, punched card and
-  punched tape). Any other preset warns and keeps its box. Theme colours (`schemeClr` with `lumMod`,
+  punched tape). Any other preset warns and keeps its box. Theme colors (`schemeClr` with `lumMod`,
   `lumOff`, `tint` and `shade`) resolve through the deck's theme.
   Text boxes read as wrapping text blocks the size of the box: lines wrap at the box width minus its
   insets (unless the box is set not to wrap), sit at its top, middle or bottom, and keep each
   paragraph's alignment, line spacing, space before and after, indent level and bullets or numbers.
-  Runs keep their own font, size, colour, bold and italics. A box set to shrink text on overflow uses
+  Runs keep their own font, size, color, bold and italics. A box set to shrink text on overflow uses
   the scale PowerPoint saved, or shrinks the text until it fits when none was saved; a box set to
   resize to its text grows to fit it.
   On the way out, an `svg.TextBlock` (and a text box read from a deck) becomes one editable PowerPoint
@@ -86,9 +86,9 @@ returning them. `seed=` makes random layouts reproducible.
 - `.docx` out: the drawing as native Word shapes floating in one paragraph as tall as the drawing,
   with the same outlines, paints, text boxes and pictures as the PowerPoint export. In: paragraphs,
   headings (`Title`, `Heading 1`-`6`), bulleted and numbered lists and line breaks laid out top to
-  bottom like Markdown, with each run's bold, italics, underline, strike-through, size, colour and
+  bottom like Markdown, with each run's bold, italics, underline, strike-through, size, color and
   font as a styled `<tspan>`. Inline pictures and shapes take their place in the flow; floating ones
-  keep their position, and their text boxes come back as text. Shape and text colours taken from the
+  keep their position, and their text boxes come back as text. Shape and text colors taken from the
   document's theme (with tint, shade or luminance changes) are resolved through it. Table cells are read as paragraphs.
   A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
   rightmost shape (Word records no width for it). Links are dropped, and reported.
@@ -107,7 +107,7 @@ Formulas made with `svg.math` (LaTeX, MathML or AsciiMath) remember their source
 PowerPoint and Word exports write them as native, editable Office equations instead of outlines.
 The LaTeX goes through MathML (`latex2mathml`) to Office Math: fractions, scripts, roots, sums and
 integrals, accents, bars, limits, `\left`/`\right` delimiters, matrices, text and Greek letters.
-Each equation is centred on the box the formula occupied, in Cambria Math at the drawn size; in Word
+Each equation is centered on the box the formula occupied, in Cambria Math at the drawn size; in Word
 it floats over the shapes, or becomes an equation paragraph when the drawing holds nothing else.
 LaTeX with no Office equivalent stays as outlines. Reading a deck back typesets each equation again
 from its structure, as a `svg.latex` formula at the same size and place; without a math engine it
@@ -135,13 +135,13 @@ needed), and reading a deck turns them back into `element.animate` presets:
 | translate or `animateMotion` (`move_by`, `move_to`, `slide_in`, `follow`, `bounce`, `shake`) | custom motion path |
 | rotate (`rotate`, `spin`) | Spin |
 | scale (`scale`, `grow`, `shrink`, `pulse`) | Grow/Shrink |
-| fill or stroke colour (`tween("fill", ...)`, two-colour `color_cycle`) | colour change of the fill or the line |
+| fill or stroke color (`tween("fill", ...)`, two-color `color_cycle`) | color change of the fill or the line |
 
 `begin`, `duration`, `repeat`, `freeze` and there-and-back values (`pulse`, `color_cycle`) carry over; an
 ease becomes PowerPoint's accelerate and decelerate fractions, so curves are approximated. Shapes with
 an entrance effect are drawn in their visible state, since PowerPoint hides them until the effect.
-PowerPoint spins and scales about the shape's centre, so a named or custom pivot (`about=`, `anchor`)
-other than the centre is not kept, and motion paths are followed without turning. Anything else
+PowerPoint spins and scales about the shape's center, so a named or custom pivot (`about=`, `anchor`)
+other than the center is not kept, and motion paths are followed without turning. Anything else
 (`morph`, `draw`, `create`, `write`, `wipe`, `typewriter`, `skew`, `blink`, sync-based `begin`) is
 dropped, and listed in the export's one report (see below).
 

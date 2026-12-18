@@ -53,9 +53,9 @@ A value given once goes on the batch's `<g>` when the property is inherited (`fi
 `stroke_width`, `font_size`...) and on every item when it is not (`opacity`), so a shared opacity still
 makes overlapping dots darker, as it would for separate shapes.
 
-## Colours and colormaps
+## Colors and colormaps
 
-`fill`, `stroke` and the other colour attributes take one paint, a list of colours, or an `(N, 3)` or
+`fill`, `stroke` and the other color attributes take one paint, a list of colors, or an `(N, 3)` or
 `(N, 4)` array: floats in `0..1` or integers in `0..255`, with alpha written as `fill-opacity` or
 `stroke-opacity`. `svg.batch.colormap(name, values, vmin=None, vmax=None)` turns data into such an array
 from a built-in perceptual map (`viridis`, `plasma`, `inferno`, `magma`, `cividis`, `turbo`, `grays`;
@@ -74,7 +74,7 @@ print(swatches.column("fill")[:3].tolist())
 ## Transforming and restyling
 
 `translate`, `rotate` and `scale` take broadcast arguments too and move each item on its own; rotation
-and scaling pivot about each item's centre (a text's anchor point, an instance's placed anchor) unless
+and scaling pivot about each item's center (a text's anchor point, an instance's placed anchor) unless
 `about=(x, y)` gives pivots. `set` restyles every item, with the same rules as the factories, and
 `column(name)` reads one attribute for all items (`column("transform")` is an `(N, 6)` array of
 matrices).
@@ -124,7 +124,7 @@ doc.at(1.5)         # the dots part-way through their staggered hops
 ```
 
 `svg.ops.interpolate(a, b, t)` blends two batches of the same size: compact batches column by column
-(numbers, colours, per-item transforms the short way round), others item by item.
+(numbers, colors, per-item transforms the short way round), others item by item.
 
 ## Rendering and export
 

@@ -2,7 +2,7 @@
 
 You will build: an animated title card where a ring draws itself, a star morphs into a circle and the
 caption types itself out, saved as an animated SVG and a GIF, and a sheet of ten more presets: wipes from
-every side, slides, bounces, pulses and colour cycles.
+every side, slides, bounces, pulses and color cycles.
 
 Run it from this folder with ``python animation.py``, or open ``animation.ipynb``; the SVG plays in the notebook.
 
@@ -25,7 +25,7 @@ doc
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="300"></p>
 
-Animations chain: the star fades in, `morph`s into a circle and `tween`s its colour at the same time.
+Animations chain: the star fades in, `morph`s into a circle and `tween`s its color at the same time.
 
 ```python
 star = svg.Polygon.regular(80, 90, 34, 5, fill=CORAL).to_path()

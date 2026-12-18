@@ -152,7 +152,7 @@ doc.circle(200, 70, 16).as_role("badge")
 doc.theme = bold.replace(roles={"title": {"effect": "none"}})   # a variant without the shadow: it goes
 ```
 
-A filter effect is built once per role and shared by its elements; its shadow colour comes from the
+A filter effect is built once per role and shared by its elements; its shadow color comes from the
 `filter.shadow` role, so it follows the palette. Other effects (`neon`, `glass`, ...) style each element as
 `el.effect.<name>(...)` would, sized to it. An element's own `filter` wins over a role's filter effect. Like any
 filter, a role effect becomes a picture or is dropped in PowerPoint, Word and PDF (see
@@ -391,7 +391,7 @@ stagger = 0.1
 | `light` | the default: slate text, teal titles and shapes, amber dots | soft layered elevation |
 | `dark` | light text on near-black, mint titles, amber accent | deep shadows; a soft glow on `accent` |
 | `paper` | warm cream ground, brown ink, serif type | warm, low shadows under square-ish cards |
-| `print` | for papers: serif fonts, dark grey text, ink-blue emphasis, orange second colour | none: flat, square panels that print cleanly |
+| `print` | for papers: serif fonts, dark gray text, ink-blue emphasis, orange second color | none: flat, square panels that print cleanly |
 | `mono` | black and white only, black borders | solid offset shadows |
 | `noir` | dark paper: warm off-white on charcoal, pale blue accent | a faint silver glow on `title`, a blue one on `accent` |
 | `brutalist` | yellow ground, black 2px borders, electric blue, heavy weights | big solid offset shadows on square panels |
@@ -406,8 +406,8 @@ and `surface`; titles, which are large, meet 3:1. `svg.themes.get(name)` returns
 entry-point group (see [Write an extension](extending/packages.md)).
 
 `dracula` and `alucard` follow the Dracula palette (MIT licensed, draculatheme.com); `one-dark` and
-`one-light` follow Atom's One Dark and One Light themes (MIT licensed). Where an official comment grey is
-too faint for caption text, the theme uses a lighter grey from the same palette.
+`one-light` follow Atom's One Dark and One Light themes (MIT licensed). Where an official comment gray is
+too faint for caption text, the theme uses a lighter gray from the same palette.
 
 Palette roles: `background`, `foreground`, `surface`, `border`, `muted`, `primary`, `on_primary` (ink on
 `primary`), `secondary`, `accent`, `link`, `success`, `warning`, `error`, `shadow`. Unless a theme gives them, five
@@ -544,7 +544,7 @@ tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badg
 | `alpha(c, a)` | `c` with opacity `a` |
 | `saturate(c, amount)`, `desaturate(c, amount)` | HSL saturation raised or lowered |
 | `hue_shift(c, degrees)`, `complement(c)` | hue turned by `degrees`, or by 180 |
-| `grayscale(c)`, `invert(c)` | grey of the same luminance; inverted channels |
+| `grayscale(c)`, `invert(c)` | gray of the same luminance; inverted channels |
 | `luminance(c)` | WCAG relative luminance, 0 to 1 |
 | `contrast(a, b)` | WCAG contrast ratio, 1 to 21 |
 | `is_dark(c)`, `is_light(c)` | a condition |
@@ -576,7 +576,7 @@ Role lengths may carry CSS units, written plainly (`"stroke-width": "0.5mm"`) or
 other absolute units (`px`, `pt`, `pc`, `mm`, `cm`, `in`, `Q`) convert into it, plain numbers count in it, and
 the result is CSS text such as `"1.7056mm"`. Relative units (`em`, `ex`, `%`) cannot mix with another unit.
 When the document is written, absolute lengths become user units of the document: on a physically sized page
-(`size="a4"`) they count in the page unit, as everywhere else, so `0.5mm` is half a millimetre on paper;
+(`size="a4"`) they count in the page unit, as everywhere else, so `0.5mm` is half a millimeter on paper;
 elsewhere they convert at 96 per inch. `px` and relative units stay as written.
 
 ```python

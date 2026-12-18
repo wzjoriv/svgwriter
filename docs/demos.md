@@ -75,7 +75,7 @@ Outputs: GIF and animated SVG · [Notebook](https://github.com/wzjoriv/svgwriter
 :alt: An A4 poster inviting people to a beach clean-up
 ```
 
-An A4 print poster in millimetres with gradients, patterns, a marked route, drawn icons and a schedule read from CSV.
+An A4 print poster in millimeters with gradients, patterns, a marked route, drawn icons and a schedule read from CSV.
 
 Outputs: true-size PDF, 300 dpi PNG and SVG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/beach-cleanup-poster/beach-cleanup-poster.ipynb)
 :::

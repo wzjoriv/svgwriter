@@ -9,7 +9,7 @@ Documents, themes, and getting drawings out as files.
 - {doc}`/guides/export`: every format svgwriter reads and writes
 - {doc}`/guides/clipboard`: copy drawings into other applications, paste theirs
 - {doc}`/guides/batches`: thousands of elements, fast
-- {doc}`/guides/print-and-color`: real sizes on paper and colour for print
+- {doc}`/guides/print-and-color`: real sizes on paper and color for print
 - {doc}`/guides/diagrams-and-office`: diagrams, PowerPoint and Word
 - {doc}`/guides/equations`: LaTeX, MathML and AsciiMath equations
 - {doc}`/guides/inkscape`: open and save Inkscape files

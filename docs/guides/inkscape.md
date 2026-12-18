@@ -50,12 +50,12 @@ sun.label = "Sun"
 print(doc["Sun"] is sun, "Sun" in doc)
 ```
 
-## Rotation centres
+## Rotation centers
 
-When an object's rotation centre was moved in Inkscape (`inkscape:transform-center-x` and `-y`), it
+When an object's rotation center was moved in Inkscape (`inkscape:transform-center-x` and `-y`), it
 becomes the element's {attr}`~svgwriter.model.elements.Transformable.anchor`, so `rotate`, `scale` and
 animations turn around the same point. Writing an Inkscape document stores the anchor back for Inkscape.
-Inkscape keeps the centre as an offset from the middle of the bounding box, in user units with y pointing
+Inkscape keeps the center as an offset from the middle of the bounding box, in user units with y pointing
 up; svgwriter converts both ways.
 
 ```python
@@ -93,7 +93,7 @@ A path that carries the parameters but was built some other way (`svg.Path(..., 
 
 Export hints are what Inkscape alone remembers about exporting: the bitmap resolution
 (`inkscape:export-xdpi`), the last export file name and the document units. They live in
-`svg.formats.inkscape`, with the other Inkscape-only settings. Raster exports
+`svgwriter.formats.inkscape`, with the other Inkscape-only settings. Raster exports
 (`doc.save("a.png")`, JPEG, WebP, BMP) use the stored resolution when no `scale`, `dpi` or `size` is
 given.
 
@@ -112,7 +112,7 @@ print(export_hints(doc))
 ## Kept as they are
 
 Path effects (`inkscape:path-effect`, `inkscape:original-d` and the `<inkscape:path-effect>` definitions),
-`sodipodi:namedview` settings (`svg.formats.inkscape.namedview(doc.root)` returns the element), metadata (`rdf:`, `cc:`, `dc:`) and attributes of any other namespace are
+`sodipodi:namedview` settings (`svgwriter.formats.inkscape.namedview(doc.root)` returns the element), metadata (`rdf:`, `cc:`, `dc:`) and attributes of any other namespace are
 kept untouched, with the prefixes the file declared. svgwriter draws a path effect's result (`d`), which is
 what Inkscape saved.
 

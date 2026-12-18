@@ -7,18 +7,25 @@ subpackages:
 
 | Package | Holds |
 |---|---|
-| `model/` | The element model: one class per SVG 1.1 element (behaviours as mixins), attributes and the CSS cascade, colors and paints, path data, transforms, units, layout, batches and themes. No file formats, no rendering, no ready-made content. |
-| `library/` | Ready-made content and the preset catalogues: `paths`, `gradients`, `patterns`, `filters`, `markers`, `effects`, `interactions`, `path_effects`, `interpolators`, `fonts`, `graphs`, and `registry` (the registration decorators). |
+| `model/` | The element model: one class per SVG 1.1 element (behaviors as mixins), attributes and the CSS cascade, colors and paints, path data, transforms, units, layout, batches and themes. No file formats, no rendering, no ready-made content. |
+| `library/` | Ready-made content and the preset catalogs: `paths`, `gradients`, `patterns`, `filters`, `markers`, `effects`, `interactions`, `path_effects`, `interpolators`, `fonts`, `colors`, `components`, `charts`, `graphs`, `geo`, `math`, `scene3d`, and `registry` (the registration decorators). |
 | `ops/` | Operations on existing content: geometry and booleans, measurement, corners, path effects, text outlines, typefaces, rendering and compositing, interpolation. Functions take an item and return data; they do not build documents. |
 | `formats/` | Readers and writers: `Format` and the `FORMATS` registry, `io/` (writer, parser, async), `export/` (one private module per format family), `inkscape/`. |
 | `motion/` | Animation, scenes and video. |
-| `tools/` | The command line (`python -m svgwriter`), projects and widgets. |
+| `tools/` | The command line (`python -m svgwriter`), projects, widgets, the clipboard, `show` and host detection. |
 | `_document/` | The `Document` implementation split by concern (building, access, sizing, output, theming, typography, converters); `document.py` is its public face. |
 | `_internal/` | Shared private code: registries and presets, rendering helpers, codecs, color math, previews, theme roles. |
 
 **Boundary rule.** A module or package whose name starts with `_` is private to the package that holds
 it: only that package and its descendants import it. `svgwriter._internal` is the one exception. Each
-subpackage can then be reorganised without breaking another. `tests/test_boundaries.py` enforces it.
+subpackage can then be reorganized without breaking another. `tests/test_boundaries.py` enforces it.
+
+**Lazy imports.** `import svgwriter` loads the element model and the document only. Heavy namespaces
+(`svg.ops`, `svg.charts`, `svg.geo`, `svg.graphs`, `svg.math`, `svg.path_effects`, `svg.scene3d`,
+`svg.video`, `svg.clipboard`, `svg.project`, `svg.widgets`) and a few names in them (`svg.Scene`,
+`svg.Typeface`, `svg.latex`) are imported on first use through the module `__getattr__` in
+`svgwriter/__init__.py` (`_LAZY`); `svg.scene3d` does the same for its own modules. A new heavy namespace
+goes there, not in a top-level import.
 
 ## Registries
 
@@ -26,10 +33,11 @@ Every extension point is one generic `Registry`: `register` (decorator or call),
 "did you mean" errors on unknown names, and plugins loaded lazily from the entry-point group
 `svgwriter.<kind>`. Each kind is reached as `svg.registry.<kind>`: effect, filter, path_effect, animation
 (keyframe and per-frame), shape, size, pattern, gradient, marker, interaction, interpolator, font, event,
-converter, format, theme, renderer, project_preset, component.
+converter, format, theme, renderer, project_preset, component, callout, material, shape_3d, color_space,
+profile, clipboard_format.
 
 A third-party package registers through its entry points the same way the built-ins register, so both are
-looked up identically. The plural catalogues (`svg.filters`, `svg.effects`, `svg.themes`, as
+looked up identically. The plural catalogs (`svg.filters`, `svg.effects`, `svg.themes`, as
 `svg.Catalogue`) are for browsing what the registries hold. Presets appear on elements as namespaces:
 `el.animate.<name>`, `el.interact.<name>`, `el.effect.<name>`, `el.path_effect.<name>`.
 

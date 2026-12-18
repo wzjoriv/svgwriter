@@ -55,7 +55,7 @@ Every preset lays its folder out the same way, so moving between projects (and t
 my-poster/
 ├─ svgwriter.toml      project settings: entry, size, theme, outputs
 ├─ main.py             the entry: arranges the pieces, nothing more
-├─ theme.toml          palette, fonts and roles: the only place colours are written
+├─ theme.toml          palette, fonts and roles: the only place colors are written
 ├─ data.py             reads assets/data/ into named tuples (presets with data)
 ├─ components/         reusable pieces: functions that take options and return what they made
 │  ├─ __init__.py
@@ -74,7 +74,7 @@ my-poster/
 
 The presets follow a few habits worth keeping as a project grows:
 
-- **Colours live in the theme.** Code names a role (`.as_role("accent")`, or a role of the project's
+- **Colors live in the theme.** Code names a role (`.as_role("accent")`, or a role of the project's
   own under `[roles.name]` in `theme.toml`); the theme decides what it looks like, so a new palette is a
   one-file change and `--theme` restyles a whole project.
 - **The entry stays thin.** `build(doc)` receives an empty document with the project's size and theme
@@ -240,7 +240,7 @@ A logo kept as a function that writes every size and variant of its assets is a 
 | Preset | Starts as | Outputs |
 |---|---|---|
 | `blank` ![](../_static/presets/blank.png) | an 800 x 600 canvas: a title component that returns its lines, and a star moved by the project's own `rise` animation | svg, png |
-| `poster` ![](../_static/presets/poster.png) | an A4 page drawn in millimetres: a bar chart from `assets/data/values.csv` (read by `data.py`), its tallest bar in the accent colour | pdf, svg, png |
+| `poster` ![](../_static/presets/poster.png) | an A4 page drawn in millimeters: a bar chart from `assets/data/values.csv` (read by `data.py`), its tallest bar in the accent color | pdf, svg, png |
 | `slides` ![](../_static/presets/slides.png) | a 16:9 deck of scenes in `scenes/` on a shared `Slide` base; points that fade in one by one become PowerPoint effects | pptx, pdf |
 | `animation` ![](../_static/presets/animation.png) | a `Scene` in `scenes/intro.py`: a fading title, staggered `rise` dots and a bar grown in `update` | gif, svg |
 | `social` ![](../_static/presets/social.png) | one card design drawn as a 1200 x 630 link preview and a 1080 x 1080 square post (a dict entry), its words in `assets/data/post.toml` | png, svg |
@@ -288,7 +288,7 @@ PowerPoint slides read back as drawings.
 
 Page functions can be tried without building: `project.draw(build, theme="dark")` draws one on a page
 of the project's size in its theme, taking control values as the live preview does (a theme name for a
-`ThemeChoice`, a colour for a `ColorPicker`), and returns the document, which shows itself in a
+`ThemeChoice`, a color for a `ColorPicker`), and returns the document, which shows itself in a
 notebook. `project.explore(build)` puts the same drawing beside a live panel of its controls.
 
 ```python
@@ -333,7 +333,7 @@ controls' starting values. See {doc}`widgets`.
 ```toml
 [preview]
 pages = ["cover", "cover-Intro"]   # which pages and scenes to show, in this order
-background = "checker"            # "checker", "light", "dark" or a colour such as "#20242c"
+background = "checker"            # "checker", "light", "dark" or a color such as "#20242c"
 layout = "auto"                   # controls on the "right", at the "bottom", or "auto"
 fit = "contain"                   # scale the drawing to its area, or "actual" size
 port = 8000
@@ -346,7 +346,7 @@ formats_on_build = ["svg"]        # what saves and Export write
 | Key | Default | Meaning |
 |---|---|---|
 | `preview.pages` | all | Names of the pages and scenes to show, in order: the output name without its extension (`card`, `card-2`, `card-Sweep`) |
-| `preview.background` | `"checker"` | Behind the drawing: `"checker"`, `"light"`, `"dark"` or a colour |
+| `preview.background` | `"checker"` | Behind the drawing: `"checker"`, `"light"`, `"dark"` or a color |
 | `preview.layout` | `"auto"` | Controls on the `"right"`, at the `"bottom"`, or `"auto"`: right when the window is wide, bottom otherwise |
 | `preview.fit` | `"contain"` | `"contain"` scales the drawing to its area, keeping its proportions; `"actual"` shows it at its own size |
 | `preview.port` | `8000` | The local port |
