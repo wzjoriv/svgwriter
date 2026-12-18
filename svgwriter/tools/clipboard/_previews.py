@@ -78,6 +78,7 @@ def formats_picture(entries: Sequence[ClipboardFormat]) -> Any:
 def clip_picture(clip: Clip) -> Any:
     """The format table beside a thumbnail of the richest format that becomes a drawing."""
     from ...document import Document
+    from ...model.elements import Element
     from ...model.elements.structure import Svg
 
     group = _group()
@@ -94,7 +95,8 @@ def clip_picture(clip: Clip) -> Any:
         frame = Svg(x=0, y=HEADING_SIZE + LABEL_SIZE, width=width * scale, height=height * scale,
                     view_box=root.view_box or (0, 0, width, height))
         for child in root.children:
-            frame.add(child.copy() if hasattr(child, "copy") else child)
+            if isinstance(child, Element):
+                frame.add(child.copy())
         group.rect(0, HEADING_SIZE + LABEL_SIZE, width * scale, height * scale, fill="none", stroke=GHOST,
                    stroke_width=0.5)
         group.add(frame)

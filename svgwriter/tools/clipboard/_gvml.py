@@ -73,7 +73,7 @@ def gvml(document: Document) -> bytes:
     >>> b"<a:sp>" in package.read("clipboard/drawings/drawing1.xml")
     True
     """
-    from lxml import etree
+    from lxml import etree  # type: ignore[attr-defined]
 
     deck = zipfile.ZipFile(io.BytesIO(document.export("pptx")))  # type: ignore[arg-type]
     width, height = _slide_size(deck.read("ppt/presentation.xml"))
@@ -120,7 +120,7 @@ def _slide_size(presentation: bytes) -> tuple[int, int]:
 
 def _drawingml(shape: Any) -> Any:
     """*shape* (and everything in it) with PresentationML wrappers turned into DrawingML ones."""
-    from lxml import etree
+    from lxml import etree  # type: ignore[attr-defined]
 
     for element in list(shape.iter(f"{{{P}}}*")):
         name = etree.QName(element).localname
@@ -140,7 +140,7 @@ def _drawingml(shape: Any) -> Any:
 
 def _links(deck: zipfile.ZipFile, canvas: Any) -> tuple[list[tuple[str, str, str, str]], dict[str, bytes]]:
     """The slide relationships the shapes use (pictures, links), and the media parts they need copied."""
-    from lxml import etree
+    from lxml import etree  # type: ignore[attr-defined]
 
     used = {value for element in canvas.iter() for key, value in element.attrib.items() if key.startswith(f"{{{R}}}")}
     try:
