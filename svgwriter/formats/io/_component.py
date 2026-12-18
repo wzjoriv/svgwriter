@@ -109,9 +109,6 @@ def is_component_uri(uri: str) -> bool:
     return uri.startswith(COMPONENT_NS_BASE)
 
 
-# -- the canonical form and fingerprint ---------------------------------------------------------------
-
-
 def _number(text: str) -> str:
     value = round(float(text), _DIGITS)
     if not math.isfinite(value):
@@ -280,9 +277,6 @@ def _drawn(element: Element, precision: int, context: Element | None) -> ET.Elem
     finally:
         object.__setattr__(element, "parent", None)
     return ET.fromstring(text)
-
-
-# -- parameter values as data -------------------------------------------------------------------------
 
 
 def _descendants(element: Element) -> Iterator[tuple[Element, list[int]]]:
@@ -522,9 +516,6 @@ def build(cls: Maker, params: dict[str, Any], *, exact: bool = True) -> tuple[El
     return element, sorted(rest)
 
 
-# -- saving -------------------------------------------------------------------------------------------
-
-
 def _label(cls: Maker) -> str:
     return cls.__qualname__.rpartition(".")[2]
 
@@ -637,9 +628,6 @@ def warn_notes(notes: set[str] | Counter[str]) -> None:
     for message, count in sorted(counts.items()):
         suffix = f" ({count} objects)" if count > 1 else ""
         warnings.warn(message + suffix, ComponentWarning, stacklevel=4)
-
-
-# -- opening ------------------------------------------------------------------------------------------
 
 
 def _version(uri: str) -> int | None:
