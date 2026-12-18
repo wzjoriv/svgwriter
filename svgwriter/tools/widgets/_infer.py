@@ -89,7 +89,7 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     ``"#ff6347"``, a :class:`~svgwriter.Color`   :class:`ColorPicker`
     any other str                                :class:`Text`
     ``["a", "b"]``, ``{"label": value}``         :class:`Segmented` up to 4 options, else :class:`Dropdown`
-    a list of colors                            :class:`Swatches`
+    a list of colors                             :class:`Swatches`
     ===========================================  ==========================================
 
     Parameters
