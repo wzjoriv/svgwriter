@@ -638,6 +638,15 @@
     <span class="n">meet_or_slice</span><span class="p">:</span> <span class="n">MeetOrSlice</span> <span class="o">=</span> <span class="n">MeetOrSlice</span><span class="o">.</span><span class="n">MEET</span>
     <span class="n">defer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A square fitted into a wide and a tall viewport by this rule (``doc.add(rule)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._handle_previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">aspect_picture</span>
+
+        <span class="k">return</span> <span class="n">aspect_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="n">_repr_svg_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_svg_</span>
+    <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_png_</span>
+
 <div class="viewcode-block" id="PreserveAspectRatio.from_string">
 <a class="viewcode-back" href="../../../../reference/attributes.html#svgwriter.model.attributes.PreserveAspectRatio.from_string">[docs]</a>
     <span class="nd">@classmethod</span>

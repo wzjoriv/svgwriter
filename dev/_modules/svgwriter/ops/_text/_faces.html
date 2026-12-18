@@ -488,6 +488,9 @@
 <span class="sd">        Height of lowercase ``x``.</span>
 <span class="sd">    cap_height : float</span>
 <span class="sd">        Height of flat capitals.</span>
+<span class="sd">    face : Face, optional</span>
+<span class="sd">        The face measured, which the preview draws its sample letters in; ignored when comparing.</span>
+<span class="sd">        Defaults to None.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -501,6 +504,16 @@
     <span class="n">descent</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">x_height</span><span class="p">:</span> <span class="nb">float</span>
     <span class="n">cap_height</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">face</span><span class="p">:</span> <span class="n">Face</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Lines at the ascent, cap height, x-height, baseline and descent (``doc.add(metrics)``, notebook display)."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._handle_previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">metrics_picture</span>
+
+        <span class="k">return</span> <span class="n">metrics_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="n">_repr_svg_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_svg_</span>
+    <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_png_</span>
 
 <div class="viewcode-block" id="FaceMetrics.at">
 <a class="viewcode-back" href="../../../../reference/ops.html#svgwriter.ops.FaceMetrics.at">[docs]</a>
@@ -525,7 +538,7 @@
 <span class="sd">        """</span>
         <span class="n">scale</span> <span class="o">=</span> <span class="n">size</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">units_per_em</span>
         <span class="k">return</span> <span class="n">FaceMetrics</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">units_per_em</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ascent</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">descent</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span>
-                           <span class="bp">self</span><span class="o">.</span><span class="n">x_height</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cap_height</span> <span class="o">*</span> <span class="n">scale</span><span class="p">)</span></div>
+                           <span class="bp">self</span><span class="o">.</span><span class="n">x_height</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cap_height</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face</span><span class="p">)</span></div>
 </div>
 
 
@@ -708,7 +721,8 @@
 <span class="sd">        """</span>
         <span class="n">units</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">typeface</span><span class="o">.</span><span class="n">getUnitsPerEm</span><span class="p">()</span>
         <span class="n">found</span> <span class="o">=</span> <span class="n">_font_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">typeface</span><span class="p">,</span> <span class="n">units</span><span class="p">)</span><span class="o">.</span><span class="n">getMetrics</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">FaceMetrics</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="n">found</span><span class="o">.</span><span class="n">fAscent</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">fDescent</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">fXHeight</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">fCapHeight</span><span class="p">)))</span></div>
+        <span class="k">return</span> <span class="n">FaceMetrics</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="o">-</span><span class="n">found</span><span class="o">.</span><span class="n">fAscent</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">fDescent</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">fXHeight</span><span class="p">),</span>
+                           <span class="nb">round</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">fCapHeight</span><span class="p">),</span> <span class="bp">self</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Face.at">
