@@ -332,6 +332,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/projects.html">Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/rendering.html">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
@@ -374,6 +375,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/fonts.html">Fonts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../reference/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../../reference/paths.html">Composite shapes and effects</a></li>
@@ -729,6 +731,13 @@
 <span class="sd">        """</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">handle</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_decoded</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_decoded</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"png"</span><span class="p">,</span> <span class="s2">"jpeg"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">quality</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">90</span><span class="p">,</span>
+                 <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Image</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""An embedded ``&lt;image&gt;`` of encoded image bytes, as :meth:`open` makes from a file."""</span>
         <span class="n">pixels</span> <span class="o">=</span> <span class="n">Pixels</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">pixels</span><span class="o">.</span><span class="n">keep_source</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
@@ -737,8 +746,7 @@
         <span class="n">image</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">image</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="n">HREF</span><span class="p">]</span> <span class="o">=</span> <span class="n">pixels</span>
         <span class="n">image</span><span class="o">.</span><span class="n">_default_size</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">image</span></div>
-
+        <span class="k">return</span> <span class="n">image</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_default_size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pixels</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># type: ignore[union-attr]</span>

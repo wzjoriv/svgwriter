@@ -332,6 +332,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/projects.html">Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/rendering.html">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
@@ -374,6 +375,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/fonts.html">Fonts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/paths.html">Composite shapes and effects</a></li>
@@ -433,6 +435,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">difflib</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"ClipboardError"</span><span class="p">,</span>
     <span class="s2">"ComponentWarning"</span><span class="p">,</span>
     <span class="s2">"DiagramToolError"</span><span class="p">,</span>
     <span class="s2">"ExportLossWarning"</span><span class="p">,</span>
@@ -780,6 +783,19 @@
 
 <span class="k">class</span><span class="w"> </span><span class="nc">OfficeExtraError</span><span class="p">(</span><span class="ne">ImportError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The library for an Office format is not installed (``pip install "pysvgwriter[office]"``)."""</span>
+
+    <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ClipboardError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The system clipboard can't be used: no display, no clipboard program, or another program holds it.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; issubclass(svg.errors.ClipboardError, RuntimeError)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
 
     <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>
 </pre></div>

@@ -333,6 +333,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/projects.html">Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/rendering.html">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
@@ -375,6 +376,7 @@
 <li class="toctree-l2"><a class="reference internal" href="fonts.html">Fonts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Composite shapes and effects</a></li>
@@ -672,7 +674,8 @@ under <code class="docutils literal notranslate"><span class="pre">svg.registry.
 effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (<code class="docutils literal notranslate"><span class="pre">shape_3d</span></code>) and
 materials register by decorator (bare, or with <code class="docutils literal notranslate"><span class="pre">name=</span></code> and <code class="docutils literal notranslate"><span class="pre">replace=</span></code>), themes, project presets and formats by a call with
 the instance (<code class="docutils literal notranslate"><span class="pre">svg.registry.theme(theme)</span></code>; a <code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code> subclass registers itself), sizes by a call (<code class="docutils literal notranslate"><span class="pre">svg.registry.size(name,</span> <span class="pre">width,</span> <span class="pre">height)</span></code>), colour spaces by a call
-(<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space(name,</span> <span class="pre">to_xyz=,</span> <span class="pre">from_xyz=,</span> <span class="pre">channels=)</span></code>), ICC profiles by a call
+(<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space(name,</span> <span class="pre">to_xyz=,</span> <span class="pre">from_xyz=,</span> <span class="pre">channels=)</span></code>), clipboard formats by a call
+(<code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format(mime,</span> <span class="pre">write=,</span> <span class="pre">converts=)</span></code>), ICC profiles by a call
 (<code class="docutils literal notranslate"><span class="pre">svg.registry.profile(name,</span> <span class="pre">path)</span></code>), events by a call
 (<code class="docutils literal notranslate"><span class="pre">svg.registry.event(name,</span> <span class="pre">svg=&quot;mousedown&quot;)</span></code>) and fonts by a call with files or folders (<code class="docutils literal notranslate"><span class="pre">svg.registry.font(path)</span></code>);
 components (<code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code>) are element subclasses, which join when the class is defined; each has <code class="docutils literal notranslate"><span class="pre">list()</span></code>, <code class="docutils literal notranslate"><span class="pre">get(name)</span></code> and <code class="docutils literal notranslate"><span class="pre">unregister(name)</span></code>. A

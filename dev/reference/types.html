@@ -333,6 +333,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/projects.html">Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/rendering.html">Rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
@@ -375,6 +376,7 @@
 <li class="toctree-l2"><a class="reference internal" href="fonts.html">Fonts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Composite shapes and effects</a></li>
@@ -529,6 +531,13 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.ClipboardPlatform">
+<span class="sig-name descname"><span class="pre">ClipboardPlatform</span></span><a class="headerlink" href="#svgwriter.types.ClipboardPlatform" title="Link to this definition">¶</a></dt>
+<dd><p>A system with a clipboard, as clipboard formats name it.</p>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘windows’, ‘macos’, ‘linux’]</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.Clock">
 <span class="sig-name descname"><span class="pre">Clock</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">str</span> <span class="pre">|</span> <span class="pre">float</span></span><a class="headerlink" href="#svgwriter.types.Clock" title="Link to this definition">¶</a></dt>
 <dd><p>seconds as a number or an SVG clock string.</p>
@@ -551,6 +560,18 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 <dd><p>A colour space by its CSS <code class="docutils literal notranslate"><span class="pre">color-mix()</span></code> name (<code class="docutils literal notranslate"><span class="pre">-</span></code> or <code class="docutils literal notranslate"><span class="pre">_</span></code>) or a name registered in <code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code>,
 for <code class="docutils literal notranslate"><span class="pre">Color.mix(space=)</span></code>, <code class="docutils literal notranslate"><span class="pre">color.to()</span></code> and <code class="docutils literal notranslate"><span class="pre">to_css()</span></code>.</p>
 <p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘srgb’, ‘srgb-linear’, ‘display-p3’, ‘a98-rgb’, ‘rec2020’, ‘lab’, ‘oklab’, ‘xyz’, ‘xyz-d65’, ‘xyz-d50’, ‘hsl’, ‘hwb’, ‘lch’, ‘oklch’] | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.Copyable">
+<span class="sig-name descname"><span class="pre">Copyable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Document</span> <span class="pre">|</span> <span class="pre">Element</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">Sequence[Any]</span> <span class="pre">|</span> <span class="pre">Any'</span></span><a class="headerlink" href="#svgwriter.types.Copyable" title="Link to this definition">¶</a></dt>
+<dd><p>a document, an element, text, a list of those, or anything
+<a class="reference internal" href="document.html#svgwriter.Document.from_object" title="svgwriter.Document.from_object"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.from_object</span></code></a> reads (a matplotlib figure, a pixel array).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code> takes</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py data">
@@ -1175,9 +1196,11 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.BlendModeName"><code class="docutils literal notranslate"><span class="pre">BlendModeName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Cap"><code class="docutils literal notranslate"><span class="pre">Cap</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Child"><code class="docutils literal notranslate"><span class="pre">Child</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ClipboardPlatform"><code class="docutils literal notranslate"><span class="pre">ClipboardPlatform</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Clock"><code class="docutils literal notranslate"><span class="pre">Clock</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ColorLike"><code class="docutils literal notranslate"><span class="pre">ColorLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ColorSpaceName"><code class="docutils literal notranslate"><span class="pre">ColorSpaceName</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.Copyable"><code class="docutils literal notranslate"><span class="pre">Copyable</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ProfileLike"><code class="docutils literal notranslate"><span class="pre">ProfileLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Coordinates"><code class="docutils literal notranslate"><span class="pre">Coordinates</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.CornerFilter"><code class="docutils literal notranslate"><span class="pre">CornerFilter</span></code></a></li>
