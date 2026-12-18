@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any
 from ...._internal._constants import PX_PER_INCH
 from ...._internal._platform import missing
 from ....errors import OfficeExtraError
-from ..._constants import DOCX_PART, PPTX_PART, PRIORITY_BINARY
+from ..._constants import DOCX_PART, PPTX_PART, PRIORITY_BINARY, XLSX_PART
 from ..._format import Format
 from ..._sniff import zip_names
 from .._fallback import FALLBACK_DPI, Fallback, effect_scale
@@ -317,3 +317,7 @@ class XlsxFormat(Format, name="xlsx", extensions=(".xlsx",)):
     def write(self, document: Document) -> bytes:
         """An Excel workbook with the drawing as a picture anchored at cell A1."""
         return xlsx(document)
+
+    def recognizes(self, data: bytes) -> bool:
+        """A ZIP archive holding ``xl/workbook.xml``, so reading one says the format is write-only."""
+        return XLSX_PART in zip_names(data)

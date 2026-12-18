@@ -62,6 +62,7 @@ __all__ = [
     "WEBP_MAGIC",
     "WAYS",
     "WKT_RE",
+    "XLSX_PART",
     "ZIP_MAGIC",
 ]
 
@@ -89,6 +90,7 @@ D2_SNIFF_LINES: Final = 50
 DXF_COMMENT_CODE: Final = "999"
 PPTX_PART: Final = "ppt/presentation.xml"
 DOCX_PART: Final = "word/document.xml"
+XLSX_PART: Final = "xl/workbook.xml"
 SNIFF_PREVIEW: Final = 24
 """Bytes of unrecognized data an error message quotes."""
 SNIFF_SIZE: Final = 8192

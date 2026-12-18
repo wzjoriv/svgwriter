@@ -234,7 +234,10 @@ def read_file(path: str | os.PathLike[str], format: str | None = None) -> tuple[
     except UnknownNameError:
         named = None
     if named is None:
-        return FORMATS.identify(data), data
+        found = FORMATS.detect(data)
+        if found is None and suffix:
+            FORMATS.reader(path)
+        return found or FORMATS.identify(data), data
     if named.recognizes(data):
         return named, data
     found = FORMATS.detect(data)

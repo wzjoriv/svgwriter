@@ -98,3 +98,24 @@ def test_pptx_shape_ids_stay_unique_and_increasing_across_slides():
         ids = [shape.shape_id for shape in slide.shapes]
         assert len(ids) == count + 1
         assert ids == sorted(set(ids)) and ids[0] == 2
+
+
+def test_excel_is_write_only_by_name_extension_and_content(tmp_path):
+    path = _doc().save(tmp_path / "book.xlsx")
+    with pytest.raises(svg.errors.UnknownNameError, match="the xlsx format is write-only"):
+        svg.Document.open(path)
+    with pytest.raises(svg.errors.UnknownNameError, match="the data is xlsx, a write-only format"):
+        svg.Document.from_string(path.read_bytes())
+    with pytest.raises(svg.errors.UnknownNameError, match="the xlsx format is write-only"):
+        svg.formats.reader("xlsx")
+
+
+def test_excel_reports_each_loss_once():
+    doc = _doc()
+    doc.link(href="https://example.org").add(svg.Circle(5, 5, 2))
+    doc.circle(20, 20, 3).animate.fade_in(duration=1)
+    with pytest.warns(svg.errors.ExportLossWarning) as caught:
+        doc.export("xlsx")
+    assert len(caught) == 1
+    message = str(caught[0].message)
+    assert "1 animation dropped" in message and "1 link dropped" in message

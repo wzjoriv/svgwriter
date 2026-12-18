@@ -353,7 +353,7 @@ class Format:
         """Whether *data* looks like this format, from its magic bytes or header; False unless overridden.
 
         Override it in a readable format so detection finds the format from content (see
-        :meth:`FormatRegistry.detect`). Look only at the head, never parse the whole file, and stay
+        :meth:`FormatRegistry.detect`), or in a write-only one so reading its files says it is write-only. Look only at the head, never parse the whole file, and stay
         conservative: a false positive hides the right format.
 
         Parameters
@@ -565,6 +565,11 @@ class FormatRegistry(Registry[Format]):
             return found
         from ._sniff import text_head
 
+        written = next((other for other in map(self.get, self.list()) if not other.readable and other.recognizes(data)),
+                       None)
+        if written is not None:
+            raise UnknownNameError(f"the data is {written.name}, a write-only format: no format reads it "
+                                   f"(svg.formats.readers() lists those that can)")
         if text_head(data) is None:
             hint = "binary data no reader recognizes"
         else:
@@ -589,11 +594,26 @@ class FormatRegistry(Registry[Format]):
                 for found in candidates:
                     if suffix in (found.extensions[:1] if primary else extensions(found)):
                         return found
+        one_way = self._one_way(lowered, suffix, path_like, way)
+        if one_way is not None:
+            raise UnknownNameError(f"the {one_way.name} format is {'write' if way == 'read' else 'read'}-only: no "
+                                   f"format can {way} {text!r} (svg.formats.{'readers' if way == 'read' else 'writers'}"
+                                   "() lists those that can)")
         names = sorted({found.name for found in candidates} | {e for found in candidates for e in extensions(found)})
         close = difflib.get_close_matches(suffix if path_like else lowered, names, n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
         listing = "readers" if way == "read" else "writers"
         raise UnknownNameError(f"no format can {way} {text!r}{hint} (svg.formats.{listing}() lists them)")
+
+
+    def _one_way(self, lowered: str, suffix: str, path_like: bool, way: str) -> Format | None:
+        """The format named by, or owning the extension of, a key that handles only the other *way*."""
+        for found in map(self.get, self.list()):
+            if found.readable if way == "read" else found.writable:
+                continue
+            if (not path_like and found.name == lowered) or suffix in found.extensions + found.read_extensions:
+                return found
+        return None
 
 
 def _load_builtins() -> None:
