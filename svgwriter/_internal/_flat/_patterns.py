@@ -57,6 +57,20 @@ def _expand_patterns(root: Element) -> None:
         replace_in_parent(leaf, holder)
 
 
+def _within(shape: Element, pattern: Element) -> Matrix:
+    """The transforms of the containers between *pattern* and *shape*, outermost first."""
+    from ...model.elements import Transformable
+    from ...model.transform.matrix import Matrix
+
+    matrix = Matrix()
+    node = shape.parent
+    while node is not None and node is not pattern:
+        if isinstance(node, Transformable):
+            matrix = node.matrix @ matrix
+        node = node.parent
+    return matrix
+
+
 def _cut_tiles(pattern: Any, box: Any, outline: PathData) -> list[Any]:
     """Each shape of each tile as a ``<path>`` intersected with *outline* (pattern transform baked in)."""
     from ...model.elements import PathOperand
@@ -75,7 +89,7 @@ def _cut_tiles(pattern: Any, box: Any, outline: PathData) -> list[Any]:
             for shape in pattern.iter():
                 if shape is pattern or not isinstance(shape, PathOperand) or len(shape):
                     continue
-                piece = shape.to_path().transformed(offset)
+                piece = shape.to_path().transformed(offset @ _within(shape, pattern))
                 clipped = intersection(piece.d, outline)
                 if len(clipped):
                     piece.d = clipped

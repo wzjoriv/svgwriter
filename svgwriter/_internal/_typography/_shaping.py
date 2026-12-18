@@ -25,7 +25,7 @@ from ._outlines import glyph_outline
 if TYPE_CHECKING:
     from ...model.pathdata import PathData
 
-__all__ = ["ShapedGlyphs", "harfbuzz", "hb_font", "ligature_css", "ligature_features", "needs_shaping", "pair_kerning", "shape_ligatures",
+__all__ = ["ShapedGlyphs", "harfbuzz", "hb_font", "ligature_css", "ligature_features", "needs_shaping", "pair_kerning", "shape_ligatures", "shapes_script",
            "shape_run"]
 
 
@@ -154,6 +154,15 @@ def needs_shaping(text: str) -> bool:
                  or CJK_START <= ord(char) < EMOJI_START or EMOJI_START <= ord(char) <= EMOJI_END
                  or char in EMOJI_JOINERS for char in text)
     return shaped and harfbuzz() is not None
+
+
+def shapes_script(text: str) -> bool:
+    """Whether *text* holds a complex script that is shaped as a run, emoji aside.
+
+    Characters of a shaped run share the run's origin, their place being in their outlines.
+    """
+    return needs_shaping("".join(char for char in text
+                                 if not (EMOJI_START <= ord(char) <= EMOJI_END or char in EMOJI_JOINERS)))
 
 
 def shape_run(text: str, font: Any, *, rtl: bool | None = None) -> list[tuple[PathData, float, ShapedGlyphs | None]]:

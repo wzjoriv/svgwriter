@@ -423,7 +423,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             for element in [e for e in source.iter() if e.tag == "text" and drawn_flat(e)]:
                 if element.parent is not None:
                     element.parent.remove(element)
-        root = renderable_copy(source, keep_text=keep_text)
+        root = renderable_copy(source, keep_text=keep_text, pad_spreads=True)
         fallbacks = _effects_as_images(root, effect_scale) if effect_scale and "image" in handled else frozenset()
         if patterns:
             _expand_patterns(root)

@@ -72,7 +72,22 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
             fill = font.color._color._xClr  # noqa: SLF001 - python-pptx exposes no text alpha
             alpha = fill.makeelement(_a("alpha"), {"val": str(round(run.opacity * ALPHA_SCALE))})
             fill.append(alpha)
+    if run.stroke is not None and run.stroke_width > 0:
+        _outline(text_run._r.get_or_add_rPr(), run, place.scale)  # noqa: SLF001 - python-pptx exposes no text outline
     return box
+
+
+def _outline(properties: Any, run: Any, scale: float) -> None:
+    """Give the run properties *properties* an ``<a:ln>`` in the stroke of *run*, before any fill as the schema orders."""
+    line = properties.makeelement(_a("ln"), {"w": str(round(run.stroke_width * scale))})
+    fill = line.makeelement(_a("solidFill"), {})
+    red, green, blue = run.stroke.uint8[:3]
+    color = fill.makeelement(_a("srgbClr"), {"val": f"{red:02X}{green:02X}{blue:02X}"})
+    if run.stroke_opacity < 1:
+        color.append(color.makeelement(_a("alpha"), {"val": str(round(run.stroke_opacity * ALPHA_SCALE))}))
+    fill.append(color)
+    line.append(fill)
+    properties.insert(0, line)
 
 
 
