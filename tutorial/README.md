@@ -6,8 +6,8 @@ Draw pictures, diagrams, animations, slides and fonts with plain Python, one sma
 pip install pysvgwriter
 ```
 
-The course has nine modules and an optional advanced one. Each module teaches a few skills and ends with a
-small project that puts them together. Some lessons need an extra: `pip install "pysvgwriter[office]"` for
+The course has eleven modules, from a first drawing to interactivity, export and data graphics, and ends
+with a capstone. Most modules end with a small project that puts their skills together. Some lessons need an extra: `pip install "pysvgwriter[office]"` for
 PowerPoint, `[math]` for formulas, `[widget]` for notebook controls and `[fonts]` for making fonts.
 
 **Start here: [1.1 Your first drawing](01_basics/01_first_drawing/).** Each lesson folder holds a script, a
@@ -20,15 +20,15 @@ sample files it opens. Run a script from its folder, for example
 In a hurry? These ten lessons cover the essentials in about an hour:
 
 1. [1.1 Your first drawing](01_basics/01_first_drawing/)
-2. [1.3 Alignment and points](01_basics/03_alignment/)
+2. [1.4 Alignment and points](01_basics/04_alignment/)
 3. [2.1 Paths](02_shapes_and_paths/01_paths/)
 4. [3.1 Paint](03_colour_and_style/01_paint/)
-5. [3.3 Themes](03_colour_and_style/03_themes/)
-6. [4.4 Filters](04_images_and_effects/04_filters/)
+5. [3.4 Themes](03_colour_and_style/04_themes/)
+6. [4.5 Filters](04_images_and_effects/05_filters/)
 7. [5.1 Typography](05_text/01_typography/)
 8. [6.1 Layout](06_layout/01_layout/)
 9. [7.1 Animation](07_motion/01_animation/)
-10. [8.1 Formats](08_export_and_interop/01_formats/)
+10. [9.1 Formats](09_export_and_interop/01_formats/)
 
 ## All lessons
 
@@ -36,33 +36,39 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 |--:|---|---|
 | **1** | **[Basics](01_basics/)** | |
 | 1.1 | [Your first drawing](01_basics/01_first_drawing/) | A little house under a sunny sky |
-| 1.2 | [Transforms](01_basics/02_transforms/) | A flower badge from one petal turned, mirrored and moved |
-| 1.3 | [Alignment and points](01_basics/03_alignment/) | A product card whose tab, price tag and icon snap into place |
-| 1.4 | [Project: name badge](01_basics/04_project_name_badge/) | A conference name badge |
+| 1.2 | [Units](01_basics/02_units/) | A 10 cm ruler drawn in millimetres and a compass turned in fractions of a turn |
+| 1.3 | [Transforms](01_basics/03_transforms/) | A potted flower from one petal turned, one leaf mirrored and a pot moved, and cards tilted in 3D |
+| 1.4 | [Alignment and points](01_basics/04_alignment/) | A product card whose tab, price tag and icon snap into place |
+| 1.5 | [Project: name badge](01_basics/05_project_name_badge/) | A conference name badge |
 | **2** | **[Shapes and paths](02_shapes_and_paths/)** | |
 | 2.1 | [Paths](02_shapes_and_paths/01_paths/) | A trail map with an arrow, and a pie chart |
 | 2.2 | [Measuring](02_shapes_and_paths/02_measuring/) | Kilometre markers along a trail, and campsites tested against a lake |
 | 2.3 | [Booleans](02_shapes_and_paths/03_booleans/) | A flower sticker with a hole and a cut-out letter |
-| 2.4 | [Project: icon set](02_shapes_and_paths/04_project_icon_set/) | Four matching map icons on one sheet |
+| 2.4 | [Path effects](02_shapes_and_paths/04_path_effects/) | A hand-drawn treasure map |
+| 2.5 | [Project: icon set](02_shapes_and_paths/05_project_icon_set/) | Four matching map icons on one sheet |
 | **3** | **[Colour and style](03_colour_and_style/)** | |
 | 3.1 | [Paint](03_colour_and_style/01_paint/) | A sunset through a round window, with gradients, a pattern, a mask and a clip |
 | 3.2 | [Colours](03_colour_and_style/02_colours/) | A palette card with tints, OKLCH blends and readable labels |
-| 3.3 | [Themes](03_colour_and_style/03_themes/) | One diagram in every built-in theme |
-| 3.4 | [Custom themes](03_colour_and_style/04_custom_themes/) | Your own brand theme, and one kept in a TOML file |
-| 3.5 | [Project: themed card](03_colour_and_style/05_project_themed_card/) | A recipe card in three themes |
+| 3.3 | [Colour spaces and profiles](03_colour_and_style/03_colour_spaces/) | A gamut card: a wide-gamut green brought into sRGB, screen colours beside press ink, and a colour space of your own |
+| 3.4 | [Themes](03_colour_and_style/04_themes/) | One diagram in every built-in theme |
+| 3.5 | [Custom themes](03_colour_and_style/05_custom_themes/) | Your own brand theme with nested roles, and one kept in a TOML file |
+| 3.6 | [Project: themed card](03_colour_and_style/06_project_themed_card/) | A recipe card in three themes |
 | **4** | **[Images and effects](04_images_and_effects/)** | |
 | 4.1 | [Pixels](04_images_and_effects/01_pixels/) | A plasma picture beside shapes, cut, masked and tinted |
 | 4.2 | [Photos](04_images_and_effects/02_photos/) | A word filled with a city, a knockout poster, a duotone and a halftone |
-| 4.3 | [Photo colours](04_images_and_effects/03_photo_colours/) | An astronaut's portrait recoloured in OKLCH, then edited as colours: crops, masks, maths, compositing and a colour map |
-| 4.4 | [Filters](04_images_and_effects/04_filters/) | A button with a shadow and a glow on a paper texture |
-| 4.5 | [Presets](04_images_and_effects/05_presets/) | Sheets of ready-made patterns, gradients, filters and markers |
-| 4.6 | [Effects](04_images_and_effects/06_effects/) | Words that burn, smoke and snow, gooey blobs and an effect of your own |
-| 4.7 | [Project: photo poster](04_images_and_effects/07_project_photo_poster/) | A travel poster of Mount Fuji |
+| 4.3 | [Photo colours](04_images_and_effects/03_photo_colours/) | An astronaut's portrait recoloured in OKLCH: grey, bolder, softer, hue-turned and one colour kept |
+| 4.4 | [Photo editing](04_images_and_effects/04_photo_editing/) | The same portrait edited as an array of colours: a crop and mask, a wash and a colour map |
+| 4.5 | [Filters](04_images_and_effects/05_filters/) | A button with a shadow and a glow on a paper texture |
+| 4.6 | [Presets](04_images_and_effects/06_presets/) | Sheets of ready-made patterns, gradients, filters and markers |
+| 4.7 | [Effects](04_images_and_effects/07_effects/) | Words that burn, smoke and snow, gooey blobs and an effect of your own |
+| 4.8 | [Project: photo poster](04_images_and_effects/08_project_photo_poster/) | A travel poster of Mount Fuji |
 | **5** | **[Text](05_text/)** | |
 | 5.1 | [Typography](05_text/01_typography/) | A type specimen and lines in five languages |
 | 5.2 | [Text blocks](05_text/02_text_blocks/) | A magazine page with wrapped columns and a quote |
 | 5.3 | [Fonts and variable fonts](05_text/03_variable_fonts/) | A specimen of one font from thin to bold |
-| 5.4 | [Project: book cover](05_text/04_project_book_cover/) | The front cover of a novel |
+| 5.4 | [Making fonts](05_text/04_making_fonts/) | A handwritten font and an icon font |
+| 5.5 | [Math](05_text/05_math/) | A card of famous formulas and a formula sheet whose equations stay text |
+| 5.6 | [Project: book cover](05_text/06_project_book_cover/) | The front cover of a novel |
 | **6** | **[Layout](06_layout/)** | |
 | 6.1 | [Layout](06_layout/01_layout/) | A calculator that lays itself out |
 | 6.2 | [Components](06_layout/02_components/) | A dial class saved and opened again as itself |
@@ -74,20 +80,22 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 7.3 | [Scenes and video](07_motion/03_scenes/) | An orbiting planet and a growing bar chart, rendered to video |
 | 7.4 | [Make a short explainer video](07_motion/04_explainer_video/) | A six-second video on the Pythagorean theorem, a cut of it and a thumbnail |
 | 7.5 | [Project: animated title](07_motion/05_project_animated_title/) | The opening title of a video channel |
-| **8** | **[Export and interop](08_export_and_interop/)** | |
-| 8.1 | [Formats](08_export_and_interop/01_formats/) | One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back |
-| 8.2 | [Print sizes and units](08_export_and_interop/02_print_sizes/) | An A6 postcard in millimetres, printed at 300 dpi |
-| 8.3 | [PowerPoint](08_export_and_interop/03_powerpoint/) | A product launch deck with a drawn product shot and an editable equation |
-| 8.4 | [Math and diagrams](08_export_and_interop/04_math_and_diagrams/) | Formulas, a Mermaid flowchart and an Excalidraw sketch |
-| 8.5 | [Charts and graphs](08_export_and_interop/05_charts/) | A dashboard of native charts with a title and legend, a network graph, and a matplotlib figure |
-| 8.6 | [Maps](08_export_and_interop/06_maps/) | A map of a made-up island from GeoJSON |
-| 8.7 | [Project: slide deck](08_export_and_interop/07_project_slide_deck/) | A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF |
-| **9** | **[Capstone](09_capstone/)** | |
-| 9.1 | [Projects](09_capstone/01_projects/) | Social cards for a book club, from svgwriter new to build |
-| 9.2 | [Logo](09_capstone/02_logo/) | An app logo in three versions, with PNGs, favicon and app icons |
-| 9.3 | [Widgets and explore](09_capstone/03_widgets/) | A playing card with sliders and buttons, and an animated sweep |
-| 9.4 | [Project: brand kit](09_capstone/04_project_brand_kit/) | A bakery's logo, palette, business card and banner from one hue |
-| **10** | **[Advanced (optional)](10_advanced/)** | |
-| 10.1 | [Batches](10_advanced/01_batches/) | A 20,000-point scatter plot and a field of 1,500 arrows |
-| 10.2 | [Making fonts](10_advanced/02_making_fonts/) | A handwritten font and an icon font |
-| 10.3 | [Path effects](10_advanced/03_path_effects/) | A hand-drawn treasure map |
+| **8** | **[Interactivity](08_interactivity/)** | |
+| 8.1 | [Live preview](08_interactivity/01_live_preview/) | A badge shown step by step, side by side, mid-animation and tuned with sliders |
+| 8.2 | [Events](08_interactivity/02_events/) | A control panel whose buttons switch a lamp on and off |
+| 8.3 | [Widgets and explore](08_interactivity/03_widgets/) | A playing card with sliders and buttons, and an animated sweep |
+| **9** | **[Export and interop](09_export_and_interop/)** | |
+| 9.1 | [Formats](09_export_and_interop/01_formats/) | One picture saved as PNG, PDF, EPS, TikZ, PowerPoint and DXF, and read back |
+| 9.2 | [Print sizes and units](09_export_and_interop/02_print_sizes/) | An A6 postcard in millimetres, printed at 300 dpi |
+| 9.3 | [PowerPoint](09_export_and_interop/03_powerpoint/) | A quarterly review deck with an editable equation |
+| 9.4 | [Import](09_export_and_interop/04_import/) | A café sign made in Inkscape, edited by its names, with a pasted icon, printed to PDF and read back |
+| 9.5 | [Batches](09_export_and_interop/05_batches/) | A 20,000-point scatter plot and a field of 1,500 arrows |
+| 9.6 | [Project: slide deck](09_export_and_interop/06_project_slide_deck/) | A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF |
+| **10** | **[Data graphics](10_data_graphics/)** | |
+| 10.1 | [Diagrams and graphs](10_data_graphics/01_diagrams/) | A Mermaid flowchart, an Excalidraw sketch and a network graph |
+| 10.2 | [Charts](10_data_graphics/02_charts/) | A dashboard of native charts with a title and legend, and a matplotlib figure |
+| 10.3 | [Maps](10_data_graphics/03_maps/) | A map of a made-up island from GeoJSON |
+| **11** | **[Capstone](11_capstone/)** | |
+| 11.1 | [Project files](11_capstone/01_project_files/) | Social cards for a book club, from svgwriter new to build |
+| 11.2 | [Logo](11_capstone/02_logo/) | An app logo in three versions, with PNGs, favicon and app icons |
+| 11.3 | [Project: brand kit](11_capstone/03_project_brand_kit/) | A bakery's logo, palette, business card and banner from one hue |

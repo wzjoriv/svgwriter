@@ -68,7 +68,7 @@ doc
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="400"></p>
 
-Save it. Next: [2.4 Project: icon set](../04_project_icon_set/) puts this module together in an icon set.
+Save it. Next: [2.4 Path effects](../04_path_effects/) makes outlines wobble, dash and taper.
 
 ```python
 doc.save("03_booleans.svg")

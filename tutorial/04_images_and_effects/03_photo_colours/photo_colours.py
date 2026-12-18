@@ -1,8 +1,7 @@
 """# Photo colours
 
 You will build: a strip of five versions of an astronaut's portrait, made by changing its colours in OKLCH:
-grey, bolder, softer, hue-turned and one colour kept while the rest turns grey. Then a second strip that
-works on the photo as colours: a tinted crop, a masked edit, a warm wash and a false-colour map.
+grey, bolder, softer, hue-turned and one colour kept while the rest turns grey.
 
 Run it from this folder with ``python photo_colours.py``, or open ``photo_colours.ipynb``. The photo is a NASA
 portrait of astronaut Eileen Collins and is in the public domain; see ``assets/CREDITS.md``.
@@ -36,7 +35,6 @@ print("most colourful pixel:", lch[..., 1].max().round(3))
 
 # %%
 grey = astronaut.grayscale()
-grey
 
 # %% [markdown]
 # Multiply the chroma to make the colours bolder or softer, then `svg.Image(array, space="oklch")` turns the
@@ -51,7 +49,6 @@ def with_chroma(factor: float) -> svg.Image:
 
 
 bold, soft = with_chroma(1.8), with_chroma(0.4)
-bold
 
 # %% [markdown]
 # Adding to the hue turns every colour round the wheel: the orange suit becomes green-blue.
@@ -60,7 +57,6 @@ bold
 turned = lch.copy()
 turned[..., 2] = (turned[..., 2] + 150) % 360
 turned = svg.Image(turned, space="oklch")
-turned
 
 # %% [markdown]
 # Keep one colour: pixels whose hue is near orange keep their chroma, all others lose it.
@@ -70,14 +66,13 @@ orange = lch.copy()
 distance = np.abs((orange[..., 2] - 55 + 180) % 360 - 180)
 orange[..., 1] *= np.clip(1 - (distance - 15) / 20, 0, 1)
 only_orange = svg.Image(orange, space="oklch")
-only_orange
 
 # %% [markdown]
 # All five side by side, 192 units wide each, with its name 5 units under it. A `VStack` (module 6) puts a
-# picture above its name, and an `HStack` lines the five up on a dark strip, 10 units apart.
+# picture above its name, and an `HStack` lines the five up on a light strip, 10 units apart.
 
 # %%
-LABEL = {"font_size": 12, "fill": "#e2e8f0", "font_family": "Arial, Helvetica, sans-serif"}
+LABEL = {"font_size": 12, "fill": "#334155", "font_family": "Arial, Helvetica, sans-serif"}
 
 
 def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> svg.Document:
@@ -85,7 +80,7 @@ def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> s
     doc = svg.Document()
     doc += svg.HStack(*(svg.VStack(picture.clone().scale(width / picture.shape[1]), svg.text(name, **LABEL), gap=5,
                                    align="center") for name, picture in pictures.items()),
-                      gap=gap, padding=gap, fill="#0f172a")
+                      gap=gap, padding=gap, fill="#f8fafc")
     return doc
 
 
@@ -94,78 +89,8 @@ strip = strip_of(versions, 192)
 strip
 
 # %% [markdown]
-# Save the strip.
+# Save the strip. Next: [4.4 Photo editing](../04_photo_editing/photo_editing.py) crops, masks and mixes photos as
+# arrays of colours.
 
 # %%
 strip.save("03_photo_colours.svg")
-
-# %% [markdown]
-# ## The photo as colours
-#
-# `svg.Color` holds one colour or a whole grid of them. `astronaut.color` is the portrait as a `(600, 480)`
-# grid of colours: index it like a numpy array and each item is one `svg.Color`.
-
-# %%
-colors = astronaut.color
-one = svg.Color.from_string("tomato")
-print(one.shape, colors.shape, colors[0, 0], colors.mean())
-
-# %% [markdown]
-# `astronaut.color` is tied to the picture, so writing into it edits the photo. Work on a copy to keep the
-# original: slicing crops, and `to("oklch")` gives channels you can reach by index (`c[..., 0]`) or by name
-# (`c["l"]`, `c["c"]`, `c["hue"]`). A comparison of channels gives a mask, True where a pixel matches, and
-# indexing with the mask changes only those pixels. Here the portrait is cropped closer, keeping its shape, the
-# mask picks the suit (colourful pixels with a hue near orange) and only those turn to a blue hue; the skin,
-# hair and backdrop are untouched.
-
-# %%
-portrait = colors[40:490, 60:420].to("oklch")
-suit = (portrait["c"] > 0.09) & (np.abs((portrait["hue"] - 50 + 180) % 360 - 180) < 25)
-portrait[suit, 2] = 255
-blue_suit = svg.Image(portrait)
-blue_suit
-
-# %% [markdown]
-# `+`, `-`, `*` and `/` work channel by channel in the left colour's space. Brightening can push values past
-# what a screen shows, so `clip()` clamps them to the space's range, and `to_gamut()` instead lowers chroma
-# until each colour fits sRGB.
-
-# %%
-brighter = (colors * 1.3).clip()
-vivid = (colors.to("oklch") * [1.0, 2.5, 1.0]).to_gamut()
-print("all inside sRGB:", vivid.in_gamut.all())
-
-# %% [markdown]
-# `over`, `blend` and `composite` lay one colour or one grid on another, broadcasting as numpy does: one warm
-# colour washes the whole portrait, and `multiply` darkens it like ink.
-
-# %%
-wash = svg.Color.from_string("#f97316").over(colors, opacity=0.35)
-inked = svg.Color.from_string("#93c5fd").blend(wash, "multiply")
-svg.Image(inked)
-
-# %% [markdown]
-# A gradient takes a 1-D colour array as its stops, and `gradient.at(t)` reads colours off it, so it works
-# as a colour map: each pixel's lightness picks a colour along the ramp.
-
-# %%
-ramp = svg.LinearGradient(svg.Color(["#0f172a", "#7c3aed", "#f97316", "#fde68a"]))
-false_colour = svg.Image(ramp.at(colors.to("oklab")["l"]))
-false_colour
-
-# %% [markdown]
-# Units take arrays too: `svg.mm(...)` turns millimetres into pixels, here the tile width and gap of a strip
-# meant for print.
-
-# %%
-TILE, MARGIN = svg.mm(np.array([50.0, 4.0]))
-tiles = {"blue suit": blue_suit, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
-         "false colour": false_colour}
-maths = strip_of(tiles, TILE, MARGIN)
-maths
-
-# %% [markdown]
-# Save it. Next: [4.4 Filters](../04_filters/filters.py) adds shadows and glows.
-
-# %%
-maths.save("03_colour_maths.svg")

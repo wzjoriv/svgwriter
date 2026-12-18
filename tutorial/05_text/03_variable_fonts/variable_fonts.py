@@ -97,8 +97,8 @@ for picture in (weights, widths, ramp):
 specimen
 
 # %% [markdown]
-# Save the specimen. Next: [5.4 Project: book cover](../04_project_book_cover/book_cover.py) puts this module together
-# in a book cover.
+# Save the specimen. Next: [5.4 Making fonts](../04_making_fonts/fonts.py) makes fonts of your
+# own.
 
 # %%
 specimen.save("03_specimen.svg")
