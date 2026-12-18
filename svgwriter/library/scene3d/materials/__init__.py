@@ -38,6 +38,9 @@ class Material(Drawable):
         0 (invisible) to 1 (solid). Defaults to 1.
     double_sided : bool, optional
         Draw faces seen from behind too (for open surfaces such as planes). Defaults to False.
+    priority : int, optional
+        Which of two coplanar faces shows when their meshes have the same ``render_order``: the higher
+        priority paints on top. Defaults to 0.
 
     Examples
     --------
@@ -46,12 +49,14 @@ class Material(Drawable):
     (1.0, 0.388..., 0.278...)
     """
 
-    def __init__(self, color: ColorLike = DEFAULT_COLOR, *, opacity: float = 1.0, double_sided: bool = False) -> None:
+    def __init__(self, color: ColorLike = DEFAULT_COLOR, *, opacity: float = 1.0, double_sided: bool = False,
+                 priority: int = 0) -> None:
         if not 0 <= opacity <= 1:
             raise ValueError(f"opacity is between 0 and 1, got {opacity}")
         self.color = color
         self.opacity = float(opacity)
         self.double_sided = double_sided
+        self.priority = int(priority)
 
     def __svgwriter__(self) -> Any:
         """A sphere and a box in this material (``doc.add(material)``, notebook display)."""
@@ -119,6 +124,8 @@ class Flat(Material):
         0 (invisible) to 1 (solid). Defaults to 1.
     double_sided : bool, optional
         Draw faces seen from behind too. Defaults to False.
+    priority : int, optional
+        Which of two coplanar faces shows when their meshes have the same ``render_order``. Defaults to 0.
 
     Examples
     --------
@@ -145,6 +152,8 @@ class Lambert(Material):
         0 (invisible) to 1 (solid). Defaults to 1.
     double_sided : bool, optional
         Draw faces seen from behind too. Defaults to False.
+    priority : int, optional
+        Which of two coplanar faces shows when their meshes have the same ``render_order``. Defaults to 0.
 
     Examples
     --------
@@ -156,10 +165,10 @@ class Lambert(Material):
     """
 
     def __init__(self, color: ColorLike = DEFAULT_COLOR, *, ambient: float = AMBIENT, opacity: float = 1.0,
-                 double_sided: bool = False) -> None:
+                 double_sided: bool = False, priority: int = 0) -> None:
         if not 0 <= ambient <= 1:
             raise ValueError(f"ambient is between 0 and 1, got {ambient}")
-        super().__init__(color, opacity=opacity, double_sided=double_sided)
+        super().__init__(color, opacity=opacity, double_sided=double_sided, priority=priority)
         self.ambient = float(ambient)
 
     def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:

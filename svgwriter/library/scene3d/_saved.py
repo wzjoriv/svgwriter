@@ -137,7 +137,7 @@ def material_data(material: Material) -> dict[str, Any]:
     --------
     >>> from svgwriter import scene3d
     >>> material_data(scene3d.Flat("teal"))
-    {'kind': 'flat', 'state': {'color': 'teal', 'opacity': 1.0, 'double_sided': False}}
+    {'kind': 'flat', 'state': {'color': 'teal', 'opacity': 1.0, 'double_sided': False, 'priority': 0}}
     """
     return {"kind": _material_name(material),
             "state": {key: value_data(value) for key, value in vars(material).items()}}
@@ -215,6 +215,8 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
         faces = node.faces  # type: ignore[attr-defined]
         data.update(vertices=_array_data(node.vertices, _FLOAT),  # type: ignore[attr-defined]
                     faces=_array_data(faces, _index_type(faces)), material=index)
+        if node.render_order:  # type: ignore[attr-defined]
+            data["render_order"] = node.render_order  # type: ignore[attr-defined]
     if kind in ("perspective", "orthographic"):
         data.update(_camera_settings(node))  # type: ignore[arg-type]
     if node.children:
@@ -265,7 +267,8 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
     elif cls.__name__ == "Mesh":
         vertices = _read_array(data["vertices"], _FLOAT)
         faces = _read_array(data["faces"], "<i8")
-        node = cls(vertices, faces, material=materials[int(data["material"])], name=name, visible=visible)
+        node = cls(vertices, faces, material=materials[int(data["material"])], name=name, visible=visible,
+                   render_order=int(data.get("render_order", 0)))
     elif "near" in data:
         lens = {"fov": float(data["fov"])} if "fov" in data else {"height": float(data["height"])}
         node = cls(**lens, near=float(data["near"]), far=float(data["far"]), up=tuple(data["up"]), name=name)

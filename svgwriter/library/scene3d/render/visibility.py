@@ -1,9 +1,9 @@
 """
-Which faces show and in what order: near and far limits, back-face culling, and the painter's sort.
+Which faces turn to the camera (back-face culling), and the painter's sort of ``visibility="sort"``.
 
 The sort paints by the distance of each face's farthest corner, farthest first (then by its centre), so
 large floors and walls go down before what stands on them. It is right for separate convex objects on a
-ground and can be wrong for long faces that interleave; exact ordering by plane splitting comes later.
+ground and can be wrong for long faces that interleave; ``visibility="exact"`` (:mod:`.bsp`) is always right.
 """
 
 from __future__ import annotations
@@ -23,8 +23,7 @@ __all__ = ["facing", "paint_order"]
 def facing(polygons: np.ndarray, camera: Camera, *, double_sided: bool = False) -> tuple[np.ndarray, np.ndarray]:
     """Which camera-space polygons ``(M, K, 3)`` to draw, and their unit normals turned towards the camera.
 
-    A face is dropped when a corner is nearer than the camera's near limit, when its centre is beyond
-    the far limit, or when its back is towards the camera (unless *double_sided*).
+    A face is dropped when its back is towards the camera, unless *double_sided*.
 
     Returns
     -------
@@ -49,8 +48,7 @@ def facing(polygons: np.ndarray, camera: Camera, *, double_sided: bool = False) 
     centres = polygons.mean(axis=1)
     toward = -centres if isinstance(camera, PerspectiveCamera) else np.array([0.0, 0.0, 1.0])
     front = (normals * toward).sum(axis=-1) > 0
-    inside = (polygons[..., 2] <= -camera.near).all(axis=1) & (centres[:, 2] >= -camera.far)
-    keep = inside if double_sided else inside & front
+    keep = np.ones(len(front), dtype=bool) if double_sided else front
     return keep, np.where(front[:, None], normals, -normals)
 
 

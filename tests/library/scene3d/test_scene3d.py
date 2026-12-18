@@ -29,7 +29,7 @@ def test_world_is_y_up_and_the_page_y_down() -> None:
     world.add(scene3d.box(0.2, 0.2, 0.2, material="flat")).translate(0, 1, 0)
     camera = scene3d.OrthographicCamera(height=4)
     (face,) = render(world, camera, SIZE, SIZE)
-    assert face.points[:, 1].mean() == pytest.approx(SIZE / 4)
+    assert face.polygons[0][:, 1].mean() == pytest.approx(SIZE / 4)
 
 
 def test_node_transforms_pivot_on_the_origin_and_chain() -> None:
@@ -131,7 +131,8 @@ def test_mesh_checks_its_arrays_and_bakes_transforms() -> None:
 
 def test_back_faces_are_culled_unless_double_sided() -> None:
     assert len(render(scene3d.box(), _orbit(), SIZE, SIZE)) == 3
-    assert len(render(scene3d.box(material=scene3d.Flat(double_sided=True)), _orbit(), SIZE, SIZE)) == 6
+    inside_out = scene3d.box(material=scene3d.Flat(double_sided=True))
+    assert len(render(inside_out, _orbit(), SIZE, SIZE, hidden="keep")) == 6
     below = _orbit(elevation=-30)
     assert render(scene3d.plane(material="flat"), below, SIZE, SIZE) == []
     assert len(render(scene3d.plane(), below, SIZE, SIZE)) == 1
@@ -143,7 +144,7 @@ def test_mirrored_nodes_keep_their_fronts() -> None:
 
 def test_faces_behind_the_near_limit_are_dropped() -> None:
     camera = scene3d.PerspectiveCamera(position=(0, 0, 0.3), near=1.0)
-    assert render(scene3d.box(material=scene3d.Flat(double_sided=True)), camera, SIZE, SIZE) == []
+    assert render(scene3d.box(0.5, 0.5, 0.5, material=scene3d.Flat(double_sided=True)), camera, SIZE, SIZE) == []
 
 
 def test_painter_sort_draws_far_things_first() -> None:

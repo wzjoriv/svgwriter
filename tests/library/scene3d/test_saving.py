@@ -67,6 +67,19 @@ def test_a_saved_view_opens_as_a_view_with_its_world_and_camera() -> None:
     assert opened.to_string() == view.to_string()
 
 
+def test_visibility_options_and_coplanar_ranks_are_saved() -> None:
+    world = _world()
+    decal = scene3d.plane(1, 1, material=scene3d.Flat("red", priority=3), name="decal")
+    decal.render_order = 2
+    world.add(decal)
+    camera = scene3d.PerspectiveCamera().orbit(azimuth=35, elevation=25, distance=6)
+    opened, view = _saved(world, camera, visibility="sort", hidden="keep", seam=0.5)
+    assert {key: opened.to_params()[key] for key in ("visibility", "hidden", "seam")} == {
+        "visibility": "sort", "hidden": "keep", "seam": 0.5}
+    assert opened.world["decal"].render_order == 2 and opened.world["decal"].material.priority == 3
+    assert opened.to_string() == view.to_string()
+
+
 def test_materials_shared_by_meshes_stay_shared() -> None:
     opened, _ = _saved(_world(), scene3d.PerspectiveCamera())
     assert opened.world["ball"].material is opened.world["box"].material
