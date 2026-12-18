@@ -33,6 +33,22 @@ def test_build_runs_once_with_class_size() -> None:
     assert scene.document.root.get("viewBox").width == 20
 
 
+def test_theme_class_attribute_themes_the_built_document() -> None:
+    class Night(Scene):
+        theme = "dark"
+        width, height = 40, 30
+
+        def build(self, doc: svg.Document) -> None:
+            self.title = doc.text("Hi", x=4, y=20).as_role("title")
+
+    night = Night()
+    assert night.document.theme.name == "dark"
+    view_box = night.document.root.get("viewBox")
+    assert view_box is not None and view_box.width == 40
+    with svg.themes.get("paper"):
+        assert Scene().document.theme.name == "paper"
+
+
 def test_frames_call_update_with_absolute_time() -> None:
     scene = Orbit()
     seen = []

@@ -19,6 +19,7 @@ from .frames import Frame
 
 if TYPE_CHECKING:
     from ...document import Document
+    from ...model.theme.theme import Theme
     from ...types import ColorLike, Renderer
 
 __all__ = ["Scene"]
@@ -61,6 +62,9 @@ class Scene(SceneMotion, SceneOutput):
     renderer : callable or str
         ``renderer(document, seconds)``, a registered name or
         ``"module:function"``. Default ``"skia"``.
+    theme : Theme, str or None
+        The theme of the document handed to :meth:`build`, as for ``Document(theme=...)``.
+        Default None, the current theme.
 
     See Also
     --------
@@ -99,6 +103,10 @@ class Scene(SceneMotion, SceneOutput):
     ...     size = "instagram-story"
     >>> Story.width, Story.height
     (1080.0, 1920.0)
+    >>> class Night(svg.Scene):
+    ...     theme = "dark"
+    >>> Night().document.theme.name
+    'dark'
     """
 
     width: ClassVar[float] = SCENE_WIDTH
@@ -107,6 +115,7 @@ class Scene(SceneMotion, SceneOutput):
     fps: ClassVar[float] = DEFAULT_FPS
     duration: ClassVar[float | None] = None
     renderer: ClassVar[Renderer | str] = SCENE_RENDERER
+    theme: ClassVar[Theme | str | None] = None
     _held: float | None = None
 
     def __init_subclass__(cls, **kwargs: object) -> None:
@@ -131,7 +140,8 @@ class Scene(SceneMotion, SceneOutput):
                 f"cannot also take a finished document: create it as {type(self).__name__}() and draw in build(), "
                 "or animate an existing document with svg.Scene(document) and attach per-frame animations")
         if document is None:
-            document = Document(size=self.size) if self.size else Document(self.width, self.height)
+            document = (Document(size=self.size, theme=self.theme) if self.size
+                        else Document(self.width, self.height, theme=self.theme))
         self._document = document
         adopt(document.root, self)
         if built:

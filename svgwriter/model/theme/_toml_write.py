@@ -9,8 +9,6 @@ from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final
 
-import tomlkit
-
 from ...errors import ThemeError
 from ..attributes.style import Style
 from ..color.color import Color, as_color
@@ -22,6 +20,7 @@ from ._toml_read import parse_document, read_property
 from .fonts import Fonts, family_data
 
 if TYPE_CHECKING:
+
     from .theme import Theme
 
 __all__ = ["theme_to_toml"]
@@ -36,6 +35,8 @@ def _color(color: Color) -> str | list[float]:
 
 
 def _plain(value: object) -> TomlValue:
+    import tomlkit
+
     if isinstance(value, Mapping):
         table = tomlkit.inline_table()
         table.update({key: item if isinstance(item, bool) else _plain(item) for key, item in value.items()})
@@ -98,6 +99,8 @@ class _Table:
 
     def child(self, key: str, *, super_table: bool = False) -> _Table:
         """The sub-table *key*, created (with its parent) on first write."""
+        import tomlkit
+
         found = self._table.get(key) if self._table is not None else None
 
         def make() -> Any:
@@ -198,6 +201,8 @@ def _write_motion(theme: Theme, base: Theme | None, motion: _Table) -> None:
 
 def theme_to_toml(theme: Theme) -> str:
     """Write *theme* as TOML; see :meth:`Theme.to_toml`."""
+
+    import tomlkit
 
     loaded = theme._document is not None
     document = parse_document(theme._document) if loaded else tomlkit.document()

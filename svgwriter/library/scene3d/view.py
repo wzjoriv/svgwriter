@@ -19,11 +19,12 @@ from ._constants import (
     PREVIEW_FOV,
     PREVIEW_MARGIN,
     PREVIEW_SIZE,
+    SEAM_WIDTH,
 )
 from ._math import transform_points
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, HiddenFaces, Visibility3D
     from .camera import Camera
     from .materials import Material
     from .world import Node
@@ -53,13 +54,25 @@ class View3D(Group):
         Size of the view in user units. Default to 400 by 300.
     background : color, optional
         Paint behind the world. Defaults to None, the world's own background (none if it has none).
+    visibility : {"exact", "sort"}, optional
+        How faces are put in order. ``"exact"`` cuts faces along each other's planes so the order is
+        right for any scene, including faces that pass through each other and objects that overlap in a
+        cycle; the cuts depend on the world only, so moving just the camera reuses them. ``"sort"``
+        paints faces by their farthest corner: faster, right for separate solids on a floor, wrong where
+        faces interleave. Defaults to ``"exact"``.
+    hidden : {"drop", "keep"}, optional
+        Faces wholly covered by opaque faces in front are left out (``"drop"``), or kept beneath them,
+        for editing the drawing later (``"keep"``). Defaults to ``"drop"``.
+    seam : float, optional
+        Width in user units of the same-colour stroke around opaque faces that hides hairline gaps
+        between neighbours; 0 for none. See-through faces never get it. Defaults to 0.25.
     **kwargs
         Presentation, core and other SVG attributes of the group in Python spelling (``id``, ``opacity``...).
 
     Raises
     ------
     ValueError
-        If the size is not positive.
+        If the size is not positive, the seam is negative or a mode is unknown.
 
     Examples
     --------
@@ -84,27 +97,34 @@ class View3D(Group):
     _camera: Camera
     _size: tuple[float, float]
     _background: ColorLike | None
+    _options: dict[str, Any]
 
     def __init__(self, world: Node, camera: Camera, *, width: float = DEFAULT_WIDTH,
-                 height: float = DEFAULT_HEIGHT, background: ColorLike | None = None, **kwargs: Any) -> None:
-        from .render import render
+                 height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
+                 visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
+                 **kwargs: Any) -> None:
+        from .render import check_modes, render
         from .render.emit import face_path
 
         across, down = float(width), float(height)
         if not (across > 0 and down > 0):
             raise ValueError(f"a view needs a positive size, got {width} by {height}")
+        if not seam >= 0:
+            raise ValueError(f"seam is a width of 0 or more, got {seam}")
+        check_modes(visibility, hidden)
         super().__init__(**kwargs)
         paint = background if background is not None else getattr(world, "background", None)
         self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
-        for face in render(world, camera, across, down):
+        for face in render(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam)):
             self.add(face_path(face))
         self._world = world
         self._camera = camera
         self._size = (across, down)
         self._background = background
+        self._options = {"visibility": visibility, "hidden": hidden, "seam": float(seam)}
 
     def to_params(self) -> dict[str, Any] | None:
-        """The world, camera, size and background as data (saved in SVG files, so the view opens as itself).
+        """The world, camera, size, background and options as data (saved in SVG files, so the view opens as itself).
 
         Returns
         -------
@@ -121,7 +141,7 @@ class View3D(Group):
         >>> from svgwriter import scene3d
         >>> view = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera(), width=80, height=60)
         >>> sorted(view.to_params()), view.to_params()["world"]["kind"]
-        (['background', 'camera', 'height', 'materials', 'width', 'world'], 'mesh')
+        (['background', 'camera', 'height', 'hidden', 'materials', 'seam', 'visibility', 'width', 'world'], 'mesh')
         """
         if not keeps_constructor(self):
             return None
@@ -131,7 +151,8 @@ class View3D(Group):
         world = node_data(self._world, materials)
         camera = camera_data(self._camera, self._world, materials)
         return {"world": world, "camera": camera, "materials": [material_data(item) for item in materials],
-                "width": self._size[0], "height": self._size[1], "background": value_data(self._background)}
+                "width": self._size[0], "height": self._size[1], "background": value_data(self._background),
+                **self._options}
 
     @classmethod
     def from_params(cls, params: dict[str, Any]) -> View3D:

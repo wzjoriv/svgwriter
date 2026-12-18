@@ -16,6 +16,7 @@ from .._constants import (
     CONVERTER_LIBRARY,
     INTERPOLATOR_LIBRARY,
     MATERIAL_LIBRARY,
+    PATH_EFFECT_LIBRARY,
     SHAPE_3D_LIBRARY,
 )
 from .._registry import Registry
@@ -82,7 +83,7 @@ GRADIENTS: Final[DefinitionPresets[LinearGradient | RadialGradient | Pattern]] =
 MARKERS: Final[DefinitionPresets[Marker]] = DefinitionPresets("marker", _types("Marker"))
 EFFECTS: Final = EffectPresets("effect", FILTERS)
 INTERACTIONS: Final = InteractionPresets("interaction")
-PATH_EFFECTS: Final = PathEffectPresets("path_effect")
+PATH_EFFECTS: Final = PathEffectPresets("path_effect", lambda: importlib.import_module(PATH_EFFECT_LIBRARY))
 INTERPOLATORS: Final = InterpolatorPresets("interpolator", lambda: importlib.import_module(INTERPOLATOR_LIBRARY))
 FONTS: Final = FontPresets("font")
 EVENTS: Final = EventPresets(

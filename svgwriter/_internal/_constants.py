@@ -8,6 +8,7 @@ import re
 from typing import Final
 
 __all__ = [
+    "DEFAULT_FPS",
     "ELEVATION_ROLES",
     "ROLE_FILTER_KEY",
     "MULTI_ROWS",
@@ -219,6 +220,7 @@ __all__ = [
     "ENTRY_POINT_PREFIX",
     "INTERPOLATOR_LIBRARY",
     "FILTER_LIBRARY",
+    "PATH_EFFECT_LIBRARY",
     "SECONDS_PER_HOUR",
     "SECONDS_PER_MINUTE",
     "PRESS_DEPTH",
@@ -295,6 +297,9 @@ __all__ = [
     "XML_NS",
     "ZIAMATH_SIZE",
 ]
+
+DEFAULT_FPS: Final = 30.0
+"""Frames per second when none is given (animation, video and document rendering)."""
 
 SVG_NS: Final = "http://www.w3.org/2000/svg"
 XLINK_NS: Final = "http://www.w3.org/1999/xlink"
@@ -673,6 +678,8 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
+PATH_EFFECT_LIBRARY: Final = "svgwriter.ops._path_effects"
+"""The module that registers the built-in path effects of ``svg.registry.path_effect``."""
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the centre (a growing circle)."""

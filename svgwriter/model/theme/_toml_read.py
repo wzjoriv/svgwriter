@@ -9,9 +9,6 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-import tomlkit
-from tomlkit.exceptions import TOMLKitError
-
 from ...errors import ThemeError
 from ..color.color import Color
 from ._constants import (
@@ -30,6 +27,8 @@ from ._constants import (
 from ._validate import suggest
 
 if TYPE_CHECKING:
+    import tomlkit
+
     from .theme import Theme
 
 __all__ = ["parse_document", "read_property", "read_roles", "load_theme_file", "read_value", "theme_from_toml"]
@@ -37,6 +36,9 @@ __all__ = ["parse_document", "read_property", "read_roles", "load_theme_file", "
 
 def parse_document(text: str) -> tomlkit.TOMLDocument:
     """Parse TOML *text*, keeping its comments and layout; raise ThemeError if it is not valid TOML."""
+    import tomlkit
+    from tomlkit.exceptions import TOMLKitError
+
     try:
         return tomlkit.parse(text)
     except TOMLKitError as error:
