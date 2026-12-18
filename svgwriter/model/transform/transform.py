@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
     from ...types import PointLike, PointsLike, TransformLike
 
-__all__ = ["Transform", "as_transform", "parse_transform"]
+__all__ = ["Transform", "as_transform"]
 
 
 class Transform(TransformBuilders, Drawable):
@@ -37,7 +37,7 @@ class Transform(TransformBuilders, Drawable):
     See Also
     --------
     Matrix : A single affine matrix.
-    parse_transform : Build from ``transform`` attribute text.
+    Transform.from_string : Build from ``transform`` attribute text.
 
     Examples
     --------
@@ -86,7 +86,7 @@ class Transform(TransformBuilders, Drawable):
         >>> str(Transform.from_string("translate(5) scale(2)"))
         'translate(5) scale(2)'
         """
-        return parse_transform(text)
+        return _parse_transform(text)
 
     def to_matrix(self) -> Matrix:
         """Collapse the list into a single matrix.
@@ -261,7 +261,7 @@ def _make_op(name: str, args: list[float]) -> TransformOp:
     return SkewX(*args) if name == "skewX" else SkewY(*args)
 
 
-def parse_transform(text: str) -> Transform:
+def _parse_transform(text: str) -> Transform:
     """Parse a ``transform`` attribute value.
 
     Parameters
@@ -286,8 +286,7 @@ def parse_transform(text: str) -> Transform:
 
     Examples
     --------
-    >>> from svgwriter.model.transform import parse_transform
-    >>> str(parse_transform("rotate(45, 1, 2) skewX(3)"))
+    >>> str(_parse_transform("rotate(45, 1, 2) skewX(3)"))
     'rotate(45 1 2) skewX(3)'
     """
     ops = []
@@ -327,7 +326,7 @@ def as_transform(value: TransformLike) -> Transform:
 
     See Also
     --------
-    parse_transform : Parse text only.
+    Transform.from_string : Parse text only.
 
     Examples
     --------
@@ -343,4 +342,4 @@ def as_transform(value: TransformLike) -> Transform:
         return Transform([value])
     if isinstance(value, Matrix):
         return Transform([MatrixOp(value)])
-    return parse_transform(value)
+    return _parse_transform(value)

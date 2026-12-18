@@ -16,7 +16,6 @@ from svgwriter.model.transform import (
     Transform,
     Translate,
     as_transform,
-    parse_transform,
 )
 
 
@@ -29,7 +28,7 @@ def test_builder_and_str() -> None:
 
 
 def test_parse_all_functions() -> None:
-    t = parse_transform("matrix(1,0,0,1,5,6) translate(3) scale(2, 3) rotate(30 1 1),skewX(1) skewY(2)")
+    t = Transform.from_string("matrix(1,0,0,1,5,6) translate(3) scale(2, 3) rotate(30 1 1),skewX(1) skewY(2)")
     assert [type(op) for op in t] == [MatrixOp, Translate, Scale, Rotate, SkewX, SkewY]
     assert t == Transform.from_string(str(t))
 
@@ -37,7 +36,7 @@ def test_parse_all_functions() -> None:
 @pytest.mark.parametrize("bad", ["translate(1, 2, 3)", "rotate(1, 2)", "spin(4)", "scale(1) junk"])
 def test_parse_rejects(bad: str) -> None:
     with pytest.raises(ValueError):
-        parse_transform(bad)
+        Transform.from_string(bad)
 
 
 def test_matrix_composition_order() -> None:
