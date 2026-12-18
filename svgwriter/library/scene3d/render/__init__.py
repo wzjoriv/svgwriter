@@ -4,9 +4,9 @@ painter's sort (``visibility``) and SVG paths (``emit``).
 
 Examples
 --------
->>> from svgwriter import space
->>> from svgwriter.library.space.render import render
->>> faces = render(space.box(), space.PerspectiveCamera().orbit(azimuth=30, elevation=20), 100, 100)
+>>> from svgwriter import scene3d
+>>> from svgwriter.library.scene3d.render import render
+>>> faces = render(scene3d.box(), scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20), 100, 100)
 >>> len(faces), faces[0].points.shape
 (3, (4, 2))
 """

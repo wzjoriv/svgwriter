@@ -1,5 +1,5 @@
 """
-Materials: how the faces of a :class:`~svgwriter.space.Mesh` are painted.
+Materials: how the faces of a :class:`~svgwriter.scene3d.Mesh` are painted.
 
 Built in: :class:`Flat` (one colour, no light) and :class:`Lambert` (matte, brighter where faces turn to
 the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered
@@ -41,8 +41,8 @@ class Material(Drawable):
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> space.Flat("tomato").rgb
+    >>> from svgwriter import scene3d
+    >>> scene3d.Flat("tomato").rgb
     (1.0, 0.388..., 0.278...)
     """
 
@@ -69,9 +69,9 @@ class Material(Drawable):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> from svgwriter import space
+        >>> from svgwriter import scene3d
         >>> with svg.themes.dark:
-        ...     space.Flat("accent").rgb == svg.themes.dark.palette["accent"].rgb
+        ...     scene3d.Flat("accent").rgb == svg.themes.dark.palette["accent"].rgb
         True
         """
         color = self.color
@@ -100,8 +100,8 @@ class Material(Drawable):
         Examples
         --------
         >>> import numpy as np
-        >>> from svgwriter import space
-        >>> space.Flat("red").shade(np.array([[0.0, 0.0, 1.0]]), np.array([0.0, 0.0, 1.0])).tolist()
+        >>> from svgwriter import scene3d
+        >>> scene3d.Flat("red").shade(np.array([[0.0, 0.0, 1.0]]), np.array([0.0, 0.0, 1.0])).tolist()
         [[1.0, 0.0, 0.0]]
         """
         return np.broadcast_to(np.asarray(self.rgb), (len(normals), 3)).copy()
@@ -122,8 +122,8 @@ class Flat(Material):
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> view = space.View3D(space.box(material=space.Flat("teal")), space.PerspectiveCamera().orbit(azimuth=30, elevation=20))
+    >>> from svgwriter import scene3d
+    >>> view = scene3d.View3D(scene3d.box(material=scene3d.Flat("teal")), scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20))
     >>> {face.fill.hex for face in view.faces}
     {'#008080'}
     """
@@ -149,8 +149,8 @@ class Lambert(Material):
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter import space
-    >>> matte = space.Lambert("white", ambient=0.5)
+    >>> from svgwriter import scene3d
+    >>> matte = scene3d.Lambert("white", ambient=0.5)
     >>> matte.shade(np.array([[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]]), np.array([0.0, 0.0, 1.0])).tolist()
     [[1.0, 1.0, 1.0], [0.5, 0.5, 0.5]]
     """
@@ -173,7 +173,7 @@ def as_material(value: Material | str | None) -> Material:
 
     Examples
     --------
-    >>> from svgwriter.library.space.materials import as_material
+    >>> from svgwriter.library.scene3d.materials import as_material
     >>> type(as_material("flat")).__name__, type(as_material(None)).__name__
     ('Flat', 'Lambert')
     """

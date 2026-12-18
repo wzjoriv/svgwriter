@@ -40,7 +40,7 @@ def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, material
     width, height, depth : float, optional
         Sizes along x, y and z. Default to 1.
     material : Material or str, optional
-        A material or a registered name. Defaults to None, a :class:`~svgwriter.space.Lambert`.
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
     name : str, optional
         A name to find the mesh by. Defaults to None.
 
@@ -56,8 +56,8 @@ def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, material
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> space.box(2, 1, 1).vertices.max(axis=0).tolist()
+    >>> from svgwriter import scene3d
+    >>> scene3d.box(2, 1, 1).vertices.max(axis=0).tolist()
     [1.0, 0.5, 0.5]
     """
     _positive(width, height, depth)
@@ -80,7 +80,7 @@ def sphere(radius: float = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int =
     rings : int, optional
         Bands from pole to pole, at least 2. Defaults to 16.
     material : Material or str, optional
-        A material or a registered name. Defaults to None, a :class:`~svgwriter.space.Lambert`.
+        A material or a registered name. Defaults to None, a :class:`~svgwriter.scene3d.Lambert`.
     name : str, optional
         A name to find the mesh by. Defaults to None.
 
@@ -96,8 +96,8 @@ def sphere(radius: float = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int =
 
     Examples
     --------
-    >>> from svgwriter import space
-    >>> ball = space.sphere(2, segments=8, rings=4)
+    >>> from svgwriter import scene3d
+    >>> ball = scene3d.sphere(2, segments=8, rings=4)
     >>> ball.faces.shape, float(abs(ball.vertices).max())
     ((32, 4), 2.0)
     """
@@ -127,7 +127,7 @@ def plane(width: float = 1.0, depth: float = 1.0, *, material: Material | str | 
         Sizes along x and z. Default to 1.
     material : Material or str, optional
         A material or a registered name. Defaults to None, a double-sided
-        :class:`~svgwriter.space.Lambert`, so the plane shows from below too.
+        :class:`~svgwriter.scene3d.Lambert`, so the plane shows from below too.
     name : str, optional
         A name to find the mesh by. Defaults to None.
 
@@ -144,8 +144,8 @@ def plane(width: float = 1.0, depth: float = 1.0, *, material: Material | str | 
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter import space
-    >>> floor = space.plane(10, 6)
+    >>> from svgwriter import scene3d
+    >>> floor = scene3d.plane(10, 6)
     >>> np.ptp(floor.vertices, axis=0).tolist(), floor.material.double_sided
     ([10.0, 0.0, 6.0], True)
     """

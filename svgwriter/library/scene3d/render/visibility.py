@@ -34,10 +34,10 @@ def facing(polygons: np.ndarray, camera: Camera, *, double_sided: bool = False) 
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter import space
-    >>> from svgwriter.library.space.render.visibility import facing
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d.render.visibility import facing
     >>> square = np.array([[0, 0, -3], [1, 0, -3], [1, 1, -3], [0, 1, -3]], dtype=float)
-    >>> camera = space.PerspectiveCamera()
+    >>> camera = scene3d.PerspectiveCamera()
     >>> facing(np.stack([square, square[::-1]]), camera)[0].tolist()
     [True, False]
     >>> facing(np.stack([square, square[::-1]]), camera, double_sided=True)[1][:, 2].tolist()
@@ -62,7 +62,7 @@ def paint_order(distances: np.ndarray) -> np.ndarray:
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.library.space.render.visibility import paint_order
+    >>> from svgwriter.library.scene3d.render.visibility import paint_order
     >>> paint_order(np.array([[1.0, 1.0], [3.0, 2.0], [3.0, 2.5]])).tolist()
     [2, 1, 0]
     """

@@ -84,7 +84,7 @@ from .library import geo as geo
 from .library import graphs as graphs
 from .library import math as math
 from .library import paths as paths
-from .library import space as space
+from .library import scene3d as scene3d
 from .library.components import component
 from .library.fonts import FontBuilder
 from .library.paths import drawing
@@ -333,7 +333,7 @@ __all__ = [
     "mm",
     "latex",
     "math",
-    "space",
+    "scene3d",
     "colors",
     "component",
     "charts",
