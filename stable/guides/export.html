@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.36.0</title>
+        <title>Export and import - svgwriter 2.37.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.36.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.37.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.36.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.36.0</span>
+  <span class="sidebar-versions-label">2.37.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -886,8 +886,8 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <tr class="row-odd"><td><p>masks</p></td>
 <td><p>yes</p></td>
 <td><p>yes</p></td>
-<td><p>yes (pixels)</p></td>
-<td><p>picture</p></td>
+<td><p>yes (pixels), read back as masks</p></td>
+<td><p>picture (one-bit mask, edges blended onto white)</p></td>
 <td><p>skipped (reported)</p></td>
 <td><p>picture</p></td>
 <td><p>picture</p></td>
@@ -899,7 +899,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes</p></td>
 <td><p>yes</p></td>
 <td><p>yes (pixels)</p></td>
-<td><p>picture</p></td>
+<td><p>picture (one-bit mask, edges blended onto white)</p></td>
 <td><p>skipped (reported)</p></td>
 <td><p>picture</p></td>
 <td><p>picture</p></td>
@@ -979,7 +979,19 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>as written (reported)</p></td>
 <td><p>as written (reported)</p></td>
 </tr>
-<tr class="row-odd"><td><p>links</p></td>
+<tr class="row-odd"><td><p>layers (<code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>)</p></td>
+<td><p>yes</p></td>
+<td><p>drawn (hidden ones hidden)</p></td>
+<td><p>optional content groups, both ways</p></td>
+<td><p>drawn flat</p></td>
+<td><p>drawn flat</p></td>
+<td><p>drawn flat</p></td>
+<td><p>drawn flat</p></td>
+<td><p>picture</p></td>
+<td><p>drawn flat</p></td>
+<td><p>DXF, HPGL and G-code layers, both ways</p></td>
+</tr>
+<tr class="row-even"><td><p>links</p></td>
 <td><p>yes</p></td>
 <td><p>no (reported)</p></td>
 <td><p>yes, both ways</p></td>
@@ -991,7 +1003,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes, both ways</p></td>
 <td><p>no (reported)</p></td>
 </tr>
-<tr class="row-even"><td><p>page size</p></td>
+<tr class="row-odd"><td><p>page size</p></td>
 <td><p>yes</p></td>
 <td><p>in pixels</p></td>
 <td><p>yes</p></td>
@@ -1010,7 +1022,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 that time instead, and <code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.webm</span></code> and <code class="docutils literal notranslate"><span class="pre">.mov</span></code> (or <code class="docutils literal notranslate"><span class="pre">doc.to_video()</span></code>) render it as video.</p>
 <p>Reading back gives each format’s own view of the drawing: SVG, SVGZ and HTML give the same elements;
 PDF, EPS, PowerPoint, Word and Excalidraw give <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> outlines with their paints, <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>,
-gradients and (PDF) clip paths and patterns, on the same page in pixels (a page in millimetres comes back
+gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimetres comes back
 96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
 record; rasters give one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> (the first frame of an animation). Reading a file and writing it
 again in the same format gives the same drawing.</p>
@@ -1052,10 +1064,11 @@ with its visibility and lock; layer <code class="docutils literal notranslate"><
 without layers writes one DXF layer per colour, named by its hex code, as before.</p>
 <p><strong>HPGL and G-code.</strong> Each layer is one pass, in the order the layers are first drawn, and hidden layers
 are left out, so hiding a layer is how you keep guides off the machine. HPGL selects pen 1 for the first
-layer, pen 2 for the second and so on; <code class="docutils literal notranslate"><span class="pre">pens={&quot;name&quot;:</span> <span class="pre">number}</span></code> picks the pen of a layer. G-code opens each
+layer, pen 2 for the second and so on, after a <code class="docutils literal notranslate"><span class="pre">CO&quot;name&quot;</span></code> comment; <code class="docutils literal notranslate"><span class="pre">pens={&quot;name&quot;:</span> <span class="pre">number}</span></code> picks the pen of
+a layer. G-code opens each
 pass with a <code class="docutils literal notranslate"><span class="pre">(layer</span> <span class="pre">name)</span></code> comment and takes <code class="docutils literal notranslate"><span class="pre">feeds={&quot;name&quot;:</span> <span class="pre">mm_per_min}</span></code> and, with <code class="docutils literal notranslate"><span class="pre">mode=&quot;laser&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">powers={&quot;name&quot;:</span> <span class="pre">power}</span></code> per layer; other layers use <code class="docutils literal notranslate"><span class="pre">feed</span></code> and <code class="docutils literal notranslate"><span class="pre">power</span></code>. These options name layers as
-<code class="docutils literal notranslate"><span class="pre">&quot;Outer/Inner&quot;</span></code> for a layer in a layer and <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code> for shapes outside every layer. Reading the G-code back
+<code class="docutils literal notranslate"><span class="pre">&quot;Outer/Inner&quot;</span></code> for a layer in a layer and <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code> for shapes outside every layer. Reading HPGL or G-code back
 puts each pass in an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> again. Without layers HPGL takes one pen per colour and G-code one pass
 over everything.</p>
 </section>
@@ -1082,7 +1095,7 @@ same but are shapes. Only raster formats turn text into pixels.</p>
 <td><p>gradient or pattern paint, filters, masks, shaped scripts (Devanagari, Arabic, …)</p></td>
 </tr>
 <tr class="row-even"><td><p>TikZ</p></td>
-<td><p>everything, as <code class="docutils literal notranslate"><span class="pre">\node</span></code> with size, family, weight, style, colour, opacity and rotation</p></td>
+<td><p>everything, as <code class="docutils literal notranslate"><span class="pre">\node</span></code> with size, family kind (serif, sans, monospace; a named font in a trailing <code class="docutils literal notranslate"><span class="pre">%</span> <span class="pre">font-family:</span></code> comment, read back), weight, style, colour, opacity and rotation</p></td>
 <td><p>nothing</p></td>
 </tr>
 <tr class="row-odd"><td><p>EPS</p></td>
@@ -1141,8 +1154,8 @@ one <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</s
 come back at the same physical size, counted in pixels. Writing the read-back drawing gives the same TikZ text.</p>
 <p>What does not come back: element ids, classes and the group structure (the drawing is flat), images, filters
 and masks, the overlap of a group’s opacity (each shape gets it on its own), text strokes, and gradients
-with more than three colours, uneven stops or a moved focus (TikZ shadings have two or three evenly spaced
-colours). The export’s <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code> lists each of these, apart from ids, classes and groups, which do
+with more than three colours, uneven stops, a moved focus (TikZ shadings have two or three evenly spaced
+colours) or translucent stops (shadings are opaque). The export’s <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code> lists each of these, apart from ids, classes and groups, which do
 not change the picture.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.pdf"</span><span class="p">,</span> <span class="n">page</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">picture</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.tex"</span><span class="p">)</span>
@@ -1236,8 +1249,10 @@ slide per document, and use <code class="docutils literal notranslate"><span cla
 </figcaption>
 </figure>
 <p>A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
-widest and the tallest drawing, and smaller drawings are centred on their slides. Other formats
-hold one drawing and raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a list. The low-level <code class="docutils literal notranslate"><span class="pre">load</span></code> returns the list too when
+widest and the tallest drawing, and smaller drawings are centred on their slides. An icon sprite
+(<code class="docutils literal notranslate"><span class="pre">svg.Document.save_all(icons,</span> <span class="pre">&quot;icons.sprite.svg&quot;)</span></code>) holds one <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> per drawing. Saving one document
+to a multi-page format writes a single page; the other formats hold one drawing and raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for
+a list, naming the formats that take several. The low-level <code class="docutils literal notranslate"><span class="pre">load</span></code> returns the list too when
 the page option is <code class="docutils literal notranslate"><span class="pre">None</span></code> (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> for PDF, <code class="docutils literal notranslate"><span class="pre">slide=None</span></code> for PowerPoint); <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> reads
 one page and <code class="docutils literal notranslate"><span class="pre">Document.open_all</span></code> reads every page, or wraps a single-page file in a list of one.</p>
 <p>Physical sizes, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> and <code class="docutils literal notranslate"><span class="pre">units_per_inch=</span></code> are in <a class="reference internal" href="print-and-colour.html"><span class="std std-doc">Print and colour</span></a>;
@@ -1280,12 +1295,31 @@ what it does. Creating the class registers it, so <code class="docutils literal 
 <p><code class="docutils literal notranslate"><span class="pre">binary=True</span></code> (the default) means <code class="docutils literal notranslate"><span class="pre">write</span></code> returns <code class="docutils literal notranslate"><span class="pre">bytes</span></code>; <code class="docutils literal notranslate"><span class="pre">multipage=True</span></code> means <code class="docutils literal notranslate"><span class="pre">write</span></code> also takes a
 list of documents and <code class="docutils literal notranslate"><span class="pre">read</span></code> returns a list when its page option (<code class="docutils literal notranslate"><span class="pre">page_option=</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;page&quot;</span></code> by default)
 is None. <code class="docutils literal notranslate"><span class="pre">svg.formats.writer(path)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.formats.reader(path)</span></code> find a format by name, extension or
-file path. <code class="docutils literal notranslate"><span class="pre">read_extensions=</span></code> adds extensions the format only reads: the <code class="docutils literal notranslate"><span class="pre">svg</span></code> format also reads <code class="docutils literal notranslate"><span class="pre">.svgz</span></code>
+file path; an extension of several parts (<code class="docutils literal notranslate"><span class="pre">.sprite.svg</span></code>) wins over its last part. <code class="docutils literal notranslate"><span class="pre">read_extensions=</span></code> adds extensions the format only reads: the <code class="docutils literal notranslate"><span class="pre">svg</span></code> format also reads <code class="docutils literal notranslate"><span class="pre">.svgz</span></code>
 while <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> writes through the <code class="docutils literal notranslate"><span class="pre">svgz</span></code> format, and Excalidraw also reads <code class="docutils literal notranslate"><span class="pre">.json</span></code>. A readable format
 that defines <code class="docutils literal notranslate"><span class="pre">recognizes(self,</span> <span class="pre">data)</span></code> (look at the head only; return <code class="docutils literal notranslate"><span class="pre">True</span></code> for your signature) is
 found from content too, at the <code class="docutils literal notranslate"><span class="pre">priority=</span></code> given in the class line (0 by default; see
 <a class="reference internal" href="#opening-files-how-the-format-is-chosen">Opening files</a>). A package can ship formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code> entry-point group (see
 <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
+<section id="options">
+<h3>Options<a class="headerlink" href="#options" title="Link to this heading">¶</a></h3>
+<p>Every call of <code class="docutils literal notranslate"><span class="pre">write</span></code> and <code class="docutils literal notranslate"><span class="pre">read</span></code> checks its options first. A format’s options are the keyword-only
+parameters of its <code class="docutils literal notranslate"><span class="pre">write</span></code> and <code class="docutils literal notranslate"><span class="pre">read</span></code>, plus any declared with <code class="docutils literal notranslate"><span class="pre">write_options=</span></code> and <code class="docutils literal notranslate"><span class="pre">read_options=</span></code> for
+what they pass on through <code class="docutils literal notranslate"><span class="pre">**options</span></code> (names, or <code class="docutils literal notranslate"><span class="pre">&quot;package.module:function&quot;</span></code> references whose keyword-only
+parameters count, imported on the first check); <code class="docutils literal notranslate"><span class="pre">limits=</span></code> bounds values with a closed range or a tuple of
+choices. A method that takes <code class="docutils literal notranslate"><span class="pre">**options</span></code> and declares nothing accepts any option, as in the example above.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Dots</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"dots"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".dots"</span><span class="p">,),</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">limits</span><span class="o">=</span><span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">10</span><span class="p">)}):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">radius</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="n">document</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">shape</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span><span class="o">.</span><span class="n">nodes</span><span class="p">)</span>
+
+<span class="c1"># doc.export("dots", raduis=2)   TypeError: dots has no write option 'raduis'; did you mean 'radius'? (dots write options: radius)</span>
+<span class="c1"># doc.export("dots", radius=50)  ValueError: dots: radius must be from 0.5 to 10, not 50</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"dots"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">svg.formats.get(&quot;png&quot;).option_names()</span></code> lists a format’s write options (<code class="docutils literal notranslate"><span class="pre">option_names(&quot;read&quot;)</span></code> its read
+options). Reading a write-only format (<code class="docutils literal notranslate"><span class="pre">.xlsx</span></code>) or writing a read-only one (<code class="docutils literal notranslate"><span class="pre">.md</span></code>, <code class="docutils literal notranslate"><span class="pre">.dot</span></code>) says so by name.</p>
+</section>
 </section>
 <section id="html-pages">
 <h2>HTML pages<a class="headerlink" href="#html-pages" title="Link to this heading">¶</a></h2>
@@ -1362,7 +1396,10 @@ interaction is attached by the page, by element id:</p>
 <li><a class="reference internal" href="#text-stays-text">Text stays text</a></li>
 <li><a class="reference internal" href="#page-sizes">Page sizes</a></li>
 <li><a class="reference internal" href="#pages-and-slides">Pages and slides</a></li>
-<li><a class="reference internal" href="#your-own-formats">Your own formats</a></li>
+<li><a class="reference internal" href="#your-own-formats">Your own formats</a><ul>
+<li><a class="reference internal" href="#options">Options</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#html-pages">HTML pages</a></li>
 </ul>
 </li>
@@ -1375,7 +1412,7 @@ interaction is attached by the page, by element id:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=3dbec5c9"></script>
+</div><script src="../_static/documentation_options.js?v=5971158d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

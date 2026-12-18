@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="120" viewBox="0 0 260 120" version="1.1">
+  <text x="10" y="40" font-size="28"><tspan visibility="hidden">Hello there</tspan></text>
+  <text font-size="28" opacity="1.0"><tspan x="10" y="40">H</tspan></text>
+  <text font-size="28" opacity="1.0"><tspan x="30" y="40">e</tspan></text>
+  <text font-size="28" opacity="0.85"><tspan x="46" y="40">l</tspan></text>
+  <text font-size="28" opacity="0.65"><tspan x="52" y="40">l</tspan></text>
+  <text font-size="28" opacity="0.45"><tspan x="58" y="40">o</tspan></text>
+  <text font-size="28" opacity="0.25"><tspan x="82" y="40">t</tspan></text>
+  <text font-size="28" opacity="0.05"><tspan x="90" y="40">h</tspan></text>
+  <text font-size="28" opacity="0"><tspan x="106" y="40">e</tspan></text>
+  <text font-size="28" opacity="0"><tspan x="122" y="40">r</tspan></text>
+  <text font-size="28" opacity="0"><tspan x="131" y="40">e</tspan></text>
+  <text x="10" y="90" font-size="28"><tspan visibility="visible">T</tspan><tspan visibility="visible">y</tspan><tspan visibility="visible">p</tspan><tspan visibility="visible">e</tspan><tspan visibility="visible">d</tspan> <tspan visibility="hidden">i</tspan><tspan visibility="hidden">n</tspan> <tspan fill="tomato"><tspan visibility="hidden">p</tspan><tspan visibility="hidden">l</tspan><tspan visibility="hidden">a</tspan><tspan visibility="hidden">c</tspan><tspan visibility="hidden">e</tspan></tspan></text>
+</svg>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Geometry - svgwriter 2.36.0</title>
+        <title>Geometry - svgwriter 2.37.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.36.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.37.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.36.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.36.0</span>
+  <span class="sidebar-versions-label">2.37.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -3588,11 +3588,11 @@ transformation with <code class="docutils literal notranslate"><span class="pre"
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.bbox">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bbox</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#PathData.bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathData.bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Approximate bounding box, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for empty data.</p>
-<p>Computed from sampled outline points, so curves are approximate.</p>
+<dd><p>Exact bounding box, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for empty data.</p>
+<p>Computed from the segment ends and the analytic extremes of curves and arcs (<a class="reference internal" href="#svgwriter.model.pathdata.PathData.extremes" title="svgwriter.model.pathdata.PathData.extremes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">extremes()</span></code></a>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The box around the sampled points, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when there are none.</p>
+<dd class="field-odd"><p><em>BBox or None</em> – The box around the outline, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when there are no points.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -3609,6 +3609,32 @@ transformation with <code class="docutils literal notranslate"><span class="pre"
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.count">
 <span class="sig-name descname"><span class="pre">count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">integer</span> <span class="pre">--</span> <span class="pre">return</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">occurrences</span> <span class="pre">of</span> <span class="pre">value</span></span></span><a class="headerlink" href="#svgwriter.model.pathdata.PathData.count" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.extremes">
+<span class="sig-name descname"><span class="pre">extremes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.15)"><span class="pre">Iterator</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#svgwriter.model.pathdata.PathData.extremes" title="Link to this definition">¶</a></dt>
+<dd><p>Iterate the points that bound the outline: every segment’s ends and the turning points of its curves.</p>
+<p>The box around them is exact: curves contribute the points where their x or y turns, found
+analytically, instead of samples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Point</em> – Segment ends and curve extremes.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.model.pathdata.PathData.points" title="svgwriter.model.pathdata.PathData.points"><code class="xref py py-obj docutils literal notranslate"><span class="pre">points</span></code></a></dt><dd><p>Points sampled along the outline.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">PathData</span><span class="p">(</span><span class="s2">"M0 0 Q5 10 10 0"</span><span class="p">)</span><span class="o">.</span><span class="n">extremes</span><span class="p">()]</span>
+<span class="go">[(0.0, 0.0), (5.0, 5.0), (10.0, 0.0)]</span>
+</pre></div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.index">
@@ -4159,6 +4185,7 @@ node has both coordinates.</p>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData"><code class="docutils literal notranslate"><span class="pre">PathData</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.bbox"><code class="docutils literal notranslate"><span class="pre">PathData.bbox</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.count"><code class="docutils literal notranslate"><span class="pre">PathData.count()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.extremes"><code class="docutils literal notranslate"><span class="pre">PathData.extremes()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.index"><code class="docutils literal notranslate"><span class="pre">PathData.index()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.nodes"><code class="docutils literal notranslate"><span class="pre">PathData.nodes</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.normalize"><code class="docutils literal notranslate"><span class="pre">PathData.normalize()</span></code></a></li>
@@ -4182,7 +4209,7 @@ node has both coordinates.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=3dbec5c9"></script>
+</div><script src="../_static/documentation_options.js?v=5971158d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
