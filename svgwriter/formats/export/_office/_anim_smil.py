@@ -154,6 +154,40 @@ def _motion(animation: Element, frame: Matrix) -> dict[str, Any] | None:
     return {"kind": "motion", "points": tuple(points)} if len(points) > 1 else {}
 
 
+_AXES = {"cx": 0, "x": 0, "cy": 1, "y": 1}
+"""Position attributes an ``<animate>`` can move, and the axis each moves along."""
+
+
+def _single(text: object) -> float | None:
+    """The one plain number *text* holds (no units, no lists), or None."""
+    try:
+        number = float(str(text))
+    except ValueError:
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _position(animation: Element, name: str, values: list[str], frame: Matrix) -> dict[str, Any] | None:
+    """An ``<animate>`` of ``cx``/``cy``/``x``/``y`` as a motion path from the element's resting place.
+
+    Only plain numbers moving linearly at an even pace map onto a slide's motion path.
+    """
+    target = animation.parent
+    rest = _single(target.get(name, 0)) if target is not None else None
+    numbers = [_single(v) for v in values]
+    if rest is None or None in numbers or str(animation.get("calcMode", "linear")) != "linear":
+        return None
+    times = animation.get("keyTimes")
+    if times is not None:
+        stops = number_values(str(times).replace(";", " "))
+        even = [i / (len(stops) - 1) for i in range(len(stops))] if len(stops) > 1 else [0.0]
+        if len(stops) != len(numbers) or any(abs(a - b) > 1e-6 for a, b in zip(stops, even, strict=True)):
+            return None
+    axis = _AXES[name]
+    points = [_page(frame, *((n - rest, 0.0) if axis == 0 else (0.0, n - rest))) for n in numbers if n is not None]
+    return {"kind": "motion", "points": tuple(points)} if len(set(points)) > 1 else {}
+
+
 def _fields(animation: Element, frame: Matrix) -> dict[str, Any] | None:
     """The kind-specific fields of an effect; ``{}`` for a pivot step with no effect of its own."""
     from ....model.color.color import as_color
@@ -172,6 +206,8 @@ def _fields(animation: Element, frame: Matrix) -> dict[str, Any] | None:
         first, last = float(values[0]), float(values[-1])
         if (first == 0) != (last == 0):
             return {"kind": "fade_in" if last else "fade_out"}
+    if animation.tag == "animate" and name in _AXES:
+        return _position(animation, name, values, frame)
     if name in COLOR_ATTRIBUTES and animation.tag in ("animate", "animateColor"):
         reverse = _there_and_back(values)
         if len(values) == 2 or reverse:
