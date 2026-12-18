@@ -148,8 +148,9 @@ def leaf_visibility(root: Element) -> None:
 def native_text(text: Text) -> bool:
     """Whether *text* can be drawn as real glyphs with the same look as its outlines.
 
-    It can when it and its ancestors carry no filter or mask, and every character is painted with a
-    plain colour (no gradient or pattern) and no decoration.
+    It can when it and its ancestors carry no filter or mask, every character is painted with a
+    plain colour (no gradient or pattern) and no decoration, and it holds no complex script (Arabic,
+    Hebrew, ...), whose shaped glyphs are placed by their outlines.
 
     Parameters
     ----------
@@ -171,7 +172,10 @@ def native_text(text: Text) -> bool:
     False
     """
     from ...model.attributes.cascade import computed
+    from .._typography._shaping import shapes_script
 
+    if shapes_script(text.text_content):
+        return False
     node: Element | None = text
     while node is not None:
         if any(node.attributes.get(name) is not None for name in TEXT_EFFECTS):

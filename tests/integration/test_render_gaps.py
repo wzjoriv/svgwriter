@@ -106,3 +106,15 @@ def test_unstyled_text_names_the_font_it_is_drawn_in() -> None:
     styled = svg.Document(40, 20)
     styled.text("a", x=0, y=10, font_family="serif")
     assert "sans-serif" not in styled.to_string()
+
+
+def test_mixed_direction_text_in_pdf_keeps_each_glyph_in_place() -> None:
+    pdfium = pytest.importorskip("pypdfium2")
+    pytest.importorskip("uharfbuzz")
+    doc = svg.Document(100, 30)
+    doc.text("\u05e9\u05dc\u05d5\u05dd abc", x=95, y=20, font_size=14, direction="rtl")
+    page = pdfium.PdfDocument(doc.export("pdf"))[0].render(scale=4 / 3).to_numpy()
+    reference = (doc.rasterize(background="white")[..., :3] * 255).astype(int)
+    columns = (page[..., :3].min(axis=2) < 128).any(axis=0)
+    expected = (reference.min(axis=2) < 128).any(axis=0)
+    assert (columns & expected).sum() > 0.8 * (columns | expected).sum()
