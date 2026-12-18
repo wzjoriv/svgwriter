@@ -24,6 +24,7 @@ $ python scripts/dev.py --help
 | `dev.py svgwriter signatures check` | Fails when a generated element `__init__` is out of date; `write` regenerates them. |
 | `dev.py svgwriter typing sources` | Pyright (basic) on the `.py` files: no errors beyond `scripts/svgwriter_tools/pyright_baseline.json`. `--update` rewrites the baseline. |
 | `dev.py svgwriter typing stubs` | Pyright on the generated `.pyi` files: no errors allowed. |
+| `dev.py svgwriter typing tests` | Pyright on the test files: no errors beyond `scripts/svgwriter_tools/pyright_baseline_tests.json`. `--update` rewrites the baseline. |
 | `dev.py stub generate` | Writes the `.pyi` stubs (git-ignored; the release workflow builds the shipped ones). `stub check` fails on stale stubs; `stub docstrings` syncs docstrings into hand-written stubs. |
 
 #### Test tiers
