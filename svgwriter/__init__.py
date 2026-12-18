@@ -232,7 +232,7 @@ if TYPE_CHECKING:
     from .tools.project import Project
     from .tools.widgets import control, controls, explore, sweep
 
-__version__ = "2.37.0"
+__version__ = "2.38.0"
 __author__ = "Josue N Rivera"
 
 _LAZY: dict[str, tuple[str, str | None]] = {
