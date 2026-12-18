@@ -8,6 +8,7 @@ import re
 from typing import Final
 
 __all__ = [
+    "SHARP_RENDERING",
     "BUILTIN_SIZES",
     "CLOSEPOLY",
     "CURVE4",
@@ -97,3 +98,5 @@ GUIDE_VERTICAL: Final = 90.0
 
 SVG_SUFFIX: Final = ".svg"
 """The extension ``Document.save`` writes as SVG text without the format registry."""
+SHARP_RENDERING: Final = frozenset({"pixelated", "crisp-edges", "optimizeSpeed"})
+"""``image-rendering`` values that keep enlarged pixels sharp (nearest sampling)."""

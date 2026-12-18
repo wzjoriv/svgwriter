@@ -23,6 +23,7 @@ from ._constants import (
     MOVETO,
     PAINTS,
     POINTS_PER_INCH,
+    SHARP_RENDERING,
 )
 
 if TYPE_CHECKING:
@@ -284,9 +285,8 @@ def _shape(item: Item, view: Matrix, resolution: float, to_data: Matrix, points:
 def _picture(image: Image, matrix: Matrix, to_data: Matrix, zorder: float, ax: Any) -> Any:
     """An ``<image>`` as an artist, smoothed when enlarged unless its ``image-rendering`` keeps pixels sharp."""
     from ..model.attributes.cascade import computed
-    from ..ops._constants import NEAREST_RENDERING
 
-    sharp = str(computed(image, "image-rendering", "auto", [])) in NEAREST_RENDERING
+    sharp = str(computed(image, "image-rendering", "auto", [])) in SHARP_RENDERING
     return _pixels(image.rgba(), matrix, to_data, zorder, ax, interpolation="nearest" if sharp else "bilinear")
 
 
