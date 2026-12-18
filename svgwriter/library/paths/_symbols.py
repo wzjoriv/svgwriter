@@ -278,8 +278,8 @@ def corner_radii(width: float, height: float, radius: RadiusLike) -> tuple[float
     (20.0, 20.0, 20.0, 20.0)
     >>> corner_radii(100, 40, (10, 0, 5, 0))
     (10.0, 0.0, 5.0, 0.0)
-    >>> corner_radii(100, 40, ("1in", 0, 0, "0.5in"))
-    (96.0, 0.0, 0.0, 48.0)
+    >>> corner_radii(100, 40, ("0.25in", 0, 0, "0.125in"))
+    (24.0, 0.0, 0.0, 12.0)
     """
     parts = (radius,) * 4 if isinstance(radius, str) or not isinstance(radius, Sequence) else tuple(radius)
     radii = tuple(Length.parse(part).to_user_units() for part in parts)
@@ -337,8 +337,8 @@ def rounded_rect(x: float, y: float, width: float, height: float, *,
     >>> pill = svg.paths.rounded_rect(0, 0, 80, 40, radius=100)
     >>> round(pill.bbox.height, 6)
     40.0
-    >>> str(svg.paths.rounded_rect(0, 0, 80, 40, radius=("1in", 0, 0, 0)).d)
-    'M96 0 L80 0 L80 40 L0 40 L0 96 A96 96 0 0 1 96 0 Z'
+    >>> str(svg.paths.rounded_rect(0, 0, 80, 40, radius=("0.25in", 0, 0, 0)).d)
+    'M24 0 L80 0 L80 40 L0 40 L0 24 A24 24 0 0 1 24 0 Z'
     """
     top_left, top_right, bottom_right, bottom_left = corner_radii(width, height, radius)
     right, bottom = x + width, y + height
