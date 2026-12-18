@@ -105,7 +105,7 @@ def _picture_options(text: str) -> str:
     match = PICTURE_RE.search(text)
     if match is None:
         return ""
-    start = match.end() + len(text[match.end():]) - len(text[match.end():].lstrip())
+    start = _skip_space(text, match.end())
     if start >= len(text) or text[start] != "[":
         return ""
     return _balanced(text, start)[0]
@@ -138,6 +138,13 @@ class _Scope:
         return _Scope(self.frame.scoped(pairs), self.pairs + pairs)
 
 
+def _skip_space(text: str, pos: int) -> int:
+    """The index of the first character at or after *pos* that is not white space."""
+    while pos < len(text) and text[pos].isspace():
+        pos += 1
+    return pos
+
+
 def _statement(text: str, start: int) -> tuple[str, int]:
     """The path text from *start* up to the ``;`` outside brackets."""
     depth = 0
@@ -156,7 +163,7 @@ def _events(text: str) -> list[tuple[str, str, str, str]]:
     """
     out, pos = [], 0
     while (match := EVENT_RE.search(text, pos)) is not None:
-        pos = match.end() + len(text[match.end():]) - len(text[match.end():].lstrip())
+        pos = _skip_space(text, match.end())
         command, options = match.group(2) or "", ""
         if match.group(1) == "end":
             out.append(("end", "", "", ""))
@@ -195,7 +202,7 @@ def _unrolled(text: str, match: re.Match[str]) -> tuple[str, int]:
     if text[match.end()] != "{":
         raise ValueError("\\foreach list must be in braces")
     items, pos = _balanced(text, match.end())
-    pos += len(text[pos:]) - len(text[pos:].lstrip())
+    pos = _skip_space(text, pos)
     if text[pos] == "{":
         body, end = _balanced(text, pos)
     else:

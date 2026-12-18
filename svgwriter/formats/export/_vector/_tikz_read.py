@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ._constants import COMMENT_RE, PICTURE_RE
+from ._constants import COMMENT_RE, NODE_FAMILY_KEY, NODE_FAMILY_RE, PICTURE_RE
 from ._reading import to_document
 from ._tikz_nodes import _Context
 from ._tikz_paths import _PathReader
@@ -93,6 +93,7 @@ def read_tikz(text: str) -> Document:
     >>> doc[0].get("fill"), round(doc[0].bbox.width, 2)
     ('#0000ff', 37.8)
     """
+    text = NODE_FAMILY_RE.sub(lambda match: f"{match[1]}{NODE_FAMILY_KEY}={{{match[3].strip()}}}, {match[2]}", text)
     text = _unroll(COMMENT_RE.sub("", text))
     events = _events(text)
     if not any(kind == "cmd" for kind, *_ in events) and PICTURE_RE.search(text) is None:

@@ -4,7 +4,7 @@ Fill and stroke paints resolved for flattened items: solid colours and gradient 
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -54,6 +54,13 @@ def _stops(server: Element, rules: list) -> list[tuple[float, Color]]:
             for stop in server.iter("stop")]
 
 
+def _stop_opacities(server: Element, rules: list) -> tuple[float, ...]:
+    """The ``stop-opacity`` of each stop of a gradient, clamped to ``0..1``."""
+    from ...model.attributes.cascade import computed
+
+    return tuple(min(max(float(computed(stop, "stop-opacity", 1.0, rules)), 0.0), 1.0) for stop in server.iter("stop"))
+
+
 def _stop_color(value: object) -> Color:
     from ...model.color.color import Color, as_color
 
@@ -80,16 +87,19 @@ class Shading:
     coords : tuple of float
         ``(x1, y1, x2, y2)`` for axial, ``(fx, fy, 0, cx, cy, r)`` for radial, in gradient space.
     stops : list of (float, Color)
-        Offsets in ``0..1`` with their colors (stop opacity folded into nothing; PostScript has none).
+        Offsets in ``0..1`` with their colors.
     matrix : Matrix
         Gradient space to page coordinates (bounding-box units, ``gradientTransform`` and the element's
         transforms included).
+    opacities : tuple of float
+        The ``stop-opacity`` of each stop, for formats that keep it or report it lost. Defaults to ().
     """
 
     kind: str
     coords: tuple[float, ...]
     stops: list[tuple[float, Color]]
     matrix: Matrix
+    opacities: tuple[float, ...] = field(default=())
 
 
 def _shading(element: Element, to_page: Matrix, rules: list) -> Shading | None:
@@ -126,6 +136,7 @@ def _shading(element: Element, to_page: Matrix, rules: list) -> Shading | None:
 
     if server.tag == "linearGradient":
         coords: tuple[float, ...] = (number("x1", 0.0), number("y1", 0.0), number("x2", 1.0), number("y2", 0.0))
-        return Shading("axial", coords, stops, matrix)
+        return Shading("axial", coords, stops, matrix, _stop_opacities(server, rules))
     cx, cy, r = number("cx", 0.5), number("cy", 0.5), number("r", 0.5)
-    return Shading("radial", (number("fx", cx), number("fy", cy), 0.0, cx, cy, r), stops, matrix)
+    return Shading("radial", (number("fx", cx), number("fy", cy), 0.0, cx, cy, r), stops, matrix,
+                   _stop_opacities(server, rules))
