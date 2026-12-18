@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.units._factories - svgwriter 2.39.0</title>
+        <title>svgwriter.model.units._factories - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -500,7 +500,7 @@
 <span class="sd">        The magnitude.</span>
 <span class="sd">    unit : Unit or str, optional</span>
 <span class="sd">        ``"mm"``, ``"in"``, ``"millimetres"``, ``"inches"``, ``"m"``, ``"ft"``, ...;</span>
-<span class="sd">        metres and feet are stored as millimetres and inches. Defaults to user units.</span>
+<span class="sd">        meters and feet are stored as millimeters and inches. Defaults to user units.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -562,7 +562,7 @@
 <span class="w">    </span><span class="sd">"""One of a unit, usable as a length or as a factory: ``mm(5)``, ``5 * mm`` and ``height=inch``.</span>
 
 <span class="sd">    A unit is a `Length` of 1 in that unit, so it goes anywhere a length does. Units SVG has no name</span>
-<span class="sd">    for (metres, feet, miles...) are written in the nearest SVG unit.</span>
+<span class="sd">    for (meters, feet, miles...) are written in the nearest SVG unit.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -678,21 +678,21 @@
 <span class="n">pc</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="n">Unit</span><span class="o">.</span><span class="n">PC</span><span class="p">)</span>
 <span class="sd">"""Picas, 6 per inch: ``pc(5)`` or ``5 * pc``."""</span>
 <span class="n">mm</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="n">Unit</span><span class="o">.</span><span class="n">MM</span><span class="p">)</span>
-<span class="sd">"""Millimetres: ``mm(5)`` or ``5 * mm``."""</span>
+<span class="sd">"""Millimeters: ``mm(5)`` or ``5 * mm``."""</span>
 <span class="n">q</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="n">Unit</span><span class="o">.</span><span class="n">Q</span><span class="p">)</span>
-<span class="sd">"""Quarter millimetres, written ``Q``: ``q(5)`` or ``5 * q``."""</span>
+<span class="sd">"""Quarter millimeters, written ``Q``: ``q(5)`` or ``5 * q``."""</span>
 <span class="n">cm</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="n">Unit</span><span class="o">.</span><span class="n">CM</span><span class="p">)</span>
-<span class="sd">"""Centimetres: ``cm(5)`` or ``5 * cm``."""</span>
+<span class="sd">"""Centimeters: ``cm(5)`` or ``5 * cm``."""</span>
 <span class="n">m</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="s2">"m"</span><span class="p">)</span>
-<span class="sd">"""Metres, written as millimetres: ``m(1)`` is ``1000mm``."""</span>
+<span class="sd">"""Meters, written as millimeters: ``m(1)`` is ``1000mm``."""</span>
 <span class="n">inch</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="n">Unit</span><span class="o">.</span><span class="n">IN</span><span class="p">)</span>
 <span class="sd">"""Inches: ``inch(5)`` or ``5 * inch``."""</span>
 <span class="n">ft</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="s2">"ft"</span><span class="p">)</span>
 <span class="sd">"""Feet, written as inches: ``ft(1)`` is ``12in``."""</span>
 <span class="n">km</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="s2">"km"</span><span class="p">)</span>
-<span class="sd">"""Kilometres, written as millimetres."""</span>
+<span class="sd">"""Kilometers, written as millimeters."""</span>
 <span class="n">um</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="s2">"um"</span><span class="p">)</span>
-<span class="sd">"""Micrometres, written as millimetres."""</span>
+<span class="sd">"""Micrometers, written as millimeters."""</span>
 <span class="n">yd</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="s2">"yd"</span><span class="p">)</span>
 <span class="sd">"""Yards, written as inches."""</span>
 <span class="n">mi</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="s2">"mi"</span><span class="p">)</span>
@@ -702,7 +702,7 @@
 <span class="n">mil</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="s2">"mil"</span><span class="p">)</span>
 <span class="sd">"""Thousandths of an inch (thou)."""</span>
 <span class="n">nmi</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="s2">"nmi"</span><span class="p">)</span>
-<span class="sd">"""Nautical miles (1852 m), written as millimetres."""</span>
+<span class="sd">"""Nautical miles (1852 m), written as millimeters."""</span>
 <span class="n">em</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="n">Unit</span><span class="o">.</span><span class="n">EM</span><span class="p">)</span>
 <span class="sd">"""Font-size multiples: ``em(5)`` or ``5 * em``."""</span>
 <span class="n">ex</span> <span class="o">=</span> <span class="n">LengthUnit</span><span class="p">(</span><span class="n">Unit</span><span class="o">.</span><span class="n">EX</span><span class="p">)</span>
@@ -750,7 +750,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

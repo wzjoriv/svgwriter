@@ -40,18 +40,18 @@ green and blue.
 ```python
 lch = astronaut.to_array("oklch")
 print("lightness", lch[..., 0].min(), "to", lch[..., 0].max())
-print("most colorful pixel:", lch[..., 1].max().round(3))
+print("most colourful pixel:", lch[..., 1].max().round(3))
 ```
 
 ```text
 lightness 0.0 to 1.0
-most colorful pixel: 0.193
+most colourful pixel: 0.193
 ```
 
 `grayscale()` keeps only how light each pixel looks.
 
 ```python
-gray = astronaut.grayscale()
+grey = astronaut.grayscale()
 ```
 
 Multiply the chroma to make the colors bolder or softer, then `svg.Image(array, space="oklch")` turns the
@@ -101,7 +101,7 @@ def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> s
     return doc
 
 
-versions = {"gray": gray, "bold": bold, "soft": soft, "hue +150": turned, "only orange": only_orange}
+versions = {"grey": grey, "bold": bold, "soft": soft, "hue +150": turned, "only orange": only_orange}
 strip = strip_of(versions, 192)
 strip
 ```

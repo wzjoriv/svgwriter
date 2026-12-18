@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.paths._parametric - svgwriter 2.39.0</title>
+        <title>svgwriter.library.paths._parametric - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -490,13 +490,13 @@
         <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_map_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Map the centre by *matrix* and redraw; sizes stay as given."""</span>
+<span class="w">        </span><span class="sd">"""Map the center by *matrix* and redraw; sizes stay as given."""</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cy</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="s2">"sodipodi:cx"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"sodipodi:cy"</span><span class="p">:</span> <span class="n">y</span><span class="p">})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cx</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Horizontal centre in the path's own coordinates (``sodipodi:cx``)."""</span>
+<span class="w">        </span><span class="sd">"""Horizontal center in the path's own coordinates (``sodipodi:cx``)."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="s2">"sodipodi:cx"</span><span class="p">)</span>
 
     <span class="nd">@cx</span><span class="o">.</span><span class="n">setter</span>
@@ -505,7 +505,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Vertical centre in the path's own coordinates (``sodipodi:cy``)."""</span>
+<span class="w">        </span><span class="sd">"""Vertical center in the path's own coordinates (``sodipodi:cy``)."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="s2">"sodipodi:cy"</span><span class="p">)</span>
 
     <span class="nd">@cy</span><span class="o">.</span><span class="n">setter</span>
@@ -525,7 +525,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    outer : float</span>
 <span class="sd">        Radius of the tips.</span>
 <span class="sd">    inner : float, optional</span>
@@ -773,7 +773,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    rx, ry : float</span>
 <span class="sd">        Radii.</span>
 <span class="sd">    start, end : float, optional</span>
@@ -1035,7 +1035,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

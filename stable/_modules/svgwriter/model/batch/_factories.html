@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.batch._factories - svgwriter 2.39.0</title>
+        <title>svgwriter.model.batch._factories - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -470,11 +470,11 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float or array_like</span>
-<span class="sd">        Centres.</span>
+<span class="sd">        Centers.</span>
 <span class="sd">    r : float or array_like, optional</span>
 <span class="sd">        Radii. Defaults to 1.</span>
-<span class="sd">    fill, stroke : paint, list of colours or array, optional</span>
-<span class="sd">        One paint for all, a list of colours, an ``(N, 3|4)`` RGB(A) array (``0..1`` floats or</span>
+<span class="sd">    fill, stroke : paint, list of colors or array, optional</span>
+<span class="sd">        One paint for all, a list of colors, an ``(N, 3|4)`` RGB(A) array (``0..1`` floats or</span>
 <span class="sd">        ``0..255`` integers; alpha becomes ``fill-opacity``) or a :func:`colormap`. Default to None.</span>
 <span class="sd">    opacity : float or array_like, optional</span>
 <span class="sd">        Opacity of each item. Defaults to None.</span>
@@ -524,7 +524,7 @@
 <span class="sd">        Positions.</span>
 <span class="sd">    size : float or array_like, optional</span>
 <span class="sd">        Diameters. Defaults to 2.</span>
-<span class="sd">    fill : paint, list of colours or array, optional</span>
+<span class="sd">    fill : paint, list of colors or array, optional</span>
 <span class="sd">        As for :func:`circles`. Defaults to None.</span>
 <span class="sd">    opacity : float or array_like, optional</span>
 <span class="sd">        Opacity of each dot. Defaults to None.</span>
@@ -561,7 +561,7 @@
 <span class="sd">        Sizes.</span>
 <span class="sd">    rx, ry : float or array_like, optional</span>
 <span class="sd">        Corner radii. Default to None.</span>
-<span class="sd">    fill, stroke : paint, list of colours or array, optional</span>
+<span class="sd">    fill, stroke : paint, list of colors or array, optional</span>
 <span class="sd">        As for :func:`circles`. Default to None.</span>
 <span class="sd">    opacity : float or array_like, optional</span>
 <span class="sd">        Opacity of each item. Defaults to None.</span>
@@ -599,7 +599,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    x1, y1, x2, y2 : float or array_like</span>
 <span class="sd">        End points.</span>
-<span class="sd">    stroke : paint, list of colours or array, optional</span>
+<span class="sd">    stroke : paint, list of colors or array, optional</span>
 <span class="sd">        As for :func:`circles`. Defaults to None.</span>
 <span class="sd">    opacity : float or array_like, optional</span>
 <span class="sd">        Opacity of each item. Defaults to None.</span>
@@ -638,7 +638,7 @@
 <span class="sd">        An ``(N, K, 2)`` array, or a list of ``(K_i, 2)`` vertex arrays of different lengths.</span>
 <span class="sd">    closed : bool, optional</span>
 <span class="sd">        Make ``&lt;polygon&gt;`` items. Defaults to False.</span>
-<span class="sd">    fill, stroke : paint, list of colours or array, optional</span>
+<span class="sd">    fill, stroke : paint, list of colors or array, optional</span>
 <span class="sd">        As for :func:`circles`. Default to None.</span>
 <span class="sd">    opacity : float or array_like, optional</span>
 <span class="sd">        Opacity of each item. Defaults to None.</span>
@@ -685,7 +685,7 @@
 <span class="sd">        The texts.</span>
 <span class="sd">    x, y : float or array_like</span>
 <span class="sd">        Positions of each text's anchor point on its baseline.</span>
-<span class="sd">    fill : paint, list of colours or array, optional</span>
+<span class="sd">    fill : paint, list of colors or array, optional</span>
 <span class="sd">        As for :func:`circles`. Defaults to None.</span>
 <span class="sd">    opacity : float or array_like, optional</span>
 <span class="sd">        Opacity of each item. Defaults to None.</span>
@@ -719,7 +719,7 @@
 <span class="w">    </span><span class="sd">"""Copies of any element, each placed, turned and scaled on its own, written as ``&lt;use&gt;``.</span>
 
 <span class="sd">    The element is copied once into the batch's ``&lt;defs&gt;``; each instance puts the element's</span>
-<span class="sd">    anchor (its centre unless set) at ``(x, y)``.</span>
+<span class="sd">    anchor (its center unless set) at ``(x, y)``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -731,7 +731,7 @@
 <span class="sd">        Rotation of each copy in degrees, clockwise on screen. Defaults to 0.</span>
 <span class="sd">    scale : float or array_like, optional</span>
 <span class="sd">        Uniform scale of each copy. Defaults to 1.</span>
-<span class="sd">    fill : paint, list of colours or array, optional</span>
+<span class="sd">    fill : paint, list of colors or array, optional</span>
 <span class="sd">        As for :func:`circles`; it shows where the shape leaves ``fill`` unset. Defaults to None.</span>
 <span class="sd">    opacity : float or array_like, optional</span>
 <span class="sd">        Opacity of each copy. Defaults to None.</span>
@@ -799,7 +799,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

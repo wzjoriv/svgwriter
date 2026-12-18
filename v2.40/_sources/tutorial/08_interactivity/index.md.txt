@@ -1,0 +1,28 @@
+# Module 8: Interactivity
+
+After this module you can:
+
+- watch a drawing change as you work, in a notebook or a live browser tab
+- make shapes answer clicks and hovers, and check them frame by frame
+- explore a design with sliders and turn it into an animation
+
+| # | Lesson | You will build |
+|--:|---|---|
+| 8.1 | [Live preview](01_live_preview/index.md) | A badge shown step by step, side by side, mid-animation and tuned with sliders |
+| 8.2 | [Events](02_events/index.md) | A control panel whose buttons switch a lamp on and off |
+| 8.3 | [Widgets and explore](03_widgets/index.md) | A playing card with sliders and buttons, and an animated sweep |
+
+**Needs:** `pip install "pysvgwriter[widget]"` for live controls in a notebook. Builds on the modules before it.
+
+Next module: [9 Export and interop](../09_export_and_interop/index.md).
+
+Each lesson folder holds a script, a notebook of the same name and its sample files. Run a script from its folder, for example `python live_preview.py`.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+01_live_preview/index
+02_events/index
+03_widgets/index
+```

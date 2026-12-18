@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.charts._charts - svgwriter 2.39.0</title>
+        <title>svgwriter.library.charts._charts - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -477,7 +477,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">value_axes</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">low</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># noqa: A002</span>
                 <span class="n">ticks</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">labelled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Axes</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The value axis from *low* to *high*; *labelled* leaves headroom past the ends for value labels."""</span>
+<span class="w">    </span><span class="sd">"""The value axis from *low* to *high*; *labeled* leaves headroom past the ends for value labels."""</span>
     <span class="k">if</span> <span class="n">labelled</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">log</span><span class="p">:</span>
         <span class="n">pad</span> <span class="o">=</span> <span class="p">(</span><span class="n">high</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">*</span> <span class="n">VALUE_HEADROOM</span>
         <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="p">(</span><span class="n">low</span> <span class="o">-</span> <span class="n">pad</span> <span class="k">if</span> <span class="n">low</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">low</span><span class="p">),</span> <span class="p">(</span><span class="n">high</span> <span class="o">+</span> <span class="n">pad</span> <span class="k">if</span> <span class="n">high</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">high</span><span class="p">)</span>
@@ -509,7 +509,7 @@
 <span class="sd">    stacked : bool, optional</span>
 <span class="sd">        Stack the series in one bar per category rather than side by side. Defaults to False.</span>
 <span class="sd">    highlight : int, str or list, optional</span>
-<span class="sd">        Bars to show in the theme's accent colour with the rest greyed: categories (by index or label) for one</span>
+<span class="sd">        Bars to show in the theme's accent color with the rest grayed: categories (by index or label) for one</span>
 <span class="sd">        series, series (by index or name) for several. Defaults to None.</span>
 <span class="sd">    values : bool, optional</span>
 <span class="sd">        Write each bar's value at its end (each stack's total when stacked). Defaults to False.</span>
@@ -521,8 +521,8 @@
 <span class="sd">        Axis titles. Defaults to None.</span>
 <span class="sd">    ticks : int, optional</span>
 <span class="sd">        About how many value ticks to show. Defaults to 5.</span>
-<span class="sd">    colors : list of colour, optional</span>
-<span class="sd">        Explicit series colours instead of the theme's. Defaults to None.</span>
+<span class="sd">    colors : list of color, optional</span>
+<span class="sd">        Explicit series colors instead of the theme's. Defaults to None.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -696,7 +696,7 @@
 <span class="sd">    markers : bool, optional</span>
 <span class="sd">        Draw a dot on each point. Defaults to False.</span>
 <span class="sd">    highlight : int, str or list, optional</span>
-<span class="sd">        Series to draw in the accent colour, the rest greyed. Defaults to None.</span>
+<span class="sd">        Series to draw in the accent color, the rest grayed. Defaults to None.</span>
 <span class="sd">    values : bool, optional</span>
 <span class="sd">        Write each point's value above it. Defaults to False.</span>
 <span class="sd">    log : bool, optional</span>
@@ -707,8 +707,8 @@
 <span class="sd">        Axis titles. Defaults to None.</span>
 <span class="sd">    ticks : int, optional</span>
 <span class="sd">        About how many value ticks to show. Defaults to 5.</span>
-<span class="sd">    colors : list of colour, optional</span>
-<span class="sd">        Explicit series colours instead of the theme's. Defaults to None.</span>
+<span class="sd">    colors : list of color, optional</span>
+<span class="sd">        Explicit series colors instead of the theme's. Defaults to None.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -909,7 +909,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

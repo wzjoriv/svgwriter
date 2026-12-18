@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.color.color - svgwriter 2.39.0</title>
+        <title>svgwriter.model.color.color - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -503,14 +503,14 @@
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.Color">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Color</span><span class="p">(</span><span class="n">ColorConstructors</span><span class="p">,</span> <span class="n">ColorMaths</span><span class="p">,</span> <span class="n">ColorText</span><span class="p">,</span> <span class="n">ColorBlending</span><span class="p">,</span> <span class="n">ColorAdjustments</span><span class="p">,</span> <span class="n">ColorTones</span><span class="p">,</span> <span class="n">ColorDifference</span><span class="p">,</span>
             <span class="n">Drawable</span><span class="p">,</span> <span class="n">ColorArrays</span><span class="p">,</span> <span class="n">VectorShapes</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A colour, or many at once: channels in one colour space with straight alpha kept apart.</span>
+<span class="w">    </span><span class="sd">"""A color, or many at once: channels in one color space with straight alpha kept apart.</span>
 
-<span class="sd">    ``Color(r, g, b, a=1.0)`` is one sRGB colour, every channel in ``0..1``. ``Color(values, space="srgb", *,</span>
+<span class="sd">    ``Color(r, g, b, a=1.0)`` is one sRGB color, every channel in ``0..1``. ``Color(values, space="srgb", *,</span>
 <span class="sd">    profile=None, profiles=None, alpha=None)`` (a single argument, or values and a space name) takes the general</span>
-<span class="sd">    form: `values` is colour text, a ``Color``, a list of colours, a dict of channels by name (missing ones 0),</span>
+<span class="sd">    form: `values` is color text, a ``Color``, a list of colors, a dict of channels by name (missing ones 0),</span>
 <span class="sd">    or channels of shape ``(..., C)`` in `space` (``(..., C + 1)`` with alpha last): ``C`` is 3 for the CSS</span>
 <span class="sd">    spaces, in the units of :func:`~svgwriter.colors.convert_array`, 4 ink amounts ``0..1`` for ``"cmyk"``, and</span>
-<span class="sd">    one per channel of `profile`. Leading shape ``()`` is one colour. Four positional numbers are always RGBA.</span>
+<span class="sd">    one per channel of `profile`. Leading shape ``()`` is one color. Four positional numbers are always RGBA.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -519,13 +519,13 @@
 <span class="sd">    a : float, optional</span>
 <span class="sd">        Alpha (opacity) in ``0..1``; 1 is opaque. Defaults to 1.0.</span>
 <span class="sd">    space : str, optional</span>
-<span class="sd">        The colour space of `values` in the general form: a CSS space or ``"cmyk"`` (ink amounts previewed</span>
+<span class="sd">        The color space of `values` in the general form: a CSS space or ``"cmyk"`` (ink amounts previewed</span>
 <span class="sd">        through the built-in Coated CMYK press). Defaults to None, sRGB or the space of `profile`.</span>
 <span class="sd">    profile : bytes or path or lcms2.Profile, optional</span>
 <span class="sd">        An ICC profile whose device values `values` are, named by its inks; with `space` too, the two must agree.</span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    profiles : mapping of str to profile, optional</span>
-<span class="sd">        Profiles by name, so colour text ending in ``icc-color(name, ...)`` gives that profile's channels.</span>
+<span class="sd">        Profiles by name, so color text ending in ``icc-color(name, ...)`` gives that profile's channels.</span>
 <span class="sd">        Defaults to None.</span>
 <span class="sd">    alpha : float or array-like, optional</span>
 <span class="sd">        Opacity in the general form. Defaults to None (opaque).</span>
@@ -547,23 +547,23 @@
 <span class="sd">    CSS string, a ``Color``, or a 3/4-tuple of floats in ``0..1`` (as in</span>
 <span class="sd">    matplotlib). Use :meth:`from_uint8` for ``0..255`` values.</span>
 
-<span class="sd">    A colour keeps the channels of its own :attr:`space`, unclipped: :attr:`channels` is the truth, and</span>
+<span class="sd">    A color keeps the channels of its own :attr:`space`, unclipped: :attr:`channels` is the truth, and</span>
 <span class="sd">    ``oklch(...)`` or ``color(display-p3 ...)`` text keeps exactly what it says. :attr:`r`, :attr:`g`, :attr:`b`,</span>
 <span class="sd">    :attr:`rgb`, :attr:`hex` and SVG output are an sRGB view for display, clipped to its gamut and worked out</span>
-<span class="sd">    once per single colour. ``+ - * /`` act on the channels in the colour's own space (:meth:`mix` and</span>
+<span class="sd">    once per single color. ``+ - * /`` act on the channels in the color's own space (:meth:`mix` and</span>
 <span class="sd">    :meth:`scale` blend and scale). ``==`` and ``hash`` compare the space, the channels (to 9 decimals) and alpha,</span>
-<span class="sd">    so a colour and the same colour converted to another space differ. Iterating one colour, or ``np.asarray``</span>
+<span class="sd">    so a color and the same color converted to another space differ. Iterating one color, or ``np.asarray``</span>
 <span class="sd">    of it, gives its channels, then alpha only when it is set. SVG 1.1 has no alpha in colors, so a translucent</span>
 <span class="sd">    ``fill``/``stroke``/``stop-color``/``flood-color`` also writes the matching ``*-opacity`` attribute.</span>
 
-<span class="sd">    A colour array has a :attr:`shape` (the leading axes), :attr:`channels` and :attr:`alpha` kept</span>
-<span class="sd">    apart, as image pixels are, so ``alpha=0.5`` stays one float however many colours there are.</span>
-<span class="sd">    :meth:`to`, :meth:`lighten`, :meth:`darken` and :meth:`mix` are vectorised and give what the</span>
-<span class="sd">    single-colour methods give colour by colour; the other adjustments and measures run colour by</span>
-<span class="sd">    colour. Indexing, ``len`` and iteration follow numpy over the leading axes, and an index that</span>
-<span class="sd">    reaches one colour returns a single colour. ``==`` compares colour by colour into a bool array.</span>
-<span class="sd">    Attributes (``fill=``), themes and text output need one colour; batches take colour arrays.</span>
-<span class="sd">    A single colour is immutable; an array can be written in place.</span>
+<span class="sd">    A color array has a :attr:`shape` (the leading axes), :attr:`channels` and :attr:`alpha` kept</span>
+<span class="sd">    apart, as image pixels are, so ``alpha=0.5`` stays one float however many colors there are.</span>
+<span class="sd">    :meth:`to`, :meth:`lighten`, :meth:`darken` and :meth:`mix` are vectorized and give what the</span>
+<span class="sd">    single-color methods give color by color; the other adjustments and measures run color by</span>
+<span class="sd">    color. Indexing, ``len`` and iteration follow numpy over the leading axes, and an index that</span>
+<span class="sd">    reaches one color returns a single color. ``==`` compares color by color into a bool array.</span>
+<span class="sd">    Attributes (``fill=``), themes and text output need one color; batches take color arrays.</span>
+<span class="sd">    A single color is immutable; an array can be written in place.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -617,7 +617,7 @@
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_single</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">channels</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="n">icc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""One colour over a read-only copy of *channels*; an alpha of 1 is no alpha."""</span>
+<span class="w">        </span><span class="sd">"""One color over a read-only copy of *channels*; an alpha of 1 is no alpha."""</span>
         <span class="n">made</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
         <span class="n">data</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span> <span class="o">=</span> <span class="kc">False</span>
@@ -630,7 +630,7 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_of</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">channels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">owner</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Colours over *channels* as given, no copy."""</span>
+<span class="w">        </span><span class="sd">"""Colors over *channels* as given, no copy."""</span>
         <span class="n">made</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
         <span class="n">made</span><span class="o">.</span><span class="n">_channels</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">_alpha</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">_space</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">_owner</span> <span class="o">=</span> <span class="n">channels</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">owner</span>
         <span class="n">made</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">made</span><span class="o">.</span><span class="n">_icc</span> <span class="o">=</span> <span class="n">made</span><span class="o">.</span><span class="n">_memo</span> <span class="o">=</span> <span class="n">made</span><span class="o">.</span><span class="n">_hex</span> <span class="o">=</span> <span class="kc">None</span>
@@ -640,7 +640,7 @@
 <a class="viewcode-back" href="../../../../reference/color.html#svgwriter.Color.from_string">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A colour from a name, hex or CSS Color 4 function.</span>
+<span class="w">        </span><span class="sd">"""A color from a name, hex or CSS Color 4 function.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -659,7 +659,7 @@
 
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
-<span class="sd">        svgwriter.colors.as_color : Also passes colours and channel tuples through.</span>
+<span class="sd">        svgwriter.colors.as_color : Also passes colors and channel tuples through.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -712,7 +712,15 @@
 <span class="w">        </span><span class="sd">"""A swatch of this color over a checkerboard (``doc.add(color)``, notebook display)."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a colour array of shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> has no single swatch; index one colour first"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">color_swatch</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">color_swatch</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_svg_</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The swatch in a notebook; a colour array shows as text (its ``repr``)."""</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_repr_svg_</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_png_</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The swatch as PNG; None for a colour array."""</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_channels</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_repr_png_</span><span class="p">()</span></div>
 
 
 
@@ -888,7 +896,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

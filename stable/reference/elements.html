@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Elements - svgwriter 2.39.0</title>
+        <title>Elements - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -618,7 +618,7 @@ add your own with <code class="docutils literal notranslate"><span class="pre">&
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stroke</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Outline colour. Defaults to sky blue.</p></li>
+<li><p><strong>stroke</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Outline color. Defaults to sky blue.</p></li>
 <li><p><strong>stroke_width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Outline width in user units. Defaults to None: a hairline scaled to the drawing.</p></li>
 <li><p><strong>bounds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Also draw each shape’s bounding box, dashed. Defaults to False.</p></li>
 </ul>
@@ -932,7 +932,7 @@ definitions of another document are shared, written in both.</p>
 <span class="sig-name descname"><span class="pre">explore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">controls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#svgwriter.model.elements.Element.explore" title="Link to this definition">¶</a></dt>
 <dd><p>Controls that edit this element, beside its picture: in a notebook panel, else in the live browser tab.</p>
 <p>Numbers get sliders around their current values, opacities sliders from 0 to 1, fill and stroke
-colour pickers, and text the element holds a text box; a component gets one control per parameter
+color pickers, and text the element holds a text box; a component gets one control per parameter
 instead. Every change is applied to this element.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1767,7 +1767,7 @@ local coordinates and stay as written; every move goes through
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>t</strong> (<a class="reference internal" href="geometry.html#svgwriter.model.transform.Transform" title="svgwriter.model.transform.Transform"><em>Transform</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.Matrix"><em>Matrix</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Initial transform (<code class="docutils literal notranslate"><span class="pre">transform=</span></code> is accepted as an alias). Defaults to None.</p></li>
-<li><p><strong>anchor</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Pivot in local coordinates. Defaults to the bounding-box centre.</p></li>
+<li><p><strong>anchor</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – Pivot in local coordinates. Defaults to the bounding-box center.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1797,14 +1797,14 @@ appending to a list; output is the shortest equivalent <code class="docutils lit
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.anchor">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">anchor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.anchor" title="Link to this definition">¶</a></dt>
-<dd><p>Pivot in local coordinates; the bounding-box centre unless set.</p>
+<dd><p>Pivot in local coordinates; the bounding-box center unless set.</p>
 <p>Assign a point, or a name read on the element’s own box each time,
 so it follows edits: <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bottom_right&quot;</span></code> (and the other
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">BBox.point()</span></code> names), <code class="docutils literal notranslate"><span class="pre">&quot;origin&quot;</span></code> for local <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code>, or,
 on text, <code class="docutils literal notranslate"><span class="pre">&quot;baseline&quot;</span></code> for the start of its first baseline.
-Assign <code class="docutils literal notranslate"><span class="pre">None</span></code> to go back to the centre. The same names work as
+Assign <code class="docutils literal notranslate"><span class="pre">None</span></code> to go back to the center. The same names work as
 <code class="docutils literal notranslate"><span class="pre">about=</span></code> in every transform method and animation preset.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
@@ -1848,7 +1848,7 @@ Assign <code class="docutils literal notranslate"><span class="pre">None</span><
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><em>BBox</em></a>) – What to sit on.</p></li>
 <li><p><strong>gap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Space between the two boxes. Defaults to 0.</p></li>
-<li><p><strong>align</strong> (<em>{&quot;center&quot;</em><em>, </em><em>&quot;left&quot;</em><em>, </em><em>&quot;right&quot;}</em><em>, </em><em>optional</em>) – Which vertical edges or centres line up. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
+<li><p><strong>align</strong> (<em>{&quot;center&quot;</em><em>, </em><em>&quot;left&quot;</em><em>, </em><em>&quot;right&quot;}</em><em>, </em><em>optional</em>) – Which vertical edges or centers line up. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1994,7 +1994,7 @@ as for the back of a flipping card.</p>
 <li><p><strong>target</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><em>BBox</em></a>) – What to sit under; an element’s <a class="reference internal" href="#svgwriter.model.elements.Transformable.bbox" title="svgwriter.model.elements.Transformable.bbox"><code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code></a> is used, in whatever
 coordinate space it lives.</p></li>
 <li><p><strong>gap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Space between the two boxes. Defaults to 0 (touching).</p></li>
-<li><p><strong>align</strong> (<em>{&quot;center&quot;</em><em>, </em><em>&quot;left&quot;</em><em>, </em><em>&quot;right&quot;}</em><em>, </em><em>optional</em>) – Which vertical edges or centres line up. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
+<li><p><strong>align</strong> (<em>{&quot;center&quot;</em><em>, </em><em>&quot;left&quot;</em><em>, </em><em>&quot;right&quot;}</em><em>, </em><em>optional</em>) – Which vertical edges or centers line up. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -2053,7 +2053,7 @@ coordinate space it lives.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.Transformable.center">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.elements.Transformable.center" title="Link to this definition">¶</a></dt>
-<dd><p>Centre of <a class="reference internal" href="#svgwriter.model.elements.Transformable.bbox" title="svgwriter.model.elements.Transformable.bbox"><code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code></a>; assign a point (<code class="docutils literal notranslate"><span class="pre">a.center</span> <span class="pre">=</span> <span class="pre">b.center</span></code>) to move it there.</p>
+<dd><p>Center of <a class="reference internal" href="#svgwriter.model.elements.Transformable.bbox" title="svgwriter.model.elements.Transformable.bbox"><code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code></a>; assign a point (<code class="docutils literal notranslate"><span class="pre">a.center</span> <span class="pre">=</span> <span class="pre">b.center</span></code>) to move it there.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -2230,7 +2230,7 @@ another element is converted from its own space instead of the page.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><em>BBox</em></a>) – What to sit beside.</p></li>
 <li><p><strong>gap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Space between the two boxes. Defaults to 0.</p></li>
-<li><p><strong>align</strong> (<em>{&quot;center&quot;</em><em>, </em><em>&quot;top&quot;</em><em>, </em><em>&quot;bottom&quot;</em><em>, </em><em>&quot;baseline&quot;}</em><em>, </em><em>optional</em>) – Which horizontal edges or centres line up; see <a class="reference internal" href="#svgwriter.model.elements.Transformable.right_of" title="svgwriter.model.elements.Transformable.right_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">right_of()</span></code></a>.
+<li><p><strong>align</strong> (<em>{&quot;center&quot;</em><em>, </em><em>&quot;top&quot;</em><em>, </em><em>&quot;bottom&quot;</em><em>, </em><em>&quot;baseline&quot;}</em><em>, </em><em>optional</em>) – Which horizontal edges or centers line up; see <a class="reference internal" href="#svgwriter.model.elements.Transformable.right_of" title="svgwriter.model.elements.Transformable.right_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">right_of()</span></code></a>.
 Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
 </ul>
 </dd>
@@ -2471,7 +2471,7 @@ shape made from another element’s points joins a parent in a different coordin
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> (<a class="reference internal" href="#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><em>BBox</em></a>) – What to sit beside.</p></li>
 <li><p><strong>gap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Space between the two boxes. Defaults to 0.</p></li>
-<li><p><strong>align</strong> (<em>{&quot;center&quot;</em><em>, </em><em>&quot;top&quot;</em><em>, </em><em>&quot;bottom&quot;</em><em>, </em><em>&quot;baseline&quot;}</em><em>, </em><em>optional</em>) – Which horizontal edges or centres line up. <code class="docutils literal notranslate"><span class="pre">&quot;baseline&quot;</span></code> lines up
+<li><p><strong>align</strong> (<em>{&quot;center&quot;</em><em>, </em><em>&quot;top&quot;</em><em>, </em><em>&quot;bottom&quot;</em><em>, </em><em>&quot;baseline&quot;}</em><em>, </em><em>optional</em>) – Which horizontal edges or centers line up. <code class="docutils literal notranslate"><span class="pre">&quot;baseline&quot;</span></code> lines up
 the first baselines of two texts (<code class="xref py py-class docutils literal notranslate"><span class="pre">Text</span></code>,
 <code class="xref py py-class docutils literal notranslate"><span class="pre">TextBlock</span></code>). Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
 </ul>
@@ -2765,7 +2765,7 @@ looks squashed vertically by <code class="docutils literal notranslate"><span cl
 geometry, before <code class="xref py py-attr docutils literal notranslate"><span class="pre">t</span></code>). A point read from an element
 (<code class="docutils literal notranslate"><span class="pre">a.center</span></code>, <code class="docutils literal notranslate"><span class="pre">a.top_left</span></code>) already knows its space and is
 converted from there, so <code class="docutils literal notranslate"><span class="pre">a.to_page(a.center)</span></code> is the page position
-of <em>a</em>’s centre.</p>
+of <em>a</em>’s center.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>point</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – The point to map.</p>
@@ -3184,7 +3184,7 @@ path with a boolean intersection.</p>
 <p>The geometric box grows by half the stroke width, by markers and by the filter’s effects
 (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the
 union of their children’s visual boxes. Layouts and <code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.fit_to_content()</span></code> measure this box,
-so shadows and glows keep clear of neighbours; <code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code> stays the geometry.</p>
+so shadows and glows keep clear of neighbors; <code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code> stays the geometry.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>BBox or None</em> – The box, or None when <code class="xref py py-attr docutils literal notranslate"><span class="pre">bbox</span></code> is unknown and no child paints.</p>
@@ -3232,7 +3232,7 @@ coordinates, plus <em>padding</em> on every side.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Pixels per user unit. Defaults to 1.0.</p></li>
 <li><p><strong>pixels</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>) or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Exact output <code class="docutils literal notranslate"><span class="pre">(columns,</span> <span class="pre">rows)</span></code>, or one int for a square; the
-element is fitted and centred, and <em>scale</em> is ignored. Defaults to None.</p></li>
+element is fitted and centered, and <em>scale</em> is ignored. Defaults to None.</p></li>
 <li><p><strong>padding</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Extra margin in user units. Defaults to 0.0.</p></li>
 <li><p><strong>background</strong> (<a class="reference internal" href="charts.html#svgwriter.library.charts.Scatter.color" title="svgwriter.library.charts.Scatter.color"><em>color</em></a><em>, </em><em>optional</em>) – Painted under the element. Defaults to None (transparent).</p></li>
 </ul>
@@ -5214,7 +5214,7 @@ cannot be scaled, so the other side keeps the pixel count).</p></li>
 other from the pixel aspect ratio, so the image is not letterboxed (a percentage on its own
 cannot be scaled, so the other side keeps the pixel count).</p></li>
 <li><p><strong>alpha</strong> (<em>array</em><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Separate alpha, broadcastable to <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code>. Defaults to None.</p></li>
-<li><p><strong>space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The colour space of an array <cite>source</cite>: a CSS space such as <code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code> or
+<li><p><strong>space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The color space of an array <cite>source</cite>: a CSS space such as <code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code> or
 <code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code> in its CSS units, or <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code>; see <code class="xref py py-meth docutils literal notranslate"><span class="pre">Pixels.from_array()</span></code>. Pixels are
 stored as sRGB. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>.</p></li>
 <li><p><strong>profile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em>, </em><em>optional</em>) – An ICC profile describing an array <cite>source</cite> instead of <cite>space</cite>, such as a printer’s CMYK
@@ -5238,7 +5238,7 @@ image with transparency stays PNG. Defaults to <code class="docutils literal not
 </div>
 <p class="rubric">Notes</p>
 <p>The channels are stored as <code class="docutils literal notranslate"><span class="pre">float32</span></code> <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W,</span> <span class="pre">C)</span></code> sRGB (<code class="docutils literal notranslate"><span class="pre">C</span></code> is 1 for grayscale,
-else 3; read with <a class="reference internal" href="#svgwriter.model.elements.structure.Image.to_array" title="svgwriter.model.elements.structure.Image.to_array"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_array()</span></code></a>), kept unclipped so colours outside the sRGB gamut survive edits
+else 3; read with <a class="reference internal" href="#svgwriter.model.elements.structure.Image.to_array" title="svgwriter.model.elements.structure.Image.to_array"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_array()</span></code></a>), kept unclipped so colors outside the sRGB gamut survive edits
 until the pixels are encoded, and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is the scalar <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when fully opaque, else a float or a
 <code class="docutils literal notranslate"><span class="pre">float32</span></code> array that broadcasts against the pixels, kept in the shape
 given (a row, column or full grid). <a class="reference internal" href="#svgwriter.model.elements.structure.Image.color" title="svgwriter.model.elements.structure.Image.color"><code class="xref py py-attr docutils literal notranslate"><span class="pre">color</span></code></a> is the pixels as a <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code>
@@ -5298,12 +5298,13 @@ as PNG. <code class="docutils literal notranslate"><span class="pre">&quot;jpeg&
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"pixel.png"</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+<span class="gp">... </span>    <span class="n">name</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"pixel.png"</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
 <span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(2, 3)</span>
 </pre></div>
@@ -5314,7 +5315,8 @@ as PNG. <code class="docutils literal notranslate"><span class="pre">&quot;jpeg&
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.pixels">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pixels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.elements.structure.Pixels" title="svgwriter.model.elements.structure._pixels.Pixels"><span class="pre">Pixels</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.elements.structure.Image.pixels" title="Link to this definition">¶</a></dt>
 <dd><p>The embedded <a class="reference internal" href="#svgwriter.model.elements.structure.Pixels" title="svgwriter.model.elements.structure.Pixels"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pixels</span></code></a>, or None for a linked image.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI read from a document is decoded on first use.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI read from a document is decoded on first use; an SVG <code class="docutils literal notranslate"><span class="pre">data:</span></code> URI is an
+embedded document, not pixels, so it gives None like a link.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="s2">"photo.png"</span><span class="p">)</span><span class="o">.</span><span class="n">pixels</span> <span class="ow">is</span> <span class="kc">None</span>
@@ -5411,11 +5413,11 @@ a trailing axis. Assign a scalar, an array broadcastable to
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Image.to_array">
 <span class="sig-name descname"><span class="pre">to_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">PixelSpace</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span></span></span><a class="reference internal" href="../_modules/svgwriter/model/elements/structure/_image.html#Image.to_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.elements.structure.Image.to_array" title="Link to this definition">¶</a></dt>
-<dd><p>Read the pixels back as an array in a colour space.</p>
+<dd><p>Read the pixels back as an array in a color space.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A CSS colour space such as <code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code>. Defaults to None, the
+<li><p><strong>space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A CSS color space such as <code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;lab&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;cmyk&quot;</span></code>. Defaults to None, the
 pixels’ own space: the stored channels (one for grayscale sRGB).</p></li>
 <li><p><strong>alpha</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Append alpha as the last channel. Defaults to False.</p></li>
 <li><p><strong>profile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em>, </em><em>optional</em>) – An ICC profile to convert into instead of <cite>space</cite>. Defaults to None.</p></li>
@@ -5597,11 +5599,11 @@ still an undecoded <code class="docutils literal notranslate"><span class="pre">
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.elements.structure.Pixels.color">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><span class="pre">Color</span></a></span><a class="headerlink" href="#svgwriter.model.elements.structure.Pixels.color" title="Link to this definition">¶</a></dt>
-<dd><p>The pixels as a <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> sRGB <a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a> with their alpha, for colour maths.</p>
+<dd><p>The pixels as a <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> sRGB <a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a> with their alpha, for color math.</p>
 <p>The color is bound to the pixels: writes through it (<code class="docutils literal notranslate"><span class="pre">pixels.color[mask]</span> <span class="pre">=</span> <span class="pre">&quot;red&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">pixels.color[...,</span> <span class="pre">2]</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">pixels.color.alpha[mask]</span> <span class="pre">=</span> <span class="pre">0.5</span></code>) edit the pixels. Assign a
 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code> color in any space to replace them; its alpha replaces theirs when it has one.
-<code class="docutils literal notranslate"><span class="pre">np.asarray(pixels.color)</span></code> is the channels, with alpha last when translucent. Grey pixels are
+<code class="docutils literal notranslate"><span class="pre">np.asarray(pixels.color)</span></code> is the channels, with alpha last when translucent. Gray pixels are
 stored as three channels from the first read.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -6583,11 +6585,11 @@ be transformed freely.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
-  <style id="s6cd24d_svgwriter-hover" type="text/css">#s6cd24d_text2:hover { fill:tomato !important } #s6cd24d_text1:hover { fill:tomato !important }</style>
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1" font-family="sans-serif">
+  <style id="s8c12c6_svgwriter-hover" type="text/css">#s8c12c6_text2:hover { fill:tomato !important } #s8c12c6_text1:hover { fill:tomato !important }</style>
   <text x="0" y="30"><tspan visibility="hidden">H</tspan>ello <tspan visibility="hidden">w</tspan>orld</text>
-  <text id="s6cd24d_text2" x="0" y="30"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan></text>
-  <text id="s6cd24d_text1" x="0" y="30">H<tspan visibility="hidden">ello world</tspan></text>
+  <text id="s8c12c6_text2" x="0" y="30"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan></text>
+  <text id="s8c12c6_text1" x="0" y="30">H<tspan visibility="hidden">ello world</tspan></text>
 </svg>
 </div></figure>
 <dl class="field-list simple">
@@ -8173,8 +8175,8 @@ and other SVG attributes in Python spelling.</p></li>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>kernel_matrix</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – The kernel, row by row. Defaults to empty.</p></li>
 <li><p><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Kernel size, or <code class="docutils literal notranslate"><span class="pre">(columns,</span> <span class="pre">rows)</span></code>. Defaults to 3.</p></li>
-<li><p><strong>divisor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Normalisation divisor and added bias. Default to None.</p></li>
-<li><p><strong>bias</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Normalisation divisor and added bias. Default to None.</p></li>
+<li><p><strong>divisor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Normalization divisor and added bias. Default to None.</p></li>
+<li><p><strong>bias</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Normalization divisor and added bias. Default to None.</p></li>
 <li><p><strong>target_x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Kernel cell aligned with the output pixel. Default to None.</p></li>
 <li><p><strong>target_y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Kernel cell aligned with the output pixel. Default to None.</p></li>
 <li><p><strong>edge_mode</strong> (<a class="reference internal" href="#svgwriter.model.elements.filters.EdgeMode" title="svgwriter.model.elements.filters.EdgeMode"><em>EdgeMode</em></a><em>, </em><em>optional</em>) – Handling of pixels beyond the edge. Defaults to None.</p></li>
@@ -9051,7 +9053,7 @@ merge come along in dependency order.</p>
 local file (embedded), a URL (linked) or any element, drawn in the filtered element’s
 coordinates.</p></li>
 <li><p><strong>preserve_aspect_ratio</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – How a picture fits the region (<code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> stretches it). Defaults to None, which keeps an
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Image</span></code>’s own setting, else centres and fits (<code class="docutils literal notranslate"><span class="pre">xMidYMid</span> <span class="pre">meet</span></code>).</p></li>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Image</span></code>’s own setting, else centers and fits (<code class="docutils literal notranslate"><span class="pre">xMidYMid</span> <span class="pre">meet</span></code>).</p></li>
 <li><p><strong>**kwargs</strong> – Region and other <a class="reference internal" href="#svgwriter.model.elements.filters.Filter" title="svgwriter.model.elements.filters.Filter"><code class="xref py py-class docutils literal notranslate"><span class="pre">Filter</span></code></a> attributes. The picture fills the filter region, so
 <code class="docutils literal notranslate"><span class="pre">x=0,</span> <span class="pre">y=0,</span> <span class="pre">width=1,</span> <span class="pre">height=1</span></code> lays it exactly over the element’s box.</p></li>
 </ul>
@@ -11078,7 +11080,7 @@ the parameter methods above); it does not repeat.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

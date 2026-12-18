@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.filters._css - svgwriter 2.39.0</title>
+        <title>svgwriter.library.filters._css - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -484,7 +484,7 @@
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.grayscale">[docs]</a>
 <span class="nd">@filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">grayscale</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Shades of grey, like CSS ``grayscale()``: 1 is fully grey, 0 leaves the colors.</span>
+<span class="w">    </span><span class="sd">"""Shades of gray, like CSS ``grayscale()``: 1 is fully gray, 0 leaves the colors.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -546,7 +546,7 @@
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.saturate">[docs]</a>
 <span class="nd">@filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">saturate</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SATURATE_AMOUNT</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Stronger or weaker colors, like CSS ``saturate()``: 1 leaves them, 0 is grey, above 1 is more vivid.</span>
+<span class="w">    </span><span class="sd">"""Stronger or weaker colors, like CSS ``saturate()``: 1 leaves them, 0 is gray, above 1 is more vivid.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -632,12 +632,12 @@
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.contrast">[docs]</a>
 <span class="nd">@filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">contrast</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CONTRAST_AMOUNT</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""More or less contrast, like CSS ``contrast()``: channels spread away from (or toward) middle grey.</span>
+<span class="w">    </span><span class="sd">"""More or less contrast, like CSS ``contrast()``: channels spread away from (or toward) middle gray.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    amount : float, optional</span>
-<span class="sd">        Factor, 0 or more: 0 is flat grey, 1 leaves the colors. Defaults to 1.5 (CSS's default, 1, would</span>
+<span class="sd">        Factor, 0 or more: 0 is flat gray, 1 leaves the colors. Defaults to 1.5 (CSS's default, 1, would</span>
 <span class="sd">        change nothing).</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Forwarded to :class:`~svgwriter.Filter`.</span>
@@ -661,7 +661,7 @@
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.filters.invert">[docs]</a>
 <span class="nd">@filter</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">invert</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Inverted colors, like CSS ``invert()``: 1 is a full negative, 0.5 flat grey, 0 leaves the colors.</span>
+<span class="w">    </span><span class="sd">"""Inverted colors, like CSS ``invert()``: 1 is a full negative, 0.5 flat gray, 0 leaves the colors.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -746,7 +746,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Geometry operations and rendering - svgwriter 2.39.0</title>
+        <title>Geometry operations and rendering - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -468,7 +468,7 @@ their inline style, so theme roles cannot repaint them); images become their box
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> (<a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><em>Document</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – The drawing.</p></li>
-<li><p><strong>stroke</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Outline colour. Defaults to sky blue.</p></li>
+<li><p><strong>stroke</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Outline color. Defaults to sky blue.</p></li>
 <li><p><strong>stroke_width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Outline width in user units. Defaults to None: 1/600 of the drawing’s larger side, a hairline at any
 page size.</p></li>
 <li><p><strong>bounds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Also draw each shape’s bounding box, dashed. Defaults to False.</p></li>
@@ -1007,7 +1007,7 @@ line), so an icon keeps its shape where a card wobbles.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>item</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a>) – The centre line.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a>) – The center line.</p></li>
 <li><p><strong>*widths</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference internal" href="units.html#svgwriter.model.units.Length" title="svgwriter.model.units.Length"><em>Length</em></a><em> or </em><em>callable</em>) – Widths spread evenly along the line: <code class="docutils literal notranslate"><span class="pre">1,</span> <span class="pre">8,</span> <span class="pre">1</span></code> swells in the middle, <code class="docutils literal notranslate"><span class="pre">6,</span> <span class="pre">0</span></code> thins to a point, one
 width gives an even stroke. A single function of the position <code class="docutils literal notranslate"><span class="pre">0..1</span></code> along the line gives the width
 in user units. None given means 1, 6 and 1 CSS pixels.</p></li>
@@ -1044,9 +1044,9 @@ When that leaves the result empty a warning says so.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>first</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Outlines in user units; each element’s own <code class="docutils literal notranslate"><span class="pre">transform</span></code> and
-<code class="docutils literal notranslate"><span class="pre">fill-rule</span></code> are honoured.</p></li>
+<code class="docutils literal notranslate"><span class="pre">fill-rule</span></code> are honored.</p></li>
 <li><p><strong>second</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><em>text</em><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Outlines in user units; each element’s own <code class="docutils literal notranslate"><span class="pre">transform</span></code> and
-<code class="docutils literal notranslate"><span class="pre">fill-rule</span></code> are honoured.</p></li>
+<code class="docutils literal notranslate"><span class="pre">fill-rule</span></code> are honored.</p></li>
 <li><p><strong>op</strong> (<a class="reference internal" href="#svgwriter.ops.BooleanOp" title="svgwriter.ops.BooleanOp"><em>BooleanOp</em></a>) – The operation.</p></li>
 </ul>
 </dd>
@@ -1083,8 +1083,8 @@ except by <code class="docutils literal notranslate"><span class="pre">arithmeti
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>source</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><em>Color</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Pixels" title="svgwriter.model.elements.structure.Pixels"><em>Pixels</em></a>) – <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">4)</span></code> RGBA drawn on top (<code class="docutils literal notranslate"><span class="pre">A</span></code> in Porter-Duff terms), or colours or pixels.</p></li>
-<li><p><strong>backdrop</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><em>Color</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Pixels" title="svgwriter.model.elements.structure.Pixels"><em>Pixels</em></a>) – <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">4)</span></code> RGBA underneath (<code class="docutils literal notranslate"><span class="pre">B</span></code>), or colours or pixels.</p></li>
+<li><p><strong>source</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><em>Color</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Pixels" title="svgwriter.model.elements.structure.Pixels"><em>Pixels</em></a>) – <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">4)</span></code> RGBA drawn on top (<code class="docutils literal notranslate"><span class="pre">A</span></code> in Porter-Duff terms), or colors or pixels.</p></li>
+<li><p><strong>backdrop</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><em>Color</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.structure.Pixels" title="svgwriter.model.elements.structure.Pixels"><em>Pixels</em></a>) – <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">4)</span></code> RGBA underneath (<code class="docutils literal notranslate"><span class="pre">B</span></code>), or colors or pixels.</p></li>
 <li><p><strong>operator</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.filters.CompositeOperator" title="svgwriter.model.elements.filters.CompositeOperator"><em>CompositeOperator</em></a><em>, </em><a class="reference internal" href="elements.html#svgwriter.model.elements.filters.BlendMode" title="svgwriter.model.elements.filters.BlendMode"><em>BlendMode</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – How to combine them, as in <code class="docutils literal notranslate"><span class="pre">feComposite</span></code> and <code class="docutils literal notranslate"><span class="pre">feBlend</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;over&quot;</span></code>.</p></li>
 <li><p><strong>k</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(k1,</span> <span class="pre">k2,</span> <span class="pre">k3,</span> <span class="pre">k4)</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;arithmetic&quot;</span></code>:
 <code class="docutils literal notranslate"><span class="pre">k1*A*B</span> <span class="pre">+</span> <span class="pre">k2*A</span> <span class="pre">+</span> <span class="pre">k3*B</span> <span class="pre">+</span> <span class="pre">k4</span></code> on premultiplied values. Defaults to ().</p></li>
@@ -1126,7 +1126,7 @@ definitions on premultiplied color.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.ops.contains">
 <span class="sig-name descname"><span class="pre">contains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/measure.html#contains"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.contains" title="Link to this definition">¶</a></dt>
-<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> is inside the filled outline (honours <code class="docutils literal notranslate"><span class="pre">fill-rule</span></code>).</p>
+<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> is inside the filled outline (honors <code class="docutils literal notranslate"><span class="pre">fill-rule</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1187,7 +1187,7 @@ definitions on premultiplied color.</p>
 <dt class="sig sig-object py" id="svgwriter.ops.distribute">
 <span class="sig-name descname"><span class="pre">distribute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shapes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="color.html#svgwriter.Color.T" title="svgwriter.Color.T"><span class="pre">T</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">along</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">orient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="color.html#svgwriter.Color.T" title="svgwriter.Color.T"><span class="pre">T</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/ops/along.html#distribute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.distribute" title="Link to this definition">¶</a></dt>
 <dd><p>Move shapes to evenly spaced places along a path.</p>
-<p>Each shape’s anchor (its centre unless set otherwise) lands on its place;
+<p>Each shape’s anchor (its center unless set otherwise) lands on its place;
 places are spaced as in <cite>sample</cite>. The shapes are moved in place.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1320,7 +1320,7 @@ and scale separately, so turns stay turns), <code class="xref py py-class docuti
 and elements. Two elements of the same kind and shape interpolate their
 attributes; anything else is morphed as outlines: outlines pair with
 outlines and holes with holes (a contour without a partner grows from or
-shrinks to its centre), each pair is resampled to one point count and
+shrinks to its center), each pair is resampled to one point count and
 started where the points move least, so in-between shapes do not twist.
 Two batches (<a class="reference internal" href="batch.html#module-svgwriter.model.batch" title="svgwriter.model.batch"><code class="xref py py-mod docutils literal notranslate"><span class="pre">svgwriter.batch</span></code></a>) of the same
 size blend every item at once.
@@ -1540,7 +1540,7 @@ first, as for every output.</p></li>
 into it and <em>scale</em> is ignored. Without a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> this is the
 viewport size in user units. Defaults to None.</p></li>
 <li><p><strong>padding</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Margin around the drawing in its own (<code class="docutils literal notranslate"><span class="pre">viewBox</span></code>) units; with
-<em>pixels</em> the padded drawing is fitted and centred. Defaults to 0.0.</p></li>
+<em>pixels</em> the padded drawing is fitted and centered. Defaults to 0.0.</p></li>
 <li><p><strong>background</strong> (<a class="reference internal" href="charts.html#svgwriter.library.charts.Scatter.color" title="svgwriter.library.charts.Scatter.color"><em>color</em></a><em>, </em><em>optional</em>) – Painted under the drawing; transparent when omitted. Defaults to None.</p></li>
 <li><p><strong>snapshot</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Return a <code class="docutils literal notranslate"><span class="pre">skia.Image</span></code> instead (no conversion; for encoding). Defaults to False.</p></li>
 </ul>
@@ -1690,7 +1690,7 @@ and <a class="reference internal" href="#svgwriter.ops.rasterize" title="svgwrit
 <dt class="sig sig-object py" id="svgwriter.ops.round_corners">
 <span class="sig-name descname"><span class="pre">round_corners</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.CornerFilter" title="svgwriter.types.CornerFilter"><span class="pre">CornerFilter</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fillet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Fillet" title="svgwriter.types.Fillet"><span class="pre">Fillet</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'arc'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/corners.html#round_corners"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.round_corners" title="Link to this definition">¶</a></dt>
 <dd><p>Replace sharp corners with fillets of <em>radius</em>.</p>
-<p>A fillet shrinks when its neighbours are too short for the radius (sharing
+<p>A fillet shrinks when its neighbors are too short for the radius (sharing
 a side with another fillet leaves each half of it), so the outline never
 overlaps itself. Fillets between straight sides are exact circular arcs;
 next to curves they are cubic curves that leave and join the curves
@@ -2120,7 +2120,7 @@ fonts that have them. Defaults to None (none).</p></li>
 <dt class="sig sig-object py" id="svgwriter.ops.to_skia">
 <span class="sig-name descname"><span class="pre">to_skia</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.data.PathData"><span class="pre">PathData</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">evenodd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/_skia.html#to_skia"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.to_skia" title="Link to this definition">¶</a></dt>
 <dd><p>Build a <code class="docutils literal notranslate"><span class="pre">skia.Path</span></code> from path data.</p>
-<p>Relative commands, shorthands and arcs are normalised first, so any valid path data
+<p>Relative commands, shorthands and arcs are normalized first, so any valid path data
 converts.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2676,7 +2676,7 @@ next to its fonts stays small.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

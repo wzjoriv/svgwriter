@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.scene3d.materials - svgwriter 2.39.0</title>
+        <title>svgwriter.library.scene3d.materials - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -430,7 +430,7 @@
 <span></span><span class="sd">"""</span>
 <span class="sd">Materials: how the faces of a :class:`~svgwriter.scene3d.Mesh` are painted.</span>
 
-<span class="sd">Built in: :class:`Flat` (one colour, no light) and :class:`Lambert` (matte, brighter where faces turn to</span>
+<span class="sd">Built in: :class:`Flat` (one color, no light) and :class:`Lambert` (matte, brighter where faces turn to</span>
 <span class="sd">the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered</span>
 <span class="sd">name (``material="flat"``).</span>
 <span class="sd">"""</span>
@@ -456,14 +456,14 @@
 <div class="viewcode-block" id="Material">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Material">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Material</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""What every material has: a colour, an opacity and whether back faces show.</span>
+<span class="w">    </span><span class="sd">"""What every material has: a color, an opacity and whether back faces show.</span>
 
-<span class="sd">    Subclasses decide the colour of each face from its normal (:meth:`shade`).</span>
+<span class="sd">    Subclasses decide the color of each face from its normal (:meth:`shade`).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    color : color, optional</span>
-<span class="sd">        Base colour: any colour, or a palette name of the active theme (``"accent"``). Defaults to a</span>
+<span class="sd">        Base color: any color, or a palette name of the active theme (``"accent"``). Defaults to a</span>
 <span class="sd">        medium blue.</span>
 <span class="sd">    opacity : float, optional</span>
 <span class="sd">        0 (invisible) to 1 (solid). Defaults to 1.</span>
@@ -500,7 +500,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rgb</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""The base colour as red, green and blue from 0 to 1, palette names read from the active theme.</span>
+<span class="w">        </span><span class="sd">"""The base color as red, green and blue from 0 to 1, palette names read from the active theme.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -521,7 +521,7 @@
 <div class="viewcode-block" id="Material.shade">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Material.shade">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">shade</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">normals</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">light</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Face colours ``(M, 3)`` from unit face normals ``(M, 3)`` and the unit direction towards the light.</span>
+<span class="w">        </span><span class="sd">"""Face colors ``(M, 3)`` from unit face normals ``(M, 3)`` and the unit direction towards the light.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -551,12 +551,12 @@
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Flat">[docs]</a>
 <span class="nd">@MATERIALS</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Flat</span><span class="p">(</span><span class="n">Material</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""One colour on every face, whatever the light: silhouettes, diagrams and flat-design looks.</span>
+<span class="w">    </span><span class="sd">"""One color on every face, whatever the light: silhouettes, diagrams and flat-design looks.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    color : color, optional</span>
-<span class="sd">        The colour, or a palette name of the active theme. Defaults to a medium blue.</span>
+<span class="sd">        The color, or a palette name of the active theme. Defaults to a medium blue.</span>
 <span class="sd">    opacity : float, optional</span>
 <span class="sd">        0 (invisible) to 1 (solid). Defaults to 1.</span>
 <span class="sd">    double_sided : bool, optional</span>
@@ -585,9 +585,9 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    color : color, optional</span>
-<span class="sd">        The fully lit colour, or a palette name of the active theme. Defaults to a medium blue.</span>
+<span class="sd">        The fully lit color, or a palette name of the active theme. Defaults to a medium blue.</span>
 <span class="sd">    ambient : float, optional</span>
-<span class="sd">        Share of the colour that faces in shadow keep, 0 to 1. Defaults to 0.35.</span>
+<span class="sd">        Share of the color that faces in shadow keep, 0 to 1. Defaults to 0.35.</span>
 <span class="sd">    opacity : float, optional</span>
 <span class="sd">        0 (invisible) to 1 (solid). Defaults to 1.</span>
 <span class="sd">    double_sided : bool, optional</span>
@@ -672,7 +672,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

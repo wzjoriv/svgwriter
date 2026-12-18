@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Key ideas - svgwriter 2.39.0</title>
+        <title>Key ideas - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -450,6 +450,13 @@ Nothing bakes coordinates implicitly.</p>
 <p><strong>Values are numeric and broadcastable.</strong> Colors are 0-1 floats with alpha, images are numpy arrays with
 a separate alpha that is a scalar when opaque, point lists and path nodes are <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">2)</span></code> arrays, and
 matrices map arrays in one step.</p>
+<p><strong>Keep the model, render at the end.</strong> Elements hold only the properties needed to draw them. Shaping
+text, bounding boxes, 3D visibility and rasterizing happen when an export, a preview or a measurement asks
+for them, and edits invalidate cached results. Rasterizing is an optional last step, never a storage format.</p>
+<p><strong>Everything is built from paths, images and groups.</strong> Charts, math, components and 3D views write
+ordinary SVG out of those three, so every exporter, theme and editor handles them without special cases.
+Higher-level objects keep their parameters in svgwriter’s XML namespace, so a saved file reopens as the same
+live object; a file edited elsewhere reopens as a plain group, with a warning.</p>
 <p><strong>Everything converts, or says why not.</strong> Every graphics element can become a path, a group, an image
 or pixels; impossible conversions raise a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> that names the alternative.</p>
 <p><strong>One renderer, extended where skia stops.</strong> skia’s SVG renderer draws vectors; svgwriter adds images,
@@ -465,6 +472,11 @@ variants come from <code class="docutils literal notranslate"><span class="pre">
 an expression language, and the default theme is a context variable set by <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code>, not a mutable
 module setting, so concurrent code cannot change another’s drawings. Theme files hold literals and
 <code class="docutils literal notranslate"><span class="pre">{palette.name}</span></code> references only, so loading one never runs code.</p>
+<p><strong>Everything previews.</strong> Every public object that can be shown has a picture (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>, or <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> returning a drawing), so notebooks, <code class="docutils literal notranslate"><span class="pre">svg.show</span></code> and the docs display it
+without extra code.</p>
+<p><strong>Pay only for what you use.</strong> <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">svgwriter</span></code> loads the core model; numpy, text shaping, animation,
+math, 3D, charts and the raster backend load on first use. Optional features live behind extras.</p>
 </section>
 
         </article>
@@ -516,7 +528,7 @@ module setting, so concurrent code cannot change another’s drawings. Theme fil
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.paths._classes - svgwriter 2.39.0</title>
+        <title>svgwriter.library.paths._classes - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -485,7 +485,7 @@
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_PARAMS</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_map_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Map the point parameters (centre or ends) by *matrix* and redraw; sizes stay as given."""</span>
+<span class="w">        </span><span class="sd">"""Map the point parameters (center or ends) by *matrix* and redraw; sizes stay as given."""</span>
         <span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">_PARAMS</span><span class="p">])</span>
         <span class="k">for</span> <span class="n">x_name</span><span class="p">,</span> <span class="n">y_name</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"cx"</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"y1"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"x2"</span><span class="p">,</span> <span class="s2">"y2"</span><span class="p">)):</span>
             <span class="k">if</span> <span class="n">x_name</span> <span class="ow">in</span> <span class="n">params</span><span class="p">:</span>
@@ -532,9 +532,9 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    r : float</span>
-<span class="sd">        Distance from the centre to each corner before rounding.</span>
+<span class="sd">        Distance from the center to each corner before rounding.</span>
 <span class="sd">    sides : int</span>
 <span class="sd">        Number of sides, at least 3.</span>
 <span class="sd">    rotation : float, optional</span>
@@ -629,7 +629,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    radius : float</span>
 <span class="sd">        Outer radius of the teeth.</span>
 <span class="sd">    teeth : int, optional</span>
@@ -728,12 +728,12 @@
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.Heart">[docs]</a>
 <span class="nd">@component</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Heart</span><span class="p">(</span><span class="n">_Parametric</span><span class="p">,</span> <span class="n">Path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A heart that keeps its centre and size; see :func:`heart`.</span>
+<span class="w">    </span><span class="sd">"""A heart that keeps its center and size; see :func:`heart`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    size : float</span>
 <span class="sd">        Width and height.</span>
 <span class="sd">    **kwargs</span>
@@ -821,7 +821,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    turns : float</span>
 <span class="sd">        Number of turns.</span>
 <span class="sd">    start_radius, end_radius : float</span>
@@ -890,11 +890,11 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    x, y : float</span>
-<span class="sd">        Start of the centre line.</span>
+<span class="sd">        Start of the center line.</span>
 <span class="sd">    width : float</span>
 <span class="sd">        Length along x.</span>
 <span class="sd">    amplitude : float</span>
-<span class="sd">        Height of the crests above the centre line.</span>
+<span class="sd">        Height of the crests above the center line.</span>
 <span class="sd">    wavelength : float</span>
 <span class="sd">        Length of one cycle.</span>
 <span class="sd">    kind : str, optional</span>
@@ -936,7 +936,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    size : float</span>
 <span class="sd">        Width and height.</span>
 <span class="sd">    thickness : float, optional</span>
@@ -1022,7 +1022,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

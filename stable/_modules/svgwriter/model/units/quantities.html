@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.units.quantities - svgwriter 2.39.0</title>
+        <title>svgwriter.model.units.quantities - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -510,7 +510,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Quantity</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A value of dimension length^n · angle^m, the result of multiplying or dividing lengths and angles.</span>
 
-<span class="sd">    Arithmetic works like a maths problem: products add exponents, quotients</span>
+<span class="sd">    Arithmetic works like a math problem: products add exponents, quotients</span>
 <span class="sd">    subtract them, and sums need equal dimensions. Results that are plain</span>
 <span class="sd">    lengths, angles or numbers come back as `Length`, `Angle` or ``float``,</span>
 <span class="sd">    in the unit of the first length or angle involved.</span>
@@ -518,7 +518,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    value : float</span>
-<span class="sd">        Magnitude in the labelled units: ``4`` for ``4mm²``, ``0.5`` for ``0.5rad·mm⁻¹``.</span>
+<span class="sd">        Magnitude in the labeled units: ``4`` for ``4mm²``, ``0.5`` for ``0.5rad·mm⁻¹``.</span>
 <span class="sd">    length, angle : int, optional</span>
 <span class="sd">        Exponents of length and angle. Default to 0.</span>
 <span class="sd">    length_unit : Unit, optional</span>
@@ -611,7 +611,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">base</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The magnitude in user units^length · radians^angle, whatever the labelled units."""</span>
+<span class="w">        </span><span class="sd">"""The magnitude in user units^length · radians^angle, whatever the labeled units."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale</span><span class="p">()</span>
 
     <span class="nd">@classmethod</span>
@@ -756,7 +756,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

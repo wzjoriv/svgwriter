@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.ops.composite - svgwriter 2.39.0</title>
+        <title>svgwriter.ops.composite - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -536,7 +536,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_rgba</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Straight RGBA of an array, :class:`Pixels` or colour array (alpha 1 where none is given)."""</span>
+<span class="w">    </span><span class="sd">"""Straight RGBA of an array, :class:`Pixels` or color array (alpha 1 where none is given)."""</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Pixels</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">rgba</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Color</span><span class="p">):</span>
@@ -562,9 +562,9 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    source : numpy.ndarray, Color or Pixels</span>
-<span class="sd">        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms), or colours or pixels.</span>
+<span class="sd">        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms), or colors or pixels.</span>
 <span class="sd">    backdrop : numpy.ndarray, Color or Pixels</span>
-<span class="sd">        ``(..., 4)`` RGBA underneath (``B``), or colours or pixels.</span>
+<span class="sd">        ``(..., 4)`` RGBA underneath (``B``), or colors or pixels.</span>
 <span class="sd">    operator : CompositeOperator, BlendMode or str, optional</span>
 <span class="sd">        How to combine them, as in ``feComposite`` and ``feBlend``. Defaults to ``"over"``.</span>
 <span class="sd">    k : sequence of float, optional</span>
@@ -646,7 +646,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

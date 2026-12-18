@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements._behavior._convert - svgwriter 2.39.0</title>
+        <title>svgwriter.model.elements._behavior._convert - svgwriter 2.40.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../../index.html"><div class="brand">svgwriter 2.39.0</div></a>
+      <a href="../../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.39.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.39.0</span>
+  <span class="sidebar-versions-label">2.40.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
@@ -707,7 +707,7 @@
 <span class="sd">        The geometric box grows by half the stroke width, by markers and by the filter's effects</span>
 <span class="sd">        (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the</span>
 <span class="sd">        union of their children's visual boxes. Layouts and :meth:`Document.fit_to_content` measure this box,</span>
-<span class="sd">        so shadows and glows keep clear of neighbours; :attr:`bbox` stays the geometry.</span>
+<span class="sd">        so shadows and glows keep clear of neighbors; :attr:`bbox` stays the geometry.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -783,7 +783,7 @@
 <span class="sd">            Pixels per user unit. Defaults to 1.0.</span>
 <span class="sd">        pixels : (int, int) or int, optional</span>
 <span class="sd">            Exact output ``(columns, rows)``, or one int for a square; the</span>
-<span class="sd">            element is fitted and centred, and *scale* is ignored. Defaults to None.</span>
+<span class="sd">            element is fitted and centered, and *scale* is ignored. Defaults to None.</span>
 <span class="sd">        padding : float, optional</span>
 <span class="sd">            Extra margin in user units. Defaults to 0.0.</span>
 <span class="sd">        background : color, optional</span>
@@ -832,7 +832,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_fit</span><span class="p">(</span><span class="n">box</span><span class="p">:</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">BBox</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Grow *box* about its centre to the aspect of *size*; return it with the matching scale."""</span>
+<span class="w">    </span><span class="sd">"""Grow *box* about its center to the aspect of *size*; return it with the matching scale."""</span>
     <span class="n">columns</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">size</span>
     <span class="n">scale</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">columns</span> <span class="o">/</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">rows</span> <span class="o">/</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="k">if</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="ow">and</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="k">else</span> <span class="mf">1.0</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">columns</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span> <span class="n">rows</span> <span class="o">/</span> <span class="n">scale</span>
@@ -945,7 +945,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../../_static/documentation_options.js?v=483c7cf6"></script>
+</div><script src="../../../../../_static/documentation_options.js?v=3234d3de"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>
