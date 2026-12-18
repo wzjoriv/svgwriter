@@ -341,10 +341,10 @@ class TestText:
 
 class TestFonts:
     def test_font_with_glyphs_and_kerning(self) -> None:
-        font = svg.Font(svg.FontFace(font_family="Box", units_per_em=1000, ascent=800, descent=-200, panose_1="0 0 0 0 0 0 0 0 0 0"), horiz_adv_x=500, id="box")
-        font.add(svg.MissingGlyph(d="M0 0 h500 v700 h-500 z"))
+        font = svg.elements.Font(svg.elements.FontFace(font_family="Box", units_per_em=1000, ascent=800, descent=-200, panose_1="0 0 0 0 0 0 0 0 0 0"), horiz_adv_x=500, id="box")
+        font.add(svg.elements.MissingGlyph(d="M0 0 h500 v700 h-500 z"))
         glyph = font.glyph("A", svg.path().move_to(0, 0).line_to(250, 700).line_to(500, 0).close(), glyph_name="A")
-        font.add(svg.HKern.pair("A", "V", 80))
+        font.add(svg.elements.HKern.pair("A", "V", 80))
         assert font.glyphs() == {"A": glyph}
         text = font.to_string(xml_declaration=False, pretty=False)
         assert 'units-per-em="1000"' in text and 'panose-1="0 0 0 0 0 0 0 0 0 0"' in text
@@ -352,7 +352,7 @@ class TestFonts:
         assert 'horiz-adv-x="500"' in text
 
     def test_font_face_sources(self) -> None:
-        src = svg.FontFaceSrc(svg.FontFaceUri("fonts.svg#box", svg.FontFaceFormat("svg")), svg.FontFaceName("Box Regular"))
+        src = svg.elements.FontFaceSrc(svg.elements.FontFaceUri("fonts.svg#box", svg.elements.FontFaceFormat("svg")), svg.elements.FontFaceName("Box Regular"))
         text = str(src)
         assert '<font-face-uri xlink:href="fonts.svg#box"><font-face-format string="svg"/></font-face-uri>' in text
         assert '<font-face-name name="Box Regular"/>' in text
@@ -396,7 +396,7 @@ class TestClipping:
 
 class TestErrorMessages:
     def test_add_string_points_to_parse(self) -> None:
-        with pytest.raises(TypeError, match=r"svg\.parse"):
+        with pytest.raises(TypeError, match=r"svg\.io\.parse"):
             svg.Document(5, 5).add("<rect/>")
 
     def test_string_index_points_to_ids(self) -> None:

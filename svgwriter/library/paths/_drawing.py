@@ -26,7 +26,7 @@ def drawing(width: Drawer[P], /) -> Callable[P, Document]: ...
 @overload
 def drawing(width: LengthLike | None = None, height: LengthLike | None = None, *,
             size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, **root: Any) -> Decorator[P]: ...
-def drawing(width: Any = None, height: LengthLike | None = None, *,
+def drawing(width: LengthLike | Drawer[P] | None = None, height: LengthLike | None = None, *,
             size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, **root: Any) -> Any:
     """Turn ``f(doc, *args)`` into ``f(*args) -> Document``.
 
@@ -67,7 +67,7 @@ def drawing(width: Any = None, height: LengthLike | None = None, *,
     >>> badge().root.get("width") is None
     True
     """
-    if callable(width) and not isinstance(width, (int, float)):
+    if callable(width):
         return drawing()(width)
 
     def decorate(func: Drawer[P]) -> Callable[P, Document]:

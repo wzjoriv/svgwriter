@@ -21,4 +21,4 @@ class Agenda(Slide):
             y = FIRST + index * STEP
             points += svg.Group(svg.text(f"{index + 1:02d}", x=MARGIN, y=y).as_role("number"),
                                 svg.text(line, x=MARGIN + 80, y=y).as_role("text"))
-        points.animate.stagger("fade_in", step=0.6, dur=0.5)
+        points.animate.stagger("fade_in", step=0.6, duration=0.5)

@@ -24,7 +24,7 @@ class Intro(svg.Scene):
         dots = doc.group()
         for index in range(DOTS):
             dots += svg.paths.dot(MARGIN + index * 60, 420, 16).as_role("accent")
-        dots.animate.stagger("rise", step=0.15, height=40, dur=1.2)
+        dots.animate.stagger("rise", step=0.15, height=40, duration=1.2)
         self.bar = doc.rect(MARGIN, 560, 0, 12, rx=6).as_role("shape")   # kept, so update can grow it
 
     def update(self, seconds: float) -> None:

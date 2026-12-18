@@ -73,7 +73,7 @@ def test_scene_render_png() -> None:
     (lambda: svg.rect(0, 0, 1, 1).copy(True), "positional"),
     (lambda: svg.group().sort("y", True), "positional"),
     (lambda: svg.Document().sort("y", True), "positional"),
-    (lambda: svg.Document().fit(2), "positional"),
+    (lambda: svg.Document().fit_to_content(2), "positional"),
     (lambda: svg.Document().content_bbox(2), "positional"),
     (lambda: svg.Color.from_string("red").mix("blue", 0.5, "oklch"), "positional"),
     (lambda: svg.rect(0, 0, 4, 4).round_corners(1, [0]), "positional"),
