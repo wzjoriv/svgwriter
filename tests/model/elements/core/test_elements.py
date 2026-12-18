@@ -28,7 +28,7 @@ def test_every_element_round_trips(any_tag: str) -> None:
     element = make(any_tag)
     first, second = roundtrip(element)
     assert first == second
-    assert type(svg.parse(first)) is type(element)
+    assert type(svg.io.parse(first)) is type(element)
 
 
 def test_categories() -> None:
@@ -89,7 +89,7 @@ class TestBasicShapes:
         assert not hasattr(svg.Path, "build")
 
     def test_descriptor_reads_parsed_strings(self) -> None:
-        rect = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect x="2mm" width="5" fill="url(#g) red"/></svg>').find(svg.Rect)
+        rect = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect x="2mm" width="5" fill="url(#g) red"/></svg>').find(svg.Rect)
         assert rect is not None
         assert rect.x == Length(2, svg.Unit.MM)
         assert rect.width == 5.0 and isinstance(rect.width, float)
@@ -310,11 +310,11 @@ class TestStructure:
         for name in ("onclick", "onload"):
             with pytest.raises(ValueError, match="static graphics"):
                 svg.Rect(**{name: "x"})
-        parsed = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/><rect onclick="go()" cursor="help"/></svg>')
+        parsed = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/><rect onclick="go()" cursor="help"/></svg>')
         assert isinstance(parsed.children[0], UnknownElement)
         assert parsed.find(svg.Rect).attributes == {"cursor": "help"}  # type: ignore[union-attr]
         with pytest.raises(svg.errors.SVGParseError):
-            svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect onclick="go()"/></svg>', strictness=svg.Strictness.STRICT)
+            svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect onclick="go()"/></svg>', strictness=svg.Strictness.STRICT)
 
 
 class TestText:

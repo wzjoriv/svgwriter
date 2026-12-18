@@ -85,7 +85,7 @@ def with_output_intent(data: bytes, target: OutputProfile) -> bytes:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> data = svg.export.export(svg.Document(4, 4), "pdf", icc="srgb")
+    >>> data = svg.Document(4, 4).export("pdf", icc="srgb")
     >>> b"/OutputIntents" in data
     True
     """
@@ -133,7 +133,7 @@ def append_update(data: bytes, objects: dict[int, bytes], trailer: bytes = b"") 
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.formats.export._vector._pdf_intent import append_update
-    >>> data = append_update(svg.export.export(svg.Document(4, 4), "pdf"), {}, b"/Demo true")
+    >>> data = append_update(svg.Document(4, 4).export("pdf"), {}, b"/Demo true")
     >>> data.rstrip().endswith(b"%%EOF") and b"/Demo true" in data
     True
     """

@@ -32,7 +32,7 @@ def test_guides_follow_the_view_box_and_the_letterbox() -> None:
     doc = svg.Document(100, 50, view_box=(0, 0, 50, 25))
     doc.guides = [svg.Guide.vertical(25)]
     deck = svg.Document(100, 200)
-    (guide,) = _guides(svg.export.export([doc, deck], "pptx"))
+    (guide,) = _guides(svg.Document.export_all([doc, deck], "pptx"))
     assert int(guide["pos"]) == round(50 * 9525 / GUIDE_EMU)
 
 
@@ -75,7 +75,7 @@ def test_guides_survive_a_second_round_trip() -> None:
 def test_letterboxed_guides_read_back_in_slide_units() -> None:
     doc = svg.Document(100, 50, view_box=(0, 0, 50, 25))
     doc.guides = [svg.Guide.vertical(25)]
-    back = svg.formats.reader("pptx").read(svg.export.export([doc, svg.Document(100, 200)], "pptx"), slide=0)
+    back = svg.formats.reader("pptx").read(svg.Document.export_all([doc, svg.Document(100, 200)], "pptx"), slide=0)
     (guide,) = back.guides
     assert guide.angle == 90 and guide.x == pytest.approx(back.root.view_box.min_x + back.root.view_box.width / 2)
 

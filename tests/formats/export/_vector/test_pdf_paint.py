@@ -6,7 +6,7 @@ from svgwriter import formats
 
 
 def _round_trip(doc):
-    return formats.reader("pdf").read(svg.export.export(doc, "pdf"))
+    return formats.reader("pdf").read(doc.export("pdf"))
 
 
 def test_gradients_come_back_as_gradients():

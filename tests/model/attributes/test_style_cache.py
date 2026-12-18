@@ -104,8 +104,8 @@ class TestSharing:
 def test_frozen_rules_ignore_an_entry_left_by_a_tree_whose_id_was_reused():
     from svgwriter.model.attributes.rules import _FROZEN, frozen_rules, rules_of
 
-    gone = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.old{fill:red}</style></svg>').root
-    live = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.new{fill:blue}</style></svg>').root
+    gone = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.old{fill:red}</style></svg>').root
+    live = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.new{fill:blue}</style></svg>').root
     with frozen_rules():
         cache = _FROZEN.get()
         cache[id(live)] = (gone, rules_of(gone))
@@ -115,7 +115,7 @@ def test_frozen_rules_ignore_an_entry_left_by_a_tree_whose_id_was_reused():
 def test_collected_rules_are_kept_until_the_tree_changes():
     from svgwriter.model.attributes.rules import rules_of
 
-    doc = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style>'
+    doc = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style>'
                     '<rect class="a" width="1" height="1"/></svg>')
     assert rules_of(doc) is rules_of(doc)
     assert computed(next(doc.iter("rect")), "fill") == "red"

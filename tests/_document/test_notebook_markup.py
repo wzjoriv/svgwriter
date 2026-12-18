@@ -111,7 +111,7 @@ def test_paint_fallbacks_read_back_and_render():
     doc = svg.Document(width=40, height=20)
     doc.rect(0, 0, 40, 20, fill=svg.LinearGradient.horizontal("red", "blue"))
     markup = doc._repr_svg_()
-    paint = parse_paint(str(next(svg.parse(markup).iter("rect")).attributes["fill"]))
+    paint = parse_paint(str(next(svg.io.parse(markup).iter("rect")).attributes["fill"]))
     assert isinstance(paint, PaintRef) and paint.fallback.svg_value() == "#800080"
     pixels = svg.Document.from_string(markup).rasterize()
     assert np.allclose(pixels, doc.rasterize(), atol=1 / 255) and pixels[10, 2, 0] > 0.9

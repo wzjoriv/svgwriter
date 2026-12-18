@@ -131,14 +131,14 @@ def test_registered_profile_by_name(press):
 def test_profile_name_in_exports(press):
     doc = svg.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill="red")
-    data = svg.export.export(doc, "pdf", icc="press", standard="pdf/x-4")
+    data = doc.export("pdf", icc="press", standard="pdf/x-4")
     assert b"/GTS_PDFXVersion (PDF/X-4)" in data
     svg.registry.profile("wide", Profile.builtin("Display P3"))
     try:
-        png = svg.export.export(doc, "png", icc="wide")
+        png = doc.export("png", icc="wide")
         stored = svg.Pixels.decode(png, profile="srgb").to_array()
         assert b"iCCP" in png
-        assert np.array_equal(stored, svg.Pixels.decode(svg.export.export(doc, "png", icc="display-p3"), profile="srgb").to_array())
+        assert np.array_equal(stored, svg.Pixels.decode(doc.export("png", icc="display-p3"), profile="srgb").to_array())
     finally:
         svg.registry.profile.unregister("wide")
 
@@ -158,7 +158,7 @@ def test_unknown_profiles():
     with pytest.raises(UnknownNameError, match="did you mean 'coated-cmyk'"):
         svg.Color("red").to(profile="coated-cmy")
     with pytest.raises(UnknownNameError, match="unknown profile"):
-        svg.export.export(svg.Document(4, 4), "png", icc="nothing")
+        svg.Document(4, 4).export("png", icc="nothing")
     with pytest.raises(FileNotFoundError):
         svg.registry.profile("gone", "no/such/file.icc")
     with pytest.raises(ValueError, match="already registered"):

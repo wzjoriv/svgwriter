@@ -100,7 +100,7 @@ A text block becomes one wrapping PowerPoint text box:
 doc = svg.Document(480, 270)
 doc.add(svg.TextBlock("Reef fish gather where the current brings plankton past the coral heads.",
                       width=200, padding=8, font_size=16)).translate(20, 20)
-svg.export.export(doc, "pptx")   # one wrapping text box, 8 px insets
+doc.export("pptx")   # one wrapping text box, 8 px insets
 ```
 
 Formulas made with `svg.math` (LaTeX, MathML or AsciiMath) remember their source, so the

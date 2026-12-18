@@ -144,7 +144,7 @@ class SVGParseError(ValueError):
     --------
     >>> import svgwriter as svg
     >>> try:
-    ...     svg.parse("<svg")
+    ...     svg.io.parse("<svg")
     ... except svg.errors.SVGParseError:
     ...     print("malformed")
     malformed

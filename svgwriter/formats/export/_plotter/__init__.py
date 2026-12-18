@@ -38,7 +38,7 @@ def dxf(document: Document, **options: Any) -> str:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
-    >>> "POLYLINE" in svg.export.export(doc, "dxf")
+    >>> "POLYLINE" in doc.export("dxf")
     True
     """
     from ._cnc import to_dxf
@@ -70,7 +70,7 @@ def hpgl(document: Document, **options: Any) -> str:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
-    >>> svg.export.export(doc, "hpgl").startswith("IN;")
+    >>> doc.export("hpgl").startswith("IN;")
     True
     """
     from ._cnc import to_hpgl
@@ -102,7 +102,7 @@ def gcode(document: Document, **options: Any) -> str:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
-    >>> svg.export.export(doc, "gcode", mode="laser").startswith("G21")
+    >>> doc.export("gcode", mode="laser").startswith("G21")
     True
     """
     from ._cnc import to_gcode
@@ -134,7 +134,7 @@ def read_dxf(data: bytes, **options: Any) -> Document:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
-    >>> data = svg.export.export(doc, "dxf").encode()
+    >>> data = doc.export("dxf").encode()
     >>> len(svg.formats.reader(".dxf").read(data)) > 0
     True
     """
@@ -167,7 +167,7 @@ def read_hpgl(data: bytes, **options: Any) -> Document:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
-    >>> data = svg.export.export(doc, "hpgl").encode()
+    >>> data = doc.export("hpgl").encode()
     >>> len(svg.formats.reader(".hpgl").read(data)) > 0
     True
     """
@@ -200,7 +200,7 @@ def read_gcode(data: bytes, **options: Any) -> Document:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 10, 10, stroke="black", fill="none")
-    >>> data = svg.export.export(doc, "gcode").encode()
+    >>> data = doc.export("gcode").encode()
     >>> len(svg.formats.reader(".gcode").read(data)) > 0
     True
     """

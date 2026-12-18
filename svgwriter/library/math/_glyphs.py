@@ -163,7 +163,7 @@ def outline_group(root: Element) -> Group:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> root = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect width="4" height="1"/></svg>')
+    >>> root = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect width="4" height="1"/></svg>')
     >>> outline_group(root)[0].tag
     'rect'
     """
@@ -222,7 +222,7 @@ def text_group(root: Element, placed: list[PlacedGlyph]) -> Group:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> root = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"/>')
+    >>> root = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"/>')
     >>> len(text_group(root, []))
     0
     """

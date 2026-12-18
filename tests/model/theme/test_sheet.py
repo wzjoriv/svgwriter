@@ -40,7 +40,7 @@ class TestSheet:
     def test_title_stays_first(self) -> None:
         doc = _themed()
         doc.accessible_title("Chart")
-        assert [e.tag for e in svg.parse(doc.to_string())][:2] == ["title", "style"]
+        assert [e.tag for e in svg.io.parse(doc.to_string())][:2] == ["title", "style"]
 
     def test_restyle_parsed_document(self) -> None:
         parsed = svg.Document.from_string(_themed("dark").to_string(), theme="light")

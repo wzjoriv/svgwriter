@@ -11,7 +11,7 @@ INKSCAPE = ('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20">'
 
 @pytest.fixture
 def box():
-    return svg.parse(INKSCAPE).find(svg.Rect)
+    return svg.io.parse(INKSCAPE).find(svg.Rect)
 
 
 def test_reading_returns_the_inline_value(box):

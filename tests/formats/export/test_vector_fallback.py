@@ -40,7 +40,7 @@ def _plain() -> svg.Document:
 def _quiet(document: svg.Document, fmt: str, **options) -> str | bytes:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", svg.errors.ExportLossWarning)
-        return svg.export.export(document, fmt, **options)
+        return document.export(fmt, **options)
 
 
 def _contains(outer: tuple[float, ...], inner: tuple[float, ...]) -> bool:
@@ -64,7 +64,7 @@ def _eps_pictures(data: bytes) -> list[tuple[float, float, float, float]]:
 
 def test_excalidraw_embeds_pictures_at_the_elements_bounds():
     with pytest.warns(svg.errors.ExportLossWarning, match="2 elements with filters or masks drawn as images"):
-        scene = json.loads(svg.export.export(_effects(), "excalidraw"))
+        scene = json.loads(_effects().export("excalidraw"))
     boxes = [(e["x"], e["y"], e["width"], e["height"]) for e in scene["elements"] if e["type"] == "image"]
     assert len(boxes) == 2 and len(scene["files"]) == 2
     assert _contains(boxes[0], SHAPE) and boxes[0] != SHAPE
@@ -73,7 +73,7 @@ def test_excalidraw_embeds_pictures_at_the_elements_bounds():
 
 def test_eps_embeds_masked_pictures_at_the_elements_bounds():
     with pytest.warns(svg.errors.ExportLossWarning, match="2 elements with filters or masks drawn as images"):
-        data = svg.export.export(_effects(), "eps")
+        data = _effects().export("eps")
     boxes = _eps_pictures(data)
     assert len(boxes) == 2 and b"%%LanguageLevel: 3" in data
     assert _contains(boxes[0], SHAPE)
@@ -90,7 +90,7 @@ def test_dpi_sets_the_picture_resolution():
 @pytest.mark.parametrize("fmt", ["excalidraw", "eps"])
 def test_drop_writes_the_shapes_without_their_effects(fmt):
     with pytest.warns(svg.errors.ExportLossWarning, match="1 filter dropped; 1 mask dropped$"):
-        dropped = svg.export.export(_effects(), fmt, fallback="drop")
+        dropped = _effects().export(fmt, fallback="drop")
     assert dropped == _quiet(_stripped(), fmt)
 
 
@@ -105,10 +105,10 @@ def test_documents_without_effects_do_not_depend_on_the_fallback(fmt):
 def test_formats_without_pictures_drop_effects_and_say_why(fmt):
     with pytest.warns(svg.errors.ExportLossWarning,
                       match=r"1 filter dropped; 1 mask dropped \(this format cannot hold pictures to draw them\)"):
-        out = svg.export.export(_effects(), fmt)
+        out = _effects().export(fmt)
     assert out == _quiet(_stripped(), fmt)
 
 
 def test_unknown_fallback_is_rejected():
     with pytest.raises(ValueError, match="fallback must be 'image' or 'drop'"):
-        svg.export.export(_effects(), "eps", fallback="raster")
+        _effects().export("eps", fallback="raster")

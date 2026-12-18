@@ -25,7 +25,7 @@ def _concrete(tag: str) -> str:
 @pytest.mark.parametrize(("choice", "tag", "token"), CASES,
                          ids=[f"{t}-{c.key}-{k}" for c, t, k in CASES])
 def test_every_spelling_writes_the_svg_keyword(choice, tag, token):
-    element = svg.parse(f"<{_concrete(tag)}/>")
+    element = svg.io.parse(f"<{_concrete(tag)}/>")
     spellings = {token, _snake(token), _snake(token).replace("_", "-"), token.upper()}
     if choice.source is not None:
         member = next(m for m in choice.source if m.value == token)
@@ -39,7 +39,7 @@ def test_every_spelling_writes_the_svg_keyword(choice, tag, token):
 @pytest.mark.parametrize("key", sorted({c.key for entries in choices().values() for c in entries if not c.open}))
 def test_unknown_keyword_lists_the_choices(key):
     choice = next(c for c in choices()[key] if not c.open)
-    element = svg.parse(f"<{_concrete(sorted(choice.tags or {'rect'})[0])}/>")
+    element = svg.io.parse(f"<{_concrete(sorted(choice.tags or {'rect'})[0])}/>")
     with pytest.raises(ValueError, match=re.escape(repr(choice.tokens[0]))):
         element.set(key, "no_such_keyword")
 

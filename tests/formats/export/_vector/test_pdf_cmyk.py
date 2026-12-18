@@ -171,7 +171,7 @@ def test_srgb_keeps_rgb_pages(cmyk_press):
 
 
 def test_multipage_files_are_separated(cmyk_press):
-    data = svg.export.export([poster(), poster()], "pdf", icc=cmyk_press)
+    data = svg.Document.export_all([poster(), poster()], "pdf", icc=cmyk_press)
     assert data.count(b"/Type /Page\n") == 2 and "rg" not in operators(data)
     check_xref(data)
 

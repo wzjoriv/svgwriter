@@ -50,7 +50,7 @@ def test_reads_never_fail_unhelpfully(where, kind):
 @pytest.mark.parametrize("fmt", ("svg", "png", "pdf", "eps", "pptx", "docx"))
 def test_every_exporter_writes_relative_content(where, fmt):
     doc, _ = _placed(where, svg.rect(0, 0, "50%", "25%", fill="red"))
-    assert svg.export.export(doc, fmt)
+    assert doc.export(fmt)
 
 
 @pytest.mark.parametrize("where", ("auto", "sized", "nested"))

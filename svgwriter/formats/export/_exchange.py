@@ -57,9 +57,9 @@ def export(document: Document | Sequence[Document], format: str, *, seconds: flo
     --------
     >>> import svgwriter as svg
     >>> doc = svg.Document(4, 4)
-    >>> svg.export.export(doc, "png")[:4] == bytes.fromhex("89504e47")
+    >>> doc.export("png")[:4] == bytes.fromhex("89504e47")
     True
-    >>> deck = svg.export.export([doc, svg.Document(8, 2)], "pdf")
+    >>> deck = svg.Document.export_all([doc, svg.Document(8, 2)], "pdf")
     >>> len(svg.formats.reader("pdf").read(deck, page=None))
     2
     """
@@ -120,7 +120,7 @@ def save(document: Document | Sequence[Document], path: str | os.PathLike[str], 
     >>> from pathlib import Path
     >>> import svgwriter as svg
     >>> with tempfile.TemporaryDirectory() as folder:
-    ...     target = svg.export.save(svg.Document(4, 4), Path(folder) / "a.svg")
+    ...     target = svg.Document(4, 4).save(Path(folder) / "a.svg")
     ...     target.read_text(encoding="utf-8").startswith("<?xml")
     True
     """
@@ -184,8 +184,8 @@ def load(path: str | os.PathLike[str], format: str | None = None, **options: Any
     >>> from pathlib import Path
     >>> import svgwriter as svg
     >>> with tempfile.TemporaryDirectory() as folder:
-    ...     target = svg.export.save(svg.Document(4, 4), Path(folder) / "a.svg")
-    ...     svg.export.load(target).root.tag
+    ...     target = svg.Document(4, 4).save(Path(folder) / "a.svg")
+    ...     svg.Document.open(target).root.tag
     'svg'
     """
     importer, data = read_file(path, format)
@@ -221,7 +221,7 @@ def read_file(path: str | os.PathLike[str], format: str | None = None) -> tuple[
     >>> from pathlib import Path
     >>> import svgwriter as svg
     >>> with tempfile.TemporaryDirectory() as folder:
-    ...     target = svg.export.save(svg.Document(4, 4), Path(folder) / "a.pdf")
+    ...     target = svg.Document(4, 4).save(Path(folder) / "a.pdf")
     ...     read_file(target.rename(target.with_suffix("")))[0].name
     'pdf'
     """

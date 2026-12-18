@@ -167,7 +167,7 @@ def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int
     >>> doc = svg.Document(20, 10)
     >>> ball = doc.circle(2, 5, 2)
     >>> _ = ball.append(svg.Animate(attribute_name="cx", from_=2, to=18, dur=1))
-    >>> svg.export.export(doc, "gif").count(b"NETSCAPE2.0")
+    >>> doc.export("gif").count(b"NETSCAPE2.0")
     1
     """
     from ...._internal._codecs._gif import encode_gif, encode_gif_animation
@@ -211,7 +211,7 @@ def ico(document: Document, **options: Any) -> bytes:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.export.export(svg.Document(8, 8), "ico", sizes=(16,))[:4] == bytes.fromhex("00000100")
+    >>> svg.Document(8, 8).export("ico", sizes=(16,))[:4] == bytes.fromhex("00000100")
     True
     """
     from ._icons import to_ico
@@ -241,7 +241,7 @@ def icns(document: Document, **options: Any) -> bytes:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.export.export(svg.Document(8, 8), "icns", sizes=(16,))[:4]
+    >>> svg.Document(8, 8).export("icns", sizes=(16,))[:4]
     b'icns'
     """
     from ._icons import to_icns
@@ -274,7 +274,7 @@ def read_icon(data: bytes) -> Document:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> data = svg.export.export(svg.Document(8, 8), "ico", sizes=(16,))
+    >>> data = svg.Document(8, 8).export("ico", sizes=(16,))
     >>> svg.formats.reader(".ico").read(data).root.view_box.width
     16
     """
@@ -303,7 +303,7 @@ def read_image(data: bytes) -> Document:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> png = svg.export.export(svg.Document(4, 2), "png")
+    >>> png = svg.Document(4, 2).export("png")
     >>> doc = svg.formats.reader(".png").read(png)
     >>> doc.root.view_box.width, len(doc)
     (4, 1)

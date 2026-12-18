@@ -30,7 +30,7 @@ class Format:
     """A file format: subclass it to add one, and :data:`FORMATS` finds it by name or extension.
 
     Declare the format in the class line and define :meth:`write`, :meth:`read` or both; the class registers
-    itself when it is created, and ``doc.save``, ``svg.export.export``, ``Document.open`` and
+    itself when it is created, and ``doc.save``, ``doc.export``, ``Document.open`` and
     ``Document.from_string`` use it from then on.
 
     Parameters

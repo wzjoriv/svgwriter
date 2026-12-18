@@ -87,7 +87,7 @@ class TestScene:
         assert len(sweep.document.root[0]) == 3
         assert repr(sweep) == "<Sweep 'dots' 50x10 at 2 fps>"
         target = sweep.save(tmp_path / "dots.svg")
-        svg.parse(target.read_text(encoding="utf-8"))
+        svg.io.parse(target.read_text(encoding="utf-8"))
 
     def test_saves(self, tmp_path) -> None:
         sweep = svg.sweep(bar, width=(10, 90), duration=0.5, fps=4)

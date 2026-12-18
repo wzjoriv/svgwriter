@@ -248,7 +248,7 @@ def frozen_rules() -> Generator[None, None, None]:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.attributes.rules import frozen_rules, rules_of
-    >>> doc = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style></svg>')
+    >>> doc = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style></svg>')
     >>> with frozen_rules():
     ...     rules_of(doc) is rules_of(doc)
     True
@@ -287,7 +287,7 @@ def rules_of(root: Element) -> RuleSet:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.model.attributes.rules import rules_of
-    >>> doc = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style></svg>')
+    >>> doc = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style></svg>')
     >>> [rule.selector for rule in rules_of(doc)]
     ['.a']
     """

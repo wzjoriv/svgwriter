@@ -39,7 +39,7 @@ def svg_text(document: Document, **options: Any) -> str:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.export.export(svg.Document(4, 4), "svg").startswith("<?xml")
+    >>> svg.Document(4, 4).export("svg").startswith("<?xml")
     True
     """
     return document.to_string(**options)
@@ -67,7 +67,7 @@ def svgz(document: Document, **options: Any) -> bytes:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.export.export(svg.Document(4, 4), "svgz")[:2] == bytes.fromhex("1f8b")
+    >>> svg.Document(4, 4).export("svgz")[:2] == bytes.fromhex("1f8b")
     True
     """
     return gzip.compress(document.to_string(**options).encode("utf-8"), mtime=0)
@@ -104,7 +104,7 @@ def sprite(documents: Document | Sequence[Document], **options: Any) -> str:
     >>> icon = svg.Document(24, 24)
     >>> _ = icon.circle(12, 12, 8)
     >>> _ = icon.root.set("id", "dot")
-    >>> '<symbol id="dot" viewBox="0 0 24 24">' in svg.export.export([icon], "sprite")
+    >>> '<symbol id="dot" viewBox="0 0 24 24">' in svg.Document.export_all([icon], "sprite")
     True
     """
     from ...document import Document
@@ -146,7 +146,7 @@ def read_svg(data: bytes, **options: Any) -> Document:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> data = svg.export.export(svg.Document(4, 4), "svgz")
+    >>> data = svg.Document(4, 4).export("svgz")
     >>> svg.formats.reader(".svgz").read(data).root.tag
     'svg'
     """

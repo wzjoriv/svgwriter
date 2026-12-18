@@ -14,7 +14,7 @@ def _pages():
 
 
 def test_pdf_writes_one_page_per_document_with_its_own_size():
-    data = svg.export.export(_pages(), "pdf")
+    data = svg.Document.export_all(_pages(), "pdf")
     back = svg.formats.reader("pdf").read(data, page=None)
     assert [(p.root.get("width"), p.root.get("height")) for p in back] == [(200.0, 100.0), (100.0, 50.0)]
     assert back[0][0].get("fill") == "#ff0000"
@@ -22,22 +22,22 @@ def test_pdf_writes_one_page_per_document_with_its_own_size():
 
 
 def test_single_document_list_and_tuple_are_accepted():
-    assert svg.export.export((svg.Document(5, 5),), "pdf")[:5] == b"%PDF-"
+    assert svg.Document.export_all((svg.Document(5, 5),), "pdf")[:5] == b"%PDF-"
 
 
 def test_single_page_formats_refuse_lists():
     with pytest.raises(ValueError, match="multi-page"):
-        svg.export.export(_pages(), "png")
+        svg.Document.export_all(_pages(), "png")
     with pytest.raises(ValueError, match="no documents"):
-        svg.export.export([], "pdf")
+        svg.Document.export_all([], "pdf")
 
 
 def test_save_and_open_all(tmp_path):
-    path = svg.export.save(_pages(), tmp_path / "pages.pdf")
+    path = svg.Document.save_all(_pages(), tmp_path / "pages.pdf")
     pages = svg.Document.open_all(path)
     assert len(pages) == 2
     assert all(page.root._source_path == str(path) for page in pages)
-    assert len(svg.Document.open_all(svg.export.save(svg.Document(4, 4), tmp_path / "one.svg"))) == 1
+    assert len(svg.Document.open_all(svg.Document(4, 4).save(tmp_path / "one.svg"))) == 1
     with pytest.raises(ValueError, match="open_all"):
         svg.Document.open(path, page=None)
 
@@ -46,7 +46,7 @@ def test_time_applies_to_every_page():
     doc = svg.Document(100, 20)
     ball = doc.circle(10, 10, 5, fill="red")
     ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
-    back = svg.formats.reader("pdf").read(svg.export.export([doc, doc], "pdf", seconds=1.0), page=None)
+    back = svg.formats.reader("pdf").read(svg.Document.export_all([doc, doc], "pdf", seconds=1.0), page=None)
     assert all(page[0].bbox.x == pytest.approx(45, abs=1) for page in back)
 
 
@@ -58,7 +58,7 @@ def test_registry_flags():
 
 def test_pptx_one_slide_per_document_centred_on_the_largest_size():
     pptx = pytest.importorskip("pptx")
-    data = svg.export.export(_pages(), "pptx")
+    data = svg.Document.export_all(_pages(), "pptx")
     deck = pptx.Presentation(io.BytesIO(data))
     assert len(deck.slides) == 2
     assert (deck.slide_width, deck.slide_height) == (200 * 9525, 100 * 9525)
@@ -71,5 +71,5 @@ def test_pptx_one_slide_per_document_centred_on_the_largest_size():
 
 def test_pptx_open_all(tmp_path):
     pytest.importorskip("pptx")
-    path = svg.export.save(_pages(), tmp_path / "deck.pptx")
+    path = svg.Document.save_all(_pages(), tmp_path / "deck.pptx")
     assert len(svg.Document.open_all(path)) == 2

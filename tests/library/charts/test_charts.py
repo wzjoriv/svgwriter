@@ -175,7 +175,7 @@ def test_every_chart_kind_goes_through_every_exporter(kind: str) -> None:
             continue
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            assert svg.export.export(doc, name), name
+            assert doc.export(name), name
 
 
 def _has(name: str) -> bool:

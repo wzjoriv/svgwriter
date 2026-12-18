@@ -130,7 +130,7 @@ def test_pdf_srgb_output_intent_is_an_incremental_update():
 
 
 def test_pdf_cmyk_output_intent_names_the_print_condition(cmyk_profile):
-    data = svg.export.export([red(), red()], "pdf", icc=cmyk_profile)
+    data = svg.Document.export_all([red(), red()], "pdf", icc=cmyk_profile)
     assert b"/S /GTS_PDFX" in data and b"/N 4" in data and data.count(b"/Type /Page\n") == 2
     _check_xref(data)
 

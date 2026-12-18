@@ -71,7 +71,7 @@ def read_pdf(data: bytes, *, page: int = 0) -> Document:
     >>> from svgwriter.formats.export._vector._pdf_read import read_pdf
     >>> doc = svg.Document(20, 10)
     >>> _ = doc.rect(0, 0, 10, 10, fill="red")
-    >>> back = read_pdf(svg.export.export(doc, "pdf"))
+    >>> back = read_pdf(doc.export("pdf"))
     >>> back.root.get("width"), back[0].get("fill")
     (20.0, '#ff0000')
     """
@@ -158,7 +158,7 @@ def page_count(data: bytes) -> int:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.formats.export._vector._pdf_read import page_count
-    >>> page_count(svg.export.export([svg.Document(5, 5)] * 3, "pdf"))
+    >>> page_count(svg.Document.export_all([svg.Document(5, 5)] * 3, "pdf"))
     3
     """
     return len(_document_pages(data)[1])

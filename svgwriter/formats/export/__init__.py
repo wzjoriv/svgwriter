@@ -1,4 +1,4 @@
-"""File formats, found by name or file extension, and the functions that export, save and load through them.
+"""File formats, found by name or file extension; ``doc.save``, ``doc.export`` and ``Document.open`` go through them.
 
 Built in, out: SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, PPM, TIFF, PDF (vector, via skia), TikZ,
 EPS, DXF, HPGL, G-code, Excalidraw, GeoJSON, WKT, HTML, ICO and ICNS, plus video (MP4, WebM, MOV) when
@@ -16,17 +16,19 @@ Example
 >>> _ = doc.rect(0, 0, 20, 10, fill="teal")
 >>> {"svg", "png", "pdf", "tikz", "dxf"} <= set(svg.formats.list())
 True
->>> svg.export.export(doc, ".pdf")[:5]
+>>> doc.export(".pdf")[:5]
 b'%PDF-'
 """
 
 from __future__ import annotations
 
-from ._exchange import export, load, save
+from ._exchange import export as export  # plumbing behind Document.export/export_all, kept out of __all__
+from ._exchange import load as load  # plumbing behind Document.open, kept out of __all__
+from ._exchange import save as save  # plumbing behind Document.save/save_all, kept out of __all__
 from ._exchange import read_file as read_file  # plumbing for Document.open_all, kept out of __all__
 from ._units import dpi_scale as dpi_scale  # plumbing for Document.proof, kept out of __all__
 
-__all__ = ["export", "load", "save"]
+__all__: list[str] = []
 
 
 def load_formats() -> None:

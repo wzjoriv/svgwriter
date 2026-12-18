@@ -159,7 +159,7 @@ OBJECTS = _objects()
 def test_preview_is_svg_markup(name):
     markup = OBJECTS[name]._repr_svg_()
     assert markup.startswith("<svg")
-    assert svg.parse(markup).tag == "svg"
+    assert svg.io.parse(markup).tag == "svg"
 
 
 @pytest.mark.parametrize("name", list(OBJECTS))

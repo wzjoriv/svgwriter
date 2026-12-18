@@ -383,7 +383,7 @@ def test_other_formats_still_need_ffmpeg(tmp_path, monkeypatch) -> None:
 def test_video_format_is_timed_and_needs_a_duration_for_a_still() -> None:
     assert svg.formats.writer("x.mp4").timed and not svg.formats.writer("x.gif").timed
     with pytest.raises(ValueError, match="duration"):
-        svg.export.export(_doc(), "mp4")
+        _doc().export("mp4")
 
 
 @needs_ffmpeg

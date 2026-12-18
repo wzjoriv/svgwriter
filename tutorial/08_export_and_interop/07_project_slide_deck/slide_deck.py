@@ -186,6 +186,6 @@ sheet
 # %%
 if __name__ == "__main__":
     sheet.save("07_contact_sheet.svg")
-    svg.export.save(DECK, "07_field_trip.pdf")
+    svg.Document.save_all(DECK, "07_field_trip.pdf")
     if importlib.util.find_spec("pptx") is not None:
-        svg.export.save(DECK, "07_field_trip.pptx")
+        svg.Document.save_all(DECK, "07_field_trip.pptx")

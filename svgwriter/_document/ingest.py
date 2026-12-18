@@ -67,7 +67,7 @@ def to_element(item: Any) -> Any:
     if isinstance(item, Document):
         return _nested(_themed_root(item))
     if isinstance(item, str):
-        raise TypeError("add() takes elements, not strings; parse markup first: doc.add(svg.parse('<rect .../>'))")
+        raise TypeError("add() takes elements, not strings; parse markup first: doc.add(svg.io.parse('<rect .../>'))")
     converter = CONVERTERS.reader(item)
     if converter is None:
         return item

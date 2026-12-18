@@ -173,7 +173,7 @@ def to_cmyk(data: bytes, target: OutputProfile, *, intent: str | None = None,
     >>> from svgwriter.formats.export._vector._pdf_cmyk import to_cmyk
     >>> doc = svg.Document(4, 4)
     >>> _ = doc.rect(0, 0, 4, 4, fill="red")
-    >>> pdf = to_cmyk(svg.export.export(doc, "pdf"), output_profile(Profile.from_space(spaces.cmyk).to_bytes()))
+    >>> pdf = to_cmyk(doc.export("pdf"), output_profile(Profile.from_space(spaces.cmyk).to_bytes()))
     >>> content = __import__("zlib").decompress(pdf[pdf.index(b"stream") + 7:])
     >>> content.count(b" k"), content.count(b" rg")
     (1, 0)

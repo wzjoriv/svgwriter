@@ -122,7 +122,7 @@ def with_standard(data: bytes, standard: str, *, title: str | None = None, autho
     >>> import svgwriter as svg
     >>> from lcms2 import Profile, spaces
     >>> press = Profile.from_space(spaces.cmyk).to_bytes()
-    >>> data = svg.export.export(svg.Document(4, 4), "pdf", icc=press, standard="pdf/x-4")
+    >>> data = svg.Document(4, 4).export("pdf", icc=press, standard="pdf/x-4")
     >>> b"/GTS_PDFXVersion (PDF/X-4)" in data and b"/TrimBox" in data
     True
     """

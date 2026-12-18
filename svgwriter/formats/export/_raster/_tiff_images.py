@@ -94,7 +94,7 @@ def exact_images(document: Document, options: dict[str, Any], rendered: np.ndarr
     >>> doc = svg.Document(1, 1)
     >>> _ = doc.add(svg.Image(svg.Color(ink, space="cmyk"), 0, 0, 1, 1))
     >>> from svgwriter._internal._codecs._tiff import decode_tiff
-    >>> decode_tiff(svg.export.export(doc, "tiff", icc=press))[0].tolist()
+    >>> decode_tiff(doc.export("tiff", icc=press))[0].tolist()
     [[[26, 51, 77, 102]]]
     """
     from ....model.elements.structure import Image

@@ -52,7 +52,7 @@ def test_vector_exports_hold_every_item(format):
 def test_parsed_output_has_real_elements():
     batch = svg.batch.instances(svg.rect(0, 0, 2, 2), [10, 20, 30], 5, angle=[0, 10, 20])
     text = page(batch).to_string()
-    parsed = svg.parse(text)
+    parsed = svg.io.parse(text)
     assert [e.tag for e in parsed.iter() if e.tag == "use"] == ["use"] * 3
     assert 'xmlns:xlink="http://www.w3.org/1999/xlink"' in text
 

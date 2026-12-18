@@ -22,8 +22,8 @@ itself in the registry, ``svg.registry.format``, which also takes ``register(ins
 
 Notes
 -----
-The top-level package re-exports the sub-packages, so ``svg.export`` and ``svg.parse`` work without this
-path.
+The top-level package re-exports ``svg.io`` and ``svg.formats``; files go in and out through ``doc.save``,
+``doc.export`` and ``svg.Document.open``.
 
 Examples
 --------

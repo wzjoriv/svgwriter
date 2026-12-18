@@ -187,7 +187,7 @@ def test_output_is_plain_groups_and_clones_keep_layout():
     twin = card.clone()
     twin.gap = 10
     assert twin[1].bbox.x == 20 and b.bbox.x == 14
-    assert svg.parse(text).tag == "g"
+    assert svg.io.parse(text).tag == "g"
 
 
 def _keypad() -> svg.Document:
@@ -203,7 +203,7 @@ def test_exporters_keep_positions(fmt):
     if fmt == "pptx":
         pytest.importorskip("pptx")
     original = _keypad()
-    data = svg.export.export(original, fmt)
+    data = original.export(fmt)
     back = svg.formats.reader(fmt).read(data)
     if fmt == "pdf":
         back.root.set("viewBox", "0 0 120 80")

@@ -77,7 +77,7 @@ def test_spot_ink_round_trips_exactly(spot_press: bytes, press: bool) -> None:
     stop = svg.Color({"PANTONE 185 C": 1.0}, profile=spot_press)
     gradient = doc.add(svg.LinearGradient(svg.Stop(0, ink), svg.Stop(1, stop)))
     doc.rect(0, 0, 10, 5, fill=gradient)
-    pdf = svg.export.export(doc, "pdf", **({"icc": spot_press} if press else {}))
+    pdf = doc.export("pdf", **({"icc": spot_press} if press else {}))
     back = formats.reader("pdf").read(pdf)
     assert back[0].get("fill") == ink and back[0].get("stroke") == ink
     stops = [child.get("stop-color") for child in back.root.iter() if child.tag == "stop"]

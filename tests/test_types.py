@@ -116,7 +116,7 @@ def test_named_eases_take_underscores():
 def test_animations_start_on_an_event_object():
     rect = svg.rect(0, 0, 4, 4, id="r")
     rect.animate.on(svg.registry.event.get("click")).pulse()
-    assert "r.click" in svg.to_string(rect)
+    assert "r.click" in svg.io.to_string(rect)
 
 
 def test_types_exports_every_alias():

@@ -38,7 +38,7 @@ def _document(kind: str) -> str:
         doc.append(svg.rect(0, 0, 20, 20, style={"fill": PAINTS["ink"]}))
     else:
         doc.append(svg.rect(0, 0, 20, 20, fill=PAINTS[kind]))
-    return svg.parse(doc.to_string()).to_string() if kind == "legacy" else doc.to_string()
+    return svg.io.parse(doc.to_string()).to_string() if kind == "legacy" else doc.to_string()
 
 
 @pytest.mark.parametrize("kind", list(PAINTS))

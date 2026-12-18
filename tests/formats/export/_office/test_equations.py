@@ -116,7 +116,7 @@ def test_latex_remembers_its_source():
 
 def test_pptx_writes_an_editable_equation_where_the_formula_was():
     pptx = pytest.importorskip("pptx")
-    data = svg.export.export(_formula_doc(), "pptx")
+    data = _formula_doc().export("pptx")
     deck = pptx.Presentation(io.BytesIO(data))
     shapes = list(deck.slides[0].shapes)
     assert [s.name for s in shapes] == ["Rectangle 1", "Equation"]
@@ -136,7 +136,7 @@ def test_pptx_writes_an_editable_equation_where_the_formula_was():
 
 def test_pptx_equations_fall_back_to_their_characters(monkeypatch):
     pytest.importorskip("pptx")
-    data = svg.export.export(_formula_doc(), "pptx")
+    data = _formula_doc().export("pptx")
 
     def fail(*args, **kwargs):
         raise svg.errors.DiagramToolError("no engine")
@@ -151,13 +151,13 @@ def test_pptx_falls_back_to_outlines_when_the_source_does_not_convert():
     doc = svg.Document(100, 50)
     group = doc.add(svg.latex("x", engine="mathtext"))
     group.set("data-latex", r"\frac{1}")
-    shapes = list(pptx.Presentation(io.BytesIO(svg.export.export(doc, "pptx"))).slides[0].shapes)
+    shapes = list(pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0].shapes)
     assert shapes and all(s.name != "Equation" for s in shapes)
 
 
 def test_docx_floats_equations_over_the_shapes():
     docx = pytest.importorskip("docx")
-    data = svg.export.export(_formula_doc(), "docx")
+    data = _formula_doc().export("docx")
     docx.Document(io.BytesIO(data))
     body = etree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml"))
     paras = body.findall(f".//{M}oMathPara")
@@ -178,7 +178,7 @@ def test_docx_with_only_a_formula_writes_an_equation_paragraph():
     docx = pytest.importorskip("docx")
     doc = svg.Document(100, 40)
     doc.add(svg.latex("a^2 + b^2 = c^2", engine="mathtext"))
-    data = svg.export.export(doc, "docx")
+    data = doc.export("docx")
     out = docx.Document(io.BytesIO(data))
     assert not out.inline_shapes
     paragraph = out.paragraphs[0]._p

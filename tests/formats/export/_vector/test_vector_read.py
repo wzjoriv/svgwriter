@@ -64,8 +64,8 @@ def test_round_trip_dashes_and_fill_with_stroke(name: str) -> None:
 
 def test_load_and_save_through_registry(tmp_path) -> None:
     for suffix in (".pdf", ".eps", ".ps", ".tex", ".tikz"):
-        target = svg.export.save(drawing(), tmp_path / f"figure{suffix}")
-        assert len(svg.export.load(target)) == 4
+        target = drawing().save(tmp_path / f"figure{suffix}")
+        assert len(svg.Document.open(target)) == 4
 
 
 def pdf_file(pages: list[bytes], extra: list[bytes] = (), fonts: dict[str, str] | None = None) -> bytes:
@@ -119,10 +119,10 @@ class TestPdf:
     def test_page_option(self, tmp_path) -> None:
         path = tmp_path / "two.pdf"
         path.write_bytes(pdf_file([PAGE_ONE, b"0 g 0 0 5 5 re f"], [FORM]))
-        second = svg.export.load(path, page=1)
+        second = svg.Document.open(path, page=1)
         assert len(second) == 1 and second[0].bbox == pytest.approx(tuple(v * PT for v in (0, 45, 5, 5)))
         with pytest.raises(ValueError, match="page 2 out of range"):
-            svg.export.load(path, page=2)
+            svg.Document.open(path, page=2)
 
     def test_uncompressed_stream_without_catalog(self) -> None:
         data = (b"%PDF-1.1\n1 0 obj << /Type /Page /MediaBox [0 0 20 20] /Contents 2 0 R >> endobj\n"
@@ -190,7 +190,7 @@ class TestEps:
         doc = svg.Document(100, 80)
         original = doc.add(svg.Image(pixels, 20, 10, 36, 24, preserve_aspect_ratio="none"))
         original.matrix = svg.Matrix.rotate(angle, about=(38, 22))
-        back = formats.reader("eps").read(svg.export.export(doc, "eps"))
+        back = formats.reader("eps").read(doc.export("eps"))
         image = next(e for e in back.root.iter() if e.tag == "image")
         assert image.bbox == pytest.approx(original.bbox, abs=0.5)
         assert image.rgba()[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.02)
@@ -270,7 +270,7 @@ class TestPdfContent:
         doc = svg.Document(100, 60)
         doc.add(svg.Image(np.ones((4, 6, 3)) * [1, 0, 0], 10, 10, 30, 20))
         doc.circle(70, 30, 20, fill="teal").clip(svg.rect(60, 20, 30, 30))
-        back = formats.reader("pdf").read(svg.export.export(doc, "pdf"))
+        back = formats.reader("pdf").read(doc.export("pdf"))
         tags = [e.tag for e in back.root.iter()]
         assert "image" in tags and "clipPath" in tags
         image = next(e for e in back.root.iter() if e.tag == "image")

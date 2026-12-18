@@ -223,7 +223,7 @@ def device_pdf(data: bytes, table: DeviceTable | None, *, spot_only: bool = Fals
     >>> doc = svg.Document(4, 4)
     >>> _ = doc.rect(0, 0, 4, 4, fill=svg.Color([0, 0.6, 0.9, 0], space="cmyk"))
     >>> b"0 0.6 0.9 0 k" in __import__("zlib").decompress(
-    ...     (pdf := svg.export.export(doc, "pdf"))[pdf.index(b"stream") + 7:])
+    ...     (pdf := doc.export("pdf"))[pdf.index(b"stream") + 7:])
     True
     """
     from ._pdf_cmyk import ink_stream, kept_original

@@ -127,7 +127,7 @@ def _render_export(name: str, data: bytes | str, work: Path, document: Document)
         if rendered is not None:
             return rendered, "Ghostscript"
     if name == "tikz":
-        rendered = _latex(str(svg.export.export(document, "tikz", standalone=True)), work)
+        rendered = _latex(str(document.export("tikz", standalone=True)), work)
         if rendered is not None:
             return rendered, "pdflatex"
     if _readable(name):
@@ -180,7 +180,7 @@ def audit(document: Document, formats: list[str] | None = None) -> tuple[np.ndar
             work = Path(folder)
             try:
                 options = {"scale": SCALE} if name in RASTERS else {}
-                data = svg.export.export(document, name, **options)
+                data = document.export(name, **options)
                 result.exported, result.exported_by = _render_export(name, data, work, document)
                 if _readable(name):
                     raw = data.encode() if isinstance(data, str) else data

@@ -81,9 +81,9 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
     >>> import svgwriter as svg
     >>> doc = svg.Document(40, 20)
     >>> _ = doc.rect(0, 0, 40, 20, fill="teal")
-    >>> svg.export.export(doc, "pptx")[:2]
+    >>> doc.export("pptx")[:2]
     b'PK'
-    >>> deck = svg.export.export([doc, svg.Document(20, 20)], "pptx")
+    >>> deck = svg.Document.export_all([doc, svg.Document(20, 20)], "pptx")
     >>> len(svg.formats.reader("pptx").read(deck, slide=None))
     2
     """
@@ -127,7 +127,7 @@ def read_pptx(data: bytes, *, slide: int | None = 0) -> Document | list[Document
     >>> import svgwriter as svg
     >>> doc = svg.Document(40, 20)
     >>> _ = doc.circle(20, 10, 8, fill="red")
-    >>> back = svg.formats.reader("pptx").read(svg.export.export(doc, "pptx"))
+    >>> back = svg.formats.reader("pptx").read(doc.export("pptx"))
     >>> [e.tag for e in back]
     ['path']
     """
@@ -189,7 +189,7 @@ def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLB
     >>> import svgwriter as svg
     >>> doc = svg.Document(40, 20)
     >>> _ = doc.rect(0, 0, 40, 20, fill="teal")
-    >>> data = svg.export.export(doc, "docx")
+    >>> data = doc.export("docx")
     >>> b"<wps:wsp>" in zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml")
     True
     """
@@ -219,7 +219,7 @@ def xlsx(document: Document) -> bytes:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.export.export(svg.Document(40, 20), "xlsx")[:2]
+    >>> svg.Document(40, 20).export("xlsx")[:2]
     b'PK'
     """
     workbook_module = require("openpyxl")
@@ -275,7 +275,7 @@ def read_docx(data: bytes) -> Document:
     >>> import svgwriter as svg
     >>> doc = svg.Document(40, 20)
     >>> _ = doc.rect(0, 0, 40, 20, fill="teal")
-    >>> back = svg.formats.reader("docx").read(svg.export.export(doc, "docx"))
+    >>> back = svg.formats.reader("docx").read(doc.export("docx"))
     >>> [e.tag for e in back]
     ['path']
     """

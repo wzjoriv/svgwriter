@@ -126,7 +126,7 @@ class TestFiles:
     def test_html_holds_a_live_video(self, folder):
         doc = svg.Document(64, 32)
         doc.video(folder / "ramp.mp4", 4, 4, controls=True)
-        page = svg.export.export(doc, "html")
+        page = doc.export("html")
         assert "<video" in page and 'controls="controls"' in page
 
     def test_frames_in_order_share_one_decode(self, folder, monkeypatch):
@@ -142,5 +142,5 @@ class TestFiles:
     def test_plain_parse_keeps_the_group(self, folder):
         doc = svg.Document(64, 32)
         doc.video(folder / "ramp.mp4", 4, 4)
-        root = svg.parse(doc.to_string(), plain=True)
+        root = svg.io.parse(doc.to_string(), plain=True)
         assert root.find(svg.Video) is None and root.find(svg.Image) is not None

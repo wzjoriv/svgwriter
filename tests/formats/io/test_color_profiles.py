@@ -33,7 +33,7 @@ def test_ink_and_profile_colours_write_spec_and_profile() -> None:
 def test_reopen_is_exact_and_rewrites_the_same() -> None:
     doc = _document()
     text = doc.to_string()
-    root = svg.parse(text)
+    root = svg.io.parse(text)
     rect = _rect(root)
     assert rect.attributes["stroke"] == INK
     assert rect.attributes["fill"] == _rect(doc.root).attributes["fill"]
@@ -53,22 +53,22 @@ def test_style_colours_write_the_fallback() -> None:
 
 
 def test_legacy_profile_text_moves_to_ink_on_save() -> None:
-    root = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect fill="#f00 icc-color(nope, 1, 0, 0)"/></svg>')
+    root = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect fill="#f00 icc-color(nope, 1, 0, 0)"/></svg>')
     text = root.to_string()
     assert 'fill="#f00" svgwriter:fill-ink="icc-color(nope, 1, 0, 0)"' in text
-    assert _rect(svg.parse(text)).attributes["fill"] == "#f00 icc-color(nope, 1, 0, 0)"
+    assert _rect(svg.io.parse(text)).attributes["fill"] == "#f00 icc-color(nope, 1, 0, 0)"
     assert "icc-color" not in root.to_string(plain=True)
 
 
 def test_ink_attributes_are_not_component_data() -> None:
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        root = svg.parse(_document().to_string())
+        root = svg.io.parse(_document().to_string())
     assert not any(key.endswith("-ink") for key in _rect(root).attributes)
 
 
 def test_unknown_profile_stays_text() -> None:
-    root = svg.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect fill="#f00 icc-color(nope, 1, 0, 0)"/></svg>')
+    root = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect fill="#f00 icc-color(nope, 1, 0, 0)"/></svg>')
     assert isinstance(_rect(root).attributes["fill"], str)
 
 

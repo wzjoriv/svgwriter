@@ -125,7 +125,7 @@ def test_round_trip_keeps_position_and_page(fmt):
 
     doc = svg.Document(100, 50)
     doc.rect(10, 5, 20, 10, stroke="black", fill="none")
-    back = svg.formats.reader(fmt).read(svg.export.export(doc, fmt).encode())
+    back = svg.formats.reader(fmt).read(doc.export(fmt).encode())
     box = back[0].bbox
     assert (box.x, box.y, box.width, box.height) == pytest.approx((10, 5, 20, 10), abs=1e-3)
     assert (back.root.view_box.width, back.root.view_box.height) == pytest.approx((100, 50), abs=1e-3)
@@ -136,7 +136,7 @@ def test_hpgl_without_page_flips_about_drawing_top():
 
     doc = svg.Document(100, 50)
     doc.rect(10, 5, 20, 10, stroke="black", fill="none")
-    written = svg.export.export(doc, "hpgl")
+    written = doc.export("hpgl")
     back = svg.formats.reader("hpgl").read(written.encode())
     assert back[0].bbox.y == pytest.approx(5, abs=0.1) and back.root.get("height") == pytest.approx(50, abs=0.1)
     pageless = "".join(line for line in written.splitlines() if not line.startswith("IP"))

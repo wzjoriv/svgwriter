@@ -156,7 +156,7 @@ def test_png_and_pdf_draw_the_axes(flex, instance_cache):
     def ink(settings: object, fmt: str) -> bytes:
         doc = svg.Document(120, 100)
         doc.text("A", x=0, y=80, font_family=flex, font_size=100, font_variation_settings=settings)
-        return svg.export.export(doc, fmt)
+        return doc.export(fmt)
 
     assert ink(None, "png") != ink({"GRAD": 100}, "png")
     assert ink(None, "pdf") != ink({"GRAD": 100}, "pdf")

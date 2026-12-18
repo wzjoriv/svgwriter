@@ -45,7 +45,7 @@ class TestT:
         )
 
     def test_parsed_transform_is_kept_until_changed(self) -> None:
-        r = svg.parse('<rect transform="translate(1) translate(2)"/>')
+        r = svg.io.parse('<rect transform="translate(1) translate(2)"/>')
         assert str(r.get("transform")) == "translate(1) translate(2)" and r.matrix.isclose("translate(3)")
         r.rotate(0)
         assert str(r.get("transform")) == "translate(3)"
@@ -330,7 +330,7 @@ class TestNumpy:
         assert svg.Polygon().points.shape == (0, 2) and svg.Polygon().bbox is None
 
     def test_parsed_points_become_arrays_and_compare(self) -> None:
-        p = svg.parse('<polygon points="1,2 3,4"/>')
+        p = svg.io.parse('<polygon points="1,2 3,4"/>')
         assert p.points.tolist() == [[1, 2], [3, 4]]
         assert svg.Polygon([(1, 2), (3, 4)]).attributes == svg.Polygon([(1, 2), (3, 4)]).attributes
 

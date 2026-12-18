@@ -116,12 +116,12 @@ class TestRoundTrip:
         img = svg.Image(data)
         text = str(img)
         assert 'xlink:href="data:image/png;base64,' in text
-        back = svg.parse(text)
+        back = svg.io.parse(text)
         assert isinstance(back.pixels, Pixels) and np.allclose(back.rgba(), img.rgba(), atol=1 / 255)
 
     def test_unmodified_parsed_uri_is_written_verbatim(self) -> None:
         uri = svg.Image(np.zeros((1, 1, 3))).pixels.svg_value()
-        img = svg.parse(f'<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{uri}"/>')
+        img = svg.io.parse(f'<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{uri}"/>')
         assert img.pixels is not None and img.pixels.svg_value() == uri
 
     def test_open_file_and_encode(self, tmp_path) -> None:

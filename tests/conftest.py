@@ -42,7 +42,7 @@ def wellformed(text: str) -> ET.Element:
 
 def roundtrip(element: Element, **options: object) -> tuple[str, str]:
     first = element.to_string(**options)
-    second = svg.parse(first).to_string(**options)
+    second = svg.io.parse(first).to_string(**options)
     return first, second
 
 

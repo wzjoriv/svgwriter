@@ -311,7 +311,7 @@ svg.registry.profile("press", Profile("Coated CMYK"))      # or a path such as "
 ink = svg.Color("tomato").to(profile="press")
 poster = svg.Document(100, 100)
 poster.rect(0, 0, 100, 100, fill=ink)
-pdf = svg.export.export(poster, "pdf", icc="press", standard="pdf/x-4")   # the press is the output intent
+pdf = poster.export("pdf", icc="press", standard="pdf/x-4")   # the press is the output intent
 ```
 
 Packages ship spaces and profiles through the `svgwriter.color_space` and `svgwriter.profile` entry

@@ -60,7 +60,7 @@ def geojson(document: Document, *, indent: int | None = None, **options: Any) ->
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 4, 4, id="field")
-    >>> '"id": "field"' in svg.export.export(doc, "geojson")
+    >>> '"id": "field"' in doc.export("geojson")
     True
     """
     from ....library.geo import features
@@ -116,7 +116,7 @@ def wkt(document: Document, **options: Any) -> str:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.rect(0, 0, 4, 2)
-    >>> svg.export.export(doc, "wkt", flip=False)
+    >>> doc.export("wkt", flip=False)
     'POLYGON ((0 0, 4 0, 4 2, 0 2, 0 0))'
     """
     from ....library.geo import geometry, to_wkt

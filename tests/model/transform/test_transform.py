@@ -127,7 +127,7 @@ class TestReadableTransformText:
         import svgwriter as svg
 
         circle = svg.circle(50, 50, 10).translate(20, 0).rotate(45)
-        again = svg.parse(f'<svg xmlns="http://www.w3.org/2000/svg">{circle}</svg>')[0]
+        again = svg.io.parse(f'<svg xmlns="http://www.w3.org/2000/svg">{circle}</svg>')[0]
         assert svg.Transform.from_string(again.get("transform")).to_matrix().to_tuple() == pytest.approx(
             circle.matrix.to_tuple(), abs=1e-3)
 

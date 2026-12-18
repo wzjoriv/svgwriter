@@ -58,7 +58,7 @@ def html_page(document: Document, *, title: str | None = None, background: str =
     >>> import svgwriter as svg
     >>> doc = svg.Document(40, 20)
     >>> _ = doc.rect(0, 0, 40, 20, id="box", fill="teal")
-    >>> page = svg.export.export(doc, "html", handlers={"box": {"click": "this.style.fill = 'red'"}})
+    >>> page = doc.export("html", handlers={"box": {"click": "this.style.fill = 'red'"}})
     >>> page.startswith("<!doctype html>"), "addEventListener" in page
     (True, True)
     """
@@ -98,7 +98,7 @@ def read_html(data: bytes) -> Document:
     >>> import svgwriter as svg
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.circle(5, 5, 4)
-    >>> [e.tag for e in read_html(svg.export.export(doc, "html").encode())]
+    >>> [e.tag for e in read_html(doc.export("html").encode())]
     ['circle']
     """
     from ...document import Document
