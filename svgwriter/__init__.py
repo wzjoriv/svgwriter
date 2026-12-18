@@ -52,7 +52,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from . import errors, types
+from . import errors
 from ._document.guides import Guide
 from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
@@ -219,7 +219,7 @@ from .model.units import (
 from .tools.show import show
 
 if TYPE_CHECKING:
-    from . import ops
+    from . import ops, types
     from ._internal._platform import capabilities
     from .formats.io.parser import Strictness
     from .library import charts, geo, graphs, math, path_effects, scene3d
@@ -238,6 +238,7 @@ __author__ = "Josue N Rivera"
 _LAZY: dict[str, tuple[str, str | None]] = {
     "capabilities": ("_internal._platform", "capabilities"),
     "ops": ("ops", None),
+    "types": ("types", None),
     "charts": ("library.charts", None),
     "geo": ("library.geo", None),
     "graphs": ("library.graphs", None),
