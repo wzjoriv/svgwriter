@@ -13,7 +13,8 @@ from ._layout import Layout
 from ._lengths import is_percent
 from ._measure import _child_bbox, move
 from ._sizing import constrain, prepare
-from ._stack import Spacer, check_choice
+from ._spacer import Spacer
+from ._stack import check_choice
 
 if TYPE_CHECKING:
     from ...types import Child

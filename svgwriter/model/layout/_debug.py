@@ -14,7 +14,7 @@ from ..transform.matrix import Matrix
 from ._constants import DEBUG_CLASS, DEBUG_COLORS, DEBUG_FONT_SIZE, DEBUG_OPACITY, TOLERANCE, TRACKS
 from ._lengths import Edges
 from ._pins import pin_points
-from ._stack import Spacer
+from ._spacer import Spacer
 
 if TYPE_CHECKING:
     from ._grid import Grid

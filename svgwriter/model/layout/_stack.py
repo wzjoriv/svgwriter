@@ -6,37 +6,30 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
-from ..._internal._component import component, keeps_constructor, listed
-from ..elements import Group
+from ..._internal._component import listed
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import (
     ALIGN_SHARE,
     ALIGNMENTS,
-    CENTER,
     DISTRIBUTIONS,
-    END,
-    SPACE_AROUND,
-    SPACE_BETWEEN,
-    SPACE_EVENLY,
-    SPACER_GROW,
     STACK_ALIGN,
     START,
     STRETCH,
-    TOLERANCE,
     VISUAL,
 )
+from ._flow import SLOT_EXTRA, StackFlow, distribution
 from ._layout import Layout
 from ._lengths import resolve
 from ._measure import _child_bbox, move, resizable, resize
 from ._sizing import clamp, constrain, limits, prepare, wraps
+from ._spacer import Spacer
 
 if TYPE_CHECKING:
     from ...types import Child, LayoutLength, LayoutMeasure
 
-__all__ = ["HStack", "Spacer", "Stack", "VStack", "check_choice"]
+__all__ = ["HStack", "Stack", "VStack", "check_choice"]
 
-SLOT_EXTRA = "_layout_slot_extra"
 C = TypeVar("C", bound=str)
 
 
@@ -76,86 +69,7 @@ def check_choice(value: str, choices: tuple[C, ...], what: str) -> C:
     return choices[choices.index(spelled)]
 
 
-@component("spacer")
-class Spacer(Group):
-    """Flexible empty space in a stack: spacers share the free space along the main axis.
-
-    Parameters
-    ----------
-    grow : float, optional
-        This spacer's share relative to the other spacers. Defaults to 1.
-
-    Notes
-    -----
-    A stack with spacers fills its fixed size, so its ``justify`` has nothing left to
-    distribute. In the output a spacer is an empty ``<g/>``.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)
-    >>> _ = svg.HStack(a, svg.Spacer(), b, width=100)
-    >>> b.bbox.x
-    90.0
-    """
-
-    def __init__(self, grow: float = SPACER_GROW, **kwargs: Any) -> None:
-        super().__init__(**kwargs)
-        self.grow = grow
-
-    def to_params(self) -> dict[str, Any] | None:
-        """The current share, as the constructor takes it (saved in files).
-
-        Returns
-        -------
-        dict or None
-            ``{"grow": ...}``; None for a subclass with its own constructor.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> svg.Spacer(2).to_params()
-        {'grow': 2.0}
-        """
-        return {"grow": self.grow} if keeps_constructor(self) else None
-
-    @property
-    def grow(self) -> float:
-        """Share of the free space, relative to the other spacers.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> svg.Spacer(2).grow
-        2.0
-        """
-        return self._grow
-
-    @grow.setter
-    def grow(self, value: float) -> None:
-        if value < 0:
-            raise ValueError(f"a spacer's grow cannot be negative, got {value}")
-        self._grow = float(value)
-
-
-def _distribution(justify: str, free: float, count: int) -> tuple[float, float]:
-    """Leading space and extra space between items for *justify* (negative free space falls back like CSS)."""
-    if free < 0 and justify in (SPACE_BETWEEN, SPACE_AROUND, SPACE_EVENLY):
-        justify = START if justify == SPACE_BETWEEN else CENTER
-    if justify == CENTER:
-        return free / 2, 0.0
-    if justify == END:
-        return free, 0.0
-    if justify == SPACE_BETWEEN:
-        return 0.0, free / (count - 1) if count > 1 else 0.0
-    if justify == SPACE_AROUND:
-        return free / count / 2, free / count
-    if justify == SPACE_EVENLY:
-        return free / (count + 1), free / (count + 1)
-    return 0.0, 0.0
-
-
-class Stack(Layout):
+class Stack(Layout, StackFlow):
     """Children in a row or column, with a gap, alignment across and distribution along the axis.
 
     Use :class:`VStack` or :class:`HStack`; see :class:`Layout` for `padding`, `width`, `height`
@@ -318,7 +232,7 @@ class Stack(Layout):
         along = given_along if given_along is not None else content
         free = along - content
         growth = sum(grow for child, _, grow in entries if isinstance(child, Spacer))
-        lead, extra = (0.0, 0.0) if growth else _distribution(self._justify, free, len(entries))
+        lead, extra = (0.0, 0.0) if growth else distribution(self._justify, free, len(entries))
         origin = (pad.left, pad.top)
         cursor = origin[main] + lead
         for (child, box, grow), size in zip(entries, sizes, strict=True):
@@ -331,64 +245,6 @@ class Stack(Layout):
             move(child, box, *((cursor, offset) if main == 0 else (offset, cursor)))
             cursor += length + gap + extra + child.__dict__.get(SLOT_EXTRA, 0.0)
         return (along, across) if main == 0 else (across, along)
-
-    def _wrap_to_siblings(self, entries: list[list[Any]], given: tuple[float | None, float | None], scale: float,
-                          measure: LayoutMeasure) -> None:
-        """In a column sized by its content, wrap text blocks to the widest other child instead of widening it."""
-        wrapping = [entry for entry in entries if entry[1] is not None and wraps(entry[0])]
-        others = [entry[1].width for entry in entries if entry[1] is not None and not wraps(entry[0])]
-        if not wrapping or not others:
-            return
-        room = max(others)
-        for entry in wrapping:
-            if entry[1].width > room + TOLERANCE:
-                floor = entry[0]._narrowest(0)
-                entry[1] = constrain(entry[0], entry[1], given, scale, measure, (max(room, floor), None))
-
-    def _content(self, entries: list[list[Any]], gap: float) -> float:
-        main = self.axis
-        lengths = [0.0 if box is None else (box.width, box.height)[main] for _, box, _ in entries]
-        lengths = [length + child.__dict__.get(SLOT_EXTRA, 0.0) for (child, _, _), length in zip(entries, lengths,
-                                                                                                   strict=True)]
-        return sum(lengths) + gap * max(len(entries) - 1, 0)
-
-    def _flex(self, entries: list[list[Any]], free: float, given: tuple[float | None, float | None], scale: float,
-              measure: LayoutMeasure) -> None:
-        """Narrow text blocks into the room when the content is longer than the stack (*free* negative)."""
-        main = self.axis
-        for child, _, _ in entries:
-            child.__dict__.pop(SLOT_EXTRA, None)
-        if free >= -TOLERANCE:
-            return
-        narrowing = [entry for entry in entries if entry[1] is not None and wraps(entry[0])]
-        room = {}
-        for entry in narrowing:
-            length = (entry[1].width, entry[1].height)[main]
-            floor = max(entry[0]._narrowest(main), limits(entry[0], main, given[main], scale)[0])
-            room[id(entry[0])] = max(length - floor, 0.0)
-        total = sum(room.values())
-        if total <= TOLERANCE:
-            return
-        take = min(-free, total)
-        for entry in narrowing:
-            self._lengthen(entry, -take * room[id(entry[0])] / total, given, measure)
-
-    def _lengthen(self, entry: list[Any], amount: float, given: tuple[float | None, float | None],
-                  measure: LayoutMeasure) -> None:
-        if abs(amount) <= TOLERANCE:
-            return
-        main = self.axis
-        child, box = entry[0], entry[1]
-        if not resizable(child):
-            object.__setattr__(child, SLOT_EXTRA, amount)
-            return
-        length = (box.width, box.height)[main] + amount
-        sides: list[float | None] = [None, None]
-        sides[main] = length
-        resize(child, box, sides[0], sides[1])
-        measured = _child_bbox(child, measure) if wraps(child) else None
-        entry[1] = measured if measured is not None else BBox(
-            box.x, box.y, *((length, box.height) if main == 0 else (box.width, length)))
 
 
 @listed("hstack")

@@ -4,11 +4,13 @@ Filled symbol presets: heart, callout, cross and rounded rectangles.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._pathbuilder import PathBuilder
 from ...model.elements.shapes import Path, Polygon
 from ...model.pathdata.data import BBox
+from ...model.units.lengths import Length
 from ..registry import shape
 from ._callouts import Outline, outline_data
 from ._constants import (
@@ -21,7 +23,7 @@ from ._constants import (
 )
 
 if TYPE_CHECKING:
-    from ...types import NumbersLike, PointLike
+    from ...types import NumbersLike, PointLike, RadiusLike
 
 __all__ = ["callout", "corner_radii", "cross", "heart", "rounded_rect"]
 
@@ -247,7 +249,7 @@ def cross(cx: float, cy: float, size: float, *, thickness: float | None = None, 
     return Polygon([(cx + dx, cy + dy) for dx, dy in outline], **kwargs)
 
 
-def corner_radii(width: float, height: float, radius: float | tuple[float, float, float, float]) -> tuple[float, ...]:
+def corner_radii(width: float, height: float, radius: RadiusLike) -> tuple[float, float, float, float]:
     """The four corner radii (top left, top right, bottom right, bottom left), shrunk together like CSS
     ``border-radius`` when two on one side add up to more than that side.
 
@@ -255,13 +257,14 @@ def corner_radii(width: float, height: float, radius: float | tuple[float, float
     ----------
     width, height : float
         The rectangle's size.
-    radius : float or tuple of 4 floats
-        One radius for every corner, or one per corner.
+    radius : length or sequence of 4 lengths
+        One radius for every corner, or one per corner; lengths are user units, strings such as ``"2mm"``
+        or :class:`~svgwriter.Length`.
 
     Returns
     -------
     tuple of 4 floats
-        The radii that fit.
+        The radii that fit, in user units.
 
     Raises
     ------
@@ -275,8 +278,11 @@ def corner_radii(width: float, height: float, radius: float | tuple[float, float
     (20.0, 20.0, 20.0, 20.0)
     >>> corner_radii(100, 40, (10, 0, 5, 0))
     (10.0, 0.0, 5.0, 0.0)
+    >>> corner_radii(100, 40, ("0.25in", 0, 0, "0.125in"))
+    (24.0, 0.0, 0.0, 12.0)
     """
-    radii = (float(radius),) * 4 if isinstance(radius, (int, float)) else tuple(float(r) for r in radius)
+    parts = (radius,) * 4 if isinstance(radius, str) or not isinstance(radius, Sequence) else tuple(radius)
+    radii = tuple(Length.parse(part).to_user_units() for part in parts)
     if len(radii) != 4:  # noqa: PLR2004
         raise ValueError(f"give one radius or four (top left, top right, bottom right, bottom left), got {len(radii)}")
     if min(radii) < 0:
@@ -285,12 +291,12 @@ def corner_radii(width: float, height: float, radius: float | tuple[float, float
     sides = ((width, top_left + top_right), (width, bottom_left + bottom_right),
              (height, top_left + bottom_left), (height, top_right + bottom_right))
     factor = min([1.0, *(side / total for side, total in sides if total > 0)])
-    return tuple(r * factor for r in radii)
+    return top_left * factor, top_right * factor, bottom_right * factor, bottom_left * factor
 
 
 @shape(role="box")
 def rounded_rect(x: float, y: float, width: float, height: float, *,
-                 radius: float | tuple[float, float, float, float] = 0, **kwargs: Any) -> Path:
+                 radius: RadiusLike = 0, **kwargs: Any) -> Path:
     """Build a rectangle with round corners, each corner its own radius if you like.
 
     Parameters
@@ -299,9 +305,10 @@ def rounded_rect(x: float, y: float, width: float, height: float, *,
         Top-left corner.
     width, height : float
         Size.
-    radius : float or tuple of 4 floats, optional
-        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``. Radii that do
-        not fit shrink together, as CSS ``border-radius`` does. Defaults to 0, square corners.
+    radius : length or sequence of 4 lengths, optional
+        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)`` in CSS order, each
+        a number of user units, a length string such as ``"2mm"`` or a :class:`~svgwriter.Length`. Radii that
+        do not fit shrink together, as CSS ``border-radius`` does. Defaults to 0, square corners.
     **kwargs
         Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.
 
@@ -330,6 +337,8 @@ def rounded_rect(x: float, y: float, width: float, height: float, *,
     >>> pill = svg.paths.rounded_rect(0, 0, 80, 40, radius=100)
     >>> round(pill.bbox.height, 6)
     40.0
+    >>> str(svg.paths.rounded_rect(0, 0, 80, 40, radius=("0.25in", 0, 0, 0)).d)
+    'M24 0 L80 0 L80 40 L0 40 L0 24 A24 24 0 0 1 24 0 Z'
     """
     top_left, top_right, bottom_right, bottom_left = corner_radii(width, height, radius)
     right, bottom = x + width, y + height

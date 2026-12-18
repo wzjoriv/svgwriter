@@ -19,7 +19,8 @@ from ._layout import Layout
 from ._lengths import pair
 from ._measure import _child_bbox, move, resizable, resize
 from ._sizing import clamp, constrain, limits, prepare
-from ._stack import Spacer, check_choice
+from ._spacer import Spacer
+from ._stack import check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
 if TYPE_CHECKING:
