@@ -12,7 +12,7 @@ before those turned towards the camera, which is right from anywhere. And the tr
 coordinates and depends on the geometry only, so it is cached and reused while just the camera moves.
 
 Coplanar faces of different meshes share a node and paint by mesh ``render_order``, then material
-``priority``, so a decal laid on a wall wins.
+``render_order``, so a decal laid on a wall wins.
 """
 
 from __future__ import annotations
@@ -141,7 +141,7 @@ def face_planes(polygons: np.ndarray) -> np.ndarray:
 
 
 def geometry_key(parts: list[tuple[np.ndarray, np.ndarray, np.ndarray, float, float]]) -> str:
-    """A digest of meshes as ``(vertices, faces, world matrix, render order, priority)``: equal digests, same tree.
+    """A digest of meshes as ``(vertices, faces, world matrix, mesh render order, material render order)``: equal digests, same tree.
 
     Examples
     --------
@@ -152,8 +152,8 @@ def geometry_key(parts: list[tuple[np.ndarray, np.ndarray, np.ndarray, float, fl
     (True, 32)
     """
     digest = hashlib.blake2b(digest_size=16)
-    for vertices, faces, matrix, render_order, priority in parts:
-        for array in (vertices, faces, matrix, np.array([render_order, priority], dtype=float)):
+    for vertices, faces, matrix, mesh_order, material_order in parts:
+        for array in (vertices, faces, matrix, np.array([mesh_order, material_order], dtype=float)):
             digest.update(np.ascontiguousarray(array).tobytes())
             digest.update(str(array.shape).encode())
     return digest.hexdigest()

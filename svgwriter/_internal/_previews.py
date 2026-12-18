@@ -482,7 +482,7 @@ def _registry_sample(registry: Any, name: str) -> Any:
         return ring.path_effect(name)
     if kind == "size":
         return page_picture(entry)
-    if kind in ("shape_3d", "material"):
+    if kind in ("shape3d", "material"):
         return entry().__svgwriter__()
     if kind == "component":
         return registry.preview(name)

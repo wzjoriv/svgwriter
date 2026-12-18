@@ -33,7 +33,7 @@ class Track3D:
 
     Parameters
     ----------
-    kind : {"rotate_3d", "translate_3d", "perspective"}
+    kind : {"rotate3d", "translate3d", "perspective"}
         The operation.
     amount : tuple of float
         ``(x, y, z, degrees)``, ``(dx, dy, dz)`` or ``(distance,)``.
@@ -52,7 +52,7 @@ class Track3D:
     --------
     >>> from svgwriter.model.elements.animation import Ease
     >>> from svgwriter._internal._animation._space import Track3D
-    >>> turn = Track3D("rotate_3d", (0, 1, 0, 60), (0.0, 0.0), 0.0, 1.0, Ease("linear"), True, 1.0)
+    >>> turn = Track3D("rotate3d", (0, 1, 0, 60), (0.0, 0.0), 0.0, 1.0, Ease("linear"), True, 1.0)
     >>> turn.matrix_at(1.0).map(10, 0)
     Point(x=5.0, y=0.0)
     """
@@ -75,10 +75,10 @@ class Track3D:
         """The operation at *progress* (0 to 1), about the pivot."""
         from ...model.transform.matrix3d import Matrix3D
 
-        if self.kind == "rotate_3d":
+        if self.kind == "rotate3d":
             x, y, z, degrees = self.amount
-            op = Matrix3D.rotate_3d(x, y, z, degrees * progress)
-        elif self.kind == "translate_3d":
+            op = Matrix3D.rotate3d(x, y, z, degrees * progress)
+        elif self.kind == "translate3d":
             op = Matrix3D.translate(*(v * progress for v in self.amount))
         else:
             op = Matrix3D((1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0,
@@ -131,7 +131,7 @@ def play_tracks(root: Element, time: float) -> None:
     for node in root.iter():
         tracks = node.__dict__.pop(MOTION_3D, None)
         if tracks:
-            node.matrix_3d = state_at(node.matrix_3d, tracks, time)  # type: ignore[attr-defined]
+            node.matrix3d = state_at(node.matrix3d, tracks, time)  # type: ignore[attr-defined]
 
 
 def _schedule(tracks: list[Track3D]) -> tuple[list[float], float, float, dict[str, str]]:
@@ -240,7 +240,7 @@ def sampled_states(element: Element) -> list[Matrix3D]:
 
 def _states(element: Element) -> tuple[list[Matrix3D], dict[str, str]]:
     tracks: list[Track3D] = element.__dict__[MOTION_3D]
-    base = element.matrix_3d  # type: ignore[attr-defined]
+    base = element.matrix3d  # type: ignore[attr-defined]
     times, begin, span, extra = _schedule(tracks)
     timing = {"begin": f"{begin:g}s", "dur": f"{span:g}s", "keyTimes": _key_times(times, begin, span), **extra}
     return [state_at(base, tracks, t) for t in times], timing

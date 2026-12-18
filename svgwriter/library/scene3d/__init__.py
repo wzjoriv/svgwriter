@@ -21,7 +21,7 @@ View3D
 Functions
 ---------
 box, sphere, plane
-    Mesh primitives centered on the origin (also ``svg.registry.shape_3d``).
+    Mesh primitives centered on the origin (also ``svg.registry.shape3d``).
 
 Notes
 -----

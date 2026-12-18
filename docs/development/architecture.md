@@ -33,7 +33,7 @@ Every extension point is one generic `Registry`: `register` (decorator or call),
 "did you mean" errors on unknown names, and plugins loaded lazily from the entry-point group
 `svgwriter.<kind>`. Each kind is reached as `svg.registry.<kind>`: effect, filter, path_effect, animation
 (keyframe and per-frame), shape, size, pattern, gradient, marker, interaction, interpolator, font, event,
-converter, format, theme, renderer, project_preset, component, callout, material, shape_3d, color_space,
+converter, format, theme, renderer, project_preset, component, callout, material, shape3d, color_space,
 profile, clipboard_format.
 
 A third-party package registers through its entry points the same way the built-ins register, so both are

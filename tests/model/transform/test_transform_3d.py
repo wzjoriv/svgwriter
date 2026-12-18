@@ -20,7 +20,7 @@ def _close(a: object, b: object, tol: float = 1e-9) -> bool:
 
 @pytest.mark.parametrize("make", [
     lambda: Matrix3D.rotate_x(33), lambda: Matrix3D.rotate_y(-71), lambda: Matrix3D.rotate_z(12),
-    lambda: Matrix3D.rotate_3d(1, 2, 3, 40), lambda: Matrix3D.translate(1, 2, 3), lambda: Matrix3D.scale(2, 3, 4),
+    lambda: Matrix3D.rotate3d(1, 2, 3, 40), lambda: Matrix3D.translate(1, 2, 3), lambda: Matrix3D.scale(2, 3, 4),
     lambda: Matrix3D.perspective(250) @ Matrix3D.rotate_y(30),
 ])
 def test_inverse_round_trips(make) -> None:
@@ -38,9 +38,9 @@ def test_rotations_follow_css() -> None:
 
 
 def test_rotate_3d_axis_matches_named_axes() -> None:
-    assert _close(Matrix3D.rotate_3d(0, 2, 0, 25), Matrix3D.rotate_y(25))
+    assert _close(Matrix3D.rotate3d(0, 2, 0, 25), Matrix3D.rotate_y(25))
     with pytest.raises(ValueError):
-        Matrix3D.rotate_3d(0, 0, 0, 10)
+        Matrix3D.rotate3d(0, 0, 0, 10)
 
 
 def test_perspective_matches_css() -> None:
@@ -89,22 +89,22 @@ def test_depth_survives_later_turns() -> None:
     # a 2D-flattened rotate_x then rotate_y would lose the depth rotate_x made; 3D keeps it
     r = svg.rect(-5, -5, 10, 10).rotate_x(90, about=(0, 0)).rotate_y(90, about=(0, 0))
     expected = Matrix3D.rotate_y(90) @ Matrix3D.rotate_x(90)
-    assert _close(r.matrix_3d, expected)
-    assert _close(r.matrix_3d.map(0, 5), (5.0, 0.0))
+    assert _close(r.matrix3d, expected)
+    assert _close(r.matrix3d.map(0, 5), (5.0, 0.0))
 
 
 def test_2d_moves_compose_with_3d() -> None:
     r = svg.rect(0, 0, 10, 10).rotate_y(30).translate(5, 0).scale(2, about=(0, 0))
     expected = (Matrix3D.scale(2) @ Matrix3D.translate(5, 0)
                 @ Matrix3D.translate(5, 5) @ Matrix3D.rotate_y(30) @ Matrix3D.translate(-5, -5))
-    assert _close(r.matrix_3d, expected)
+    assert _close(r.matrix3d, expected)
     assert r.matrix == expected.to_matrix()
 
 
 def test_local_frame_and_pivots() -> None:
     a = svg.rect(0, 0, 10, 10).translate(10, 0).rotate_y(40, local=True)
     b = svg.rect(0, 0, 10, 10).rotate_y(40).translate(10, 0)
-    assert _close(a.matrix_3d, b.matrix_3d)
+    assert _close(a.matrix3d, b.matrix3d)
     edge = svg.rect(0, 0, 10, 10).rotate_y(80, about="left")
     assert edge.bbox.x == pytest.approx(0.0)
 
@@ -112,36 +112,36 @@ def test_local_frame_and_pivots() -> None:
 def test_z_moves_and_depth_scale() -> None:
     near = svg.rect(0, 0, 10, 10).translate_z(50).perspective(100, about=(0, 0))
     assert near.bbox == svg.BBox(0, 0, 20, 20)
-    assert svg.rect(0, 0, 2, 2).translate_3d(5, 5, 9).bbox == svg.BBox(5, 5, 2, 2)
+    assert svg.rect(0, 0, 2, 2).translate3d(5, 5, 9).bbox == svg.BBox(5, 5, 2, 2)
     assert svg.rect(0, 0, 10, 10).rotate_y(90).scale_z(2).rotate_y(-90).bbox.width == pytest.approx(20)
-    assert svg.rect(0, 0, 10, 10).scale_3d(2, 1, 5, about=(0, 0)).bbox == svg.BBox(0, 0, 20, 10)
+    assert svg.rect(0, 0, 10, 10).scale3d(2, 1, 5, about=(0, 0)).bbox == svg.BBox(0, 0, 20, 10)
 
 
 def test_rotate_z_is_rotate() -> None:
     assert svg.rect(0, 0, 4, 2).rotate_z(30).matrix == svg.rect(0, 0, 4, 2).rotate(30).matrix
-    assert _close(svg.rect(0, 0, 4, 2).rotate_x(10).rotate_z(30).matrix_3d,
-                  svg.rect(0, 0, 4, 2).rotate_x(10).rotate(30).matrix_3d)
+    assert _close(svg.rect(0, 0, 4, 2).rotate_x(10).rotate_z(30).matrix3d,
+                  svg.rect(0, 0, 4, 2).rotate_x(10).rotate(30).matrix3d)
 
 
 def test_matrix_3d_property_apply_and_reset() -> None:
     m = Matrix3D.rotate_x(20)
     r = svg.rect(0, 0, 4, 4)
-    r.matrix_3d = m
-    assert r.matrix_3d == m
+    r.matrix3d = m
+    assert r.matrix3d == m
     s = svg.rect(0, 0, 4, 4).apply(m)
-    assert s.matrix_3d == m
-    assert (m @ svg.rect(0, 0, 4, 4)).matrix_3d == m
+    assert s.matrix3d == m
+    assert (m @ svg.rect(0, 0, 4, 4)).matrix3d == m
     r.reset()
-    assert r.matrix.is_identity and r.matrix_3d.is_identity
-    r.matrix_3d = svg.Matrix.translate(1, 1)
+    assert r.matrix.is_identity and r.matrix3d.is_identity
+    r.matrix3d = svg.Matrix.translate(1, 1)
     assert r.matrix == svg.Matrix.translate(1, 1)
     with pytest.raises(TypeError):
-        r.matrix_3d = "rotateX(20deg)"  # type: ignore[assignment]
+        r.matrix3d = "rotateX(20deg)"  # type: ignore[assignment]
 
 
 def test_clone_keeps_3d() -> None:
     card = svg.rect(0, 0, 10, 10).rotate_y(30).perspective(90)
-    assert card.clone().matrix_3d == card.matrix_3d
+    assert card.clone().matrix3d == card.matrix3d
 
 
 def test_perspective_bbox_encloses_projection() -> None:
@@ -248,7 +248,7 @@ def test_animation_plays_exactly() -> None:
     assert doc.at(0).root.children[0].bbox.width == pytest.approx(20)
     assert doc.at(1).root.children[0].bbox.width == pytest.approx(20 * math.cos(math.radians(30)))
     assert doc.at(5).root.children[0].bbox.width == pytest.approx(10)
-    assert card.matrix_3d.is_identity
+    assert card.matrix3d.is_identity
 
 
 def test_affine_animation_written_as_transform_steps(tmp_path) -> None:

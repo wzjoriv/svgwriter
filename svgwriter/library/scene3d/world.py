@@ -290,7 +290,7 @@ class Node(Drawable):
         self._compose(Matrix3D.rotate_z(_degrees(degrees)), local)
 
     @chainable
-    def rotate_3d(self, x: float, y: float, z: float, degrees: AngleLike, *, local: bool = False) -> None:
+    def rotate3d(self, x: float, y: float, z: float, degrees: AngleLike, *, local: bool = False) -> None:
         """Turn about the axis ``(x, y, z)`` through the node's origin and return ``self``.
 
         Parameters
@@ -310,10 +310,10 @@ class Node(Drawable):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> [round(v) for v in scene3d.Node().rotate_3d(0, 1, 0, 90).t.values[:3]]
+        >>> [round(v) for v in scene3d.Node().rotate3d(0, 1, 0, 90).t.values[:3]]
         [0, 0, 1]
         """
-        self._compose(Matrix3D.rotate_3d(x, y, z, _degrees(degrees)), local)
+        self._compose(Matrix3D.rotate3d(x, y, z, _degrees(degrees)), local)
 
     @chainable
     def scale(self, sx: float, sy: float | None = None, sz: float | None = None, *, local: bool = False) -> None:

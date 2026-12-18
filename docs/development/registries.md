@@ -70,7 +70,7 @@ A package adds entries for everyone who installs it through entry points in the 
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.shape_3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`) | `svg.scene3d.<name>()`, saved views | {doc}`../guides/3d` |
+| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`) | `svg.scene3d.<name>()`, saved views | {doc}`../guides/3d` |
 | `svg.registry.material` | a material class, or a function returning a material (`flat`, `lambert`) | `material="name"` on meshes, saved views | {doc}`../guides/3d` |
 
 **Motion**: what moves, what starts it, and how values blend.

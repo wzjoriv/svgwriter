@@ -109,7 +109,7 @@ def matrix_picture(matrix: Any) -> Any:
             grid.line(0, step * GRID_STEP, size, step * GRID_STEP)
         if transform is not None:
             if hasattr(transform, "homography"):
-                grid.matrix_3d = transform
+                grid.matrix3d = transform
             else:
                 grid.matrix = transform
             grid.line(0, 0, size, 0, stroke="crimson", stroke_width=STROKE)

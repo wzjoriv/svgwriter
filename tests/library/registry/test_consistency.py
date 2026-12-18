@@ -43,7 +43,7 @@ CATALOGUES: dict[str, Callable[[], Any]] = {
 """Where each kind is browsed: an object whose ``list()`` names the registry's entries."""
 
 NO_CATALOGUE = frozenset({"animation", "callout", "converter", "event", "font", "interpolator", "material",
-                          "shape_3d"})
+                          "shape3d"})
 """Kinds browsed only through ``svg.registry.<kind>`` so far."""
 
 NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event", "format", "interaction",

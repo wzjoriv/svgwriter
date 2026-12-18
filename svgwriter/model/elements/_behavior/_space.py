@@ -37,7 +37,7 @@ class SpaceMethods(_Host):
     cannot express: shapes, paths and text are written with their points projected (curves
     split until they are within 0.02 user units),
     images are resampled, and groups pass the projection on to their children. The 3D
-    transform itself is kept on the element (:attr:`matrix_3d`), so later edits and
+    transform itself is kept on the element (:attr:`matrix3d`), so later edits and
     animations start from it.
     """
 
@@ -51,7 +51,7 @@ class SpaceMethods(_Host):
         def _pivot(self, about: Pivot | None, local: bool) -> Point: ...
 
     @property
-    def matrix_3d(self) -> Matrix3D:
+    def matrix3d(self) -> Matrix3D:
         """The transform as a 4x4 :class:`~svgwriter.Matrix3D`; assign one (or a 2D :class:`Matrix`) to replace it.
 
         Elements moved only in 2D return their :attr:`matrix` lifted to 3D. Assigning None drops the transform.
@@ -60,7 +60,7 @@ class SpaceMethods(_Host):
         --------
         >>> import svgwriter as svg
         >>> card = svg.rect(0, 0, 10, 10).rotate_y(60, about=(0, 0))
-        >>> card.matrix_3d.map(10, 0)
+        >>> card.matrix3d.map(10, 0)
         Point(x=5.0, y=0.0)
         >>> str(card.matrix)
         'scale(0.5 1)'
@@ -68,13 +68,13 @@ class SpaceMethods(_Host):
         stored = matrix_3d_of(self)
         return stored if stored is not None else Matrix3D.from_matrix(self.matrix)
 
-    @matrix_3d.setter
-    def matrix_3d(self, value: Matrix3D | Matrix | None) -> None:
+    @matrix3d.setter
+    def matrix3d(self, value: Matrix3D | Matrix | None) -> None:
         if value is None or isinstance(value, Matrix):
             self.matrix = value  # type: ignore[misc]
             return
         if not isinstance(value, Matrix3D):
-            raise TypeError(f"matrix_3d takes a Matrix3D or a Matrix, not {type(value).__name__}")
+            raise TypeError(f"matrix3d takes a Matrix3D or a Matrix, not {type(value).__name__}")
         self._store_3d(value)
 
     @property
@@ -120,7 +120,7 @@ class SpaceMethods(_Host):
         if pivot:
             p = self._pivot(about, local)
             op = Matrix3D.translate(p.x, p.y) @ op @ Matrix3D.translate(-p.x, -p.y)
-        before = self.matrix_3d
+        before = self.matrix3d
         self._store_3d(before @ op if local else op @ before)
         return self
 
@@ -146,7 +146,7 @@ class SpaceMethods(_Host):
 
         See Also
         --------
-        rotate_y, rotate_3d, perspective
+        rotate_y, rotate3d, perspective
 
         Examples
         --------
@@ -177,7 +177,7 @@ class SpaceMethods(_Host):
 
         See Also
         --------
-        rotate_x, rotate_3d, perspective
+        rotate_x, rotate3d, perspective
 
         Examples
         --------
@@ -214,7 +214,7 @@ class SpaceMethods(_Host):
             return self.rotate(degrees, about=about, local=local)  # type: ignore[attr-defined, no-any-return]
         return self._compose_3d(Matrix3D.rotate_z(_degrees(degrees)), local, about)
 
-    def rotate_3d(self, x: float, y: float, z: float, degrees: float | Angle, *, about: Pivot | None = None,
+    def rotate3d(self, x: float, y: float, z: float, degrees: float | Angle, *, about: Pivot | None = None,
                   local: bool = False) -> Self:
         """Turn about the axis ``(x, y, z)`` through the pivot (CSS ``rotate3d``) and return ``self``.
 
@@ -242,10 +242,10 @@ class SpaceMethods(_Host):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 10, 10).rotate_3d(1, 1, 0, 180).matrix_3d.map(10, 0)
+        >>> svg.rect(0, 0, 10, 10).rotate3d(1, 1, 0, 180).matrix3d.map(10, 0)
         Point(x=0.0, y=10.0)
         """
-        return self._compose_3d(Matrix3D.rotate_3d(x, y, z, _degrees(degrees)), local, about)
+        return self._compose_3d(Matrix3D.rotate3d(x, y, z, _degrees(degrees)), local, about)
 
     def translate_z(self, dz: float, *, local: bool = False) -> Self:
         """Move towards (positive) or away from the viewer and return ``self``.
@@ -272,7 +272,7 @@ class SpaceMethods(_Host):
         """
         return self._compose_3d(Matrix3D.translate(0.0, 0.0, dz), local, None, pivot=False)
 
-    def translate_3d(self, dx: float, dy: float, dz: float, *, local: bool = False) -> Self:
+    def translate3d(self, dx: float, dy: float, dz: float, *, local: bool = False) -> Self:
         """Move by ``(dx, dy, dz)`` (CSS ``translate3d``) and return ``self``.
 
         Parameters
@@ -290,7 +290,7 @@ class SpaceMethods(_Host):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 2, 2).translate_3d(5, 5, 9).bbox
+        >>> svg.rect(0, 0, 2, 2).translate3d(5, 5, 9).bbox
         BBox(x=5.0, y=5.0, width=2.0, height=2.0)
         """
         return self._compose_3d(Matrix3D.translate(dx, dy, dz), local, None, pivot=False)
@@ -320,7 +320,7 @@ class SpaceMethods(_Host):
         """
         return self._compose_3d(Matrix3D.scale(1.0, 1.0, sz), local, about)
 
-    def scale_3d(self, sx: float, sy: float, sz: float, *, about: Pivot | None = None, local: bool = False) -> Self:
+    def scale3d(self, sx: float, sy: float, sz: float, *, about: Pivot | None = None, local: bool = False) -> Self:
         """Scale by ``(sx, sy, sz)`` (CSS ``scale3d``) and return ``self``.
 
         Parameters
@@ -340,7 +340,7 @@ class SpaceMethods(_Host):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 10, 10).scale_3d(2, 1, 5, about=(0, 0)).bbox
+        >>> svg.rect(0, 0, 10, 10).scale3d(2, 1, 5, about=(0, 0)).bbox
         BBox(x=0.0, y=0.0, width=20.0, height=10.0)
         """
         return self._compose_3d(Matrix3D.scale(sx, sy, sz), local, about)
@@ -373,7 +373,7 @@ class SpaceMethods(_Host):
 
         See Also
         --------
-        rotate_x, rotate_y, rotate_3d
+        rotate_x, rotate_y, rotate3d
 
         Notes
         -----
@@ -382,7 +382,7 @@ class SpaceMethods(_Host):
         0.02 user units user units), images
         are resampled, and groups project their children. Stroke widths are scaled by the
         average stretch at the anchor rather than varying along the outline. The 3D intent stays
-        on the element (:attr:`matrix_3d`).
+        on the element (:attr:`matrix3d`).
 
         Examples
         --------

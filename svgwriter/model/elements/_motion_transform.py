@@ -285,10 +285,10 @@ class TransformPresets:
         from ..._internal._animation._space import Track3D, add_track
         from .animation import Ease
 
-        if not hasattr(self.element, "matrix_3d"):
+        if not hasattr(self.element, "matrix3d"):
             raise TypeError(f"<{self.element.tag}> has no transform to animate in 3D")
         duration, ease = motion_defaults(self.element, duration, ease)
-        pivot = self._pivot(about, local) if kind != "translate_3d" else (0.0, 0.0)
+        pivot = self._pivot(about, local) if kind != "translate3d" else (0.0, 0.0)
         count = math.inf if repeat in (math.inf, FOREVER) else 1.0 if repeat is None else float(repeat)
         add_track(self.element, Track3D(kind, amount, pivot, begin, duration, Ease(ease if ease is not None else "linear"),
                                         freeze, count))
@@ -320,7 +320,7 @@ class TransformPresets:
 
         See Also
         --------
-        rotate_y, rotate_3d, perspective
+        rotate_y, rotate3d, perspective
 
         Notes
         -----
@@ -339,7 +339,7 @@ class TransformPresets:
         >>> round(doc.at(2).root.children[0].bbox.height, 3)
         10.0
         """
-        return self._space("rotate_3d", (1.0, 0.0, 0.0, angle), about, local, duration, begin, repeat, freeze, ease)
+        return self._space("rotate3d", (1.0, 0.0, 0.0, angle), about, local, duration, begin, repeat, freeze, ease)
 
     def rotate_y(self, angle: float, duration: float | None = None, *, about: Pivot | None = None, local: bool = False,
                  begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,
@@ -377,9 +377,9 @@ class TransformPresets:
         >>> "<animate" in doc.to_string()
         True
         """
-        return self._space("rotate_3d", (0.0, 1.0, 0.0, angle), about, local, duration, begin, repeat, freeze, ease)
+        return self._space("rotate3d", (0.0, 1.0, 0.0, angle), about, local, duration, begin, repeat, freeze, ease)
 
-    def rotate_3d(self, x: float, y: float, z: float, angle: float, duration: float | None = None, *,
+    def rotate3d(self, x: float, y: float, z: float, angle: float, duration: float | None = None, *,
                   about: Pivot | None = None, local: bool = False, begin: float = 0.0,
                   repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Turn by *angle* degrees about the axis ``(x, y, z)`` through the anchor, in 3D.
@@ -387,7 +387,7 @@ class TransformPresets:
         Parameters
         ----------
         x, y, z : float
-            Axis direction, as for ``Transformable.rotate_3d``.
+            Axis direction, as for ``Transformable.rotate3d``.
         angle : float
             Degrees.
         duration : float, optional
@@ -417,12 +417,12 @@ class TransformPresets:
         --------
         >>> import svgwriter as svg
         >>> tile = svg.rect(0, 0, 10, 10)
-        >>> tile.animate.rotate_3d(1, 1, 0, 180, 2) is not None
+        >>> tile.animate.rotate3d(1, 1, 0, 180, 2) is not None
         True
         """
         if not (x or y or z):
-            raise ValueError("rotate_3d needs a non-zero axis")
-        return self._space("rotate_3d", (x, y, z, angle), about, local, duration, begin, repeat, freeze, ease)
+            raise ValueError("rotate3d needs a non-zero axis")
+        return self._space("rotate3d", (x, y, z, angle), about, local, duration, begin, repeat, freeze, ease)
 
     def translate_z(self, dz: float, duration: float | None = None, *, begin: float = 0.0,
                     repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
@@ -455,7 +455,7 @@ class TransformPresets:
         >>> round(doc.at(1).root.children[0].bbox.width, 3)
         40.0
         """
-        return self._space("translate_3d", (0.0, 0.0, dz), None, False, duration, begin, repeat, freeze, ease)
+        return self._space("translate3d", (0.0, 0.0, dz), None, False, duration, begin, repeat, freeze, ease)
 
     def perspective(self, distance: float, duration: float | None = None, *, about: Pivot | None = None,
                     local: bool = False, begin: float = 0.0, repeat: float | str | None = None, freeze: bool = True,

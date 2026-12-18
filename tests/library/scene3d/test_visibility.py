@@ -130,17 +130,17 @@ def test_coplanar_faces_follow_render_order_then_priority() -> None:
     def top(world: scene3d.World) -> str:
         return render(world, scene3d.PerspectiveCamera().orbit(elevation=60), SIZE, SIZE)[-1].fill
 
-    def square(colour: str, *, render_order: int = 0, priority: int = 0) -> scene3d.Mesh:
+    def square(colour: str, *, render_order: int = 0, material_order: int = 0) -> scene3d.Mesh:
         return scene3d.Mesh([[-1, 0, 1], [1, 0, 1], [1, 0, -1], [-1, 0, -1]], [[0, 1, 2, 3]],
-                            material=scene3d.Flat(colour, priority=priority), render_order=render_order)
+                            material=scene3d.Flat(colour, render_order=material_order), render_order=render_order)
 
     world = scene3d.World()
     world.add(square("#ff0000", render_order=1))
     world.add(square("#0000ff"))
     assert top(world) == "#ff0000"
     world = scene3d.World()
-    world.add(square("#ff0000", priority=2))
-    world.add(square("#0000ff", priority=1))
+    world.add(square("#ff0000", material_order=2))
+    world.add(square("#0000ff", material_order=1))
     assert top(world) == "#ff0000"
 
 

@@ -1,7 +1,7 @@
 """Registries of presets, one per kind, each preset found by name.
 
 Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
-effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape_3d``) and
+effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape3d``) and
 materials register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
@@ -56,7 +56,7 @@ converter: Final = _presets.CONVERTERS
 component: Final = _COMPONENTS
 color_space: Final = _SPACES
 profile: Final = _PROFILES
-shape_3d: Final = _presets.SHAPES_3D
+shape3d: Final = _presets.SHAPES3D
 material: Final = _presets.MATERIALS
 
 if TYPE_CHECKING:
@@ -105,7 +105,7 @@ __all__ = [
     "project_preset",
     "renderer",
     "shape",
-    "shape_3d",
+    "shape3d",
     "size",
     "theme",
 ]
@@ -121,7 +121,11 @@ def __getattr__(name: str) -> Any:
 
         module_name, attribute = _LAZY[name]
         return getattr(importlib.import_module(module_name), attribute)
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    import difflib
+
+    close = difflib.get_close_matches(name, __all__, n=1)
+    hint = f"; did you mean {close[0]!r}?" if close else ""
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}{hint}")
 
 
 __dir__ = _public_dir(globals(), _LAZY)

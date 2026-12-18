@@ -1,12 +1,12 @@
 """
-Built-in mesh primitives, centered on the origin: ``box``, ``sphere`` and ``plane`` (also ``svg.registry.shape_3d``).
+Built-in mesh primitives, centered on the origin: ``box``, ``sphere`` and ``plane`` (also ``svg.registry.shape3d``).
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-from ...._internal._presets import SHAPES_3D
+from ...._internal._presets import SHAPES3D
 from .._constants import SPHERE_RINGS, SPHERE_SEGMENTS
 from .._math import face_normals
 from ..materials import Lambert, Material
@@ -30,7 +30,7 @@ def _outward(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
     return np.where(inward[:, None], faces[:, ::-1], faces)
 
 
-@SHAPES_3D.register
+@SHAPES3D.register
 def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, material: Material | str | None = None,
         name: str | None = None) -> Mesh:
     """A box with six square-cornered faces.
@@ -66,7 +66,7 @@ def box(width: float = 1.0, height: float = 1.0, depth: float = 1.0, *, material
     return Mesh(vertices, _outward(vertices, _BOX_FACES), material=material, name=name)
 
 
-@SHAPES_3D.register
+@SHAPES3D.register
 def sphere(radius: float = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
            material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A globe of latitude rings and longitude segments.
@@ -116,7 +116,7 @@ def sphere(radius: float = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int =
     return Mesh(vertices, _outward(vertices, faces), material=material, name=name)
 
 
-@SHAPES_3D.register
+@SHAPES3D.register
 def plane(width: float = 1.0, depth: float = 1.0, *, material: Material | str | None = None,
           name: str | None = None) -> Mesh:
     """A flat rectangle on the ground (the xz plane), facing up; a floor or a card.
