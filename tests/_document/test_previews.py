@@ -271,12 +271,12 @@ def test_character_preview_highlights_only_its_characters():
 
 
 def test_unresolved_reference_says_so_and_shows_the_fallback():
-    markup = PaintRef(FuncIRI("#nowhere"), parse_color("teal"))._repr_svg_()
+    markup = PaintRef(FuncIRI("#nowhere"), parse_color("teal"))._repr_svg_() or ""
     assert "not resolved" in markup and "fallback" in markup
 
 
 def test_motion_timeline_names_each_animated_attribute():
     dot = svg.circle(10, 10, 5)
     dot.animate.fade_in(1).pulse(begin=1)
-    markup = dot.animate._repr_svg_()
+    markup = dot.animate._repr_svg_() or ""
     assert ">opacity<" in markup and ">transform<" in markup and "repeats" in markup
