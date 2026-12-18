@@ -38,7 +38,7 @@ def test_hidden_layers_do_not_show() -> None:
     doc = layered()
     pixels = formats.reader("pdf").read(doc.export("pdf")).rasterize()
     assert abs(pixels - doc.rasterize()).mean() < 0.01
-    assert pixels[25, 25, :3].tolist() == [1, 1, 1]
+    assert pixels[25, 25, 3] == 0
 
 
 def test_links_inside_layers_are_kept() -> None:
