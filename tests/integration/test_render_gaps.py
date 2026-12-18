@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 import pytest
 
@@ -89,7 +91,7 @@ def test_stroked_text_keeps_its_outline_in_powerpoint() -> None:
 
     doc = svg.Document(100, 40)
     doc.text("Ab", x=5, y=30, font_size=24, fill="yellow", stroke="black", stroke_width=2)
-    with zipfile.ZipFile(io.BytesIO(doc.export("pptx"))) as deck:
+    with zipfile.ZipFile(io.BytesIO(cast("bytes", doc.export("pptx")))) as deck:
         slide = deck.read("ppt/slides/slide1.xml").decode()
     assert '<a:ln w="' in slide and slide.index("<a:ln") < slide.index('<a:solidFill><a:srgbClr val="FFFF00"')
 
