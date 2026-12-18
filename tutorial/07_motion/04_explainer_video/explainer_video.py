@@ -32,7 +32,7 @@ TITLE_END, OUTRO_START, END = 4.0, 27.0, 31.0
 #
 # A theme gives the video one palette and one set of fonts (lesson 3.4). A scene takes it as a class
 # attribute, `theme = "one-dark"`, so the text below only says what it is (`as_role("title")`,
-# `as_role("caption")`) and the theme decides how it looks. The shapes take their colours from the same
+# `as_role("caption")`) and the theme decides how it looks. The shapes take their colors from the same
 # palette, so nothing clashes.
 
 # %%
@@ -224,7 +224,7 @@ beats
 #
 # `to_video()` draws every frame and encodes them with ffmpeg. It gives back `svg.Footage`: the video,
 # frame by frame. Rendering is remembered, so asking again for the same scene returns at once; change a
-# colour or a caption and it renders anew. Shown on its own in a notebook, `video` plays.
+# color or a caption and it renders anew. Shown on its own in a notebook, `video` plays.
 
 # %%
 video = explainer.to_video()

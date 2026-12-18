@@ -1,6 +1,6 @@
 """# Project: a brand kit
 
-You will build: everything a small bakery needs from one hue: a logo, a colour palette, a business card and a
+You will build: everything a small bakery needs from one hue: a logo, a color palette, a business card and a
 web banner on one brand sheet, plus app icons, all controlled by a slider you can explore.
 
 Run it from this folder with ``python brand_kit.py``, or open ``brand_kit.ipynb``.
@@ -12,9 +12,9 @@ explore and sweep (lesson 3). Lesson 1 shows how to turn this into a project fol
 import svgwriter as svg
 
 # %% [markdown]
-# The brand is one function of a hue: it makes a theme whose primary colour comes from OKLCH, so every hue
+# The brand is one function of a hue: it makes a theme whose primary color comes from OKLCH, so every hue
 # gives the same lightness and readable ink. A row of tiles for six hues shows it: each tile is the primary
-# colour, with "Aa" in the ink chosen for it and a dot of the accent.
+# color, with "Aa" in the ink chosen for it and a dot of the accent.
 
 # %%
 NAME, FONT = "Crumb & Co.", "Georgia, serif"

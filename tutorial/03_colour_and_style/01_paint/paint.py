@@ -9,7 +9,7 @@ Run it from this folder with ``python paint.py``, or open ``paint.ipynb``.
 import svgwriter as svg
 
 # %% [markdown]
-# A gradient is a fill that blends colours. `LinearGradient.vertical` runs top to bottom: the sky goes from
+# A gradient is a fill that blends colors. `LinearGradient.vertical` runs top to bottom: the sky goes from
 # purple through pink to yellow at the horizon. The `view` group will hold the whole scene.
 
 # %%
@@ -22,8 +22,8 @@ view.add(svg.rect(0, 0, WIDTH, 200, fill=sky))
 doc
 
 # %% [markdown]
-# A radial gradient spreads out in rings from a centre. Each `Stop` sets a colour at a distance from 0 (the
-# centre) to 1 (the edge): a sun glowing white in the middle.
+# A radial gradient spreads out in rings from a center. Each `Stop` sets a color at a distance from 0 (the
+# center) to 1 (the edge): a sun glowing white in the middle.
 
 # %%
 sun = svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(0.4, "#fef08a"), svg.Stop(1, "#f97316"))
@@ -63,7 +63,7 @@ doc.ellipse(MIDDLE, HEIGHT / 2, 230, 140, fill="none", stroke="#1e293b", stroke_
 doc
 
 # %% [markdown]
-# Save it. Next: [3.2 Colours](../02_colours/colours.py) names, mixes and checks colours.
+# Save it. Next: [3.2 Colors](../02_colours/colours.py) names, mixes and checks colors.
 
 # %%
 doc.save("01_paint.svg")

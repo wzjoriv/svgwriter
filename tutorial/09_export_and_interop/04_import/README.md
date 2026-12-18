@@ -68,7 +68,7 @@ svg.show(sign, proof)
 ```
 
 ```text
-2 text elements came back
+8 text elements came back
 ```
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>

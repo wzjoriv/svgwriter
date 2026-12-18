@@ -45,7 +45,7 @@ doc
 
 # %% [markdown]
 # Make your own path effect with `@svg.registry.path_effect`: a function from path data to new path data.
-# This one turns any outline into a star of spikes round its centre; `fills=True` says the result is a shape
+# This one turns any outline into a star of spikes round its center; `fills=True` says the result is a shape
 # to fill.
 
 # %%

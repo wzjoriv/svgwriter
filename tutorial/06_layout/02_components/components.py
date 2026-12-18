@@ -13,7 +13,7 @@ import svgwriter as svg
 
 # %% [markdown]
 # Make your own shape with `@svg.component` on a `svg.Group` subclass. The annotated class attributes are
-# its parameters, and `draw()` returns the pieces, here by name: `ring`, `arc` and `label`. The coloured
+# its parameters, and `draw()` returns the pieces, here by name: `ring`, `arc` and `label`. The colored
 # arc is a dashed ring: one dash as long as *value* of the ring's length, then a gap for the rest.
 
 # %%
@@ -77,7 +77,7 @@ print([type(element).__name__ for element in dials], dials[0].value)
 
 # %%
 flat = dials[0].plain()
-del flat[0]            # drop the grey ring, for good
+del flat[0]            # drop the gray ring, for good
 print(type(flat).__name__, len(flat))
 print([type(element).__name__ for element in svg.Document.open("02_dials.svg", plain=True)])
 
@@ -124,7 +124,7 @@ class Thermometer:
 
 # %% [markdown]
 # Objects that show themselves in Jupyter with `_repr_svg_` or `_repr_png_` work too, and so does a plain
-# numpy array of colours. The last item is a dial taken from the opened file. A row lines them up.
+# numpy array of colors. The last item is a dial taken from the opened file. A row lines them up.
 
 # %%
 class Swatch:

@@ -1,7 +1,7 @@
-"""# Colour spaces and profiles
+"""# Color spaces and profiles
 
-You will build: a gamut card that shows a screen colour too vivid for most screens brought into range, and
-bright screen colours beside how a printing press would show them, plus a colour space of your own.
+You will build: a gamut card that shows a screen color too vivid for most screens brought into range, and
+bright screen colors beside how a printing press would show them, plus a color space of your own.
 
 Run it from this folder with ``python colour_spaces.py``, or open ``colour_spaces.ipynb``.
 """
@@ -11,7 +11,7 @@ import numpy as np
 import svgwriter as svg
 
 # %% [markdown]
-# A colour space is a way of writing a colour as numbers: sRGB as red, green and blue, OKLCH as lightness,
+# A color space is a way of writing a color as numbers: sRGB as red, green and blue, OKLCH as lightness,
 # chroma and hue, CMYK as four inks. `svg.colors.spaces` lists every space svgwriter knows, and `get` tells you
 # a space's channels.
 
@@ -20,7 +20,7 @@ print(svg.colors.spaces.list())
 print(svg.colors.spaces.get("oklch").channels)
 
 # %% [markdown]
-# A small helper draws a labelled swatch, so the rest of the lesson can compare colours side by side.
+# A small helper draws a labeled swatch, so the rest of the lesson can compare colors side by side.
 
 # %%
 FONT = "Arial, Helvetica, sans-serif"
@@ -35,8 +35,8 @@ def swatch(color: svg.Color, label: str) -> svg.VStack:
 
 
 # %% [markdown]
-# Some colours lie outside sRGB, the space every screen and SVG file can show. This green comes from Display
-# P3, the wider space of newer phones and laptops. The colour keeps its own space and exact numbers, and
+# Some colors lie outside sRGB, the space every screen and SVG file can show. This green comes from Display
+# P3, the wider space of newer phones and laptops. The color keeps its own space and exact numbers, and
 # `in_gamut` says it does not fit sRGB. Its `hex` simply clips each channel; `to_gamut()` instead lowers the
 # chroma until it fits, which keeps the hue and lightness.
 
@@ -48,8 +48,8 @@ print(fitted.to_css("display-p3"), fitted.in_gamut)
 svg.HStack(swatch(green, "clipped"), swatch(fitted, "to_gamut()"), gap=16)
 
 # %% [markdown]
-# Print uses ink, not light. `to("cmyk")` gives the cyan, magenta, yellow and black amounts, and the colour's
-# `hex` is then a preview of the printed ink. Bright screen colours come out duller on paper: the press cannot
+# Print uses ink, not light. `to("cmyk")` gives the cyan, magenta, yellow and black amounts, and the color's
+# `hex` is then a preview of the printed ink. Bright screen colors come out duller on paper: the press cannot
 # reach them.
 
 # %%
@@ -71,10 +71,10 @@ proof = svg.colors.orangered.to(profile="coated-cmyk")
 print(proof)
 
 # %% [markdown]
-# ## A colour space of your own
+# ## A color space of your own
 #
 # `svg.registry.color_space` adds a space by saying how it converts to and from CIE XYZ, the space every
-# other one passes through. Here YCbCr, the brightness-plus-two-colour-differences space of JPEG and video. The
+# other one passes through. Here YCbCr, the brightness-plus-two-color-differences space of JPEG and video. The
 # functions take whole arrays, so one call converts a whole image.
 
 # %%
@@ -96,7 +96,7 @@ svg.registry.color_space("ycc", to_xyz=ycc_to_xyz, from_xyz=xyz_to_ycc, channels
 
 # %% [markdown]
 # The name now works anywhere a space does. Holding brightness `y` fixed and stepping the red difference `cr`
-# gives a row of colours that differ only in their red-green balance.
+# gives a row of colors that differ only in their red-green balance.
 
 # %%
 steps = [svg.Color([0.6, 0.0, cr], space="ycc") for cr in np.linspace(-0.3, 0.3, 5)]

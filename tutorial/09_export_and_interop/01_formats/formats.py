@@ -83,7 +83,7 @@ for name, texts, shapes, images in rows:
 
 # %% [markdown]
 # The PDF opens as a drawing again, ready to edit. Next: [9.2 Print sizes and units](../02_print_sizes/print_sizes.py)
-# measures in millimetres for print.
+# measures in millimeters for print.
 
 # %%
 svg.Document.open(formats / "drawing.pdf")

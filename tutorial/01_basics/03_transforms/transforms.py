@@ -1,6 +1,6 @@
 """# Transforms
 
-You will build: a potted flower whose petals are one petal and its linked clones turned round the centre,
+You will build: a potted flower whose petals are one petal and its linked clones turned round the center,
 whose two leaves are one leaf and its mirror image, and whose pot is drawn once and moved into place. Then a
 row of playing cards tilted in 3D.
 
@@ -24,7 +24,7 @@ doc
 
 # %% [markdown]
 # One leaf: an ellipse to the right of the stem, tilted up with `rotate(angle, about=point)`. A negative angle
-# turns anticlockwise; `about` is the point it turns around, here where the leaf meets the stem.
+# turns counterclockwise; `about` is the point it turns around, here where the leaf meets the stem.
 
 # %%
 leaf = svg.ellipse(190, 230, 30, 11, fill="#22c55e")
@@ -41,14 +41,14 @@ doc.add(leaf.clone().flip_x(about=(160, 230)))
 doc
 
 # %% [markdown]
-# Draw one petal straight above the flower's centre.
+# Draw one petal straight above the flower's center.
 
 # %%
 petal = doc.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
 doc
 
 # %% [markdown]
-# Eleven more, each turned a further 30 degrees about the centre, make a ring of twelve. These are linked
+# Eleven more, each turned a further 30 degrees about the center, make a ring of twelve. These are linked
 # clones, `clone(linked=True)`: each one shows the first petal rather than holding a copy of it. A yellow disc
 # covers the middle.
 
@@ -67,7 +67,7 @@ petal.fill = svg.LinearGradient.vertical("#93c5fd", "#4338ca")
 doc
 
 # %% [markdown]
-# `place(x, y)` moves a shape so its centre lands on a point. The pot is drawn around (0, 0), where it is easy
+# `place(x, y)` moves a shape so its center lands on a point. The pot is drawn around (0, 0), where it is easy
 # to think about, then placed at the foot of the stem.
 
 # %%

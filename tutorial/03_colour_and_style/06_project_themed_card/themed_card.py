@@ -1,19 +1,19 @@
 """# Project: a themed card
 
-You will build: a recipe card drawn once with roles and theme colours, then shown in the light theme, the dark
+You will build: a recipe card drawn once with roles and theme colors, then shown in the light theme, the dark
 theme and a tomato theme of your own, side by side.
 
 Run it from this folder with ``python themed_card.py``, or open ``themed_card.ipynb``.
 
-Skills from this module: gradients (lesson 1), colour steps and readable ink (lesson 2), roles and built-in
+Skills from this module: gradients (lesson 1), color steps and readable ink (lesson 2), roles and built-in
 themes (lesson 3) and a theme of your own (lesson 4).
 """
 
 import svgwriter as svg
 
 # %% [markdown]
-# The card asks the theme for its colours instead of naming them. Shapes that only need a look take a role;
-# the header gradient is made from the palette's `primary` colour, so it changes with the theme too, and a
+# The card asks the theme for its colors instead of naming them. Shapes that only need a look take a role;
+# the header gradient is made from the palette's `primary` color, so it changes with the theme too, and a
 # `ClipPath` rounds its top corners to match the card. Everything after the title is placed from what it sits
 # by: the subtitle under the title, the first step's box 30 units under the header and each next box 12 units
 # under the one before, each step's number bubble just inside its box, the step's name beside the bubble and
@@ -25,7 +25,7 @@ STEPS = [("Chop", "2 tomatoes, 1 onion"), ("Fry", "5 minutes in olive oil"), ("S
 
 
 def recipe(theme: svg.Theme | str = "light") -> svg.Document:
-    """A recipe card coloured only by *theme*."""
+    """A recipe card colored only by *theme*."""
     doc = svg.Document(WIDTH, HEIGHT, theme=theme)
     palette = doc.theme.palette
     doc.rect(0, 0, WIDTH, HEIGHT, rx=18).as_role("background")
@@ -79,7 +79,7 @@ tomato = svg.themes.get("light").replace(
 recipe(tomato)
 
 # %% [markdown]
-# All three side by side on a grey sheet, in an `HStack` (module 6) with 16 units between them. Each card is a
+# All three side by side on a gray sheet, in an `HStack` (module 6) with 16 units between them. Each card is a
 # whole document and keeps its own theme on the sheet.
 
 # %%

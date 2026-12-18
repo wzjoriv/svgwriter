@@ -89,7 +89,7 @@ for index, label in enumerate(("listen", "count", "dance")):
 flow
 
 # %% [markdown]
-# A formula from `svg.latex` becomes a real PowerPoint equation you can still edit. It is centred in the
+# A formula from `svg.latex` becomes a real PowerPoint equation you can still edit. It is centered in the
 # space under the subtitle.
 
 # %%

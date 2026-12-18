@@ -10,7 +10,7 @@ import numpy as np
 import svgwriter as svg
 
 # %% [markdown]
-# An `Image` shows a numpy array of colours: rows, then columns, then red, green and blue, each from 0 to 1.
+# An `Image` shows a numpy array of colors: rows, then columns, then red, green and blue, each from 0 to 1.
 # This one is a plasma pattern made from a few sine waves, placed in a 140-unit square and turned slightly.
 
 # %%
@@ -50,7 +50,7 @@ doc
 # ## Combining pixels with shapes
 #
 # Pixels combine with shapes using operators: `&` keeps the pixels inside a shape, `-` cuts the shape out
-# and `|` lays one on top of the other. A plasma tile is kept inside a circle, cut by a star, and labelled: the
+# and `|` lays one on top of the other. A plasma tile is kept inside a circle, cut by a star, and labeled: the
 # label is text turned into pixels on the tile's grid with `on_grid`, then laid over the tile.
 
 # %%
@@ -85,8 +85,8 @@ board = row(tile, masked, cut, labelled)
 board
 
 # %% [markdown]
-# `composite` mixes a colour into every pixel with a blend mode: `"multiply"` darkens the tile towards amber,
-# `"screen"` lightens it towards amber. The colour can be a name, a hex string or an `svg.Color`.
+# `composite` mixes a color into every pixel with a blend mode: `"multiply"` darkens the tile towards amber,
+# `"screen"` lightens it towards amber. The color can be a name, a hex string or an `svg.Color`.
 
 # %%
 amber = "#ffa633"

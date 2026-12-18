@@ -10,7 +10,7 @@ the math extra: ``pip install "pysvgwriter[math]"``.
 import svgwriter as svg
 
 # %% [markdown]
-# `svg.math.latex` typesets a LaTeX formula into a group of shapes you can colour, scale and place like any
+# `svg.math.latex` typesets a LaTeX formula into a group of shapes you can color, scale and place like any
 # other. `display=True` uses the larger display style, as for a formula on its own line. `svg.math.engines`
 # lists the typesetters found on this computer; the first one is used.
 
@@ -20,7 +20,7 @@ euler = svg.math.latex(r"e^{i\pi} + 1 = 0", display=True)
 euler.scale(2)
 
 # %% [markdown]
-# Three formulas on a card: a `VStack` (module 6) centres them in a column, each in its own colour.
+# Three formulas on a card: a `VStack` (module 6) centers them in a column, each in its own color.
 
 # %%
 WIDTH = 420

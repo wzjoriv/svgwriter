@@ -26,7 +26,7 @@ city
 # ## A word filled with a photo
 #
 # `image.pixels & shape` keeps the pixels inside the shape. The shape can be anything you can draw, here bold
-# text, centred on the photo, so the city shows only through the letters.
+# text, centered on the photo, so the city shows only through the letters.
 
 # %%
 BOLD = {"font_family": "Arial, Helvetica, sans-serif", "font_weight": "bold"}
@@ -55,8 +55,8 @@ poster
 # %% [markdown]
 # ## Duotone
 #
-# Turn the mountain grey and stretch it to the full range, then `composite` it with two colours: `"multiply"`
-# tints the light parts coral and `"screen"` lifts the shadows to deep violet. A colour goes in as it is, by
+# Turn the mountain gray and stretch it to the full range, then `composite` it with two colors: `"multiply"`
+# tints the light parts coral and `"screen"` lifts the shadows to deep violet. A color goes in as it is, by
 # name or hex, and lies under every pixel.
 
 # %%
@@ -90,7 +90,7 @@ print(len(halftone[-1]), "circles")
 halftone
 
 # %% [markdown]
-# Save them. Next: [4.3 Photo colours](../03_photo_colours/photo_colours.py) changes a photo's colours in OKLCH.
+# Save them. Next: [4.3 Photo colors](../03_photo_colours/photo_colours.py) changes a photo's colors in OKLCH.
 
 # %%
 filled.save("02_filled.svg")

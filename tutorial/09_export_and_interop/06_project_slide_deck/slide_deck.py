@@ -17,7 +17,7 @@ import importlib.util
 import svgwriter as svg
 
 # %% [markdown]
-# Every slide starts from the same few pieces, so the deck looks like one piece: two background colours (white
+# Every slide starts from the same few pieces, so the deck looks like one piece: two background colors (white
 # and near-black), one bright blue accent, a small label in capitals above each bold headline, and wide margins. Slides are 16:9.
 
 # %%
@@ -27,7 +27,7 @@ FONT = "Helvetica, Arial, sans-serif"
 
 
 def slide(background: str = PAPER) -> svg.Document:
-    """An empty 16:9 slide painted one colour."""
+    """An empty 16:9 slide painted one color."""
     doc = svg.Document(WIDTH, HEIGHT)
     doc.rect(0, 0, WIDTH, HEIGHT, fill=background)
     return doc
@@ -35,7 +35,7 @@ def slide(background: str = PAPER) -> svg.Document:
 
 def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: str = INK,
              size: float = 30, accent: str = ACCENT) -> svg.Text:
-    """A small label in capitals in the *accent* colour, then one bold line of headline per string, each under the one before.
+    """A small label in capitals in the *accent* color, then one bold line of headline per string, each under the one before.
 
     Returns the last line, so more text can go under it.
     """
@@ -109,8 +109,8 @@ stat.text("metres we climbed on the second day, from the lake to the top hut.", 
 stat
 
 # %% [markdown]
-# A chart slide: a matplotlib figure added like any shape. The bars are grey, with the biggest count in the
-# accent colour. Without matplotlib the slide draws its own bars.
+# A chart slide: a matplotlib figure added like any shape. The bars are gray, with the biggest count in the
+# accent color. Without matplotlib the slide draws its own bars.
 
 # %%
 BIRDS = {"gulls": 34, "terns": 18, "puffins": 11, "herons": 6}
