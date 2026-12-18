@@ -224,7 +224,6 @@ def _srgb() -> Any:
     return spaces.srgb
 
 
-@lru_cache(maxsize=1)
 def _unbounded_srgb(profile: Any, device: np.ndarray, intent: str | None) -> np.ndarray | None:
     """LittleCMS to float sRGB that may leave ``0..1`` for colours outside its gamut."""
     try:

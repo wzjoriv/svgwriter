@@ -125,6 +125,7 @@ A profile read from bytes writes back exactly those bytes, but LittleCMS rewrite
 used, so the first bytes are kept to identify and embed it."""
 
 
+@lru_cache(maxsize=1)
 def srgb_profile() -> Any:
     """The built-in LittleCMS sRGB profile."""
     from lcms2 import Profile

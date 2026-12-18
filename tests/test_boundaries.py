@@ -168,6 +168,6 @@ def test_private_helpers_are_not_copied_between_modules() -> None:
             if isinstance(node, ast.FunctionDef) and _private(node.name):
                 body = _helper_body(node)
                 if body is not None:
-                    seen.setdefault(ast.dump(node.args) + ast.dump(body), []).append(f"{name}.{node.name}")
+                    seen.setdefault(ast.dump(node.args) + ast.dump(body) + "".join(map(ast.dump, node.decorator_list)), []).append(f"{name}.{node.name}")
     copies = [places for places in seen.values() if len(places) > 1]
     assert not copies, f"private helpers copied between modules: {copies}"

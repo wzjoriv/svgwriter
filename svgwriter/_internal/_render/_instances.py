@@ -138,8 +138,8 @@ def _encloses(target: Element, use: Element) -> bool:
 def _replace(use: Element, target: Element, root: Element, serial: int) -> None:
     from ...model.elements import Group
     from ...model.transform.matrix import Matrix
-    from .._tree import replace_in_parent
     from .._numbers import user_units
+    from .._tree import replace_in_parent
 
     group = Group()
     group.attributes.update((k, v) for k, v in use.attributes.items() if k not in USE_GEOMETRY)

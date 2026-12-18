@@ -4,8 +4,6 @@ Conversions between any two colour spaces: CSS maths between CSS spaces, LittleC
 
 from __future__ import annotations
 
-from functools import lru_cache
-
 import numpy as np
 
 from ..._internal._color._icc_constants import OUTPUT_INTENT
@@ -17,7 +15,6 @@ from ._space_arrays import convert_array
 __all__ = ["convert_channels"]
 
 
-@lru_cache(maxsize=1)
 def _is_cmyk(space: ColorSpace) -> bool:
     return str(getattr(space.lcms2.color_space, "value", space.lcms2.color_space)).strip().upper() == "CMYK"
 
