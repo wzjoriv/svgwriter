@@ -142,3 +142,21 @@ def test_text_positions_are_keywords_like_single_texts():
         svg.batch.texts(["a"], [0], 0)
     assert svg.batch.texts(["a", "b"], x=[0, 5]).item_markup() == ['<text x="0" y="0">a</text>',
                                                                  '<text x="5" y="0">b</text>']
+
+
+def test_union_merges_items_and_to_path_joins_them():
+    tiles = svg.batch.rects([0, 5, 30], 0, 10, 10, fill="teal").translate(1, 0)
+    merged = tiles.union()
+    joined = tiles.to_path()
+    assert tiles.compact
+    assert merged.exact_bbox.width == joined.exact_bbox.width == 40
+    assert len(list(merged.d.subpaths())) == 2 and len(list(joined.d.subpaths())) == 3
+    assert joined.get("fill") == "teal"
+
+
+def test_union_of_many_outlines_matches_pairwise_union():
+    import svgwriter.ops as ops
+
+    dots = [svg.circle(i * 3, 0, 2) for i in range(9)]
+    assert ops.exact_bbox(ops.union(*dots)) == ops.exact_bbox(dots[0].union(*dots[1:]))
+    assert len(list(ops.union(*dots).subpaths())) == 1

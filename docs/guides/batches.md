@@ -94,6 +94,9 @@ field.set(opacity=np.linspace(1, 0.3, n))
 print(field.bbox)
 ```
 
+`batch.to_path()` joins every item's outline into one `<path>` without merging them (fast, a few
+milliseconds per thousand items), and `batch.union()` merges them into one outline without overlaps.
+
 The batch's own `<g>` transform is `batch.matrix`, and roles style the whole batch: `batch.as_role("dot")`.
 
 ## Items, expanding and animation

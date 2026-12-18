@@ -25,6 +25,8 @@ if TYPE_CHECKING:
     import numpy as np
 
     from ...types import SortKey
+    from ..elements.shapes import Path
+    from ..pathdata.data import PathData
     from ._motion import BatchMotion
 else:
     np = lazy_numpy(globals())
@@ -185,6 +187,95 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         if self._columns is not None and not (isinstance(child, Element) and (
                 child.tag in _BESIDE_ITEMS or child.category is Category.ANIMATION)):
             self.expand()
+
+    def union(self, *others: Any) -> Path:
+        """Area covered by any item (and any of *others*), as one ``<path>`` without overlaps.
+
+        The items merge pairwise in a balanced tree, so a thousand circles take a fraction of a
+        second; for a single path where overlaps may stay, :meth:`to_path` is much cheaper.
+
+        Parameters
+        ----------
+        *others : PathOperand, PathData or str
+            Further outlines to add.
+
+        Returns
+        -------
+        Path
+            A new ``<path>`` styled like the batch's ``<g>``.
+
+        See Also
+        --------
+        to_path : The items' outlines in one path, unmerged.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.batch.rects([0, 5], 0, 10, 10).union().exact_bbox.width
+        15.0
+        """
+        from ...ops.boolean import union
+
+        merged = self._placed(union(*self._outlined()))
+        path = self._path_of(union(merged, *others) if others else merged)
+        path.discard("fill-rule")
+        return path
+
+    def _outlined(self) -> list[Element]:
+        """The items as elements, from an expanded copy while compact."""
+        source = self.clone().expand() if self._columns is not None else self
+        return [item for item in source.items if item.tag != "defs"]
+
+    def _placed(self, data: PathData) -> PathData:
+        """*data* in the batch's items' coordinates carried through the ``<g>``'s own transform."""
+        return data.transformed(self.matrix) if "transform" in self.attributes else data
+
+    def _path_of(self, data: PathData, **kwargs: Any) -> Path:
+        from ..elements._behavior._constants import NOT_COPIED
+        from ..elements.shapes import Path
+
+        path = Path(data)
+        path.attributes.update((k, v) for k, v in self.attributes.items() if k not in NOT_COPIED)
+        path.update(**kwargs)
+        return path
+
+    def to_path(self, **kwargs: Any) -> Path:
+        """Every item's outline joined into one ``<path>``, with no boolean merge, and the batch unchanged.
+
+        Overlapping items stay overlapping subpaths (with the default nonzero fill rule they fill
+        the same area); per-item styles are dropped and the ``<g>``'s are copied.
+
+        Parameters
+        ----------
+        **kwargs
+            Attributes set on the new path, overriding copied ones.
+
+        Returns
+        -------
+        Path
+            A new ``<path>`` with the batch's own transform baked in.
+
+        Raises
+        ------
+        TypeError
+            If an item has no vector outline (an instance of an image, for example).
+
+        See Also
+        --------
+        union : Merge the items into one outline without overlaps.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> path = svg.batch.rects([0, 20], 0, 5, 5, fill="teal").to_path()
+        >>> path.get("fill"), str(path.d)
+        ('teal', 'M0 0 H5 V5 H0 Z M20 0 H25 V5 H20 Z')
+        """
+        from ..pathdata.data import PathData
+
+        items = self._outlined()
+        return self._path_of(self._placed(PathData([c for item in items for c in item.outline()])),  # type: ignore[attr-defined]
+                             **kwargs)
 
     def _reveal(self, match: type[Element] | str) -> None:
         """Expand when a query for *match* (a tag or class) would find the items; tree queries call it."""
