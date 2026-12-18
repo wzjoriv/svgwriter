@@ -124,6 +124,6 @@ def test_plugins_load_from_entry_points(kind: str, monkeypatch: pytest.MonkeyPat
 
 def test_the_namespace_lists_only_the_registries_and_entry_types() -> None:
     names = set(dir(svg.registry))
-    assert names == {*KINDS, "callout", "component", "format", "project_preset", "renderer", "theme", "color_space",
+    assert names == {*KINDS, "callout", "clipboard_format", "component", "format", "project_preset", "renderer", "theme", "color_space",
                      "profile", "Event", "Space"}
     assert all(name.islower() or name in ("Event", "Space") for name in names)

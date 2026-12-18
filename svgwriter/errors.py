@@ -17,6 +17,7 @@ svgwriter.errors unknown theme 'drak'; did you mean 'dark'? (svg.registry.theme 
 from __future__ import annotations
 
 from ._internal._errors import (
+    ClipboardError,
     ComponentWarning,
     DiagramToolError,
     ExportLossWarning,
@@ -37,6 +38,7 @@ from ._internal._errors import (
 )
 
 __all__ = [
+    "ClipboardError",
     "ComponentWarning",
     "DiagramToolError",
     "ExportLossWarning",

@@ -299,6 +299,12 @@ class Image(
         """
         with open(path, "rb") as handle:
             data = handle.read()
+        return cls._decoded(data, format, quality, **kwargs)
+
+    @classmethod
+    def _decoded(cls, data: bytes, format: Literal["png", "jpeg"] | None = None, quality: int = 90,
+                 **kwargs: Any) -> Image:
+        """An embedded ``<image>`` of encoded image bytes, as :meth:`open` makes from a file."""
         pixels = Pixels.decode(data)
         if format is None:
             pixels.keep_source(data)
