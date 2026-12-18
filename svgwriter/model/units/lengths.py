@@ -453,7 +453,7 @@ class Length(Drawable):
         from ..transform.matrix import Point
         from .angles import Angle
 
-        direction = Angle.parse(angle)
+        direction = Angle.from_string(angle)
         radius = self.to_user_units()
         return Point(radius * math.cos(direction.radians), radius * math.sin(direction.radians))
 

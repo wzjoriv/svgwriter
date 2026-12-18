@@ -24,7 +24,7 @@ __all__ = ["SpaceMethods"]
 
 
 def _degrees(value: float | Angle) -> float:
-    return float(value) if isinstance(value, Real) else Angle.parse(value).degrees
+    return float(value) if isinstance(value, Real) else Angle.from_string(value).degrees
 
 
 class SpaceMethods(_Host):

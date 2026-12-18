@@ -168,7 +168,7 @@ def corners(item: Geometry, tolerance: AngleLike = CORNER_TOLERANCE) -> list[Cor
     >>> corners(svg.circle(0, 0, 5))
     []
     """
-    limit = math.radians(float(Angle.parse(tolerance)))
+    limit = math.radians(float(Angle.from_string(tolerance)))
     found, offset = [], 0
     for piece, count in zip(pieces := _subpaths(item), _vertex_counts(pieces), strict=True):
         for joint, turn in _turns(piece).items():

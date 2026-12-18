@@ -41,7 +41,7 @@ def _end(x1: Any, y1: Any, x2: Any, y2: Any, length: LengthLike | None, angle: A
         raise TypeError("line() takes an end point or length=, not both")
     from ...units.angles import Angle
 
-    turn = math.radians(0.0 if angle is None else Angle.parse(angle).degrees)
+    turn = math.radians(0.0 if angle is None else Angle.from_string(angle).degrees)
     x, y, size = user_units(x1, None, "x"), user_units(y1, None, "y"), user_units(length, None, "x")
     return x + size * math.cos(turn), y + size * math.sin(turn)
 

@@ -56,7 +56,7 @@ class TestAssignmentChecks:
         with pytest.raises(TypeError, match="needs a length, got angle"):
             svg.Length.parse(svg.deg(3))
         with pytest.raises(TypeError, match="needs an angle, got length"):
-            svg.Angle.parse(svg.mm(3))
+            svg.Angle.from_string(svg.mm(3))
         with pytest.raises(TypeError, match="needs an angle, got length·angle"):
             svg.rect(0, 0, 1, 1).rotate(svg.mm(1) * svg.deg(1))
 

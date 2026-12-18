@@ -199,7 +199,7 @@ class TransformMethods(SpaceMethods, _Host):
         >>> svg.rect(0, 0, 10, 10).rotate(90, about="top_left").bbox
         BBox(x=-10.0, y=0.0, width=10.0, height=10.0)
         """
-        angle = float(degrees) if isinstance(degrees, Real) else Angle.parse(degrees).degrees
+        angle = float(degrees) if isinstance(degrees, Real) else Angle.from_string(degrees).degrees
         return self._compose(Matrix.rotate(angle), local, about)
 
     def scale(
