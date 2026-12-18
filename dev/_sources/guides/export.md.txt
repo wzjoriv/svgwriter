@@ -146,14 +146,15 @@ in its `ExportLossWarning`.
 | fill, stroke opacity | yes | yes | yes | opaque (reported) | yes | yes | yes | picture | one per element | no |
 | group opacity | yes | yes | yes | opaque (reported) | per shape | per shape | per shape | picture | per element | no |
 | clipping | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | shapes |
-| masks | yes | yes | yes (pixels) | picture | skipped (reported) | picture | picture | picture | picture | skipped (reported) |
-| filters | yes | yes | yes (pixels) | picture | skipped (reported) | picture | picture | picture | picture | skipped (reported) |
+| masks | yes | yes | yes (pixels), read back as masks | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | skipped (reported) |
+| filters | yes | yes | yes (pixels) | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | skipped (reported) |
 | text | text | pixels | text or outlines | text or outlines | text | text boxes | text boxes | picture | text | outlines |
 | images | yes | yes | yes | yes | skipped | pictures | pictures | picture | yes | skipped (reported) |
 | transforms | yes | yes | yes | applied | applied | applied | applied | picture | applied | applied |
 | markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | shapes | outlines |
 | LaTeX formulas | outlines | pixels | outlines | outlines | outlines | equations | equations | picture | outlines | outlines |
 | SMIL animation | yes | as written (reported); animated GIF, APNG, WebP play it | as written (reported) | as written (reported) | as written (reported) | slide effects, both ways | as written (reported) | as written (reported) | as written (reported) | as written (reported) |
+| layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | drawn flat | DXF, HPGL and G-code layers, both ways |
 | links | yes | no (reported) | yes, both ways | no (reported) | no (reported) | on shapes, both ways | no (reported) | no (reported) | yes, both ways | no (reported) |
 | page size | yes | in pixels | yes | yes | yes | slide size | height (width ends at the drawing) | picture | yes | yes |
 
@@ -162,7 +163,7 @@ that time instead, and `.mp4`, `.webm` and `.mov` (or `doc.to_video()`) render i
 
 Reading back gives each format's own view of the drawing: SVG, SVGZ and HTML give the same elements;
 PDF, EPS, PowerPoint, Word and Excalidraw give `<path>` outlines with their paints, `<text>`, `<image>`,
-gradients and (PDF) clip paths and patterns, on the same page in pixels (a page in millimetres comes back
+gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimetres comes back
 96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
 record; rasters give one `<image>` (the first frame of an animation). Reading a file and writing it
 again in the same format gives the same drawing.
@@ -206,10 +207,11 @@ without layers writes one DXF layer per colour, named by its hex code, as before
 
 **HPGL and G-code.** Each layer is one pass, in the order the layers are first drawn, and hidden layers
 are left out, so hiding a layer is how you keep guides off the machine. HPGL selects pen 1 for the first
-layer, pen 2 for the second and so on; `pens={"name": number}` picks the pen of a layer. G-code opens each
+layer, pen 2 for the second and so on, after a `CO"name"` comment; `pens={"name": number}` picks the pen of
+a layer. G-code opens each
 pass with a `(layer name)` comment and takes `feeds={"name": mm_per_min}` and, with `mode="laser"`,
 `powers={"name": power}` per layer; other layers use `feed` and `power`. These options name layers as
-`"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading the G-code back
+`"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading HPGL or G-code back
 puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per colour and G-code one pass
 over everything.
 
