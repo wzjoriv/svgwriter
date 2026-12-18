@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.37.0</title>
+        <title>Export and import - svgwriter 2.38.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.37.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.38.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,10 +199,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.38.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.37.0</span>
+  <span class="sidebar-versions-label">2.38.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -335,7 +335,7 @@
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="print-and-colour.html">Print and colour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="print-and-color.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
@@ -374,12 +374,16 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/color.html">Colors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/ops.html">Geometry operations and rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/formats.html">Formats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/io.html">Reading and writing SVG</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/graphs.html">Graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/geo.html">Maps and geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
@@ -559,7 +563,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.pdf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes a CMYK print file, <code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses the rendering intent and <code class="docutils literal notranslate"><span class="pre">standard=&quot;pdf/x-4&quot;</span></code> makes a PDF/X-4 file (<a class="reference internal" href="print-and-colour.html#printing"><span class="std std-ref">Printing</span></a>); <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
+<td><p>vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, <code class="docutils literal notranslate"><span class="pre">page=</span></code>; links stay clickable; a list of documents gives one page each (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes a CMYK print file, <code class="docutils literal notranslate"><span class="pre">intent=</span></code> chooses the rendering intent and <code class="docutils literal notranslate"><span class="pre">standard=&quot;pdf/x-4&quot;</span></code> makes a PDF/X-4 file (<a class="reference internal" href="print-and-color.html#printing"><span class="std std-ref">Printing</span></a>); <code class="docutils literal notranslate"><span class="pre">units_per_inch</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>EPS / PostScript</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.eps</span></code> <code class="docutils literal notranslate"><span class="pre">.ps</span></code></p></td>
@@ -1134,7 +1138,7 @@ reader of the file may lack the fonts:</p>
 </figure>
 <p>PDF, EPS and TikZ read back as filled and stroked <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> elements with solid colours or gradients,
 stroke width, dashes, caps, joins and opacity, in user units with y pointing down (see
-<a class="reference internal" href="print-and-colour.html#physical-size"><span class="std std-ref">Physical size</span></a>). The PDF reader scans for objects (a
+<a class="reference internal" href="print-and-color.html#physical-size"><span class="std std-ref">Physical size</span></a>). The PDF reader scans for objects (a
 broken xref table does not matter), inflates <code class="docutils literal notranslate"><span class="pre">/FlateDecode</span></code> streams, follows Form XObjects and <code class="docutils literal notranslate"><span class="pre">gs</span></code>
 alpha, and reads page 1 unless you pass <code class="docutils literal notranslate"><span class="pre">page=</span></code>. Images, clipping paths and text come in as
 <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">clip-path</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, and link annotations as <code class="docutils literal notranslate"><span class="pre">&lt;a&gt;</span></code> around what they cover. Text is decoded through the font’s <code class="docutils literal notranslate"><span class="pre">/ToUnicode</span></code> map, which most
@@ -1261,7 +1265,7 @@ to a multi-page format writes a single page; the other formats hold one drawing 
 a list, naming the formats that take several. The low-level <code class="docutils literal notranslate"><span class="pre">load</span></code> returns the list too when
 the page option is <code class="docutils literal notranslate"><span class="pre">None</span></code> (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> for PDF, <code class="docutils literal notranslate"><span class="pre">slide=None</span></code> for PowerPoint); <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> reads
 one page and <code class="docutils literal notranslate"><span class="pre">Document.open_all</span></code> reads every page, or wraps a single-page file in a list of one.</p>
-<p>Physical sizes, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> and <code class="docutils literal notranslate"><span class="pre">units_per_inch=</span></code> are in <a class="reference internal" href="print-and-colour.html"><span class="std std-doc">Print and colour</span></a>;
+<p>Physical sizes, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> and <code class="docutils literal notranslate"><span class="pre">units_per_inch=</span></code> are in <a class="reference internal" href="print-and-color.html"><span class="std std-doc">Print and colour</span></a>;
 diagram files (Graphviz, Mermaid, PlantUML, D2, LaTeX math) and Office files are in
 <a class="reference internal" href="diagrams-and-office.html"><span class="std std-doc">Diagrams and Office files</span></a>.</p>
 </section>
@@ -1418,7 +1422,7 @@ interaction is attached by the page, by element id:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=5971158d"></script>
+</div><script src="../_static/documentation_options.js?v=2cf3acb2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

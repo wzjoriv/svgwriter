@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Reading and writing SVG" href="io.html"><link rel="prev" title="Fonts" href="fonts.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Reading and writing SVG" href="io.html"><link rel="prev" title="Formats" href="formats.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter 2.37.0</title>
+        <title>Export and import - svgwriter 2.38.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.37.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter 2.38.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,10 +199,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.38.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.37.0</span>
+  <span class="sidebar-versions-label">2.38.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -335,7 +335,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../guides/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/batches.html">Performance and batches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../guides/print-and-colour.html">Print and colour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/print-and-color.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/inkscape.html">Working with Inkscape files</a></li>
@@ -374,12 +374,16 @@
 <li class="toctree-l2"><a class="reference internal" href="color.html">Colors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ops.html">Geometry operations and rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="formats.html">Formats</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="io.html">Reading and writing SVG</a></li>
 <li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphs.html">Graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geo.html">Maps and geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theme.html">Themes</a></li>
@@ -447,7 +451,7 @@ JPEG, WebP, GIF, BMP, PNM), PDF, TikZ and EPS (their vector paths), DXF, HPGL, G
 Excalidraw, GeoJSON, WKT, HTML, ICO and ICNS, text and Markdown, plus Graphviz DOT, Mermaid, PlantUML and D2
 when their command-line tools are installed; with the <code class="docutils literal notranslate"><span class="pre">office</span></code> extra, PPTX (editable shapes,
 in and out), DOCX (in and out) and XLSX (picture, out). Add a format by subclassing
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code>; <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code> lists them.</p>
+<a class="reference internal" href="formats.html#svgwriter.Format" title="svgwriter.Format"><code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code></a>; <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code> lists them.</p>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
@@ -621,14 +625,14 @@ on <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:nam
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="fonts.html">
+          <a class="prev-page" href="formats.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Fonts</div>
+                <div class="title">Formats</div>
                 
               </div>
             </a>
@@ -686,7 +690,7 @@ on <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:nam
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=5971158d"></script>
+</div><script src="../_static/documentation_options.js?v=2cf3acb2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

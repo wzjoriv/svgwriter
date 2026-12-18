@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.formats.io.parser - svgwriter 2.37.0</title>
+        <title>svgwriter.formats.io.parser - svgwriter 2.38.0</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -174,7 +174,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.37.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter 2.38.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -198,10 +198,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.37.0</span>
+  <span class="sidebar-brand-text">svgwriter 2.38.0</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.37.0</span>
+  <span class="sidebar-versions-label">2.38.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -334,7 +334,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/batches.html">Performance and batches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../guides/print-and-colour.html">Print and colour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../guides/print-and-color.html">Print and colour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/diagrams-and-office.html">Diagrams and Office files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/equations.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../guides/inkscape.html">Working with Inkscape files</a></li>
@@ -373,12 +373,16 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/color.html">Colors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/ops.html">Geometry operations and rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/formats.html">Formats</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/export.html">Export and import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/io.html">Reading and writing SVG</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/clipboard.html">Clipboard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/attributes.html">Attribute values and styles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/units.html">Units</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/graphs.html">Graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/geo.html">Maps and geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../reference/math.html">Equations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/presets.html">Preset libraries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/theme.html">Themes</a></li>
@@ -456,6 +460,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_component_uri</span><span class="p">,</span> <span class="n">restore</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSS_TYPE</span><span class="p">,</span> <span class="n">INK_SUFFIX</span><span class="p">,</span> <span class="n">PSEUDO_ATTRIBUTE_RE</span><span class="p">,</span> <span class="n">STYLESHEET_PI</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_transform_centers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._markup</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_name</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
@@ -520,13 +525,6 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_split</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-    <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">):</span>
-        <span class="n">namespace</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">local</span> <span class="o">=</span> <span class="n">name</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"}"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">namespace</span><span class="p">,</span> <span class="n">local</span>
-    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span>
-
-
 <span class="k">def</span><span class="w"> </span><span class="nf">_complain</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">strictness</span> <span class="ow">is</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">STRICT</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">SVGParseError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
@@ -557,10 +555,10 @@
 <span class="w">    </span><span class="sd">"""The element a group written for a live video stands in for, or None when *node* is not one."""</span>
     <span class="n">data</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">key_ns</span><span class="p">,</span> <span class="n">key_local</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="n">key_ns</span><span class="p">,</span> <span class="n">key_local</span> <span class="o">=</span> <span class="n">split_name</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">key_ns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key_ns</span><span class="p">):</span>
             <span class="n">data</span><span class="p">[</span><span class="n">key_local</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-    <span class="n">poster</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span> <span class="k">if</span> <span class="n">_split</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"image"</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">poster</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span> <span class="k">if</span> <span class="n">split_name</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"image"</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">MEDIA_DATA</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">or</span> <span class="n">poster</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...motion.video.element</span><span class="w"> </span><span class="kn">import</span> <span class="n">Video</span>
@@ -572,11 +570,11 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_convert</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span><span class="p">,</span> <span class="n">prefixes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span>
              <span class="n">components</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">plain</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
-    <span class="n">namespace</span><span class="p">,</span> <span class="n">local</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
+    <span class="n">namespace</span><span class="p">,</span> <span class="n">local</span> <span class="o">=</span> <span class="n">split_name</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
     <span class="n">attributes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">inks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">key_ns</span><span class="p">,</span> <span class="n">key_local</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="n">key_ns</span><span class="p">,</span> <span class="n">key_local</span> <span class="o">=</span> <span class="n">split_name</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">key_ns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key_ns</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_ink_of</span><span class="p">(</span><span class="n">key_local</span><span class="p">):</span>
             <span class="n">inks</span><span class="p">[</span><span class="n">_ink_of</span><span class="p">(</span><span class="n">key_local</span><span class="p">)]</span> <span class="o">=</span> <span class="n">value</span>
         <span class="k">elif</span> <span class="n">key_ns</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">key_local</span> <span class="ow">in</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span><span class="p">:</span>
@@ -618,7 +616,7 @@
             <span class="bp">cls</span> <span class="o">=</span> <span class="n">Star</span> <span class="k">if</span> <span class="n">attributes</span><span class="p">[</span><span class="s2">"sodipodi:type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"star"</span> <span class="k">else</span> <span class="n">Arc</span>
         <span class="n">element</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_attributes</span><span class="p">(</span><span class="n">attributes</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">components</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span>
-            <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_ink_of</span><span class="p">(</span><span class="n">_split</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">key</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_ink_of</span><span class="p">(</span><span class="n">split_name</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
             <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">attrib</span><span class="p">):</span>
         <span class="n">components</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">element</span><span class="p">,</span> <span class="n">node</span><span class="p">))</span>
 
@@ -789,7 +787,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=5971158d"></script>
+</div><script src="../../../../_static/documentation_options.js?v=2cf3acb2"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

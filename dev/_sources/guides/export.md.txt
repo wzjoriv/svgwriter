@@ -34,7 +34,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi` written in; `icc=` with a CMYK profile writes CMYK, with `intent=`; import reads 8-bit grey, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` |
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
-| PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-colour.md#printing)); `units_per_inch` |
+| PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
 | DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per colour); import reads lines, polylines, circles, arcs, ellipses and layers |
@@ -244,7 +244,7 @@ memo.save("memo.tex")
 
 PDF, EPS and TikZ read back as filled and stroked `<path>` elements with solid colours or gradients,
 stroke width, dashes, caps, joins and opacity, in user units with y pointing down (see
-[Physical size](print-and-colour.md#physical-size)). The PDF reader scans for objects (a
+[Physical size](print-and-color.md#physical-size)). The PDF reader scans for objects (a
 broken xref table does not matter), inflates `/FlateDecode` streams, follows Form XObjects and `gs`
 alpha, and reads page 1 unless you pass `page=`. Images, clipping paths and text come in as
 `<image>`, `clip-path` and `<text>`, and link annotations as `<a>` around what they cover. Text is decoded through the font's `/ToUnicode` map, which most
@@ -344,7 +344,7 @@ a list, naming the formats that take several. The low-level `load` returns the l
 the page option is `None` (`page=None` for PDF, `slide=None` for PowerPoint); `Document.open` reads
 one page and `Document.open_all` reads every page, or wraps a single-page file in a list of one.
 
-Physical sizes, `dpi=` and `units_per_inch=` are in [Print and colour](print-and-colour.md);
+Physical sizes, `dpi=` and `units_per_inch=` are in [Print and colour](print-and-color.md);
 diagram files (Graphviz, Mermaid, PlantUML, D2, LaTeX math) and Office files are in
 [Diagrams and Office files](diagrams-and-office.md).
 
