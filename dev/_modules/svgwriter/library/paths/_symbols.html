@@ -419,11 +419,13 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pathbuilder</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathBuilder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Polygon</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">shape</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._callouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Outline</span><span class="p">,</span> <span class="n">outline_data</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -436,7 +438,7 @@
 <span class="p">)</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">PointLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumbersLike</span><span class="p">,</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">RadiusLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"callout"</span><span class="p">,</span> <span class="s2">"corner_radii"</span><span class="p">,</span> <span class="s2">"cross"</span><span class="p">,</span> <span class="s2">"heart"</span><span class="p">,</span> <span class="s2">"rounded_rect"</span><span class="p">]</span>
 
@@ -671,7 +673,7 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">corner_radii</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">corner_radii</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="n">RadiusLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The four corner radii (top left, top right, bottom right, bottom left), shrunk together like CSS</span>
 <span class="sd">    ``border-radius`` when two on one side add up to more than that side.</span>
 
@@ -679,13 +681,14 @@
 <span class="sd">    ----------</span>
 <span class="sd">    width, height : float</span>
 <span class="sd">        The rectangle's size.</span>
-<span class="sd">    radius : float or tuple of 4 floats</span>
-<span class="sd">        One radius for every corner, or one per corner.</span>
+<span class="sd">    radius : length or sequence of 4 lengths</span>
+<span class="sd">        One radius for every corner, or one per corner; lengths are user units, strings such as ``"2mm"``</span>
+<span class="sd">        or :class:`~svgwriter.Length`.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    tuple of 4 floats</span>
-<span class="sd">        The radii that fit.</span>
+<span class="sd">        The radii that fit, in user units.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -699,8 +702,11 @@
 <span class="sd">    (20.0, 20.0, 20.0, 20.0)</span>
 <span class="sd">    &gt;&gt;&gt; corner_radii(100, 40, (10, 0, 5, 0))</span>
 <span class="sd">    (10.0, 0.0, 5.0, 0.0)</span>
+<span class="sd">    &gt;&gt;&gt; corner_radii(100, 40, ("0.25in", 0, 0, "0.125in"))</span>
+<span class="sd">    (24.0, 0.0, 0.0, 12.0)</span>
 <span class="sd">    """</span>
-    <span class="n">radii</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">radius</span><span class="p">),)</span> <span class="o">*</span> <span class="mi">4</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">(</span><span class="n">radius</span><span class="p">,)</span> <span class="o">*</span> <span class="mi">4</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">)</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span>
+    <span class="n">radii</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">Length</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">part</span><span class="p">)</span><span class="o">.</span><span class="n">to_user_units</span><span class="p">()</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>  <span class="c1"># noqa: PLR2004</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"give one radius or four (top left, top right, bottom right, bottom left), got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -709,14 +715,14 @@
     <span class="n">sides</span> <span class="o">=</span> <span class="p">((</span><span class="n">width</span><span class="p">,</span> <span class="n">top_left</span> <span class="o">+</span> <span class="n">top_right</span><span class="p">),</span> <span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">bottom_left</span> <span class="o">+</span> <span class="n">bottom_right</span><span class="p">),</span>
              <span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">top_left</span> <span class="o">+</span> <span class="n">bottom_left</span><span class="p">),</span> <span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">top_right</span> <span class="o">+</span> <span class="n">bottom_right</span><span class="p">))</span>
     <span class="n">factor</span> <span class="o">=</span> <span class="nb">min</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="n">side</span> <span class="o">/</span> <span class="n">total</span> <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">total</span> <span class="ow">in</span> <span class="n">sides</span> <span class="k">if</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)])</span>
-    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span> <span class="o">*</span> <span class="n">factor</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">radii</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">top_left</span> <span class="o">*</span> <span class="n">factor</span><span class="p">,</span> <span class="n">top_right</span> <span class="o">*</span> <span class="n">factor</span><span class="p">,</span> <span class="n">bottom_right</span> <span class="o">*</span> <span class="n">factor</span><span class="p">,</span> <span class="n">bottom_left</span> <span class="o">*</span> <span class="n">factor</span>
 
 
 <div class="viewcode-block" id="rounded_rect">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.rounded_rect">[docs]</a>
 <span class="nd">@shape</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">rounded_rect</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
-                 <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+                 <span class="n">radius</span><span class="p">:</span> <span class="n">RadiusLike</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Build a rectangle with round corners, each corner its own radius if you like.</span>
 
 <span class="sd">    Parameters</span>
@@ -725,9 +731,10 @@
 <span class="sd">        Top-left corner.</span>
 <span class="sd">    width, height : float</span>
 <span class="sd">        Size.</span>
-<span class="sd">    radius : float or tuple of 4 floats, optional</span>
-<span class="sd">        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``. Radii that do</span>
-<span class="sd">        not fit shrink together, as CSS ``border-radius`` does. Defaults to 0, square corners.</span>
+<span class="sd">    radius : length or sequence of 4 lengths, optional</span>
+<span class="sd">        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)`` in CSS order, each</span>
+<span class="sd">        a number of user units, a length string such as ``"2mm"`` or a :class:`~svgwriter.Length`. Radii that</span>
+<span class="sd">        do not fit shrink together, as CSS ``border-radius`` does. Defaults to 0, square corners.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation attributes forwarded to :class:`~svgwriter.model.elements.Path`.</span>
 
@@ -756,6 +763,8 @@
 <span class="sd">    &gt;&gt;&gt; pill = svg.paths.rounded_rect(0, 0, 80, 40, radius=100)</span>
 <span class="sd">    &gt;&gt;&gt; round(pill.bbox.height, 6)</span>
 <span class="sd">    40.0</span>
+<span class="sd">    &gt;&gt;&gt; str(svg.paths.rounded_rect(0, 0, 80, 40, radius=("0.25in", 0, 0, 0)).d)</span>
+<span class="sd">    'M24 0 L80 0 L80 40 L0 40 L0 24 A24 24 0 0 1 24 0 Z'</span>
 <span class="sd">    """</span>
     <span class="n">top_left</span><span class="p">,</span> <span class="n">top_right</span><span class="p">,</span> <span class="n">bottom_right</span><span class="p">,</span> <span class="n">bottom_left</span> <span class="o">=</span> <span class="n">corner_radii</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">radius</span><span class="p">)</span>
     <span class="n">right</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">width</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">height</span>

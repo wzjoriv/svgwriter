@@ -437,7 +437,7 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">RadiusLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Arrow"</span><span class="p">,</span> <span class="s2">"Cross"</span><span class="p">,</span> <span class="s2">"Gear"</span><span class="p">,</span> <span class="s2">"Heart"</span><span class="p">,</span> <span class="s2">"RegularPolygon"</span><span class="p">,</span> <span class="s2">"RoundedRect"</span><span class="p">,</span> <span class="s2">"Spiral"</span><span class="p">,</span> <span class="s2">"Wave"</span><span class="p">]</span>
 
@@ -768,7 +768,7 @@
 <span class="sd">        Top-left corner.</span>
 <span class="sd">    width, height : float</span>
 <span class="sd">        Size.</span>
-<span class="sd">    radius : float or tuple of 4 floats, optional</span>
+<span class="sd">    radius : length or sequence of 4 lengths, optional</span>
 <span class="sd">        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``; radii that do not</span>
 <span class="sd">        fit shrink together, as CSS ``border-radius`` does. Defaults to 0.</span>
 <span class="sd">    **kwargs</span>
@@ -792,7 +792,7 @@
     <span class="n">radius</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="s2">"Corner radius, or four: top left, top right, bottom right, bottom left."</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
-                 <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">radius</span><span class="p">:</span> <span class="n">RadiusLike</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_draw_from</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="n">radius</span><span class="p">})</span></div>
 
