@@ -20,7 +20,7 @@ colors
 interactions
     Ready-made hover and click responses (``el.interact.button()``).
 interpolators
-    How two values blend when tweening and morphing (``svg.interpolate``).
+    How two values blend when tweening and morphing (``svg.ops.interpolate``).
 registry
     Registries of your own presets by kind (animation, shape, pattern and more).
 fonts

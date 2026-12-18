@@ -187,7 +187,7 @@ def test_every_preset_takes_ease(preset, args):
     doc = svg.Document(100, 100)
     box = doc.add(svg.Path("M0 0H10V10H0Z", fill="red", stroke="black"))
     getattr(box.animate, preset)(*args, ease="ease-in-out")
-    animations = list(doc.root.find_all(svg.AnimationElement))
+    animations = list(doc.root.find_all(svg.elements.AnimationElement))
     assert any(a.get("calcMode") in ("spline", "discrete") for a in animations)
 
 

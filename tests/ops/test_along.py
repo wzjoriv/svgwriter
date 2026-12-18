@@ -65,13 +65,13 @@ class TestBetween:
 class TestDistribute:
     def test_places_and_orients(self):
         dots = [svg.rect(-1, -1, 2, 2) for _ in range(3)]
-        result = svg.distribute(dots, along=svg.polyline([(0, 0), (10, 0), (10, 10)]))
+        result = svg.ops.distribute(dots, along=svg.polyline([(0, 0), (10, 0), (10, 10)]))
         assert result == dots
         assert [d.position for d in dots] == [(0, 0), (10, 0), (10, 10)]
         assert dots[2].matrix.decompose().angle == pytest.approx(90)
 
     def test_without_orientation_and_on_closed_paths(self):
-        marks = svg.distribute([svg.circle(0, 0, 1) for _ in range(4)], along=svg.circle(0, 0, 10), orient=False)
+        marks = svg.ops.distribute([svg.circle(0, 0, 1) for _ in range(4)], along=svg.circle(0, 0, 10), orient=False)
         assert all(math.isclose(abs(m.position), 10, rel_tol=1e-4) for m in marks)
         assert len({(round(m.position.x), round(m.position.y)) for m in marks}) == 4
-        assert svg.distribute([], along="M0 0 L1 0") == []
+        assert svg.ops.distribute([], along="M0 0 L1 0") == []

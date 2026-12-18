@@ -724,7 +724,7 @@ def _matcher(kind: type | tuple[type, ...] | Callable[[object], bool]) -> Callab
 
 
 class InterpolatorPresets(Registry["InterpolatorFunction"]):
-    """Interpolators: how :func:`svgwriter.interpolate`, tweens, morphs and batch blends mix two values.
+    """Interpolators: how :func:`svgwriter.ops.interpolate`, tweens, morphs and batch blends mix two values.
 
     Decorate ``function(a, b, t) -> value`` with ``kind=`` (a class, whose instances and subclasses match, or a
     predicate ``kind(value) -> bool``; it applies when both values match), ``attribute=`` (an attribute name or
@@ -738,7 +738,7 @@ class InterpolatorPresets(Registry["InterpolatorFunction"]):
     >>> @svg.registry.interpolator(attribute="stroke-width")
     ... def stepped(a: float, b: float, t: float) -> float:
     ...     return round(a + (b - a) * t)
-    >>> svg.interpolate(svg.line(0, 0, 9, 0, stroke_width=1), svg.line(0, 0, 9, 0, stroke_width=4), 0.4).get("stroke-width")
+    >>> svg.ops.interpolate(svg.line(0, 0, 9, 0, stroke_width=1), svg.line(0, 0, 9, 0, stroke_width=4), 0.4).get("stroke-width")
     2
     >>> _ = svg.registry.interpolator.unregister("stepped")
     """

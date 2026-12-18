@@ -11,7 +11,7 @@ FADE = 1.0
 def test_interpolate_between_themed_elements_switches_roles_halfway():
     a = svg.rect(0, 0, 10, 10).as_role("shape")
     b = svg.rect(20, 0, 20, 10).as_role("accent")
-    early, late = svg.interpolate(a, b, 0.25), svg.interpolate(a, b, 0.75)
+    early, late = svg.ops.interpolate(a, b, 0.25), svg.ops.interpolate(a, b, 0.75)
     assert (early.classes, late.classes) == (["role-shape"], ["role-accent"])
     assert early.get("width") == pytest.approx(12.5)
     doc = svg.Document(50, 20, theme="dark")

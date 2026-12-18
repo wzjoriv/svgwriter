@@ -13,14 +13,14 @@ def test_distribute_follows_a_path_placed_by_a_stack():
     rail = svg.path(f"M0 0 H{RAIL_LENGTH}")
     doc = svg.Document(100, 100)
     doc += svg.VStack(svg.rect(0, 0, RAIL_LENGTH, 10), rail, gap=OFFSET - 10)
-    dots = svg.distribute([doc.circle(0, 0, 2) for _ in range(3)], along=rail)
+    dots = svg.ops.distribute([doc.circle(0, 0, 2) for _ in range(3)], along=rail)
     centres = [(dot.bbox.x + 2, dot.bbox.y + 2) for dot in dots]
     assert centres == [pytest.approx((x, OFFSET)) for x in (0, RAIL_LENGTH / 2, RAIL_LENGTH)]
 
 
 def test_distributed_group_is_laid_out_by_its_bounds():
     dots = [svg.circle(0, 0, 2) for _ in range(5)]
-    svg.distribute(dots, along=svg.path("M0 0 C 20 -20 40 20 60 0"))
+    svg.ops.distribute(dots, along=svg.path("M0 0 C 20 -20 40 20 60 0"))
     row = svg.group(*dots)
     label = svg.text("Dots", font_size=10)
     stack = svg.VStack(label, row, gap=4)

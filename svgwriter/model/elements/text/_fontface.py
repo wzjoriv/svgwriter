@@ -83,7 +83,7 @@ class FontFace(CoreAttributes, Container[Element], tag="font-face", category=Cat
         *children, font_family, font_style, font_variant, font_weight, font_stretch, font_size, unicode_range, units_per_em, ascent, descent, cap_height, x_height
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **descriptors
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -147,7 +147,7 @@ class FontFaceSrc(CoreAttributes, Container[Element], tag="font-face-src", categ
         *args
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -198,7 +198,7 @@ class FontFaceFormat(CoreAttributes, tag="font-face-format", category=Category.F
         string
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -257,7 +257,7 @@ class FontFaceUri(XLinkAttributes, CoreAttributes, Container[FontFaceFormat], ta
         href, *formats
             See the class docstring.
         xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.XLinkAttributes`, :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -309,7 +309,7 @@ class FontFaceName(CoreAttributes, tag="font-face-name", category=Category.FONT,
         name
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).

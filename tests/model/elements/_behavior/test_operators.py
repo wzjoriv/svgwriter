@@ -165,7 +165,7 @@ class TestShapeToPath:
             (svg.Path("M0 0 h5"), "M0 0 h5"),
         ],
     )
-    def test_outline(self, shape: svg.Shape, expected: str) -> None:
+    def test_outline(self, shape: svg.elements.Shape, expected: str) -> None:
         assert str(shape.to_path().d) == expected
 
     def test_rounded_rect_and_radius_rules(self) -> None:
@@ -186,7 +186,7 @@ class TestShapeToPath:
 
     def test_base_operand_has_no_outline(self) -> None:
         with pytest.raises(TypeError):
-            svg.PathOperand().local_outline()
+            svg.elements.PathOperand().local_outline()
 
 
 class TestTransformOperators:

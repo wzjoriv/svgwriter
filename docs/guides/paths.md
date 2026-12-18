@@ -200,7 +200,7 @@ print(wave.at(0.5), wave.tangent_at(0.5), wave.normal_at(0.5))
 points = wave.sample(5)                       # evenly spaced by distance
 middle = wave.between(0.25, 0.75)             # a new <path> with the same style
 first = wave.between(0, 20, by="length")      # or by distance
-ticks = svg.distribute([svg.rect(-1, -4, 2, 8) for _ in range(9)], along=wave)   # turned to follow it
+ticks = svg.ops.distribute([svg.rect(-1, -4, 2, 8) for _ in range(9)], along=wave)   # turned to follow it
 
 board = svg.Document(100, 100)
 board += [wave, middle.update(stroke="crimson", stroke_width=6), *ticks, first.update(stroke="orange", stroke_width=6)]

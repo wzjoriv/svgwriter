@@ -164,7 +164,7 @@ class TestJoin:
         svg.polygon([(0, 0), (1, 0), (0, 1)]), svg.line(0, 0, 1, 1), svg.ellipse(0, 0, 2, 1),
         svg.polyline([(0, 0), (1, 1)]), svg.path("M0 0 H1"), svg.rect(0, 0, 1, 1), svg.circle(0, 0, 1),
     ], ids=lambda element: element.tag)
-    def test_any_pair_of_shapes_joins(self, right: svg.Shape) -> None:
+    def test_any_pair_of_shapes_joins(self, right: svg.elements.Shape) -> None:
         for left in (svg.circle(5, 5, 1), svg.path("M9 9 H10"), svg.polygon([(0, 0), (2, 0), (0, 2)])):
             joined = left + right
             assert joined.tag == "path"

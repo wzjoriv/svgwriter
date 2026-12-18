@@ -123,7 +123,7 @@ print([item.get("opacity") for item in doc.at(0.3).root[0]][:4])
 doc.at(1.5)         # the dots part-way through their staggered hops
 ```
 
-`svg.interpolate(a, b, t)` blends two batches of the same size: compact batches column by column
+`svg.ops.interpolate(a, b, t)` blends two batches of the same size: compact batches column by column
 (numbers, colours, per-item transforms the short way round), others item by item.
 
 ## Rendering and export

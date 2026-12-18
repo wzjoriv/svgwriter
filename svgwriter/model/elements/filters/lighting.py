@@ -128,7 +128,7 @@ class FeDistantLight(LightSource, tag="feDistantLight"):
         azimuth, elevation
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -225,7 +225,7 @@ class FePointLight(LightSource, tag="fePointLight"):
         x, y, z
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
@@ -343,7 +343,7 @@ class FeSpotLight(FePointLight, tag="feSpotLight"):
         x, y, z, points_at_x, points_at_y, points_at_z, specular_exponent, limiting_cone_angle
             See the class docstring.
         xml_base, xml_lang, xml_space, id, attrs
-            The attribute groups of :class:`~svgwriter.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
+            The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).

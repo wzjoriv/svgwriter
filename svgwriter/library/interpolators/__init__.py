@@ -1,5 +1,5 @@
 """
-Built-in interpolators: how ``svg.interpolate``, tweens, morphs and batch blends mix numbers, transforms, path
+Built-in interpolators: how ``svg.ops.interpolate``, tweens, morphs and batch blends mix numbers, transforms, path
 data, arrays, batches, elements, sequences and colours; add your own with ``@svg.registry.interpolator``.
 
 They are tried in that order, after any of your own; the first whose ``kind`` matches both values blends them.

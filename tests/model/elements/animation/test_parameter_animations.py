@@ -32,7 +32,7 @@ def _bar_width(doc: svg.Document, seconds: float, index: int = 0) -> float:
 
 
 def _animations(element: svg.Element) -> list[svg.Element]:
-    return [node for node in element.iter() if isinstance(node, svg.AnimationElement)]
+    return [node for node in element.iter() if isinstance(node, svg.elements.AnimationElement)]
 
 
 def test_parameter_method_writes_smil_on_the_changed_part(meter_class: type[svg.Group]) -> None:
@@ -86,7 +86,7 @@ def test_part_edits_and_own_animations_survive(meter_class: type[svg.Group]) -> 
     meter.animate.fade_in(0.5)
     meter.animate.value(0.9, 1).value(0.1, 1, begin=1)
     assert str(meter.parts.bar.fill) == "crimson"
-    assert [node.get("attributeName") for node in meter.children if isinstance(node, svg.AnimationElement)] == \
+    assert [node.get("attributeName") for node in meter.children if isinstance(node, svg.elements.AnimationElement)] == \
         ["opacity"]
     assert len(_animations(meter.parts.bar)) == 1
 

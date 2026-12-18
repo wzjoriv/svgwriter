@@ -97,7 +97,7 @@ def test_public_parameters_name_their_types():
 
 
 def test_new_aliases_cover_their_forms():
-    assert set(typing.get_args(svg.types.FilterLike)) == {svg.Filter, svg.FilterPrimitive}
+    assert set(typing.get_args(svg.types.FilterLike)) == {svg.Filter, svg.elements.FilterPrimitive}
     assert "multiply" in typing.get_args(svg.types.BlendModeName)
     assert "ease-in-out" in typing.get_args(svg.types.EaseName)
     from svgwriter._internal._constants import BUILTIN_EVENTS

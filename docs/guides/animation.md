@@ -2,7 +2,7 @@
 
 This page covers SMIL: animations written into the SVG for browsers, PowerPoint and GIF to play. To move
 things from Python instead, with `update(t)`, reusable per-frame animations and baking into SMIL (and combining the
-two), see [Scenes and video](scenes-and-video.md). `svg.interpolate` and the easing curves are at the end
+two), see [Scenes and video](scenes-and-video.md). `svg.ops.interpolate` and the easing curves are at the end
 of this page ([Easing](#easing), [Tweening and morphing](#tweening-and-morphing)); your own interpolators
 are in [Extending: motion](extending/motion.md).
 
@@ -350,7 +350,7 @@ needed); `.png` and `.webp` become APNG and animated WebP with `animate=True`. O
 
 ## Tweening and morphing
 
-`svg.interpolate(a, b, t)` returns the value a fraction `t` of the way from `a` to `b`: numbers, points,
+`svg.ops.interpolate(a, b, t)` returns the value a fraction `t` of the way from `a` to `b`: numbers, points,
 colors, matrices (rotation, scale and skew blended separately, turning the short way), path data and
 whole elements. Elements of the same kind blend their attributes and transform; different shapes morph
 as outlines, and paint blends along the way. Outlines pair with outlines and holes with holes, nearest
@@ -361,14 +361,14 @@ started where the points have least distance to travel, so the in-between shapes
 ```python
 start = svg.Polygon.regular(50, 50, 40, 5, fill="gold")
 end = svg.circle(50, 50, 30, fill="teal")
-frames = [svg.interpolate(start, end, i / 10) for i in range(11)]
+frames = [svg.ops.interpolate(start, end, i / 10) for i in range(11)]
 print(frames[5].tag, frames[5].get("fill"))
 row = svg.Document(600, 100)              # the morph in six steps
 row += svg.HStack(start, *frames[2:9:2], end, gap=20, padding=10, align="center")
 ```
 
 In an `update` callback this gives morphs and tweens per frame, for instance
-`doc[0] = svg.interpolate(start, end, time / duration)`.
+`doc[0] = svg.ops.interpolate(start, end, time / duration)`.
 
 Attribute values inside elements that cannot blend (keywords such as `none`, font names, lists of different
 lengths) switch halfway, as SMIL does. Called directly on two values it cannot blend, `interpolate` raises
@@ -395,13 +395,13 @@ def whole_widths(a: float, b: float, t: float) -> float:
     return round(a + (b - a) * t)
 
 
-print(svg.interpolate(Weight(400), Weight(700), 0.5))   # 600: weights stay in hundreds
+print(svg.ops.interpolate(Weight(400), Weight(700), 0.5))   # 600: weights stay in hundreds
 
 thin = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=1)
 thick = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=12)
 steps = svg.Document(260, 80)                            # widths 1 to 12 in whole steps
 for i in range(9):
-    steps.add(svg.interpolate(thin, thick, i / 8).translate(20 + i * 28, 10))
+    steps.add(svg.ops.interpolate(thin, thick, i / 8).translate(20 + i * 28, 10))
 svg.registry.interpolator.unregister("weight")
 svg.registry.interpolator.unregister("whole_widths")
 ```

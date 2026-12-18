@@ -85,13 +85,13 @@ def test_show_and_hide_take_the_stagger_as_their_moment():
 def test_interpolate_compact_batches_column_by_column():
     start = svg.batch.circles([0, 10], 0, 1, fill=["red", "blue"])
     end = start.clone().set(fill="white", r=[3, 5]).rotate(90).translate(10, 0)
-    middle = svg.interpolate(start, end, 0.5)
+    middle = svg.ops.interpolate(start, end, 0.5)
     assert middle.compact and middle.get("fill") is None
     assert middle.column("r").tolist() == [2.0, 3.0]
     assert middle.column("fill").tolist() == ["#ff8080", "#8080ff"]
-    turned = svg.interpolate(start.clone().expand(), end.clone().expand(), 0.5)
+    turned = svg.ops.interpolate(start.clone().expand(), end.clone().expand(), 0.5)
     np.testing.assert_allclose(middle.column("transform"), turned.column("transform"), atol=1e-9)
-    assert svg.interpolate(start, svg.batch.circles(0, 0, 1), 0.75).column("cx").tolist() == [0.0]
+    assert svg.ops.interpolate(start, svg.batch.circles(0, 0, 1), 0.75).column("cx").tolist() == [0.0]
 
 
 def test_layout_measures_compact_batches():

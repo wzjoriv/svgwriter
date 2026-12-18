@@ -144,7 +144,7 @@ def distribute(shapes: Sequence[T], along: Geometry, *, orient: bool = True) -> 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> dots = svg.distribute([svg.circle(0, 0, 1) for _ in range(3)], along=svg.line(0, 0, 10, 0))
+    >>> dots = svg.ops.distribute([svg.circle(0, 0, 1) for _ in range(3)], along=svg.line(0, 0, 10, 0))
     >>> [dot.position.x for dot in dots]
     [0.0, 5.0, 10.0]
     """

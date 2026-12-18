@@ -106,7 +106,7 @@ class ChangePresets:
 
         See Also
         --------
-        svgwriter.interpolate : The segment matching and blending used here.
+        svgwriter.ops.interpolate : The segment matching and blending used here.
 
         Examples
         --------
