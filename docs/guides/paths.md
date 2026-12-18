@@ -89,7 +89,7 @@ print(moved.tag)
 corner), `gear`, `heart`, `spiral`, `wave` (sine, triangle, square), `callout` (a speech bubble outline; [`svg.Callout`](layout.md#callouts) is the bubble that fits its text), `arrow`, `cross`, `grid` (graph paper), plus the
 themed `dot`, `dashed_line` and `outline`. The classes of the same names (`Star`, `RegularPolygon`, `Gear`,
 `Heart`, `Spiral`, `Wave`, `Arrow`, `Cross`, `RoundedRect`, and `Arc` for ellipses, arcs and pie slices) keep
-their parameters: assign one (`star.sides = 7`) and the shape redraws, and a saved file opens as the class
+their parameters: assign one (`star.points = 7`) and the shape redraws, and a saved file opens as the class
 again ([components](components.md)). Add shapes of your own with `@svg.registry.shape`. `doc.paths.star(...)`
 (and `group.paths.star(...)`) draws a shape and adds it in one step, returning it.
 
@@ -109,8 +109,8 @@ row += svg.paths.wave(310, 30, 60, amplitude=8, wavelength=20, fill="none", stro
 row += svg.paths.callout(390, 6, 60, 36, tail=(400, 56), fill="white", stroke="black")
 row.fit_to_content(padding=6)
 star = svg.paths.Star(0, 0, 10)
-star.sides = 6                            # redrawn with six tips
-print(star.sides)
+star.points = 6                            # redrawn with six tips
+print(star.points)
 ```
 
 ## Nodes as arrays

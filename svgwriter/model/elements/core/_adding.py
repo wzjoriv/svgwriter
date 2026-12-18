@@ -131,7 +131,7 @@ class AddedPaths(_Adding):
 
 
 def _drawing_names() -> dict[str, Any]:
-    """The names in ``svg.paths`` that are components but not shape presets (``Star``, ``dot``)."""
+    """The names in ``svg.paths`` that are components or themed presets but not shape presets (``Star``, ``dot``)."""
     from ...._internal._component import COMPONENTS
     from ....library import paths
 
@@ -144,6 +144,8 @@ def _drawing_names() -> dict[str, Any]:
                 found[name] = item
         elif (registered := COMPONENTS.find(name)) is not None:
             found[name] = registered
+        elif getattr(item, "__module__", "").endswith(".paths._functions"):
+            found[name] = item
     return found
 
 
@@ -188,8 +190,6 @@ class AddedComponents(_Adding):
         Cascade: type[svgwriter.model.layout.Cascade]
         cross: type[svgwriter.library.paths.Cross]
         Cross: type[svgwriter.library.paths.Cross]
-        dashed_line: svgwriter.library.components.FunctionComponent[..., Any]
-        dot: svgwriter.library.components.FunctionComponent[..., Any]
         gear: type[svgwriter.library.paths.Gear]
         Gear: type[svgwriter.library.paths.Gear]
         grid: type[svgwriter.model.layout.Grid]
@@ -200,8 +200,6 @@ class AddedComponents(_Adding):
         HStack: type[svgwriter.model.layout.HStack]
         overlay: type[svgwriter.model.layout.Overlay]
         Overlay: type[svgwriter.model.layout.Overlay]
-        pptx_text: Any
-        PptxText: Any
         regular_polygon: type[svgwriter.library.paths.RegularPolygon]
         RegularPolygon: type[svgwriter.library.paths.RegularPolygon]
         rounded_rect: type[svgwriter.library.paths.RoundedRect]
@@ -219,6 +217,7 @@ class AddedComponents(_Adding):
         wave: type[svgwriter.library.paths.Wave]
         Wave: type[svgwriter.library.paths.Wave]
         charts: svgwriter.library.components._ChartsComponents
+        formats: svgwriter.library.components._FormatsComponents
         scene3d: svgwriter.library.components._Scene3DComponents
     # -- end of built-in component names
 
@@ -232,7 +231,7 @@ class AddedComponents(_Adding):
         if not self.prefix and name in components.__all__:
             raise AttributeError(f"{name!r} is not a component; svg.components.{name} browses them")
         found = getattr(self._source(), name)
-        return AddedComponents(self.owner, found.prefix) if isinstance(found, components.ComponentGroup) else found
+        return AddedComponents(self.owner, found.prefix) if isinstance(found, components._ComponentGroup) else found
 
     def _names(self) -> builtins.list[str]:
         from ....library import components
@@ -242,7 +241,7 @@ class AddedComponents(_Adding):
     def _source(self) -> Any:
         from ....library import components
 
-        return components.ComponentGroup(self.prefix) if self.prefix else components
+        return components._ComponentGroup(self.prefix) if self.prefix else components
 
     def __repr__(self) -> str:
         where = f"{self.prefix}.*" if self.prefix else "*"

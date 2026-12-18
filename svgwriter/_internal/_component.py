@@ -179,11 +179,14 @@ def declare(cls: type, native: Mapping[str, Callable[..., Any]] | None, *, tag: 
             COMPONENTS.native(cls, format, writer)
 
 
-RENAMED: Final[dict[str, str]] = {"box": "overlay"}
+RENAMED: Final[dict[str, str]] = {"box": "overlay", "pptx_text": "formats.pptx_text"}
 """Component names saved by earlier versions, read as their current names."""
 
 RENAMED_PARAMETERS: Final[dict[str, dict[str, str]]] = {
     "Layout": {"radius": "corner_radius", "measure": "sizing"},
+    "Star": {"sides": "points"},
+    "RegularPolygon": {"r": "radius"},
+    "RoundedRect": {"radius": "corner_radius"},
 }
 """Parameter names saved by earlier versions, per class name (its subclasses included), read as their current names."""
 

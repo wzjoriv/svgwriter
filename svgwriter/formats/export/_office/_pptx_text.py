@@ -48,7 +48,7 @@ def _space(run: TextRun, scale: float) -> float:
 _DERIVED = frozenset({"text", "padding", "width", "height"})
 """Layout options a box takes from its paragraphs and settings, not saved twice."""
 
-@component("pptx_text")
+@component("formats.pptx_text")
 class PptxText(TextBlock):
     """A PowerPoint text box: styled paragraphs wrapped inside the box, with its PowerPoint settings.
 

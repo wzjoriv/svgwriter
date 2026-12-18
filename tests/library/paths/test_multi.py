@@ -17,7 +17,7 @@ SCALAR_CALLS = {
     "heart": ((0, 0, 10), {}),
     "callout": ((0, 0, 100, 40), {"tail": (20, 70)}),
     "cross": ((0, 0, 9), {}),
-    "grid": ((0, 0, 10, 10), {"rows": 2, "cols": 3}),
+    "grid": ((0, 0, 10, 10), {"rows": 2, "columns": 3}),
     "spiral": ((0, 0), {"turns": 2, "start_radius": 1, "end_radius": 9}),
     "wave": ((0, 0, 40), {"amplitude": 5, "wavelength": 20}),
 }

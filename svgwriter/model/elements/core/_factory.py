@@ -146,7 +146,7 @@ class ElementFactory:
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(100, 100)
-        >>> doc.paths.rounded_rect(10, 10, 80, 40, radius=8).parent is doc.root
+        >>> doc.paths.rounded_rect(10, 10, 80, 40, corner_radius=8).parent is doc.root
         True
         """
         from ._adding import AddedPaths

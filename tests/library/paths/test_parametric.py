@@ -26,23 +26,23 @@ class TestStar:
     def test_edits_survive_saving(self) -> None:
         doc = svg.Document(100, 100)
         star = doc.add(svg.paths.star(50, 50, 40, parametric=True, id="s"))
-        star.sides, star.twist = 8, 5
+        star.points, star.twist = 8, 5
         back = svg.Document.from_string(doc.to_string())["s"]
-        assert isinstance(back, Star) and back.sides == 8 and back.twist == pytest.approx(5)
+        assert isinstance(back, Star) and back.points == 8 and back.twist == pytest.approx(5)
 
     def test_opening_reads_an_inkscape_star_as_a_star(self) -> None:
         doc = svg.Document(100, 100)
-        doc.add(Star(50, 50, 40, sides=7, id="s"))
+        doc.add(Star(50, 50, 40, points=7, id="s"))
         text = doc.plain().to_string()
         assert "svgwriter:" not in text
         back = svg.Document.from_string(text)["s"]
-        assert type(back) is Star and back.sides == 7
+        assert type(back) is Star and back.points == 7
 
     def test_a_path_built_with_the_parameters_becomes_a_star_in_place(self) -> None:
-        drawn = Star(50, 50, 40, sides=7)
+        drawn = Star(50, 50, 40, points=7)
         path = svg.Path(drawn.d, attrs={key: value for key, value in drawn.attributes.items() if ":" in key})
         assert type(path) is svg.Path
-        assert parametric(path) is path and isinstance(path, Star) and path.sides == 7
+        assert parametric(path) is path and isinstance(path, Star) and path.points == 7
 
     def test_exports_as_a_path(self) -> None:
         doc = svg.Document(100, 100)

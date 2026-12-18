@@ -142,7 +142,7 @@ class TestCross:
 
 class TestGrid:
     def test_cells(self) -> None:
-        sheet = builder.grid(5, 5, 20, 10, rows=2, cols=4, stroke="gray")
+        sheet = builder.grid(5, 5, 20, 10, rows=2, columns=4, stroke="gray")
         valid(sheet)
         text = str(sheet.d)
         assert text.count("M") == 3 + 5
@@ -158,7 +158,7 @@ class TestGrid:
 
     @pytest.mark.parametrize(
         "options",
-        [{}, {"rows": 2}, {"rows": 2, "cols": 2, "spacing": 5}, {"spacing": 0}, {"rows": 0, "cols": 2}],
+        [{}, {"rows": 2}, {"rows": 2, "columns": 2, "spacing": 5}, {"spacing": 0}, {"rows": 0, "columns": 2}],
     )
     def test_rejects_bad_arguments(self, options: dict[str, object]) -> None:
         with pytest.raises(ValueError):
@@ -255,29 +255,29 @@ class TestRegistration:
 
 class TestRoundedRect:
     def test_one_radius_rounds_every_corner(self) -> None:
-        card = builder.rounded_rect(0, 0, 80, 40, radius=8)
+        card = builder.rounded_rect(0, 0, 80, 40, corner_radius=8)
         valid(card)
         assert str(card.d).count("A") == 4
         assert card.bbox == svg.BBox(0, 0, 80, 40)
 
     def test_corners_take_their_own_radius(self) -> None:
-        tab = builder.rounded_rect(0, 0, 80, 40, radius=(8, 4, 0, 0))
+        tab = builder.rounded_rect(0, 0, 80, 40, corner_radius=(8, 4, 0, 0))
         assert str(tab.d) == "M8 0 L76 0 A4 4 0 0 1 80 4 L80 40 L0 40 L0 8 A8 8 0 0 1 8 0 Z"
 
     def test_radii_take_length_strings_and_lengths(self) -> None:
-        tab = builder.rounded_rect(0, 0, 200, 200, radius=("1in", svg.Length(8), 0, "0.5in"))
+        tab = builder.rounded_rect(0, 0, 200, 200, corner_radius=("1in", svg.Length(8), 0, "0.5in"))
         assert str(tab.d).count("A") == 3
-        assert str(builder.rounded_rect(0, 0, 200, 200, radius="1in").d) == str(builder.rounded_rect(0, 0, 200, 200, radius=96).d)
+        assert str(builder.rounded_rect(0, 0, 200, 200, corner_radius="1in").d) == str(builder.rounded_rect(0, 0, 200, 200, corner_radius=96).d)
 
     def test_radius_lists_work_like_tuples(self) -> None:
-        assert str(builder.rounded_rect(0, 0, 80, 40, radius=[8, 4, 0, 0]).d) == str(
-            builder.rounded_rect(0, 0, 80, 40, radius=(8, 4, 0, 0)).d)
+        assert str(builder.rounded_rect(0, 0, 80, 40, corner_radius=[8, 4, 0, 0]).d) == str(
+            builder.rounded_rect(0, 0, 80, 40, corner_radius=(8, 4, 0, 0)).d)
 
     def test_wrong_counts_and_negative_radii_raise(self) -> None:
         with pytest.raises(ValueError, match="one radius or four"):
-            builder.rounded_rect(0, 0, 80, 40, radius=(1, 2))
+            builder.rounded_rect(0, 0, 80, 40, corner_radius=(1, 2))
         with pytest.raises(ValueError, match="negative"):
-            builder.rounded_rect(0, 0, 80, 40, radius=(1, 2, -3, 4))
+            builder.rounded_rect(0, 0, 80, 40, corner_radius=(1, 2, -3, 4))
 
     def test_square_corners_draw_a_plain_outline(self) -> None:
         assert str(builder.rounded_rect(0, 0, 80, 40).d) == "M0 0 L80 0 L80 40 L0 40 Z"
@@ -288,25 +288,25 @@ class TestRoundedRect:
         assert corner_radii(100, 40, 30) == (20.0, 20.0, 20.0, 20.0)
         assert corner_radii(40, 100, (30, 10, 0, 0)) == (30.0, 10.0, 0.0, 0.0)
         assert corner_radii(40, 100, (60, 20, 0, 0)) == (30.0, 10.0, 0.0, 0.0)
-        pill = builder.rounded_rect(0, 0, 80, 40, radius=100)
+        pill = builder.rounded_rect(0, 0, 80, 40, corner_radius=100)
         assert "L80 20" not in str(pill.d)
 
     @pytest.mark.parametrize("radius", [-1, (1, 2, 3)])
     def test_bad_radii_raise(self, radius: object) -> None:
         with pytest.raises(ValueError, match="radius|radii"):
-            builder.rounded_rect(0, 0, 10, 10, radius=radius)  # type: ignore[arg-type]
+            builder.rounded_rect(0, 0, 10, 10, corner_radius=radius)  # type: ignore[arg-type]
 
     def test_positions_broadcast(self) -> None:
-        assert str(builder.rounded_rect([0, 100], 0, 80, 40, radius=5).d).count("Z") == 2
+        assert str(builder.rounded_rect([0, 100], 0, 80, 40, corner_radius=5).d).count("Z") == 2
 
     def test_the_class_redraws_and_reopens(self) -> None:
-        card = svg.paths.RoundedRect(0, 0, 80, 40, radius=8)
-        card.radius = (12, 12, 0, 0)
+        card = svg.paths.RoundedRect(0, 0, 80, 40, corner_radius=8)
+        card.corner_radius = (12, 12, 0, 0)
         card.width = 100
         assert card.bbox.width == 100
-        assert str(card.d) == str(builder.rounded_rect(0, 0, 100, 40, radius=(12, 12, 0, 0)).d)
+        assert str(card.d) == str(builder.rounded_rect(0, 0, 100, 40, corner_radius=(12, 12, 0, 0)).d)
         doc = svg.Document(120, 60)
         doc.add(card)
         again = svg.Document.from_string(doc.to_string()).root[-1]
         assert type(again) is svg.paths.RoundedRect
-        assert list(again.radius) == [12, 12, 0, 0]
+        assert list(again.corner_radius) == [12, 12, 0, 0]

@@ -7,7 +7,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._broadcast import broadcast_shape
-from ..._internal._component import recorded
 from ..._internal._points import centered
 from ..._internal._roles import with_role
 from ...model.elements.shapes import Circle, Line, Path
@@ -29,7 +28,6 @@ def dashed_line(
     y2: NumbersLike,
     **kwargs: Any,
 ) -> Path: ...
-@recorded("dashed_line", category="shapes", preview=(0, 0, 60, 20))
 @broadcast_shape
 def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Line:
     """A dashed line with the theme role ``"line"``.
@@ -75,7 +73,6 @@ def dot(cx: NumbersLike, cy: NumbersLike, r: NumbersLike = ..., **kwargs: Any) -
 @overload
 def dot(r: NumbersLike = ..., **kwargs: Any) -> Path: ...
 @centered(())
-@recorded("dot", category="shapes", preview=(0, 0, 6))
 @broadcast_shape
 def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
     """A small filled circle with the theme role ``"dot"``.

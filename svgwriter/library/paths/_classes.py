@@ -102,7 +102,7 @@ class RegularPolygon(_Parametric, Path):
     ----------
     cx, cy : float
         Center.
-    r : float
+    radius : float
         Distance from the center to each corner before rounding.
     sides : int
         Number of sides, at least 3.
@@ -125,7 +125,7 @@ class RegularPolygon(_Parametric, Path):
     _builder = staticmethod(regular_polygon)
     cx = _parameter("cx", "Horizontal centre.")
     cy = _parameter("cy", "Vertical centre.")
-    r = _parameter("r", "Distance from the centre to each corner.")
+    radius = _parameter("radius", "Distance from the centre to each corner.")
     sides = _parameter("sides", "Number of sides.")
     rotation = _parameter("rotation", "Clockwise rotation in degrees.")
     corner_radius = _parameter("corner_radius", "Radius of the fillet at every corner.")
@@ -135,7 +135,7 @@ class RegularPolygon(_Parametric, Path):
         self,
         cx: float,
         cy: float,
-        r: float,
+        radius: float,
         sides: int,
         *,
         rotation: float = ...,
@@ -146,7 +146,7 @@ class RegularPolygon(_Parametric, Path):
     def __init__(
         self,
         center: PointLike,
-        r: float,
+        radius: float,
         sides: int,
         /,
         *,
@@ -157,7 +157,7 @@ class RegularPolygon(_Parametric, Path):
     @overload
     def __init__(
         self,
-        r: float,
+        radius: float,
         sides: int,
         /,
         *,
@@ -168,7 +168,7 @@ class RegularPolygon(_Parametric, Path):
     @overload
     def __init__(
         self,
-        r: float,
+        radius: float,
         /,
         *,
         sides: int,
@@ -177,12 +177,12 @@ class RegularPolygon(_Parametric, Path):
         **kwargs: Any,
     ) -> None: ...
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("r", "sides")), **kwargs)
+        self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("radius", "sides")), **kwargs)
 
-    def _construct(self, cx: float, cy: float, r: float, sides: int, *, rotation: float = 0,
+    def _construct(self, cx: float, cy: float, radius: float, sides: int, *, rotation: float = 0,
                  corner_radius: float = 0, **kwargs: Any) -> None:
         super().__init__(**kwargs)
-        self._draw_from({"cx": cx, "cy": cy, "r": r, "sides": sides, "rotation": rotation,
+        self._draw_from({"cx": cx, "cy": cy, "radius": radius, "sides": sides, "rotation": rotation,
                          "corner_radius": corner_radius})
 
     __init__.__signature__ = inspect.signature(_construct)  # type: ignore[attr-defined]
@@ -339,7 +339,7 @@ class RoundedRect(_Parametric, Path):
         Top-left corner.
     width, height : float
         Size.
-    radius : length or sequence of 4 lengths, optional
+    corner_radius : length or sequence of 4 lengths, optional
         One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``; radii that do not
         fit shrink together, as CSS ``border-radius`` does. Defaults to 0.
     **kwargs
@@ -348,10 +348,10 @@ class RoundedRect(_Parametric, Path):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> card = svg.paths.RoundedRect(0, 0, 80, 40, radius=8)
-    >>> card.radius = (12, 12, 0, 0)
+    >>> card = svg.paths.RoundedRect(0, 0, 80, 40, corner_radius=8)
+    >>> card.corner_radius = (12, 12, 0, 0)
     >>> card.width = 100
-    >>> card.bbox.width, card.radius
+    >>> card.bbox.width, card.corner_radius
     (100.0, (12, 12, 0, 0))
     """
 
@@ -360,12 +360,12 @@ class RoundedRect(_Parametric, Path):
     y = _parameter("y", "Top edge.")
     width = _parameter("width", "Width.")
     height = _parameter("height", "Height.")
-    radius = _parameter("radius", "Corner radius, or four: top left, top right, bottom right, bottom left.")
+    corner_radius = _parameter("corner_radius", "Corner radius, or four: top left, top right, bottom right, bottom left.")
 
     def __init__(self, x: float, y: float, width: float, height: float, *,
-                 radius: RadiusLike = 0, **kwargs: Any) -> None:
+                 corner_radius: RadiusLike = 0, **kwargs: Any) -> None:
         super().__init__(**kwargs)
-        self._draw_from({"x": x, "y": y, "width": width, "height": height, "radius": radius})
+        self._draw_from({"x": x, "y": y, "width": width, "height": height, "corner_radius": corner_radius})
 
 
 @component("spiral")

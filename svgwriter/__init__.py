@@ -54,6 +54,7 @@ from typing import TYPE_CHECKING, Any
 
 from . import aliases as _aliases
 from . import errors
+from ._document.drawing import drawing
 from ._document.guides import Guide
 from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
@@ -80,7 +81,6 @@ from .library import (
 from .library import paths as paths
 from .library.components import component
 from .library.fonts import FontBuilder
-from .library.paths import drawing
 from .model import attributes as attributes
 from .model import elements as elements
 from .model import pathdata as pathdata

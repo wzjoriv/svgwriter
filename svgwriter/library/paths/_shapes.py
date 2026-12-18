@@ -54,8 +54,8 @@ def star(
     cy: float,
     outer: float,
     inner: float | None = ...,
-    points: int = ...,
     *,
+    points: int = ...,
     corner_radius: float = ...,
     parametric: bool = ...,
     **kwargs: Any,
@@ -65,8 +65,8 @@ def star(
     center: PointLike,
     outer: float,
     inner: float | None = ...,
-    points: int = ...,
     *,
+    points: int = ...,
     corner_radius: float = ...,
     parametric: bool = ...,
     **kwargs: Any,
@@ -87,8 +87,8 @@ def star(
     cy: NumbersLike,
     outer: NumbersLike,
     inner: NumbersLike | None = ...,
-    points: NumbersLike = ...,
     *,
+    points: NumbersLike = ...,
     corner_radius: NumbersLike = ...,
     parametric: bool = ...,
     **kwargs: Any,
@@ -109,8 +109,8 @@ def star(
     cy: float,
     outer: float,
     inner: float | None = None,
-    points: int = DEFAULT_STAR_POINTS,
     *,
+    points: int = DEFAULT_STAR_POINTS,
     corner_radius: float = 0,
     parametric: bool = False,
     **kwargs: Any,
@@ -333,7 +333,7 @@ def arrow(x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD
 def regular_polygon(
     cx: float,
     cy: float,
-    r: float,
+    radius: float,
     sides: int,
     *,
     rotation: float = ...,
@@ -344,7 +344,7 @@ def regular_polygon(
 @overload
 def regular_polygon(
     center: PointLike,
-    r: float,
+    radius: float,
     sides: int,
     *,
     rotation: float = ...,
@@ -354,7 +354,7 @@ def regular_polygon(
 ) -> Polygon | Path: ...
 @overload
 def regular_polygon(
-    r: float,
+    radius: float,
     sides: int,
     *,
     rotation: float = ...,
@@ -366,7 +366,7 @@ def regular_polygon(
 def regular_polygon(
     cx: NumbersLike,
     cy: NumbersLike,
-    r: NumbersLike,
+    radius: NumbersLike,
     sides: NumbersLike,
     *,
     rotation: NumbersLike = ...,
@@ -376,7 +376,7 @@ def regular_polygon(
 ) -> Path: ...
 @overload
 def regular_polygon(
-    r: NumbersLike,
+    radius: NumbersLike,
     sides: NumbersLike,
     *,
     rotation: NumbersLike = ...,
@@ -384,11 +384,11 @@ def regular_polygon(
     parametric: bool = ...,
     **kwargs: Any,
 ) -> Path: ...
-@shape(centered=("r", "sides"))
+@shape(centered=("radius", "sides"))
 def regular_polygon(
     cx: float,
     cy: float,
-    r: float,
+    radius: float,
     sides: int,
     *,
     rotation: float = 0,
@@ -402,7 +402,7 @@ def regular_polygon(
     ----------
     cx, cy : float or point, optional
         Center; leave it out for the origin.
-    r : float
+    radius : float
         Distance from the center to each corner before rounding.
     sides : int
         Number of sides, at least 3.
@@ -434,7 +434,7 @@ def regular_polygon(
     Notes
     -----
     The number of positional numbers decides their meaning.
-    ``regular_polygon(r, sides)`` leaves the center out: the polygon sits at the origin.
+    ``regular_polygon(radius, sides)`` leaves the center out: the polygon sits at the origin.
     A point may replace ``cx, cy`` (``regular_polygon((5, 5), 10, 6)``), and a keyword size keeps the positionals as ``cx, cy``.
     ``regular_polygon(10, sides=6)`` works too.
 
@@ -458,9 +458,9 @@ def regular_polygon(
     if sides < MIN_SIDES:
         raise ValueError(f"a polygon needs at least {MIN_SIDES} sides, got {sides}")
     if parametric:
-        return _parametric_star(cx, cy, r, r * math.cos(math.pi / sides), sides, rotation - QUARTER_TURN, corner_radius,
+        return _parametric_star(cx, cy, radius, radius * math.cos(math.pi / sides), sides, rotation - QUARTER_TURN, corner_radius,
                               flatsided=True, **kwargs)
-    vertices = _ring(cx, cy, [r] * sides, rotation - QUARTER_TURN)
+    vertices = _ring(cx, cy, [radius] * sides, rotation - QUARTER_TURN)
     if corner_radius > 0:
         return rounded_outline(vertices, [corner_radius] * sides, **kwargs)
     return Polygon(vertices, **kwargs)

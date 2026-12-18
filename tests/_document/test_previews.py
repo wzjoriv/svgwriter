@@ -27,7 +27,6 @@ SKIPPED = {
     "Polygons": "flat corner arrays inside the 3D renderer; the faces they become preview as a View3D",
     "Tree": "the 3D renderer's plane partition, ordering data with no shape of its own",
     "BaselinePoints": "a mixin giving Text and TextBlock their baseline points; nothing to draw on its own",
-    "ComponentGroup": "a namespace of component names (svg.components.charts); its listing is its repr",
     "Quantity": "a product or ratio of units (area, speed) has no shape; its text repr is the value",
     "Format": "a file format description; nothing to draw",
     "LiveTab": "the browser tab show() updates; it displays drawings rather than being one",

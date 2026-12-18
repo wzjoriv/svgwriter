@@ -12,7 +12,7 @@ operations like any other element.
 | `gear` | `gear(cx, cy, radius, teeth=12)` | `Polygon` |
 | `heart` | `heart(cx, cy, size)` | `Path` |
 | `cross` | `cross(cx, cy, size, *, thickness=None)` | `Polygon` |
-| `rounded_rect` | `rounded_rect(x, y, width, height, *, radius=0)` | `Path` |
+| `rounded_rect` | `rounded_rect(x, y, width, height, *, corner_radius=0)` | `Path` |
 | `callout` | `callout(x, y, width, height, *, tail, shape="speech", corner_radius=8)` | `Path` |
 | `arrow` | `arrow(x1, y1, x2, y2, head=10)` | `Path` |
 | `grid` | `grid(x, y, width, height, *, rows, cols)` or `*, spacing` | `Path` |
@@ -43,9 +43,9 @@ pill.
 import svgwriter as svg
 
 doc = svg.Document(200, 60)
-card = doc.paths.rounded_rect(10, 10, 80, 40, radius=8, fill="white", stroke="black")
-tab = doc.paths.rounded_rect(110, 10, 80, 40, radius=(12, 12, 0, 0), fill="steelblue")
-pill = doc.paths.rounded_rect(10, 52, 180, 6, radius=100, fill="gold")
+card = doc.paths.rounded_rect(10, 10, 80, 40, corner_radius=8, fill="white", stroke="black")
+tab = doc.paths.rounded_rect(110, 10, 80, 40, corner_radius=(12, 12, 0, 0), fill="steelblue")
+pill = doc.paths.rounded_rect(10, 52, 180, 6, corner_radius=100, fill="gold")
 ```
 
 Presets carry a [theme role](../guides/themes.md), so they follow the document theme: registered shapes
@@ -69,16 +69,16 @@ import svgwriter as svg
 from svgwriter import paths
 
 doc = svg.Document(200, 100)
-star = doc.paths.Star(50, 50, 30, 12, sides=5, fill="gold")
+star = doc.paths.Star(50, 50, 30, 12, points=5, fill="gold")
 hexagon = doc.paths.regular_polygon(150, 50, 25, 6, parametric=True, fill="teal")
 wheel = doc.paths.Gear(150, 50, 12, teeth=8, fill="slategray")
 
-star.sides = 7                          # 7 tips, redrawn
+star.points = 7                          # 7 tips, redrawn
 star.rounded = 0.2                      # smooth corners
 wheel.teeth = 10
 pie = doc.paths.Arc(100, 80, 15, 15, start=0, end=270, fill="tomato")
 pie.kind = "chord"
-print(star.sides, round(star.angle), hexagon.flatsided, wheel.to_params())
+print(star.points, round(star.angle), hexagon.flatsided, wheel.to_params())
 ```
 
 `Star` and `Arc` store their parameters under Inkscape's names too, so they stay editable with Inkscape's
