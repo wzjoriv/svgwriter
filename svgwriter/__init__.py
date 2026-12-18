@@ -106,6 +106,7 @@ from .model.attributes import (
     ViewBox,
 )
 from .model.color import Color, PaintKeyword
+from .model.color import Color as color
 from .model.elements import *  # noqa: F403
 from .model.elements import __all__ as _elements_all
 from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
@@ -167,7 +168,7 @@ _LAZY = {
 _TYPING_NAMES = frozenset({"Any", "TYPE_CHECKING", "annotations"})
 
 _OPEN_HINT = "use svg.Document.open(path)"
-_INSTEAD = {"color": "use svg.Color(value) or svg.colors", "load": _OPEN_HINT, "open": _OPEN_HINT, "read": _OPEN_HINT, "save": "use doc.save(path)"}
+_INSTEAD = {"load": _OPEN_HINT, "open": _OPEN_HINT, "read": _OPEN_HINT, "save": "use doc.save(path)"}
 """Natural guesses that are not top-level names, with what to write instead."""
 
 
@@ -206,6 +207,7 @@ __all__ = [
     "Video",
     "Align",
     "Color",
+    "color",
     "Document",
     "FuncIRI",
     "Length",

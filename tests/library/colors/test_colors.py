@@ -51,3 +51,9 @@ def test_the_typed_names_are_every_color():
         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)
     }
     assert typed == set(NAMED_COLORS)
+
+
+def test_lowercase_color_builds_a_color():
+    assert svg.color is svg.Color
+    assert svg.color("teal") == svg.colors.teal
+    assert svg.colors.as_color("teal") == svg.color("#008080")
