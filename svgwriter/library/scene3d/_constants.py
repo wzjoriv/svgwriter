@@ -24,6 +24,8 @@ __all__ = [
     "PREVIEW_FOV",
     "PREVIEW_MARGIN",
     "PREVIEW_SIZE",
+    "SAVED_COMPRESSION_LEVEL",
+    "SAVED_INLINE_VALUES",
     "SEAM_WIDTH",
     "SPHERE_RINGS",
     "SPHERE_SEGMENTS",
@@ -71,6 +73,11 @@ PREVIEW_FOV: Final = 35.0
 """Field of view of preview pictures, in degrees."""
 PREVIEW_MARGIN: Final = 1.15
 """How much room a preview leaves around the bounding sphere of what it shows."""
+
+SAVED_INLINE_VALUES: Final = 64
+"""Largest mesh array (in numbers) a saved view writes as a plain list; larger ones are compressed."""
+SAVED_COMPRESSION_LEVEL: Final = 9
+"""zlib level for the mesh arrays of a saved view."""
 
 EPSILON: Final = 1e-12
 """Lengths below this count as zero."""

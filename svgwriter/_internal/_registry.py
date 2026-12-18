@@ -143,12 +143,11 @@ class Registry(Generic[T], Drawable):
     def add(self, name: str, item: T, *, replace: bool = False) -> T:
         """Store *item* under *name*; a taken name raises ValueError naming its owner unless *replace*.
 
-        A library entry whose registration set off the loading of the built-ins (a module imported for
-        another registry) is stored as built in with them.
+        A library entry registered while its module is being imported (one imported for another registry
+        included, before or after it sets off the loading of the built-ins) is stored as built in with them.
         """
-        loading = self._load_builtins is not None
         self._builtins()
-        if loading and importing_library(item) and name not in self.builtins:
+        if importing_library(item) and name not in self.builtins:
             return self.add_builtin(name, item)
         current = self.user.get(name, self.builtins.get(name))
         if current is not None and not replace:

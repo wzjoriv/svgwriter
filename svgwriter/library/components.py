@@ -62,6 +62,13 @@ if TYPE_CHECKING:
 
         def __getattr__(self, name: str) -> Any: ...
 
+    class _Scene3DComponents:
+        """The built-in components under ``scene3d.``."""
+
+        view: type[svgwriter.library.scene3d.view.View3D]
+
+        def __getattr__(self, name: str) -> Any: ...
+
     arc: type[svgwriter.library.paths.Arc]
     Arc: type[svgwriter.library.paths.Arc]
     arrow: type[svgwriter.library.paths.Arrow]
@@ -104,6 +111,7 @@ if TYPE_CHECKING:
     wave: type[svgwriter.library.paths.Wave]
     Wave: type[svgwriter.library.paths.Wave]
     charts: _ChartsComponents
+    scene3d: _Scene3DComponents
 # -- end of built-in component names
 
 

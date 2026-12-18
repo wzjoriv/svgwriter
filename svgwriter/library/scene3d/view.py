@@ -5,10 +5,11 @@
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from ..._internal._component import component, keeps_constructor
 from ...model.elements import Group, Path, Rect
 from ._constants import (
     DEFAULT_HEIGHT,
@@ -30,6 +31,11 @@ if TYPE_CHECKING:
 __all__ = ["View3D"]
 
 
+def _swatch() -> View3D:
+    return _framing(_sample_world())
+
+
+@component("scene3d.view", category="3d", preview=_swatch)
 class View3D(Group):
     """A 3D world rendered from a camera into a ``width`` by ``height`` box at the origin.
 
@@ -47,8 +53,8 @@ class View3D(Group):
         Size of the view in user units. Default to 400 by 300.
     background : color, optional
         Paint behind the world. Defaults to None, the world's own background (none if it has none).
-    id : str, optional
-        Element id. Defaults to None.
+    **kwargs
+        Presentation, core and other SVG attributes of the group in Python spelling (``id``, ``opacity``...).
 
     Raises
     ------
@@ -66,27 +72,97 @@ class View3D(Group):
     >>> view = doc.add(scene3d.View3D(world, camera, width=200, height=150))
     >>> view.tag, len(view.faces), view.bbox
     ('g', 3, BBox(x=0.0, y=0.0, width=200.0, height=150.0))
+
+    Notes
+    -----
+    A saved file keeps the world, the camera and the options next to the face paths, so opening it gives
+    a view again (with :attr:`world` and :attr:`camera`); a view changed by another program opens as a
+    plain group of the paths it shows.
     """
 
     _world: Node
     _camera: Camera
+    _size: tuple[float, float]
+    _background: ColorLike | None
 
     def __init__(self, world: Node, camera: Camera, *, width: float = DEFAULT_WIDTH,
-                 height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
-                 id: str | None = None) -> None:  # noqa: A002
+                 height: float = DEFAULT_HEIGHT, background: ColorLike | None = None, **kwargs: Any) -> None:
         from .render import render
         from .render.emit import face_path
 
         across, down = float(width), float(height)
         if not (across > 0 and down > 0):
             raise ValueError(f"a view needs a positive size, got {width} by {height}")
-        super().__init__(id=id)
+        super().__init__(**kwargs)
         paint = background if background is not None else getattr(world, "background", None)
         self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
         for face in render(world, camera, across, down):
             self.add(face_path(face))
         self._world = world
         self._camera = camera
+        self._size = (across, down)
+        self._background = background
+
+    def to_params(self) -> dict[str, Any] | None:
+        """The world, camera, size and background as data (saved in SVG files, so the view opens as itself).
+
+        Returns
+        -------
+        dict or None
+            The parameters; None for a subclass with its own constructor.
+
+        Raises
+        ------
+        TypeError
+            If a node is not a built-in node class or a material's class is not registered.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> view = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera(), width=80, height=60)
+        >>> sorted(view.to_params()), view.to_params()["world"]["kind"]
+        (['background', 'camera', 'height', 'materials', 'width', 'world'], 'mesh')
+        """
+        if not keeps_constructor(self):
+            return None
+        from ._saved import camera_data, material_data, node_data, value_data
+
+        materials: list[Material] = []
+        world = node_data(self._world, materials)
+        camera = camera_data(self._camera, self._world, materials)
+        return {"world": world, "camera": camera, "materials": [material_data(item) for item in materials],
+                "width": self._size[0], "height": self._size[1], "background": value_data(self._background)}
+
+    @classmethod
+    def from_params(cls, params: dict[str, Any]) -> View3D:
+        """Build a view from :meth:`to_params` data.
+
+        Parameters
+        ----------
+        params : dict
+            The saved parameters.
+
+        Returns
+        -------
+        View3D
+            The view, drawn again from the saved world and camera.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> view = scene3d.View3D(scene3d.sphere(), scene3d.PerspectiveCamera(), width=80, height=60)
+        >>> copy = scene3d.View3D.from_params(view.to_params())
+        >>> copy.to_string() == view.to_string()
+        True
+        """
+        from ._saved import read_camera, read_material, read_node, read_value
+
+        rest = dict(params)
+        materials = [read_material(item) for item in rest.pop("materials")]
+        world = read_node(rest.pop("world"), materials)
+        camera = read_camera(rest.pop("camera"), world, materials)
+        return cls(world, camera, width=rest.pop("width"), height=rest.pop("height"),
+                   background=read_value(rest.pop("background", None)), **rest)
 
     @property
     def world(self) -> Node:
