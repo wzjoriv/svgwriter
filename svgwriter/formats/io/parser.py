@@ -29,6 +29,7 @@ from ._component import is_component_uri, restore
 from ._constants import CSS_TYPE, INK_SUFFIX, PSEUDO_ATTRIBUTE_RE, STYLESHEET_PI
 from ._inkscape import read_transform_centers
 from ._markup import split_name
+from ._transforms import read_css_transforms
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -264,6 +265,7 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
     if builder.sheets:  # a linked style sheet becomes the <style> that imports it, which SVG treats the same
         imports = " ".join(f'@import url("{href}");' for href in builder.sheets)
         element.insert(0, StyleTag(imports))
+    read_css_transforms(element)
     read_transform_centers(element)
     reopen_colors(element)
     if found:

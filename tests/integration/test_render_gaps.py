@@ -17,14 +17,32 @@ def test_an_image_inside_a_mask_masks_by_its_luminance() -> None:
     assert alpha[30, 5] == pytest.approx(1) and alpha[30, 45] == pytest.approx(0)
 
 
-@pytest.mark.xfail(strict=True, reason="CSS 3D transform functions (rotateY, perspective, ...) read from a file are "
-                                       "kept as text and not applied; only Matrix3D set from Python is drawn")
 @pytest.mark.parametrize("where", ['transform="rotateY(60)"', 'style="transform: rotateY(60deg)"'])
 def test_css_3d_transforms_in_a_file_are_drawn(where: str) -> None:
     doc = svg.Document.from_string(f'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20">'
                                    f'<rect width="10" height="10" {where}/></svg>')
     alpha = doc.rasterize()[..., 3]
     assert alpha[5, 2] == pytest.approx(1) and alpha[5, 8] == pytest.approx(0)  # rotateY(60) halves the width
+
+
+CSS_3D = ('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect x="10" y="10" width="20" height="20" '
+          'style="transform: perspective(40px) rotateX(40deg)"/><rect width="5" height="5" '
+          'transform="matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,30,30,0,1)"/></svg>')
+
+
+def test_css_perspective_from_a_file_draws_like_the_python_api() -> None:
+    doc = svg.Document.from_string(CSS_3D)
+    built = svg.Document(40, 40)
+    built.rect(10, 10, 20, 20).matrix_3d = svg.Matrix3D.perspective(40) @ svg.Matrix3D.rotate_x(40)
+    built.rect(0, 0, 5, 5).translate(30, 30)
+    assert np.abs(doc.rasterize() - built.rasterize()).max() < 0.02
+
+
+@pytest.mark.parametrize("format", ["eps", "pptx", "pdf"])
+def test_css_3d_transforms_from_a_file_export(format: str) -> None:
+    if format == "pptx":
+        pytest.importorskip("pptx")
+    assert svg.Document.from_string(CSS_3D).export(format)
 
 
 SVG_IMAGE = ('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><image width="40" height="40" '
