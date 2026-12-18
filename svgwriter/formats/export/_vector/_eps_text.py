@@ -135,6 +135,15 @@ def _awidthshow(machine: _Machine, _: int) -> None:
     _show_spaced(machine, text, [(ax + cx, ay + cy) if char == int(code) else (ax, ay) for char in text])
 
 
+def _xshow(machine: _Machine, _: int) -> None:
+    """``xshow``: one run advanced by the sum of its per-character widths, which reading lays out again."""
+    text, offsets = machine.pop(2, (bytes, list))
+    if not isinstance(text, bytes) or not isinstance(offsets, list):
+        raise _Underflow
+    _run(machine, text.decode("latin-1"))
+    _advance(machine, math.fsum(float(offset) for offset in offsets[:len(text)]), 0.0)
+
+
 def _xyshow(machine: _Machine, _: int) -> None:
     """``xyshow``: the advance after each character is the (x, y) pair given for it."""
     text, offsets = machine.pop(2, (bytes, list))

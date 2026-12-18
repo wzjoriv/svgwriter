@@ -17,7 +17,7 @@ __all__ = [
     "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "TITLE_PLACEHOLDERS", "HEADING_FONT", "BODY_FONT", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
     "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "Z_ORDER_BASE", "GENERIC_FONTS",
-    "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "LINE_HEIGHT", "LIST_STYLE", "MARGIN",
+    "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "KERN_NONE", "WORD_KERN_ALL", "LINE_HEIGHT", "LIST_STYLE", "MARGIN",
     "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT", "QUOTE_STYLES",
     "PPTX_SIZE_SCALE", "REL",
     "MARKER_PROPERTIES", "GUIDE_EMU", "GUIDE_ORIENT", "HEAD_ENDS", "HEAD_OUTLINES", "HEAD_SIZES", "HEAD_TOLERANCE", "LINE_END_TAGS", "P15_NS", "SLIDE_GUIDES_URI", "ROUND_RECT_ADJUST", "SITE_BOTTOM", "SITE_LEFT", "SITE_RIGHT", "SITE_TOP", "SLIDE_MAX_EMU", "SLIDE_MIN_EMU", "TITLE_STYLE", "TWIPS_PER_UNIT", "WP", "WPS", "W_NS"
@@ -63,8 +63,12 @@ GUIDE_DIGITS: Final = 4
 """Decimal places kept on guide positions read from a slide."""
 BLANK_LAYOUT: Final = 6
 ALPHA_SCALE: Final = 100000
-KERN_ALL: Final = "0"
-"""``kern`` of a DrawingML run that kerns at every font size (the smallest size to kern from, in 1/100 pt)."""
+KERN_ALL: Final = "100"
+"""``kern`` of a DrawingML run that kerns from 1 pt up (the smallest size to kern from, in 1/100 pt)."""
+KERN_NONE: Final = "0"
+"""``kern`` of a DrawingML run that never kerns, as PowerPoint writes it."""
+WORD_KERN_ALL: Final = "2"
+"""``w:kern`` of a Word run that kerns from 1 pt up (the smallest size to kern from, in half-points)."""
 POINTS_PER_UNIT: Final = 1 / PX_PER_PT
 PPTX_SIZE_SCALE: Final = 100
 DEFAULT_TEXT_PT: Final = 18.0

@@ -65,6 +65,8 @@ class TextRun:
         Weight and slant.
     fill : Color or None
         Text colour, or None to inherit.
+    kerning : bool
+        Pair kerning on; False for ``font-kerning: none``.
 
     Examples
     --------
@@ -79,6 +81,7 @@ class TextRun:
     bold: bool = False
     italic: bool = False
     fill: Color | None = None
+    kerning: bool = True
 
 
 @dataclass(frozen=True)
@@ -166,7 +169,8 @@ def number_label(scheme: str, value: int) -> str:
 
 
 def plain_paragraphs(text: str, size: float, *, family: str | None = None, bold: bool = False,
-                     italic: bool = False, fill: Color | None = None, align: str = "l") -> tuple[TextParagraph, ...]:
+                     italic: bool = False, fill: Color | None = None, align: str = "l",
+                     kerning: bool = True) -> tuple[TextParagraph, ...]:
     """Paragraphs of one style, one per line of *text*.
 
     Parameters
@@ -175,7 +179,7 @@ def plain_paragraphs(text: str, size: float, *, family: str | None = None, bold:
         The words; ``"\\n"`` starts a new paragraph.
     size : float
         Font size in user units.
-    family, bold, italic, fill, align
+    family, bold, italic, fill, kerning, align
         The run style and paragraph alignment.
 
     Returns
@@ -189,7 +193,7 @@ def plain_paragraphs(text: str, size: float, *, family: str | None = None, bold:
     >>> [p.text for p in plain_paragraphs("a\\nb", 12)]
     ['a', 'b']
     """
-    return tuple(TextParagraph((TextRun(line, size, family, bold, italic, fill),) if line else (), align=align,
+    return tuple(TextParagraph((TextRun(line, size, family, bold, italic, fill, kerning),) if line else (), align=align,
                                size=size) for line in text.split("\n"))
 
 

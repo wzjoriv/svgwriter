@@ -8,6 +8,7 @@ from dataclasses import asdict, dataclass, field, fields
 from typing import Any
 
 from ...._internal._component import component, describe_component, keeps_constructor
+from ...._internal._typography._font_constants import KERNING_OFF
 from ....model.elements import TSpan
 from ....model.layout import TextBlock
 from ._constants import (
@@ -415,6 +416,8 @@ def _apply(span: TSpan, run: TextRun, scale: float) -> None:
         span.set("font-style", "italic")
     if run.fill is not None:
         span.set("fill", run.fill)
+    if not run.kerning:
+        span.set("font-kerning", KERNING_OFF)
 
 
 describe_component(PptxText, category="office",
