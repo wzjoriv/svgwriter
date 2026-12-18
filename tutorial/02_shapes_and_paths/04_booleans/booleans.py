@@ -58,7 +58,7 @@ doc += svg.circle(CENTER_X, CENTER_Y, 110).stroked(4).update(fill="indigo")
 doc
 
 # %% [markdown]
-# Save it. Next: [2.4 Path effects](../04_path_effects/path_effects.py) makes outlines wobble, dash and taper.
+# Save it. Next: [2.5 Path effects](../05_path_effects/path_effects.py) makes outlines wobble, dash and taper.
 
 # %%
-doc.save("03_booleans.svg")
+doc.save("04_booleans.svg")
