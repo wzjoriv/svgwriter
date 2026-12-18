@@ -93,3 +93,21 @@ the camera's `near` distance are left out.
 
 Every world, node, mesh, camera and material shows a picture in notebooks and can be added to a
 document directly (`doc.add(scene3d.sphere())`).
+
+## Saving and reopening
+
+A saved view keeps its world (nodes, names, groups, transforms, meshes and materials), its camera and
+its options next to the face paths, so opening the file gives a `View3D` again. Its `world` and
+`camera` are live: move them and make a new view to see the change.
+
+```python
+doc.save("scene.svg")
+view = svg.Document.open("scene.svg")[0]
+view.camera.orbit(azimuth=120)
+turned = scene3d.View3D(view.world, view.camera, width=640, height=420)
+```
+
+The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
+stored compressed; a 32 by 16 sphere adds about 5 kB to a 38 kB file. A view edited by another program
+opens as a plain group of the paths it shows, with a `ComponentWarning`. Materials are saved by their
+registered name, so a material class of your own needs `@svg.registry.material` to be saved this way.

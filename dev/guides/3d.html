@@ -533,6 +533,28 @@ the camera’s <code class="docutils literal notranslate"><span class="pre">near
 <p>Every world, node, mesh, camera and material shows a picture in notebooks and can be added to a
 document directly (<code class="docutils literal notranslate"><span class="pre">doc.add(scene3d.sphere())</span></code>).</p>
 </section>
+<section id="saving-and-reopening">
+<h2>Saving and reopening<a class="headerlink" href="#saving-and-reopening" title="Link to this heading">¶</a></h2>
+<p>A saved view keeps its world (nodes, names, groups, transforms, meshes and materials), its camera and
+its options next to the face paths, so opening the file gives a <code class="docutils literal notranslate"><span class="pre">View3D</span></code> again. Its <code class="docutils literal notranslate"><span class="pre">world</span></code> and
+<code class="docutils literal notranslate"><span class="pre">camera</span></code> are live: move them and make a new view to see the change.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"scene.svg"</span><span class="p">)</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"scene.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">view</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+<span class="n">turned</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">world</span><span class="p">,</span> <span class="n">view</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-3-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-3-2.svg" />
+</figcaption>
+</figure>
+<p>The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
+stored compressed; a 32 by 16 sphere adds about 5 kB to a 38 kB file. A view edited by another program
+opens as a plain group of the paths it shows, with a <code class="docutils literal notranslate"><span class="pre">ComponentWarning</span></code>. Materials are saved by their
+registered name, so a material class of your own needs <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.material</span></code> to be saved this way.</p>
+</section>
 </section>
 
         </article>
@@ -595,6 +617,7 @@ document directly (<code class="docutils literal notranslate"><span class="pre">
 <li><a class="reference internal" href="#meshes">Meshes</a></li>
 <li><a class="reference internal" href="#materials">Materials</a></li>
 <li><a class="reference internal" href="#cameras-and-the-view">Cameras and the view</a></li>
+<li><a class="reference internal" href="#saving-and-reopening">Saving and reopening</a></li>
 </ul>
 </li>
 </ul>
