@@ -58,10 +58,9 @@ from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
 from ._internal._presets import Converter
 from ._internal._registry import Catalogue, Registry
-from .aliases import *  # noqa: E402, F403
-from .aliases import __all__ as _aliases_all  # noqa: E402
-from .aliases import filter as filter  # noqa: A004, E402
-from .aliases import set as set
+from . import aliases as _aliases
+from .aliases import __all__ as _aliases_all
+from .aliases import filter as filter  # noqa: A004
 from .document import Document
 from .formats import Format
 from .formats import io as io
@@ -83,9 +82,7 @@ from .library.components import component
 from .library.fonts import FontBuilder
 from .library.paths import drawing
 from .model import attributes as attributes
-from .model import batch as batch
 from .model import elements as elements
-from .model import layout, theme
 from .model import pathdata as pathdata
 from .model import transform as transform
 from .model import units as units
@@ -103,18 +100,7 @@ from .model.color import Color, PaintKeyword
 from .model.color import Color as color
 from .model.elements import (  # the drawing elements and their value types; bases and SVG-font elements stay in svg.elements
     A,
-    Accumulate,
-    Additive,
-    AltGlyph,
-    AltGlyphDef,
-    AltGlyphItem,
-    Animate,
-    AnimateColor,
-    AnimateMotion,
-    AnimateTransform,
-    AnimationFill,
     BlendMode,
-    CalcMode,
     Channel,
     Circle,
     ClipPath,
@@ -124,11 +110,9 @@ from .model.elements import (  # the drawing elements and their value types; bas
     Connector,
     Defs,
     Desc,
-    Ease,
     EdgeMode,
     Element,
     Ellipse,
-    EventStart,
     FeBlend,
     FeColorMatrix,
     FeComponentTransfer,
@@ -154,7 +138,6 @@ from .model.elements import (  # the drawing elements and their value types; bas
     FeTile,
     FeTurbulence,
     Filter,
-    GlyphRef,
     Group,
     Image,
     Layer,
@@ -164,39 +147,26 @@ from .model.elements import (  # the drawing elements and their value types; bas
     Mask,
     Metadata,
     MorphologyOperator,
-    Motion,
-    MPath,
     Path,
     Pattern,
     Polygon,
     Polyline,
     RadialGradient,
     Rect,
-    Restart,
-    Set,
     StandardInput,
     Stop,
     StyleTag,
     Svg,
     Switch,
     Symbol,
-    Text,
-    TextDecoration,
-    TextPath,
     Title,
     TransferType,
-    TransformType,
-    TRef,
-    TSpan,
     TurbulenceType,
     Use,
     View,
     XmlSpace,
 )
-from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
 from .model.pathdata import BBox, PathData
-from .model.theme import Theme
-from .model.theme.theme import themes
 from .model.transform import Matrix, Matrix3D, Point, Transform
 from .model.units import (
     Angle,
@@ -220,6 +190,39 @@ from .tools.show import show
 
 if TYPE_CHECKING:
     from . import ops, types
+    from .aliases import *  # noqa: F403
+    from .aliases import set as set
+    from .model import batch as batch
+    from .model import layout, theme
+    from .model.elements import (
+        Accumulate,
+        Additive,
+        AltGlyph,
+        AltGlyphDef,
+        AltGlyphItem,
+        Animate,
+        AnimateColor,
+        AnimateMotion,
+        AnimateTransform,
+        AnimationFill,
+        CalcMode,
+        Ease,
+        EventStart,
+        GlyphRef,
+        Motion,
+        MPath,
+        Restart,
+        Set,
+        Text,
+        TextDecoration,
+        TextPath,
+        TransformType,
+        TRef,
+        TSpan,
+    )
+    from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
+    from .model.theme import Theme
+    from .model.theme.theme import themes
     from ._internal._platform import capabilities
     from .formats.io.parser import Strictness
     from .library import charts, geo, graphs, math, path_effects, scene3d
@@ -234,6 +237,8 @@ if TYPE_CHECKING:
 
 __version__ = "2.38.0"
 __author__ = "Josue N Rivera"
+
+globals().update({name: getattr(_aliases, name) for name in _aliases_all if name not in _aliases._LAZY})
 
 _LAZY: dict[str, tuple[str, str | None]] = {
     "capabilities": ("_internal._platform", "capabilities"),
@@ -262,6 +267,58 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "latex": ("library.math", "latex"),
     "Pixels": ("model.elements.structure", "Pixels"),
     "Strictness": ("formats.io.parser", "Strictness"),
+    "Accumulate": ("model.elements", "Accumulate"),
+    "Additive": ("model.elements", "Additive"),
+    "AltGlyph": ("model.elements", "AltGlyph"),
+    "AltGlyphDef": ("model.elements", "AltGlyphDef"),
+    "AltGlyphItem": ("model.elements", "AltGlyphItem"),
+    "Animate": ("model.elements", "Animate"),
+    "AnimateColor": ("model.elements", "AnimateColor"),
+    "AnimateMotion": ("model.elements", "AnimateMotion"),
+    "AnimateTransform": ("model.elements", "AnimateTransform"),
+    "AnimationFill": ("model.elements", "AnimationFill"),
+    "CalcMode": ("model.elements", "CalcMode"),
+    "Ease": ("model.elements", "Ease"),
+    "EventStart": ("model.elements", "EventStart"),
+    "GlyphRef": ("model.elements", "GlyphRef"),
+    "Motion": ("model.elements", "Motion"),
+    "MPath": ("model.elements", "MPath"),
+    "Restart": ("model.elements", "Restart"),
+    "Set": ("model.elements", "Set"),
+    "Text": ("model.elements", "Text"),
+    "TextDecoration": ("model.elements", "TextDecoration"),
+    "TextPath": ("model.elements", "TextPath"),
+    "TransformType": ("model.elements", "TransformType"),
+    "TRef": ("model.elements", "TRef"),
+    "TSpan": ("model.elements", "TSpan"),
+    "alt_glyph": ("aliases", "alt_glyph"),
+    "alt_glyph_def": ("aliases", "alt_glyph_def"),
+    "alt_glyph_item": ("aliases", "alt_glyph_item"),
+    "animate": ("aliases", "animate"),
+    "animate_color": ("aliases", "animate_color"),
+    "animate_motion": ("aliases", "animate_motion"),
+    "animate_transform": ("aliases", "animate_transform"),
+    "glyph_ref": ("aliases", "glyph_ref"),
+    "mpath": ("aliases", "mpath"),
+    "set": ("aliases", "set"),
+    "tref": ("aliases", "tref"),
+    "tspan": ("aliases", "tspan"),
+    "text": ("aliases", "text"),
+    "text_path": ("aliases", "text_path"),
+    "batch": ("model.batch", None),
+    "layout": ("model.layout", None),
+    "theme": ("model.theme", None),
+    "Box": ("model.layout", "Box"),
+    "Callout": ("model.layout", "Callout"),
+    "Cascade": ("model.layout", "Cascade"),
+    "Grid": ("model.layout", "Grid"),
+    "HStack": ("model.layout", "HStack"),
+    "Layout": ("model.layout", "Layout"),
+    "Spacer": ("model.layout", "Spacer"),
+    "TextBlock": ("model.layout", "TextBlock"),
+    "VStack": ("model.layout", "VStack"),
+    "Theme": ("model.theme", "Theme"),
+    "themes": ("model.theme.theme", "themes"),
 }
 
 

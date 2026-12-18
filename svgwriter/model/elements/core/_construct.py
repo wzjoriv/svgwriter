@@ -4,10 +4,12 @@ Class-level construction for ``Element``: tag lookup, the registry and batch cre
 
 from __future__ import annotations
 
+import importlib
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, cast
 
 from ._categories import Category
+from ._constants import LAZY_TAGS
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
@@ -47,7 +49,11 @@ class Construction(_Host):
         >>> svg.Element.lookup("rect").__name__
         'Rect'
         """
-        return cls._registry.get(tag)
+        found = cls._registry.get(tag)
+        if found is None and tag in LAZY_TAGS:
+            importlib.import_module(LAZY_TAGS[tag])
+            found = cls._registry.get(tag)
+        return found
 
     @classmethod
     def registered(cls, category: Category | None = None) -> dict[str, type[Element]]:
@@ -69,6 +75,8 @@ class Construction(_Host):
         >>> "circle" in svg.Element.registered()
         True
         """
+        for module in sorted(set(LAZY_TAGS.values())):
+            importlib.import_module(module)
         return {
             tag: klass for tag, klass in cls._registry.items()
             if category is None or klass.category is category

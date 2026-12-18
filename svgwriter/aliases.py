@@ -25,15 +25,10 @@ True
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, Any
+
 from .model.elements import (
     A,
-    AltGlyph,
-    AltGlyphDef,
-    AltGlyphItem,
-    Animate,
-    AnimateColor,
-    AnimateMotion,
-    AnimateTransform,
     Circle,
     ClipPath,
     ColorProfile,
@@ -41,7 +36,6 @@ from .model.elements import (
     Desc,
     Ellipse,
     Filter,
-    GlyphRef,
     Group,
     Image,
     Line,
@@ -49,27 +43,39 @@ from .model.elements import (
     Marker,
     Mask,
     Metadata,
-    MPath,
     Path,
     Pattern,
     Polygon,
     Polyline,
     RadialGradient,
     Rect,
-    Set,
     Stop,
     StyleTag,
     Svg,
     Switch,
     Symbol,
-    Text,
-    TextPath,
     Title,
-    TRef,
-    TSpan,
     Use,
     View,
 )
+
+if TYPE_CHECKING:
+    from .model.elements import (
+        AltGlyph,
+        AltGlyphDef,
+        AltGlyphItem,
+        Animate,
+        AnimateColor,
+        AnimateMotion,
+        AnimateTransform,
+        GlyphRef,
+        MPath,
+        Set,
+        Text,
+        TextPath,
+        TRef,
+        TSpan,
+    )
 
 __all__ = [
     "a",
@@ -116,13 +122,6 @@ __all__ = [
 ]
 
 a = A
-alt_glyph = AltGlyph
-alt_glyph_def = AltGlyphDef
-alt_glyph_item = AltGlyphItem
-animate = Animate
-animate_color = AnimateColor
-animate_motion = AnimateMotion
-animate_transform = AnimateTransform
 circle = Circle
 clip_path = ClipPath
 color_profile = ColorProfile
@@ -130,12 +129,10 @@ defs = Defs
 desc = Desc
 ellipse = Ellipse
 filter = Filter
-glyph_ref = GlyphRef
 group = Group
 image = Image
 line = Line
 linear_gradient = LinearGradient
-mpath = MPath
 marker = Marker
 mask = Mask
 metadata = Metadata
@@ -145,21 +142,43 @@ polygon = Polygon
 polyline = Polyline
 radial_gradient = RadialGradient
 rect = Rect
-set = Set
 stop = Stop
 style_tag = StyleTag
 svg = Svg
 switch = Switch
 symbol = Symbol
-tref = TRef
-tspan = TSpan
-text = Text
-text_path = TextPath
 title = Title
 use = Use
 view = View
 
+_LAZY: dict[str, str] = {
+    "alt_glyph": "AltGlyph",
+    "alt_glyph_def": "AltGlyphDef",
+    "alt_glyph_item": "AltGlyphItem",
+    "animate": "Animate",
+    "animate_color": "AnimateColor",
+    "animate_motion": "AnimateMotion",
+    "animate_transform": "AnimateTransform",
+    "glyph_ref": "GlyphRef",
+    "mpath": "MPath",
+    "set": "Set",
+    "tref": "TRef",
+    "tspan": "TSpan",
+    "text": "Text",
+    "text_path": "TextPath",
+}
+"""Aliases of the text and animation classes, which load on first use."""
+
+
+def __getattr__(name: str) -> Any:
+    if name in _LAZY:
+        from .model import elements
+
+        value = globals()[name] = getattr(elements, _LAZY[name])
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 from ._internal._namespace import public_dir as _public_dir  # noqa: E402
 
-__dir__ = _public_dir(globals())
+__dir__ = _public_dir(globals(), _LAZY)

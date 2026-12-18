@@ -12,7 +12,7 @@ import sys
 from types import ModuleType
 from typing import Any
 
-__all__ = ["is_array", "lazy_numpy"]
+__all__ = ["lazy_numpy", "loaded_instance"]
 
 
 class _LazyNumpy:
@@ -60,14 +60,15 @@ def lazy_numpy(namespace: dict[str, Any]) -> ModuleType:
     return loaded if loaded is not None else _LazyNumpy(namespace)  # type: ignore[return-value]
 
 
-def is_array(value: object) -> bool:
-    """Whether `value` is a numpy array, without importing numpy (no array exists until numpy is loaded).
+def loaded_instance(value: object, module: str, name: str) -> bool:
+    """Whether `value` is an instance of class `name` from `module`, without importing it: no instance can exist
+    before its module is loaded.
 
     Examples
     --------
-    >>> from svgwriter._internal._lazy import is_array
-    >>> is_array([1, 2])
+    >>> from svgwriter._internal._lazy import loaded_instance
+    >>> loaded_instance([1, 2], "numpy", "ndarray")
     False
     """
-    numpy = sys.modules.get("numpy")
-    return numpy is not None and isinstance(value, numpy.ndarray)
+    found = sys.modules.get(module)
+    return found is not None and isinstance(value, getattr(found, name))
