@@ -152,8 +152,9 @@ def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm
     """HPGL for pen plotters and cutters: one pen per layer, or per distinct colour (40 units/mm, y up).
 
     A document with :class:`~svgwriter.Layer` elements plots one pass per layer, in the order the layers
-    are first drawn, each with its own pen (1, 2, ... unless *pens* says otherwise); shapes outside every
-    layer make the pass named ``"0"`` and hidden layers are left out. Without layers each distinct colour
+    are first drawn, each with its own pen (1, 2, ... unless *pens* says otherwise) and announced by an
+    HP-GL/2 comment ``CO"name";``; shapes outside every layer make the pass named ``"0"`` and hidden
+    layers are left out. Without layers each distinct colour
     gets the next pen.
 
     The page is recorded as the scaling points ``IP0,0,width,height``, which change nothing without an
@@ -194,8 +195,8 @@ def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), name="Outline"))
     >>> _ = doc.add(svg.Layer(svg.Rect(2, 2, 5, 5, stroke="black", fill="none"), name="Detail"))
-    >>> [line for line in to_hpgl(doc, pens={"Detail": 3}).splitlines() if line.startswith("SP")]
-    ['SP1;', 'SP3;', 'SP0;']
+    >>> [line for line in to_hpgl(doc, pens={"Detail": 3}).splitlines() if "SP" in line]
+    ['CO"Outline";SP1;', 'CO"Detail";SP3;', 'SP0;']
     """
     scene = flatten(document)
     scale = unit_mm * HPGL_UNITS_PER_MM
@@ -207,7 +208,7 @@ def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm
 
     if scene.layers:
         for index, (name, paths) in enumerate(_passes(scene, tolerance / unit_mm), 1):
-            commands.append(f"SP{(pens or {}).get(name, index)};")
+            commands.append(f'CO"{name.replace(chr(34), chr(39))}";SP{(pens or {}).get(name, index)};')
             for _, points, _ in paths:
                 commands += plot(points)
         commands += ["PU;", "SP0;"]

@@ -286,6 +286,9 @@ def read_dxf(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
 def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     """Read HPGL ``PU``/``PD``/``PA``/``PR``/``SP`` pen moves; pens use the standard colour palette.
 
+    A ``CO"name";`` comment, as svgwriter writes before each layer's pass, puts the moves after it in a
+    :class:`~svgwriter.Layer` of that name (``"0"`` means outside every layer).
+
     Scaling points ``IP0,0,width,height`` (as svgwriter writes them) give the page; without them the
     document fits the drawing.
 
@@ -314,16 +317,22 @@ def read_hpgl(text: str, *, unit_mm: float = MM_PER_USER_UNIT) -> Document:
     strokes: list[Stroke] = []
     page: tuple[float, float] | None = None
     pen, down, relative = 1, False, False
+    layer: str | None = None
     x = y = 0.0
     current: list[Point] = []
 
     def flush() -> None:
         nonlocal current
         if len(current) > 1:
-            strokes.append((HPGL_PENS.get(pen, "black"), current, False, None))
+            strokes.append((HPGL_PENS.get(pen, "black"), current, False, layer))
         current = []
 
-    for command, args in HPGL_RE.findall(text.upper()):
+    for comment, command, args in HPGL_RE.findall(text):
+        if command == "" and comment is not None:
+            flush()
+            layer = None if comment == OUTSIDE_LAYERS else comment
+            continue
+        command = command.upper()
         numbers = [float(v) for v in re.findall(r"[-+]?\d*\.?\d+", args)]
         if command == "SP":
             flush()

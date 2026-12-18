@@ -197,8 +197,14 @@ class TestLayers:
 
     def test_hpgl_pen_per_layer_skips_hidden(self) -> None:
         text = layered().export("hpgl", pens={"Outer/Inner": 5})
-        assert [line for line in text.splitlines() if line.startswith("SP")] == ["SP1;", "SP2;", "SP5;", "SP0;"]
+        assert [line for line in text.splitlines() if "SP" in line] == [
+            'CO"0";SP1;', 'CO"Outer";SP2;', 'CO"Outer/Inner";SP5;', "SP0;"]
         assert text.count("PD") == 3
+
+    def test_hpgl_layers_read_back(self) -> None:
+        back = svg.formats.reader(".hpgl").read(layered().export("hpgl").encode())
+        assert [layer.name for layer in back.layers.values()] == ["Outer", "Inner"]
+        assert [e.tag for e in back if not isinstance(e, svg.Layer)] == ["path"]
 
     def test_gcode_pass_per_layer(self) -> None:
         text = layered().export("gcode", feeds={"Outer": 300}, mode="mill")
