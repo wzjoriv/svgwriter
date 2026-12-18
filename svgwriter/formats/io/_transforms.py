@@ -34,7 +34,7 @@ def read_css_transforms(root: Element) -> None:
     0.5
     """
     from ...model.elements import Transformable
-    from ...model.transform._css import parse_css_transform
+    from ..._internal._css_transform import parse_css_transform
     from ...model.transform.transform import Transform
 
     for element in root.iter():

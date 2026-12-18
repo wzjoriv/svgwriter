@@ -200,7 +200,7 @@ def paint_mask(canvas: skia.Canvas, mask: Element, box: BBox | None, viewport: t
         The viewport size percentages in user units resolve against.
     """
     from ...model.elements.structure import Defs, Group, Svg
-    from .._raster._painting import paint_tree
+    from .._raster import paint_tree
     from ._filter_frame import filter_region
 
     layer = skia.Paint(BlendMode=skia.BlendMode.kDstIn, ColorFilter=skia.LumaColorFilter.Make())

@@ -9,15 +9,13 @@ import re
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Final
 
-from ._constants import NUMBER_RE
-
 if TYPE_CHECKING:
-    from .matrix3d import Matrix3D
+    from ..model.transform.matrix3d import Matrix3D
 
 __all__ = ["parse_css_transform"]
 
 _FUNCTION: Final = re.compile(r"([a-zA-Z0-9]+)\s*\(([^)]*)\)")
-_VALUE: Final = re.compile(rf"^({NUMBER_RE.pattern})([a-zA-Z%]*)$")
+_VALUE: Final = re.compile(r"^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)([a-zA-Z%]*)$")
 _ANGLES: Final = {"": 1.0, "deg": 1.0, "rad": 180 / math.pi, "grad": 0.9, "turn": 360.0}
 _LENGTHS: Final = {"": 1.0, "px": 1.0}
 _NUMBERS: Final = {"": 1.0}
@@ -39,8 +37,8 @@ def _values(body: str, units: list[dict[str, float]]) -> list[float]:
 
 def _function(name: str, body: str) -> Matrix3D:
     """One CSS (or SVG) transform function as a matrix."""
-    from .matrix import Matrix
-    from .matrix3d import Matrix3D
+    from ..model.transform.matrix import Matrix
+    from ..model.transform.matrix3d import Matrix3D
 
     a, n, length = _ANGLES, _NUMBERS, _LENGTHS
     makers: dict[str, tuple[list[dict[str, float]], int, Callable[..., Matrix3D]]] = {
@@ -77,15 +75,15 @@ def _function(name: str, body: str) -> Matrix3D:
 
 def _skew(x: float, y: float = 0.0) -> Matrix3D:
     """CSS ``skew(x, y)``: both angles at once."""
-    from .matrix import Matrix
-    from .matrix3d import Matrix3D
+    from ..model.transform.matrix import Matrix
+    from ..model.transform.matrix3d import Matrix3D
 
     return Matrix3D.from_matrix(Matrix(1, math.tan(math.radians(y)), math.tan(math.radians(x)), 1, 0, 0))
 
 
 def _rotate(degrees: float, cx: float | None = None, cy: float | None = None) -> Matrix3D:
     """``rotate(a)``, or SVG's ``rotate(a cx cy)`` about a point."""
-    from .matrix3d import Matrix3D
+    from ..model.transform.matrix3d import Matrix3D
 
     turn = Matrix3D.rotate_z(degrees)
     if cx is None or cy is None:
@@ -114,11 +112,11 @@ def parse_css_transform(text: str) -> Matrix3D:
 
     Examples
     --------
-    >>> from svgwriter.model.transform._css import parse_css_transform
+    >>> from svgwriter._internal._css_transform import parse_css_transform
     >>> parse_css_transform("translateX(10px) rotateY(60deg)").map(10, 0)
     Point(x=15.0, y=0.0)
     """
-    from .matrix3d import Matrix3D
+    from ..model.transform.matrix3d import Matrix3D
 
     result = Matrix3D()
     if text.strip().lower() == "none":
