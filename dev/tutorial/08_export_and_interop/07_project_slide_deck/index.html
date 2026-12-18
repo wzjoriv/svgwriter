@@ -596,10 +596,6 @@ document and goes into the grid as it is.</p>
 <span class="n">sheet</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>C:\Users\josue\AppData\Local\Temp\claude\a9c2ec8ea6125d6d\48f10516-b408-4e4c-a73f-d589be936d12\scratchpad\wt-vis\svgwriter\_internal\_drawable.py:190: ComponentWarning: Grid was changed by another program after svgwriter saved it; it opened as a plain Group so nothing changes.
-  root = parse(markup)
-</pre></div>
-</div>
 <a class="reference internal image-reference" href="../../../_images/17-13.png"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-13.png" style="width: 480px;" />
 </a>
 <p>Save the deck: one PDF page and one PowerPoint slide per document, every shape and line of text still
@@ -607,9 +603,9 @@ editable. Next: <a class="reference internal" href="../../09_capstone/01_project
 the command line.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">sheet</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"07_contact_sheet.svg"</span><span class="p">)</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">export</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="s2">"07_field_trip.pdf"</span><span class="p">)</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="s2">"07_field_trip.pdf"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="s2">"pptx"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">svg</span><span class="o">.</span><span class="n">export</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="s2">"07_field_trip.pptx"</span><span class="p">)</span>
+        <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="s2">"07_field_trip.pptx"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

@@ -423,6 +423,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">TypeVar</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">skia</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
@@ -504,7 +505,7 @@
 
 <div class="viewcode-block" id="sample">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.sample">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Point</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""*count* points evenly spaced by distance along the outline.</span>
 
 <span class="sd">    Parameters</span>
@@ -516,8 +517,8 @@
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    list of Point</span>
-<span class="sd">        The points in drawing order; see `frames` for how closed outlines are split.</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The points in drawing order, shape ``(count, 2)``; see `frames` for how closed outlines are split.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -527,12 +528,12 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.ops import sample</span>
-<span class="sd">    &gt;&gt;&gt; sample("M0 0 L10 0", 3)</span>
-<span class="sd">    [Point(x=0.0, y=0.0), Point(x=5.0, y=0.0), Point(x=10.0, y=0.0)]</span>
-<span class="sd">    &gt;&gt;&gt; len(sample("M0 0 H10 V10 H0 Z", 4))</span>
-<span class="sd">    4</span>
+<span class="sd">    &gt;&gt;&gt; sample("M0 0 L10 0", 3).tolist()</span>
+<span class="sd">    [[0.0, 0.0], [5.0, 0.0], [10.0, 0.0]]</span>
+<span class="sd">    &gt;&gt;&gt; sample("M0 0 H10 V10 H0 Z", 4).shape</span>
+<span class="sd">    (4, 2)</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">point</span> <span class="k">for</span> <span class="n">point</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">count</span><span class="p">)]</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">count</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span></div>
 
 
 
@@ -566,7 +567,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; dots = svg.distribute([svg.circle(0, 0, 1) for _ in range(3)], along=svg.line(0, 0, 10, 0))</span>
+<span class="sd">    &gt;&gt;&gt; dots = svg.ops.distribute([svg.circle(0, 0, 1) for _ in range(3)], along=svg.line(0, 0, 10, 0))</span>
 <span class="sd">    &gt;&gt;&gt; [dot.position.x for dot in dots]</span>
 <span class="sd">    [0.0, 5.0, 10.0]</span>
 <span class="sd">    """</span>

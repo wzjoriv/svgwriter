@@ -434,7 +434,7 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">PointsLike</span><span class="p">,</span> <span class="n">TransformLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Transform"</span><span class="p">,</span> <span class="s2">"as_transform"</span><span class="p">,</span> <span class="s2">"parse_transform"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Transform"</span><span class="p">,</span> <span class="s2">"as_transform"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Transform">
@@ -454,7 +454,7 @@
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    Matrix : A single affine matrix.</span>
-<span class="sd">    parse_transform : Build from ``transform`` attribute text.</span>
+<span class="sd">    Transform.from_string : Build from ``transform`` attribute text.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -478,11 +478,11 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ops</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">TransformOp</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ops</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TransformOp</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ops</span><span class="p">)</span>
 
-<div class="viewcode-block" id="Transform.parse">
-<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Transform.parse">[docs]</a>
+<div class="viewcode-block" id="Transform.from_string">
+<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Transform.from_string">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Transform</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Parse a ``transform`` attribute value.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Transform</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A transform list from ``transform`` attribute text.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -499,17 +499,13 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If the text is not a valid transform list.</span>
 
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        parse_transform : The equivalent function.</span>
-
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.transform import Transform</span>
-<span class="sd">        &gt;&gt;&gt; str(Transform.parse("translate(5) scale(2)"))</span>
+<span class="sd">        &gt;&gt;&gt; str(Transform.from_string("translate(5) scale(2)"))</span>
 <span class="sd">        'translate(5) scale(2)'</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">parse_transform</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">_parse_transform</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Transform.to_matrix">
@@ -701,9 +697,7 @@
     <span class="k">return</span> <span class="n">SkewX</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"skewX"</span> <span class="k">else</span> <span class="n">SkewY</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="parse_transform">
-<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.parse_transform">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_transform</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Transform</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_transform</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Transform</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Parse a ``transform`` attribute value.</span>
 
 <span class="sd">    Parameters</span>
@@ -728,8 +722,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.model.transform import parse_transform</span>
-<span class="sd">    &gt;&gt;&gt; str(parse_transform("rotate(45, 1, 2) skewX(3)"))</span>
+<span class="sd">    &gt;&gt;&gt; str(_parse_transform("rotate(45, 1, 2) skewX(3)"))</span>
 <span class="sd">    'rotate(45 1 2) skewX(3)'</span>
 <span class="sd">    """</span>
     <span class="n">ops</span> <span class="o">=</span> <span class="p">[]</span>
@@ -746,8 +739,7 @@
         <span class="n">ops</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_make_op</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">args</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">text</span><span class="p">[</span><span class="n">position</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">" </span><span class="se">\t\r\n</span><span class="s2">,"</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid transform: </span><span class="si">{</span><span class="n">text</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Transform</span><span class="p">(</span><span class="n">ops</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">Transform</span><span class="p">(</span><span class="n">ops</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="as_transform">
@@ -772,7 +764,7 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    parse_transform : Parse text only.</span>
+<span class="sd">    Transform.from_string : Parse text only.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -788,7 +780,7 @@
         <span class="k">return</span> <span class="n">Transform</span><span class="p">([</span><span class="n">value</span><span class="p">])</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">Transform</span><span class="p">([</span><span class="n">MatrixOp</span><span class="p">(</span><span class="n">value</span><span class="p">)])</span>
-    <span class="k">return</span> <span class="n">parse_transform</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">_parse_transform</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 
 </pre></div>
         </article>

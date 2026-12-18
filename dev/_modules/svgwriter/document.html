@@ -551,7 +551,7 @@
 <span class="sd">        ...     svg.Document(10, 10).sav</span>
 <span class="sd">        ... except AttributeError as error:</span>
 <span class="sd">        ...     print(error)</span>
-<span class="sd">        'Document' object has no attribute 'sav'; did you mean 'save' or 'save_async'?</span>
+<span class="sd">        'Document' object has no attribute 'sav'; did you mean 'save' or 'save_all' or 'save_async'?</span>
 <span class="sd">        """</span>
         <span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2"> object has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>

@@ -771,7 +771,7 @@
 <span class="sd">        &gt;&gt;&gt; svg.Scene(svg.Document(4, 4)).render_png(scale=2)[:4]</span>
 <span class="sd">        b'\\x89PNG'</span>
 <span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...ops.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_png</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...ops._render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_png</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_advance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">render_png</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">seconds</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">)</span></div>

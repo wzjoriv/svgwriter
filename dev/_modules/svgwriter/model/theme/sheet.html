@@ -751,7 +751,7 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.sheet import sheet_theme</span>
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(10, 10, theme="dark")</span>
 <span class="sd">    &gt;&gt;&gt; _ = doc.circle(5, 5, 2).as_role("dot")</span>
-<span class="sd">    &gt;&gt;&gt; sheet_theme(svg.parse(doc.to_string())).name</span>
+<span class="sd">    &gt;&gt;&gt; sheet_theme(svg.io.parse(doc.to_string())).name</span>
 <span class="sd">    'dark'</span>
 <span class="sd">    &gt;&gt;&gt; sheet_theme(svg.Svg()) is None</span>
 <span class="sd">    True</span>
@@ -800,7 +800,7 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.theme.sheet import release_role_filters</span>
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(60, 40, theme="noir")</span>
 <span class="sd">    &gt;&gt;&gt; _ = doc.text("Hi", x=5, y=30).as_role("title")</span>
-<span class="sd">    &gt;&gt;&gt; root = svg.parse(doc.to_string())</span>
+<span class="sd">    &gt;&gt;&gt; root = svg.io.parse(doc.to_string())</span>
 <span class="sd">    &gt;&gt;&gt; release_role_filters(root)</span>
 <span class="sd">    &gt;&gt;&gt; root.find(svg.Text).get("filter") is None, root.find(svg.Filter) is None</span>
 <span class="sd">    (True, True)</span>

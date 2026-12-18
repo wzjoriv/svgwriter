@@ -474,16 +474,16 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.interpolate(0, 10, 0.25)</span>
+<span class="sd">    &gt;&gt;&gt; svg.ops.interpolate(0, 10, 0.25)</span>
 <span class="sd">    2.5</span>
-<span class="sd">    &gt;&gt;&gt; svg.interpolate(svg.Color.parse("red"), svg.Color.parse("blue"), 0.5).hex</span>
+<span class="sd">    &gt;&gt;&gt; svg.ops.interpolate(svg.Color.from_string("red"), svg.Color.from_string("blue"), 0.5).hex</span>
 <span class="sd">    '#800080'</span>
-<span class="sd">    &gt;&gt;&gt; svg.interpolate(svg.circle(0, 0, 2), svg.circle(10, 0, 4), 0.5).r</span>
+<span class="sd">    &gt;&gt;&gt; svg.ops.interpolate(svg.circle(0, 0, 2), svg.circle(10, 0, 4), 0.5).r</span>
 <span class="sd">    3.0</span>
-<span class="sd">    &gt;&gt;&gt; morph = svg.interpolate(svg.rect(0, 0, 10, 10), svg.circle(5, 5, 5), 0.5)</span>
+<span class="sd">    &gt;&gt;&gt; morph = svg.ops.interpolate(svg.rect(0, 0, 10, 10), svg.circle(5, 5, 5), 0.5)</span>
 <span class="sd">    &gt;&gt;&gt; morph.tag</span>
 <span class="sd">    'path'</span>
-<span class="sd">    &gt;&gt;&gt; svg.interpolate(1, "bold", 0.5)</span>
+<span class="sd">    &gt;&gt;&gt; svg.ops.interpolate(1, "bold", 0.5)</span>
 <span class="sd">    Traceback (most recent call last):</span>
 <span class="sd">    ...</span>
 <span class="sd">    TypeError: cannot interpolate int and str; teach it with @svg.registry.interpolator</span>

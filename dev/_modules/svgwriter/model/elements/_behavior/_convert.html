@@ -692,7 +692,7 @@
 
 <span class="sd">        The geometric box grows by half the stroke width, by markers and by the filter's effects</span>
 <span class="sd">        (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the</span>
-<span class="sd">        union of their children's visual boxes. Layouts and :meth:`Document.fit` measure this box,</span>
+<span class="sd">        union of their children's visual boxes. Layouts and :meth:`Document.fit_to_content` measure this box,</span>
 <span class="sd">        so shadows and glows keep clear of neighbours; :attr:`bbox` stays the geometry.</span>
 
 <span class="sd">        Returns</span>
@@ -855,7 +855,7 @@
 <span class="sd">    &gt;&gt;&gt; render_box(svg.rect(0, 0, 4, 4, fill="red"), svg.BBox(0, 0, 8, 4), 1.0).shape</span>
 <span class="sd">    (4, 8, 4)</span>
 <span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....ops.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_tree</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....ops._render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_tree</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
 

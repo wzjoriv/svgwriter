@@ -39,7 +39,7 @@ the closest) and `svg.colors.swatches()` is a sheet of them all. Strings keep wo
 
 ### CSS Color 4 text
 
-`Color.parse` (and every color argument) reads the CSS Color 4 functions and converts them to sRGB:
+`Color.from_string` (and every color argument) reads the CSS Color 4 functions and converts them to sRGB:
 
 | Syntax | Channels |
 | --- | --- |
@@ -61,7 +61,7 @@ Rec. 2020 and high-chroma OKLCH) are clipped there. The color itself is not: a c
 mixing, tints, shades, differences and `to_css` start from them:
 
 ```python
-green = svg.Color.parse("color(display-p3 0 1 0)")
+green = svg.Color.from_string("color(display-p3 0 1 0)")
 green.hex, green.space, green.in_gamut            # ('#00ff00', 'display-p3', False)
 green.to("oklch").channels                        # exact OKLCH channels, unclipped
 green.mix("white", 0.5, space="display-p3").to_css("display-p3")   # 'color(display-p3 0.5 1 0.5)'
@@ -76,7 +76,7 @@ Spaces are `srgb`, `srgb-linear`, `display-p3`, `a98-rgb`, `rec2020`, `xyz-d65`,
 the name, hex or `rgba(...)`:
 
 ```python
-c = svg.Color.parse("tomato")
+c = svg.Color.from_string("tomato")
 c.to_css(), c.to_css("oklch", precision=3), c.to_css("display-p3")
 # ('tomato', 'oklch(0.696 0.196 32.321)', 'color(display-p3 0.9283 0.4286 0.3199)')
 ```
@@ -84,7 +84,7 @@ c.to_css(), c.to_css("oklch", precision=3), c.to_css("display-p3")
 ### Adjusting colors
 
 ```python
-c = svg.Color.parse("#0f766e")
+c = svg.Color.from_string("#0f766e")
 c.lighten(0.1), c.darken(0.1)          # HSL lightness
 c.saturate(0.2), c.desaturate(0.2)     # HSL saturation
 c.hue_shift(30), c.complement()        # HSL hue
@@ -117,7 +117,7 @@ doc = svg.Document(330, 24 * len(spaces))
 for row, space in enumerate(spaces):
     doc.text(space, x=0, y=24 * row + 15, font_size=11)
     for step in range(11):
-        color = svg.Color.parse("red").mix("blue", step / 10, space=space)
+        color = svg.Color.from_string("red").mix("blue", step / 10, space=space)
         doc.rect(90 + 22 * step, 24 * row + 2, 20, 20, fill=color)
 doc
 ```
@@ -130,7 +130,7 @@ In a polar space, `hue=` picks which way round the wheel the hue goes, as CSS hu
 do: `"shorter"` (the default), `"longer"`, `"increasing"` (degrees only go up) or `"decreasing"`:
 
 ```python
-red = svg.Color.parse("red")
+red = svg.Color.from_string("red")
 red.mix("blue", space="hsl").hex                   # '#ff00ff': 0 to 240 degrees the short way, by 300
 red.mix("blue", space="hsl", hue="longer").hex     # '#00ff00': the long way, by 120
 ```
@@ -246,7 +246,7 @@ sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does.
 ```python
 warmer = grid + [0, 0, 20]                               # rotate hues by 20 degrees
 lighter = (svg.Color(["teal", "tomato"]) * 1.2).clip()
-vivid = svg.Color.parse("color(display-p3 0 1 0)").to_gamut()
+vivid = svg.Color.from_string("color(display-p3 0 1 0)").to_gamut()
 ```
 
 `over` draws colours over others (source-over with alpha, and an optional `opacity=`), `composite`
@@ -262,7 +262,7 @@ with `k=`), and `blend` any `feBlend` mode (`"normal"`, `"multiply"`, `"screen"`
 add your own by saying how its three channels convert to and from CIE XYZ with the D65 white. Both
 functions take and return numpy arrays with the channels on the last axis, so one call converts a whole
 image. The name then works wherever a space is taken: `Color(values, space=)`, `to()`, `mix`, `tint`,
-`shade`, `svg.color.convert_array` and colour arrays used as gradient stops.
+`shade`, `svg.colors.convert_array` and colour arrays used as gradient stops.
 
 ```python
 import numpy as np
@@ -271,11 +271,11 @@ YCC = np.array([[0.299, 0.587, 0.114], [-0.169, -0.331, 0.5], [0.5, -0.419, -0.0
 
 
 def ycc_to_xyz(values):
-    return svg.color.convert_array(values @ np.linalg.inv(YCC).T, "srgb", "xyz")
+    return svg.colors.convert_array(values @ np.linalg.inv(YCC).T, "srgb", "xyz")
 
 
 def xyz_to_ycc(values):
-    return svg.color.convert_array(values, "xyz", "srgb") @ YCC.T
+    return svg.colors.convert_array(values, "xyz", "srgb") @ YCC.T
 
 
 svg.registry.color_space("ycc", to_xyz=ycc_to_xyz, from_xyz=xyz_to_ycc, channels=("y", "cb", "cr"),
@@ -311,7 +311,7 @@ svg.registry.profile("press", Profile("Coated CMYK"))      # or a path such as "
 ink = svg.Color("tomato").to(profile="press")
 poster = svg.Document(100, 100)
 poster.rect(0, 0, 100, 100, fill=ink)
-pdf = svg.export.export(poster, "pdf", icc="press", standard="pdf/x-4")   # the press is the output intent
+pdf = poster.export("pdf", icc="press", standard="pdf/x-4")   # the press is the output intent
 ```
 
 Packages ship spaces and profiles through the `svgwriter.color_space` and `svgwriter.profile` entry
@@ -326,7 +326,7 @@ before `icc-color` is drawn:
 ```python
 doc = svg.Document(100, 100)
 doc.add(svg.ColorProfile("print", "press.icc", rendering_intent="relative-colorimetric"))
-ink = svg.Color.parse("#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)")
+ink = svg.Color.from_string("#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)")
 doc.rect(10, 10, 80, 80, fill=ink)
 ```
 
@@ -415,7 +415,7 @@ press pass the printer's ICC profile instead, which goes through LittleCMS:
 ink: `img.color["k"] *= 0.9` changes the black plate alone, `img.encode("tiff")` writes the ink with its
 profile, and a CMYK TIFF opens with its plates and profile. A PDF holds the ink too, with or without
 `icc=`, and reopens with it. Add alpha by
-assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.color.convert_array(values, "srgb",
+assigning `img.alpha`, and remove it with `img.alpha = 1.0`. `svg.colors.convert_array(values, "srgb",
 "lab")` converts any `(..., 3)` array between the CSS spaces.
 
 #### Channel names

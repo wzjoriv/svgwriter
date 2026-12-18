@@ -39,7 +39,7 @@ g.vs["name"] = ["a", "b", "c"]
 g.es["weight"] = [1, 2, 3]
 graph = svg.Document()
 graph.add(svg.graphs.draw(g, layout="kamada_kawai", edge_labels=True))
-graph.fit(padding=10)                    # the page wraps the drawing, with a margin
+graph.fit_to_content(padding=10)                    # the page wraps the drawing, with a margin
 ```
 
 Each library reads its own way: networkx node and edge data; igraph vertex and edge attributes, with
@@ -100,7 +100,7 @@ A text block becomes one wrapping PowerPoint text box:
 doc = svg.Document(480, 270)
 doc.add(svg.TextBlock("Reef fish gather where the current brings plankton past the coral heads.",
                       width=200, padding=8, font_size=16)).translate(20, 20)
-svg.export.export(doc, "pptx")   # one wrapping text box, 8 px insets
+doc.export("pptx")   # one wrapping text box, 8 px insets
 ```
 
 Formulas made with `svg.math` (LaTeX, MathML or AsciiMath) remember their source, so the
@@ -137,7 +137,7 @@ needed), and reading a deck turns them back into `element.animate` presets:
 | scale (`scale`, `grow`, `shrink`, `pulse`) | Grow/Shrink |
 | fill or stroke colour (`tween("fill", ...)`, two-colour `color_cycle`) | colour change of the fill or the line |
 
-`begin`, `dur`, `repeat`, `freeze` and there-and-back values (`pulse`, `color_cycle`) carry over; an
+`begin`, `duration`, `repeat`, `freeze` and there-and-back values (`pulse`, `color_cycle`) carry over; an
 ease becomes PowerPoint's accelerate and decelerate fractions, so curves are approximated. Shapes with
 an entrance effect are drawn in their visible state, since PowerPoint hides them until the effect.
 PowerPoint spins and scales about the shape's centre, so a named or custom pivot (`about=`, `anchor`)

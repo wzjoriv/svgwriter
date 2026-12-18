@@ -522,7 +522,7 @@
         <span class="k">return</span>
     <span class="k">with</span> <span class="n">layout_pass</span><span class="p">():</span>
         <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">),</span> <span class="s2">"arranges_children"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">),</span> <span class="s2">"_arranges_children"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
                 <span class="n">cast</span><span class="p">(</span><span class="s2">"Any"</span><span class="p">,</span> <span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="n">settle</span><span class="p">()</span></div>
 
 
@@ -562,7 +562,7 @@
     <span class="k">with</span> <span class="n">layout_pass</span><span class="p">()</span> <span class="k">as</span> <span class="n">done</span><span class="p">:</span>
         <span class="n">settle</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">():</span>
-            <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">),</span> <span class="s2">"arranges_children"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">),</span> <span class="s2">"_arranges_children"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
                 <span class="n">done</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">element</span><span class="p">),</span> <span class="n">element</span><span class="p">)</span>
         <span class="k">yield</span></div>
 

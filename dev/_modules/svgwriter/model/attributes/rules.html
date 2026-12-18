@@ -680,7 +680,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes.rules import frozen_rules, rules_of</span>
-<span class="sd">    &gt;&gt;&gt; doc = svg.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;style&gt;.a{fill:red}&lt;/style&gt;&lt;/svg&gt;')</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.io.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;style&gt;.a{fill:red}&lt;/style&gt;&lt;/svg&gt;')</span>
 <span class="sd">    &gt;&gt;&gt; with frozen_rules():</span>
 <span class="sd">    ...     rules_of(doc) is rules_of(doc)</span>
 <span class="sd">    True</span>
@@ -722,7 +722,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes.rules import rules_of</span>
-<span class="sd">    &gt;&gt;&gt; doc = svg.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;style&gt;.a{fill:red}&lt;/style&gt;&lt;/svg&gt;')</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.io.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;style&gt;.a{fill:red}&lt;/style&gt;&lt;/svg&gt;')</span>
 <span class="sd">    &gt;&gt;&gt; [rule.selector for rule in rules_of(doc)]</span>
 <span class="sd">    ['.a']</span>
 <span class="sd">    """</span>

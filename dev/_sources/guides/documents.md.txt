@@ -133,13 +133,13 @@ dark.add(badge.clone())                     # dark.add(badge) would raise
 ## Auto-size
 
 A document created without a size takes it from its content whenever it is written, rendered or
-displayed; `fit()` makes that permanent.
+displayed; `fit_to_content()` makes that permanent.
 
 ```python
 sketch = svg.Document()
 sketch.circle(100, 100, 30, fill="gold", stroke="crimson", stroke_width=4)
 print(sketch.content_bbox())       # BBox(x=68.0, y=68.0, width=64.0, height=64.0)
-sketch.fit(padding=10)
+sketch.fit_to_content(padding=10)
 ```
 
 `content_bbox()` is the painted bounds: strokes, markers and effects included, as the canvas needs.
@@ -303,7 +303,7 @@ field = Polygon([(0, 0), (60, 0), (60, 40), (0, 40)], [[(20, 10), (40, 10), (40,
 road = LineString([(-10, 20), (70, 20)])
 doc = svg.Document.from_object(field)
 doc.add(road)
-doc.fit()
+doc.fit_to_content()
 print(doc.to("shapely").geom_type)                # GeometryCollection
 print(svg.geo.draw(field, scale=2).tag)           # path
 ```
@@ -513,14 +513,14 @@ draws the same picture, so a sheet of previews is one loop away:
 ```python
 doc = svg.Document()
 doc.add(svg.themes.get("dark"))
-doc.fit(padding=10)
+doc.fit_to_content(padding=10)
 ```
 
 ```python
 sheet = svg.Document()
 for x, ease in enumerate(["linear", "ease-in", "ease-out", (0.3, -0.5, 0.7, 1.5)]):
     sheet.add(svg.Ease(ease)).translate(150 * x, 0)
-sheet.fit(padding=10)
+sheet.fit_to_content(padding=10)
 ```
 
 The pictures go through the same notebook markup as documents: ids are made unique per drawing, and

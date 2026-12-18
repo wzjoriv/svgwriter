@@ -16,8 +16,8 @@ import svgwriter as svg
 
 
 @svg.registry.animation
-def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1) -> svg.Motion:
-    return motion.move_by(0, -height, dur / 2).move_by(0, height, dur / 2, begin=dur / 2)
+def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1) -> svg.Motion:
+    return motion.move_by(0, -height, duration / 2).move_by(0, height, duration / 2, begin=duration / 2)
 
 
 dot = svg.circle(10, 10, 4)
@@ -67,7 +67,7 @@ svg.registry.event.unregister("longpress")
 
 ## Interpolators
 
-Tweens, morphs, `svg.interpolate` and baked scenes blend two values with an interpolator. svgwriter knows
+Tweens, morphs, `svg.ops.interpolate` and baked scenes blend two values with an interpolator. svgwriter knows
 numbers, points, colors, matrices and path data; register one for a value type of your own with `kind=`
 (a class, whose instances match), or for one attribute with `attribute=`. Yours are tried before the
 built-in ones:
@@ -86,7 +86,7 @@ def temperature(a: Temperature, b: Temperature, t: float) -> Temperature:
     return Temperature(a.celsius + (b.celsius - a.celsius) * t)
 
 
-print(svg.interpolate(Temperature(10), Temperature(30), 0.25))   # Temperature(15.0)
+print(svg.ops.interpolate(Temperature(10), Temperature(30), 0.25))   # Temperature(15.0)
 
 
 @svg.registry.interpolator(attribute="opacity")
@@ -95,7 +95,7 @@ def stepped_opacity(a: float, b: float, t: float) -> float:
 
 
 faint, solid = svg.circle(10, 10, 5, opacity=0.1), svg.circle(10, 10, 5, opacity=0.9)
-print(svg.interpolate(faint, solid, 0.33).get("opacity"))   # blended with stepped_opacity
+print(svg.ops.interpolate(faint, solid, 0.33).get("opacity"))   # blended with stepped_opacity
 svg.registry.interpolator.unregister("temperature")
 svg.registry.interpolator.unregister("stepped_opacity")
 ```

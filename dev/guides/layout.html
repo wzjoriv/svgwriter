@@ -1084,7 +1084,7 @@ and path tools.</p>
 <section id="output-and-export">
 <h2>Output and export<a class="headerlink" href="#output-and-export" title="Link to this heading">¶</a></h2>
 <p>A layout writes <code class="docutils literal notranslate"><span class="pre">&lt;g</span> <span class="pre">transform=&quot;...&quot;&gt;</span></code> groups and sized rects: no CSS layout and no <code class="docutils literal notranslate"><span class="pre">foreignObject</span></code>. Read
-back with <code class="docutils literal notranslate"><span class="pre">svg.parse</span></code> or <code class="docutils literal notranslate"><span class="pre">Document.open</span></code>, the groups are plain groups. PDF, PowerPoint, PNG and every
+back with <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> or <code class="docutils literal notranslate"><span class="pre">Document.from_string</span></code>, the groups are plain groups. PDF, PowerPoint, PNG and every
 other format draw the same positions as the SVG.</p>
 <p><code class="docutils literal notranslate"><span class="pre">layout.settle()</span></code> places the children at once, for code that reads a child’s <code class="docutils literal notranslate"><span class="pre">matrix</span></code> directly. A clone of a
 layout is a live layout too: changing its gap re-lays out the copy only.</p>

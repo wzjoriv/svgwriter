@@ -421,48 +421,76 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Concatenate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Concatenate</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
 
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..._document.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthLike</span>
+
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"drawing"</span><span class="p">]</span>
 
+<span class="n">Drawer</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">Document</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="nb">object</span><span class="p">]</span>
+<span class="n">Decorator</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Drawer</span><span class="p">[</span><span class="n">P</span><span class="p">]],</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">Document</span><span class="p">]]</span>
 
+
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">drawing</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="n">Drawer</span><span class="p">[</span><span class="n">P</span><span class="p">],</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">Document</span><span class="p">]:</span> <span class="o">...</span>
+<span class="nd">@overload</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">drawing</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+            <span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LengthLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">root</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Decorator</span><span class="p">[</span><span class="n">P</span><span class="p">]:</span> <span class="o">...</span>
 <div class="viewcode-block" id="drawing">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.drawing">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">drawing</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">root</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">Document</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="nb">object</span><span class="p">]],</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">Document</span><span class="p">]]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">drawing</span><span class="p">(</span><span class="n">width</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="n">Drawer</span><span class="p">[</span><span class="n">P</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+            <span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LengthLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">root</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Turn ``f(doc, *args)`` into ``f(*args) -&gt; Document``.</span>
 
-<span class="sd">    The decorated function receives a fresh :class:`~svgwriter.Document` of the</span>
-<span class="sd">    given size on every call and draws into it; its return value is ignored.</span>
+<span class="sd">    The decorated function receives a fresh :class:`~svgwriter.Document` on every call and draws into it;</span>
+<span class="sd">    its return value is ignored. Used bare (``@svg.drawing``) the document has no set size and takes it</span>
+<span class="sd">    from its content, like ``svg.Document()``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    width, height : float</span>
+<span class="sd">    width, height : float, str or Length, optional</span>
 <span class="sd">        Size of the document created for each call.</span>
+<span class="sd">    size : str, PageSize or (width, height), optional</span>
+<span class="sd">        The size as one value, as ``svg.Document(size=)`` takes it; not together with *width* and *height*.</span>
 <span class="sd">    **root</span>
 <span class="sd">        Attributes forwarded to the :class:`~svgwriter.Document` constructor.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    callable</span>
-<span class="sd">        A decorator producing a function that returns the finished document.</span>
+<span class="sd">        A decorator producing a function that returns the finished document; used bare, that function.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter import Path</span>
-<span class="sd">    &gt;&gt;&gt; @drawing(10, 10)</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; @svg.drawing(10, 10)</span>
 <span class="sd">    ... def dot(doc, color="red"):</span>
-<span class="sd">    ...     doc.add(Path("M5 5 h1", stroke=color))</span>
-<span class="sd">    &gt;&gt;&gt; isinstance(dot(), Document)</span>
+<span class="sd">    ...     doc.add(svg.Path("M5 5 h1", stroke=color))</span>
+<span class="sd">    &gt;&gt;&gt; isinstance(dot(), svg.Document)</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; @svg.drawing(size="a4")</span>
+<span class="sd">    ... def page(doc):</span>
+<span class="sd">    ...     doc.rect(10, 10, 50, 50)</span>
+<span class="sd">    &gt;&gt;&gt; str(page().root.get("width"))</span>
+<span class="sd">    '210mm'</span>
+<span class="sd">    &gt;&gt;&gt; @svg.drawing</span>
+<span class="sd">    ... def badge(doc):</span>
+<span class="sd">    ...     doc.circle(5, 5, 5)</span>
+<span class="sd">    &gt;&gt;&gt; badge().root.get("width") is None</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">width</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">drawing</span><span class="p">()(</span><span class="n">width</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">Document</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">Document</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">Drawer</span><span class="p">[</span><span class="n">P</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">Document</span><span class="p">]:</span>
         <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
-            <span class="n">doc</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="o">**</span><span class="n">root</span><span class="p">)</span>
+            <span class="n">doc</span> <span class="o">=</span> <span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="o">**</span><span class="n">root</span><span class="p">)</span>
             <span class="n">func</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">doc</span>
 

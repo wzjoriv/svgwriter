@@ -561,8 +561,8 @@
 <span class="sd">    &gt;&gt;&gt; import math</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; @svg.registry.animation</span>
-<span class="sd">    ... def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0) -&gt; svg.Motion:</span>
-<span class="sd">    ...     return motion.move_by(0, -height, dur / 2, begin=begin).move_by(0, height, dur / 2, begin=begin + dur / 2)</span>
+<span class="sd">    ... def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1, begin: float = 0) -&gt; svg.Motion:</span>
+<span class="sd">    ...     return motion.move_by(0, -height, duration / 2, begin=begin).move_by(0, height, duration / 2, begin=begin + duration / 2)</span>
 <span class="sd">    &gt;&gt;&gt; dot = svg.circle(10, 10, 4)</span>
 <span class="sd">    &gt;&gt;&gt; _ = dot.animate.apply(rise, height=4).fade_out(begin=1)</span>
 <span class="sd">    &gt;&gt;&gt; _ = dot.animate.rise(begin=2)</span>
@@ -1139,7 +1139,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">InterpolatorPresets</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="s2">"InterpolatorFunction"</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">"""Interpolators: how :func:`svgwriter.interpolate`, tweens, morphs and batch blends mix two values.</span>
+<span class="w">    </span><span class="sd">"""Interpolators: how :func:`svgwriter.ops.interpolate`, tweens, morphs and batch blends mix two values.</span>
 
 <span class="sd">    Decorate ``function(a, b, t) -&gt; value`` with ``kind=`` (a class, whose instances and subclasses match, or a</span>
 <span class="sd">    predicate ``kind(value) -&gt; bool``; it applies when both values match), ``attribute=`` (an attribute name or</span>
@@ -1153,7 +1153,7 @@
 <span class="sd">    &gt;&gt;&gt; @svg.registry.interpolator(attribute="stroke-width")</span>
 <span class="sd">    ... def stepped(a: float, b: float, t: float) -&gt; float:</span>
 <span class="sd">    ...     return round(a + (b - a) * t)</span>
-<span class="sd">    &gt;&gt;&gt; svg.interpolate(svg.line(0, 0, 9, 0, stroke_width=1), svg.line(0, 0, 9, 0, stroke_width=4), 0.4).get("stroke-width")</span>
+<span class="sd">    &gt;&gt;&gt; svg.ops.interpolate(svg.line(0, 0, 9, 0, stroke_width=1), svg.line(0, 0, 9, 0, stroke_width=4), 0.4).get("stroke-width")</span>
 <span class="sd">    2</span>
 <span class="sd">    &gt;&gt;&gt; _ = svg.registry.interpolator.unregister("stepped")</span>
 <span class="sd">    """</span>

@@ -591,7 +591,7 @@
 
 
 <div class="viewcode-block" id="convert_array">
-<a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.convert_array">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.colors.convert_array">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">convert_array</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="n">ColorSpace</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">ColorSpaceName</span> <span class="o">|</span> <span class="n">ColorSpace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Convert many colours between two CSS colour spaces at once.</span>
 
@@ -625,10 +625,10 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; print(svg.color.convert_array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]], "srgb", "oklab").round(3))</span>
+<span class="sd">    &gt;&gt;&gt; print(svg.colors.convert_array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]], "srgb", "oklab").round(3))</span>
 <span class="sd">    [[ 0.628  0.225  0.126]</span>
 <span class="sd">     [ 0.452 -0.032 -0.312]]</span>
-<span class="sd">    &gt;&gt;&gt; svg.color.convert_array(np.zeros((2, 2, 3)), "lab", "srgb").shape</span>
+<span class="sd">    &gt;&gt;&gt; svg.colors.convert_array(np.zeros((2, 2, 3)), "lab", "srgb").shape</span>
 <span class="sd">    (2, 2, 3)</span>
 <span class="sd">    """</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>

@@ -107,7 +107,7 @@ row += svg.paths.heart(210, 30, 40, fill="crimson")
 row += svg.paths.spiral(270, 30, turns=3, start_radius=2, end_radius=24, fill="none", stroke="navy")
 row += svg.paths.wave(310, 30, 60, amplitude=8, wavelength=20, fill="none", stroke="tomato")
 row += svg.paths.callout(390, 6, 60, 36, tail=(400, 56), fill="white", stroke="black")
-row.fit(padding=6)
+row.fit_to_content(padding=6)
 star = svg.paths.Star(0, 0, 10)
 star.sides = 6                            # redrawn with six tips
 print(star.sides)
@@ -200,11 +200,11 @@ print(wave.at(0.5), wave.tangent_at(0.5), wave.normal_at(0.5))
 points = wave.sample(5)                       # evenly spaced by distance
 middle = wave.between(0.25, 0.75)             # a new <path> with the same style
 first = wave.between(0, 20, by="length")      # or by distance
-ticks = svg.distribute([svg.rect(-1, -4, 2, 8) for _ in range(9)], along=wave)   # turned to follow it
+ticks = svg.ops.distribute([svg.rect(-1, -4, 2, 8) for _ in range(9)], along=wave)   # turned to follow it
 
 board = svg.Document(100, 100)
 board += [wave, middle.update(stroke="crimson", stroke_width=6), *ticks, first.update(stroke="orange", stroke_width=6)]
-board += [svg.circle(*point, 3, fill="gold", stroke="black") for point in points]
+board += [svg.circle(x, y, 3, fill="gold", stroke="black") for x, y in points]
 ```
 
 `normal_at` is the tangent turned a quarter counter-clockwise on screen, which points outwards on
@@ -221,7 +221,7 @@ tri = svg.polygon([(0, 0), (60, 0), (0, 40)], fill="gold", stroke="black")
 print([(c.index, round(c.angle.degrees)) for c in tri.corners()])
 soft = tri.round_corners(6)                                  # every corner
 blunt = tri.round_corners(6, where=lambda c: c.angle > svg.deg(120))  # only the sharpest
-one = tri.round_corner(1, 4, fillet="quad")                  # a single vertex
+one = tri.round_corners(4, where=1, fillet="quad")          # a single vertex
 
 shapes = [shape.update(stroke="black") for shape in (tri, soft, blunt, one)]
 labels = [svg.text(label, font_size=12) for label in ("tri", "soft", "blunt", "one")]

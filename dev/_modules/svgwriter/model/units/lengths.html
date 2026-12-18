@@ -529,7 +529,7 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.units import Length, Unit</span>
 <span class="sd">    &gt;&gt;&gt; str(Length(2.5, Unit.MM))</span>
 <span class="sd">    '2.5mm'</span>
-<span class="sd">    &gt;&gt;&gt; Length.parse("1in").to_user_units()</span>
+<span class="sd">    &gt;&gt;&gt; Length.from_string("1in").to_user_units()</span>
 <span class="sd">    96.0</span>
 <span class="sd">    &gt;&gt;&gt; str(Length(1.5, "metres")), str(Length(2, "ft"))</span>
 <span class="sd">    ('1500mm', '24in')</span>
@@ -567,20 +567,20 @@
 
     <span class="nd">@overload</span>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span> <span class="o">...</span>
     <span class="nd">@overload</span>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span> <span class="o">...</span>
     <span class="nd">@overload</span>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="n">Length</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="n">Length</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span> <span class="o">...</span>
     <span class="nd">@overload</span>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span> <span class="o">...</span>
-<div class="viewcode-block" id="Length.parse">
-<a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Length.parse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span> <span class="o">...</span>
+<div class="viewcode-block" id="Length.from_string">
+<a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Length.from_string">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Parse length text such as ``"12.5mm"``.</span>
 
 <span class="sd">        Numbers become unitless lengths and `Length` values pass through unchanged.</span>
@@ -605,9 +605,9 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.units import Length</span>
-<span class="sd">        &gt;&gt;&gt; Length.parse("12.5mm")</span>
+<span class="sd">        &gt;&gt;&gt; Length.from_string("12.5mm")</span>
 <span class="sd">        Length(value=12.5, unit=&lt;Unit.MM: 'mm'&gt;)</span>
-<span class="sd">        &gt;&gt;&gt; Length.parse(3).value</span>
+<span class="sd">        &gt;&gt;&gt; Length.from_string(3).value</span>
 <span class="sd">        3.0</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">Length</span><span class="p">):</span>
@@ -759,7 +759,7 @@
                 <span class="k">return</span> <span class="n">Length</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span>
             <span class="n">value</span> <span class="o">=</span> <span class="n">Length</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">other</span><span class="p">),</span> <span class="n">default_unit</span><span class="p">())</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">value</span> <span class="o">=</span> <span class="n">Length</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">Length</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">unit</span> <span class="ow">is</span> <span class="n">Unit</span><span class="o">.</span><span class="n">NONE</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
                 <span class="n">value</span> <span class="o">=</span> <span class="n">Length</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">default_unit</span><span class="p">())</span>
         <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">unit</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">:</span>
@@ -885,7 +885,7 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
 
-        <span class="n">direction</span> <span class="o">=</span> <span class="n">Angle</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="n">direction</span> <span class="o">=</span> <span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
         <span class="n">radius</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_user_units</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="n">radius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">direction</span><span class="o">.</span><span class="n">radians</span><span class="p">),</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">direction</span><span class="o">.</span><span class="n">radians</span><span class="p">))</span>
 

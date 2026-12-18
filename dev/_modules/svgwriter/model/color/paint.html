@@ -431,7 +431,7 @@
 
 
 <div class="viewcode-block" id="PaintKeyword">
-<a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.PaintKeyword">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/color.html#svgwriter.PaintKeyword">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PaintKeyword</span><span class="p">(</span><span class="n">Keyword</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The paint keywords that are not colors.</span>
 
@@ -457,8 +457,6 @@
 
 
 
-<div class="viewcode-block" id="PaintRef">
-<a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.PaintRef">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">PaintRef</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A paint server reference with an optional fallback.</span>
@@ -485,8 +483,6 @@
     <span class="n">iri</span><span class="p">:</span> <span class="n">FuncIRI</span>
     <span class="n">fallback</span><span class="p">:</span> <span class="n">Color</span> <span class="o">|</span> <span class="n">PaintKeyword</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="PaintRef.svg_value">
-<a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.PaintRef.svg_value">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">svg_value</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">precision</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_PRECISION</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Serialize the reference and its fallback.</span>
 
@@ -509,19 +505,15 @@
         <span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">iri</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="n">precision</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fallback</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">text</span> <span class="o">+=</span> <span class="s2">" "</span> <span class="o">+</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fallback</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fallback</span><span class="p">,</span> <span class="n">PaintKeyword</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">fallback</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="n">precision</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">text</span></div>
-
+        <span class="k">return</span> <span class="n">text</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span></div>
-
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span>
 
 
 <span class="n">Paint</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Color</span> <span class="o">|</span> <span class="n">PaintKeyword</span> <span class="o">|</span> <span class="n">PaintRef</span>
 
 
-<div class="viewcode-block" id="parse_paint">
-<a class="viewcode-back" href="../../../../reference/color.html#svgwriter.model.color.parse_paint">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_paint</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Paint</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Parse a ``fill`` or ``stroke`` value.</span>
 
@@ -570,8 +562,7 @@
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a paint fallback cannot be another reference"</span><span class="p">)</span>
             <span class="n">fallback</span> <span class="o">=</span> <span class="n">parsed</span>
         <span class="k">return</span> <span class="n">PaintRef</span><span class="p">(</span><span class="n">iri</span><span class="p">,</span> <span class="n">fallback</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">parse_color</span><span class="p">(</span><span class="n">source</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">parse_color</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>

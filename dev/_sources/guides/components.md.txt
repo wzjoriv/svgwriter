@@ -268,7 +268,7 @@ again when the file opens, so nothing else is needed.
 ## Animating parameters
 
 On `element.animate`, every parameter of a component is a method too: `meter.animate.value(0.9, 1)` runs
-`value` to 0.9 over one second and the component draws itself along the way. It takes `dur`, `begin`,
+`value` to 0.9 over one second and the component draws itself along the way. It takes `duration`, `begin`,
 `ease` and `freeze` like the other presets, plus `start=` (by default the value the parameter has when the
 tween begins, so tweens chain), and `animate.tween("value", 0.2, 0.9, 1)` does the same by name.
 Numbers, points, numeric lists and colors blend; an `int` parameter stays whole; text and other values

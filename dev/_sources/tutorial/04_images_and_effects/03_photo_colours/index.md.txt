@@ -154,7 +154,7 @@ grid of colours: index it like a numpy array and each item is one `svg.Color`.
 
 ```python
 colors = astronaut.color
-one = svg.Color.parse("tomato")
+one = svg.Color.from_string("tomato")
 print(one.shape, colors.shape, colors[0, 0], colors.mean())
 ```
 
@@ -201,8 +201,8 @@ all inside sRGB: True
 colour washes the whole portrait, and `multiply` darkens it like ink.
 
 ```python
-wash = svg.Color.parse("#f97316").over(colors, opacity=0.35)
-inked = svg.Color.parse("#93c5fd").blend(wash, "multiply")
+wash = svg.Color.from_string("#f97316").over(colors, opacity=0.35)
+inked = svg.Color.from_string("#93c5fd").blend(wash, "multiply")
 svg.Image(inked)
 ```
 

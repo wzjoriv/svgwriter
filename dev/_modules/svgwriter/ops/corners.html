@@ -588,7 +588,7 @@
 <span class="sd">    &gt;&gt;&gt; corners(svg.circle(0, 0, 5))</span>
 <span class="sd">    []</span>
 <span class="sd">    """</span>
-    <span class="n">limit</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">Angle</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">tolerance</span><span class="p">)))</span>
+    <span class="n">limit</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">tolerance</span><span class="p">)))</span>
     <span class="n">found</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">piece</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">pieces</span> <span class="o">:=</span> <span class="n">_subpaths</span><span class="p">(</span><span class="n">item</span><span class="p">),</span> <span class="n">_vertex_counts</span><span class="p">(</span><span class="n">pieces</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">joint</span><span class="p">,</span> <span class="n">turn</span> <span class="ow">in</span> <span class="n">_turns</span><span class="p">(</span><span class="n">piece</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -605,7 +605,7 @@
         <span class="k">return</span> <span class="p">{</span><span class="n">corner</span><span class="o">.</span><span class="n">index</span> <span class="k">for</span> <span class="n">corner</span> <span class="ow">in</span> <span class="n">found</span><span class="p">}</span>
     <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">where</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">corner</span><span class="o">.</span><span class="n">index</span> <span class="k">for</span> <span class="n">corner</span> <span class="ow">in</span> <span class="n">found</span> <span class="k">if</span> <span class="n">where</span><span class="p">(</span><span class="n">corner</span><span class="p">)}</span>
-    <span class="n">wanted</span><span class="p">,</span> <span class="n">known</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">where</span><span class="p">),</span> <span class="p">{</span><span class="n">corner</span><span class="o">.</span><span class="n">index</span> <span class="k">for</span> <span class="n">corner</span> <span class="ow">in</span> <span class="n">found</span><span class="p">}</span>
+    <span class="n">wanted</span><span class="p">,</span> <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="n">where</span><span class="p">}</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="nb">set</span><span class="p">(</span><span class="n">where</span><span class="p">),</span> <span class="p">{</span><span class="n">corner</span><span class="o">.</span><span class="n">index</span> <span class="k">for</span> <span class="n">corner</span> <span class="ow">in</span> <span class="n">found</span><span class="p">}</span>
     <span class="k">if</span> <span class="n">wanted</span> <span class="o">-</span> <span class="n">known</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"vertices </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">wanted</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">known</span><span class="p">)</span><span class="si">}</span><span class="s2"> are not corners; corners are </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">known</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">wanted</span>
@@ -674,8 +674,8 @@
 <span class="sd">        The outline.</span>
 <span class="sd">    radius : float</span>
 <span class="sd">        Fillet radius in user units.</span>
-<span class="sd">    where : callable, iterable of int or None, optional</span>
-<span class="sd">        Which corners: None for all, a predicate taking a `Corner`, or vertex</span>
+<span class="sd">    where : callable, int, iterable of int or None, optional</span>
+<span class="sd">        Which corners: None for all, a predicate taking a `Corner`, or one or more vertex</span>
 <span class="sd">        numbers (``Corner.index``). Defaults to None.</span>
 <span class="sd">    fillet : {"arc", "quad"}, optional</span>
 <span class="sd">        Draw a circular arc, or a quadratic curve pulled towards the old vertex. Defaults to "arc".</span>
@@ -699,6 +699,8 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.ops import round_corners</span>
 <span class="sd">    &gt;&gt;&gt; str(round_corners("M0 0 H10 V10", 2))</span>
 <span class="sd">    'M0 0 L8 0 A2 2 0 0 1 10 2 L10 10'</span>
+<span class="sd">    &gt;&gt;&gt; str(round_corners("M0 0 H10 V10 H20", 2, where=2))</span>
+<span class="sd">    'M0 0 L10 0 L10 8 A2 2 0 0 0 12 10 L20 10'</span>
 <span class="sd">    """</span>
     <span class="n">found</span> <span class="o">=</span> <span class="n">corners</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
     <span class="n">chosen</span> <span class="o">=</span> <span class="n">_selected</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>

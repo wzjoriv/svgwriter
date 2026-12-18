@@ -703,11 +703,11 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes.cascade import resolve_styles</span>
-<span class="sd">    &gt;&gt;&gt; doc = svg.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect style="fill:red"/&gt;&lt;/svg&gt;')</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.io.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect style="fill:red"/&gt;&lt;/svg&gt;')</span>
 <span class="sd">    &gt;&gt;&gt; resolve_styles(doc)</span>
 <span class="sd">    &gt;&gt;&gt; next(doc.iter("rect")).attributes["fill"]</span>
 <span class="sd">    'red'</span>
-<span class="sd">    &gt;&gt;&gt; doc = svg.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect style="fill:red"/&gt;&lt;/svg&gt;')</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.io.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect style="fill:red"/&gt;&lt;/svg&gt;')</span>
 <span class="sd">    &gt;&gt;&gt; resolve_styles(doc, keep_css=True)</span>
 <span class="sd">    &gt;&gt;&gt; sorted(next(doc.iter("rect")).attributes)</span>
 <span class="sd">    ['fill', 'style']</span>

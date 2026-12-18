@@ -295,6 +295,6 @@ looked up.
 "Brand Sans" = "brand_fonts:files"
 ```
 
-`svg.Typeface` is not `svg.Font`. `svg.Font` is the SVG 1.1 `<font>` element, which defines glyphs as
+`svg.Typeface` is not `svg.elements.Font`. `svg.elements.Font` is the SVG 1.1 `<font>` element, which defines glyphs as
 paths inside the document; browsers no longer draw SVG fonts, so svgwriter keeps the element for reading
 and writing such files. A `Typeface` is a real font family (TrueType or OpenType files) that text is set in.

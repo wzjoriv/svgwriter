@@ -796,7 +796,7 @@ looked up.</p>
 <span class="s2">"Brand Sans"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"brand_fonts:files"</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">svg.Typeface</span></code> is not <code class="docutils literal notranslate"><span class="pre">svg.Font</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.Font</span></code> is the SVG 1.1 <code class="docutils literal notranslate"><span class="pre">&lt;font&gt;</span></code> element, which defines glyphs as
+<p><code class="docutils literal notranslate"><span class="pre">svg.Typeface</span></code> is not <code class="docutils literal notranslate"><span class="pre">svg.elements.Font</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.elements.Font</span></code> is the SVG 1.1 <code class="docutils literal notranslate"><span class="pre">&lt;font&gt;</span></code> element, which defines glyphs as
 paths inside the document; browsers no longer draw SVG fonts, so svgwriter keeps the element for reading
 and writing such files. A <code class="docutils literal notranslate"><span class="pre">Typeface</span></code> is a real font family (TrueType or OpenType files) that text is set in.</p>
 </section>

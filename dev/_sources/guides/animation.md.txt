@@ -2,7 +2,7 @@
 
 This page covers SMIL: animations written into the SVG for browsers, PowerPoint and GIF to play. To move
 things from Python instead, with `update(t)`, reusable per-frame animations and baking into SMIL (and combining the
-two), see [Scenes and video](scenes-and-video.md). `svg.interpolate` and the easing curves are at the end
+two), see [Scenes and video](scenes-and-video.md). `svg.ops.interpolate` and the easing curves are at the end
 of this page ([Easing](#easing), [Tweening and morphing](#tweening-and-morphing)); your own interpolators
 are in [Extending: motion](extending/motion.md).
 
@@ -46,7 +46,7 @@ stage.at(0.8)       # faded in and part-way through the first spin
 | Groups, text and paths | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of a text, or with `by="subpath"` each piece of a path, starts `step` seconds after the last) |
 | Per-frame (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Per-frame animations](scenes-and-video.md#per-frame-animations)) |
 
-Every preset takes `dur` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
+Every preset takes `duration` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
 state unless `freeze=False`. They are plain SMIL, so they play in browsers and in `doc.at(t)`, video,
 animated GIF, APNG and WebP.
 
@@ -129,7 +129,7 @@ and keeps styled ranges and range effects made before it:
 ```python
 stage = svg.Document(260, 120)
 title = stage.text("Hello there", x=10, y=40, font_size=28)
-title.animate.stagger("fade_in", 0.08, by="letter", dur=0.4)
+title.animate.stagger("fade_in", 0.08, by="letter", duration=0.4)
 line = stage.text("Typed in place", x=10, y=90, font_size=28)
 line[9:14].fill = "tomato"
 line.animate.typewriter(1.5)
@@ -206,7 +206,7 @@ with `@svg.registry.interaction`:
 @svg.registry.interaction
 def nudge(element: svg.Element, *, distance: float = 4) -> None:
     element.interact.hover(opacity=0.9)
-    element.animate.on("click").move_by(0, -distance, dur=0.15)
+    element.animate.on("click").move_by(0, -distance, duration=0.15)
 
 
 tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=6)
@@ -233,10 +233,10 @@ default, and it returns the motion so calls chain:
 
 ```python
 @svg.registry.animation
-def rise(motion: svg.Motion, *, height: float = 8, dur: float = 1, begin: float = 0,
+def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1, begin: float = 0,
         ease: svg.types.EaseLike | None = None) -> svg.Motion:
     """Rise by *height* and come back down."""
-    half = dur / 2
+    half = duration / 2
     return motion.move_by(0, -height, half, begin=begin, ease=ease).move_by(0, height, half, begin=begin + half,
                                                                             ease=ease)
 
@@ -285,7 +285,7 @@ timing curve for the whole animation. The named curves are the standard cubic bÃ
 race = svg.Document(200, 40)
 race.rect(10, 18, 180, 4, fill="#ddd")                      # the track
 box = race.rect(10, 10, 20, 20, fill="teal")
-box.animate.move_to(180, 20, dur=1, ease="ease-in-out")
+box.animate.move_to(180, 20, duration=1, ease="ease-in-out")
 box.animate.fade_in(0.5, ease=(0.2, 0.9, 0.3, 1.0))         # a custom bÃ©zier
 ```
 
@@ -350,7 +350,7 @@ needed); `.png` and `.webp` become APNG and animated WebP with `animate=True`. O
 
 ## Tweening and morphing
 
-`svg.interpolate(a, b, t)` returns the value a fraction `t` of the way from `a` to `b`: numbers, points,
+`svg.ops.interpolate(a, b, t)` returns the value a fraction `t` of the way from `a` to `b`: numbers, points,
 colors, matrices (rotation, scale and skew blended separately, turning the short way), path data and
 whole elements. Elements of the same kind blend their attributes and transform; different shapes morph
 as outlines, and paint blends along the way. Outlines pair with outlines and holes with holes, nearest
@@ -361,14 +361,14 @@ started where the points have least distance to travel, so the in-between shapes
 ```python
 start = svg.Polygon.regular(50, 50, 40, 5, fill="gold")
 end = svg.circle(50, 50, 30, fill="teal")
-frames = [svg.interpolate(start, end, i / 10) for i in range(11)]
+frames = [svg.ops.interpolate(start, end, i / 10) for i in range(11)]
 print(frames[5].tag, frames[5].get("fill"))
 row = svg.Document(600, 100)              # the morph in six steps
 row += svg.HStack(start, *frames[2:9:2], end, gap=20, padding=10, align="center")
 ```
 
 In an `update` callback this gives morphs and tweens per frame, for instance
-`doc[0] = svg.interpolate(start, end, time / duration)`.
+`doc[0] = svg.ops.interpolate(start, end, time / duration)`.
 
 Attribute values inside elements that cannot blend (keywords such as `none`, font names, lists of different
 lengths) switch halfway, as SMIL does. Called directly on two values it cannot blend, `interpolate` raises
@@ -395,13 +395,13 @@ def whole_widths(a: float, b: float, t: float) -> float:
     return round(a + (b - a) * t)
 
 
-print(svg.interpolate(Weight(400), Weight(700), 0.5))   # 600: weights stay in hundreds
+print(svg.ops.interpolate(Weight(400), Weight(700), 0.5))   # 600: weights stay in hundreds
 
 thin = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=1)
 thick = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=12)
 steps = svg.Document(260, 80)                            # widths 1 to 12 in whole steps
 for i in range(9):
-    steps.add(svg.interpolate(thin, thick, i / 8).translate(20 + i * 28, 10))
+    steps.add(svg.ops.interpolate(thin, thick, i / 8).translate(20 + i * 28, 10))
 svg.registry.interpolator.unregister("weight")
 svg.registry.interpolator.unregister("whole_widths")
 ```
