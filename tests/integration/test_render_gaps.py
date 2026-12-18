@@ -80,3 +80,15 @@ def test_a_bounding_box_pattern_keeps_its_content(format: str) -> None:
         '</pattern></defs><rect width="100" height="40" fill="url(#q)"/></svg>')
     back = svg.Document.from_string(doc.export(format), format=format).rasterize()
     assert back[5, 5, 1] == pytest.approx(doc.rasterize()[5, 5, 1], abs=0.1) and back[5, 5, 0] < 0.2
+
+
+def test_stroked_text_keeps_its_outline_in_powerpoint() -> None:
+    pytest.importorskip("pptx")
+    import io
+    import zipfile
+
+    doc = svg.Document(100, 40)
+    doc.text("Ab", x=5, y=30, font_size=24, fill="yellow", stroke="black", stroke_width=2)
+    with zipfile.ZipFile(io.BytesIO(doc.export("pptx"))) as deck:
+        slide = deck.read("ppt/slides/slide1.xml").decode()
+    assert '<a:ln w="' in slide and slide.index("<a:ln") < slide.index('<a:solidFill><a:srgbClr val="FFFF00"')
