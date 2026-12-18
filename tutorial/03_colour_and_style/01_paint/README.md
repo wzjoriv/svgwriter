@@ -9,7 +9,7 @@ Run it from this folder with ``python paint.py``, or open ``paint.ipynb``.
 import svgwriter as svg
 ```
 
-A gradient is a fill that blends colours. `LinearGradient.vertical` runs top to bottom: the sky goes from
+A gradient is a fill that blends colors. `LinearGradient.vertical` runs top to bottom: the sky goes from
 purple through pink to yellow at the horizon. The `view` group will hold the whole scene.
 
 ```python
@@ -24,8 +24,8 @@ doc
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="480"></p>
 
-A radial gradient spreads out in rings from a centre. Each `Stop` sets a colour at a distance from 0 (the
-centre) to 1 (the edge): a sun glowing white in the middle.
+A radial gradient spreads out in rings from a center. Each `Stop` sets a color at a distance from 0 (the
+center) to 1 (the edge): a sun glowing white in the middle.
 
 ```python
 sun = svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(0.4, "#fef08a"), svg.Stop(1, "#f97316"))
@@ -73,7 +73,7 @@ doc
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
 
-Save it. Next: [3.2 Colours](../02_colours/) names, mixes and checks colours.
+Save it. Next: [3.2 Colors](../02_colours/) names, mixes and checks colors.
 
 ```python
 doc.save("01_paint.svg")

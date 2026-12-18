@@ -126,7 +126,7 @@ light, dark = svg.Document(100, 50), svg.Document(100, 50)
 sky = svg.LinearGradient.horizontal("skyblue", "navy")
 badge = light.rect(0, 0, 100, 50, fill=sky)
 dark.rect(0, 0, 100, 50, fill=sky)
-sky[0].stop_color = "white"               # both documents show the new colour
+sky[0].stop_color = "white"               # both documents show the new color
 dark.add(badge.clone())                     # dark.add(badge) would raise
 ```
 
@@ -211,7 +211,7 @@ On matplotlib axes, shapes become `PathPatch` artists with their fill, stroke, o
 joins, text becomes `Text` with its font family, size, weight and anchor, and pictures become images, so a
 saved PDF or SVG figure stays vector. `extent=(left, right, bottom, top)` places the page in data units,
 like `imshow`; it defaults to the axes' current limits. `keep_aspect=True` (the default) keeps the page's
-proportions on screen and centres it in the extent; `zorder=` stacks it among the plot's artists:
+proportions on screen and centers it in the extent; `zorder=` stacks it among the plot's artists:
 
 ```python
 import matplotlib.pyplot as plt
@@ -386,7 +386,7 @@ with `kind="elbow"`, as horizontal and vertical runs; it takes every `Path` attr
 SVG files keep the link, so Inkscape reroutes the line when either object moves there, and files read back
 with their connectors as `Connector` objects. PowerPoint files get a native connector glued to both shapes,
 in its place among them; its `arrow`, `open_arrow`, `dot` and `diamond` markers become PowerPoint's own line
-ends when they are the line's colour, and other markers stay shapes of their own.
+ends when they are the line's color, and other markers stay shapes of their own.
 `wire.detach()` returns a plain `Path` with the same outline.
 
 ```python
@@ -503,12 +503,12 @@ draws the same picture, so a sheet of previews is one loop away:
 | `Ease` | the curve over time, with its name |
 | `Length`, unit factories (`svg.mm`) | a ruler of that length |
 | `Angle`, unit factories (`svg.deg`) | an arc through the angle |
-| `Point`, `BBox`, `ViewBox`, `PageSize` | a labelled dot; a dashed box; the page to scale |
+| `Point`, `BBox`, `ViewBox`, `PageSize` | a labeled dot; a dashed box; the page to scale |
 | `Matrix`, `Transform`, `Rotate` and the other operations, a `decompose()` result | a grid before and after |
 | `PathData`, a path command, `CenterArc` | the outline |
 | filters, gradients, patterns, markers | a sample shape using them |
 | `Scene` | the baked animation (or the drawing) |
-| registries and catalogues (`svg.registry.effect`, `svg.themes`) | a sheet: each name under a sample, 36 at most |
+| registries and catalogs (`svg.registry.effect`, `svg.themes`) | a sheet: each name under a sample, 36 at most |
 
 ```python
 doc = svg.Document()

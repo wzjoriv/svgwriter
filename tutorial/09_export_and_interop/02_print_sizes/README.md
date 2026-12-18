@@ -1,6 +1,6 @@
 # Print sizes and units
 
-You will build: an A6 postcard measured in millimetres, ready to print at 300 dpi.
+You will build: an A6 postcard measured in millimeters, ready to print at 300 dpi.
 
 Run it from this folder with ``python print_sizes.py``, or open ``print_sizes.ipynb``.
 
@@ -8,7 +8,7 @@ Run it from this folder with ``python print_sizes.py``, or open ``print_sizes.ip
 import svgwriter as svg
 ```
 
-`size="a6-landscape"` makes a 148 x 105 mm page, and plain numbers on it count in millimetres.
+`size="a6-landscape"` makes a 148 x 105 mm page, and plain numbers on it count in millimeters.
 
 ```python
 card = svg.Document(size="a6-landscape")
@@ -25,7 +25,7 @@ viewBox: ViewBox(min_x=0, min_y=0, width=148.0, height=105.0) | width: 148mm
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="480"></p>
 
-Lengths in other units convert to the page's millimetres when you pass them, like this 1-point border.
+Lengths in other units convert to the page's millimeters when you pass them, like this 1-point border.
 To do sums with one, convert it first: `.to("mm").value` gives the quarter-inch margin as a plain number.
 
 ```python

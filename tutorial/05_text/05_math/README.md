@@ -10,7 +10,7 @@ the math extra: ``pip install "pysvgwriter[math]"``.
 import svgwriter as svg
 ```
 
-`svg.math.latex` typesets a LaTeX formula into a group of shapes you can colour, scale and place like any
+`svg.math.latex` typesets a LaTeX formula into a group of shapes you can color, scale and place like any
 other. `display=True` uses the larger display style, as for a formula on its own line. `svg.math.engines`
 lists the typesetters found on this computer; the first one is used.
 
@@ -26,7 +26,7 @@ euler.scale(2)
 
 <p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="200"></p>
 
-Three formulas on a card: a `VStack` (module 6) centres them in a column, each in its own colour.
+Three formulas on a card: a `VStack` (module 6) centers them in a column, each in its own color.
 
 ```python
 WIDTH = 420

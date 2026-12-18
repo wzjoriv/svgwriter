@@ -1,6 +1,6 @@
 # Text blocks
 
-You will build: a magazine page with a headline, a three-column story that wraps on its own, a centred quote
+You will build: a magazine page with a headline, a three-column story that wraps on its own, a centered quote
 and captions cut short with an ellipsis.
 
 Run it from this folder with ``python text_blocks.py``, or open ``text_blocks.ipynb``.

@@ -59,7 +59,7 @@ doc.show(seconds=0.125)
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="120"></p>
 
-`explore` adds controls to one shape: sliders for its numbers and a colour picker for its paint. Every
+`explore` adds controls to one shape: sliders for its numbers and a color picker for its paint. Every
 change is applied to the shape, and `.code()` gives the call that makes it as it is now. In a notebook the
 controls sit beside the picture (`pip install "pysvgwriter[widget]"`); in a script they open in the browser
 tab. Here the sliders are moved from code.

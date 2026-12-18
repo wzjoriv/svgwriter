@@ -44,7 +44,7 @@ theme.toml
 ```
 
 Every project has the same layout: `svgwriter.toml` says what to build, `main.py` draws, `theme.toml` holds
-the colours and fonts, `components/` the reusable pieces and `assets/data/` the words and numbers.
+the colors and fonts, `components/` the reusable pieces and `assets/data/` the words and numbers.
 Build it as it comes: `build` returns the files it wrote into `output/`.
 
 ```python
@@ -75,7 +75,7 @@ svg.Document.open(link_card)
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
 
-The colours live in `theme.toml`. Change the palette there and every card follows.
+The colors live in `theme.toml`. Change the palette there and every card follows.
 
 ```python
 theme_file = FOLDER / "theme.toml"

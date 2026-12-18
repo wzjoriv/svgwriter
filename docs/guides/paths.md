@@ -21,7 +21,7 @@ Each takes `relative=True` for the lowercase command. Path data text works too: 
 
 Every coordinate pair can be a point (a `svg.Point` or an `(x, y)` tuple): `.move_to(start).curve_to(c1, c2, end)`, and the shapes take one too: `svg.line(a, b)`, `svg.circle(center, 5)`, `svg.ellipse(center, 8, 3)`, `svg.rect(corner, 20, 10)`, `svg.text("a", at)`. Plain numbers work as always.
 
-A line, polyline or open path that nothing strokes (no `stroke` on it or a group above, no theme role or style rule giving one) is drawn in the theme's foreground colour when the document is written, so `doc.line(a, b)` is visible; the stroke is 1 wide unless a width is set or inherited. Set a stroke, or `stroke="none"`, and nothing is added. Filled shapes keep SVG's default.
+A line, polyline or open path that nothing strokes (no `stroke` on it or a group above, no theme role or style rule giving one) is drawn in the theme's foreground color when the document is written, so `doc.line(a, b)` is visible; the stroke is 1 wide unless a width is set or inherited. Set a stroke, or `stroke="none"`, and nothing is added. Filled shapes keep SVG's default.
 
 ## Several shapes in one path
 
@@ -143,7 +143,7 @@ either = a ^ b
 logo = svg.rect(0, 0, 120, 50) - svg.text("SVG", x=10, y=40, font_size=40)
 many = a.union(b, svg.circle(40, 0, 10))      # n-ary, one skia operation
 
-row = svg.Document(800, 110)                  # the results side by side, each in its own colour
+row = svg.Document(800, 110)                  # the results side by side, each in its own color
 row += [a.update(fill="#ccc", opacity=0.7).translate(50, 45), b.update(fill="#999", opacity=0.7).translate(50, 45)]
 labels = [(union, "a | b", "steelblue"), (inter, "a & b", "tomato"), (cut, "a - b", "seagreen"),
           (either, "a ^ b", "gold"), (logo, "rect - text", "purple"), (many, "a.union(b, c)", "teal")]
@@ -255,7 +255,7 @@ Each effect has one name and one set of parameters in three places: the element 
 the registered preset (`el.path_effect.dash(6, 4)`, or `el.path_effect("dash", 6, 4)` with the name held in
 a variable) and the function on path data in `svg.ops` (`svg.ops.dash(el, 6, 4)`, the element or path data
 first). Lengths are numbers in user units or lengths such as `svg.mm(2)`, resolved against the document
-holding the element like any other length; an effect applied before the element joins a millimetre page is
+holding the element like any other length; an effect applied before the element joins a millimeter page is
 redone in page units when it does. The defaults are CSS pixels, so they keep their size on such a page.
 
 Add your own with `@svg.registry.path_effect`: a function from path data to path data (`fills=True` when the

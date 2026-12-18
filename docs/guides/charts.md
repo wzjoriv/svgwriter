@@ -23,7 +23,7 @@ chart.data = {"Q1": 14, "Q2": 11, "Q3": 16, "Q4": 19}   # drawn again with the n
 | `Bar(data, horizontal=False, stacked=False)` | bars on a zero baseline; several series side by side or stacked |
 | `Line(data, x=None, markers=False)` | one line per series, over categories or numeric `x`; NaN breaks a line |
 | `Area(data, stacked=False)` | lines with the space under them filled |
-| `Scatter(x, y, size=None, color=None)` | dots, sized and coloured by values if you like |
+| `Scatter(x, y, size=None, color=None)` | dots, sized and colored by values if you like |
 | `Histogram(data, bins=10, density=False)` | counts in equal bins (or your own edges) |
 | `Pie(data, hole=0)`, `Donut(data, caption=None)` | slices clockwise from the top, named around the outside |
 | `Plot(*layers, right=None)` | several of the charts above, plus `Rule`, `Band` and `Note`, on shared axes |
@@ -102,7 +102,7 @@ log = svg.charts.Axis((1, 5000), log=True, side="left", size=160)
 `svg.charts.Plot` draws layers on one pair of axes: bars with a line over them, dots with a fitted line,
 areas behind a line. Pass the charts you already know; the plot takes the union of their values on each
 axis, draws the axes once and every layer on them in order (first at the bottom). Later layers take the
-next theme colours, and `plot.legend()` shows each series with its own swatch:
+next theme colors, and `plot.legend()` shows each series with its own swatch:
 
 ```python
 import numpy as np
@@ -221,7 +221,7 @@ doc.add(svg.Grid(*panels, columns=3, gap=10)).translate(10, 10)
 ## Legends, titles and layouts
 
 A chart has a plain size, so it lines up in stacks and grids. `chart.legend()` returns a legend with the
-chart's series names in the same colours, and `svg.charts.Title` a title with an optional subtitle:
+chart's series names in the same colors, and `svg.charts.Title` a title with an optional subtitle:
 
 ```python
 import svgwriter as svg
@@ -259,7 +259,7 @@ flat = chart.plain()
 del flat[0]                             # gone for good: flat is ordinary elements
 ```
 
-## Colours, themes and highlight
+## Colors, themes and highlight
 
 Marks and text take theme roles, so the document's theme decides how they look and changing it restyles
 the chart:
@@ -274,9 +274,9 @@ the chart:
 | `chart.rule`, `chart.band`, `chart.arrow`, `chart.note` | reference lines, shaded ranges, note arrows and text |
 | `chart.highlight`, `chart.dim`, `chart.line.highlight`, `chart.line.dim` | `highlight=` |
 
-The series colours follow the palette: `primary`, `secondary`, `accent`, `error`, `success`, `warning`,
+The series colors follow the palette: `primary`, `secondary`, `accent`, `error`, `success`, `warning`,
 then lighter `primary` and `secondary`. `highlight=` shows one bar, slice or series (by index or name) in
-the accent colour and greys the rest; `colors=` sets your own series colours instead of the theme's.
+the accent color and grays the rest; `colors=` sets your own series colors instead of the theme's.
 
 ```python
 import svgwriter as svg
@@ -304,4 +304,4 @@ chart = svg.charts.Scatter(x, y, color=np.hypot(x, y), colormap="plasma")
 ## Exporting
 
 Charts are plain shapes and text, so they export like any drawing: `doc.save("chart.png")`,
-`"chart.pdf"`, `"chart.pptx"` and every other [format](export.md), with the theme's colours applied.
+`"chart.pdf"`, `"chart.pptx"` and every other [format](export.md), with the theme's colors applied.

@@ -28,7 +28,7 @@ import svgwriter as svg
 
 svgwriter needs Python 3.10 or newer; everything else it needs installs with it. (The core
 dependencies are skia-python for drawing and text, numpy, uharfbuzz for text shaping, tomlkit, click and
-python-lcms2 for colour profiles.)
+python-lcms2 for color profiles.)
 Nothing else is needed at runtime.
 
 Optional extras add libraries for one area each (`pip install "pysvgwriter[office]"`); {doc}`extras` has

@@ -10,7 +10,7 @@ doc.circle(100, 50, 40, fill="teal")
 
 pixels = doc.rasterize()                          # float32 RGBA in 0..1, shape (100, 200, 4)
 hires = doc.rasterize(scale=4)                    # (400, 800, 4)
-thumb = doc.rasterize(pixels=(64, 64), padding=10)  # exact size, drawing fitted and centred
+thumb = doc.rasterize(pixels=(64, 64), padding=10)  # exact size, drawing fitted and centered
 flat = doc.rasterize(background="white")
 png = doc.render_png(scale=2)
 ```
@@ -43,7 +43,7 @@ the first installed family wins and a warning names the substitute when none is 
 ## Many documents at once
 
 skia holds Python's global lock, so threads do not speed up rendering; processes do.
-`svgwriter.ops.rasterize_many(documents, processes=None, dtype="uint8")` renders a batch in worker
+`svg.ops.rasterize_many(documents, processes=None, dtype="uint8")` renders a batch in worker
 processes (each document travels as SVG text) and returns the arrays in order. Animated exports take
 `processes=` too: `doc.save("clip.gif", processes=None)`. Pools start in about a second, so they pay off
 for batches of a few dozen non-trivial drawings; scripts on Windows and macOS need the usual

@@ -26,6 +26,7 @@ paths
 graphs
 geo
 math
+scene3d
 presets
 registry
 theme

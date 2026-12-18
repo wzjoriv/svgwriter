@@ -15,7 +15,7 @@ import svgwriter as svg
 ```
 
 `svg.charts` draws charts as plain shapes and real text. A bar chart takes a dict of categories to values;
-`values=True` writes each bar's value and `highlight=` picks one bar out in the theme's accent colour.
+`values=True` writes each bar's value and `highlight=` picks one bar out in the theme's accent color.
 
 ```python
 sales = {"Q1": 12, "Q2": 18, "Q3": 9, "Q4": 15}
@@ -62,7 +62,7 @@ flat
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="313"></p>
 
-A dict of lists is several series. A line chart over months, with a legend that uses the same colours,
+A dict of lists is several series. A line chart over months, with a legend that uses the same colors,
 and a title, put together with the layouts.
 
 ```python
@@ -84,7 +84,7 @@ doc
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
 
-Colours come from the document's theme, so one line switches the whole board to dark.
+Colors come from the document's theme, so one line switches the whole board to dark.
 
 ```python
 doc.theme = svg.themes.get("dark")

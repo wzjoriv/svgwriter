@@ -17,7 +17,7 @@ print(len(svg.registry.format.list()), "formats")
 print(svg.registry.filter.get("glow"))
 ```
 
-The catalogues you browse (`svg.themes`, `svg.formats`, `svg.filters`, `svg.effects`, `svg.components`,
+The catalogs you browse (`svg.themes`, `svg.formats`, `svg.filters`, `svg.effects`, `svg.components`,
 ...) look entries up in the same registries, so `svg.themes.list()` and `svg.registry.theme.list()` agree.
 `getattr(svg.registry, kind)` is the registry of a kind held in a variable. From the command line,
 `svgwriter shapes`, `svgwriter sizes` and `svgwriter presets` list three of them ({doc}`cli`).
@@ -99,7 +99,7 @@ A package adds entries for everyone who installs it through entry points in the 
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | {doc}`../guides/extending/formats` |
 | `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`) | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | {doc}`../guides/clipboard` |
 
-**Colour**: spaces and ICC profiles, browsed as `svg.colors.spaces` and `svg.colors.profiles`.
+**Color**: spaces and ICC profiles, browsed as `svg.colors.spaces` and `svg.colors.profiles`.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
