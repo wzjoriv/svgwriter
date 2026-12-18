@@ -11,11 +11,36 @@ import importlib
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from ._capabilities import Capabilities, Capability, available, capabilities, capability_of, find_executable, missing
-    from ._fonts import FontSummary, fallback_families, font_dirs, font_summary, generic_candidates, scans_fallback
+    from ._capabilities import (
+        Capabilities,
+        Capability,
+        available,
+        capabilities,
+        capability_of,
+        find_executable,
+        missing,
+    )
+    from ._fonts import (
+        FontSummary,
+        fallback_families,
+        font_dirs,
+        font_summary,
+        generic_candidates,
+        scans_fallback,
+    )
     from ._hints import install_hint, system_packages_hint
     from ._process import Watchdog, kill_tree, open_tree, run_tree
-    from ._system import System, cache_dir, distro_system, has_display, in_notebook, open_browser, parse_os_release, system, temp_dir
+    from ._system import (
+        System,
+        cache_dir,
+        distro_system,
+        has_display,
+        in_notebook,
+        open_browser,
+        parse_os_release,
+        system,
+        temp_dir,
+    )
 
 _LAZY: dict[str, str] = {
     "Capabilities": "._capabilities",

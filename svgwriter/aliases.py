@@ -151,6 +151,22 @@ title = Title
 use = Use
 view = View
 
+if TYPE_CHECKING:
+    alt_glyph = AltGlyph
+    alt_glyph_def = AltGlyphDef
+    alt_glyph_item = AltGlyphItem
+    animate = Animate
+    animate_color = AnimateColor
+    animate_motion = AnimateMotion
+    animate_transform = AnimateTransform
+    glyph_ref = GlyphRef
+    mpath = MPath
+    set = Set
+    tref = TRef
+    tspan = TSpan
+    text = Text
+    text_path = TextPath
+
 _LAZY: dict[str, str] = {
     "alt_glyph": "AltGlyph",
     "alt_glyph_def": "AltGlyphDef",

@@ -48,8 +48,8 @@ def _bare_import(check: str) -> str:
     return subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
 
 
-IMPORT_BUDGET = 620
-"""Ceiling on the modules ``import svgwriter`` loads (about 560 today, numpy included), so heavy imports do not creep back in."""
+IMPORT_BUDGET = 400
+"""Ceiling on the modules ``import svgwriter`` loads (about 365 today: no numpy, text, animation, layout or themes), so heavy imports do not creep back in."""
 
 
 def test_bare_import_skips_heavy_modules() -> None:

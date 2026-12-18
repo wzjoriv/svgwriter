@@ -52,13 +52,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from . import aliases as _aliases
 from . import errors
 from ._document.guides import Guide
 from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
 from ._internal._presets import Converter
 from ._internal._registry import Catalogue, Registry
-from . import aliases as _aliases
 from .aliases import __all__ as _aliases_all
 from .aliases import filter as filter  # noqa: A004
 from .document import Document
@@ -190,8 +190,12 @@ from .tools.show import show
 
 if TYPE_CHECKING:
     from . import ops, types
+    from ._internal._platform import capabilities
     from .aliases import *  # noqa: F403
     from .aliases import set as set
+    from .formats.io.parser import Strictness
+    from .library import charts, geo, graphs, math, path_effects, scene3d
+    from .library.math import latex
     from .model import batch as batch
     from .model import layout, theme
     from .model.elements import (
@@ -220,14 +224,10 @@ if TYPE_CHECKING:
         TRef,
         TSpan,
     )
+    from .model.elements.structure import Pixels
     from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
     from .model.theme import Theme
     from .model.theme.theme import themes
-    from ._internal._platform import capabilities
-    from .formats.io.parser import Strictness
-    from .library import charts, geo, graphs, math, path_effects, scene3d
-    from .library.math import latex
-    from .model.elements.structure import Pixels
     from .motion import video
     from .motion.video import Footage, Scene, Video, renderers
     from .ops.typeface import Typeface
