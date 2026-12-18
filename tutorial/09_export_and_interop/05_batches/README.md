@@ -40,8 +40,8 @@ ticks = np.arange(50, 500, 50)
 plot.line(40, 370, 480, 370, stroke="#333")
 plot.add(svg.batch.lines(ticks, 370, ticks, 376, stroke="#333"))
 plot.add(svg.batch.texts([str(t) for t in ticks], ticks, 390, font_size=10, text_anchor="middle", fill="#333"))
-plot.save("01_scatter.svg")
-plot.save("01_scatter.png")
+plot.save("05_scatter.svg")
+plot.save("05_scatter.png")
 svg.Image(plot.rasterize(scale=0.4))
 ```
 
@@ -73,7 +73,7 @@ particles.translate(push * np.cos(turn), push * np.sin(turn))
 particles.rotate(rng.normal(0, 15, count))
 particles.scale(np.linspace(0.6, 1.8, count))
 particles.set(opacity=np.clip(radius / radius.max() + 0.2, 0, 1))
-field.save("01_field.png")
+field.save("05_field.png")
 field
 ```
 
@@ -82,7 +82,7 @@ field
 Reading an item turns the batch into real elements, which then edit and animate like any other. Here
 30 large particles on the outer turn fade in one after another with a staggered preset, and the first
 turns gold; the SVG plays it.
-Next: [10.2 Making fonts](../02_making_fonts/) makes fonts of your own.
+Next: [9.6 Project: slide deck](../06_project_slide_deck/) puts this module together in a slide deck.
 
 ```python
 outer, far = turn[-30:], radius[-30:]
@@ -91,7 +91,7 @@ tail = svg.batch.instances(arrow, 250 + far * np.cos(outer), 250 + far * np.sin(
 tail.animate.fade_in(0.4, stagger=0.05)
 tail[0].fill = "gold"
 field.add(tail)
-field.save("01_field.svg")
+field.save("05_field.svg")
 print(len(tail), "arrows; the first is", tail[0].get("fill"))
 field
 ```

@@ -1,21 +1,21 @@
-# PowerPoint
+"""# PowerPoint
 
 You will build: a three-slide launch deck for a toy robot with a drawing of the toy, a diagram and an editable
 equation, then open a deck made in PowerPoint.
 
 Run it from this folder with ``python powerpoint.py``, or open ``powerpoint.ipynb``. Saving ``.pptx`` needs
 the office extra: ``pip install "pysvgwriter[office]"``.
+"""
 
-```python
 import svgwriter as svg
-```
 
-A slide is a document. The theme gives every slide the same look, and each shape stays editable in PowerPoint.
-This one is the light theme with a white background, near-black ink, one blue accent and a big title.
-`slide` returns the slide and its title, so the rest of the slide can be placed from the title. The
-subtitle's `baseline_left` goes two subtitle lines under the title's, so every slide has the same spacing.
+# %% [markdown]
+# A slide is a document. The theme gives every slide the same look, and each shape stays editable in PowerPoint.
+# This one is the light theme with a white background, near-black ink, one blue accent and a big title.
+# `slide` returns the slide and its title, so the rest of the slide can be placed from the title. The
+# subtitle's `baseline_left` goes two subtitle lines under the title's, so every slide has the same spacing.
 
-```python
+# %%
 WIDTH, HEIGHT, MARGIN = 480, 270, 36
 INK, ACCENT = "#0b0f19", "#2563eb"
 THEME = svg.themes.get("light").replace(
@@ -37,15 +37,16 @@ def slide(title: str, subtitle: str, *, y: float = 64, size: float = 30,
     line = doc.text(subtitle).as_role("subtitle").update(font_size=subtitle_size)
     line.baseline_left = heading.baseline_left + (0, 2 * subtitle_size)
     return doc, heading
-```
 
-The cover is a product shot of a wind-up toy robot, drawn with shapes and built the way you would describe
-it: a head on top of the body, two eyes and a smile inside the head, an antenna on top of the head, an arm on
-each side of the body, two feet under it and a dial on its belly. Gradients stay gradients in
-PowerPoint. The robot stands on a pale disc in the right half of the slide; the words make one column
-beside it, with a small blue line above the title.
 
-```python
+# %% [markdown]
+# The cover is a product shot of a wind-up toy robot, drawn with shapes and built the way you would describe
+# it: a head on top of the body, two eyes and a smile inside the head, an antenna on top of the head, an arm on
+# each side of the body, two feet under it and a dial on its belly. Gradients stay gradients in
+# PowerPoint. The robot stands on a pale disc in the right half of the slide; the words make one column
+# beside it, with a small blue line above the title.
+
+# %%
 cover, name = slide("Meet Pip.", "A wind-up robot that dances.", y=146, size=44, subtitle_size=18)
 cover.text("LAUNCH REVIEW \N{MIDDLE DOT} SPRING 2026").as_role("text").update(
     fill=ACCENT, font_size=10, font_weight="bold", letter_spacing=1.5).above(name, gap=14, align="left")
@@ -65,15 +66,13 @@ antenna = cover.rect(width=4, height=14, fill="#64748b").above(head)
 cover.circle(6, fill=ACCENT).above(antenna)
 cover.circle(10, fill="#facc15", stroke="#a16207", stroke_width=2).align(body)
 cover
-```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+# %% [markdown]
+# A diagram slide: cards, labels and arrows from the theme roles. The first card sits 40 units under the
+# title, each next card 36 units right of the one before; the number and the step sit 14 units inside each
+# card's corners, and each arrow joins one card's right side to the next card's left side.
 
-A diagram slide: cards, labels and arrows from the theme roles. The first card sits 40 units under the
-title, each next card 36 units right of the one before; the number and the step sit 14 units inside each
-card's corners, and each arrow joins one card's right side to the next card's left side.
-
-```python
+# %%
 flow, heading = slide("How Pip dances", "Each step is a native shape")
 previous = None
 for index, label in enumerate(("listen", "count", "dance")):
@@ -88,28 +87,24 @@ for index, label in enumerate(("listen", "count", "dance")):
     flow.text(label).as_role("text").align(card, "bottom_left", offset=(14, -14))
     previous = card
 flow
-```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+# %% [markdown]
+# A formula from `svg.latex` becomes a real PowerPoint equation you can still edit. It is centred in the
+# space under the subtitle.
 
-A formula from `svg.latex` becomes a real PowerPoint equation you can still edit. It is centred in the
-space under the subtitle.
-
-```python
+# %%
 math, heading = slide("The model", "An editable equation")
 formula = svg.latex(r"\hat{y} = \sigma\left(\sum_{i=1}^{n} w_i x_i + b\right)", display=True)
 math.add(formula.scale(2)).place(WIDTH / 2, 170)
 math
-```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+# %% [markdown]
+# A list of documents saves as one slide each, and `Document.open_all` reads every slide back. Side by side,
+# in a `Grid` from module 6, the shapes come back as drawn; the equation, a PowerPoint equation now, comes
+# back as a typeset formula again. The same slides save to any other format too: as TikZ, each one is a
+# picture for a LaTeX paper.
 
-A list of documents saves as one slide each, and `Document.open_all` reads every slide back. Side by side,
-in a `Grid` from module 6, the shapes come back as drawn; the equation, a PowerPoint equation now, comes
-back as a typeset formula again. The same slides save to any other format too: as TikZ, each one is a
-picture for a LaTeX paper.
-
-```python
+# %%
 DECK = [cover, flow, math]
 svg.Document.save_all(DECK, "03_powerpoint.pptx")
 for number, page in enumerate(DECK, start=1):
@@ -129,23 +124,14 @@ compare = svg.Document()
 compare += svg.Grid(*cells, columns=2, gap=16, padding=16, fill="#e5e7eb")
 compare.save("03_powerpoint.svg")
 compare
-```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+# %% [markdown]
+# ## A deck made in PowerPoint
+#
+# `assets/quarterly.pptx` was made in PowerPoint. Each slide opens as a drawing you can edit.
+# Next: [9.4 Import](../04_import/import_files.py) opens SVG, PDF and PowerPoint files made elsewhere.
 
-## A deck made in PowerPoint
-
-`assets/quarterly.pptx` was made in PowerPoint. Each slide opens as a drawing you can edit.
-Next: [8.4 Math and diagrams](../04_math_and_diagrams/) adds formulas and diagrams.
-
-```python
+# %%
 quarterly = svg.Document.open_all("assets/quarterly.pptx")
 print(len(quarterly), "slide(s) in quarterly.pptx")
 quarterly[0]
-```
-
-```text
-1 slide(s) in quarterly.pptx
-```
-
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>

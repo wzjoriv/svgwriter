@@ -61,7 +61,7 @@ card
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
 
 `dpi=300` saves the real size at print quality. Rarer units live in `svg.units` (such as `svg.units.km`).
-Next: [8.3 PowerPoint](../03_powerpoint/) makes PowerPoint decks.
+Next: [9.3 PowerPoint](../03_powerpoint/) makes PowerPoint decks.
 
 ```python
 card.save("02_postcard.svg")

@@ -49,7 +49,7 @@ card
 
 # %% [markdown]
 # `dpi=300` saves the real size at print quality. Rarer units live in `svg.units` (such as `svg.units.km`).
-# Next: [8.3 PowerPoint](../03_powerpoint/powerpoint.py) makes PowerPoint decks.
+# Next: [9.3 PowerPoint](../03_powerpoint/powerpoint.py) makes PowerPoint decks.
 
 # %%
 card.save("02_postcard.svg")
