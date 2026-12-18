@@ -1,23 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="632" height="200" viewBox="0 0 632 200" version="1.1">
-  <style id="s3e7cd1_svgwriter-theme" type="text/css">.s3e7cd1_role-shape { fill:#0f766e;stroke:none }</style>
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:16}" svgwriter:hash="fc2b0f85ae7747b0">
-    <svg width="200" height="200" viewBox="-45.3333 -45.3333 90.6667 90.6667" version="1.1">
-      <g>
-        <circle cx="0" cy="0" r="40" fill="white" stroke="#2563eb" stroke-width="6.6667"/>
-        <polygon points="0,-20 5.2248,-7.1913 19.0211,-6.1803 8.4538,2.7468 11.7557,16.1803 0,8.8889 -11.7557,16.1803 -8.4538,2.7468 -19.0211,-6.1803 -5.2248,-7.1913" style="fill:#2563eb" class="s3e7cd1_role-shape" fill="#2563eb" stroke="none"/>
-      </g>
-    </svg>
-    <svg x="216" y="0" width="200" height="200" viewBox="-45.3333 -45.3333 90.6667 90.6667" version="1.1">
-      <g>
-        <circle cx="0" cy="0" r="40" fill="white" stroke="#16a34a" stroke-width="6.6667"/>
-        <polygon points="0,-20 5.2248,-7.1913 19.0211,-6.1803 8.4538,2.7468 11.7557,16.1803 0,8.8889 -11.7557,16.1803 -8.4538,2.7468 -19.0211,-6.1803 -5.2248,-7.1913" style="fill:#16a34a" class="s3e7cd1_role-shape" fill="#16a34a" stroke="none"/>
-      </g>
-    </svg>
-    <svg x="432" y="0" width="200" height="200" viewBox="-45.3333 -45.3333 90.6667 90.6667" version="1.1">
-      <g>
-        <circle cx="0" cy="0" r="40" fill="white" stroke="#dc2626" stroke-width="6.6667"/>
-        <polygon points="0,-20 5.2248,-7.1913 19.0211,-6.1803 8.4538,2.7468 11.7557,16.1803 0,8.8889 -11.7557,16.1803 -8.4538,2.7468 -19.0211,-6.1803 -5.2248,-7.1913" style="fill:#dc2626" class="s3e7cd1_role-shape" fill="#dc2626" stroke="none"/>
-      </g>
-    </svg>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" version="1.1">
+  <defs>
+    <radialGradient id="s23ef6f_radialGradient1">
+      <stop offset="0" stop-color="gold"/>
+      <stop offset="1" stop-color="orangered"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="160" fill="midnightblue"/>
+  <circle cx="80" cy="80" r="50" fill="none" stroke="slategray" stroke-dasharray="3 3"/>
+  <circle cx="80" cy="80" r="18" fill="url(#s23ef6f_radialGradient1) #ff8e00"/>
+  <circle cx="80" cy="130" r="7" fill="deepskyblue"/>
 </svg>

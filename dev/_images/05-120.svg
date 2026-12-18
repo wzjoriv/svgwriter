@@ -1,18 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="160" viewBox="0 0 300 160" version="1.1">
-  <defs>
-    <marker id="sfb0cd0_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <polygon points="0,0 10,5 0,10" fill="#334155"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="300" height="160" fill="#f8fafc"/>
-  <line x1="30" y1="80" x2="270" y2="10" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="25.5" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="41" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="56.5" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="72" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="87.5" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="103" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="118.5" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="134" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
-  <line x1="30" y1="80" x2="270" y2="149.5" marker-end="url(#sfb0cd0_marker1)" stroke="#334155" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="1 1 98 98" version="1.1">
+  <g svgwriter:component="tutorial.dial" svgwriter:params="{&quot;value&quot;:0.85,&quot;color&quot;:&quot;#8b5cf6&quot;,&quot;parts&quot;:{&quot;label&quot;:{&quot;font-weight&quot;:&quot;bold&quot;}}}" svgwriter:hash="d8a1136389386176">
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="#8b5cf6" stroke-width="10" stroke-dasharray="224.3097 263.8938" transform="rotate(-90 50 50)"/>
+    <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" transform="translate(28.2148 57.7183)" font-weight="bold">85%</text>
+  </g>
 </svg>

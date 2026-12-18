@@ -232,10 +232,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -465,7 +466,7 @@ and <code class="docutils literal notranslate"><span class="pre">wrap(...)</span
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-112.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-112.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/03-113.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-113.svg" style="width: 420px;" />
 </a>
 <p>Looping over text gives its letters, and each can move on its own: here they follow a wave, and the first
 word, sliced out, tilts.</p>
@@ -476,9 +477,9 @@ word, sliced out, tilts.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-112.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-112.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/05-113.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-113.svg" style="width: 420px;" />
 </a>
-<p>Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.3). The word is centered on its
+<p>Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.4). The word is centered on its
 plate first (lesson 1.4).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plate</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="mi">380</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">word</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"STENCIL"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">SANS</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
@@ -487,7 +488,7 @@ plate first (lesson 1.4).</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-114.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-114.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/07-115.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-115.svg" style="width: 420px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">glyphs()</span></code> turns text into one outline shape per letter. They are no longer text, but they can be resized
 like any shape: each letter here is a little bigger than the one before.</p>
