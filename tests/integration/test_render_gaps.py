@@ -50,11 +50,12 @@ SVG_IMAGE = ('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><
              'MCIgaGVpZ2h0PSIxMCI+PGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjUiIGZpbGw9InB1cnBsZSIvPjwvc3ZnPg=="/></svg>')
 
 
-@pytest.mark.xfail(strict=True, raises=ValueError,
-                   reason="an <image> holding an SVG data: URI is kept as pixels to decode; the PDF writer's image "
-                          "pass decodes the SVG bytes as a raster and fails (could not decode the image data)")
-def test_a_document_with_an_embedded_svg_image_exports_to_pdf() -> None:
-    assert svg.Document.from_string(SVG_IMAGE).export("pdf")
+@pytest.mark.parametrize("format", ["pdf", "eps", "pptx"])
+def test_a_document_with_an_embedded_svg_image_exports(format: str) -> None:
+    if format == "pptx":
+        pytest.importorskip("pptx")
+    back = svg.Document.from_string(svg.Document.from_string(SVG_IMAGE).export(format), format=format).rasterize()
+    assert back[5, 5, 0] == pytest.approx(0.5, abs=0.05) and back[5, 5, 1] == pytest.approx(0, abs=0.05)
 
 
 @pytest.mark.xfail(strict=True, reason="PowerPoint export writes repeating and reflecting gradients as padded ones")
