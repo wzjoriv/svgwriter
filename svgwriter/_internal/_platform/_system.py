@@ -6,8 +6,6 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
-import webbrowser
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -175,6 +173,8 @@ def open_browser(url: str) -> bool:
     """
     if system().os == PYODIDE:
         return False
+    import webbrowser
+
     try:
         return webbrowser.open(url)
     except webbrowser.Error:
@@ -235,6 +235,8 @@ def temp_dir() -> Path:
     >>> temp_dir().is_dir()
     True
     """
+    import tempfile
+
     return Path(tempfile.gettempdir())
 
 
