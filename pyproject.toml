@@ -134,6 +134,7 @@ svgwriter = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--strict-markers"
 markers = [
     "slow: runs the tutorial steps, notebook kernels or full demo and preset builds (deselect with -m 'not slow')",
     "ffmpeg: needs the ffmpeg program; skipped without it (select with -m ffmpeg)",
