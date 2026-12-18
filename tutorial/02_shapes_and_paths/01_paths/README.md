@@ -85,7 +85,7 @@ pie
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="360"></p>
 
-A legend finishes the chart, placed as you would describe it (lesson 1.3): a column of swatches 30 units right
+A legend finishes the chart, placed as you would describe it (lesson 1.4): a column of swatches 30 units right
 of the pie, each 18 units under the one before, with its name 8 units to its right.
 
 ```python
