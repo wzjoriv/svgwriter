@@ -17,7 +17,7 @@ from ._constants import (
 )
 from ._selectors import compile_selector, matches_selector
 from .names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES
-from .rules import Rule, RuleSet, rule_set, rules_of
+from .rules import Rule, RuleSet, forget_rules, rule_set, rules_of
 from .style import Style
 
 if TYPE_CHECKING:
@@ -303,4 +303,5 @@ def resolve_styles(root: Element, *, keep_css: bool = False) -> None:
         if sheet.parent is not None:
             sheet.parent.remove(sheet)
     root.__dict__.pop(ROOT_RULES, None)
+    forget_rules(root)
 
