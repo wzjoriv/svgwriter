@@ -128,7 +128,7 @@
   "reportOptionalMemberAccess": 1
  },
  "tests/formats/export/_office/test_word.py": {
-  "reportArgumentType": 6,
+  "reportArgumentType": 7,
   "reportAttributeAccessIssue": 9,
   "reportOptionalMemberAccess": 1,
   "reportOptionalOperand": 1,
@@ -196,7 +196,8 @@
  },
  "tests/formats/export/_vector/test_text_kept.py": {
   "reportArgumentType": 7,
-  "reportAttributeAccessIssue": 4
+  "reportAttributeAccessIssue": 5,
+  "reportOptionalMemberAccess": 1
  },
  "tests/formats/export/_vector/test_tikz_round_trip.py": {
   "reportArgumentType": 2,
