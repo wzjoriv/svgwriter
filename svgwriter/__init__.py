@@ -52,7 +52,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from . import errors, ops, types
+from . import errors, types
 from ._document.guides import Guide
 from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
@@ -66,7 +66,6 @@ from .document import Document
 from .formats import Format
 from .formats import io as io
 from .formats.io.options import SerializeOptions
-from .library import charts as charts
 from .library import (
     colors,
     components,
@@ -76,15 +75,10 @@ from .library import (
     gradients,
     interactions,
     markers,
-    path_effects,
     patterns,
     registry,
 )
-from .library import geo as geo
-from .library import graphs as graphs
-from .library import math as math
 from .library import paths as paths
-from .library import scene3d as scene3d
 from .library.components import component
 from .library.fonts import FontBuilder
 from .library.paths import drawing
@@ -222,25 +216,47 @@ from .model.units import (
     rad,
     turn,
 )
-from .motion import video
-from .motion.video import Footage, Scene, Video, renderers
-from .ops.typeface import Typeface
-from .tools import project, widgets
-from .tools.project import Project
 from .tools.show import show
-from .tools.widgets import control, controls, explore, sweep
 
 if TYPE_CHECKING:
+    from . import ops
     from ._internal._platform import capabilities
     from .formats.io.parser import Strictness
+    from .library import charts, geo, graphs, math, path_effects, scene3d
     from .library.math import latex
     from .model.elements.structure import Pixels
+    from .motion import video
+    from .motion.video import Footage, Scene, Video, renderers
+    from .ops.typeface import Typeface
+    from .tools import project, widgets
+    from .tools.project import Project
+    from .tools.widgets import control, controls, explore, sweep
 
 __version__ = "2.37.0"
 __author__ = "Josue N Rivera"
 
-_LAZY = {
+_LAZY: dict[str, tuple[str, str | None]] = {
     "capabilities": ("_internal._platform", "capabilities"),
+    "ops": ("ops", None),
+    "charts": ("library.charts", None),
+    "geo": ("library.geo", None),
+    "graphs": ("library.graphs", None),
+    "math": ("library.math", None),
+    "path_effects": ("library.path_effects", None),
+    "scene3d": ("library.scene3d", None),
+    "video": ("motion.video", None),
+    "renderers": ("motion.video", "renderers"),
+    "Footage": ("motion.video", "Footage"),
+    "Scene": ("motion.video", "Scene"),
+    "Video": ("motion.video", "Video"),
+    "Typeface": ("ops.typeface", "Typeface"),
+    "project": ("tools.project", None),
+    "widgets": ("tools.widgets", None),
+    "Project": ("tools.project", "Project"),
+    "control": ("tools.widgets", "control"),
+    "controls": ("tools.widgets", "controls"),
+    "explore": ("tools.widgets", "explore"),
+    "sweep": ("tools.widgets", "sweep"),
     "latex": ("library.math", "latex"),
     "Pixels": ("model.elements.structure", "Pixels"),
     "Strictness": ("formats.io.parser", "Strictness"),
@@ -259,12 +275,13 @@ _INSTEAD = {"export": "use doc.export(format) or svg.Document.export_all(documen
 
 
 def __getattr__(name: str) -> Any:
-    """Import the parser and async helpers on first use."""
+    """Import heavy sub-packages and their names on first use, so ``import svgwriter`` stays cheap."""
     if name in _LAZY:
         import importlib
 
         module_name, attribute = _LAZY[name]
-        value = getattr(importlib.import_module(f".{module_name}", __name__), attribute)
+        module = importlib.import_module(f".{module_name}", __name__)
+        value = module if attribute is None else getattr(module, attribute)
         globals()[name] = value
         return value
     if name in _INSTEAD:

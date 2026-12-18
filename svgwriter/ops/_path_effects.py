@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any
 import skia
 
 from .._internal._page import effect_length
+from .._internal._presets import PATH_EFFECTS
 from ..model.pathdata.data import PathData
 from ._constants import (
     DASH_INTERVALS,
@@ -254,6 +255,11 @@ def taper(item: Geometry, *widths: LengthLike | Callable[[float], float],
             break
     return from_skia(outline)
 
+
+PATH_EFFECTS(roughen)
+PATH_EFFECTS(dash)
+PATH_EFFECTS(stamp, fills=True)
+PATH_EFFECTS(taper, fills=True)
 
 from .._internal._namespace import public_dir as _public_dir  # noqa: E402
 
