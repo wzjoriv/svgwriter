@@ -159,7 +159,7 @@ class Points(_Host):
         >>> icon = svg.rect(0, 0, 20, 20)
         >>> svg.rect(0, 0, 10, 4).right_of(icon, gap=5).bbox
         BBox(x=25.0, y=8.0, width=10.0, height=4.0)
-        >>> name = svg.text("Name", 0, 20, font_size=12)
+        >>> name = svg.text("Name", x=0, y=20, font_size=12)
         >>> value = svg.text("42", font_size=20).right_of(name, gap=6, align="baseline")
         >>> round(value.baseline_left.y - name.baseline_left.y, 6)
         0.0

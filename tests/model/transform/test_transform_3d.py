@@ -191,7 +191,7 @@ def test_fixed_splits_give_one_structure() -> None:
 
 def test_bake_text_group_and_image() -> None:
     group = svg.group(svg.rect(0, 0, 40, 30, fill="red", stroke="black", stroke_width=2),
-                      svg.text("Hi", 5, 20, font_size=12)).rotate_y(30).perspective(100)
+                      svg.text("Hi", x=5, y=20, font_size=12)).rotate_y(30).perspective(100)
     baked = bake(group)
     assert baked.tag == "g" and [c.tag for c in baked.children] == ["path", "path"]
     assert baked.children[0].get("fill") == "red"

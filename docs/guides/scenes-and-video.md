@@ -213,7 +213,7 @@ the document. `doc.add(footage)` does the same at the origin.
 ```python
 doc = svg.Document(320, 180)
 clip = doc.video("footage.mp4", 0, 0, 320, 180, start=5, controls=True, loop=True)
-doc.text("Live", 16, 32, fill="white")
+doc.text("Live", x=16, y=32, fill="white")
 doc.save("page.svg")      # plays in a browser
 doc.save("overlay.mp4", duration=3)
 ```

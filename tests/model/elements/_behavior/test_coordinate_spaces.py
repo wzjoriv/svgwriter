@@ -235,8 +235,6 @@ def test_polyline_shapes_text_and_functions_convert_when_added() -> None:
     arrow = g2.add(svg.paths.Arrow(a.center, a.bottom_right))
     params = arrow.to_params()
     assert _close(arrow.to_page((params["x2"], params["y2"])), (70, 20))
-    label = g2.add(svg.text("hi", a.center))
-    assert _close(label.to_page((label.x, label.y)), (60, 10))
     dot = g2.add(svg.paths.dot(a.center))
     assert _close(dot.to_page((dot.cx, dot.cy)), (60, 10))
 

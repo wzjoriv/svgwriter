@@ -57,7 +57,7 @@ def drawn_flat(element: Any) -> bool:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter._internal._render._perspective import drawn_flat
-    >>> label = svg.text("hi", 0, 0)
+    >>> label = svg.text("hi", x=0, y=0)
     >>> group = svg.group(label)
     >>> drawn_flat(label), drawn_flat(group.rotate_y(30).perspective(80) and label)
     (True, False)
