@@ -8,6 +8,8 @@ name: Tests
 # merge commit of a pull request whose labelled full run already passed on a head that contained the
 # previous main commit, since that run tested the same tree. skia-python ships no wheels for PyPy,
 # GraalPy or Pyodide, and uharfbuzz none for free-threaded Linux, so those are not tested.
+# ffmpeg: the tests marked ffmpeg (video encoding) run in their own small job, weekly, by hand, or when a
+# maintainer adds the `ffmpeg-tests` label to a pull request; no other job installs ffmpeg, so they skip there.
 
 on:
   pull_request:
@@ -18,6 +20,8 @@ on:
       - labeled
   push:
     branches: [main]
+  schedule:
+    - cron: "43 5 * * 1"
   workflow_dispatch:
 
 env:
@@ -81,7 +85,7 @@ jobs:
           fi
 
   quick:
-    if: github.event.action != 'labeled'
+    if: github.event.action != 'labeled' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -157,14 +161,14 @@ jobs:
           cache-dependency-glob: pyproject.toml
       - name: System libraries for skia
         if: runner.os == 'Linux'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
       - name: Install
         run: uv pip install -e ".[test]" pytest-xdist
       - name: Full tests
         run: pytest -q -p no:cacheprovider -n auto --dist loadgroup --durations=25
 
   core:
-    if: github.event.action != 'labeled'
+    if: github.event.action != 'labeled' && github.event_name != 'schedule'
     name: core install (no extras)
     runs-on: ubuntu-latest
     steps:
@@ -204,10 +208,33 @@ jobs:
           enable-cache: true
           cache-dependency-glob: pyproject.toml
       - name: System libraries for skia
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
       - name: Install
         run: uv pip install -e ".[test]" pytest-cov pytest-xdist playwright
       - name: Browser for the preview end-to-end test
         run: playwright install chromium --with-deps
       - name: Tests with coverage
         run: pytest -q -p no:cacheprovider -n auto --dist loadgroup --durations=25 --cov=svgwriter --cov-report=term-missing
+
+  ffmpeg:
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'ffmpeg-tests'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - name: System libraries for skia and ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji ffmpeg
+      - name: Install
+        run: uv pip install -e ".[test]" pytest-xdist
+      - name: ffmpeg tests
+        run: pytest -q -p no:cacheprovider -n auto --dist loadgroup -m ffmpeg
