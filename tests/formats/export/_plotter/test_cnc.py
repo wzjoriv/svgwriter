@@ -206,7 +206,7 @@ class TestLayers:
         assert [line for line in lines if line.startswith("(layer")] == [
             "(layer 0)", "(layer Outer)", "(layer Outer/Inner)"]
         outer = lines[lines.index("(layer Outer)"):lines.index("(layer Outer/Inner)")]
-        assert all("F300" in line for line in outer if line.startswith("G1"))
+        assert [line.split("F")[1] for line in outer if " F" in line] == ["300"]
         back = svg.formats.reader(".gcode").read(text.encode())
         assert list(layer_strokes(back)) == [None, "Outer", "Inner"]
 
@@ -218,3 +218,15 @@ class TestLayers:
     def test_documents_without_layers_unchanged(self, fmt) -> None:
         text = drawing().export(fmt)
         assert "(layer" not in text and "TABLES" not in text
+
+
+@pytest.mark.parametrize("mode", ["mill", "laser"])
+def test_gcode_feed_is_modal(mode):
+    doc = svg.Document(10, 10)
+    doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), name="Fast"))
+    doc.add(svg.Layer(svg.Rect(1, 1, 5, 5, stroke="black", fill="none"), svg.Circle(5, 5, 2, stroke="black", fill="none"),
+                      name="Slow"))
+    lines = doc.export("gcode", mode=mode, feeds={"Slow": 300}).splitlines()
+    feeds = [line.split(" F")[1] for line in lines if line.startswith("G1") and " F" in line]
+    assert feeds == ["1000", "300"]
+    assert sum(line.startswith("G1 X") for line in lines) > 10
