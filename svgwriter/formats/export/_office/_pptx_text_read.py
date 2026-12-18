@@ -12,6 +12,7 @@ from ._constants import (
     DEFAULT_TEXT_PT,
     EMU_PER_UNIT,
     HEADING_FONT,
+    KERN_NONE,
     LEVEL_INDENT,
     LINE_HEIGHT,
     POINTS_PER_UNIT,
@@ -163,5 +164,6 @@ def _run(node: Any, text: str, scheme: dict[str, str] | None, fonts: dict[str, s
         family = fonts.get(family)
     fill = solid_color(properties.find(_a("solidFill")), scheme) if properties is not None else None
     return TextRun(text, size / POINTS_PER_UNIT, family, attributes.get("b") in ("1", "true"),
-                   attributes.get("i") in ("1", "true"), fill)
+                   attributes.get("i") in ("1", "true"), fill,
+                   attributes.get("kern") != KERN_NONE)
 
