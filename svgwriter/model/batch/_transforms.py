@@ -1,14 +1,17 @@
 """
-Per-item transforms of a batch: translation, rotation and scaling with numpy-broadcast arguments.
+Per-item transforms of a batch: translation, rotation, scaling, skewing and flips with numpy-broadcast arguments.
 """
 
 from __future__ import annotations
 
+import functools
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
 from ..._internal._page import to_page
 from ..._internal._typing import Self
+from ..elements._behavior._space import SpaceMethods
 from ..units.lengths import Length
 from ._columns import frozen
 from ._constants import IDENTITY_ROW
@@ -20,6 +23,9 @@ else:
     np = lazy_numpy(globals())
 
 __all__ = ["ItemTransforms", "compose"]
+
+PER_ITEM = ("translate", "rotate", "scale", "skew", "flip_x", "flip_y")
+"""The transforms a batch applies to each item on its own; the 3D ones act on the whole ``<g>``."""
 
 
 def compose(outer: np.ndarray, inner: np.ndarray) -> np.ndarray:
@@ -37,12 +43,29 @@ def _about(linear: np.ndarray, pivots: np.ndarray) -> np.ndarray:
     return np.stack([a, b, c, d, px - a * px - c * py, py - b * px - d * py], axis=1)
 
 
+def _whole_batch(name: str) -> Callable[..., Any]:
+    """The element's 3D transform *name*, refusing per-item arrays with a message naming the per-item verbs."""
+    method = getattr(SpaceMethods, name)
+
+    @functools.wraps(method)
+    def whole(self: Any, *args: Any, **options: Any) -> Any:
+        if any(np.ndim(argument) for argument in args):
+            raise TypeError(f"{name}() transforms the whole batch, so it takes one value, not one per item; "
+                            f"the per-item transforms are {', '.join(PER_ITEM)} (or expand the batch and "
+                            f"call {name}() on each item)")
+        return method(self, *args, **options)
+
+    return whole
+
+
 class ItemTransforms:
-    """Translate, rotate and scale every item of a batch; mixed into :class:`~svgwriter.model.batch.Batch`.
+    """Translate, rotate, scale, skew and flip every item of a batch; mixed into :class:`~svgwriter.model.batch.Batch`.
 
     Arguments are scalars or arrays that broadcast against the items (numpy rules), so one call
     moves every item by its own amount. Each item turns and scales about its own center unless
-    *about* gives pivots. The transform of the batch's ``<g>`` itself is :attr:`t`.
+    *about* gives pivots. The 3D transforms (``rotate_x``, ``rotate_y``, ``rotate_z``,
+    ``translate_z``, ``perspective``...) act on the whole ``<g>`` about its center and take one
+    value; the transform of the ``<g>`` itself is :attr:`t`.
     """
 
     __slots__ = ()
@@ -173,6 +196,33 @@ class ItemTransforms:
         zero = np.zeros_like(x)
         return self._linear(np.stack([x, zero, zero, y], axis=1), "scale", (x, y), about)
 
+    def skew(self, x_degrees: ArrayLike = 0.0, y_degrees: ArrayLike = 0.0, *,
+             about: tuple[ArrayLike, ArrayLike] | None = None) -> Self:
+        """Skew every item along x then y by its own angles (degrees) and return the batch.
+
+        Parameters
+        ----------
+        x_degrees, y_degrees : float or array_like, optional
+            Skew angles, broadcast over the items. Default to 0.
+        about : (array_like, array_like), optional
+            Fixed points, as for :meth:`rotate`. Defaults to each item's center.
+
+        Returns
+        -------
+        Batch
+            This batch.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> bars = svg.batch.rects([0, 20], 0, 10, 10).skew([0, 45])
+        >>> bars.column("transform").round(3).tolist()[1]
+        [1.0, 0.0, 1.0, 1.0, -5.0, 0.0]
+        """
+        x, y = self._per_item(x_degrees), self._per_item(y_degrees)
+        tx, ty = np.tan(np.radians(x)), np.tan(np.radians(y))
+        return self._linear(np.stack([np.ones_like(tx), ty, tx, ty * tx + 1.0], axis=1), "skew", (x, y), about)
+
     def flip_x(self, *, about: tuple[ArrayLike, ArrayLike] | None = None) -> Self:
         """Mirror every item left-right across the vertical line through its center and return the batch.
 
@@ -234,3 +284,14 @@ class ItemTransforms:
             return self
         self._apply(_about(linear, self._pivots(about)))
         return self
+
+    if not TYPE_CHECKING:
+        rotate_x = _whole_batch("rotate_x")
+        rotate_y = _whole_batch("rotate_y")
+        rotate_z = _whole_batch("rotate_z")
+        rotate_3d = _whole_batch("rotate_3d")
+        translate_z = _whole_batch("translate_z")
+        translate_3d = _whole_batch("translate_3d")
+        scale_z = _whole_batch("scale_z")
+        scale_3d = _whole_batch("scale_3d")
+        perspective = _whole_batch("perspective")

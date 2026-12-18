@@ -1,5 +1,6 @@
 """Batches edited like groups: adding and removing children, flips, per-item verbs, queries and paints."""
 
+import numpy as np
 import pytest
 
 import svgwriter as svg
@@ -70,3 +71,30 @@ def test_one_paint_server_per_item_is_refused_clearly():
     with pytest.raises(TypeError, match="one linearGradient for all its items"):
         svg.batch.circles([0, 1], 0, 1, fill=[shade, shade])
     assert "url(#" in markup(svg.batch.circles([0, 1], 0, 1, fill=shade))
+
+
+@pytest.mark.parametrize("compact", [True, False])
+def test_skew_acts_on_each_item_like_single_elements(compact):
+    bars = svg.batch.rects([0, 20], [0, 5], 10, 4)
+    if not compact:
+        bars.expand()
+    bars.skew([10, 30], [0, 20])
+    singles = [svg.rect(0, 0, 10, 4).skew(10, 0), svg.rect(20, 5, 10, 4).skew(30, 20)]
+    expected = [[s.matrix.a, s.matrix.b, s.matrix.c, s.matrix.d, s.matrix.e, s.matrix.f] for s in singles]
+    assert np.allclose(bars.column("transform"), expected)
+
+
+@pytest.mark.parametrize(("verb", "args"), [
+    ("rotate_x", ([10, 20],)), ("rotate_y", ([10, 20],)), ("rotate_z", ([10, 20],)),
+    ("translate_z", ([1, 2],)), ("scale_z", ([1, 2],)), ("perspective", ([100, 200],)),
+])
+def test_three_d_verbs_name_the_per_item_ones_when_given_arrays(verb, args):
+    dots = svg.batch.circles([0, 10], 0, 2)
+    with pytest.raises(TypeError, match=f"{verb}.*whole batch.*translate, rotate, scale, skew"):
+        getattr(dots, verb)(*args)
+
+
+def test_three_d_verbs_with_one_value_turn_the_group():
+    dots = svg.batch.circles([0, 10], 0, 2).rotate_x(60)
+    assert dots.compact
+    assert "transform" in dots.attributes
