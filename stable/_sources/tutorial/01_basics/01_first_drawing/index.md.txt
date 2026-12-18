@@ -93,8 +93,8 @@ doc
 :align: center
 ```
 
-Save the picture as an SVG file next to this script. Next: [1.2 Transforms](../02_transforms/index.md) turns,
-flips and moves shapes.
+Save the picture as an SVG file next to this script. Next: [1.2 Units](../02_units/index.md) measures in
+millimetres, points and inches.
 
 ```python
 doc.save("01_first_drawing.svg")

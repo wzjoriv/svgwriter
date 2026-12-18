@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="75" viewBox="3 3 64 24" version="1.1">
+  <g transform="translate(5 5)" svgwriter:component="brand.badge" svgwriter:params="{&quot;text&quot;:&quot;New&quot;}" svgwriter:hash="58b5e0e8fe6c6e84">
+    <rect x="0" y="0" width="60" height="20" rx="10" fill="teal"/>
+    <text fill="white" transform="translate(13.0469 15.4258)">New</text>
+  </g>
+</svg>

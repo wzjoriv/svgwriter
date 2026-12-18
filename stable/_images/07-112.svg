@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="110" viewBox="0 0 420 110" version="1.1">
-  <rect x="0" y="0" width="420" height="110" fill="white"/>
-  <text x="16" y="40" style="font-variation-settings:&quot;wdth&quot; 75, &quot;wght&quot; 600" font-family="Bahnschrift" font-size="24" font-variation-settings="&quot;wdth&quot; 75, &quot;wght&quot; 600">Width 75: the quick brown fox</text>
-  <text x="16" y="84" style="font-variation-settings:&quot;wdth&quot; 100, &quot;wght&quot; 600" font-family="Bahnschrift" font-size="24" font-variation-settings="&quot;wdth&quot; 100, &quot;wght&quot; 600">Width 100: the quick brown fox</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="304.8281" height="107.7158" viewBox="-2 -13.5156 304.8281 107.7158" version="1.1">
+  <g>
+    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">arrow &#8594; arrow.head</text>
+    <rect x="0" y="10" width="60" height="20" style="opacity:0.8;fill:#835196;stroke:none" opacity="0.8" fill="#835196" stroke="none"/>
+    <text x="0" y="50" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold">property</text>
+    <text x="117.6" y="50" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold">value</text>
+    <text x="252" y="50" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold">from</text>
+    <text x="0" y="64" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">opacity</text>
+    <text x="117.6" y="64" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">0.8</text>
+    <text x="252" y="64" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">arrow</text>
+    <text x="0" y="78" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">fill</text>
+    <text x="117.6" y="78" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">#835196</text>
+    <text x="252" y="78" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">arrow.head</text>
+    <text x="0" y="92" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">stroke</text>
+    <text x="117.6" y="92" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">none</text>
+    <text x="252" y="92" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="10">arrow.head</text>
+  </g>
 </svg>

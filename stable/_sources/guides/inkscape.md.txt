@@ -141,7 +141,7 @@ The `plugins/inkscape` folder of the repository (also attached to each release a
 
 - **Run svgwriter Code** runs Python on the open drawing: `doc` is the drawing as a `Document`, `svg` the
   module, `selection` the selected objects. Write ordinary svgwriter code, such as
-  `doc["title"].animate.typewriter(dur=2)`, loops and functions; the result appears on the canvas, and
+  `doc["title"].animate.typewriter(duration=2)`, loops and functions; the result appears on the canvas, and
   Live preview shows it before you apply it. Errors appear with the failing line. The box runs Python with
   your permissions, so run only code you trust.
 - **Save with svgwriter** saves the drawing to PowerPoint (with animations), Word, PDF, TikZ, EPS, G-code,

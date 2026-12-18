@@ -131,8 +131,8 @@ specimen
 :align: center
 ```
 
-Save the specimen. Next: [5.4 Project: book cover](../04_project_book_cover/index.md) puts this module together
-in a book cover.
+Save the specimen. Next: [5.4 Making fonts](../04_making_fonts/index.md) makes fonts of your
+own.
 
 ```python
 specimen.save("03_specimen.svg")

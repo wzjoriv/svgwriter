@@ -1,24 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="330" height="70" viewBox="0 0 330 70" version="1.1">
-  <rect x="0" y="0" width="30" height="34" fill="#ff6347"/>
-  <rect x="0" y="36" width="30" height="34" fill="#ff6347"/>
-  <rect x="30" y="0" width="30" height="34" fill="#ec6456"/>
-  <rect x="30" y="36" width="30" height="34" fill="#fa5a66"/>
-  <rect x="60" y="0" width="30" height="34" fill="#d96466"/>
-  <rect x="60" y="36" width="30" height="34" fill="#f15480"/>
-  <rect x="90" y="0" width="30" height="34" fill="#c66575"/>
-  <rect x="90" y="36" width="30" height="34" fill="#e55298"/>
-  <rect x="120" y="0" width="30" height="34" fill="#b36585"/>
-  <rect x="120" y="36" width="30" height="34" fill="#d652ad"/>
-  <rect x="150" y="0" width="30" height="34" fill="#a06694"/>
-  <rect x="150" y="36" width="30" height="34" fill="#c554c0"/>
-  <rect x="180" y="0" width="30" height="34" fill="#8d67a3"/>
-  <rect x="180" y="36" width="30" height="34" fill="#b157cf"/>
-  <rect x="210" y="0" width="30" height="34" fill="#7a67b3"/>
-  <rect x="210" y="36" width="30" height="34" fill="#9a5bda"/>
-  <rect x="240" y="0" width="30" height="34" fill="#6768c2"/>
-  <rect x="240" y="36" width="30" height="34" fill="#815fe2"/>
-  <rect x="270" y="0" width="30" height="34" fill="#5468d2"/>
-  <rect x="270" y="36" width="30" height="34" fill="#6564e4"/>
-  <rect x="300" y="0" width="30" height="34" fill="#4169e1"/>
-  <rect x="300" y="36" width="30" height="34" fill="#4169e1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" version="1.1">
+  <rect x="0" y="0" width="96" height="96" rx="16" fill="#eff6ff"/>
+  <g transform="matrix(1.5 0 0 1.5 12 12)">
+    <path d="M6 40 Q6 32.4988 11.5706 28.229 Q14.7111 25.8219 22.7795 23.0544 Q30.6898 20.3411 33.54 18.0773 Q38 14.5349 38 8 L42 8 Q42 16.4661 36.0278 21.2096 Q32.6387 23.9014 24.0773 26.838 Q16.6264 29.3937 14.004 31.4037 Q10 34.4727 10 40 L6 40 Z" fill="#1e3a8a"/>
+    <circle cx="8" cy="40" r="3.5" fill="white" stroke="#1e3a8a" stroke-width="2"/>
+    <circle cx="16.8634" cy="27.4363" r="3.5" fill="white" stroke="#1e3a8a" stroke-width="2"/>
+    <circle cx="32.129" cy="21.3984" r="3.5" fill="white" stroke="#1e3a8a" stroke-width="2"/>
+    <circle cx="40" cy="8" r="3.5" fill="white" stroke="#1e3a8a" stroke-width="2"/>
+  </g>
 </svg>

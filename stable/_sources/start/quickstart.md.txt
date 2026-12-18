@@ -80,7 +80,7 @@ a browser tab that later calls update in place. `svg.explore(fn)` adds sliders a
 
 ## Next steps
 
-- The {doc}`tutorial`: a course of short lessons in nine modules, from a first drawing to animation,
+- The {doc}`tutorial`: a course of short lessons in eleven modules, from a first drawing to animation,
   PowerPoint and fonts, each a script with a notebook of pictures and each module ending in a project.
 - {doc}`../guides/rendering` and {doc}`../guides/widgets`: pictures in notebooks, `svg.explore` sliders and the live preview.
 - {doc}`../guides/layout` to place things in rows, grids and pages; {doc}`../guides/geometry` to move, rotate and align.

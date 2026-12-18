@@ -567,7 +567,7 @@ print(panel.bbox)
 ## Output and export
 
 A layout writes `<g transform="...">` groups and sized rects: no CSS layout and no `foreignObject`. Read
-back with `svg.parse` or `Document.open`, the groups are plain groups. PDF, PowerPoint, PNG and every
+back with `Document.open` or `Document.from_string`, the groups are plain groups. PDF, PowerPoint, PNG and every
 other format draw the same positions as the SVG.
 
 `layout.settle()` places the children at once, for code that reads a child's `matrix` directly. A clone of a

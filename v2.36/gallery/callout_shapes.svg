@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="477.3323" height="125.6135" viewBox="0 0 477.3323 125.6135" version="1.1">
+  <style id="svgwriter-theme" type="text/css">.role-surface { fill:#f4f6f8;stroke:none }</style>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;padding&quot;:{&quot;$tuple&quot;:[20,24,40,24]},&quot;fill&quot;:&quot;#f5f5f4&quot;,&quot;gap&quot;:28}" svgwriter:hash="ac5245ee4740bbf9">
+    <rect x="0" y="0" width="477.3323" height="125.6135" fill="#f5f5f4"/>
+    <g font-size="13" transform="translate(24.5 20.5)" svgwriter:component="callout" svgwriter:bases="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;#44403c&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[18,22]}}" svgwriter:hash="654f65be6e80c3d8">
+      <path d="M0 8 A8 8 0 0 1 8 0 L52 0 A8 8 0 0 1 60 8 L60 23.6 A8 8 0 0 1 52 31.6 L22.74 31.6 L18 53.6 L13.26 31.6 L8 31.6 A8 8 0 0 1 0 23.6 Z" class="role-surface" style="stroke:#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Speech&quot;}" svgwriter:hash="3a1243dbded1c45b">
+        <text><tspan x="0" y="12.3068">Speech</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(113.5 20.5)" svgwriter:component="callout" svgwriter:bases="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;#44403c&quot;,&quot;shape&quot;:&quot;rect&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[18,22]}}" svgwriter:hash="37cbe9d208312d42">
+      <path d="M0 0 L43 0 L43 31.6 L22.74 31.6 L18 53.6 L13.26 31.6 L0 31.6 Z" class="role-surface" style="stroke:#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Rect&quot;}" svgwriter:hash="c3ca0905bd96bde0">
+        <text><tspan x="0" y="12.3068">Rect</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(185.5 20.5)" svgwriter:component="callout" svgwriter:bases="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;#44403c&quot;,&quot;shape&quot;:&quot;round&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[18,22]}}" svgwriter:hash="1bb6c33f52279740">
+      <path d="M0 12.64 A12.64 12.64 0 0 1 12.64 0 L40.36 0 A12.64 12.64 0 0 1 53 12.64 L53 18.96 A12.64 12.64 0 0 1 40.36 31.6 L22.74 31.6 L18 53.6 L13.26 31.6 L12.64 31.6 A12.64 12.64 0 0 1 0 18.96 Z" class="role-surface" style="stroke:#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Round&quot;}" svgwriter:hash="88391caf65606929">
+        <text><tspan x="0" y="12.3068">Round</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(271.7397 24.7263)" svgwriter:component="callout" svgwriter:bases="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;#44403c&quot;,&quot;shape&quot;:&quot;thought&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[18,22]}}" svgwriter:hash="3d256fed22cd5c31">
+      <path d="M0 0 A9.45 9.45 0 0 1 15.75 0 A9.45 9.45 0 0 1 31.5 0 A9.45 9.45 0 0 1 47.25 0 A9.45 9.45 0 0 1 63 0 A9.48 9.48 0 0 1 63 15.8 A9.48 9.48 0 0 1 63 31.6 A9.45 9.45 0 0 1 47.25 31.6 A9.45 9.45 0 0 1 31.5 31.6 A9.45 9.45 0 0 1 15.75 31.6 A9.45 9.45 0 0 1 0 31.6 A9.48 9.48 0 0 1 0 15.8 A9.48 9.48 0 0 1 0 0 Z M27.643 44.2397 A6.3 6.3 0 1 0 15.043 44.2397 A6.3 6.3 0 1 0 27.643 44.2397 Z M23.8715 48.9199 A4.2 4.2 0 1 0 15.4715 48.9199 A4.2 4.2 0 1 0 23.8715 48.9199 Z M20.52 53.6 A2.52 2.52 0 1 0 15.48 53.6 A2.52 2.52 0 1 0 20.52 53.6 Z" class="role-surface" style="stroke:#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Thought&quot;}" svgwriter:hash="ebb4ab37f07ee6b8">
+        <text><tspan x="0" y="12.3068">Thought</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(385.4059 31.5135)" svgwriter:component="callout" svgwriter:bases="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;#44403c&quot;,&quot;shape&quot;:&quot;shout&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[18,22]}}" svgwriter:hash="536fbaa34d5b4fd2">
+      <path d="M67.4264 15.8 L59.676 20.1592 L64.1969 26.0611 L54.3969 28.214 L55 34.76 L44.6424 34.3788 L41.2359 40.5724 L31.8975 37.7152 L18 53.6 L18.1025 37.7152 L8.7641 40.5724 L5.3576 34.3788 L-5 34.76 L-4.3969 28.214 L-14.1969 26.0611 L-9.676 20.1592 L-17.4264 15.8 L-9.676 11.4408 L-14.1969 5.5389 L-4.3969 3.386 L-5 -3.16 L5.3576 -2.7788 L8.7641 -8.9724 L18.1025 -6.1152 L25 -11.0135 L31.8975 -6.1152 L41.2359 -8.9724 L44.6424 -2.7788 L55 -3.16 L54.3969 3.386 L64.1969 5.5389 L59.676 11.4408 Z" class="role-surface" style="stroke:#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Shout&quot;}" svgwriter:hash="b853ac320a9562a5">
+        <text><tspan x="0" y="12.3068">Shout</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

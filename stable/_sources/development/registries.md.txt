@@ -73,7 +73,7 @@ A package adds entries for everyone who installs it through entry points in the 
 | `svg.registry.animation` | a keyframe animation `f(motion, *, option=default) -> Motion`, or with `per_frame=True` a per-frame one `f(element, seconds, *, option=default)` | `el.animate.<name>()` | {doc}`../guides/extending/motion` |
 | `svg.registry.event` | an `svg.registry.Event`: a name and the SVG 1.1 event it starts on (`svg.registry.event(name, svg="mousedown")`) | `el.animate.on(name)` | {doc}`../guides/extending/motion` |
 | `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer | `el.interact.<name>()`, `svg.interactions` | {doc}`../guides/extending/drawing` |
-| `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` (a class) or `attribute=` (names) | `svg.interpolate`, `el.animate.tween`, morphs | {doc}`../guides/extending/motion` |
+| `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` (a class) or `attribute=` (names) | `svg.ops.interpolate`, `el.animate.tween`, morphs | {doc}`../guides/extending/motion` |
 
 **Style**: the look of a whole document.
 

@@ -123,6 +123,21 @@ loose = svg.text("AVATAR", x=0, y=80, font_size=36, font_kerning="none")
 print(svg.ops.text_width("AVATAR", size=36) < svg.ops.text_width("AVATAR", size=36, font_kerning="none"))
 ```
 
+Ligatures join letters such as `fi`, `ffl` and `ff` into one glyph in fonts that have them (Calibri,
+for example). They are drawn when `font_variant_ligatures` asks for them: `"normal"` draws the
+font's common and contextual ligatures, and a list of the CSS keywords picks each kind
+(`["common-ligatures", "discretionary-ligatures"]`). Text without the property is laid out letter
+by letter, without ligatures, in measurement and every export (browsers showing the SVG apply
+common ligatures by default). PNG and PDF draw the ligature glyphs (a PDF still copies the letters),
+Word gets its ligature setting, EPS in the standard PostScript fonts and PowerPoint draw the letters
+one by one at the same width; `text_width` and `text_outline` take the keyword too.
+
+```python
+plain = svg.text("office affine fluffy", x=0, y=40, font_family="Calibri", font_size=36)
+joined = svg.text("office affine fluffy", x=0, y=80, font_family="Calibri", font_size=36,
+                  font_variant_ligatures="normal")
+```
+
 ## Fonts and scripts
 
 `font_family` names are looked up among the installed system fonts. When the chosen font has no glyph
@@ -295,6 +310,6 @@ looked up.
 "Brand Sans" = "brand_fonts:files"
 ```
 
-`svg.Typeface` is not `svg.Font`. `svg.Font` is the SVG 1.1 `<font>` element, which defines glyphs as
+`svg.Typeface` is not `svg.elements.Font`. `svg.elements.Font` is the SVG 1.1 `<font>` element, which defines glyphs as
 paths inside the document; browsers no longer draw SVG fonts, so svgwriter keeps the element for reading
 and writing such files. A `Typeface` is a real font family (TrueType or OpenType files) that text is set in.
