@@ -164,3 +164,33 @@ def test_a_pixelated_powerpoint_picture_keeps_hard_edges() -> None:
     pytest.importorskip("pptx")
     back = svg.Document.from_string(_checkers("pixelated").export("pptx"), format="pptx").rasterize(pixels=(40, 40))
     assert back[12, 8, 0] == pytest.approx(0, abs=0.02) and back[8, 8, 0] == pytest.approx(1, abs=0.02)
+
+
+def _outlined_text(order: str | None) -> svg.Document:
+    doc = svg.Document(120, 40)
+    doc.text("Abc", x=5, y=30, font_size=24, fill="gold", stroke="navy", stroke_width=4,
+             attrs={"paint-order": order} if order else {})
+    return doc
+
+
+@pytest.mark.parametrize(("order", "stroke_first"), [("stroke", True), ("stroke fill", True), (None, False),
+                                                      ("fill stroke", False), ("markers", False)])
+def test_eps_text_strokes_in_paint_order(order: str | None, stroke_first: bool) -> None:
+    eps = cast("bytes", _outlined_text(order).export("eps")).decode("ascii")
+    stroke, fill = eps.index("charpath"), eps.index("1 0.843 0 setrgbcolor")
+    assert (stroke < fill) is stroke_first and "0 0 0.502 setrgbcolor" in eps
+
+
+def test_powerpoint_text_strokes_under_its_fill_in_paint_order() -> None:
+    pytest.importorskip("pptx")
+    import io
+    import zipfile
+
+    def runs(order: str | None) -> list[str]:
+        data = cast("bytes", _outlined_text(order).export("pptx"))
+        slide = zipfile.ZipFile(io.BytesIO(data)).read("ppt/slides/slide1.xml").decode()
+        return [part.split("</a:rPr>")[0] for part in slide.split("<a:rPr")[1:]]
+
+    under, over = runs("stroke")
+    assert "<a:ln" in under and "<a:noFill/>" in under and "<a:ln" not in over and 'val="FFD700"' in over
+    assert len(runs(None)) == 1
