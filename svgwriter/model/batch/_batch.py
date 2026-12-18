@@ -186,6 +186,12 @@ class Batch(ItemTransforms, ItemMeasures, Group):
                 child.tag in _BESIDE_ITEMS or child.category is Category.ANIMATION)):
             self.expand()
 
+    def _reveal(self, match: type[Element] | str) -> None:
+        """Expand when a query for *match* (a tag or class) would find the items; tree queries call it."""
+        if self._columns is not None and (
+                self._kind.element.tag == match if isinstance(match, str) else issubclass(self._kind.element, match)):
+            self.expand()
+
     def append(self, child: Any) -> Any:
         """Append a child after the items and return it, expanding the batch first.
 

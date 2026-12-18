@@ -53,6 +53,12 @@ class Queryable(_Host):
         Element
             Elements in document order, starting with this one.
 
+        Notes
+        -----
+        A compact :class:`~svgwriter.model.batch.Batch` holds its items as columns: a walk with
+        *tag* naming its item tag expands it and visits the items; a walk over every element
+        visits the batch only.
+
         Examples
         --------
         >>> import svgwriter as svg
@@ -60,14 +66,34 @@ class Queryable(_Host):
         >>> [e.tag for e in g.iter()]
         ['g', 'circle', 'rect']
         """
+        if tag is not None:
+            yield from self._matching(tag, max_depth)
+            return
         from ._element import Element
 
         stack: list[tuple[Element, int]] = [(cast("Element", self), 0)]
         while stack:
             element, depth = stack.pop()
-            if tag is None or element.tag == tag:
+            yield element
+            if depth < max_depth:
+                stack.extend(
+                    (child, depth + 1) for child in reversed(element.children) if isinstance(child, Element)
+                )
+
+    def _matching(self, match: type[Element] | str, max_depth: float = float("inf")) -> Iterator[Element]:
+        """The elements of :meth:`iter` matching a tag or class, expanding compact batches whose items match."""
+        from ._element import Element
+
+        stack: list[tuple[Element, int]] = [(cast("Element", self), 0)]
+        by_tag = isinstance(match, str)
+        while stack:
+            element, depth = stack.pop()
+            if element.tag == match if by_tag else isinstance(element, match):  # type: ignore[arg-type]
                 yield element
             if depth < max_depth:
+                reveal = getattr(type(element), "_reveal", None)
+                if reveal is not None:
+                    reveal(element, match)
                 stack.extend(
                     (child, depth + 1) for child in reversed(element.children) if isinstance(child, Element)
                 )
@@ -100,9 +126,7 @@ class Queryable(_Host):
         >>> g.find("circle").tag, g.find("rect")
         ('circle', None)
         """
-        if isinstance(match, str):
-            return next(self.iter(match), None)
-        return next((e for e in self.iter() if isinstance(e, match)), None)
+        return next(self._matching(match), None)
 
     @overload
     def find_all(self, match: type[E]) -> list[E]: ...
@@ -128,9 +152,7 @@ class Queryable(_Host):
         >>> len(g.find_all("circle"))
         2
         """
-        if isinstance(match, str):
-            return list(self.iter(match))
-        return [e for e in self.iter() if isinstance(e, match)]
+        return list(self._matching(match))
 
     def get_element_by_id(self, element_id: str) -> Element | None:
         """Find the element with the given id in this subtree.

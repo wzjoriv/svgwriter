@@ -98,3 +98,29 @@ def test_three_d_verbs_with_one_value_turn_the_group():
     dots = svg.batch.circles([0, 10], 0, 2).rotate_x(60)
     assert dots.compact
     assert "transform" in dots.attributes
+
+
+@pytest.mark.parametrize("query", [
+    lambda root: root.find_all("circle"),
+    lambda root: root.find_all(svg.Circle),
+    lambda root: list(root.iter("circle")),
+    lambda root: [root.find("circle")] * 2,
+])
+def test_queries_find_the_items_of_compact_batches(query):
+    doc = svg.Document(50, 50)
+    dots = doc.add(svg.batch.circles([10, 30], 20, 6))
+    found = query(doc.root)
+    assert len(found) == 2 and all(item.tag == "circle" for item in found)
+    assert not dots.compact
+    found[0].r = 9
+    assert dots[0].r == 9
+
+
+def test_queries_for_other_elements_keep_batches_compact():
+    doc = svg.Document(50, 50)
+    dots = doc.add(svg.batch.circles([10, 30], 20, 6))
+    doc.add(svg.rect(0, 0, 5, 5))
+    assert len(doc.root.find_all("rect")) == 1
+    assert doc.root.find(svg.Text) is None
+    assert sum(1 for _ in doc.root.iter()) >= 3
+    assert dots.compact
