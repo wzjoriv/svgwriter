@@ -110,4 +110,21 @@ class TestDrawing:
         assert doc.root.find(svg.Circle).get("r") == 8  # type: ignore[union-attr]
         assert picture.__name__ == "picture"
 
+    def test_drawing_takes_size_or_nothing(self) -> None:
+        @svg.drawing(size=(30, 20))
+        def sized(doc: svg.Document) -> None:
+            doc.rect(0, 0, 5, 5)
+
+        @svg.drawing
+        def bare(doc: svg.Document, r: float = 4) -> None:
+            doc.circle(10, 10, r)
+
+        assert str(sized().root.get("width")) == "30" and str(sized().root.get("height")) == "20"
+        doc = bare(r=6)
+        assert isinstance(doc, svg.Document) and doc.root.get("width") is None
+        assert doc.root.find(svg.Circle).get("r") == 6  # type: ignore[union-attr]
+        assert bare.__name__ == "bare"
+        with pytest.raises(TypeError, match="either size= or width"):
+            svg.drawing(10, 10, size="a4")(lambda doc: None)()
+
 
