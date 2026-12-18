@@ -75,6 +75,11 @@ class UnknownAttributeError(AttributeError):
     ... except AttributeError as error:
     ...     print(str(error).split(": ", 1)[1])
     fade_out is an animation; use element.animate.fade_out(...)
+    >>> try:
+    ...     svg.text("A").text = "B"
+    ... except AttributeError as error:
+    ...     print(error)
+    Text has no attribute 'text'; use 'text_content' to read or set it
     """
 
     __module__ = "svgwriter.errors"
@@ -86,8 +91,12 @@ class UnknownAttributeError(AttributeError):
         self.members = members
 
     def __str__(self) -> str:
-        from ._constants import SUGGESTIONS
+        from ._constants import MEMBER_HINTS, SUGGESTIONS
         from ._presets import KINDS
+
+        member = MEMBER_HINTS.get(self.attribute)
+        if member is not None and hasattr(self.members, member):
+            return f"{self.owner} has no attribute {self.attribute!r}; use {member!r} to read or set it"
 
         presets = KINDS["animation"].list()
         if self.attribute in presets:

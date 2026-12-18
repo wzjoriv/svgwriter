@@ -200,7 +200,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 object.__setattr__(self, name, value)  # a field of a user's own subclass (``self.label = ...``)
                 _CURRENT[0] = None
                 return
-            raise UnknownAttributeError(type(self).__name__, name)
+            raise UnknownAttributeError(type(self).__name__, name, type(self))
         self.set(key, value)
 
     def __delattr__(self, name: str) -> None:
