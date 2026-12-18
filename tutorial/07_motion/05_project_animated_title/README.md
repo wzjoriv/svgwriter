@@ -127,11 +127,11 @@ baked
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="400"></p>
 
-Save an animated SVG and a small GIF. Next: [8.1 Formats](../../08_export_and_interop/01_formats/) saves
-drawings as PNG, PDF, PowerPoint and more.
+Save an animated SVG and a small GIF. Next: [8.1 Live preview](../../08_interactivity/01_live_preview/)
+redraws a picture every time you save.
 
 ```python
 if __name__ == "__main__":
-    title.save("04_title.svg")
-    title.save("04_title.gif")
+    title.save("05_title.svg")
+    title.save("05_title.gif")
 ```

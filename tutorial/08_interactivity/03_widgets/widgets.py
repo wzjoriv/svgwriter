@@ -83,8 +83,8 @@ sweep
 # %% [markdown]
 # **Explore the layout from lesson 6.1.** The calculator there is a stack of stacks, so it too is a function of
 # its settings: the card width, the padding, the gap between keys and the display text. The controls change
-# those numbers and the layout reflows on every change. Next: [9.4 Project: brand
-# kit](../04_project_brand_kit/brand_kit.py) puts the whole course together in a brand kit.
+# those numbers and the layout reflows on every change. Next: [9.1
+# Formats](../../09_export_and_interop/01_formats/formats.py) saves drawings as PNG, PDF, PowerPoint and more.
 
 # %%
 OPERATORS = "÷×−+="
