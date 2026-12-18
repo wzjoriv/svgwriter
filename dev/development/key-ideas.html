@@ -454,6 +454,13 @@ Nothing bakes coordinates implicitly.</p>
 <p><strong>Values are numeric and broadcastable.</strong> Colors are 0-1 floats with alpha, images are numpy arrays with
 a separate alpha that is a scalar when opaque, point lists and path nodes are <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">2)</span></code> arrays, and
 matrices map arrays in one step.</p>
+<p><strong>Keep the model, render at the end.</strong> Elements hold only the properties needed to draw them. Shaping
+text, bounding boxes, 3D visibility and rasterizing happen when an export, a preview or a measurement asks
+for them, and edits invalidate cached results. Rasterizing is an optional last step, never a storage format.</p>
+<p><strong>Everything is built from paths, images and groups.</strong> Charts, math, components and 3D views write
+ordinary SVG out of those three, so every exporter, theme and editor handles them without special cases.
+Higher-level objects keep their parameters in svgwriter’s XML namespace, so a saved file reopens as the same
+live object; a file edited elsewhere reopens as a plain group, with a warning.</p>
 <p><strong>Everything converts, or says why not.</strong> Every graphics element can become a path, a group, an image
 or pixels; impossible conversions raise a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> that names the alternative.</p>
 <p><strong>One renderer, extended where skia stops.</strong> skia’s SVG renderer draws vectors; svgwriter adds images,
@@ -469,6 +476,11 @@ variants come from <code class="docutils literal notranslate"><span class="pre">
 an expression language, and the default theme is a context variable set by <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code>, not a mutable
 module setting, so concurrent code cannot change another’s drawings. Theme files hold literals and
 <code class="docutils literal notranslate"><span class="pre">{palette.name}</span></code> references only, so loading one never runs code.</p>
+<p><strong>Everything previews.</strong> Every public object that can be shown has a picture (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>, or <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> returning a drawing), so notebooks, <code class="docutils literal notranslate"><span class="pre">svg.show</span></code> and the docs display it
+without extra code.</p>
+<p><strong>Pay only for what you use.</strong> <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">svgwriter</span></code> loads the core model; numpy, text shaping, animation,
+math, 3D, charts and the raster backend load on first use. Optional features live behind extras.</p>
 </section>
 
         </article>
