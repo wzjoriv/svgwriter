@@ -12,6 +12,7 @@ from typing import Final
 from ...._internal._constants import CM_PER_INCH, MM_PER_INCH, PX_PER_INCH, PX_PER_PT
 
 __all__ = [
+    "IMAGE_HREF",
     "PDF_LAYER_VERSION",
     "PDF_HEADER_RE",
     "OC_PREFIX",
@@ -254,6 +255,7 @@ INLINE_LOOKBACK: Final = 8
 HEX_END: Final = b">"
 A85_END: Final = b"~>"
 OC_PREFIX: Final = "OC"
+IMAGE_HREF: Final = "xlink:href"
 PDF_HEADER_RE: Final = re.compile(rb"^%PDF-1\.[0-4]")
 PDF_LAYER_VERSION: Final = b"%PDF-1.5"
 MASKED_IMAGE: Final = 3
