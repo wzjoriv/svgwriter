@@ -124,3 +124,14 @@ def test_queries_for_other_elements_keep_batches_compact():
     assert doc.root.find(svg.Text) is None
     assert sum(1 for _ in doc.root.iter()) >= 3
     assert dots.compact
+
+
+def test_lengths_as_shared_attributes_are_written():
+    dots = svg.batch.circles([0, 1], 0, 1, opacity=svg.percent(50))
+    assert all('opacity="50%"' in item for item in dots.item_markup())
+
+
+def test_unit_strings_place_geometry_like_lengths():
+    by_text = svg.batch.circles(["2mm", 5], "1in", "3px")
+    by_length = svg.batch.circles([svg.mm(2), 5], svg.inch(1), 3)
+    assert by_text.item_markup() == by_length.item_markup()
