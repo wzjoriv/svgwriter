@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import warnings
 from collections.abc import Callable
 from typing import Any, Final
 
@@ -183,11 +184,14 @@ def notebook_markup(markup: str) -> str:
 def _sanitizer_safe(markup: str, prefix: str) -> str:
     """*markup* rewritten to degrade well in viewers that strip sheets, filter primitives and ``from``/``to``."""
     from ..formats.io.parser import parse
+    from ._errors import ComponentWarning
     from ..model.attributes.cascade import resolve_styles, rules_of
     from ..model.elements.structure import StyleTag
 
     try:
-        root = parse(markup)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", ComponentWarning)
+            root = parse(markup)
     except ValueError:
         return markup
     if "<style" in markup or " style=" in markup:
