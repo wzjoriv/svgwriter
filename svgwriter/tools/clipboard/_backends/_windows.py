@@ -76,6 +76,8 @@ class WindowsBackend(Backend):
     """The Windows clipboard; format names are registered names or ``CF_*`` constants."""
 
     platform = "windows"
+    user32: Any
+    kernel32: Any
 
     def __init__(self) -> None:
         if sys.platform != "win32":  # pragma: no cover - only built on Windows
