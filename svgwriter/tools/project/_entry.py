@@ -158,7 +158,7 @@ def resolve_theme(config: ProjectConfig, value: str, where: str) -> Theme:
         if not path.is_file():
             raise ProjectError(f"{config.source}: {where}: no file {value!r} in {config.root}")
         try:
-            return Theme.load(path)
+            return Theme.open(path)
         except ValueError as error:
             raise ProjectError(f"{path}: {error}") from None
     try:

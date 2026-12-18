@@ -13,7 +13,7 @@ from ..color.color import Color, parse_color
 from ._constants import CONDITIONAL, MAX_ARGUMENTS, MAX_ROUND_DIGITS
 from ._lexer import ExpressionError
 
-__all__ = ["FUNCTIONS", "Function", "Value", "arity", "kind"]
+__all__ = ["FUNCTIONS", "RENAMED", "Function", "Value", "arity", "current", "kind"]
 
 Value: TypeAlias = "bool | int | float | str | Color"
 """What an expression produces: a condition, a number, text or a color."""
@@ -114,7 +114,7 @@ FUNCTIONS: Final[Mapping[str, Function]] = MappingProxyType({
     "alpha": Function(2, 2, lambda a: _color(a, 0).with_alpha(_fraction(a, 1))),
     "saturate": Function(2, 2, lambda a: _color(a, 0).saturate(_fraction(a, 1))),
     "desaturate": Function(2, 2, lambda a: _color(a, 0).desaturate(_fraction(a, 1))),
-    "hue_shift": Function(2, 2, lambda a: _color(a, 0).hue_shift(_number(a, 1))),
+    "hue_rotate": Function(2, 2, lambda a: _color(a, 0).hue_rotate(_number(a, 1))),
     "complement": Function(1, 1, lambda a: _color(a, 0).complement()),
     "grayscale": Function(1, 1, lambda a: _color(a, 0).grayscale()),
     "invert": Function(1, 1, lambda a: _color(a, 0).invert()),
@@ -130,9 +130,18 @@ FUNCTIONS: Final[Mapping[str, Function]] = MappingProxyType({
 })
 
 
+RENAMED: Final[Mapping[str, str]] = MappingProxyType({"hue_shift": "hue_rotate"})
+"""Function names of theme files written for earlier versions, read as their current names."""
+
+
+def current(name: str) -> str:
+    """*name*, or the current name of a function an earlier version called *name*."""
+    return RENAMED.get(name, name)
+
+
 def arity(name: str) -> tuple[int, int] | None:
     """The fewest and most arguments of function *name*, or None if there is no such function."""
     if name == CONDITIONAL:
         return (3, 3)
-    function = FUNCTIONS.get(name)
+    function = FUNCTIONS.get(current(name))
     return None if function is None else (function.minimum, function.maximum)

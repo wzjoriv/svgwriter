@@ -73,22 +73,22 @@ class TestAngles:
     def test_spelled_units_construct_canonical_angles(self, unit, expected):
         assert svg.angle(1, unit).unit == expected and svg.Angle.from_string(f"1 {unit}").unit == expected
 
-    def test_wrap_diff_and_lerp(self):
+    def test_wrap_difference_and_interpolate(self):
         assert svg.deg(-90).wrap() == svg.deg(270) and svg.turn(2.5).wrap().value == pytest.approx(0.5)
-        assert svg.deg(350).diff(10).degrees == pytest.approx(20)
-        assert svg.deg(350).diff(10, ccw=True).degrees == pytest.approx(-340)
-        assert svg.deg(10).diff(350, ccw=False).degrees == pytest.approx(340)
-        assert svg.deg(350).lerp(10, 0.5).wrap().degrees == pytest.approx(0)
-        assert svg.deg(0).lerp(90, 0.5, ccw=True).degrees == pytest.approx(-135)
+        assert svg.deg(350).difference(10).degrees == pytest.approx(20)
+        assert svg.deg(350).difference(10, direction="counterclockwise").degrees == pytest.approx(-340)
+        assert svg.deg(10).difference(350, direction="clockwise").degrees == pytest.approx(340)
+        assert svg.deg(350).interpolate(10, 0.5).wrap().degrees == pytest.approx(0)
+        assert svg.deg(0).interpolate(90, 0.5, direction="counterclockwise").degrees == pytest.approx(-135)
 
-    def test_trigonometry_clamp_and_arclength(self):
+    def test_trigonometry_clamp_and_arc_length(self):
         assert svg.deg(30).sin() == pytest.approx(0.5) and svg.turn(0.5).cos() == pytest.approx(-1)
         assert svg.deg(45).tan() == pytest.approx(1)
         assert svg.deg(100).clamp(0, 90) == svg.deg(90) and svg.deg(-5).clamp(0, 90) == svg.deg(0)
         assert svg.deg(5).clamp(350, 20, circular=True) == svg.deg(5)
         assert svg.deg(100).clamp(350, 20, circular=True).degrees == pytest.approx(20)
         assert svg.deg(300).clamp(350, 20, circular=True).degrees == pytest.approx(350)
-        assert svg.rad(2).arclength(svg.mm(3)) == svg.mm(6) and svg.deg(-180).arclength(1).value == pytest.approx(math.pi)
+        assert svg.rad(2).arc_length(svg.mm(3)) == svg.mm(6) and svg.deg(-180).arc_length(1).value == pytest.approx(math.pi)
 
     def test_rotations_accept_angles(self):
         assert str(svg.rect(0, 0, 4, 2).rotate(svg.rad(math.pi / 2)).matrix) == "rotate(90 2 1)"

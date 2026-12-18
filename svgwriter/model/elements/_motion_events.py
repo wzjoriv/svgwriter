@@ -76,7 +76,7 @@ class EventStart:
         found = EVENTS.find(self.event)
         if found is None:
             return None
-        return found.back if self.back else found.svg
+        return found.back_event if self.back else found.svg_event
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
         """The ``begin`` text, such as ``key.click`` or ``key.mouseover+1s``; ``indefinite`` (resting state) when
@@ -135,7 +135,7 @@ class Triggered:
 
         self.motion = motion
         self.event = EVENTS.get(event.name if isinstance(event, Event) else event).name
-        self.back = EVENTS.get(self.event).back is not None
+        self.back = EVENTS.get(self.event).back_event is not None
         self.source = motion.element if source is None else source
         self.source.ensure_id()
 

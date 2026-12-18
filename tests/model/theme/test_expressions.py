@@ -42,7 +42,7 @@ class TestColors:
         ("alpha(oklch(62.8% 0.2577 29.23), 0.5)", svg.Color.from_string("oklch(62.8% 0.2577 29.23)").with_alpha(0.5)),
         ("saturate(hsl(200, 40%, 50%), 0.3)", svg.Color.from_string("hsl(200, 40%, 50%)").saturate(0.3)),
         ("desaturate(rgb(200 30 30 / 0.5), 0.3)", svg.Color.from_string("rgb(200 30 30 / 0.5)").desaturate(0.3)),
-        ("hue_shift(#ff0000, 120)", svg.Color.from_string("#ff0000").hue_shift(120)),
+        ("hue_rotate(#ff0000, 120)", svg.Color.from_string("#ff0000").hue_rotate(120)),
         ("complement(teal)", svg.Color.from_string("teal").complement()),
         ("grayscale(color(display-p3 1 0 0))", svg.Color.from_string("color(display-p3 1 0 0)").grayscale()),
         ("invert(device-cmyk(0 1 1 0))", svg.Color.from_string("device-cmyk(0 1 1 0)").invert()),
@@ -242,4 +242,8 @@ def test_errors_name_the_file(tmp_path: Path) -> None:
     path = tmp_path / "bad.toml"
     path.write_text('[palette]\naccent = "=lighten({palette.primary}, 5)"\n', encoding="utf-8")
     with pytest.raises(ThemeError, match=r"bad\.toml: palette\.accent: lighten\(\): argument 2"):
-        svg.Theme.load(path)
+        svg.Theme.open(path)
+
+
+def test_hue_shift_of_older_theme_files_still_reads() -> None:
+    assert palette_value("hue_shift(#ff0000, 120)") == svg.Color.from_string("#ff0000").hue_rotate(120)

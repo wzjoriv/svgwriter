@@ -119,7 +119,7 @@ class TestMatchesColor:
                     for a, b, w in zip(NAMES, others, weights, strict=True)]
         _same(mixed, expected)
 
-    @pytest.mark.parametrize("name", ["saturate", "tint", "hue_shift", "delta", "contrast"])
+    @pytest.mark.parametrize("name", ["saturate", "tint", "hue_rotate", "delta", "contrast"])
     def test_other_methods_run_colour_by_colour(self, name):
         colors = svg.Color(NAMES)
         argument = "navy" if name in ("delta", "contrast") else 0.3

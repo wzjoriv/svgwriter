@@ -7,7 +7,7 @@ the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subcla
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
 (``svg.registry.profile(name, path)``), events by a call
-(``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
+(``svg.registry.event(name, svg_event="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
 components (``svg.registry.component``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
 taken name raises an error naming its owner, built-in presets included; ``replace=True`` replaces one on
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogs
@@ -34,10 +34,8 @@ from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal import _presets
 from ..._internal._component import COMPONENTS as _COMPONENTS
-from ..._internal._presets import Event
 from ...model.color import PROFILES as _PROFILES
 from ...model.color import SPACES as _SPACES
-from ...model.color import Space
 
 animation: Final = _presets.ANIMATIONS
 shape: Final = _presets.SHAPES
@@ -81,8 +79,6 @@ _LAZY: Final = {
 }
 
 __all__ = [
-    "Event",
-    "Space",
     "animation",
     "callout",
     "clipboard_format",
@@ -113,6 +109,9 @@ __all__ = [
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 
+_MOVED = {"Event": "Event", "Space": "ColorSpaceDefinition"}
+"""Entry classes that live in ``svg.types``, for the error naming their place."""
+
 
 def __getattr__(name: str) -> Any:
     """The registries whose modules import later than this one (formats, themes, renderers, project presets)."""
@@ -124,7 +123,7 @@ def __getattr__(name: str) -> Any:
     import difflib
 
     close = difflib.get_close_matches(name, __all__, n=1)
-    hint = f"; did you mean {close[0]!r}?" if close else ""
+    hint = f"; it is svg.types.{_MOVED[name]}" if name in _MOVED else f"; did you mean {close[0]!r}?" if close else ""
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}{hint}")
 
 

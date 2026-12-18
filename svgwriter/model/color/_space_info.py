@@ -1,6 +1,6 @@
 """
 What each color space's channels are: names, nominal ranges and which one is a hue; the one table behind channel
-lookup by name, ``clip``, hue wrapping and hue interpolation.
+lookup by name, ``clamp``, hue wrapping and hue interpolation.
 
 Channel names, hue channels and RGB ranges come from ``lcms2`` (read on first use of a space, then kept); this
 module adds only what lcms2 does not know: long spellings such as ``"lightness"``, clip bounds of the open spaces,

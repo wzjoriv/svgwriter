@@ -176,12 +176,12 @@ click starts again); it has no hover or enter trigger. Still images, PDF, video 
 events show the resting state.
 
 Events live in `svg.registry.event`. Register one of your own with the SVG 1.1 event it starts on in SVG
-and HTML, and with `back=` the event that plays it back (`"hover"` has `back="mouseout"`). Formats map
+and HTML, and with `back_event=` the event that plays it back (`"hover"` has `back_event="mouseout"`). Formats map
 the events they support, and one a format can't express (an event registered without `svg=`, a hover in
 PowerPoint) keeps the resting state and is listed in the export's loss warning:
 
 ```python
-svg.registry.event("longpress", svg="mousedown")      # SVG and HTML start it on mousedown
+svg.registry.event("longpress", svg_event="mousedown")      # SVG and HTML start it on mousedown
 key.animate.on("longpress").fade_out(0.5, begin=0.6)
 print(key.children[-1].get("begin").event)           # longpress: your own format can map it
 svg.registry.event.unregister("longpress")

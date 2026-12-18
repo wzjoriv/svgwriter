@@ -1,5 +1,5 @@
 """
-Theme files: ``Theme.load``, ``save``, ``from_toml`` and ``to_toml``.
+Theme files: ``Theme.open``, ``save``, ``from_toml`` and ``to_toml``.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ class ThemeFiles:
     __slots__ = ()
 
     @classmethod
-    def load(cls, path: PathLike) -> Theme:
+    def open(cls, path: PathLike) -> Theme:
         """Read a TOML theme file (see :meth:`from_toml`).
 
         ``extends`` may name another theme file instead of a registered theme: a value ending in ``.toml``
@@ -52,7 +52,7 @@ class ThemeFiles:
         >>> with tempfile.TemporaryDirectory() as folder:
         ...     path = pathlib.Path(folder) / "night.toml"
         ...     svg.themes.get("dark").replace(name="night").save(path)
-        ...     svg.Theme.load(path).name
+        ...     svg.Theme.open(path).name
         'night'
 
         ``extends`` naming a sibling file:
@@ -60,7 +60,7 @@ class ThemeFiles:
         >>> with tempfile.TemporaryDirectory() as folder:
         ...     svg.themes.get("dark").replace(name="night").save(pathlib.Path(folder) / "night.toml")
         ...     _ = (pathlib.Path(folder) / "dim.toml").write_text('extends = "night.toml"\\n[palette]\\nprimary = "#336699"\\n')
-        ...     dim = svg.Theme.load(pathlib.Path(folder) / "dim.toml")
+        ...     dim = svg.Theme.open(pathlib.Path(folder) / "dim.toml")
         >>> dim.name, dim.palette["primary"].hex, dim.extends
         ('night', '#336699', 'night.toml')
         """
@@ -97,7 +97,7 @@ class ThemeFiles:
         ``[r, g, b, a]``: all floats from 0 to 1 or all integers from 0 to 255), ``{palette.name}``
         / ``{fonts.sizes.name}`` references and expressions marked with a leading ``=``; nothing in
         the file runs Python. ``fonts.family`` and ``fonts.monospace`` are a family name or a list
-        of font files (relative to the theme file when read with :meth:`load`), which become a
+        of font files (relative to the theme file when read with :meth:`open`), which become a
         :class:`~svgwriter.Typeface`.
 
         Parameters

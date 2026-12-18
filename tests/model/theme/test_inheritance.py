@@ -105,7 +105,7 @@ def test_theme_file_round_trip_keeps_own_values(tmp_path: Path) -> None:
     theme = LIGHT.replace(name="people", roles=MAN)
     path = tmp_path / "people.toml"
     theme.save(path)
-    again = svg.Theme.load(path)
+    again = svg.Theme.open(path)
     assert dict(again.roles["man.head"]) == {"fill": "#d2b48c"}
     assert again.style("man.head.smile") == theme.style("man.head.smile")
 

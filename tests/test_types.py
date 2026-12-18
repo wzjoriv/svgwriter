@@ -24,7 +24,7 @@ ALIASES = {
     "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
-    "TransformLike", "Units", "Update", "ViewBoxLike", "Visibility3D",
+    "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
 }
 
 ANY_ALLOWED = {
@@ -119,8 +119,12 @@ def test_animations_start_on_an_event_object():
     assert "r.click" in svg.io.to_string(rect)
 
 
+ENTRY_TYPES = {"ColorSpaceDefinition", "Event"}
+"""Classes a registry stores, built by hand to register one."""
+
+
 def test_types_exports_every_alias():
-    assert set(svg.types.__all__) == ALIASES
+    assert set(svg.types.__all__) == ALIASES | ENTRY_TYPES
     assert "types" in svg.__all__
     for name in ALIASES:
         assert getattr(svg.types, name) is not None

@@ -11,14 +11,14 @@ import pytest
 
 import svgwriter as svg
 
-Event = svg.registry.Event
+Event = svg.types.Event
 
 EVENTS = svg.registry.event
 
 
 @pytest.fixture
 def longpress():
-    yield EVENTS("longpress", svg="mousedown")
+    yield EVENTS("longpress", svg_event="mousedown")
     EVENTS.unregister("longpress")
 
 
@@ -45,7 +45,7 @@ def test_built_in_events_and_their_svg_tokens():
     assert {"mousemove", "activate", "DOMActivate", "load", "SVGLoad"} <= set(names)
     assert EVENTS.get("hover") == Event("hover", "mouseover", "mouseout")
     assert EVENTS.get("enter") == Event("enter", "mouseover")
-    assert EVENTS.get("blur").svg == "focusout" and EVENTS.get("mousemove").svg == "mousemove"
+    assert EVENTS.get("blur").svg_event == "focusout" and EVENTS.get("mousemove").svg_event == "mousemove"
     assert EVENTS.kind == "event" and EVENTS.group == "svgwriter.event"
     assert svg.registry.event is EVENTS
 
@@ -74,23 +74,23 @@ def test_unknown_events_suggest_the_closest_names(longpress):
 
 def test_taken_names_and_bad_names_are_refused():
     with pytest.raises(ValueError, match="already registered"):
-        EVENTS("click", svg="mouseup")
+        EVENTS("click", svg_event="mouseup")
     with pytest.raises(ValueError, match="single words"):
         EVENTS("long press")
-    with pytest.raises(ValueError, match="svg= takes an SVG event name"):
-        EVENTS("tap", svg="mouse down")
-    with pytest.raises(TypeError, match="svg.registry.Event"):
+    with pytest.raises(ValueError, match="svg_event= takes an SVG event name"):
+        EVENTS("tap", svg_event="mouse down")
+    with pytest.raises(TypeError, match="svg.types.Event"):
         EVENTS.register("mousedown", name="tap")  # type: ignore[arg-type]
 
 
 def test_replacing_a_built_in_changes_what_svg_writes():
-    EVENTS("hover", svg="mousemove", replace=True)
+    EVENTS("hover", svg_event="mousemove", replace=True)
     try:
         doc, _ = _keyed("hover")
         assert 'begin="key.mousemove+0.25s"' in str(doc)
     finally:
         EVENTS.unregister("hover")
-    assert EVENTS.get("hover").svg == "mouseover"
+    assert EVENTS.get("hover").svg_event == "mouseover"
 
 
 def test_register_takes_an_event_under_another_name():
@@ -158,7 +158,7 @@ def test_a_custom_format_reads_the_event_name(swipe):
 
 def test_plugins_load_from_entry_points(monkeypatch, tmp_path):
     (tmp_path / "svgwriter_tap.py").write_text(
-        "import svgwriter as svg\ntap = svg.registry.Event('tap', 'click')\n", encoding="utf-8")
+        "import svgwriter as svg\ntap = svg.types.Event('tap', 'click')\n", encoding="utf-8")
     monkeypatch.syspath_prepend(str(tmp_path))
     point = metadata.EntryPoint("tap", "svgwriter_tap:tap", EVENTS.group)
     monkeypatch.setattr(metadata, "entry_points", lambda group: [point] if group == EVENTS.group else [])

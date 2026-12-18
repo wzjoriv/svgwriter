@@ -201,7 +201,7 @@ def test_theme_files_accept_font_files(tmp_path, family):
     path = tmp_path / "brand.toml"
     path.write_text(f'name = "brand"\n[fonts]\nfamily = ["{family[0].name}", "{family[1].name}"]\n',
                     encoding="utf-8")
-    theme = svg.Theme.load(path)
+    theme = svg.Theme.open(path)
     assert isinstance(theme.fonts.family, svg.Typeface) and len(theme.fonts.family) == 2
     assert theme.fonts.lookup("family") == "SvgwProbe"
     assert f'family = ["{family[0].name}", "{family[1].name}"]' in theme.to_toml()

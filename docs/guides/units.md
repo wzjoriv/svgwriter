@@ -199,14 +199,14 @@ A point read from an element counts lengths in that element's user units, so on 
 user units, and a point with no page converts at 96 per inch.
 
 Angles have helpers for direction work. Positive angles turn from +x towards +y, clockwise on screen;
-`ccw=True` asks for the counter-clockwise way round:
+`direction="counterclockwise"` asks for the counter-clockwise way round:
 
 ```python
 heading = svg.deg(350)
-print(heading.diff(10), heading.diff(10, ccw=True))   # 20deg, -340deg (shortest arc, then forced)
-print(heading.lerp(10, 0.5).wrap(), svg.deg(-90).wrap())   # 0deg, 270deg
+print(heading.difference(10), heading.difference(10, direction="counterclockwise"))   # 20deg, -340deg (shortest arc, then forced)
+print(heading.interpolate(10, 0.5).wrap(), svg.deg(-90).wrap())   # 0deg, 270deg
 print(svg.deg(30).sin(), svg.deg(100).clamp(0, 90), svg.deg(100).clamp(350, 20, circular=True))
-print(svg.turn(0.25).arclength(svg.mm(20)))            # 31.4159mm
+print(svg.turn(0.25).arc_length(svg.mm(20)))            # 31.4159mm
 ```
 
 ## Arrays of lengths and angles

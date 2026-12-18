@@ -293,7 +293,7 @@ def apply_theme(doc: Document, theme: str | Path | Theme = "light", *, role: str
 
     try:
         if isinstance(theme, Path) or isinstance(theme, str) and theme.endswith(".toml"):
-            chosen = Theme.load(Path(theme).expanduser())
+            chosen = Theme.open(Path(theme).expanduser())
         else:
             chosen = Theme.of(theme)
     except (ValueError, OSError, KeyError) as error:

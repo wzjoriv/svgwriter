@@ -120,7 +120,7 @@ class TestMix:
 class TestAdjust:
     def test_hue_and_saturation(self) -> None:
         red = svg.Color.from_string("red")
-        assert red.hue_shift(240).hex == "#0000ff" and red.complement().hex == "#00ffff"
+        assert red.hue_rotate(240).hex == "#0000ff" and red.complement().hex == "#00ffff"
         assert red.desaturate(1).hex == "#808080" and red.desaturate(1).saturate(1).hex == RED
 
     def test_grey_and_invert(self) -> None:

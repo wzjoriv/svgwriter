@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._typing import Opacity, SpreadMethod, Units
+from ...._internal._typing import CoordinateUnits, Opacity, SpreadMethod
 from ...pathdata.data import BBox
 from .._behavior import (
     user_units,
@@ -78,7 +78,7 @@ class RadialGradient(Gradient, tag="radialGradient"):
         r: LengthLike | None = None,
         fx: LengthLike | None = None,
         fy: LengthLike | None = None,
-        gradient_units: Units | None = None,
+        gradient_units: CoordinateUnits | None = None,
         spread_method: SpreadMethod | None = None,
         transform: TransformLike | None = None,
         anchor: Pivot | None = None,

@@ -78,7 +78,7 @@ A package adds entries for everyone who installs it through entry points in the 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.animation` | a keyframe animation `f(motion, *, option=default) -> Motion`, or with `per_frame=True` a per-frame one `f(element, seconds, *, option=default)` | `el.animate.<name>()` | {doc}`../guides/extending/motion` |
-| `svg.registry.event` | an `svg.registry.Event`: a name and the SVG 1.1 event it starts on (`svg.registry.event(name, svg="mousedown")`) | `el.animate.on(name)` | {doc}`../guides/extending/motion` |
+| `svg.registry.event` | an `svg.types.Event`: a name and the SVG 1.1 event it starts on (`svg.registry.event(name, svg_event="mousedown")`) | `el.animate.on(name)` | {doc}`../guides/extending/motion` |
 | `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer | `el.interact.<name>()`, `svg.interactions` | {doc}`../guides/extending/drawing` |
 | `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` (a class) or `attribute=` (names) | `svg.ops.interpolate`, `el.animate.tween`, morphs | {doc}`../guides/extending/motion` |
 
@@ -103,7 +103,7 @@ A package adds entries for everyone who installs it through entry points in the 
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.color_space` | an `svg.registry.Space`: conversions to and from CIE XYZ (D65) and channel names (`svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)`), or a 3-channel ICC profile (`profile=`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array`; `svg.colors.spaces` | {doc}`../guides/colors-and-images` |
+| `svg.registry.color_space` | an `svg.types.ColorSpaceDefinition`: conversions to and from CIE XYZ (D65) and channel names (`svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)`), or a 3-channel ICC profile (`profile=`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array`; `svg.colors.spaces` | {doc}`../guides/colors-and-images` |
 | `svg.registry.profile` | an ICC profile: a path, bytes or `lcms2.Profile`, read on first use (`svg.registry.profile(name, profile)`) | every `profile=` and `icc=`: `Color(..., profile=)`, `color.to(profile=)`, `doc.save(..., icc=)`, PDF/X output intents; `svg.colors.profiles` | {doc}`../guides/colors-and-images` |
 
 **Tools**

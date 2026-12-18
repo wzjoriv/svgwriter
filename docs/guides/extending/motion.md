@@ -58,7 +58,7 @@ Custom events register by name with the SVG 1.1 event they start on; see
 [Animation](../animation.md#started-by-a-click-or-hover).
 
 ```python
-svg.registry.event("longpress", svg="mousedown")
+svg.registry.event("longpress", svg_event="mousedown")
 doc = svg.Document(60, 60)
 doc.circle(30, 30, 20)
 doc[0].animate.on("longpress").fade_out()

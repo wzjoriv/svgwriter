@@ -106,7 +106,7 @@ def test_unregistering_forgets_the_space(doubled):
 
 
 def test_add_takes_a_space():
-    space = svg.registry.Space("halved", to_xyz=lambda v: v * 2, from_xyz=lambda v: v / 2, channels=("x", "y", "z"))
+    space = svg.types.ColorSpaceDefinition("halved", to_xyz=lambda v: v * 2, from_xyz=lambda v: v / 2, channels=("x", "y", "z"))
     svg.registry.color_space.add("halved", space)
     try:
         assert svg.Color("white").to("halved").channels[1] == pytest.approx(0.5)
@@ -175,7 +175,7 @@ def test_catalogues_browse_and_do_not_register():
 
 
 def test_register_forms(tmp_path):
-    space = svg.registry.Space("tripled", to_xyz=lambda v: v / 3, from_xyz=lambda v: v * 3, channels=("x", "y", "z"))
+    space = svg.types.ColorSpaceDefinition("tripled", to_xyz=lambda v: v / 3, from_xyz=lambda v: v * 3, channels=("x", "y", "z"))
     svg.registry.color_space.register(space)
     path = tmp_path / "cmyk.icc"
     path.write_bytes(Profile.from_space(spaces.cmyk).to_bytes())

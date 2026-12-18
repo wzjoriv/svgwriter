@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._typing import Opacity, Self, SpreadMethod, Units
+from ...._internal._typing import CoordinateUnits, Opacity, Self, SpreadMethod
 from ...pathdata.data import BBox
 from .._behavior import (
     user_units,
@@ -74,7 +74,7 @@ class LinearGradient(Gradient, tag="linearGradient"):
         y1: LengthLike | None = None,
         x2: LengthLike | None = None,
         y2: LengthLike | None = None,
-        gradient_units: Units | None = None,
+        gradient_units: CoordinateUnits | None = None,
         spread_method: SpreadMethod | None = None,
         transform: TransformLike | None = None,
         anchor: Pivot | None = None,

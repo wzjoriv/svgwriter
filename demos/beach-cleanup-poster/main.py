@@ -56,7 +56,7 @@ def poster(doc: svg.Document, *, theme: str = "project", hue: float = 0, title: 
         doc.theme = doc.theme.replace(palette=themes[theme])
     if hue:
         palette = doc.theme.palette
-        doc.theme = doc.theme.replace(palette={name: palette[name].hue_shift(hue) for name in ACCENTS})
+        doc.theme = doc.theme.replace(palette={name: palette[name].hue_rotate(hue) for name in ACCENTS})
     box = doc.root.get("viewBox")
     width, height = box.width, box.height
     doc.rect(0, 0, width, height).as_role("background")

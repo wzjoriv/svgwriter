@@ -543,7 +543,7 @@ tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badg
 | `mix(a, b, weight?, space?, hue?)` | `a` blended toward `b` by `weight` (default 0.5) in a CSS `color-mix()` space: `'srgb'` (default), `'srgb-linear'`, `'display-p3'`, `'a98-rgb'`, `'rec2020'`, `'lab'`, `'oklab'`, `'xyz'`, `'xyz-d50'`, `'hsl'`, `'hwb'`, `'lch'` or `'oklch'`; `hue` is `'shorter'` (default), `'longer'`, `'increasing'` or `'decreasing'` |
 | `alpha(c, a)` | `c` with opacity `a` |
 | `saturate(c, amount)`, `desaturate(c, amount)` | HSL saturation raised or lowered |
-| `hue_shift(c, degrees)`, `complement(c)` | hue turned by `degrees`, or by 180 |
+| `hue_rotate(c, degrees)`, `complement(c)` | hue turned by `degrees`, or by 180 |
 | `grayscale(c)`, `invert(c)` | gray of the same luminance; inverted channels |
 | `luminance(c)` | WCAG relative luminance, 0 to 1 |
 | `contrast(a, b)` | WCAG contrast ratio, 1 to 21 |
@@ -664,7 +664,7 @@ print(figure.theme.name, svg.Theme.current().name)
 
 ## Theme files
 
-`theme.save(path)` writes TOML and `svg.Theme.load(path)` reads it. A file extends a registered theme
+`theme.save(path)` writes TOML and `svg.Theme.open(path)` reads it. A file extends a registered theme
 (`light` unless `extends` says otherwise) and holds only literals, references and
 [expressions](#expressions); nothing in it runs.
 
@@ -699,7 +699,7 @@ files, relative to the theme file, loaded as an `svg.Typeface` (see [Typography]
 `extends` may also name another theme file: a value ending in `.toml` is a path relative to the file
 that holds it, so a dark variant repeats nothing it shares with the main theme. Files chain (a file can
 extend a file that extends `paper`), and a cycle is an error naming every file in it. Only
-`svg.Theme.load` reads such files, since `from_toml` has no folder to resolve against.
+`svg.Theme.open` reads such files, since `from_toml` has no folder to resolve against.
 
 `extends` also takes a list, applied in order with later entries winning: `extends = ["dark", "roles.toml"]`
 starts from `dark`, then lays `roles.toml` (a built-in theme name or a `.toml` path relative to the file)

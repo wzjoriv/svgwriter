@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._typing import Units
+from ...._internal._typing import CoordinateUnits
 from ...pathdata.data import BBox, PathData
 from .._behavior import (
     ConditionalAttributes,
@@ -84,7 +84,7 @@ class ClipPath(
     def __init__(
         self,
         *children: Child,
-        clip_path_units: Units | None = None,
+        clip_path_units: CoordinateUnits | None = None,
         transform: TransformLike | None = None,
         anchor: Pivot | None = None,
         fill: PaintLike = None,
@@ -267,8 +267,8 @@ class Mask(
     def __init__(
         self,
         *children: Child,
-        mask_units: Units | None = None,
-        mask_content_units: Units | None = None,
+        mask_units: CoordinateUnits | None = None,
+        mask_content_units: CoordinateUnits | None = None,
         x: LengthLike | None = None,
         y: LengthLike | None = None,
         width: LengthLike | None = None,

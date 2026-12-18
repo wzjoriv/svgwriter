@@ -92,9 +92,9 @@ def test_decorator_and_call_forms(kind: str) -> None:
 
 
 def test_events_register_by_call() -> None:
-    event = svg.registry.event("zz-tap", svg="click")
+    event = svg.registry.event("zz-tap", svg_event="click")
     try:
-        assert event == svg.registry.Event("zz-tap", "click") and svg.registry.event.get("zz-tap") is event
+        assert event == svg.types.Event("zz-tap", "click") and svg.registry.event.get("zz-tap") is event
     finally:
         svg.registry.event.unregister("zz-tap")
 
@@ -122,8 +122,8 @@ def test_plugins_load_from_entry_points(kind: str, monkeypatch: pytest.MonkeyPat
         registry.unregister("zz_plugin")
 
 
-def test_the_namespace_lists_only_the_registries_and_entry_types() -> None:
+def test_the_namespace_lists_only_the_registries() -> None:
     names = set(dir(svg.registry))
     assert names == {*KINDS, "callout", "clipboard_format", "component", "format", "project_preset", "renderer", "theme", "color_space",
-                     "profile", "Event", "Space"}
-    assert all(name.islower() or name in ("Event", "Space") for name in names)
+                     "profile"}
+    assert all(name.islower() for name in names)

@@ -31,7 +31,7 @@ from ._constants import (
     WHITE_POINT_ROOT,
 )
 
-__all__ = ["PROFILES", "SPACES", "ProfileRegistry", "Space", "SpaceRegistry"]
+__all__ = ["PROFILES", "SPACES", "ProfileRegistry", "ColorSpaceDefinition", "SpaceRegistry"]
 
 if TYPE_CHECKING:
     import numpy as np
@@ -45,7 +45,7 @@ Range = tuple[float | None, float | None]
 
 
 @dataclass(frozen=True)
-class Space(Drawable):
+class ColorSpaceDefinition(Drawable):
     """A color space: how its three channels convert to and from CIE XYZ (D65), and what they are called.
 
     Parameters
@@ -58,7 +58,7 @@ class Space(Drawable):
     channels : sequence of str
         The three channel names, as ``color.space.channels`` lists them and image channel lookups take them.
     ranges : sequence of (float or None, float or None), optional
-        Each channel's nominal ``(low, high)`` for ``clip``; None leaves an end open. Defaults to None, all
+        Each channel's nominal ``(low, high)`` for ``clamp``; None leaves an end open. Defaults to None, all
         open.
     hue : int, optional
         The index of a hue channel in degrees, which mixing interpolates round the wheel. Defaults to None.
@@ -71,7 +71,7 @@ class Space(Drawable):
     >>> import numpy as np
     >>> import svgwriter as svg
     >>> scale = np.array([2.0, 2.0, 2.0])
-    >>> double = svg.registry.Space("double-xyz", to_xyz=lambda v: v / scale, from_xyz=lambda v: v * scale,
+    >>> double = svg.types.ColorSpaceDefinition("double-xyz", to_xyz=lambda v: v / scale, from_xyz=lambda v: v * scale,
     ...                           channels=("x", "y", "z"))
     >>> double.channels
     ('x', 'y', 'z')
@@ -110,15 +110,15 @@ class Space(Drawable):
             object.__setattr__(self, "ranges", tuple((low, high) for low, high in self.ranges))
 
 
-class SpaceRegistry(Registry[Space]):
+class SpaceRegistry(Registry[ColorSpaceDefinition]):
     """Color spaces by name: the CSS ones built in, and your own, defined by their conversion to XYZ.
 
     Register a space with a call, ``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=, ranges=, hue=,
-    css=)``, or with ``add(name, space)`` for a :class:`Space` you made. Its name then works everywhere a
+    css=)``, or with ``add(name, space)`` for a :class:`ColorSpaceDefinition` you made. Its name then works everywhere a
     space is taken: ``Color(values, space=name)``, ``color.to(name)``, ``mix``/``tint``/``shade``
     ``space=``, :func:`~svgwriter.colors.convert_array` and gradients of colors in it. ``to_css()`` writes
     such a color in its ``css`` fallback space; ``svg.colors.spaces`` browses them. Built-in spaces cannot be replaced or removed. Packages add
-    spaces through the ``svgwriter.color_space`` entry-point group, whose object is a :class:`Space`.
+    spaces through the ``svgwriter.color_space`` entry-point group, whose object is a :class:`ColorSpaceDefinition`.
 
     Examples
     --------
@@ -137,7 +137,7 @@ class SpaceRegistry(Registry[Space]):
     def __call__(self, name: str, *, to_xyz: ArrayConvert | None = None,  # type: ignore[override]
                  from_xyz: ArrayConvert | None = None, channels: Sequence[str] | None = None,
                  ranges: Sequence[Range] | None = None, hue: int | None = None, css: str = CSS_FALLBACK_SPACE,
-                 profile: ProfileLike | None = None, replace: bool = False) -> Space:
+                 profile: ProfileLike | None = None, replace: bool = False) -> ColorSpaceDefinition:
         """Register the space *name* and return it: from its conversions, or from a 3-channel ICC profile.
 
         Parameters
@@ -150,7 +150,7 @@ class SpaceRegistry(Registry[Space]):
         channels : sequence of str, optional
             The three channel names. Required unless `profile` is given, which names them itself.
         ranges : sequence of (float or None, float or None), optional
-            Each channel's ``(low, high)`` for ``clip``. Defaults to None: all open, or the profile's ranges.
+            Each channel's ``(low, high)`` for ``clamp``. Defaults to None: all open, or the profile's ranges.
         profile : str, os.PathLike, bytes or lcms2.Profile, optional
             A 3-channel ICC profile (RGB, Lab, ...) whose values the space holds: a path, its bytes, a loaded
             profile or a name from ``svg.colors.profiles``. LittleCMS converts through the profile's D50
@@ -164,7 +164,7 @@ class SpaceRegistry(Registry[Space]):
 
         Returns
         -------
-        Space
+        ColorSpaceDefinition
             The registered space.
 
         Raises
@@ -189,18 +189,18 @@ class SpaceRegistry(Registry[Space]):
         elif to_xyz is None or from_xyz is None or channels is None:
             raise TypeError("a colour space needs to_xyz=, from_xyz= and channels=, or profile=")
         else:
-            space = Space(name, to_xyz, from_xyz, tuple(channels), None if ranges is None else tuple(ranges), hue, css)
+            space = ColorSpaceDefinition(name, to_xyz, from_xyz, tuple(channels), None if ranges is None else tuple(ranges), hue, css)
         return self.add(name, space, replace=replace)
 
     def name_of(self, item: object) -> str:
-        if isinstance(item, Space):
+        if isinstance(item, ColorSpaceDefinition):
             return item.name
         raise TypeError("colour spaces register as svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)")
 
-    def add(self, name: str, item: Space, *, replace: bool = False) -> Space:
-        """Store the :class:`Space` *item* as *name* and make every ``space=`` take it."""
-        if not isinstance(item, Space):
-            raise TypeError(f"a colour space is a svg.registry.Space, not {type(item).__name__}")
+    def add(self, name: str, item: ColorSpaceDefinition, *, replace: bool = False) -> ColorSpaceDefinition:
+        """Store the :class:`ColorSpaceDefinition` *item* as *name* and make every ``space=`` take it."""
+        if not isinstance(item, ColorSpaceDefinition):
+            raise TypeError(f"a colour space is a svg.types.ColorSpaceDefinition, not {type(item).__name__}")
         key = name.replace("_", "-").lower()
         self._builtins()
         if key in self.builtins or key in COLOR_SPACE_NAMES:
@@ -214,7 +214,7 @@ class SpaceRegistry(Registry[Space]):
         install(key, stored)
         return stored
 
-    def unregister(self, name: str) -> Space:
+    def unregister(self, name: str) -> ColorSpaceDefinition:
         key = name.replace("_", "-").lower()
         removed = super().unregister(key)
         from ._spaces import uninstall
@@ -222,7 +222,7 @@ class SpaceRegistry(Registry[Space]):
         uninstall(key)
         return removed
 
-    def restore(self, state: dict[str, Space]) -> None:
+    def restore(self, state: dict[str, ColorSpaceDefinition]) -> None:
         from ._spaces import install, uninstall
 
         for name in self.user:
@@ -234,8 +234,8 @@ class SpaceRegistry(Registry[Space]):
 
 def profile_space(name: str, profile: Any, channels: Sequence[str] | None = None,
                   ranges: Sequence[Range] | None = None, hue: int | None = None,
-                  css: str = CSS_FALLBACK_SPACE) -> Space:
-    """The :class:`Space` of the values of a 3-channel ICC *profile*, converted by LittleCMS.
+                  css: str = CSS_FALLBACK_SPACE) -> ColorSpaceDefinition:
+    """The :class:`ColorSpaceDefinition` of the values of a 3-channel ICC *profile*, converted by LittleCMS.
 
     Examples
     --------
@@ -271,11 +271,11 @@ def profile_space(name: str, profile: Any, channels: Sequence[str] | None = None
         return apply(xyz, loaded, np.asarray(values, dtype=float), intent=PROFILE_SPACE_INTENT)
 
     domain = tuple((float(low), float(high)) for low, high in normalized_domain(loaded))
-    return Space(name, to_xyz, from_xyz, tuple(channels or names), tuple(ranges) if ranges is not None else domain,
+    return ColorSpaceDefinition(name, to_xyz, from_xyz, tuple(channels or names), tuple(ranges) if ranges is not None else domain,
                  hue, css)
 
 
-def _check(name: str, space: Space) -> None:
+def _check(name: str, space: ColorSpaceDefinition) -> None:
     if len(space.channels) != COLOR_CHANNELS:
         raise ValueError(f"colour space {name!r} needs {COLOR_CHANNELS} channel names, got {len(space.channels)}")
     if space.ranges is not None and len(space.ranges) != COLOR_CHANNELS:
@@ -288,22 +288,22 @@ def _check(name: str, space: Space) -> None:
         raise TypeError("to_xyz and from_xyz must be functions of a (..., 3) array")
 
 
-def _css_entry(name: str) -> Space:
+def _css_entry(name: str) -> ColorSpaceDefinition:
     from ._space_arrays import convert_array
     from ._space_info import SPACE_INFO
 
     info = SPACE_INFO[name]
-    return Space(name, lambda values: convert_array(values, name, WHITE_POINT_ROOT),
+    return ColorSpaceDefinition(name, lambda values: convert_array(values, name, WHITE_POINT_ROOT),
                  lambda values: convert_array(values, WHITE_POINT_ROOT, name),
                  tuple(names[0] for names in info.names), info.ranges, info.hue, name)
 
 
-def _cmyk_entry() -> Space:
+def _cmyk_entry() -> ColorSpaceDefinition:
     from ._device import convert_channels
     from ._space import CMYK, css_space
 
     xyz = css_space(WHITE_POINT_ROOT)
-    return Space("cmyk", lambda values: convert_channels(np.asarray(values, dtype=float), CMYK, xyz),
+    return ColorSpaceDefinition("cmyk", lambda values: convert_channels(np.asarray(values, dtype=float), CMYK, xyz),
                  lambda values: convert_channels(np.asarray(values, dtype=float), xyz, CMYK),
                  CMYK_CHANNELS, ((0.0, 1.0),) * len(CMYK_CHANNELS), None, CSS_FALLBACK_SPACE)
 

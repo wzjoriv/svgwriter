@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from ...._internal._typing import Opacity, SpreadMethod, Units
+from ...._internal._typing import CoordinateUnits, Opacity, SpreadMethod
 from .._behavior import (
     CoreAttributes,
     ExternalResourcesAttribute,
@@ -235,7 +235,7 @@ class Gradient(
     def __init__(
         self,
         *stops: Stop,
-        gradient_units: Units | None = None,
+        gradient_units: CoordinateUnits | None = None,
         spread_method: SpreadMethod | None = None,
         **kwargs: Any,
     ) -> None:

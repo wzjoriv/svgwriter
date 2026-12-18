@@ -112,12 +112,12 @@ class ColorTones(ColorChannels):
 
         return self.mix(Color(0.0, 0.0, 0.0, self.a), amount, space=space)  # type: ignore[attr-defined, no-any-return]
 
-    def posterize(self, steps: int, *, space: ColorSpaceName = "srgb") -> Color:
-        """Round every channel to one of `steps` evenly spaced levels.
+    def posterize(self, levels: int, *, space: ColorSpaceName = "srgb") -> Color:
+        """Round every channel to one of `levels` evenly spaced values.
 
         Parameters
         ----------
-        steps : int
+        levels : int
             Levels per channel, at least 2; 2 leaves only 0 and 1.
         space : str, optional
             The RGB space whose channels are rounded: ``"srgb"``, ``"srgb-linear"``, ``"display-p3"``,
@@ -131,7 +131,7 @@ class ColorTones(ColorChannels):
         Raises
         ------
         ValueError
-            If `steps` is below 2, or `space` is not an RGB space.
+            If `levels` is below 2, or `space` is not an RGB space.
 
         Examples
         --------
@@ -143,9 +143,9 @@ class ColorTones(ColorChannels):
         >>> Color.from_string("#5a9ad0").posterize(2, space="srgb-linear").hex
         '#0000ff'
         """
-        if steps < MIN_POSTERIZE_STEPS:
-            raise ValueError(f"posterize needs at least {MIN_POSTERIZE_STEPS} steps, got {steps}")
-        top = steps - 1
+        if levels < MIN_POSTERIZE_STEPS:
+            raise ValueError(f"posterize needs at least {MIN_POSTERIZE_STEPS} levels, got {levels}")
+        top = levels - 1
         return self._per_channel(space, lambda v: (round(v[0] * top) / top, round(v[1] * top) / top,
                                                    round(v[2] * top) / top))
 

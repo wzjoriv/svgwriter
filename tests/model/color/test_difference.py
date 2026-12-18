@@ -53,11 +53,11 @@ def test_ciede2000_matches_the_sharma_reference_pairs(first, second, expected):
 @pytest.mark.parametrize(("first", "second", "expected"), SHARMA_2005)
 def test_delta_e2000_compares_lab_colors_exactly(first, second, expected):
     a, b = svg.Color(first, space="lab"), svg.Color(second, space="lab")
-    assert a.delta_e2000(b) == pytest.approx(expected, abs=1e-4)
+    assert a.delta(b, formula="2000") == pytest.approx(expected, abs=1e-4)
 
 
 def test_identical_colors_have_no_difference():
-    assert svg.Color.from_string("teal").delta_e2000("teal") == 0
+    assert svg.Color.from_string("teal").delta("teal", formula="2000") == 0
     assert svg.Color.from_string("teal").delta("#008080") == 0
 
 
