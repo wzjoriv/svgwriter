@@ -34,6 +34,7 @@ from ._eps_text import (
     _set_font,
     _show,
     _widthshow,
+    _xshow,
     _xyshow,
 )
 from ._reading import Outline, Shape, cmyk_to_rgb
@@ -218,6 +219,7 @@ OPERATORS: Final[dict[str, Callable[[_Machine, int], object]]] = {
     "ashow": _ashow,
     "widthshow": _widthshow,
     "awidthshow": _awidthshow,
+    "xshow": _xshow,
     "xyshow": _xyshow,
     "moveto": lambda m, _: m.outline.move(m.state.ctm, *m.pop(2)),
     "lineto": lambda m, _: m.outline.line(m.state.ctm, *m.pop(2)),
