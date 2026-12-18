@@ -177,7 +177,9 @@ def concealed(leaves: list[Element]) -> Generator[None, None, None]:
 
 
 def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -> None:
-    """Paint *image* clipped to its viewport, with transforms, opacity, aspect ratio, clip and mask.
+    """Paint *image* clipped to its viewport, with transforms, opacity, aspect ratio, clips and masks.
+
+    Clips and masks of its ancestors apply too, each in its ancestor's user space.
 
     Filters are applied by ``draw_filtered``, which calls this for the unfiltered picture.
 
@@ -206,14 +208,21 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     premultiplied = np.concatenate([rgba[..., :3] * rgba[..., 3:], rgba[..., 3:]], axis=-1)
     pixels = np.ascontiguousarray(np.clip(np.rint(premultiplied * CHANNEL_MAX), 0, CHANNEL_MAX).astype(np.uint8))
     picture = skia.Image.fromarray(pixels, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+    from ._canvas import paint_svg
+
     canvas.save()
     canvas.concat(skia_matrix(view))
+    group_masks: list[tuple[Element, skia.Matrix]] = []
     for node in _chain(image, root):
         if isinstance(node, Transformable):
             canvas.concat(skia_matrix(node.matrix))
         clip = clip_outline(node)
         if clip is not None:
             canvas.clipPath(to_skia(clip), doAntiAlias=True)
+        group_mask = referenced(node, "mask") if node is not image else None
+        if group_mask is not None:  # an ancestor's mask: masks the picture in that ancestor's user space
+            group_masks.append((group_mask, canvas.getTotalMatrix()))
+            canvas.saveLayer(None, skia.Paint())
     mask = referenced(image, "mask")
     canvas.saveLayer(None, skia.Paint())
     m = image_matrix(image)
@@ -229,8 +238,12 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     canvas.drawImage(picture, 0, 0, sampling, paint)
     canvas.restore()
     if mask is not None:
-        from ._canvas import paint_svg
-
         paint_mask(canvas, mask, paint_svg)
     canvas.restore()
+    for group_mask, matrix in reversed(group_masks):
+        canvas.save()
+        canvas.setMatrix(matrix)
+        paint_mask(canvas, group_mask, paint_svg)
+        canvas.restore()
+        canvas.restore()
     canvas.restore()
