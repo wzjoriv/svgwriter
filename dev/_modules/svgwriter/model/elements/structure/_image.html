@@ -503,7 +503,7 @@
 <span class="sd">    alpha : array or float, optional</span>
 <span class="sd">        Separate alpha, broadcastable to ``(H, W)``. Defaults to None.</span>
 <span class="sd">    space : str, optional</span>
-<span class="sd">        The colour space of an array `source`: a CSS space such as ``"display-p3"``, ``"lab"`` or</span>
+<span class="sd">        The color space of an array `source`: a CSS space such as ``"display-p3"``, ``"lab"`` or</span>
 <span class="sd">        ``"oklch"`` in its CSS units, or ``"cmyk"``; see :meth:`Pixels.from_array`. Pixels are</span>
 <span class="sd">        stored as sRGB. Defaults to ``"srgb"``.</span>
 <span class="sd">    profile : bytes, optional</span>
@@ -527,7 +527,7 @@
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    The channels are stored as ``float32`` ``(H, W, C)`` sRGB (``C`` is 1 for grayscale,</span>
-<span class="sd">    else 3; read with :meth:`to_array`), kept unclipped so colours outside the sRGB gamut survive edits</span>
+<span class="sd">    else 3; read with :meth:`to_array`), kept unclipped so colors outside the sRGB gamut survive edits</span>
 <span class="sd">    until the pixels are encoded, and ``alpha`` is the scalar ``1.0`` when fully opaque, else a float or a</span>
 <span class="sd">    ``float32`` array that broadcasts against the pixels, kept in the shape</span>
 <span class="sd">    given (a row, column or full grid). :attr:`color` is the pixels as a ``(H, W)``</span>
@@ -892,12 +892,12 @@
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Image.to_array">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">space</span><span class="p">:</span> <span class="n">PixelSpace</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Read the pixels back as an array in a colour space.</span>
+<span class="w">        </span><span class="sd">"""Read the pixels back as an array in a color space.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        space : str, optional</span>
-<span class="sd">            A CSS colour space such as ``"oklch"`` or ``"lab"``, or ``"cmyk"``. Defaults to None, the</span>
+<span class="sd">            A CSS color space such as ``"oklch"`` or ``"lab"``, or ``"cmyk"``. Defaults to None, the</span>
 <span class="sd">            pixels' own space: the stored channels (one for grayscale sRGB).</span>
 <span class="sd">        alpha : bool, optional</span>
 <span class="sd">            Append alpha as the last channel. Defaults to False.</span>

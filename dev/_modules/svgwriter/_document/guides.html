@@ -466,7 +466,7 @@
 <span class="sd">    label : str, optional</span>
 <span class="sd">        The name shown next to the guide. Defaults to None.</span>
 <span class="sd">    color : str, optional</span>
-<span class="sd">        Guide colour, as Inkscape writes it (``"#0000ff"``). Defaults to None.</span>
+<span class="sd">        Guide color, as Inkscape writes it (``"#0000ff"``). Defaults to None.</span>
 <span class="sd">    locked : bool, optional</span>
 <span class="sd">        Whether the guide can be dragged. Defaults to False.</span>
 
@@ -495,7 +495,7 @@
     <span class="n">locked</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The line through its point at its angle, labelled (``doc.add(guide)``, notebook display)."""</span>
+<span class="w">        </span><span class="sd">"""The line through its point at its angle, labeled (``doc.add(guide)``, notebook display)."""</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._handle_previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">guide_picture</span>
 
         <span class="k">return</span> <span class="n">guide_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>

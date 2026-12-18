@@ -465,7 +465,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">is_color</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Whether *value* is a :class:`~svgwriter.Color` or a ``#``-colour string."""</span>
+<span class="w">    </span><span class="sd">"""Whether *value* is a :class:`~svgwriter.Color` or a ``#``-color string."""</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Color</span><span class="p">):</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
@@ -519,12 +519,12 @@
 <span class="sd">    a :class:`Control`                           itself</span>
 <span class="sd">    ``True`` / ``False``                         :class:`Toggle`</span>
 <span class="sd">    ``(0, 10)``, ``(0, 1, 0.1)``                 :class:`Slider` (:class:`IntSlider` for ints)</span>
-<span class="sd">    ``(svg.mm(0), svg.mm(20))``                  :class:`Slider` in millimetres</span>
+<span class="sd">    ``(svg.mm(0), svg.mm(20))``                  :class:`Slider` in millimeters</span>
 <span class="sd">    ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value, at least 100 (1 for a fraction)</span>
 <span class="sd">    ``"#ff6347"``, a :class:`~svgwriter.Color`   :class:`ColorPicker`</span>
 <span class="sd">    any other str                                :class:`Text`</span>
 <span class="sd">    ``["a", "b"]``, ``{"label": value}``         :class:`Segmented` up to 4 options, else :class:`Dropdown`</span>
-<span class="sd">    a list of colours                            :class:`Swatches`</span>
+<span class="sd">    a list of colors                             :class:`Swatches`</span>
 <span class="sd">    ===========================================  ==========================================</span>
 
 <span class="sd">    Parameters</span>
@@ -700,7 +700,7 @@
 <div class="viewcode-block" id="controls_of">
 <a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.controls_of">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">controls_of</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">infer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">specs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Control</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""The controls of *function*: those declared with :func:`controls`, then *specs*, labelled by name.</span>
+<span class="w">    </span><span class="sd">"""The controls of *function*: those declared with :func:`controls`, then *specs*, labeled by name.</span>
 
 <span class="sd">    With *infer*, controls are also inferred from the function's keyword defaults where a shorthand matches</span>
 <span class="sd">    (``size=40`` gives a slider, ``glow=False`` a toggle); declared and given controls win over inferred ones</span>

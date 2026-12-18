@@ -711,7 +711,7 @@
 <span class="sd">        The geometric box grows by half the stroke width, by markers and by the filter's effects</span>
 <span class="sd">        (shadow offsets, blurs, dilation, glows), clipped to the filter region. Groups take the</span>
 <span class="sd">        union of their children's visual boxes. Layouts and :meth:`Document.fit_to_content` measure this box,</span>
-<span class="sd">        so shadows and glows keep clear of neighbours; :attr:`bbox` stays the geometry.</span>
+<span class="sd">        so shadows and glows keep clear of neighbors; :attr:`bbox` stays the geometry.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -787,7 +787,7 @@
 <span class="sd">            Pixels per user unit. Defaults to 1.0.</span>
 <span class="sd">        pixels : (int, int) or int, optional</span>
 <span class="sd">            Exact output ``(columns, rows)``, or one int for a square; the</span>
-<span class="sd">            element is fitted and centred, and *scale* is ignored. Defaults to None.</span>
+<span class="sd">            element is fitted and centered, and *scale* is ignored. Defaults to None.</span>
 <span class="sd">        padding : float, optional</span>
 <span class="sd">            Extra margin in user units. Defaults to 0.0.</span>
 <span class="sd">        background : color, optional</span>
@@ -836,7 +836,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_fit</span><span class="p">(</span><span class="n">box</span><span class="p">:</span> <span class="n">BBox</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">BBox</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Grow *box* about its centre to the aspect of *size*; return it with the matching scale."""</span>
+<span class="w">    </span><span class="sd">"""Grow *box* about its center to the aspect of *size*; return it with the matching scale."""</span>
     <span class="n">columns</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">size</span>
     <span class="n">scale</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">columns</span> <span class="o">/</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">rows</span> <span class="o">/</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="k">if</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="ow">and</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="k">else</span> <span class="mf">1.0</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">columns</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span> <span class="n">rows</span> <span class="o">/</span> <span class="n">scale</span>

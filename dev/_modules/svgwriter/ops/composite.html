@@ -540,7 +540,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_rgba</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Straight RGBA of an array, :class:`Pixels` or colour array (alpha 1 where none is given)."""</span>
+<span class="w">    </span><span class="sd">"""Straight RGBA of an array, :class:`Pixels` or color array (alpha 1 where none is given)."""</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Pixels</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">rgba</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Color</span><span class="p">):</span>
@@ -566,9 +566,9 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    source : numpy.ndarray, Color or Pixels</span>
-<span class="sd">        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms), or colours or pixels.</span>
+<span class="sd">        ``(..., 4)`` RGBA drawn on top (``A`` in Porter-Duff terms), or colors or pixels.</span>
 <span class="sd">    backdrop : numpy.ndarray, Color or Pixels</span>
-<span class="sd">        ``(..., 4)`` RGBA underneath (``B``), or colours or pixels.</span>
+<span class="sd">        ``(..., 4)`` RGBA underneath (``B``), or colors or pixels.</span>
 <span class="sd">    operator : CompositeOperator, BlendMode or str, optional</span>
 <span class="sd">        How to combine them, as in ``feComposite`` and ``feBlend``. Defaults to ``"over"``.</span>
 <span class="sd">    k : sequence of float, optional</span>

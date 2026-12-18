@@ -514,7 +514,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Quantity</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A value of dimension length^n · angle^m, the result of multiplying or dividing lengths and angles.</span>
 
-<span class="sd">    Arithmetic works like a maths problem: products add exponents, quotients</span>
+<span class="sd">    Arithmetic works like a math problem: products add exponents, quotients</span>
 <span class="sd">    subtract them, and sums need equal dimensions. Results that are plain</span>
 <span class="sd">    lengths, angles or numbers come back as `Length`, `Angle` or ``float``,</span>
 <span class="sd">    in the unit of the first length or angle involved.</span>
@@ -522,7 +522,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    value : float</span>
-<span class="sd">        Magnitude in the labelled units: ``4`` for ``4mm²``, ``0.5`` for ``0.5rad·mm⁻¹``.</span>
+<span class="sd">        Magnitude in the labeled units: ``4`` for ``4mm²``, ``0.5`` for ``0.5rad·mm⁻¹``.</span>
 <span class="sd">    length, angle : int, optional</span>
 <span class="sd">        Exponents of length and angle. Default to 0.</span>
 <span class="sd">    length_unit : Unit, optional</span>
@@ -615,7 +615,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">base</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The magnitude in user units^length · radians^angle, whatever the labelled units."""</span>
+<span class="w">        </span><span class="sd">"""The magnitude in user units^length · radians^angle, whatever the labeled units."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale</span><span class="p">()</span>
 
     <span class="nd">@classmethod</span>

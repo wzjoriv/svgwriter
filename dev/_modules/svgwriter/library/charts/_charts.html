@@ -481,7 +481,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">value_axes</span><span class="p">(</span><span class="n">log</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">low</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># noqa: A002</span>
                 <span class="n">ticks</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">labelled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Axes</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The value axis from *low* to *high*; *labelled* leaves headroom past the ends for value labels."""</span>
+<span class="w">    </span><span class="sd">"""The value axis from *low* to *high*; *labeled* leaves headroom past the ends for value labels."""</span>
     <span class="k">if</span> <span class="n">labelled</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">log</span><span class="p">:</span>
         <span class="n">pad</span> <span class="o">=</span> <span class="p">(</span><span class="n">high</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">*</span> <span class="n">VALUE_HEADROOM</span>
         <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="p">(</span><span class="n">low</span> <span class="o">-</span> <span class="n">pad</span> <span class="k">if</span> <span class="n">low</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">low</span><span class="p">),</span> <span class="p">(</span><span class="n">high</span> <span class="o">+</span> <span class="n">pad</span> <span class="k">if</span> <span class="n">high</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">high</span><span class="p">)</span>
@@ -513,7 +513,7 @@
 <span class="sd">    stacked : bool, optional</span>
 <span class="sd">        Stack the series in one bar per category rather than side by side. Defaults to False.</span>
 <span class="sd">    highlight : int, str or list, optional</span>
-<span class="sd">        Bars to show in the theme's accent colour with the rest greyed: categories (by index or label) for one</span>
+<span class="sd">        Bars to show in the theme's accent color with the rest grayed: categories (by index or label) for one</span>
 <span class="sd">        series, series (by index or name) for several. Defaults to None.</span>
 <span class="sd">    values : bool, optional</span>
 <span class="sd">        Write each bar's value at its end (each stack's total when stacked). Defaults to False.</span>
@@ -525,8 +525,8 @@
 <span class="sd">        Axis titles. Defaults to None.</span>
 <span class="sd">    ticks : int, optional</span>
 <span class="sd">        About how many value ticks to show. Defaults to 5.</span>
-<span class="sd">    colors : list of colour, optional</span>
-<span class="sd">        Explicit series colours instead of the theme's. Defaults to None.</span>
+<span class="sd">    colors : list of color, optional</span>
+<span class="sd">        Explicit series colors instead of the theme's. Defaults to None.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -700,7 +700,7 @@
 <span class="sd">    markers : bool, optional</span>
 <span class="sd">        Draw a dot on each point. Defaults to False.</span>
 <span class="sd">    highlight : int, str or list, optional</span>
-<span class="sd">        Series to draw in the accent colour, the rest greyed. Defaults to None.</span>
+<span class="sd">        Series to draw in the accent color, the rest grayed. Defaults to None.</span>
 <span class="sd">    values : bool, optional</span>
 <span class="sd">        Write each point's value above it. Defaults to False.</span>
 <span class="sd">    log : bool, optional</span>
@@ -711,8 +711,8 @@
 <span class="sd">        Axis titles. Defaults to None.</span>
 <span class="sd">    ticks : int, optional</span>
 <span class="sd">        About how many value ticks to show. Defaults to 5.</span>
-<span class="sd">    colors : list of colour, optional</span>
-<span class="sd">        Explicit series colours instead of the theme's. Defaults to None.</span>
+<span class="sd">    colors : list of color, optional</span>
+<span class="sd">        Explicit series colors instead of the theme's. Defaults to None.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

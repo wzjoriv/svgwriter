@@ -65,7 +65,7 @@ print("text in PDF:", b"/Font" in (formats / "drawing.pdf").read_bytes())
 ```
 
 ```text
-\node in TikZ: ['\\node[anchor=base west, inner sep=0pt, outer sep=0pt, font=\\fontsize{18.0675}{21.681}\\selectfont\\sffamily\\bfseries, text=svgc7] at (102.648,32) {export me};']
+\node in TikZ: ['\\node[anchor=base west, inner sep=0pt, outer sep=0pt, font=\\fontsize{18.0675}{21.681}\\selectfont\\sffamily\\bfseries, text=svgc7] at (102.648,32) {export me};% font-family: Arial']
 text in PDF: True
 ```
 

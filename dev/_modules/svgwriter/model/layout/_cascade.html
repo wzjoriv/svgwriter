@@ -475,7 +475,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Cascade</span><span class="p">(</span><span class="n">Layout</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Children piled one over the next with a step between them, like a fanned deck of cards or a stack of parcels.</span>
 
-<span class="sd">    Each child's centre sits `offset` further than the one before; later children paint over earlier</span>
+<span class="sd">    Each child's center sits `offset` further than the one before; later children paint over earlier</span>
 <span class="sd">    ones, or under them with `reverse`. `rotate` turns every child by one angle, or each by its own</span>
 <span class="sd">    angle picked at random in a range (the same angles every time for one `seed`). See :class:`Layout`</span>
 <span class="sd">    for `padding`, the size options and the box parameters (`fill`, `stroke`, `radius`, `shadow`).</span>
@@ -485,12 +485,12 @@
 <span class="sd">    *children : Element</span>
 <span class="sd">        The content, first at the start of the pile.</span>
 <span class="sd">    offset : (length, length), optional</span>
-<span class="sd">        Step from one child's centre to the next, right and down; negative steps pile up or left.</span>
+<span class="sd">        Step from one child's center to the next, right and down; negative steps pile up or left.</span>
 <span class="sd">        Defaults to ``(8, 8)``.</span>
 <span class="sd">    reverse : bool, optional</span>
 <span class="sd">        Paint earlier children over later ones, so the first child is on top. Defaults to False.</span>
 <span class="sd">    rotate : float or (float, float), optional</span>
-<span class="sd">        Angle in degrees (clockwise) every child turns by about its centre, or a ``(min, max)`` range</span>
+<span class="sd">        Angle in degrees (clockwise) every child turns by about its center, or a ``(min, max)`` range</span>
 <span class="sd">        each child's angle is picked from. Defaults to 0.</span>
 <span class="sd">    seed : int, optional</span>
 <span class="sd">        Seed of the random angles. Defaults to None: the cascade picks one and keeps it, so the</span>
@@ -546,7 +546,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">offset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Step from one child's centre to the next, right and down.</span>
+<span class="w">        </span><span class="sd">"""Step from one child's center to the next, right and down.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -656,7 +656,7 @@
 <div class="viewcode-block" id="Cascade.arrange">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Cascade.arrange">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">arrange</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">children</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">],</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Pile the children, each centre `offset` past the one before, and return the pile's size.</span>
+<span class="w">        </span><span class="sd">"""Pile the children, each center `offset` past the one before, and return the pile's size.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>

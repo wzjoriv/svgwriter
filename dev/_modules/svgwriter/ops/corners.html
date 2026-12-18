@@ -690,7 +690,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">round_corners</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="n">CornerFilter</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">fillet</span><span class="p">:</span> <span class="n">Fillet</span> <span class="o">=</span> <span class="s2">"arc"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Replace sharp corners with fillets of *radius*.</span>
 
-<span class="sd">    A fillet shrinks when its neighbours are too short for the radius (sharing</span>
+<span class="sd">    A fillet shrinks when its neighbors are too short for the radius (sharing</span>
 <span class="sd">    a side with another fillet leaves each half of it), so the outline never</span>
 <span class="sd">    overlaps itself. Fillets between straight sides are exact circular arcs;</span>
 <span class="sd">    next to curves they are cubic curves that leave and join the curves</span>

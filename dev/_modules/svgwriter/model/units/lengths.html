@@ -470,7 +470,7 @@
 <div class="viewcode-block" id="Unit">
 <a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Unit">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Unit</span><span class="p">(</span><span class="n">Keyword</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Length units: SVG 1.1's plus CSS's ``Q`` (quarter millimetres).</span>
+<span class="w">    </span><span class="sd">"""Length units: SVG 1.1's plus CSS's ``Q`` (quarter millimeters).</span>
 
 <span class="sd">    ``NONE`` (also ``USER``) means user units. ``PIXEL`` and ``INCH`` are</span>
 <span class="sd">    aliases of ``PX`` and ``IN``. ``str(unit)`` gives the suffix as written in SVG.</span>
@@ -524,8 +524,8 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Length</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A number with an optional unit.</span>
 
-<span class="sd">    The unit may be spelled out (``"millimetres"``, ``"inches"``); metres and</span>
-<span class="sd">    feet are accepted too and stored as millimetres and inches, since SVG has</span>
+<span class="sd">    The unit may be spelled out (``"millimetres"``, ``"inches"``); meters and</span>
+<span class="sd">    feet are accepted too and stored as millimeters and inches, since SVG has</span>
 <span class="sd">    no such units. Multiplying or dividing by other lengths and angles gives a</span>
 <span class="sd">    `~svgwriter.model.units.quantities.Quantity` (an area, for instance) that turns</span>
 <span class="sd">    back into a length when the dimensions cancel.</span>
@@ -789,7 +789,7 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""``5mm + 1in``; the result keeps this unit, and a plain number is in the default unit (user units).</span>
 
-<span class="sd">        The number may be on either side: ``5 + mm(10)`` is millimetres too. See `svg.units.default`.</span>
+<span class="sd">        The number may be on either side: ``5 + mm(10)`` is millimeters too. See `svg.units.default`.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>

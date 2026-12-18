@@ -842,7 +842,7 @@ as in CSS: points moved towards the viewer (positive z) grow, points moved away 
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Matrix</em> – The local linearisation.</p>
+<dd class="field-even"><p><em>Matrix</em> – The local linearization.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -991,14 +991,14 @@ element-wise like numpy: <code class="docutils literal notranslate"><span class=
 <dt class="sig sig-object py" id="svgwriter.model.transform.Rotate">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/transform/ops.html#Rotate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Rotate" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#svgwriter.model.transform.TransformOp" title="svgwriter.model.transform.ops.TransformOp"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformOp</span></code></a></p>
-<p>Rotate by an angle, optionally about a centre (<code class="docutils literal notranslate"><span class="pre">rotate</span></code>).</p>
-<p>The centre is omitted when serialized if it is the origin.</p>
+<p>Rotate by an angle, optionally about a center (<code class="docutils literal notranslate"><span class="pre">rotate</span></code>).</p>
+<p>The center is omitted when serialized if it is the origin.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>angle</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Angle in degrees; positive is clockwise.</p></li>
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Centre of rotation. Default to 0.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Centre of rotation. Default to 0.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Center of rotation. Default to 0.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Center of rotation. Default to 0.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1694,7 +1694,7 @@ verb that changes an element.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>degrees</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Angle in degrees; positive is clockwise in SVG’s y-down coordinates.</p></li>
-<li><p><strong>about</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>) or </em><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><em>Point</em></a><em>, </em><em>optional</em>) – Centre of rotation. Defaults to the origin.</p></li>
+<li><p><strong>about</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>) or </em><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><em>Point</em></a><em>, </em><em>optional</em>) – Center of rotation. Defaults to the origin.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1799,7 +1799,7 @@ to <code class="docutils literal notranslate"><span class="pre">matrix(...)</spa
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of decimal places. Defaults to the library default precision.</p></li>
 <li><p><strong>anchor</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em><em>, </em><em>optional</em>) – The element’s anchor. When a pure rotation’s
-centre would fall outside <em>box</em>, the text becomes
+center would fall outside <em>box</em>, the text becomes
 <code class="docutils literal notranslate"><span class="pre">translate(dx</span> <span class="pre">dy)</span> <span class="pre">rotate(a</span> <span class="pre">px</span> <span class="pre">py)</span></code> about this point instead,
 which is what a person would write. Defaults to None.</p></li>
 <li><p><strong>box</strong> (<a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><em>BBox</em></a><em>, </em><em>optional</em>) – The element’s local bounding box, used with <em>anchor</em>. Defaults to None.</p></li>
@@ -2086,7 +2086,7 @@ applied first) and also accepts single operations and matrices.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>degrees</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Angle in degrees; positive is clockwise.</p></li>
-<li><p><strong>about</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>) or </em><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><em>Point</em></a><em>, </em><em>optional</em>) – Centre of rotation. Defaults to the origin.</p></li>
+<li><p><strong>about</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>) or </em><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><em>Point</em></a><em>, </em><em>optional</em>) – Center of rotation. Defaults to the origin.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -2407,7 +2407,7 @@ applied first) and also accepts single operations and matrices.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.center">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.center" title="Link to this definition">¶</a></dt>
-<dd><p>The centre of the box.</p>
+<dd><p>The center of the box.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">BBox</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">center</span>
@@ -2494,7 +2494,7 @@ applied first) and also accepts single operations and matrices.</p>
 <dd><p>The names <a class="reference internal" href="#svgwriter.model.pathdata.BBox.point" title="svgwriter.model.pathdata.BBox.point"><code class="xref py py-meth docutils literal notranslate"><span class="pre">point()</span></code></a> accepts.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>tuple of str</em> – Centre, corners, edge middles and edge names.</p>
+<dd class="field-odd"><p><em>tuple of str</em> – Center, corners, edge middles and edge names.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -2562,13 +2562,13 @@ are read as <code class="docutils literal notranslate"><span class="pre">center<
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CenterArc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/arc.html#CenterArc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.CenterArc" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
 <p>An elliptical arc in center parameterization.</p>
-<p>Describes the arc by the ellipse centre, radii and rotation plus a start
+<p>Describes the arc by the ellipse center, radii and rotation plus a start
 angle and a signed sweep, which is easier to sample than the endpoint form.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Centre of the ellipse.</p></li>
-<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Centre of the ellipse.</p></li>
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Center of the ellipse.</p></li>
+<li><p><strong>cy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Center of the ellipse.</p></li>
 <li><p><strong>rx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Radii of the ellipse along its own axes.</p></li>
 <li><p><strong>ry</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Radii of the ellipse along its own axes.</p></li>
 <li><p><strong>rotation</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Rotation of the ellipse’s x axis, in degrees.</p></li>
@@ -3304,7 +3304,7 @@ small to span the endpoints are scaled up as the specification requires.</p>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>CenterArc or None</em> – The centre form, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the arc degenerates to a straight
+<dd class="field-even"><p><em>CenterArc or None</em> – The center form, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the arc degenerates to a straight
 line (zero radius or coincident endpoints).</p>
 </dd>
 </dl>

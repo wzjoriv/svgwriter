@@ -102,7 +102,7 @@ meant for print.
 ```python
 TILE, MARGIN = svg.mm(np.array([50.0, 4.0]))
 tiles = {"blue suit": blue_suit, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
-         "false color": false_colour}
+         "false colour": false_colour}
 maths = strip_of(tiles, TILE, MARGIN)
 maths
 ```

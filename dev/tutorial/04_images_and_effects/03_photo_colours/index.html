@@ -470,15 +470,15 @@ hue (an angle round the color wheel, in degrees). Those three are much easier to
 green and blue.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lch</span> <span class="o">=</span> <span class="n">astronaut</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"lightness"</span><span class="p">,</span> <span class="n">lch</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">lch</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"most colorful pixel:"</span><span class="p">,</span> <span class="n">lch</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"most colourful pixel:"</span><span class="p">,</span> <span class="n">lch</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lightness 0.0 to 1.0
-most colorful pixel: 0.193
+most colourful pixel: 0.193
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">grayscale()</span></code> keeps only how light each pixel looks.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gray</span> <span class="o">=</span> <span class="n">astronaut</span><span class="o">.</span><span class="n">grayscale</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grey</span> <span class="o">=</span> <span class="n">astronaut</span><span class="o">.</span><span class="n">grayscale</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Multiply the chroma to make the colors bolder or softer, then <code class="docutils literal notranslate"><span class="pre">svg.Image(array,</span> <span class="pre">space=&quot;oklch&quot;)</span></code> turns the
@@ -520,7 +520,7 @@ picture above its name, and an <code class="docutils literal notranslate"><span 
     <span class="k">return</span> <span class="n">doc</span>
 
 
-<span class="n">versions</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"gray"</span><span class="p">:</span> <span class="n">gray</span><span class="p">,</span> <span class="s2">"bold"</span><span class="p">:</span> <span class="n">bold</span><span class="p">,</span> <span class="s2">"soft"</span><span class="p">:</span> <span class="n">soft</span><span class="p">,</span> <span class="s2">"hue +150"</span><span class="p">:</span> <span class="n">turned</span><span class="p">,</span> <span class="s2">"only orange"</span><span class="p">:</span> <span class="n">only_orange</span><span class="p">}</span>
+<span class="n">versions</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"grey"</span><span class="p">:</span> <span class="n">grey</span><span class="p">,</span> <span class="s2">"bold"</span><span class="p">:</span> <span class="n">bold</span><span class="p">,</span> <span class="s2">"soft"</span><span class="p">:</span> <span class="n">soft</span><span class="p">,</span> <span class="s2">"hue +150"</span><span class="p">:</span> <span class="n">turned</span><span class="p">,</span> <span class="s2">"only orange"</span><span class="p">:</span> <span class="n">only_orange</span><span class="p">}</span>
 <span class="n">strip</span> <span class="o">=</span> <span class="n">strip_of</span><span class="p">(</span><span class="n">versions</span><span class="p">,</span> <span class="mi">192</span><span class="p">)</span>
 <span class="n">strip</span>
 </pre></div>

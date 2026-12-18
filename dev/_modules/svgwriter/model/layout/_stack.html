@@ -515,7 +515,7 @@
 <span class="sd">    *children : Element</span>
 <span class="sd">        The content, in order; :class:`Spacer` children take the free space.</span>
 <span class="sd">    gap : length, optional</span>
-<span class="sd">        Space between neighbours. Defaults to 0.</span>
+<span class="sd">        Space between neighbors. Defaults to 0.</span>
 <span class="sd">    align : {"start", "center", "end", "stretch"}, optional</span>
 <span class="sd">        Placement across the axis, like CSS ``align-items``. ``"stretch"`` resizes rects,</span>
 <span class="sd">        images and layout groups to the stack's cross size; other children stay at the start.</span>
@@ -524,7 +524,7 @@
 <span class="sd">        Distribution of free space along the axis when the stack is larger than its content,</span>
 <span class="sd">        like CSS ``justify-content``. Defaults to ``"start"``.</span>
 <span class="sd">    measure : {"visual", "geometry"}, optional</span>
-<span class="sd">        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbours</span>
+<span class="sd">        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors</span>
 <span class="sd">        keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``&lt;g&gt;`` attributes.</span>
@@ -566,7 +566,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">gap</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LayoutLength</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Space between neighbouring children.</span>
+<span class="w">        </span><span class="sd">"""Space between neighboring children.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>

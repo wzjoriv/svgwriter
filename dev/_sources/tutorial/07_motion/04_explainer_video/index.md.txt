@@ -23,7 +23,7 @@ what its caption says. Everything else, from the shapes to the timing of each mo
 ```python
 STORY = [
     (4.0, "Take a point on a circle, at an angle θ."),
-    (10.0, "Its height above the center is sin θ."),
+    (10.0, "Its height above the centre is sin θ."),
     (15.0, "Turn the point, and plot its height as you go."),
     (23.0, "That curve is the sine wave."),
 ]

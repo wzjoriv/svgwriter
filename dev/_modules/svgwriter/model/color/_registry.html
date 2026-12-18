@@ -432,7 +432,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.model.color._registry</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">The colour-space and ICC-profile registries, ``svg.registry.color_space`` and ``svg.registry.profile``, browsed as</span>
+<span class="sd">The color-space and ICC-profile registries, ``svg.registry.color_space`` and ``svg.registry.profile``, browsed as</span>
 <span class="sd">``svg.colors.spaces`` and ``svg.colors.profiles``.</span>
 
 <span class="sd">A registered space joins the conversion tree under CIE XYZ (D65), so every place that takes a space name</span>
@@ -481,7 +481,7 @@
 <a class="viewcode-back" href="../../../../reference/registry.html#svgwriter.library.registry.Space">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Space</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A colour space: how its three channels convert to and from CIE XYZ (D65), and what they are called.</span>
+<span class="w">    </span><span class="sd">"""A color space: how its three channels convert to and from CIE XYZ (D65), and what they are called.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -489,7 +489,7 @@
 <span class="sd">        The name every ``space=`` takes once registered.</span>
 <span class="sd">    to_xyz, from_xyz : callable</span>
 <span class="sd">        Convert a numpy array of shape ``(..., 3)`` (channels on the last axis) to CIE XYZ with the D65</span>
-<span class="sd">        white (Y of white is 1) and back. Both are vectorised: one call converts a whole image.</span>
+<span class="sd">        white (Y of white is 1) and back. Both are vectorized: one call converts a whole image.</span>
 <span class="sd">    channels : sequence of str</span>
 <span class="sd">        The three channel names, as ``color.space.channels`` lists them and image channel lookups take them.</span>
 <span class="sd">    ranges : sequence of (float or None, float or None), optional</span>
@@ -498,8 +498,8 @@
 <span class="sd">    hue : int, optional</span>
 <span class="sd">        The index of a hue channel in degrees, which mixing interpolates round the wheel. Defaults to None.</span>
 <span class="sd">    css : str, optional</span>
-<span class="sd">        The CSS space ``to_css()`` writes a colour of this space in, since CSS cannot name it. Defaults to</span>
-<span class="sd">        ``"oklch"``, which keeps every colour (it has no gamut).</span>
+<span class="sd">        The CSS space ``to_css()`` writes a color of this space in, since CSS cannot name it. Defaults to</span>
+<span class="sd">        ``"oklch"``, which keeps every color (it has no gamut).</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -549,13 +549,13 @@
 <div class="viewcode-block" id="SpaceRegistry">
 <a class="viewcode-back" href="../../../../reference/registry.html#svgwriter.library.registry.SpaceRegistry">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SpaceRegistry</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Space</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">"""Colour spaces by name: the CSS ones built in, and your own, defined by their conversion to XYZ.</span>
+<span class="w">    </span><span class="sd">"""Color spaces by name: the CSS ones built in, and your own, defined by their conversion to XYZ.</span>
 
 <span class="sd">    Register a space with a call, ``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=, ranges=, hue=,</span>
 <span class="sd">    css=)``, or with ``add(name, space)`` for a :class:`Space` you made. Its name then works everywhere a</span>
 <span class="sd">    space is taken: ``Color(values, space=name)``, ``color.to(name)``, ``mix``/``tint``/``shade``</span>
-<span class="sd">    ``space=``, :func:`~svgwriter.colors.convert_array` and gradients of colours in it. ``to_css()`` writes</span>
-<span class="sd">    such a colour in its ``css`` fallback space; ``svg.colors.spaces`` browses them. Built-in spaces cannot be replaced or removed. Packages add</span>
+<span class="sd">    ``space=``, :func:`~svgwriter.colors.convert_array` and gradients of colors in it. ``to_css()`` writes</span>
+<span class="sd">    such a color in its ``css`` fallback space; ``svg.colors.spaces`` browses them. Built-in spaces cannot be replaced or removed. Packages add</span>
 <span class="sd">    spaces through the ``svgwriter.color_space`` entry-point group, whose object is a :class:`Space`.</span>
 
 <span class="sd">    Examples</span>
@@ -583,7 +583,7 @@
 <span class="sd">        name : str</span>
 <span class="sd">            The name ``space=`` takes.</span>
 <span class="sd">        to_xyz, from_xyz : callable, optional</span>
-<span class="sd">            The vectorised conversions to and from CIE XYZ (D65) on ``(..., 3)`` arrays. Required unless</span>
+<span class="sd">            The vectorized conversions to and from CIE XYZ (D65) on ``(..., 3)`` arrays. Required unless</span>
 <span class="sd">            `profile` is given.</span>
 <span class="sd">        channels : sequence of str, optional</span>
 <span class="sd">            The three channel names. Required unless `profile` is given, which names them itself.</span>
@@ -766,7 +766,7 @@
 
 
 <span class="n">SPACES</span> <span class="o">=</span> <span class="n">SpaceRegistry</span><span class="p">(</span><span class="s2">"colour space"</span><span class="p">,</span> <span class="n">_space_builtins</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="s2">"svgwriter.color_space"</span><span class="p">,</span> <span class="n">adds</span><span class="o">=</span><span class="s2">"svg.registry.color_space"</span><span class="p">)</span>
-<span class="sd">"""Every colour space by name (``svg.registry.color_space``; browsed as ``svg.colors.spaces``)."""</span>
+<span class="sd">"""Every color space by name (``svg.registry.color_space``; browsed as ``svg.colors.spaces``)."""</span>
 
 
 <span class="n">ProfileSource</span> <span class="o">=</span> <span class="n">Any</span>

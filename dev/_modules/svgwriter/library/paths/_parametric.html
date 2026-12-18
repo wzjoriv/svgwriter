@@ -494,13 +494,13 @@
         <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_map_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Map the centre by *matrix* and redraw; sizes stay as given."""</span>
+<span class="w">        </span><span class="sd">"""Map the center by *matrix* and redraw; sizes stay as given."""</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cy</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_parameters</span><span class="p">({</span><span class="s2">"sodipodi:cx"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"sodipodi:cy"</span><span class="p">:</span> <span class="n">y</span><span class="p">})</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cx</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Horizontal centre in the path's own coordinates (``sodipodi:cx``)."""</span>
+<span class="w">        </span><span class="sd">"""Horizontal center in the path's own coordinates (``sodipodi:cx``)."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="s2">"sodipodi:cx"</span><span class="p">)</span>
 
     <span class="nd">@cx</span><span class="o">.</span><span class="n">setter</span>
@@ -509,7 +509,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Vertical centre in the path's own coordinates (``sodipodi:cy``)."""</span>
+<span class="w">        </span><span class="sd">"""Vertical center in the path's own coordinates (``sodipodi:cy``)."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameter</span><span class="p">(</span><span class="s2">"sodipodi:cy"</span><span class="p">)</span>
 
     <span class="nd">@cy</span><span class="o">.</span><span class="n">setter</span>
@@ -529,7 +529,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    outer : float</span>
 <span class="sd">        Radius of the tips.</span>
 <span class="sd">    inner : float, optional</span>
@@ -777,7 +777,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
-<span class="sd">        Centre.</span>
+<span class="sd">        Center.</span>
 <span class="sd">    rx, ry : float</span>
 <span class="sd">        Radii.</span>
 <span class="sd">    start, end : float, optional</span>

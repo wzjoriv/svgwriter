@@ -524,12 +524,12 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">color</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Color</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, for colour maths.</span>
+<span class="w">        </span><span class="sd">"""The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, for color math.</span>
 
 <span class="sd">        The color is bound to the pixels: writes through it (``pixels.color[mask] = "red"``,</span>
 <span class="sd">        ``pixels.color[..., 2] = 0``, ``pixels.color.alpha[mask] = 0.5``) edit the pixels. Assign a</span>
 <span class="sd">        ``(H, W)`` color in any space to replace them; its alpha replaces theirs when it has one.</span>
-<span class="sd">        ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent. Grey pixels are</span>
+<span class="sd">        ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent. Gray pixels are</span>
 <span class="sd">        stored as three channels from the first read.</span>
 
 <span class="sd">        Examples</span>
