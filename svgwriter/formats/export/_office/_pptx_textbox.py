@@ -16,6 +16,7 @@ from ._constants import (
     EMU_PER_POINT,
     GENERIC_FONTS,
     KERN_ALL,
+    KERN_NONE,
     LINE_HEIGHT,
     MATH_FONT,
     MC_NS,
@@ -47,8 +48,8 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
     font.size = Pt(size * place.scale / EMU_PER_POINT)
     font.name = office_family(run.family)
     font.bold, font.italic = run.bold, run.italic
-    if run.source is None or _kerns(run.source):
-        text_run._r.get_or_add_rPr().set("kern", KERN_ALL)  # noqa: SLF001 - python-pptx exposes no kerning
+    kern = KERN_ALL if run.source is None or kerns(run.source) else KERN_NONE
+    text_run._r.get_or_add_rPr().set("kern", kern)  # noqa: SLF001 - python-pptx exposes no kerning
     if run.fill is not None:
         font.color.rgb = RGBColor(*run.fill.uint8[:3])
         if run.opacity < 1:
@@ -59,8 +60,26 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
 
 
 
-def _kerns(source: Any) -> bool:
-    """Whether the text *source* kerns, as measured: its ``font-kerning`` is not ``none``."""
+def kerns(source: Any) -> bool:
+    """Whether the text *source* kerns, as measured: its ``font-kerning`` is not ``none``.
+
+    Parameters
+    ----------
+    source : Element
+        The ``<text>`` a run belongs to.
+
+    Returns
+    -------
+    bool
+        False only for ``font-kerning: none``.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.formats.export._office._pptx_textbox import kerns
+    >>> kerns(svg.text("AV")), kerns(svg.text("AV", style="font-kerning: none"))
+    (True, False)
+    """
     from ...._internal._typography._font_constants import KERNING_OFF
     from ....model.attributes.cascade import computed
 
@@ -134,7 +153,7 @@ def _run_xml(run: TextRun, points: Any) -> str:
         inner += f'<a:solidFill><a:srgbClr val="{red:02X}{green:02X}{blue:02X}">{alpha}</a:srgbClr></a:solidFill>'
     if run.family:
         inner += f'<a:latin typeface="{escape(office_family(run.family), {chr(34): "&quot;"})}"/>'
-    properties = f'<a:rPr lang="en-US" sz="{points(run.size)}"{flags} kern="{KERN_ALL}" dirty="0">{inner}</a:rPr>'
+    properties = f'<a:rPr lang="en-US" sz="{points(run.size)}"{flags} kern="{KERN_ALL if run.kerning else KERN_NONE}" dirty="0">{inner}</a:rPr>'
     if tag == "br":
         return f"<a:br>{properties}</a:br>"
     return f"<a:r>{properties}<a:t>{escape(run.text)}</a:t></a:r>"
