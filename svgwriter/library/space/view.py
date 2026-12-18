@@ -1,0 +1,198 @@
+"""
+:class:`View3D`: a world seen through a camera, drawn as an ordinary group of SVG paths.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+from ...model.elements import Group, Path, Rect
+from ._constants import (
+    DEFAULT_HEIGHT,
+    DEFAULT_WIDTH,
+    PREVIEW_AZIMUTH,
+    PREVIEW_ELEVATION,
+    PREVIEW_FOV,
+    PREVIEW_MARGIN,
+    PREVIEW_SIZE,
+)
+from ._math import transform_points
+
+if TYPE_CHECKING:
+    from ...types import ColorLike
+    from .camera import Camera
+    from .materials import Material
+    from .world import Node
+
+__all__ = ["View3D"]
+
+
+class View3D(Group):
+    """A 3D world rendered from a camera into a ``width`` by ``height`` box at the origin.
+
+    The view is a group: one ``<path>`` per visible face, painted back to front, over a rectangle the size
+    of the view (filled with the background, else unpainted), so it places, aligns, scales and exports like
+    any element. It renders once, when made; make a new view to see later changes to the world.
+
+    Parameters
+    ----------
+    world : Node
+        What to draw: a :class:`~svgwriter.space.World`, or any node with what is below it.
+    camera : Camera
+        Where to look from.
+    width, height : float, optional
+        Size of the view in user units. Default to 400 by 300.
+    background : color, optional
+        Paint behind the world. Defaults to None, the world's own background (none if it has none).
+    id : str, optional
+        Element id. Defaults to None.
+
+    Raises
+    ------
+    ValueError
+        If the size is not positive.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter import space
+    >>> world = space.World()
+    >>> _ = world.add(space.box())
+    >>> camera = space.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=4)
+    >>> doc = svg.Document(200, 150)
+    >>> view = doc.add(space.View3D(world, camera, width=200, height=150))
+    >>> view.tag, len(view.faces), view.bbox
+    ('g', 3, BBox(x=0.0, y=0.0, width=200.0, height=150.0))
+    """
+
+    _world: Node
+    _camera: Camera
+
+    def __init__(self, world: Node, camera: Camera, *, width: float = DEFAULT_WIDTH,
+                 height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
+                 id: str | None = None) -> None:  # noqa: A002
+        from .render import render
+        from .render.emit import face_path
+
+        across, down = float(width), float(height)
+        if not (across > 0 and down > 0):
+            raise ValueError(f"a view needs a positive size, got {width} by {height}")
+        super().__init__(id=id)
+        paint = background if background is not None else getattr(world, "background", None)
+        self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
+        for face in render(world, camera, across, down):
+            self.add(face_path(face))
+        self._world = world
+        self._camera = camera
+
+    @property
+    def world(self) -> Node:
+        """The node the view draws.
+
+        Examples
+        --------
+        >>> from svgwriter import space
+        >>> ball = space.sphere()
+        >>> space.View3D(ball, space.PerspectiveCamera()).world is ball
+        True
+        """
+        return self._world
+
+    @property
+    def camera(self) -> Camera:
+        """The camera the view looks through.
+
+        Examples
+        --------
+        >>> from svgwriter import space
+        >>> camera = space.OrthographicCamera()
+        >>> space.View3D(space.box(), camera).camera is camera
+        True
+        """
+        return self._camera
+
+    @property
+    def faces(self) -> list[Path]:
+        """The face paths, in painting order (farthest first).
+
+        Examples
+        --------
+        >>> from svgwriter import space
+        >>> len(space.View3D(space.sphere(segments=8, rings=4), space.PerspectiveCamera()).faces) > 0
+        True
+        """
+        return [child for child in self.children if isinstance(child, Path)]
+
+
+def _framing(root: Node, size: float = PREVIEW_SIZE) -> View3D:
+    """*root* from the preview angle, close enough that its meshes fill the view."""
+    from .camera import PerspectiveCamera
+    from .render.project import collect
+
+    points = [transform_points(matrix, mesh.vertices) for mesh, matrix in collect(root)]
+    cloud = np.concatenate(points) if points else np.zeros((1, 3))
+    center = (cloud.max(axis=0) + cloud.min(axis=0)) / 2
+    radius = max(float(np.linalg.norm(cloud - center, axis=1).max()), 1.0 if not points else 1e-6)
+    distance = radius * PREVIEW_MARGIN / math.sin(math.radians(PREVIEW_FOV) / 2)
+    camera = PerspectiveCamera(fov=PREVIEW_FOV).orbit(azimuth=PREVIEW_AZIMUTH, elevation=PREVIEW_ELEVATION,
+                                                      distance=distance, target=center)
+    return View3D(root, camera, width=size, height=size)
+
+
+def preview(node: Node) -> View3D:
+    """The picture of a node: it and its children, framed from above and to the right.
+
+    Examples
+    --------
+    >>> from svgwriter import space
+    >>> from svgwriter.library.space.view import preview
+    >>> len(preview(space.box()).faces)
+    3
+    """
+    return _framing(node)
+
+
+def _sample_world() -> Node:
+    from .mesh.primitives import box, plane, sphere
+    from .world import World
+
+    world = World()
+    world.add(plane(4, 4, name="floor"))
+    world.add(box(name="box")).translate(-0.7, 0.5, 0)
+    world.add(sphere(name="ball")).translate(0.8, 0.5, 0.3)
+    return world
+
+
+def camera_preview(camera: Camera) -> View3D:
+    """A floor, a box and a ball near the origin, seen through *camera*.
+
+    Examples
+    --------
+    >>> from svgwriter import space
+    >>> from svgwriter.library.space.view import camera_preview
+    >>> len(camera_preview(space.PerspectiveCamera(position=(3, 3, 5))).faces) > 3
+    True
+    """
+    return View3D(_sample_world(), camera, width=PREVIEW_SIZE, height=PREVIEW_SIZE)
+
+
+def material_preview(material: Material) -> View3D:
+    """A box and a ball painted with *material*.
+
+    Examples
+    --------
+    >>> from svgwriter import space
+    >>> from svgwriter.library.space.view import material_preview
+    >>> len(material_preview(space.Flat("gold")).faces) > 3
+    True
+    """
+    from .mesh.primitives import box, sphere
+    from .world import Group3D
+
+    pair = Group3D()
+    pair.add(box(material=material)).translate(-0.7, 0, 0)
+    pair.add(sphere(material=material)).translate(0.7, 0, 0)
+    return _framing(pair)

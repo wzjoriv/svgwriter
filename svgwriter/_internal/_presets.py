@@ -21,7 +21,9 @@ from ._constants import (
     CONVERTER_LIBRARY,
     FILTER_LIBRARY,
     INTERPOLATOR_LIBRARY,
+    MATERIAL_LIBRARY,
     MOTION_HELPERS,
+    SHAPE_3D_LIBRARY,
 )
 from ._points import centered as centered_shape
 from ._points import ended
@@ -60,8 +62,10 @@ __all__ = [
     "PathEffectPresets",
     "InteractionPresets",
     "MARKERS",
+    "MATERIALS",
     "PATTERNS",
     "SHAPES",
+    "SHAPES_3D",
     "SIZES",
     "AnimationPresets",
     "DefinitionPresets",
@@ -1212,8 +1216,12 @@ EVENTS: Final = EventPresets(
     "event", lambda: [EVENTS.add(name, Event(name, token, BUILTIN_EVENT_BACKS.get(name)))
                        for name, token in BUILTIN_EVENTS.items()])
 CONVERTERS: Final = ConverterPresets("converter", lambda: importlib.import_module(CONVERTER_LIBRARY))
+SHAPES_3D: Final[Registry[Callable[..., Any]]] = Registry("shape_3d", lambda: importlib.import_module(SHAPE_3D_LIBRARY))
+"""Mesh primitives by name (``box``, ``sphere``, ``plane``): functions returning a 3D mesh."""
+MATERIALS: Final[Registry[Callable[..., Any]]] = Registry("material", lambda: importlib.import_module(MATERIAL_LIBRARY))
+"""3D materials by name (``flat``, ``lambert``): classes, or functions, returning a material."""
 KINDS: Final[dict[str, Registry[Any]]] = {
     "animation": ANIMATIONS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
     "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
     "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
-    "font": FONTS, "event": EVENTS, "converter": CONVERTERS}
+    "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape_3d": SHAPES_3D, "material": MATERIALS}
