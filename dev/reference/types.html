@@ -780,6 +780,18 @@ for <code class="docutils literal notranslate"><span class="pre">Color.mix(space
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.HiddenFaces">
+<span class="sig-name descname"><span class="pre">HiddenFaces</span></span><a class="headerlink" href="#svgwriter.types.HiddenFaces" title="Link to this definition">¶</a></dt>
+<dd><p>leave them out or keep them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What a 3D view does with faces wholly covered by others (<code class="docutils literal notranslate"><span class="pre">View3D(hidden=)</span></code>)</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘drop’, ‘keep’]</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.HueMethod">
 <span class="sig-name descname"><span class="pre">HueMethod</span></span><a class="headerlink" href="#svgwriter.types.HueMethod" title="Link to this definition">¶</a></dt>
 <dd><p>which way a hue travels round the wheel when mixing in a polar space.</p>
@@ -1130,6 +1142,18 @@ named for what layouts take it for.</p>
 <dd><p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">ViewBox</span></code>, a <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> tuple, or a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> string.</p>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.Visibility3D">
+<span class="sig-name descname"><span class="pre">Visibility3D</span></span><a class="headerlink" href="#svgwriter.types.Visibility3D" title="Link to this definition">¶</a></dt>
+<dd><p>split by planes, always right, or sorted by distance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How a 3D view orders faces (<code class="docutils literal notranslate"><span class="pre">View3D(visibility=)</span></code>)</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘exact’, ‘sort’]</p>
+</dd></dl>
+
 </section>
 
         </article>
@@ -1220,6 +1244,7 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.FontWeight"><code class="docutils literal notranslate"><span class="pre">FontWeight</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FrameData"><code class="docutils literal notranslate"><span class="pre">FrameData</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.HiddenFaces"><code class="docutils literal notranslate"><span class="pre">HiddenFaces</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.HueMethod"><code class="docutils literal notranslate"><span class="pre">HueMethod</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.InterpolatorFunction"><code class="docutils literal notranslate"><span class="pre">InterpolatorFunction</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Join"><code class="docutils literal notranslate"><span class="pre">Join</span></code></a></li>
@@ -1257,6 +1282,7 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.Units"><code class="docutils literal notranslate"><span class="pre">Units</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Update"><code class="docutils literal notranslate"><span class="pre">Update</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ViewBoxLike"><code class="docutils literal notranslate"><span class="pre">ViewBoxLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.Visibility3D"><code class="docutils literal notranslate"><span class="pre">Visibility3D</span></code></a></li>
 </ul>
 </li>
 </ul>
