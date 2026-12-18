@@ -15,12 +15,16 @@ from pathlib import Path
 from typing import Any
 
 from ._constants import (
+    CLIPBOARD,
     ENV_PREFIX,
     INSTALL_DIRS,
+    LINUX,
+    MACOS,
     PYTHON_CAPABILITIES,
     TOOL_CAPABILITIES,
     VERSION_END,
     VERSION_TIMEOUT,
+    WINDOWS,
 )
 from ._hints import install_hint
 from ._process import run_tree
@@ -227,6 +231,8 @@ def available(name: str) -> bool:
     >>> available("skia")
     True
     """
+    if name == CLIPBOARD:
+        return _clipboard()[0]
     if name in TOOL_CAPABILITIES:
         return all(find_executable(tool) for tool in TOOL_CAPABILITIES[name]["tools"])
     return _module_spec(PYTHON_CAPABILITIES[name]["module"]) is not None
@@ -275,8 +281,32 @@ def _tool_version(path: str, flags: tuple[str, ...]) -> str | None:
     return text.splitlines()[0].split(VERSION_END)[0].strip() if text else None
 
 
+def _clipboard() -> tuple[bool, str | None, str | None]:
+    """Whether the clipboard can be reached, the program that does it and its version.
+
+    Windows and macOS have one built in; Linux needs ``wl-copy`` with ``wl-paste`` (Wayland) or ``xclip`` (X11),
+    the pair that fits the session when there is one.
+    """
+    family = system().os
+    if family in (WINDOWS, MACOS):
+        return True, None, "built in"
+    if family != LINUX:
+        return False, None, None
+    wayland, x11 = bool(os.environ.get("WAYLAND_DISPLAY")), bool(os.environ.get("DISPLAY"))
+    pair = [find_executable(tool) for tool in ("wl-copy", "wl-paste")]
+    xclip = find_executable("xclip")
+    if all(pair) and (wayland or not x11):
+        return True, pair[0], None
+    if xclip and (x11 or not wayland):
+        return True, xclip, None
+    return False, None, None
+
+
 def _check_tool(name: str) -> Capability:
     spec = TOOL_CAPABILITIES[name]
+    if name == CLIPBOARD:
+        found, path, version = _clipboard()
+        return Capability(name, "tool", found, version, path, spec["purpose"], install_hint(name))
     paths = [find_executable(tool) for tool in spec["tools"]]
     found = all(paths)
     version = _tool_version(str(paths[0]), spec["version"]) if found else None

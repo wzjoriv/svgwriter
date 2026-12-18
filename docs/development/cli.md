@@ -190,9 +190,10 @@ a1                   594mm x 841mm
 
 `svgwriter doctor` checks the optional libraries (skia, harfbuzz, lcms2, fontTools, ipywidgets,
 matplotlib, ...) and external programs (ffmpeg, LaTeX with dvisvgm, the Mermaid CLI, Graphviz, PlantUML,
-D2, Inkscape), and prints one line for each: its version when present, otherwise what it is for and the
-command that installs it on this OS and Linux distribution (`apt`, `dnf`, `pacman`, `zypper`, `brew` or
-`winget`). The last line counts the installed font families and names what `sans-serif`, `serif`,
+D2, Inkscape, and the Linux clipboard programs `wl-clipboard` and `xclip`), and prints one line for each:
+its version when present, otherwise what it is for and the command that installs it on this OS and Linux
+distribution (`apt`, `dnf`, `pacman`, `zypper`, `apk`, `nix`, `brew` or `winget`; derivatives such as Linux
+Mint, Rocky or Manjaro are read from `ID_LIKE`). Root needs no `sudo`, so the hints leave it out there. The last line counts the installed font families and names what `sans-serif`, `serif`,
 `monospace` and emoji resolve to; on Linux with few fonts or no emoji font it adds the distribution's
 font packages.
 
