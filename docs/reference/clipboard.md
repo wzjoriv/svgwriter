@@ -15,9 +15,16 @@ register in `svg.registry.clipboard_format` ({doc}`registry`).
 ```
 
 ```{eval-rst}
-.. automodule:: svgwriter.tools.clipboard
-   :members: copy, paste, clear, Clip, ClipItem, ClipboardFormat
-
+.. autofunction:: svgwriter.tools.clipboard.copy
+.. autofunction:: svgwriter.tools.clipboard.paste
+.. autofunction:: svgwriter.tools.clipboard.clear
+.. autoclass:: svgwriter.tools.clipboard.Clip
+   :members:
+.. autoclass:: svgwriter.tools.clipboard.ClipItem
+   :members:
+.. autoclass:: svgwriter.tools.clipboard.ClipboardFormat
+   :members:
 .. autoclass:: svgwriter.tools.clipboard.ClipboardFormats
+   :no-index:
    :members: __call__, ranked
 ```
