@@ -136,7 +136,7 @@ def _content_matrix(marker: Element) -> Matrix:
         return IDENTITY
     ratio = marker.get("preserveAspectRatio")
     ratio = ratio if isinstance(ratio, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio)) if ratio is not None else PreserveAspectRatio())
+        PreserveAspectRatio.from_string(str(ratio)) if ratio is not None else PreserveAspectRatio())
     return fit_box(_number(marker, "markerWidth", MARKER_DEFAULT_SIZE),
                    _number(marker, "markerHeight", MARKER_DEFAULT_SIZE),
                    box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)

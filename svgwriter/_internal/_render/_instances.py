@@ -212,7 +212,7 @@ def _viewport(use: Element, target: Element, root: Element, serial: int) -> list
     if box is not None and box.width and box.height and width and height:
         ratio = target.get("preserveAspectRatio")
         ratio = ratio if isinstance(ratio, PreserveAspectRatio) else (
-            PreserveAspectRatio.parse(str(ratio)) if ratio is not None else PreserveAspectRatio())
+            PreserveAspectRatio.from_string(str(ratio)) if ratio is not None else PreserveAspectRatio())
         matrix = fit_box(width, height, box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)
     content = Group(*(_instance(child) for child in target if not isinstance(child, str)))
     content.attributes.update((k, v) for k, v in target.attributes.items()

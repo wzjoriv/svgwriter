@@ -202,7 +202,7 @@ def image_matrix(image: Image) -> Matrix:
     rows, columns = image.shape
     ratio_text = image.get("preserveAspectRatio")
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio()
+        PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio()
     )
     fit = fit_box(_number(image.get("width"), columns), _number(image.get("height"), rows), columns, rows, ratio)
     return Matrix.translate(_number(image.get("x")), _number(image.get("y"))) @ fit

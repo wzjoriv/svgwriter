@@ -165,7 +165,7 @@ def _fitted(columns: int, rows: int, area: skia.Rect, ratio_text: object) -> ski
     from ...model.attributes.viewbox import PreserveAspectRatio
 
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
+        PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
     m = fit_box(area.width(), area.height(), columns, rows, ratio)
     return skia.Rect.MakeXYWH(area.left() + m.e, area.top() + m.f, columns * m.a, rows * m.d)
 

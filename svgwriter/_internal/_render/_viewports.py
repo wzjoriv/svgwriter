@@ -85,7 +85,7 @@ def _fit(element: Element, width: float, height: float) -> Matrix | None:
         return None
     ratio = element.get("preserveAspectRatio")
     ratio = ratio if isinstance(ratio, PreserveAspectRatio) else (
-        PreserveAspectRatio.parse(str(ratio)) if ratio is not None else PreserveAspectRatio())
+        PreserveAspectRatio.from_string(str(ratio)) if ratio is not None else PreserveAspectRatio())
     return fit_box(width, height, box.width, box.height, ratio) @ Matrix.translate(-box.min_x, -box.min_y)
 
 

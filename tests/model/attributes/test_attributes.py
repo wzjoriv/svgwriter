@@ -122,7 +122,7 @@ class TestViewBox:
 class TestPreserveAspectRatio:
     @pytest.mark.parametrize("text", ["none", "xMinYMax slice", "defer xMidYMid", "xMaxYMin"])
     def test_round_trip(self, text: str) -> None:
-        assert PreserveAspectRatio.parse(text).svg_value() == text
+        assert PreserveAspectRatio.from_string(text).svg_value() == text
 
     def test_defaults(self) -> None:
         par = PreserveAspectRatio()

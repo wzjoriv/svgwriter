@@ -196,7 +196,7 @@ class PreserveAspectRatio:
     defer: bool = False
 
     @classmethod
-    def parse(cls, text: str) -> PreserveAspectRatio:
+    def from_string(cls, text: str) -> PreserveAspectRatio:
         """Parse ``preserveAspectRatio`` text.
 
         Parameters
@@ -217,7 +217,7 @@ class PreserveAspectRatio:
         Examples
         --------
         >>> from svgwriter.model.attributes import PreserveAspectRatio
-        >>> str(PreserveAspectRatio.parse("none"))
+        >>> str(PreserveAspectRatio.from_string("none"))
         'none'
         """
         words = text.split()
