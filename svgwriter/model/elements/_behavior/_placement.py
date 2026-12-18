@@ -12,8 +12,7 @@ from ...._internal._frames import convert, convert_edge, space_of, spaced, space
 from ...._internal._page import split_length
 from ...._internal._points import is_point
 from ...._internal._tree import settle_parent
-from ...pathdata._constants import point_name
-from ...pathdata.data import BBox
+from ...pathdata.data import BBox, point_name
 from ...transform.matrix import Point
 from ._constants import BASELINE, BASELINE_POINTS, ORIGIN
 from ._points import Points

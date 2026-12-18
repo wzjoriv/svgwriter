@@ -22,7 +22,7 @@ from .parser import parse_path
 if TYPE_CHECKING:
     from ...types import TransformLike
 
-__all__ = ["BBox", "PathData"]
+__all__ = ["BBox", "PathData", "point_name"]
 
 
 def _short_number(text: str) -> str:
