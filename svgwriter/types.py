@@ -86,6 +86,7 @@ __all__ = [
     "FilterLike",
     "FontKerning",
     "FontSource",
+    "FontVariantLigatures",
     "FontVariations",
     "FontWeight",
     "FrameData",
@@ -96,6 +97,7 @@ __all__ = [
     "LayoutLength",
     "LayoutMeasure",
     "LengthAdjust",
+    "LigatureKeyword",
     "LengthLike",
     "MarkerOrient",
     "NumbersLike",
@@ -107,6 +109,7 @@ __all__ = [
     "PathDataLike",
     "PathLike",
     "Pivot",
+    "Point3DLike",
     "PointLike",
     "PointsLike",
     "RadiusLike",
@@ -132,6 +135,8 @@ PointLike: TypeAlias = tuple[float, float] | Point
 """A :class:`~svgwriter.Point` or an ``(x, y)`` pair."""
 PointsLike: TypeAlias = np.ndarray | Sequence[Sequence[float]]
 """An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""
+Point3DLike: TypeAlias = "tuple[float, float, float] | Sequence[float] | npt.NDArray[np.floating]"
+"""A point or direction in 3D space: an ``(x, y, z)`` triple or a ``(3,)`` array."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
 PathDataLike: TypeAlias = PathData | str | Iterable[PathCommand]
@@ -213,6 +218,13 @@ FontWeight: TypeAlias = int | Literal["normal", "bold"]
 """A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
 FontKerning: TypeAlias = Literal["auto", "normal", "none"]
 """``font-kerning``: ``"auto"`` and ``"normal"`` apply the font's pair kerning, as browsers do; ``"none"`` turns it off."""
+LigatureKeyword: TypeAlias = Literal[
+    "normal", "none", "common-ligatures", "no-common-ligatures", "discretionary-ligatures",
+    "no-discretionary-ligatures", "historical-ligatures", "no-historical-ligatures", "contextual", "no-contextual"]
+"""One ``font-variant-ligatures`` keyword."""
+FontVariantLigatures: TypeAlias = LigatureKeyword | Sequence[LigatureKeyword]
+"""``font-variant-ligatures``: ``"normal"`` draws the font's common and contextual ligatures (``fi``, ``ffl``),
+``"none"`` none; a list of keywords picks each kind (``["common-ligatures", "discretionary-ligatures"]``)."""
 FontSource: TypeAlias = PathLike | bytes | BinaryIO
 """A font file: a path, its bytes, or an open binary file."""
 FontVariations: TypeAlias = Mapping[str, float] | str

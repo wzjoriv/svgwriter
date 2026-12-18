@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+from typing import Any
 
 import pytest
 import skia
@@ -78,7 +79,7 @@ def _forget_fonts() -> None:
     glyph_shape.cache_clear()
 
 
-def _width(family: str, **style: object) -> float:
+def _width(family: str, **style: Any) -> float:
     return svg.Text("A", x=0, y=50, font_family=family, font_size=100, **style).local_bbox.width
 
 
@@ -230,7 +231,7 @@ def test_glyph_cache_keys_hold_everything_that_changes_geometry(flex):
 
 
 def test_spacing_and_axes_do_not_share_measurements(flex):
-    def measured(**style: object) -> float:
+    def measured(**style: Any) -> float:
         return svg.Text("AA", x=0, y=50, font_family=flex, font_size=100, **style).local_bbox.width
 
     base = measured()

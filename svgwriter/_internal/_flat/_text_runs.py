@@ -53,8 +53,12 @@ class TextRun:
     stroke_width : float
         Outline width in the run's frame.
     advances : tuple of float
-        Each character's laid-out advance (kerning included) in the run's frame; empty when the
-        characters and glyph boxes do not pair up one to one.
+        Each character's laid-out advance (kerning included) in the run's frame, a ligature's advance
+        shared evenly by the characters it joins; empty when the characters and glyph boxes do not pair
+        up one to one.
+    ligatures : frozenset of str
+        The OpenType ligature features its ``font-variant-ligatures`` turns on (``liga``, ``clig``,
+        ``calt``, ``dlig``, ``hlig``); empty when it draws no ligatures.
     decorations : frozenset of str
         The ``text-decoration`` lines over the run (``"underline"``, ``"overline"``,
         ``"line-through"``), from its element and every element up to its ``<text>``.
@@ -75,6 +79,7 @@ class TextRun:
     stroke_opacity: float = 1.0
     stroke_width: float = 0.0
     advances: tuple[float, ...] = field(default=(), compare=False, repr=False)
+    ligatures: frozenset[str] = frozenset()
     decorations: frozenset[str] = frozenset()
 
 
@@ -225,7 +230,9 @@ def _continues(previous: Any, box: Any) -> bool:
 
 def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font: Any, paint: Any, number: Any,
          face: Any = None) -> TextRun:
+    from ...model.attributes.cascade import computed
     from ...model.transform.matrix import Matrix
+    from .._typography._shaping import ligature_features
 
     first, last = boxes[0], boxes[-1]
     family, size, bold, italic = font(first.source, rules)
@@ -240,11 +247,23 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
         outline *= number(first.source, "opacity", 1.0, rules)
     width = last.x + last.advance - first.x if first.angle == 0 else math.fsum(b.advance for b in boxes)
     text = "".join(b.char for b in boxes).rstrip()
-    advances = tuple(b.advance for b in boxes[:len(text)]) if all(len(b.char) == 1 for b in boxes) else ()
+    advances = _advances(boxes)[:len(text)] if all(len(b.char) == 1 for b in boxes) else ()
+    features = ligature_features(computed(first.source, "font-variant-ligatures", None, rules))
     return TextRun(text, frame, size, family, bold, italic, fill, alpha, width,
                    _text_of(first.source), face, stroke, outline,
                    number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0, advances,
+                   frozenset(name for name, on in (features or {}).items() if on),
                    _decorations(first.source, rules))
+
+
+def _advances(boxes: list[Any]) -> tuple[float, ...]:
+    """Each box's advance, a ligature's shared evenly by the characters it joins."""
+    advances = [box.advance for box in boxes]
+    for index, box in enumerate(boxes):
+        if box.ligature is not None:
+            joined = advances[index:index + len(box.ligature.text)]
+            advances[index:index + len(joined)] = [box.advance / len(joined)] * len(joined)
+    return tuple(advances)
 
 
 def _decorations(source: Element, rules: list[Any]) -> frozenset[str]:

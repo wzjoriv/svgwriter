@@ -130,7 +130,8 @@ card
 
 <p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="360"></p>
 
-Save the card. Next: [3.3 Themes](../03_themes/) restyles a whole drawing at once.
+Save the card. Next: [3.3 Colour spaces and profiles](../03_colour_spaces/) converts colours
+between spaces and checks what a printer can reach.
 
 ```python
 card.save("02_colours.svg")

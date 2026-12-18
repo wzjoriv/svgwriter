@@ -9,7 +9,7 @@ from typing import Any
 
 import numpy as np
 
-from ..._internal._color._icc_constants import DEFAULT_INTENT
+from ..._internal._color._icc_constants import OUTPUT_INTENT
 from ..._internal._color._transforms import apply
 from ._constants import INK_TOLERANCE
 from ._space import SRGB, ColorSpace
@@ -32,9 +32,11 @@ def _is_cmyk(space: ColorSpace) -> bool:
 def convert_channels(values: np.ndarray, source: ColorSpace, target: ColorSpace) -> np.ndarray:
     """*values* ``(..., source channels)`` in *target*, unclipped between CSS spaces.
 
-    A device end (``"cmyk"`` or a profile) converts through LittleCMS with a perceptual intent: device values
-    to sRGB keep colours outside sRGB, and sRGB to device values is clipped first. Into a CMYK target pure black
-    stays black ink only; from another CMYK space, black ink alone keeps its amount.
+    A device end (``"cmyk"`` or a profile) converts through LittleCMS with relative colorimetric intent, the
+    intent print exports use: colours the press can print stay exact and the rest clip to the edge of its gamut,
+    so saturated colours stay saturated. Device values to sRGB keep colours outside sRGB, and sRGB to device
+    values is clipped first. Into a CMYK target pure black stays black ink only and white stays unprinted paper;
+    from another CMYK space, black ink alone keeps its amount.
 
     Examples
     --------
@@ -53,14 +55,17 @@ def convert_channels(values: np.ndarray, source: ColorSpace, target: ColorSpace)
     black = target.device and _is_cmyk(target)
     if source.device and target.device:
         if not (black and _is_cmyk(source)):
-            return apply(source.lcms2, target.lcms2, values, intent=DEFAULT_INTENT, black=black)
-        converted = np.array(apply(source.lcms2, target.lcms2, values, intent=DEFAULT_INTENT))
+            return apply(source.lcms2, target.lcms2, values, intent=OUTPUT_INTENT, black=black)
+        converted = np.array(apply(source.lcms2, target.lcms2, values, intent=OUTPUT_INTENT))
         alone = (np.abs(values[..., :3]) <= INK_TOLERANCE).all(axis=-1)
         converted[alone] = 0.0
         converted[..., 3] = np.where(alone, values[..., 3], converted[..., 3])
         return converted
     if source.device:
-        rgb = apply(source.lcms2, spaces.srgb, values, intent=DEFAULT_INTENT)
+        rgb = apply(source.lcms2, spaces.srgb, values, intent=OUTPUT_INTENT)
         return rgb if target is SRGB else convert_array(rgb, SRGB, target)
     rgb = np.clip(convert_array(values, source, SRGB), 0.0, 1.0)
-    return apply(_srgb_profile(), target.lcms2, rgb, intent=DEFAULT_INTENT, black=black)
+    converted = apply(_srgb_profile(), target.lcms2, rgb, intent=OUTPUT_INTENT, black=black)
+    if black:
+        converted[(rgb >= 1.0 - INK_TOLERANCE).all(axis=-1)] = 0.0
+    return converted

@@ -61,8 +61,8 @@ doc.text("Home", x=WIDTH / 2, y=30, text_anchor="middle", font_family="Georgia, 
 doc
 
 # %% [markdown]
-# Save the picture as an SVG file next to this script. Next: [1.2 Transforms](../02_transforms/transforms.py) turns,
-# flips and moves shapes.
+# Save the picture as an SVG file next to this script. Next: [1.2 Units](../02_units/units.py) measures in
+# millimetres, points and inches.
 
 # %%
 doc.save("01_first_drawing.svg")

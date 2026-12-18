@@ -24,6 +24,7 @@ __all__ = [
     "EXCALIDRAW_RE",
     "EXTENSION_DOT",
     "FRONT_MATTER_RE",
+    "GCODE_MODES",
     "GCODE_RE",
     "GEOJSON_RE",
     "GIF_MAGICS",
@@ -38,6 +39,7 @@ __all__ = [
     "MERMAID_DIRECTED",
     "MERMAID_DIRECTIONS",
     "MERMAID_KEYWORDS",
+    "OPTION_REFERENCE",
     "PDF_MAGIC",
     "PDF_WINDOW",
     "PLANTUML_RE",
@@ -58,11 +60,17 @@ __all__ = [
     "TIKZ_RE",
     "TIKZ_SNIFF_SIZE",
     "WEBP_MAGIC",
+    "WAYS",
     "WKT_RE",
+    "XLSX_PART",
     "ZIP_MAGIC",
 ]
 
 DEFAULT_PAGE_OPTION: Final = "page"
+WAYS: Final = ("write", "read")
+"""The methods of a format whose options are checked."""
+OPTION_REFERENCE: Final = ":"
+"""Separates module and object in a declared option reference (``"package.module:function"``)."""
 EXTENSION_DOT: Final = "."
 
 # Detection priorities: higher is consulted first, so the most specific signature wins.
@@ -82,6 +90,7 @@ D2_SNIFF_LINES: Final = 50
 DXF_COMMENT_CODE: Final = "999"
 PPTX_PART: Final = "ppt/presentation.xml"
 DOCX_PART: Final = "word/document.xml"
+XLSX_PART: Final = "xl/workbook.xml"
 SNIFF_PREVIEW: Final = 24
 """Bytes of unrecognized data an error message quotes."""
 SNIFF_SIZE: Final = 8192
@@ -119,6 +128,8 @@ WKT_RE: Final = re.compile(r"\A\s*(?:SRID=\d+;\s*)?(?:(?:MULTI)?(?:POINT|LINESTR
 TIKZ_RE: Final = re.compile(r"\\begin\{tikzpicture\}|\\usepackage(?:\[[^\]]*\])?\{[^}]*\btikz\b[^}]*\}|\\tikz\b")
 PLANTUML_RE: Final = re.compile(r"\A@start[a-z]+\b")
 DOT_RE: Final = re.compile(r"\A(?:strict\s+)?(?:di)?graph\b[^{};]*\{", re.IGNORECASE)
+GCODE_MODES: Final = ("mill", "laser")
+"""The ``mode`` values of the G-code writer."""
 GCODE_RE: Final = re.compile(r"\A(?:N\d+\s*)?[GM]\d+(?:\.\d+)?(?:\s|\(|;|$)", re.IGNORECASE)
 HPGL_RE: Final = re.compile(r"\A(?:\x1b[.%E][^A-Z]*[A-Z]?)*(?:IN|DF)\s*;|\A(?:[A-Z]{2}[-\d.,\s]*;){3}")
 MARKDOWN_RE: Final = re.compile(r"\A#{1,6}[ \t]+\S")

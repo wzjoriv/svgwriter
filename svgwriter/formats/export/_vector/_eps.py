@@ -221,7 +221,10 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
 
     Notes
     -----
-    PostScript has no transparency; translucent paints are written opaque. Image data is
+    PostScript has no transparency; translucent paints are written opaque. The standard
+    PostScript fonts have no ligatures, so text set with ``font_variant_ligatures`` is written
+    letter by letter (its joined letters share the ligature's width); ``text=False`` draws the
+    ligatures as outlines. Image data is
     Flate-compressed and ASCII85-encoded, so a file with images needs PostScript level 3. Pictures
     with transparency carry a one-bit mask: fully transparent pixels stay unpainted and partly
     transparent ones are blended onto white.
@@ -263,7 +266,8 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
         if not len(item.data):
             continue
         translucent += ((item.fill is not None or item.shading is not None) and item.fill_opacity < 1) or (
-            item.stroke is not None and item.stroke_width > 0 and item.stroke_opacity < 1)
+            item.stroke is not None and item.stroke_width > 0 and item.stroke_opacity < 1) or (
+            item.shading is not None and any(opacity < 1 for opacity in item.shading.opacities))
         path = _path(item, scene.height)
         if item.shading is not None:
             level = SHADING_LEVEL

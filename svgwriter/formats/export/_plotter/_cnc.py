@@ -241,6 +241,7 @@ def to_gcode(
     A document with :class:`~svgwriter.Layer` elements cuts one pass per layer, in the order the layers
     are first drawn, each opened by a ``(layer <name>)`` comment; shapes outside every layer make the pass
     named ``"0"`` and hidden layers are left out. *feeds* and *powers* set a pass's feed rate and laser power.
+    The feed rate is modal: an ``F`` word is written only where the rate changes.
 
     Parameters
     ----------
@@ -292,17 +293,22 @@ def to_gcode(
            f"(page {_n(scene.width * unit_mm)} x {_n(scene.height * unit_mm)} mm)"]
     up = ["M5"] if mode == "laser" else [f"G0 Z{_n(travel_z)}"]
     out += up
+    modal = ""
     for name, paths in _passes(scene, tolerance / unit_mm):
-        rate = (feeds or {}).get(name, feed)
-        down = ([f"M3 S{_n((powers or {}).get(name, power))}"] if mode == "laser"
-                else [f"G1 Z{_n(cut_z)} F{_n(rate)}"])
+        rate = f" F{_n((feeds or {}).get(name, feed))}"
         if scene.layers:
             out.append(f"(layer {name.replace('(', '[').replace(')', ']')})")
         for _, points, _ in paths:
             x0, y0 = points[0]
             out.append(f"G0 X{_n(x0 * unit_mm)} Y{_n((scene.height - y0) * unit_mm)}")
-            out += down
-            out += [f"G1 X{_n(x * unit_mm)} Y{_n((scene.height - y) * unit_mm)} F{_n(rate)}" for x, y in points[1:]]
+            if mode == "laser":
+                out.append(f"M3 S{_n((powers or {}).get(name, power))}")
+            else:
+                out.append(f"G1 Z{_n(cut_z)}{'' if rate == modal else rate}")
+                modal = rate
+            for x, y in points[1:]:
+                out.append(f"G1 X{_n(x * unit_mm)} Y{_n((scene.height - y) * unit_mm)}{'' if rate == modal else rate}")
+                modal = rate
             out += up
     out += ["M2"]
     return "\n".join(out) + "\n"

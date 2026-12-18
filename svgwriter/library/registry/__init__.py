@@ -1,8 +1,8 @@
 """Registries of presets, one per kind, each preset found by name.
 
 Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
-effects, interactions, path effects, interpolators, converters and renderers register by
-decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
+effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape_3d``) and
+materials register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), colour spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), ICC profiles by a call
 (``svg.registry.profile(name, path)``), events by a call
@@ -55,6 +55,8 @@ converter: Final = _presets.CONVERTERS
 component: Final = _COMPONENTS
 color_space: Final = _SPACES
 profile: Final = _PROFILES
+shape_3d: Final = _presets.SHAPES_3D
+material: Final = _presets.MATERIALS
 
 if TYPE_CHECKING:
     from ...formats import FormatRegistry
@@ -91,12 +93,14 @@ __all__ = [
     "interaction",
     "interpolator",
     "marker",
+    "material",
     "path_effect",
     "pattern",
     "profile",
     "project_preset",
     "renderer",
     "shape",
+    "shape_3d",
     "size",
     "theme",
 ]

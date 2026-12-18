@@ -111,6 +111,8 @@ def reported(write: Callable[..., Any], label: str, interactive: bool, animated:
     express (they stay at rest).
 
     *write* is a plain function, a method or a ``staticmethod``; the document is its last positional argument.
+    A write nested in another (a picture of the drawing inside an Excel workbook) adds only the losses it
+    notes itself: the outermost write counts the document's hovers, animations and links once.
     """
     if isinstance(write, staticmethod):
         return staticmethod(reported(write.__func__, label, interactive, animated, links))
@@ -118,8 +120,11 @@ def reported(write: Callable[..., Any], label: str, interactive: bool, animated:
     @functools.wraps(write)
     def wrapper(*args: Any, **options: Any) -> Any:
         document = args[-1]
+        nested = _ACTIVE.get() is not None
         with reporting(label):
             result = write(*args, **options)
+            if nested:
+                return result
             if not interactive:
                 hovers = count_hovers(document)
                 lost("hover interaction dropped (resting state)", "hover interactions dropped (resting state)",

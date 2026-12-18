@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any
 from ...._internal._constants import PX_PER_INCH
 from ...._internal._platform import missing
 from ....errors import OfficeExtraError
-from ..._constants import DOCX_PART, PPTX_PART, PRIORITY_BINARY
+from ..._constants import DOCX_PART, PPTX_PART, PRIORITY_BINARY, XLSX_PART
 from ..._format import Format
 from ..._sniff import zip_names
 from .._fallback import FALLBACK_DPI, Fallback, effect_scale
@@ -75,6 +75,8 @@ def pptx(document: Document | Sequence[Document], *, fallback: Fallback = "image
     (translations and paths), rotation, scale and fill or stroke colour
     changes, with duration, repeats and an approximated ease. Shapes with an
     entrance effect are drawn visible, as PowerPoint hides them until it plays.
+    PowerPoint draws no ligatures, so ``font_variant_ligatures`` has no effect
+    there; text keeps its kerning (``font_kerning``).
 
     Examples
     --------
@@ -181,7 +183,9 @@ def docx(document: Document, *, fallback: Fallback = "image", dpi: float = FALLB
     -----
     The drawing is flattened as for PowerPoint: patterns, clipping and
     markers are drawn into the shapes, masks and filters are skipped, and
-    pictures are placed by their upright bounding box.
+    pictures are placed by their upright bounding box. Text keeps its
+    ``font_kerning`` and ``font_variant_ligatures`` (Word's kerning and
+    ligature settings).
 
     Examples
     --------
@@ -268,7 +272,8 @@ def read_docx(data: bytes) -> Document:
     -----
     Lines are not re-wrapped, and tables are read cell by cell as
     paragraphs. Styles are read from the paragraph's own style name and
-    the run's direct formatting, not from the style definitions.
+    the run's direct formatting, not from the style definitions. A run's
+    ligature setting is read back as ``font_variant_ligatures``.
 
     Examples
     --------
@@ -286,14 +291,13 @@ def read_docx(data: bytes) -> Document:
 
 class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, page_option="slide",
                  animated=True, links=True, priority=PRIORITY_BINARY):
-    def write(self, document: Document | Sequence[Document], *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI,
-              **options: Any) -> bytes:
+    def write(self, document: Document | Sequence[Document], *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """A PowerPoint deck with one slide per drawing, as editable shapes."""
-        return pptx(document, fallback=fallback, dpi=dpi, **options)
+        return pptx(document, fallback=fallback, dpi=dpi)
 
-    def read(self, data: bytes, *, slide: int | None = 0, **options: Any) -> Document | list[Document]:
+    def read(self, data: bytes, *, slide: int | None = 0) -> Document | list[Document]:
         """The slides of a PowerPoint deck as native SVG elements."""
-        return read_pptx(data, slide=slide, **options)
+        return read_pptx(data, slide=slide)
 
     def recognizes(self, data: bytes) -> bool:
         """A ZIP archive holding ``ppt/presentation.xml``."""
@@ -301,14 +305,13 @@ class PptxFormat(Format, name="pptx", extensions=(".pptx",), multipage=True, pag
 
 
 class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_BINARY):
-    def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI,
-              **options: Any) -> bytes:
+    def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """A Word document holding the drawing as native, editable Word shapes at its natural size."""
-        return docx(document, fallback=fallback, dpi=dpi, **options)
+        return docx(document, fallback=fallback, dpi=dpi)
 
-    def read(self, data: bytes, **options: Any) -> Document:
+    def read(self, data: bytes) -> Document:
         """A Word document as live text laid out top to bottom, with its pictures and drawn shapes."""
-        return read_docx(data, **options)
+        return read_docx(data)
 
     def recognizes(self, data: bytes) -> bool:
         """A ZIP archive holding ``word/document.xml``."""
@@ -316,6 +319,10 @@ class DocxFormat(Format, name="docx", extensions=(".docx",), priority=PRIORITY_B
 
 
 class XlsxFormat(Format, name="xlsx", extensions=(".xlsx",)):
-    def write(self, document: Document, **options: Any) -> bytes:
+    def write(self, document: Document) -> bytes:
         """An Excel workbook with the drawing as a picture anchored at cell A1."""
-        return xlsx(document, **options)
+        return xlsx(document)
+
+    def recognizes(self, data: bytes) -> bool:
+        """A ZIP archive holding ``xl/workbook.xml``, so reading one says the format is write-only."""
+        return XLSX_PART in zip_names(data)

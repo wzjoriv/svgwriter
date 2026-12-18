@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import cast
+from typing import Any, cast
 
 import numpy as np
 import pytest
@@ -250,7 +250,7 @@ class TestNeonBuildsOnTheFilter:
 
     def test_follows_a_replaced_neon_filter(self) -> None:
         @svg.registry.filter(name="neon", replace=True)
-        def plain(color: object = None, *, blur: float = 1, **kwargs: object) -> svg.Filter:
+        def plain(color: object = None, *, blur: float = 1, **kwargs: Any) -> svg.Filter:
             return svg.Filter(svg.FeGaussianBlur(blur), **kwargs)
 
         try:

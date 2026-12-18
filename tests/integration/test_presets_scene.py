@@ -1,6 +1,7 @@
 """Every preset kind in one scene with layout and theme roles; baking it and exporting it to PowerPoint."""
 
 import warnings
+from typing import Any
 
 import pytest
 
@@ -12,7 +13,7 @@ SLIDE_PX = 40
 @pytest.fixture
 def presets():
     @svg.registry.shape(role="accent")
-    def integration_badge(cx: float, cy: float, r: float, **kwargs: object) -> svg.Circle:
+    def integration_badge(cx: float, cy: float, r: float, **kwargs: Any) -> svg.Circle:
         return svg.circle(cx, cy, r, **kwargs)
 
     @svg.registry.animation

@@ -58,7 +58,7 @@ doc += svg.circle(CENTER_X, CENTER_Y, 110).stroked(4).update(fill="indigo")
 doc
 
 # %% [markdown]
-# Save it. Next: [2.4 Project: icon set](../04_project_icon_set/icon_set.py) puts this module together in an icon set.
+# Save it. Next: [2.4 Path effects](../04_path_effects/path_effects.py) makes outlines wobble, dash and taper.
 
 # %%
 doc.save("03_booleans.svg")

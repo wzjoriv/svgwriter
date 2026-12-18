@@ -22,6 +22,8 @@ __all__ = [
     "BUILTIN_EVENTS",
     "BUILTIN_EVENT_BACKS",
     "CONVERTER_LIBRARY",
+    "MATERIAL_LIBRARY",
+    "SHAPE_3D_LIBRARY",
     "ID_ATTRIBUTE_RE",
     "TIMING_ATTRIBUTE_RE",
     "PAGE_LENGTH_DIGITS",
@@ -212,6 +214,7 @@ __all__ = [
     "RGBA_CHANNELS",
     "RTL_ANCHORS",
     "SUGGESTIONS",
+    "MEMBER_HINTS",
     "LIST_ALL_NAMES",
     "ENTRY_POINT_PREFIX",
     "INTERPOLATOR_LIBRARY",
@@ -627,6 +630,8 @@ ANIMATED_DEFAULTS: Final = {
 RENDER_LANGUAGE: Final = "en"
 FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
+MEMBER_HINTS: Final = {"text": "text_content"}
+"""Names people reach for, mapped to the member that does the job; the unknown-attribute message names it."""
 LIST_ALL_NAMES: Final = 12
 """A registry with at most this many names lists them all in its unknown-name message."""
 ELEVATION_ROLES: Final = {"card": 1, "raised": 2, "overlay": 3}
@@ -637,6 +642,10 @@ ENTRY_POINT_PREFIX: Final = "svgwriter."
 INTERPOLATOR_LIBRARY: Final = "svgwriter.library.interpolators"
 CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 """The module that registers the built-in converters of ``svg.registry.converter``."""
+SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
+"""The module that registers the built-in mesh primitives of ``svg.registry.shape_3d``."""
+MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
+"""The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")

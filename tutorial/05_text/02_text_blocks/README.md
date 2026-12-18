@@ -72,7 +72,7 @@ short
 
 <p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="260"></p>
 
-A block has the same points as any shape (lesson 1.3), so it lines up with others: a small photo
+A block has the same points as any shape (lesson 1.4), so it lines up with others: a small photo
 (lesson 4.2) and a two-line caption stacked in a card with slightly rounded corners.
 
 ```python

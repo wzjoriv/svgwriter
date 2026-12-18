@@ -225,7 +225,7 @@ same but are shapes. Only raster formats turn text into pixels.
 | --- | --- | --- |
 | SVG, SVGZ, HTML | everything | nothing |
 | PDF | plain-coloured text in scripts that need no shaper (Latin, Greek, Cyrillic, CJK, ...), in an embedded font subset | gradient or pattern paint, filters, masks, shaped scripts (Devanagari, Arabic, ...) |
-| TikZ | everything, as `\node` with size, family, weight, style, colour, opacity and rotation | nothing |
+| TikZ | everything, as `\node` with size, family kind (serif, sans, monospace; a named font in a trailing `% font-family:` comment, read back), weight, style, colour, opacity and rotation | nothing |
 | EPS | ASCII text in Helvetica, Times or Courier | other characters |
 | PowerPoint | everything, as text boxes with font, size, weight, style, colour, opacity and rotation | nothing |
 | Excalidraw | everything, as text elements with size, colour, opacity and rotation (Helvetica, Cascadia or Virgil) | nothing |
@@ -272,8 +272,8 @@ come back at the same physical size, counted in pixels. Writing the read-back dr
 
 What does not come back: element ids, classes and the group structure (the drawing is flat), images, filters
 and masks, the overlap of a group's opacity (each shape gets it on its own), text strokes, and gradients
-with more than three colours, uneven stops or a moved focus (TikZ shadings have two or three evenly spaced
-colours). The export's `ExportLossWarning` lists each of these, apart from ids, classes and groups, which do
+with more than three colours, uneven stops, a moved focus (TikZ shadings have two or three evenly spaced
+colours) or translucent stops (shadings are opaque). The export's `ExportLossWarning` lists each of these, apart from ids, classes and groups, which do
 not change the picture.
 
 ```python
@@ -337,8 +337,10 @@ second = svg.Document.open("deck.pptx", slide=1)        # one slide, as before
 ```
 
 A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
-widest and the tallest drawing, and smaller drawings are centred on their slides. Other formats
-hold one drawing and raise `ValueError` for a list. The low-level `load` returns the list too when
+widest and the tallest drawing, and smaller drawings are centred on their slides. An icon sprite
+(`svg.Document.save_all(icons, "icons.sprite.svg")`) holds one `<symbol>` per drawing. Saving one document
+to a multi-page format writes a single page; the other formats hold one drawing and raise `ValueError` for
+a list, naming the formats that take several. The low-level `load` returns the list too when
 the page option is `None` (`page=None` for PDF, `slide=None` for PowerPoint); `Document.open` reads
 one page and `Document.open_all` reads every page, or wraps a single-page file in a list of one.
 
@@ -377,12 +379,33 @@ svg.registry.format.unregister("lines")                      # plugins and tests
 `binary=True` (the default) means `write` returns `bytes`; `multipage=True` means `write` also takes a
 list of documents and `read` returns a list when its page option (`page_option=`, `"page"` by default)
 is None. `svg.formats.writer(path)` and `svg.formats.reader(path)` find a format by name, extension or
-file path. `read_extensions=` adds extensions the format only reads: the `svg` format also reads `.svgz`
+file path; an extension of several parts (`.sprite.svg`) wins over its last part. `read_extensions=` adds extensions the format only reads: the `svg` format also reads `.svgz`
 while `.svgz` writes through the `svgz` format, and Excalidraw also reads `.json`. A readable format
 that defines `recognizes(self, data)` (look at the head only; return `True` for your signature) is
 found from content too, at the `priority=` given in the class line (0 by default; see
 [Opening files](#opening-files-how-the-format-is-chosen)). A package can ship formats through the `svgwriter.format` entry-point group (see
 [Write an extension](extending/packages.md)).
+
+### Options
+
+Every call of `write` and `read` checks its options first. A format's options are the keyword-only
+parameters of its `write` and `read`, plus any declared with `write_options=` and `read_options=` for
+what they pass on through `**options` (names, or `"package.module:function"` references whose keyword-only
+parameters count, imported on the first check); `limits=` bounds values with a closed range or a tuple of
+choices. A method that takes `**options` and declares nothing accepts any option, as in the example above.
+
+```python
+class Dots(svg.Format, name="dots", extensions=(".dots",), binary=False, limits={"radius": (0.5, 10)}):
+    def write(self, document, *, radius=1.0):
+        return "\n".join(f"{x:g} {y:g} {radius:g}" for shape in document for x, y in shape.to_path().nodes)
+
+# doc.export("dots", raduis=2)   TypeError: dots has no write option 'raduis'; did you mean 'radius'? (dots write options: radius)
+# doc.export("dots", radius=50)  ValueError: dots: radius must be from 0.5 to 10, not 50
+svg.registry.format.unregister("dots")
+```
+
+`svg.formats.get("png").option_names()` lists a format's write options (`option_names("read")` its read
+options). Reading a write-only format (`.xlsx`) or writing a read-only one (`.md`, `.dot`) says so by name.
 
 ## HTML pages
 

@@ -14,7 +14,7 @@ import numpy as np
 from .._internal._drawable import notebook_markup
 from ..model.elements.core import Element
 from ..motion.video.animation import DEFAULT_FPS
-from ._constants import INLINE_STYLE
+from ._constants import INLINE_STYLE, SVG_SUFFIX
 
 if TYPE_CHECKING:
     from contextlib import AbstractContextManager
@@ -30,6 +30,18 @@ if TYPE_CHECKING:
 
 
 E = TypeVar("E", bound=Element)
+
+
+def _plain_svg(target: str | os.PathLike[str]) -> bool:
+    """Whether *target* is a plain ``.svg`` path, written without the format registry (``a.sprite.svg`` is not)."""
+    path = FilePath(target)
+    if path.suffix.lower() != SVG_SUFFIX:
+        return False
+    if len(path.suffixes) == 1:
+        return True
+    from ..formats import writer
+
+    return writer(path).name == "svg"
 
 
 class Output:
@@ -438,7 +450,8 @@ class Output:
         ``.svg`` (and text streams) write SVG text with :class:`~svgwriter.formats.io.SerializeOptions`;
         other extensions use :mod:`svgwriter.formats.export` (``.png``, ``.pdf``, ``.tikz``, ...).
         ``.mp4``, ``.webm``, ``.mov`` and ``.m4v`` render the SMIL animation as video through
-        :meth:`to_video`, taking its options (``fps=``, ``duration=``, ...).
+        :meth:`to_video`, taking its options (``fps=``, ``duration=``, ...). A multi-page format (``.pdf``,
+        ``.pptx``, ``.sprite.svg``) writes this document as its one page; :meth:`save_all` writes several.
 
         Parameters
         ----------
@@ -455,9 +468,15 @@ class Output:
         pathlib.Path or None
             The file written; None for a text stream.
 
+        Raises
+        ------
+        TypeError
+            If the format has no such option; the message lists the format's options.
+
         See Also
         --------
         export : Return the output instead of writing it.
+        save_all : Several documents in one file (PDF pages, slides, a sprite of icons).
         to_string : The SVG text.
 
         Examples
@@ -468,8 +487,7 @@ class Output:
         >>> doc.save("figure.pdf")  # doctest: +SKIP
         PosixPath('figure.pdf')
         """
-        if format is None and (not isinstance(target, (str, os.PathLike))
-                               or str(target).lower().endswith(".svg")):
+        if format is None and (not isinstance(target, (str, os.PathLike)) or _plain_svg(target)):
             with self._prepared():
                 self.root.save(target, **options)
             return FilePath(target) if isinstance(target, (str, os.PathLike)) else None
@@ -512,7 +530,7 @@ class Output:
     @classmethod
     def save_all(cls, documents: Iterable[Document], target: PathLike, *, format: str | None = None,
                  **options: Any) -> FilePath:
-        """Write several documents to one file: a PDF page or a PowerPoint slide each.
+        """Write several documents to one file: a PDF page, a PowerPoint slide or a sprite ``<symbol>`` each.
 
         Parameters
         ----------

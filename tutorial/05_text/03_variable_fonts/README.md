@@ -113,8 +113,8 @@ specimen
 
 <p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="460"></p>
 
-Save the specimen. Next: [5.4 Project: book cover](../04_project_book_cover/) puts this module together
-in a book cover.
+Save the specimen. Next: [5.4 Making fonts](../04_making_fonts/) makes fonts of your
+own.
 
 ```python
 specimen.save("03_specimen.svg")

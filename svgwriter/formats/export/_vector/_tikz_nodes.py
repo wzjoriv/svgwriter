@@ -13,6 +13,7 @@ from ._constants import (
     FONTSIZE_RE,
     LATEX_SPECIALS,
     MARKUP_RE,
+    NODE_FAMILY_KEY,
     NODE_FONT_SIZE,
     PRIVATE_USE,
     PX_PER_TEX_PT,
@@ -83,8 +84,9 @@ def _font(keys: dict[str, str | None]) -> dict[str, Any]:
     size = FONTSIZE_RE.search(font)
     attributes: dict[str, Any] = {"font_size": float(size.group(1)) * PX_PER_TEX_PT if size else NODE_FONT_SIZE}
     family = next((name for command, name in TEX_FAMILIES.items() if command in font), None)
-    if family:
-        attributes["font_family"] = family
+    named = keys.get(NODE_FAMILY_KEY)
+    if named or family:
+        attributes["font_family"] = f"{named}, {family}" if named and family else named or family
     if "\\bfseries" in font:
         attributes["font_weight"] = "bold"
     if "\\itshape" in font or "\\slshape" in font:

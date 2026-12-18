@@ -38,7 +38,7 @@ doc
 
 # %% [markdown]
 # Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.3). The word is centred on its
-# plate first (lesson 1.3).
+# plate first (lesson 1.4).
 
 # %%
 plate = svg.rect(20, 130, 380, 70, rx=10)

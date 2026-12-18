@@ -24,7 +24,7 @@ from ..._constants import (
 from ..._format import Format
 from .._units import dpi_scale
 from . import _tiff  # noqa: F401
-from ._constants import DEFAULT_GIF_FPS, DEFAULT_QUALITY, ICC_FORMATS
+from ._constants import DEFAULT_GIF_FPS, DEFAULT_QUALITY, ICC_FORMATS, RASTER_LIMITS
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -359,52 +359,52 @@ def _image_document(pixels: Any) -> Document:
     return document
 
 
-class PngFormat(Format, name="png", extensions=(".png",)):
+class PngFormat(Format, name="png", extensions=(".png",), limits=RASTER_LIMITS):
     write = staticmethod(_raster("png"))
 
 
-class JpegFormat(Format, name="jpeg", extensions=(".jpg", ".jpeg")):
+class JpegFormat(Format, name="jpeg", extensions=(".jpg", ".jpeg"), limits=RASTER_LIMITS):
     write = staticmethod(_raster("jpeg"))
 
 
-class WebpFormat(Format, name="webp", extensions=(".webp",)):
+class WebpFormat(Format, name="webp", extensions=(".webp",), limits=RASTER_LIMITS):
     write = staticmethod(_raster("webp"))
 
 
-class BmpFormat(Format, name="bmp", extensions=(".bmp",)):
+class BmpFormat(Format, name="bmp", extensions=(".bmp",), limits=RASTER_LIMITS):
     write = staticmethod(_raster("bmp"))
 
 
-class GifFormat(Format, name="gif", extensions=(".gif",), animated=True):
+class GifFormat(Format, name="gif", extensions=(".gif",), animated=True, limits=RASTER_LIMITS):
     def write(self, document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
               padding: float = 0.0, background: ColorLike | None = None, animate: bool | None = None,
               fps: float = DEFAULT_GIF_FPS, duration: float | None = None, loop: int = 0,
               quality: int = DEFAULT_QUALITY, dpi: float | None = None, units_per_inch: float = PX_PER_INCH,
-              processes: int | None = 1, **options: Any) -> bytes:
+              processes: int | None = 1) -> bytes:
         """GIF: a still image, or an animated GIF of the document's SMIL animation."""
-        return gif(document, scale=scale, pixels=pixels, padding=padding, background=background, animate=animate, fps=fps, duration=duration, loop=loop, quality=quality, dpi=dpi, units_per_inch=units_per_inch, processes=processes, **options)
+        return gif(document, scale=scale, pixels=pixels, padding=padding, background=background, animate=animate, fps=fps, duration=duration, loop=loop, quality=quality, dpi=dpi, units_per_inch=units_per_inch, processes=processes)
 
 
-class PpmFormat(Format, name="ppm", extensions=(".ppm", ".pgm", ".pnm")):
+class PpmFormat(Format, name="ppm", extensions=(".ppm", ".pgm", ".pnm"), limits=RASTER_LIMITS):
     write = staticmethod(_raster("ppm"))
 
 
-class IcoFormat(Format, name="ico", extensions=(".ico",)):
+class IcoFormat(Format, name="ico", extensions=(".ico",), write_options=(f"{__name__}._icons:to_ico",)):
     def write(self, document: Document, **options: Any) -> bytes:
         """Windows icon: square PNGs at ``sizes`` (16..256, ``padding`` in drawing units)."""
         return ico(document, **options)
 
 
-class IcnsFormat(Format, name="icns", extensions=(".icns",)):
+class IcnsFormat(Format, name="icns", extensions=(".icns",), write_options=(f"{__name__}._icons:to_icns",)):
     def write(self, document: Document, **options: Any) -> bytes:
         """macOS icon family: PNGs at ``sizes`` (16..1024) under standard and Retina types."""
         return icns(document, **options)
 
 
 class IconFormat(Format, name="icon", extensions=(".ico", ".icns"), priority=PRIORITY_BINARY):
-    def read(self, data: bytes, **options: Any) -> Document:
+    def read(self, data: bytes) -> Document:
         """The largest image in an ICO or ICNS file."""
-        return read_icon(data, **options)
+        return read_icon(data)
 
     def recognizes(self, data: bytes) -> bool:
         """The ICO header with at least one image, or the ICNS ``icns`` tag."""
@@ -415,9 +415,9 @@ class IconFormat(Format, name="icon", extensions=(".ico", ".icns"), priority=PRI
 
 class ImageFormat(Format, name="image", extensions=(".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"),
                   priority=PRIORITY_BINARY):
-    def read(self, data: bytes, **options: Any) -> Document:
+    def read(self, data: bytes) -> Document:
         """A raster image as a document holding one embedded ``<image>`` at its pixel size."""
-        return read_image(data, **options)
+        return read_image(data)
 
     def recognizes(self, data: bytes) -> bool:
         """The PNG, JPEG, GIF, WebP or BMP signature."""
@@ -430,9 +430,9 @@ class ImageFormat(Format, name="image", extensions=(".png", ".jpg", ".jpeg", ".w
 
 
 class PnmFormat(Format, name="pnm", extensions=(".ppm", ".pgm", ".pbm", ".pnm"), priority=PRIORITY_BINARY):
-    def read(self, data: bytes, **options: Any) -> Document:
+    def read(self, data: bytes) -> Document:
         """A PBM, PGM or PPM file as a document holding one embedded ``<image>`` at its pixel size."""
-        return read_pnm(data, **options)
+        return read_pnm(data)
 
     def recognizes(self, data: bytes) -> bool:
         """A ``P1`` to ``P6`` magic number followed by the width and height."""

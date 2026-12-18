@@ -1,0 +1,189 @@
+"""
+Materials: how the faces of a :class:`~svgwriter.scene3d.Mesh` are painted.
+
+Built in: :class:`Flat` (one colour, no light) and :class:`Lambert` (matte, brighter where faces turn to
+the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered
+name (``material="flat"``).
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+import numpy as np
+
+from ...._internal._drawable import Drawable
+from ...._internal._presets import MATERIALS
+from ....model.color import Color
+from ....model.theme.theme import THEMES, active_theme
+from .._constants import AMBIENT, DEFAULT_COLOR
+
+if TYPE_CHECKING:
+    from ....types import ColorLike
+
+__all__ = ["Flat", "Lambert", "Material"]
+
+
+class Material(Drawable):
+    """What every material has: a colour, an opacity and whether back faces show.
+
+    Subclasses decide the colour of each face from its normal (:meth:`shade`).
+
+    Parameters
+    ----------
+    color : color, optional
+        Base colour: any colour, or a palette name of the active theme (``"accent"``). Defaults to a
+        medium blue.
+    opacity : float, optional
+        0 (invisible) to 1 (solid). Defaults to 1.
+    double_sided : bool, optional
+        Draw faces seen from behind too (for open surfaces such as planes). Defaults to False.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> scene3d.Flat("tomato").rgb
+    (1.0, 0.388..., 0.278...)
+    """
+
+    def __init__(self, color: ColorLike = DEFAULT_COLOR, *, opacity: float = 1.0, double_sided: bool = False) -> None:
+        if not 0 <= opacity <= 1:
+            raise ValueError(f"opacity is between 0 and 1, got {opacity}")
+        self.color = color
+        self.opacity = float(opacity)
+        self.double_sided = double_sided
+
+    def __svgwriter__(self) -> Any:
+        """A sphere and a box in this material (``doc.add(material)``, notebook display)."""
+        from ..view import material_preview
+
+        return material_preview(self)
+
+    def __repr__(self) -> str:
+        return f"{type(self).__name__}({self.color!r}, opacity={self.opacity}, double_sided={self.double_sided})"
+
+    @property
+    def rgb(self) -> tuple[float, float, float]:
+        """The base colour as red, green and blue from 0 to 1, palette names read from the active theme.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> from svgwriter import scene3d
+        >>> with svg.themes.dark:
+        ...     scene3d.Flat("accent").rgb == svg.themes.dark.palette["accent"].rgb
+        True
+        """
+        color = self.color
+        if isinstance(color, str):
+            palette = (active_theme() or THEMES.get("light")).palette
+            if color in palette.keys():
+                color = palette[color]
+        red, green, blue = (color if isinstance(color, Color) else Color(color)).rgb  # type: ignore[arg-type]
+        return (float(red), float(green), float(blue))
+
+    def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:
+        """Face colours ``(M, 3)`` from unit face normals ``(M, 3)`` and the unit direction towards the light.
+
+        Parameters
+        ----------
+        normals : numpy.ndarray
+            Unit normals of the faces, turned towards the camera.
+        light : numpy.ndarray
+            Unit vector towards the light, in the same frame.
+
+        Returns
+        -------
+        numpy.ndarray
+            Red, green and blue from 0 to 1 for each face.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from svgwriter import scene3d
+        >>> scene3d.Flat("red").shade(np.array([[0.0, 0.0, 1.0]]), np.array([0.0, 0.0, 1.0])).tolist()
+        [[1.0, 0.0, 0.0]]
+        """
+        return np.broadcast_to(np.asarray(self.rgb), (len(normals), 3)).copy()
+
+
+@MATERIALS.register(name="flat")
+class Flat(Material):
+    """One colour on every face, whatever the light: silhouettes, diagrams and flat-design looks.
+
+    Parameters
+    ----------
+    color : color, optional
+        The colour, or a palette name of the active theme. Defaults to a medium blue.
+    opacity : float, optional
+        0 (invisible) to 1 (solid). Defaults to 1.
+    double_sided : bool, optional
+        Draw faces seen from behind too. Defaults to False.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> view = scene3d.View3D(scene3d.box(material=scene3d.Flat("teal")), scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20))
+    >>> {face.fill.hex for face in view.faces}
+    {'#008080'}
+    """
+
+
+@MATERIALS.register(name="lambert")
+class Lambert(Material):
+    """A matte surface: faces turned to the light are bright, faces turned away keep the ambient share.
+
+    Until lights arrive, the light is a fixed key light above, to the left of and in front of the camera.
+
+    Parameters
+    ----------
+    color : color, optional
+        The fully lit colour, or a palette name of the active theme. Defaults to a medium blue.
+    ambient : float, optional
+        Share of the colour that faces in shadow keep, 0 to 1. Defaults to 0.35.
+    opacity : float, optional
+        0 (invisible) to 1 (solid). Defaults to 1.
+    double_sided : bool, optional
+        Draw faces seen from behind too. Defaults to False.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter import scene3d
+    >>> matte = scene3d.Lambert("white", ambient=0.5)
+    >>> matte.shade(np.array([[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]]), np.array([0.0, 0.0, 1.0])).tolist()
+    [[1.0, 1.0, 1.0], [0.5, 0.5, 0.5]]
+    """
+
+    def __init__(self, color: ColorLike = DEFAULT_COLOR, *, ambient: float = AMBIENT, opacity: float = 1.0,
+                 double_sided: bool = False) -> None:
+        if not 0 <= ambient <= 1:
+            raise ValueError(f"ambient is between 0 and 1, got {ambient}")
+        super().__init__(color, opacity=opacity, double_sided=double_sided)
+        self.ambient = float(ambient)
+
+    def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:
+        lit = np.clip(normals @ light, 0.0, 1.0)
+        brightness = self.ambient + (1.0 - self.ambient) * lit
+        return np.asarray(self.rgb)[None, :] * brightness[:, None]
+
+
+def as_material(value: Material | str | None) -> Material:
+    """*value* as a material: a registered name makes one with its defaults; None is a :class:`Lambert`.
+
+    Examples
+    --------
+    >>> from svgwriter.library.scene3d.materials import as_material
+    >>> type(as_material("flat")).__name__, type(as_material(None)).__name__
+    ('Flat', 'Lambert')
+    """
+    if value is None:
+        return Lambert()
+    if isinstance(value, str):
+        made = MATERIALS.get(value)()
+        if not isinstance(made, Material):
+            raise TypeError(f"material {value!r} made {made!r}, not a Material")
+        return made
+    if not isinstance(value, Material):
+        raise TypeError(f"material is a Material or a registered name, got {value!r}")
+    return value

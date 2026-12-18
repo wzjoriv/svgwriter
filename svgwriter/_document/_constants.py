@@ -28,6 +28,7 @@ __all__ = [
     "MOVETO",
     "POINTS_PER_INCH",
     "PORTRAIT_SUFFIX",
+    "SVG_SUFFIX",
     "RASTER_REPRS",
 ]
 
@@ -93,3 +94,6 @@ BUILTIN_SIZES: Final = {
 
 GUIDE_HORIZONTAL: Final = 0.0
 GUIDE_VERTICAL: Final = 90.0
+
+SVG_SUFFIX: Final = ".svg"
+"""The extension ``Document.save`` writes as SVG text without the format registry."""

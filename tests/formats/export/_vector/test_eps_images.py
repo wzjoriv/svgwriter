@@ -64,3 +64,11 @@ def test_run_length_decode() -> None:
     from svgwriter.formats.export._vector._eps_images import _run_length
 
     assert _run_length(bytes([2, 1, 2, 3, 254, 9, 128])) == bytes([1, 2, 3, 9, 9, 9])
+
+
+def test_translucent_gradient_stops_are_reported() -> None:
+    doc = svg.Document(40, 20)
+    fade = svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue", stop_opacity=0.3))
+    doc.rect(0, 0, 40, 20, fill=fade)
+    with pytest.warns(svg.errors.ExportLossWarning, match="1 translucent shape written opaque"):
+        doc.export("eps")

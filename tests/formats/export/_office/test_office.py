@@ -83,3 +83,41 @@ def test_docx_stacks_text_above_earlier_shapes_in_word_z_order():
     assert len(heights) == 2 and heights == sorted(heights)
     assert min(heights) >= 0x0F000000
     assert 'behindDoc="0"' in xml
+
+
+def test_pptx_shape_ids_stay_unique_and_increasing_across_slides():
+    pages = []
+    for count in (40, 3):
+        page = svg.Document(100, 100)
+        for index in range(count):
+            page.circle(index % 10 * 10 + 5, index // 10 * 10 + 5, 4, fill="teal")
+        page.text("label", x=10, y=90)
+        pages.append(page)
+    data = svg.Document.export_all(pages, "pptx")
+    assert isinstance(data, bytes)
+    deck = pptx.Presentation(io.BytesIO(data))
+    for slide, count in zip(deck.slides, (40, 3), strict=True):
+        ids = [shape.shape_id for shape in slide.shapes]
+        assert len(ids) == count + 1
+        assert ids == sorted(set(ids)) and ids[0] == 2
+
+
+def test_excel_is_write_only_by_name_extension_and_content(tmp_path):
+    path = _doc().save(tmp_path / "book.xlsx")
+    with pytest.raises(svg.errors.UnknownNameError, match="the xlsx format is write-only"):
+        svg.Document.open(path)
+    with pytest.raises(svg.errors.UnknownNameError, match="the data is xlsx, a write-only format"):
+        svg.Document.from_string(path.read_bytes())
+    with pytest.raises(svg.errors.UnknownNameError, match="the xlsx format is write-only"):
+        svg.formats.reader("xlsx")
+
+
+def test_excel_reports_each_loss_once():
+    doc = _doc()
+    doc.link(href="https://example.org").add(svg.Circle(5, 5, 2))
+    doc.circle(20, 20, 3).animate.fade_in(duration=1)
+    with pytest.warns(svg.errors.ExportLossWarning) as caught:
+        doc.export("xlsx")
+    assert len(caught) == 1
+    message = str(caught[0].message)
+    assert "1 animation dropped" in message and "1 link dropped" in message

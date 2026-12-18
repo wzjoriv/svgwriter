@@ -64,7 +64,7 @@
   "reportOptionalMemberAccess": 8
  },
  "tests/_internal/_typography/test_emoji.py": {
-  "reportArgumentType": 86,
+  "reportArgumentType": 4,
   "reportAttributeAccessIssue": 4,
   "reportOperatorIssue": 3
  },
@@ -149,7 +149,7 @@
   "reportOperatorIssue": 9
  },
  "tests/formats/export/_vector/test_pdf_device.py": {
-  "reportArgumentType": 100,
+  "reportArgumentType": 14,
   "reportAttributeAccessIssue": 1,
   "reportCallIssue": 3,
   "reportOperatorIssue": 8,
@@ -284,7 +284,7 @@
   "reportOptionalMemberAccess": 2
  },
  "tests/integration/test_presets_scene.py": {
-  "reportArgumentType": 79,
+  "reportArgumentType": 2,
   "reportOptionalMemberAccess": 1
  },
  "tests/integration/test_reopened_themed_svg.py": {
@@ -303,7 +303,7 @@
   "reportOptionalMemberAccess": 6
  },
  "tests/integration/test_video_browser.py": {
-  "reportArgumentType": 83
+  "reportArgumentType": 1
  },
  "tests/integration/test_wide_gamut.py": {
   "reportArgumentType": 2
@@ -313,7 +313,7 @@
   "reportOptionalOperand": 1
  },
  "tests/library/effects/test_effects.py": {
-  "reportArgumentType": 89,
+  "reportArgumentType": 4,
   "reportAttributeAccessIssue": 36,
   "reportOptionalMemberAccess": 20
  },
@@ -327,7 +327,7 @@
   "reportMissingImports": 1
  },
  "tests/library/fonts/test_variable_axes.py": {
-  "reportArgumentType": 163,
+  "reportArgumentType": 1,
   "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 5,
   "reportReturnType": 1
@@ -355,7 +355,7 @@
   "reportOptionalMemberAccess": 1
  },
  "tests/library/paths/test_multi.py": {
-  "reportArgumentType": 78,
+  "reportArgumentType": 1,
   "reportOptionalMemberAccess": 3
  },
  "tests/library/paths/test_parametric.py": {
@@ -364,7 +364,7 @@
   "reportOptionalMemberAccess": 4
  },
  "tests/library/paths/test_paths.py": {
-  "reportArgumentType": 159
+  "reportArgumentType": 1
  },
  "tests/library/paths/test_shapes.py": {
   "reportArgumentType": 4,
@@ -479,7 +479,6 @@
   "reportOptionalMemberAccess": 1
  },
  "tests/model/elements/core/test_adding.py": {
-  "reportArgumentType": 77,
   "reportCallIssue": 2
  },
  "tests/model/elements/core/test_aliases_shortcuts.py": {
@@ -489,8 +488,8 @@
   "reportAttributeAccessIssue": 1
  },
  "tests/model/elements/core/test_elements.py": {
-  "reportArgumentType": 17,
-  "reportCallIssue": 2,
+  "reportArgumentType": 2,
+  "reportCallIssue": 1,
   "reportOptionalMemberAccess": 1,
   "reportOptionalSubscript": 1
  },

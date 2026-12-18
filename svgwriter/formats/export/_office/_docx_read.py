@@ -26,7 +26,9 @@ from ._constants import (
     REL,
     TITLE_STYLE,
     TWIPS_PER_UNIT,
+    W14_NS,
     W_NS,
+    WORD_LIGATURES,
     WORD_THEME_COLORS,
     WP,
     WPS,
@@ -270,7 +272,23 @@ def _run_style(properties: Any, scheme: dict[str, str] | None = None) -> tuple[d
     family = fonts.get(_w("ascii")) if fonts is not None else None
     if family:
         style["font_family"] = family
+    ligatures = _ligatures(properties)
+    if ligatures is not None:
+        style["font_variant_ligatures"] = ligatures
     return style, size
+
+
+def _ligatures(properties: Any) -> str | None:
+    """A run's ``w14:ligatures`` as ``font-variant-ligatures``: ``"normal"``, keywords, or None for none."""
+    found = properties.find(f"{{{W14_NS}}}ligatures")
+    value = found.get(f"{{{W14_NS}}}val", "none") if found is not None else "none"
+    if value == "none":
+        return None
+    kinds = list(WORD_LIGATURES) if value == "all" else [
+        kind for kind in WORD_LIGATURES if kind.lower() in value.lower()]
+    if kinds == ["standard", "contextual"]:
+        return "normal"
+    return " ".join(keyword if kind in kinds else f"no-{keyword}" for kind, (_, keyword) in WORD_LIGATURES.items())
 
 
 def _extent(holder: Any) -> tuple[float, float]:

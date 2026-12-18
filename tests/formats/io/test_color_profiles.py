@@ -25,7 +25,7 @@ def test_ink_and_profile_colours_write_spec_and_profile() -> None:
     text = _document().to_string()
     assert text.count("<color-profile ") == 1
     assert 'xlink:href="data:application/vnd.iccprofile;base64,' in text
-    assert 'stroke="#e57e22" svgwriter:stroke-ink="device-cmyk(0 0.6 0.9 0)"' in text
+    assert 'stroke="#ed862e" svgwriter:stroke-ink="device-cmyk(0 0.6 0.9 0)"' in text
     assert 'svgwriter:fill-ink="icc-color(srgb-built-in-' in text
     assert " device-cmyk(" not in text.replace('"device-cmyk(', "")
 
@@ -44,12 +44,12 @@ def test_reopen_is_exact_and_rewrites_the_same() -> None:
 def test_plain_keeps_the_fallback_alone() -> None:
     text = _document().to_string(plain=True)
     assert "color-profile" not in text and "icc-color" not in text and "device-cmyk" not in text
-    assert 'stroke="#e57e22"' in text
+    assert 'stroke="#ed862e"' in text
 
 
 def test_style_colours_write_the_fallback() -> None:
     rect = svg.rect(0, 0, 1, 1, style={"fill": INK})
-    assert 'style="fill:#e57e22"' in rect.to_string()
+    assert 'style="fill:#ed862e"' in rect.to_string()
 
 
 def test_legacy_profile_text_moves_to_ink_on_save() -> None:
