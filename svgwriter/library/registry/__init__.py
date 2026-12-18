@@ -63,7 +63,7 @@ if TYPE_CHECKING:
     from ...formats import FormatRegistry
     from ...model.theme.theme import THEMES as theme
     from ...motion.video.animation import RENDERERS as renderer
-    from ...tools.clipboard._format import ClipboardFormats
+    from ...tools.clipboard import ClipboardFormats
     from ...tools.project import ProjectPresets
     from ..paths import OUTLINES as callout
 

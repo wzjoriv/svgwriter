@@ -49,6 +49,7 @@ on (SVG for a drawing).
 and nothing read until you ask. Formats svgwriter does not know are there too, under the system's name.
 
 ```python
+svg.clipboard.copy(doc)      # or copy something in another application
 clip = svg.clipboard.paste()
 clip                         # in a notebook: the format table beside a thumbnail
 clip.formats                 # [ClipItem(mime='image/svg+xml', name='image/svg+xml', size=694), ...]
@@ -64,7 +65,7 @@ PowerPoint comes back as a document and a screenshot as an image:
 drawing = clip.to(svg.Document)                         # SVG, then PDF, PNG, ... whichever is there
 photo = clip.to(svg.Image)                              # PNG, JPEG, TIFF, GIF, a Windows bitmap
 words = clip.to(str)                                    # text
-page = clip.to(svg.Document, mime="application/pdf")    # this format only
+picture = clip.to(svg.Document, mime="image/png")       # this format only
 ```
 
 When nothing on offer converts, the error lists each format and what it can become. A `Clip` is a snapshot:

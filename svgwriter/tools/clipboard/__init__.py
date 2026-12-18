@@ -18,6 +18,8 @@ ClipItem
     One entry of ``clip.formats``: MIME type, system name and size.
 ClipboardFormat
     A registered format: its names per system, its writer and what it converts to.
+ClipboardFormats
+    The registry class behind ``svg.registry.clipboard_format``.
 
 Attributes
 ----------
@@ -47,14 +49,14 @@ if TYPE_CHECKING:
     from ..._internal._registry import Catalogue
     from ._api import clear, copy, paste
     from ._clip import Clip, ClipItem
-    from ._format import ClipboardFormat
+    from ._format import ClipboardFormat, ClipboardFormats
 
     known: Catalogue[ClipboardFormat]
 
-__all__ = ["Clip", "ClipItem", "ClipboardFormat", "clear", "copy", "known", "paste"]
+__all__ = ["Clip", "ClipItem", "ClipboardFormat", "ClipboardFormats", "clear", "copy", "known", "paste"]
 
 _LAZY = {"clear": "_api", "copy": "_api", "paste": "_api", "Clip": "_clip", "ClipItem": "_clip",
-         "ClipboardFormat": "_format"}
+         "ClipboardFormat": "_format", "ClipboardFormats": "_format"}
 
 
 def __getattr__(name: str) -> Any:
