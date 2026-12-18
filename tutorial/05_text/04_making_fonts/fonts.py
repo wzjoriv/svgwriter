@@ -32,8 +32,8 @@ for char, d in LETTERS.items():
 hand.glyph(" ", advance=300)
 hand.kern("w", "o", -60)
 hand.kern("r", "l", -40)
-hand.save("02_hand.otf")
-hand.save("02_hand.ttf")
+hand.save("04_hand.otf")
+hand.save("04_hand.ttf")
 
 # %% [markdown]
 # `typeface()` lets text use the new font right away, no install needed; `embed_fonts()` packs it into the SVG.
@@ -43,7 +43,7 @@ written = svg.Document(520, 110)
 written.rect(0, 0, 520, 110, fill="#f8fafc")
 written.text("hello world", x=24, y=78, font_family=hand.typeface(), font_size=72, fill="#1e3a8a")
 written.embed_fonts()
-written.save("02_hand.svg")
+written.save("04_hand.svg")
 written
 
 # %% [markdown]
@@ -66,9 +66,9 @@ icons.icon("bell", svg.group(
     svg.path("M6 17 V11 C6 7 8.5 4.5 12 4.5 C15.5 4.5 18 7 18 11 V17 L20 19 H4 Z"),
     svg.circle(12, 21, 2),
 ))
-icons.save("02_icons.woff")
-icons.save_css("02_icons.css", font="02_icons.woff")
-print(icons.to_css("02_icons.woff").splitlines()[-1])
+icons.save("04_icons.woff")
+icons.save_css("04_icons.css", font="04_icons.woff")
+print(icons.to_css("04_icons.woff").splitlines()[-1])
 
 # %%
 icon_face = icons.typeface()
@@ -77,20 +77,20 @@ row.rect(0, 0, 360, 90, fill="#0f172a")
 for index, char in enumerate(icons.icons.values()):
     row.text(char, x=24 + index * 84, y=66, font_family=icon_face, font_size=56, fill="#fbbf24")
 row.embed_fonts()
-row.save("02_icons.svg")
+row.save("04_icons.svg")
 row
 
 # %% [markdown]
 # The cheatsheet lists every icon with its name. The handwriting above it, in a `VStack`, makes one sheet of
-# both fonts. Next: [10.3 Path effects](../03_path_effects/path_effects.py) makes outlines wobble, dash and taper.
+# both fonts. Next: [5.5 Math](../05_math/math_text.py) typesets equations.
 
 # %%
 sheet = icons.cheatsheet(columns=4)
-sheet.save("02_cheatsheet.svg")
+sheet.save("04_cheatsheet.svg")
 sheet
 
 # %%
 both = svg.Document()
 both += svg.VStack(written, sheet, gap=8, align="center")
-both.save("02_fonts.svg")
+both.save("04_fonts.svg")
 both

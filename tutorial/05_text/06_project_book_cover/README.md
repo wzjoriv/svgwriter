@@ -114,6 +114,6 @@ cover
 Save the cover. Next: [6.1 Layout](../../06_layout/01_layout/) builds designs that size themselves.
 
 ```python
-cover.save("04_book_cover.svg")
-cover.save("04_book_cover.png", scale=2)
+cover.save("06_book_cover.svg")
+cover.save("06_book_cover.png", scale=2)
 ```
