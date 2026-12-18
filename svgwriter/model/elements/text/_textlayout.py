@@ -414,7 +414,8 @@ def _shaped_runs(chars: list[Char], lists: Any, fonts: dict[int, tuple[Any, ...]
         for first, last, font in _font_segments(chars, start, stop, key):
             run = "".join(char.char for char in chars[first:last])
             if needs_shaping(run) or color_font(font.getTypeface()):
-                for offset, (outline, advance, color) in enumerate(shape_run(run, font)):
+                rtl = str(computed(chars[first].chain[0], "direction", "ltr", rules)).strip() == "rtl"
+                for offset, (outline, advance, color) in enumerate(shape_run(run, font, rtl=rtl)):
                     result[first + offset] = (outline, advance, color, None)
             elif features is not None:
                 for offset, (outline, advance, ligature) in enumerate(
