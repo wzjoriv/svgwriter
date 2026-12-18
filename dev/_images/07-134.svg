@@ -1,13 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="440" height="338" viewBox="-49 -283 440 338" version="1.1">
-  <rect x="-49" y="-283" width="440" height="338" fill="#e0f2fe"/>
-  <path id="s67430d_island" d="M0 0 L180 24 L330 -36 L360 -156 L264 -252 L96 -228 L-18 -132 L0 0 Z M132 -96 L192 -84 L210 -132 L156 -156 L132 -96 Z" fill="#bbf7d0" fill-rule="evenodd" stroke="#15803d" stroke-width="2" data-name="Pebble Island" inkscape:label="Pebble Island"/>
-  <polyline points="210,-132 252,-120 276,-72 348,-84" fill="none" stroke="#0284c7" stroke-width="3" data-name="Reed River" inkscape:label="Reed River" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="sae1ae5_link" width="1200" height="630" viewBox="0 0 1200 630" version="1.1">
+  <style id="sae1ae5_svgwriter-theme" type="text/css">.sae1ae5_role-background { fill:#fff7ed;stroke:none }
+.sae1ae5_role-shape { fill:#9a3412;stroke:none }
+.sae1ae5_role-accent { fill:#ea580c;stroke:none }
+.sae1ae5_role-title { fill:#9a3412;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:24px;font-weight:700 }
+.sae1ae5_role-subtitle { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:18px;font-weight:400 }
+.sae1ae5_role-caption { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.sae1ae5_role-eyebrow { fill:#ea580c;font-weight:bold }</style>
   <g>
-    <circle cx="120" cy="-210" r="5" fill="#b91c1c" data-geo="point" data-name="Northport" inkscape:label="Northport" stroke="white" stroke-width="1.5"/>
-    <circle cx="294" cy="-54" r="5" fill="#b91c1c" data-geo="point" data-name="Mill End" inkscape:label="Mill End" stroke="white" stroke-width="1.5"/>
-    <circle cx="60" cy="-36" r="5" fill="#b91c1c" data-geo="point" data-name="Saltby" inkscape:label="Saltby" stroke="white" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1200" height="630" class="sae1ae5_role-background" fill="#fff7ed" stroke="none"/>
+    <rect x="0" y="607.95" width="1200" height="22.05" class="sae1ae5_role-accent" fill="#ea580c" stroke="none"/>
+    <circle cx="1109.6" cy="90.4" r="40" class="sae1ae5_role-shape" fill="#9a3412" stroke="none"/>
+    <text x="50.4" y="80.4" style="letter-spacing:3;font-size:26" class="sae1ae5_role-eyebrow" fill="#ea580c" font-weight="bold" letter-spacing="3" font-size="26">BOOK CLUB</text>
+    <text x="50.4" y="335" style="font-size:96" class="sae1ae5_role-title" fill="#9a3412" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="96" font-weight="700">The Quiet River</text>
+    <text x="50.4" y="405" style="font-size:34" class="sae1ae5_role-subtitle" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="400">Chapters 1 to 5, Thursday at seven</text>
+    <text x="50.4" y="582.75" style="font-size:26" class="sae1ae5_role-caption" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="400">@riverside-readers</text>
   </g>
-  <text fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(128.0859 -206.8975)">Northport</text>
-  <text fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(302.1094 -49.7754)">Mill End</text>
-  <text fill="#1f2937" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(68.4609 -32.8945)">Saltby</text>
 </svg>
