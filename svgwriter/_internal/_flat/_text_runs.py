@@ -201,7 +201,7 @@ def runs_of(text: Element, page: Matrix, opacity: float, rules: list[Any], *, co
         if current:
             runs.append(_run(current, page, opacity, rules, _font, _paint, _number, face))
 
-    for box in text.layout():  # type: ignore[attr-defined]
+    for box in text.glyph_boxes():  # type: ignore[attr-defined]
         if skip:
             skip -= 1
             continue

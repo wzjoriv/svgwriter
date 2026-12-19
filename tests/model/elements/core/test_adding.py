@@ -90,12 +90,12 @@ class TestComponents:
 
     def test_saved_components_reopen_from_the_view(self) -> None:
         doc = svg.Document(100, 100)
-        doc.components.RoundedRect(0, 0, 50, 20, radius=4)
+        doc.components.RoundedRect(0, 0, 50, 20, corner_radius=4)
         again = svg.Document.from_string(doc.to_string())
         assert type(again.root[-1]) is svg.paths.RoundedRect
 
     def test_browsing_functions_are_not_components(self) -> None:
         doc = svg.Document(10, 10)
-        assert not {"list", "get", "swatches", "component", "ComponentGroup"} & set(dir(doc.components))
+        assert not {"list", "get", "swatches", "component", "_ComponentGroup"} & set(dir(doc.components))
         with pytest.raises(AttributeError, match="not a component"):
             _ = doc.components.list

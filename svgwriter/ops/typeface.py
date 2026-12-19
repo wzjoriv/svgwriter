@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 
 from .._internal._constants import NORMAL_WEIGHT
 from .._internal._drawable import Drawable
-from .._internal._presets import FONTS
+from .._internal._presets import FONTS as _FONTS
 from .._internal._typography._font_constants import (
     FONT_FILE_SUFFIXES,
 )
@@ -43,7 +43,7 @@ def known_typefaces() -> list[Typeface]:
     >>> serif in known_typefaces()
     True
     """
-    FONTS.list()
+    _FONTS.list()
     return list(_KNOWN.values())
 
 
@@ -258,8 +258,8 @@ class Typeface(Drawable):
         >>> svg.Typeface("serif").register().installed
         True
         """
-        if not self._installed and FONTS.user.get(self._name) is not self:
-            FONTS.add(self._name, self, replace=True)
+        if not self._installed and _FONTS.user.get(self._name) is not self:
+            _FONTS._add(self._name, self, replace=True)
         return self
 
     def face(self, weight: float | str = NORMAL_WEIGHT, style: FontStyle | bool = "normal", *,
@@ -299,7 +299,7 @@ class Typeface(Drawable):
         chosen = chosen.at(wanted) if chosen.weight[0] != chosen.weight[1] else chosen
         return chosen.at(axes=axes) if axes else chosen
 
-    def measure(self, text: str, size: float = DEFAULT_FONT_SIZE, *, weight: float | str = NORMAL_WEIGHT,
+    def measure(self, text: str, *, font_size: float = DEFAULT_FONT_SIZE, weight: float | str = NORMAL_WEIGHT,
                 style: FontStyle | bool = "normal", axes: Mapping[str, float] | None = None) -> float:
         """Shaped advance width of *text* in the face picked for *weight* and *style*.
 
@@ -307,7 +307,7 @@ class Typeface(Drawable):
         ----------
         text : str
             The characters.
-        size : float, optional
+        font_size : float, optional
             Font size in user units. Defaults to 16.0.
         weight : float or {"normal", "bold"}, optional
             Font weight. Defaults to 400.
@@ -324,10 +324,10 @@ class Typeface(Drawable):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Typeface("serif").measure("Hello", 20) > 0
+        >>> svg.Typeface("serif").measure("Hello", font_size=20) > 0
         True
         """
-        return self.face(weight, style, axes=axes).measure(text, size)
+        return self.face(weight, style, axes=axes).measure(text, font_size=font_size)
 
     def to_css(self, faces: Iterable[Face] | None = None, *, embed: bool = True) -> str:
         """``@font-face`` rules, the font files embedded as data URIs or referenced.

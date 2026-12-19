@@ -73,7 +73,7 @@ class _Characters(RangeEffects):
         return self.text.characters[self.start:self.stop]
 
     def _boxes(self) -> list[GlyphBox]:
-        return self.text.layout()[self.start:self.stop]
+        return self.text.glyph_boxes()[self.start:self.stop]
 
     @property
     def bbox(self) -> BBox | None:

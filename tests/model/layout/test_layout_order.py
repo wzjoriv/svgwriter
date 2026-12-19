@@ -34,7 +34,7 @@ def test_drawing_order_never_moves_slots(reorder):
 def test_move_changes_only_the_slot(index, order):
     a, b, c = trio()
     row = svg.HStack(a, b, c)
-    row.move(c, index)
+    row.reorder(c, index)
     assert "".join(child.id for child in row.slots) == order
     assert [child.id for child in row] == ["a", "b", "c"]
     placed = sorted(row.slots, key=lambda child: child.bbox.x)
@@ -44,14 +44,14 @@ def test_move_changes_only_the_slot(index, order):
 def test_move_in_a_grid():
     a, b, c = trio()
     grid = svg.Grid(a, b, c, columns=2)
-    grid.move(c, 0)
+    grid.reorder(c, 0)
     assert (c.bbox.x, c.bbox.y) == (0, 0)
     assert (b.bbox.x, b.bbox.y) == (0, 10)
 
 
 def test_move_rejects_strangers():
     with pytest.raises(ValueError, match="not laid out"):
-        svg.HStack(svg.rect(0, 0, 1, 1)).move(svg.rect(0, 0, 1, 1), 0)
+        svg.HStack(svg.rect(0, 0, 1, 1)).reorder(svg.rect(0, 0, 1, 1), 0)
 
 
 def test_insert_takes_the_matching_slot():
@@ -80,7 +80,7 @@ def test_replacing_a_child_keeps_its_slot():
 def test_clone_keeps_slots():
     a, b, c = trio()
     row = svg.HStack(a, b, c, fill="surface")
-    row.move(a, -1)
+    row.reorder(a, -1)
     twin = row.clone()
     assert [child.id for child in twin.slots] == ["b", "c", "a"]
     assert twin.bbox == row.bbox
@@ -103,13 +103,13 @@ def test_stroke_counts_in_stacks():
 def test_geometry_measure_is_the_old_box():
     a, b = svg.rect(0, 0, 40, 20), svg.rect(0, 0, 40, 20)
     a.filter = svg.filters.drop_shadow(dx=3, dy=3, blur=1)
-    svg.HStack(a, b, gap=4, measure="geometry")
+    svg.HStack(a, b, gap=4, sizing="geometry")
     assert b.bbox.x == 44
 
 
-def test_measure_rejects_unknown_names():
-    with pytest.raises(ValueError, match="measure"):
-        svg.VStack(measure="ink")
+def test_sizing_rejects_unknown_names():
+    with pytest.raises(ValueError, match="sizing"):
+        svg.VStack(sizing="ink")
 
 
 def test_stretch_keeps_the_stroke_inside():

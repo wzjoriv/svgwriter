@@ -76,7 +76,7 @@ __all__ = [
     "Stack",
     "T",
     "TransformKind",
-    "Units",
+    "CoordinateUnits",
     "ValueRange",
 ]
 
@@ -103,7 +103,7 @@ Join = Literal["miter", "round", "bevel"]
 LineCap = Literal[Cap, "inherit"]
 LineJoin = Literal[Join, "inherit"]
 FillRule = Literal["nonzero", "evenodd", "inherit"]
-Units = Literal["userSpaceOnUse", "objectBoundingBox"]
+CoordinateUnits = Literal["userSpaceOnUse", "objectBoundingBox"]
 TransformKind = Literal["translate", "scale", "rotate", "skewX", "skewY"]
 SpreadMethod = Literal["pad", "reflect", "repeat"]
 BlendModeName = Literal[

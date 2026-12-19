@@ -70,7 +70,7 @@ def _start_on(animations: list[Element], source: Element, event: str) -> None:
     from ..._internal._presets import EVENTS
     from ._motion_events import EventStart, _seconds, play_back
 
-    back = EVENTS.get(event).back is not None
+    back = EVENTS.get(event).back_event is not None
     for animation in animations:
         animation.attributes["begin"] = EventStart(source, event, _seconds(animation.get("begin")))
         if back:

@@ -2,7 +2,7 @@
 Meshes: vertices, polygon faces and a material, placed in a world like any :class:`~svgwriter.scene3d.Node`.
 
 Primitives (``box``, ``sphere``, ``plane``) live in :mod:`svgwriter.library.scene3d.mesh.primitives` and in
-``svg.registry.shape_3d``.
+``svg.registry.shape3d``.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ class Mesh(Node):
         Whether the mesh is drawn. Defaults to True.
     render_order : int, optional
         Which of two coplanar faces of different meshes shows: the higher order paints on top, so a
-        decal laid on a wall wins. Ties go to the material :attr:`~svgwriter.scene3d.Material.priority`.
+        decal laid on a wall wins. Ties go to the material :attr:`~svgwriter.scene3d.Material.render_order`.
         Defaults to 0.
 
     Raises

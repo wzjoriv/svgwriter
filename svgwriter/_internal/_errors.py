@@ -19,7 +19,7 @@ __all__ = [
     "PathSyntaxError",
     "ProjectError",
     "RelativeLengthError",
-    "SVGParseError",
+    "SvgParseError",
     "SceneError",
     "ThemeError",
     "UnknownAttributeError",
@@ -147,7 +147,7 @@ def _python_names() -> list[str]:
     return sorted({py_name(name) for name in KNOWN_ATTRIBUTES})
 
 
-class SVGParseError(ValueError):
+class SvgParseError(ValueError):
     """Malformed SVG input or, when strict, unsupported content.
 
     Examples
@@ -155,7 +155,7 @@ class SVGParseError(ValueError):
     >>> import svgwriter as svg
     >>> try:
     ...     svg.io.parse("<svg")
-    ... except svg.errors.SVGParseError:
+    ... except svg.errors.SvgParseError:
     ...     print("malformed")
     malformed
     """

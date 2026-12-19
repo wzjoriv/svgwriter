@@ -131,8 +131,8 @@ needed), and reading a deck turns them back into `element.animate` presets:
 | SMIL (preset) | PowerPoint effect |
 | --- | --- |
 | opacity 0 to 1, 1 to 0 (`fade_in`, `fade_out`) | Fade entrance, Fade exit |
-| `set visibility` (`show`, `hide`) | Appear, Disappear |
-| translate or `animateMotion` (`move_by`, `move_to`, `slide_in`, `follow`, `bounce`, `shake`) | custom motion path |
+| `set visibility` (`appear`, `disappear`) | Appear, Disappear |
+| translate or `animateMotion` (`translate`, `place`, `slide_in`, `follow`, `bounce`, `shake`) | custom motion path |
 | rotate (`rotate`, `spin`) | Spin |
 | scale (`scale`, `grow`, `shrink`, `pulse`) | Grow/Shrink |
 | fill or stroke color (`tween("fill", ...)`, two-color `color_cycle`) | color change of the fill or the line |

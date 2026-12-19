@@ -279,7 +279,7 @@ TREE: dict[str, tuple[str, Convert, Convert]] = {
 """Each space's parent on the way to XYZ (D65), with the conversions up to it and back down."""
 
 REGISTERED: dict[str, Any] = {}
-"""The spaces registered in ``svg.registry.color_space`` beyond the CSS ones, by name (each a ``Space``)."""
+"""The spaces registered in ``svg.registry.color_space`` beyond the CSS ones, by name (each a ``ColorSpaceDefinition``)."""
 
 
 def _lineage(space: str) -> list[str]:
@@ -315,7 +315,7 @@ def color_space(name: str) -> str:
         return key.lower()
     if entry is not None:
         raise ValueError(f"colour space {name!r} holds device values; this takes a CSS or registered space")
-    raise SPACES.missing(name)
+    raise SPACES._missing(name)
 
 
 def install(name: str, space: Any) -> None:

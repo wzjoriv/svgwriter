@@ -26,7 +26,7 @@ def test_negative_offsets_pile_up_and_left():
 
 
 def test_box_model_and_padding():
-    deck = svg.Cascade(card(), card(), offset=(10, 0), padding=4, fill="#eee", radius=6)
+    deck = svg.Cascade(card(), card(), offset=(10, 0), padding=4, fill="#eee", corner_radius=6)
     assert deck.bbox == svg.BBox(0, 0, 58, 68) and deck.box.rx == 6
 
 

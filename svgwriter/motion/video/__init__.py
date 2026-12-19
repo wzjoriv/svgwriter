@@ -3,8 +3,8 @@
 ``doc.to_video()`` and ``scene.to_video()`` render frame by frame and return a :class:`Footage`, kept in a
 cache by content so the same video is never rendered twice (:func:`clear_cache` empties it);
 ``doc.save("x.mp4")`` saves one directly. A *renderer* is any callable ``renderer(document, seconds)``
-returning PNG bytes or an ``(height, width, 4)`` uint8 RGBA array; ``"skia"`` is built in. A
-:class:`Scene` subclass bundles a drawing, its ``update`` and its settings, so one file can hold several
+returning PNG bytes or an ``(height, width, 4)`` uint8 RGBA array; ``"raster"`` is built in. A
+:class:`Scene` subclass bundles a drawing, its ``step`` and its settings, so one file can hold several
 animations. :class:`Footage` reads video files lazily, and :class:`Video` places footage in a drawing.
 
 Example
@@ -14,7 +14,7 @@ Example
 ...     width, height, duration = 64, 64, 1.0
 ...     def build(self, doc):
 ...         self.dot = doc.circle(32, 32, 4, fill="tomato")
-...     def update(self, seconds):
+...     def step(self, seconds):
 ...         self.dot.r = 4 + 20 * seconds
 >>> Grow().to_video().save("grow.mp4")  # doctest: +SKIP
 """
@@ -22,19 +22,19 @@ Example
 from __future__ import annotations
 
 from . import _bake_parameters, per_frame  # noqa: F401 - _bake_parameters fills PLAYERS
-from ._cache import clear_cache
-from ._ffmpeg import find_ffmpeg
-from .animation import (
+from ._animation import (
     DEFAULT_FPS,
     animation_duration,
-    iter_frames,
+    frames,
     renderers,
 )
-from .element import Video
-from .footage import Footage
-from .frames import Frame, RGBAArray, frame_times
-from .loader import load_scenes
-from .scene import Scene
+from ._cache import clear_cache
+from ._element import Video
+from ._ffmpeg import find_ffmpeg
+from ._footage import Footage
+from ._frames import Frame, RGBAArray, frame_times
+from ._loader import load_scenes
+from ._scene import Scene
 
 __all__ = [
     "Scene",
@@ -49,7 +49,7 @@ __all__ = [
     "clear_cache",
     "find_ffmpeg",
     "frame_times",
-    "iter_frames",
+    "frames",
     "load_scenes",
 ]
 

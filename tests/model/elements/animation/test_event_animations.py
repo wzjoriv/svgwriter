@@ -37,7 +37,7 @@ def test_still_output_shows_the_resting_state():
     doc = svg.Document(width=40, height=40)
     dot = doc.circle(20, 20, 10, fill="black")
     dot.animate.on("click").fade_out(0.5)
-    assert np.asarray(doc.at(2).rasterize())[20, 20, 3] == 1
+    assert np.asarray(doc.snapshot(2).rasterize())[20, 20, 3] == 1
 
 
 def test_unknown_events_are_refused():
@@ -65,7 +65,7 @@ def test_enter_plays_once_without_playing_back():
 def test_hover_on_additive_and_repeating_animations():
     doc = svg.Document(width=60, height=30)
     key = doc.rect(0, 0, 20, 20, id="key")
-    key.animate.on("hover").move_by(10, 0).show()
+    key.animate.on("hover").translate(10, 0).appear()
     move, back, shown = key.children
     assert str(move.get("end")) == "key.mouseout" and move.get("fill") == "remove"
     assert back.get("values") == "10 0;0 0" and back.get("additive") == "sum"
@@ -78,7 +78,7 @@ def test_hover_keeps_the_resting_state_in_still_output():
     doc = svg.Document(width=40, height=40)
     dot = doc.circle(20, 20, 10, fill="black")
     dot.animate.on("hover").fade_out(0.5)
-    assert np.asarray(doc.at(2).rasterize())[20, 20, 3] == 1
+    assert np.asarray(doc.snapshot(2).rasterize())[20, 20, 3] == 1
 
 
 @pytest.mark.parametrize(("opacity", "start", "stop"), [(None, 1.0, 0), (0.6, 0.6, 0), ("40%", 0.4, 0)])

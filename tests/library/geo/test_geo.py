@@ -39,13 +39,13 @@ def test_every_geometry_type_round_trips(name: str, flip: bool) -> None:
     element = svg.geo.draw(geometry, flip=flip)
     assert element.tag == TAGS.get(name, "g")
     doc = svg.Document.from_object(element)
-    assert doc.to("shapely", flip=flip).equals(geometry)
+    assert doc.to_object("shapely", flip=flip).equals(geometry)
 
 
 def test_add_and_from_object_draw_geometries() -> None:
     doc = svg.Document(20, 20)
     assert doc.add(LineString([(0, 0), (4, 4)])).tag == "polyline"
-    assert svg.Document.from_object(DONUT).to("shapely").equals(DONUT)
+    assert svg.Document.from_object(DONUT).to_object("shapely").equals(DONUT)
     assert svg.geo.is_geometry(DONUT) and not svg.geo.is_geometry(DONUT.__geo_interface__)
 
 
@@ -53,7 +53,7 @@ def test_a_polygon_with_a_hole_is_one_even_odd_path() -> None:
     path = svg.geo.draw(DONUT)
     assert path.attributes["fill-rule"] == "evenodd"
     assert str(path.attributes["d"]).count("M") == 2
-    out = svg.Document.from_object(path).to("shapely")
+    out = svg.Document.from_object(path).to_object("shapely")
     assert len(out.interiors) == 1 and out.area == pytest.approx(96)
 
 
@@ -66,14 +66,14 @@ def test_flip_puts_north_up() -> None:
 
 def test_coordinates_keep_double_precision() -> None:
     point = Point(-73.98765432, 40.123456789)
-    assert svg.Document.from_object(point).to("shapely").equals(point)
+    assert svg.Document.from_object(point).to_object("shapely").equals(point)
 
 
 def test_shapes_out_apply_transforms_and_flatten_curves() -> None:
     doc = svg.Document(100, 100)
     doc.circle(50, 50, 20, fill="red")
     doc.rect(0, 0, 10, 10, fill="none", stroke="black").translate(80, 0)
-    out = doc.to("shapely", flip=False, tolerance=0.01)
+    out = doc.to_object("shapely", flip=False, tolerance=0.01)
     assert out.geom_type == "GeometryCollection"
     disc, outline = out.geoms
     assert disc.geom_type == "Polygon" and disc.area == pytest.approx(3.14159 * 400, rel=1e-3)
@@ -118,4 +118,4 @@ def test_unknown_types_and_objects_are_rejected() -> None:
 def test_shapely_out_names_the_extra_when_missing(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(sys.modules, "shapely.geometry", None)
     with pytest.raises(ImportError, match=r"pysvgwriter\[geo\]"):
-        svg.Document(4, 4).to("shapely")
+        svg.Document(4, 4).to_object("shapely")

@@ -76,7 +76,7 @@ class EventStart:
         found = EVENTS.find(self.event)
         if found is None:
             return None
-        return found.back if self.back else found.svg
+        return found.back_event if self.back else found.svg_event
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
         """The ``begin`` text, such as ``key.click`` or ``key.mouseover+1s``; ``indefinite`` (resting state) when
@@ -123,7 +123,7 @@ class Triggered:
     >>> _ = key.animate.on("click").pulse(0.3)
     >>> key.children[-1].get("begin").svg_value()
     'key.click'
-    >>> _ = key.animate.on("hover").tween("opacity", 1, 0.5, 0.2)
+    >>> _ = key.animate.on("hover").tween("opacity", 1, 0.5, duration=0.2)
     >>> [str(node.get("begin")) for node in key.children[-2:]]
     ['key.mouseover', 'key.mouseout']
     """
@@ -135,7 +135,7 @@ class Triggered:
 
         self.motion = motion
         self.event = EVENTS.get(event.name if isinstance(event, Event) else event).name
-        self.back = EVENTS.get(self.event).back is not None
+        self.back = EVENTS.get(self.event).back_event is not None
         self.source = motion.element if source is None else source
         self.source.ensure_id()
 
@@ -169,7 +169,7 @@ class Triggered:
     def __dir__(self) -> list[str]:
         return dir(self.motion)
 
-    def tween(self, attribute: str, start: Any, end: Any, duration: float | None = None, *, begin: float = 0.0,
+    def tween(self, attribute: str, start: Any, end: Any, *, duration: float | None = None, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Triggered:
         """:meth:`Motion.tween <svgwriter.Motion.tween>` started by the event, a component parameter too.
 
@@ -177,7 +177,7 @@ class Triggered:
         --------
         >>> import svgwriter as svg
         >>> dot = svg.Document(20, 20).circle(10, 10, 5, id="dot")
-        >>> _ = dot.animate.on("click").tween("r", 5, 8, 0.3)
+        >>> _ = dot.animate.on("click").tween("r", 5, 8, duration=0.3)
         >>> str(dot.children[-1].get("begin"))
         'dot.click'
         """
@@ -185,7 +185,7 @@ class Triggered:
 
         if attribute not in parameters_of(self.motion.element):
             started: Callable[..., Triggered] = self.__getattr__("tween")
-            return started(attribute, start, end, duration, begin=begin, repeat=repeat, freeze=freeze, ease=ease)
+            return started(attribute, start, end, duration=duration, begin=begin, repeat=repeat, freeze=freeze, ease=ease)
         tween_parameter(self.motion.element, attribute, end, duration, begin=begin, start=start, freeze=freeze, ease=ease,
                         repeat=repeat, trigger=(self.source, self.event))
         return self

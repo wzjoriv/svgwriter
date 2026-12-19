@@ -3,7 +3,7 @@ import math
 import pytest
 
 import svgwriter as svg
-from svgwriter.ops import frames, sample, segment
+from svgwriter.ops import between, sample, sample_frames
 
 
 class TestPositions:
@@ -39,7 +39,7 @@ class TestPositions:
         with pytest.raises(ValueError, match="at least one"):
             sample("M0 0 L10 0", 0)
         with pytest.raises(ValueError, match="zero length"):
-            frames("M0 0", 2)
+            sample_frames("M0 0", 2)
 
 
 class TestBetween:
@@ -51,8 +51,8 @@ class TestBetween:
         assert str(line.between(start=svg.px(3), by="length").d) == "M3 0 L10 0"
 
     def test_spans_subpaths_and_closes_whole_loops(self):
-        assert str(segment("M0 0 L10 0 M0 5 L10 5", 5, 15)) == "M5 0 L10 0 M0 5 L5 5"
-        assert str(segment("M0 0 H10 V10 H0 Z", 0, 40)).endswith("Z")
+        assert str(between("M0 0 L10 0 M0 5 L10 5", 5, 15)) == "M5 0 L10 0 M0 5 L5 5"
+        assert str(between("M0 0 H10 V10 H0 Z", 0, 40)).endswith("Z")
 
     def test_errors(self):
         line = svg.line(0, 0, 10, 0)

@@ -32,7 +32,7 @@ def build(doc: svg.Document) -> None:
     chart.bars[tallest].as_role("accent")
     badge = svg.paths.star(box.width - 40, 36, 14, 6).as_role("accent")
     doc += badge
-    badge.animate.apply(rise, height=3)
+    badge.animate.pipe(rise, height=3)
     doc.text(f"Source: {DATA.as_posix()}", x=MARGIN, y=box.height - MARGIN).as_role("caption")
 
 

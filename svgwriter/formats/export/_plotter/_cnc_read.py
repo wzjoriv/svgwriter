@@ -51,7 +51,7 @@ def _layer(doc: Document, layers: dict[str, Element], states: LayerStates, name:
         outer, _, own = name.rpartition(separator)
         parent = _layer(doc, layers, states, outer, separator) if outer else doc.root
         visible, locked = states.get(name, (True, False))
-        layers[name] = parent.add(Layer(name=own, visible=visible, locked=locked))
+        layers[name] = parent.add(Layer(label=own, visible=visible, locked=locked))
     return layers[name]
 
 

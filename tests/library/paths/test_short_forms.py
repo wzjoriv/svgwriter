@@ -48,7 +48,7 @@ class TestShapes:
         same(paths.regular_polygon(10, 6), paths.regular_polygon(0, 0, 10, 6))
         same(paths.regular_polygon(10, sides=6), paths.regular_polygon(0, 0, 10, 6))
         same(paths.regular_polygon((1, 2), 10, 6), paths.regular_polygon(1, 2, 10, 6))
-        same(paths.regular_polygon(sides=6, r=10), paths.regular_polygon(0, 0, 10, 6))
+        same(paths.regular_polygon(sides=6, radius=10), paths.regular_polygon(0, 0, 10, 6))
 
     def test_heart_and_cross(self):
         same(paths.heart(10), paths.heart(0, 0, 10))

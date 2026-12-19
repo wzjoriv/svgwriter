@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import functools
 from collections.abc import Callable, Mapping
-from typing import Any, Protocol, TypeVar, cast, overload
+from typing import Any, Final, Protocol, TypeVar, cast, overload
 
 from ._component_behavior import give_parameters, has_parameters, unwrapped
 from ._component_registry import COMPONENTS, ComponentRegistry, describe_component, saved_name
@@ -144,7 +144,7 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
             if not issubclass(item, Element):
                 raise TypeError(f"@svg.component decorates a function or an element class, got {item!r}")
             give_parameters(item)
-            label = name or COMPONENTS.name_of(item)
+            label = name or COMPONENTS._name_of(item)
             old = item.__dict__.get(_NAME)
             if isinstance(old, str) and old != label and COMPONENTS.find(old, plugins=False) is item:
                 COMPONENTS.unregister(old)
@@ -179,8 +179,52 @@ def declare(cls: type, native: Mapping[str, Callable[..., Any]] | None, *, tag: 
             COMPONENTS.native(cls, format, writer)
 
 
+RENAMED: Final[dict[str, str]] = {"box": "overlay", "pptx_text": "formats.pptx_text"}
+"""Component names saved by earlier versions, read as their current names."""
+
+def _log_scale(log: Any) -> str:
+    return "log" if log else "linear"
+
+
+RENAMED_PARAMETERS: Final[dict[str, dict[str, str | tuple[str, Callable[[Any], Any]]]]] = {
+    "Layout": {"radius": "corner_radius", "measure": "sizing"},
+    "Star": {"sides": "points"},
+    "RegularPolygon": {"r": "radius"},
+    "RoundedRect": {"radius": "corner_radius"},
+    "Bar": {"horizontal": ("direction", lambda on: "horizontal" if on else "vertical"),
+            "log": ("value_scale", _log_scale)},
+    "Line": {"log": ("value_scale", _log_scale)},
+    "Plot": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
+    "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
+    "Axis": {"log": ("scale", _log_scale)},
+}
+"""Parameter names saved by earlier versions, per class name (its subclasses included), read as their current names.
+
+A ``(name, convert)`` pair also converts the saved value."""
+
+
+def current_parameters(cls: Any, params: dict[str, Any]) -> dict[str, Any]:
+    """*params* saved for *cls* with parameter names of earlier versions renamed to the current ones."""
+    renames: dict[str, str | tuple[str, Callable[[Any], Any]]] = {}
+    for klass in getattr(cls, "__mro__", ()):
+        if klass.__module__.startswith("svgwriter."):
+            renames.update(RENAMED_PARAMETERS.get(klass.__qualname__, {}))
+    if not renames or not any(old in params for old in renames):
+        return params
+    current: dict[str, Any] = {}
+    for key, value in params.items():
+        rename = renames.get(key)
+        if rename is not None:
+            new, convert = rename if isinstance(rename, tuple) else (rename, None)
+            if new not in params:
+                key, value = new, (convert(value) if convert else value)
+        current[key] = value
+    return current
+
+
 def find_maker(name: str) -> Maker | None:
     """What a saved name stands for: a registered component (entry points included), else an indexed class."""
+    name = RENAMED.get(name, name)
     found = COMPONENTS.find(name)
     return found if found is not None else _SAVED.get(name)
 

@@ -16,13 +16,13 @@ class Orbit(svg.Scene):
     def build(self, doc: svg.Document) -> None:
         self.dot = doc.circle(0, 5, 2)
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         self.dot.cx = 20 * seconds
 
 
 def test_defaults() -> None:
     scene = Scene()
-    assert (scene.width, scene.height, scene.fps, scene.duration, scene.renderer) == (640, 360, 30, None, "skia")
+    assert (scene.width, scene.height, scene.fps, scene.duration, scene.renderer) == (640, 360, 30, None, "raster")
     assert scene.name == "Scene" and len(scene.document) == 0
     assert repr(Orbit()) == "<Orbit 'Orbit' 20x10 at 4 fps>"
 
@@ -49,10 +49,10 @@ def test_theme_class_attribute_themes_the_built_document() -> None:
         assert Scene().document.theme.name == "paper"
 
 
-def test_frames_call_update_with_absolute_time() -> None:
+def test_frames_call_step_with_absolute_time() -> None:
     scene = Orbit()
     seen = []
-    scene.update = lambda seconds: seen.append(seconds)  # type: ignore[method-assign]
+    scene.step = lambda seconds: seen.append(seconds)  # type: ignore[method-assign]
     frames = list(scene.frames())
     assert [f.index for f in frames] == [0, 1, 2, 3] and seen == [0, 0.25, 0.5, 0.75]
     assert len(list(scene.frames(fps=2, duration=2))) == 4
@@ -60,7 +60,7 @@ def test_frames_call_update_with_absolute_time() -> None:
 
 def test_render_moves_and_plays_smil() -> None:
     scene = Orbit()
-    assert scene.render_png(0.5).startswith(b"\x89PNG") and scene.dot.cx == 10
+    assert scene.snapshot(0.5).export("png").startswith(b"\x89PNG") and scene.dot.cx == 10
     doc = svg.Document(10, 10)
     doc.circle(5, 5, 1).append(svg.Animate(attribute_name="r", from_=1, to=4, dur=1))
     smil = Scene(doc, name="pulse")
@@ -86,7 +86,7 @@ def test_save_defaults_to_name_mp4(tmp_path: Path, monkeypatch: pytest.MonkeyPat
         Orbit().save(ffmpeg="no-such-ffmpeg-xyz")
     if shutil.which("ffmpeg"):
         assert Orbit().save() == Path("Orbit.mp4") and (tmp_path / "Orbit.mp4").stat().st_size > 0
-        assert Orbit().save("frames.png", renderer="skia").name == "frames_%04d.png"
+        assert Orbit().save("frames.png", renderer="raster").name == "frames_%04d.png"
         assert len(list(tmp_path.glob("frames_*.png"))) == 4
 
 
@@ -111,10 +111,10 @@ def test_render_settles_layout_like_rasterize():
     from svgwriter.model.elements.structure import Pixels
 
     scene = _Stacked()
-    png = np.rint(Pixels.decode(scene.render_png(0.5)).rgba() * 255)
+    png = np.rint(Pixels.decode(scene.snapshot(0.5).export("png")).rgba() * 255)
     rows = np.where(png[..., 3].max(axis=1) > 0)[0]
     assert rows.min() >= 10 and rows.max() > 30
-    expected = np.rint(scene.at(0.5).rasterize() * 255)
+    expected = np.rint(scene.snapshot(0.5).rasterize() * 255)
     assert np.abs(png[..., 3].astype(float) - expected[..., 3]).max() <= 1
 
 

@@ -86,7 +86,7 @@ class TestPercent:
         assert svg.VStack(square(), width="50%").bbox.width == 10
 
     def test_percent_limits(self):
-        inner = svg.Box(square(100), max_width="50%")
+        inner = svg.Overlay(square(100), max_width="50%")
         svg.HStack(inner, width=60)
         assert inner.bbox.width == 30
 
@@ -115,23 +115,23 @@ class TestAspectRatio:
 class TestOverlay:
     def test_children_stack_and_centre(self):
         dot = square()
-        box = svg.Box(square(40), dot)
+        box = svg.Overlay(square(40), dot)
         assert box.bbox.width == 40
         assert dot.bbox.center.x == 20 and dot.bbox.center.y == 20
 
     def test_align(self):
         a = square()
-        svg.Box(svg.rect(0, 0, 40, 20), a, align="bottom-right", padding=5)
+        svg.Overlay(svg.rect(0, 0, 40, 20), a, align="bottom-right", padding=5)
         assert (a.bbox.x, a.bbox.y) == (35, 15)
 
     def test_fill_with_percent(self):
         fill = svg.VStack(width="100%", height="100%", fill="box")
-        svg.Box(fill, svg.rect(0, 0, 50, 30))
+        svg.Overlay(fill, svg.rect(0, 0, 50, 30))
         assert (fill.bbox.width, fill.bbox.height) == (50, 30)
 
     def test_unknown_align(self):
         with pytest.raises(ValueError):
-            svg.Box(align="middle")
+            svg.Overlay(align="middle")
 
 
 class TestPin:
@@ -145,7 +145,7 @@ class TestPin:
 
     def test_pin_inside_corner_with_offset(self):
         tag = square()
-        box = svg.Box(square(50), tag)
+        box = svg.Overlay(square(50), tag)
         box.pin(tag, "bottom_left", offset=(3, -3))
         assert (tag.bbox.x, tag.bbox.y) == (3, 37)
 
@@ -178,7 +178,7 @@ class TestPin:
             row.pin(row[0], ("top", "left", "right"))
 
     def test_pins_work_in_every_layout(self):
-        for make in (svg.VStack, svg.HStack, svg.Box, svg.Cascade, lambda *c: svg.Grid(*c, columns=1)):
+        for make in (svg.VStack, svg.HStack, svg.Overlay, svg.Cascade, lambda *c: svg.Grid(*c, columns=1)):
             dot = svg.circle(0, 0, 2)
             layout = make(square(30), dot)
             layout.pin(dot, ("center", "bottom-right"))
@@ -302,7 +302,7 @@ def test_effects_grow_frames_unless_measured_by_geometry():
     def key(measure):
         legend = svg.text("A", font_size=12)
         legend.filter = svg.filters.glow(radius=3)
-        return svg.VStack(legend, padding=6, fill="box", measure=measure)
+        return svg.VStack(legend, padding=6, fill="box", sizing=measure)
 
     visual, geometry = key("visual"), key("geometry")
     assert visual.bbox.height > geometry.bbox.height
@@ -315,7 +315,7 @@ def test_backgrounded_or_fixed_frames_keep_their_size_in_a_parent(size, spacing)
     def cap():
         face = svg.rect(0, 0, 20, 20)
         face.filter = svg.filters.glow(radius=3)
-        return svg.VStack(face, measure="geometry", **size)
+        return svg.VStack(face, sizing="geometry", **size)
 
     a, b = cap(), cap()
     row = svg.HStack(a, b, gap=2)
@@ -329,5 +329,5 @@ def test_a_glowing_backgrounded_frame_still_fits_the_canvas():
     doc = svg.Document()
     face = svg.rect(0, 0, 20, 20)
     face.filter = svg.filters.glow(radius=3)
-    doc.add(svg.VStack(face, measure="geometry", fill="box"))
+    doc.add(svg.VStack(face, sizing="geometry", fill="box"))
     assert doc.content_bbox().width == pytest.approx(32)

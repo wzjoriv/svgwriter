@@ -3,7 +3,7 @@ Materials: how the faces of a :class:`~svgwriter.scene3d.Mesh` are painted.
 
 Built in: :class:`Flat` (one color, no light) and :class:`Lambert` (matte, brighter where faces turn to
 the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered
-name (``material="flat"``).
+name (``material="flat"``). The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from .._constants import AMBIENT, DEFAULT_COLOR
 if TYPE_CHECKING:
     from ....types import ColorLike
 
-__all__ = ["Flat", "Lambert", "Material"]
+__all__ = ["Flat", "Lambert", "Material", "get", "list", "swatches"]
 
 
 class Material(Drawable):
@@ -38,9 +38,9 @@ class Material(Drawable):
         0 (invisible) to 1 (solid). Defaults to 1.
     double_sided : bool, optional
         Draw faces seen from behind too (for open surfaces such as planes). Defaults to False.
-    priority : int, optional
-        Which of two coplanar faces shows when their meshes have the same ``render_order``: the higher
-        priority paints on top. Defaults to 0.
+    render_order : int, optional
+        Which of two coplanar faces shows when their meshes have the same render order: the higher value
+        paints on top. Defaults to 0.
 
     Examples
     --------
@@ -50,13 +50,13 @@ class Material(Drawable):
     """
 
     def __init__(self, color: ColorLike = DEFAULT_COLOR, *, opacity: float = 1.0, double_sided: bool = False,
-                 priority: int = 0) -> None:
+                 render_order: int = 0) -> None:
         if not 0 <= opacity <= 1:
             raise ValueError(f"opacity is between 0 and 1, got {opacity}")
         self.color = color
         self.opacity = float(opacity)
         self.double_sided = double_sided
-        self.priority = int(priority)
+        self.render_order = int(render_order)
 
     def __svgwriter__(self) -> Any:
         """A sphere and a box in this material (``doc.add(material)``, notebook display)."""
@@ -124,7 +124,7 @@ class Flat(Material):
         0 (invisible) to 1 (solid). Defaults to 1.
     double_sided : bool, optional
         Draw faces seen from behind too. Defaults to False.
-    priority : int, optional
+    render_order : int, optional
         Which of two coplanar faces shows when their meshes have the same ``render_order``. Defaults to 0.
 
     Examples
@@ -152,7 +152,7 @@ class Lambert(Material):
         0 (invisible) to 1 (solid). Defaults to 1.
     double_sided : bool, optional
         Draw faces seen from behind too. Defaults to False.
-    priority : int, optional
+    render_order : int, optional
         Which of two coplanar faces shows when their meshes have the same ``render_order``. Defaults to 0.
 
     Examples
@@ -165,10 +165,10 @@ class Lambert(Material):
     """
 
     def __init__(self, color: ColorLike = DEFAULT_COLOR, *, ambient: float = AMBIENT, opacity: float = 1.0,
-                 double_sided: bool = False, priority: int = 0) -> None:
+                 double_sided: bool = False, render_order: int = 0) -> None:
         if not 0 <= ambient <= 1:
             raise ValueError(f"ambient is between 0 and 1, got {ambient}")
-        super().__init__(color, opacity=opacity, double_sided=double_sided, priority=priority)
+        super().__init__(color, opacity=opacity, double_sided=double_sided, render_order=render_order)
         self.ambient = float(ambient)
 
     def shade(self, normals: np.ndarray, light: np.ndarray) -> np.ndarray:
@@ -196,3 +196,8 @@ def as_material(value: Material | str | None) -> Material:
     if not isinstance(value, Material):
         raise TypeError(f"material is a Material or a registered name, got {value!r}")
     return value
+
+
+from ...._internal._presets import browsing as _browsing  # noqa: E402
+
+list, get, swatches = _browsing(MATERIALS, __name__, "scene3d.materials")  # noqa: A001

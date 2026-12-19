@@ -62,7 +62,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
     """Animation presets for one element; every method adds SMIL children and returns ``self`` to chain.
 
     Reach it as ``element.animate``. The SMIL plays in browsers, and
-    :meth:`svgwriter.Document.at`, video export and animated GIF/APNG/WebP
+    :meth:`svgwriter.Document.snapshot`, video export and animated GIF/APNG/WebP
     play it too. Each preset takes ``duration`` (seconds), ``begin`` (seconds),
     ``repeat`` (a count, or ``"indefinite"``), ``freeze`` (keep the end
     state; default True) and ``ease``, a timing curve over the whole preset
@@ -89,7 +89,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
     >>> _ = dot.animate.fade_in(0.5).spin(2, begin=0.5)
     >>> [child.tag for child in dot.children]
     ['animate', 'animateTransform']
-    >>> _ = dot.animate.move_to(80, 10, ease="ease-in-out")
+    >>> _ = dot.animate.place(80, 10, ease="ease-in-out")
     >>> dot.children[-1].get("keySplines")
     '0.42 0 0.58 1'
     """
@@ -145,7 +145,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         >>> doc = svg.Document(width=80, height=30)
         >>> button = doc.rect(0, 0, 30, 20, id="go")
         >>> ball = doc.circle(50, 10, 5)
-        >>> _ = ball.animate.on("click", button).move_to(70, 10, begin=0.2)
+        >>> _ = ball.animate.on("click", button).place(70, 10, begin=0.2)
         >>> str(ball.children[-1].get("begin"))
         'go.click+0.2s'
         """
@@ -198,7 +198,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
             return self._preset(name, function)
         if name in parameters_of(self.element):
             return parameter_preset(self, name)
-        raise ANIMATIONS.missing(name)
+        raise ANIMATIONS._missing(name)
 
     def __dir__(self) -> list[str]:
         return sorted({*super().__dir__(), *ANIMATIONS, *parameters_of(self.element)})
@@ -210,7 +210,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 
         @functools.wraps(function)
         def preset(*args: Any, **options: Any) -> Motion:
-            return self.apply(function, *args, **options)
+            return self.pipe(function, *args, **options)
 
         return preset
 
@@ -223,7 +223,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
             if scene is None:
                 raise ValueError(f"per-frame animation {name!r} runs only in a Scene: call it on an element of the "
                                  "document inside the Scene's build(), or use a SMIL animation that plays anywhere, "
-                                 "such as el.animate.rotate(10, 0.5, repeat='indefinite')")
+                                 "such as el.animate.rotate(10, duration=0.5, repeat='indefinite')")
             scene.attach(self.element, function, **options)
             return self
 
@@ -235,8 +235,8 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
             pass
         return attach
 
-    def apply(self, function: Callable[Concatenate[Motion, P], Motion | None], *args: P.args,
-              **kwargs: P.kwargs) -> Motion:
+    def pipe(self, function: Callable[Concatenate[Motion, P], Motion | None], *args: P.args,
+             **kwargs: P.kwargs) -> Motion:
         """Run an animation function on this element: ``function(self, *args, **kwargs)``.
 
         Typed with the function's own parameters, so editors complete and check its options. The
@@ -259,15 +259,15 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         --------
         >>> import svgwriter as svg
         >>> def lift(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
-        ...     return motion.move_by(0, -height)
+        ...     return motion.translate(0, -height)
         >>> dot = svg.circle(0, 0, 2)
-        >>> dot.animate.apply(lift, height=3).fade_in().element is dot
+        >>> dot.animate.pipe(lift, height=3).fade_in().element is dot
         True
         """
         function(self, *args, **kwargs)
         return self
 
-    def tween(self, attribute: str, start: Any, end: Any, duration: float | None = None, *, begin: float = 0.0,
+    def tween(self, attribute: str, start: Any, end: Any, *, duration: float | None = None, begin: float = 0.0,
               repeat: float | str | None = None, freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Change any attribute from *start* to *end* (numbers, lengths, colors, lists).
 
@@ -283,7 +283,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         --------
         >>> import svgwriter as svg
         >>> dot = svg.circle(10, 10, 5)
-        >>> _ = dot.animate.tween("r", 5, 9, 1)
+        >>> _ = dot.animate.tween("r", 5, 9, duration=1)
         >>> dot.children[-1].get("to")
         9
         """
@@ -295,12 +295,12 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         return self._add(Animate(attribute_name=attribute, from_=start, to=end,
                                  **timing(duration, begin, repeat, freeze, ease)))
 
-    def show(self, at: float = 0.0) -> Motion:
+    def appear(self, at: float = 0.0) -> Motion:
         """Hidden until *at* seconds, then shown at once."""
         self.element.set("visibility", "hidden")
         return self._add(Set(attribute_name="visibility", to="visible", begin=at, fill="freeze"))
 
-    def hide(self, at: float = 0.0) -> Motion:
+    def disappear(self, at: float = 0.0) -> Motion:
         """Shown until *at* seconds, then hidden at once."""
         return self._add(Set(attribute_name="visibility", to="hidden", begin=at, fill="freeze"))
 
@@ -311,14 +311,14 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         own = _opacity(self.element) or 1.0
         if begin > 0:
             self.element.set("opacity", 0)
-        return self.tween("opacity", 0, own, duration, begin=begin, repeat=repeat, freeze=freeze,
+        return self.tween("opacity", 0, own, duration=duration, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
     def fade_out(self, duration: float | None = None, *, begin: float = 0.0, repeat: float | str | None = None,
                  freeze: bool = True, ease: EaseLike | None = None) -> Motion:
         """Opacity from the element's own opacity (1 when it has none) to 0."""
         duration, ease = motion_defaults(self.element, duration, ease)
-        return self.tween("opacity", _opacity(self.element), 0, duration, begin=begin, repeat=repeat, freeze=freeze,
+        return self.tween("opacity", _opacity(self.element), 0, duration=duration, begin=begin, repeat=repeat, freeze=freeze,
                           ease=ease)
 
 
@@ -327,4 +327,4 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 for _presets in (Motion, RevealPresets, ChangePresets, TransformPresets):
     for _name, _member in vars(_presets).items():
         if not _name.startswith("_") and _name not in MOTION_HELPERS and callable(_member):
-            ANIMATIONS.add_builtin(_name, cast("Callable[..., Motion | None]", _member))
+            ANIMATIONS._add_builtin(_name, cast("Callable[..., Motion | None]", _member))

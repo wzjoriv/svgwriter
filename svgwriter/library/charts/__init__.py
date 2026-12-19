@@ -20,16 +20,17 @@ Examples
 
 from __future__ import annotations
 
-from ..._internal._component import COMPONENTS, describe_component
+from ..._internal._component import COMPONENTS as _COMPONENTS
+from ..._internal._component import describe_component as _describe_component
 from ._charts import Area, Bar, Line
 from ._layered import Plot, share
 from ._notes import Annotation, Band, Note, Rule
 from ._parts import Axis, Legend, Title
 from ._pie import Donut, Pie
-from ._plot import Chart, Layer
+from ._plot import Chart, PlotLayer
 from ._scatter import Histogram, Scatter
 
-__all__ = ["Annotation", "Area", "Axis", "Band", "Bar", "Chart", "Donut", "Histogram", "Layer", "Legend", "Line",
+__all__ = ["Annotation", "Area", "Axis", "Band", "Bar", "Chart", "Donut", "Histogram", "PlotLayer", "Legend", "Line",
            "Note", "Pie", "Plot", "Rule", "Scatter", "Title", "share"]
 
 _MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
@@ -58,8 +59,8 @@ for _cls, _preview in (
         (Axis, {"domain": (0, 100), "size": 200}),
         (Legend, {"names": ["North", "South", "East"]}),
         (Title, {"title": "Revenue", "subtitle": "2026, by quarter"})):
-    describe_component(_cls, category="charts", preview=_preview)
-COMPONENTS.seal()
+    _describe_component(_cls, category="charts", preview=_preview)
+_COMPONENTS.seal()
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

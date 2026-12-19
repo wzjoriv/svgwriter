@@ -49,7 +49,7 @@ def layers(root: Element) -> dict[str, Layer]:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> root = svg.svg(svg.Layer(name="Back"), svg.Layer(name="Front"))
+    >>> root = svg.svg(svg.Layer(label="Back"), svg.Layer(label="Front"))
     >>> list(layers(root))
     ['Back', 'Front']
     """

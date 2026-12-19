@@ -92,9 +92,9 @@ def _local_data(element: Any) -> Any:
     data = element.local_outline()
     clip = clip_outline(element)
     if clip is not None:
-        from ...ops.boolean import BooleanOp, combine
+        from ...ops.boolean import BooleanOperation, combine
 
-        data = combine(data, clip, BooleanOp.INTERSECTION)
+        data = combine(data, clip, BooleanOperation.INTERSECTION)
     return data
 
 

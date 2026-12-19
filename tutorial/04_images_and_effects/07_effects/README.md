@@ -55,12 +55,12 @@ shapes
 
 <p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="480"></p>
 
-Effects are looks that combine several things at once: `glass`, `embossed`, `sticker`, `retro_print` and
-`spotlight` each set a gradient or pattern, a stroke, a filter made of filter presets and a small animation.
+Effects are looks that combine several things at once: `glass`, `embossed_metal`, `sticker`, `retro_print` and
+`spotlight_sweep` each set a gradient or pattern, a stroke, a filter made of filter presets and a small animation.
 Any filter also works as an effect of the same name: `el.effect.glow(4)` is `el.filter = svg.filters.glow(4)`.
 
 ```python
-LOOKS = (None, "glass", "embossed", "sticker", "retro_print", "spotlight")
+LOOKS = (None, "glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep")
 
 
 def sample(look: str | None) -> svg.VStack:
@@ -70,10 +70,10 @@ def sample(look: str | None) -> svg.VStack:
         card.effect(look)
     label = svg.text(look.replace("_", " ") if look else "plain", font_size=18, font_weight="bold", fill="white")
     label.effect.drop_shadow(1, 1, blur=1)
-    return svg.VStack(card, label, gap=14, align="center", measure="geometry")
+    return svg.VStack(card, label, gap=14, align="center", sizing="geometry")
 
 
-grid = svg.Grid(*(sample(look) for look in LOOKS), columns=3, gap=20, padding=20, measure="geometry",
+grid = svg.Grid(*(sample(look) for look in LOOKS), columns=3, gap=20, padding=20, sizing="geometry",
                 fill=svg.gradients.blend("#1e1b4b", "#4c1d95", "#0e7490", angle=20))
 looks = svg.Document(grid.bbox.width, grid.bbox.height)  # the grid's size: glows may spill, the page does not grow
 looks += grid
@@ -93,7 +93,7 @@ with goo.group(fill="#7c3aed") as blobs:
     goo.circle(120, 60, 26)
     for shift in (-70, 70):
         drop = goo.circle(120, 60, 18)
-        drop.animate.move_by(shift, 0, 1.5).move_by(-shift, 0, 1.5, begin=1.5)
+        drop.animate.translate(shift, 0, duration=1.5).translate(-shift, 0, duration=1.5, begin=1.5)
 blobs.filter = svg.filters.goo(10)
 goo.save("07_goo.svg")
 goo.save("07_goo.gif")

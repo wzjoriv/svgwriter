@@ -100,7 +100,7 @@ ffmpeg to `<Name>.<format>`.
 | `--list` | print the scene names and exit |
 | `--fps N` | frames per second (default: the scene's, 30 unless set) |
 | `--duration S` | seconds (default: the scene's duration or the SMIL animation length) |
-| `--renderer R` | a registered renderer name (`skia`) or `module:function` (default: the scene's) |
+| `--renderer R` | a registered renderer name (`raster`) or `module:function` (default: the scene's) |
 | `--ffmpeg PATH` | the ffmpeg executable (default: found on `PATH`) |
 
 ```console

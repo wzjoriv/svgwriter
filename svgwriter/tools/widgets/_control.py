@@ -151,7 +151,7 @@ class Control:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.widgets.Text("Hi").code("Hi")
+        >>> svg.widgets.TextInput("Hi").code("Hi")
         "'Hi'"
         """
         return repr(value)

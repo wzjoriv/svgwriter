@@ -13,9 +13,10 @@ from ..model.pathdata.data import PathData
 from ._constants import CONIC_SUBDIVISION, EVENODD
 
 if TYPE_CHECKING:
-    from ..types import Geometry
+    from ..types import FillRule, Geometry
 
 __all__ = [
+    "filled_path",
     "from_skia",
     "geometry_data",
     "to_skia",
@@ -59,7 +60,7 @@ def geometry_data(item: Geometry) -> tuple[PathData, bool]:
     raise TypeError(f"expected a shape, text, PathData or path text, got {type(item).__name__}")
 
 
-def to_skia(data: PathData, *, evenodd: bool = False) -> Any:
+def to_skia(data: PathData, *, fill_rule: FillRule = "nonzero") -> Any:
     """Build a ``skia.Path`` from path data.
 
     Relative commands, shorthands and arcs are normalized first, so any valid path data
@@ -69,8 +70,8 @@ def to_skia(data: PathData, *, evenodd: bool = False) -> Any:
     ----------
     data : PathData
         The outline to convert.
-    evenodd : bool, optional
-        Give the path an even-odd fill type. Defaults to False.
+    fill_rule : {"nonzero", "evenodd"}, optional
+        The path's fill type, as the SVG ``fill-rule``. Defaults to ``"nonzero"``.
 
     Returns
     -------
@@ -104,9 +105,14 @@ def to_skia(data: PathData, *, evenodd: bool = False) -> Any:
             path.arcTo(command.rx, command.ry, command.rotation, size, direction, command.x, command.y)
         elif isinstance(command, ClosePath):
             path.close()
-    if evenodd:
+    if fill_rule == "evenodd":
         path.setFillType(skia.PathFillType.kEvenOdd)
     return path
+
+
+def filled_path(data: PathData, evenodd: bool) -> Any:
+    """:func:`to_skia` with the even-odd fill type when *evenodd* is true (the flag :func:`geometry_data` returns)."""
+    return to_skia(data, fill_rule="evenodd" if evenodd else "nonzero")
 
 
 def from_skia(path: Any) -> PathData:

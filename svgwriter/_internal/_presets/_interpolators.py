@@ -65,14 +65,14 @@ class InterpolatorPresets(Registry["InterpolatorFunction"]):
 
     __call__ = register
 
-    def prepare(self, name: str, item: InterpolatorFunction) -> InterpolatorFunction:
+    def _prepare(self, name: str, item: InterpolatorFunction) -> InterpolatorFunction:
         if not callable(item):
             raise TypeError(f"interpolator {name!r} must be a function (a, b, t) -> value")
         return item
 
-    def add(self, name: str, item: InterpolatorFunction, *, replace: bool = False) -> InterpolatorFunction:
+    def _add(self, name: str, item: InterpolatorFunction, *, replace: bool = False) -> InterpolatorFunction:
         self._rules = None
-        return super().add(name, item, replace=replace)
+        return super()._add(name, item, replace=replace)
 
     def unregister(self, name: str) -> InterpolatorFunction:
         self._rules = None

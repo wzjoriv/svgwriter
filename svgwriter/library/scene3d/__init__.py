@@ -21,7 +21,7 @@ View3D
 Functions
 ---------
 box, sphere, plane
-    Mesh primitives centered on the origin (also ``svg.registry.shape_3d``).
+    Mesh primitives centered on the origin (also ``svg.registry.shape3d``).
 
 Notes
 -----
@@ -73,8 +73,12 @@ def __getattr__(name: str) -> Any:
         value = getattr(importlib.import_module(f".{_LAZY[name]}", __name__), name)
         globals()[name] = value
         return value
+    if name == "materials":  # the material catalog: list(), get(name), swatches()
+        import importlib
+
+        return importlib.import_module(".materials", __name__)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def __dir__() -> list[str]:
-    return sorted(__all__)
+    return sorted([*__all__, "materials"])

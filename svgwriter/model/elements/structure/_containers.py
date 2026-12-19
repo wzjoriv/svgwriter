@@ -209,7 +209,7 @@ class Group(PathOperand, GraphicsElement, GraphicsContainer, tag="g", category=C
 
 
 class Layer(Group):
-    """A layer: a :class:`Group` with a name, visibility and a lock.
+    """A layer: a :class:`Group` with a label, visibility and a lock.
 
     Everything a group does works on a layer. SVG files store it as an Inkscape
     layer, DXF files as a DXF layer, and plotter exports draw one pass per layer. Layers are normally top-level
@@ -220,7 +220,7 @@ class Layer(Group):
     ----------
     *children : Element
         Initial content.
-    name : str, optional
+    label : str, optional
         The name shown in Inkscape's Layers panel (``inkscape:label``). Defaults to None (unnamed).
     visible : bool, optional
         False hides the layer with ``style="display:none"``, as Inkscape does. Defaults to True.
@@ -237,37 +237,19 @@ class Layer(Group):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> layer = svg.Layer(svg.Rect(0, 0, 5, 5), name="Back", visible=False, locked=True)
-    >>> layer.name, layer.visible, layer.locked
+    >>> layer = svg.Layer(svg.Rect(0, 0, 5, 5), label="Back", visible=False, locked=True)
+    >>> layer.label, layer.visible, layer.locked
     ('Back', False, True)
     """
 
-    def __init__(self, *children: Child, name: str | None = None, visible: bool = True, locked: bool = False,
+    def __init__(self, *children: Child, label: str | None = None, visible: bool = True, locked: bool = False,
                  **kwargs: Any) -> None:
         super().__init__(*children, **kwargs)
         self.attributes["inkscape:groupmode"] = "layer"
-        if name is not None:
-            self.name = name
+        if label is not None:
+            self.label = label
         self.visible = visible
         self.locked = locked
-
-    @property
-    def name(self) -> str | None:
-        """The layer's name (``inkscape:label``); None when unnamed.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> layer = svg.Layer(name="Sky")
-        >>> layer.name = "Clouds"
-        >>> layer.attributes["inkscape:label"]
-        'Clouds'
-        """
-        return self.label
-
-    @name.setter
-    def name(self, value: str | None) -> None:
-        self.label = value
 
     @property
     def visible(self) -> bool:
@@ -276,7 +258,7 @@ class Layer(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> layer = svg.Layer(name="Guides", visible=False)
+        >>> layer = svg.Layer(label="Guides", visible=False)
         >>> layer.visible, layer.style["display"]
         (False, 'none')
         """

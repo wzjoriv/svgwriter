@@ -127,7 +127,7 @@ class TestText:
     def test_text_outline_as_path(self) -> None:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            path = svg.Path(svg.ops.text_outline("Hello", font_family=FONT, size=24, x=10, y=40), fill="navy")
+            path = svg.Path(svg.ops.text_outline("Hello", font_family=FONT, font_size=24, x=10, y=40), fill="navy")
         assert isinstance(path, svg.Path) and path.get("fill") == "navy"
         box = path.exact_bbox
         assert 10 <= box.x < 14 and box.y < 40 and box.y + box.height <= 41
@@ -135,18 +135,18 @@ class TestText:
     def test_anchor_weight_italic(self) -> None:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            start = ops.exact_bbox(ops.text_outline("Mid", font_family=FONT, size=20, anchor="start"))
-            middle = ops.exact_bbox(ops.text_outline("Mid", font_family=FONT, size=20, anchor="middle"))
-            end = ops.exact_bbox(ops.text_outline("Mid", font_family=FONT, size=20, anchor="end"))
+            start = ops.exact_bbox(ops.text_outline("Mid", font_family=FONT, font_size=20, text_anchor="start"))
+            middle = ops.exact_bbox(ops.text_outline("Mid", font_family=FONT, font_size=20, text_anchor="middle"))
+            end = ops.exact_bbox(ops.text_outline("Mid", font_family=FONT, font_size=20, text_anchor="end"))
             assert start.x > middle.x > end.x
-            regular = ops.text_width("Wide", FONT, 20)
-            bold = ops.text_width("Wide", FONT, 20, weight="bold")
+            regular = ops.text_width("Wide", font_family=FONT, font_size=20)
+            bold = ops.text_width("Wide", font_family=FONT, font_size=20, font_weight="bold")
             assert bold >= regular > 0
-            assert ops.text_width("x", FONT, 20, weight=300, italic=True) > 0
+            assert ops.text_width("x", font_family=FONT, font_size=20, font_weight=300, font_style="italic") > 0
 
     def test_unknown_font_warns_and_falls_back(self) -> None:
         with pytest.warns(UserWarning, match="not found"):
-            data = ops.text_outline("A", font_family="No Such Font Family 123", size=20)
+            data = ops.text_outline("A", font_family="No Such Font Family 123", font_size=20)
         assert len(data) > 0
 
     def test_empty_text(self) -> None:
@@ -170,7 +170,7 @@ class TestRasterize:
 
     def test_png_and_formats(self) -> None:
         doc = svg.Document(20, 10)
-        png = ops.render_png(doc, scale=2)
+        png = doc.export("png", scale=2)
         assert png[:4] == bytes.fromhex("89504e47") and int.from_bytes(png[16:20], "big") == 40
         pixels = np.ones((2, 2, 4), np.float32)
         assert ops.encode(pixels, "jpeg")[:2] == bytes.fromhex("ffd8")
@@ -179,8 +179,16 @@ class TestRasterize:
             ops.encode(pixels, "bmp")
 
     def test_bad_svg(self) -> None:
-        with pytest.raises(ValueError, match="could not parse"):
-            ops.render_svg("<nope", 1, 1)
+        with pytest.raises(svg.errors.SvgParseError):
+            ops.rasterize("<nope")
+
+    def test_markup_and_seconds(self) -> None:
+        doc = svg.Document(10, 10)
+        dot = doc.rect(0, 0, 10, 10, fill="red", opacity=0)
+        dot.animate.fade_in(1)
+        assert ops.rasterize(doc.to_string()).shape == (10, 10, 4)
+        assert ops.rasterize(doc, seconds=0.0)[5, 5, 3] == 0.0
+        assert ops.rasterize(doc, seconds=2.0)[5, 5, 3] == 1.0
 
 
 class TestTextRendering:
@@ -199,7 +207,7 @@ class TestTextRendering:
 
     def test_rendered_text_inherits_font_from_ancestors_and_css(self) -> None:
         doc = svg.Document(200, 60)
-        doc.style(".big { font-size: 40px }")
+        doc.add_style(".big { font-size: 40px }")
         small = svg.Text("Wg", x=0, y=50, class_="big")
         doc.group(font_size=10).add(svg.Text("Wg", x=100, y=50))
         doc += small
@@ -222,8 +230,8 @@ def test_fraction_probes_match_the_element_methods() -> None:
     assert ops.normal_at_length(square, 15) == square.normal_at_length(15)
 
 
-def test_rasterize_and_render_png_settle_layout_groups():
-    from svgwriter.ops import rasterize, render_png
+def test_rasterize_and_export_settle_layout_groups():
+    from svgwriter.ops import rasterize
 
     def stacked():
         doc = svg.Document(60, 60)
@@ -234,5 +242,5 @@ def test_rasterize_and_render_png_settle_layout_groups():
     assert pixels[45, 5, 3] == 1.0 and pixels[25, 5, 3] == 0.0
     import skia
 
-    image = skia.Image.MakeFromEncoded(skia.Data(render_png(stacked()))).toarray()
+    image = skia.Image.MakeFromEncoded(skia.Data(stacked().export("png"))).toarray()
     assert image[45, 5, 3] == 255

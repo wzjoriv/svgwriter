@@ -10,8 +10,6 @@ from svgwriter import paths as builder
 
 class TestPresets:
     def test_presets(self) -> None:
-        assert builder.outline(0, 0, 5, 5).get("fill") == "none"
-        assert builder.outline(0, 0, 5, 5, stroke="red").style["stroke"] == "red"
         assert builder.dashed_line(0, 0, 5, 5).get("stroke-dasharray") == (4, 2)
         assert 'stroke-dasharray="4 2"' in str(builder.dashed_line(0, 0, 1, 1))
         assert builder.dashed_line(0, 0, 1, 1, stroke_dasharray="1").style["stroke-dasharray"] == "1"
@@ -20,7 +18,7 @@ class TestPresets:
     def test_presets_follow_the_document_theme(self) -> None:
         for name in ("light", "dark"):
             doc = svg.Document(20, 20, theme=name)
-            doc += [builder.outline(1, 1, 18, 18), builder.dashed_line(0, 10, 20, 10), builder.dot(10, 10)]
+            doc += [svg.rect(1, 1, 18, 18).as_role("outline"), builder.dashed_line(0, 10, 20, 10), builder.dot(10, 10)]
             doc += builder.star(10, 10, 5, stroke="red")
             text = doc.to_string()
             theme = svg.themes.get(name)

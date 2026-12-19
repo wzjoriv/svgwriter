@@ -4,7 +4,7 @@ Category and series charts: ``Bar``, ``Line`` and ``Area``, each also a plot lay
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Literal
 
 import numpy as np
 
@@ -60,6 +60,13 @@ def value_axes(log: bool, low: float, high: float, label: str | None, format: st
     return Axes("log" if log else "linear", (low, high), label, format=format, ticks=ticks, grid=grid)
 
 
+def _choice(value: str, choices: tuple[str, ...], what: str) -> str:
+    """*value* when it is one of *choices*, else a ValueError naming them."""
+    if value not in choices:
+        raise ValueError(f"{what} is one of {', '.join(map(repr, choices))}, not {value!r}")
+    return value
+
+
 @component("charts.bar")
 class Bar(Chart):
     """A bar chart: vertical or horizontal bars, grouped or stacked, on a zero baseline.
@@ -73,8 +80,8 @@ class Bar(Chart):
         Category names. Defaults to None (the dict keys or pandas index, else 1, 2, 3...).
     width, height : float, optional
         Size of the whole chart, labels included. Defaults to 360 by 220.
-    horizontal : bool, optional
-        Bars grow rightward from categories down the left side. Defaults to False.
+    direction : {"vertical", "horizontal"}, optional
+        ``"horizontal"`` bars grow rightward from categories down the left side. Defaults to ``"vertical"``.
     stacked : bool, optional
         Stack the series in one bar per category rather than side by side. Defaults to False.
     highlight : int, str or list, optional
@@ -82,8 +89,8 @@ class Bar(Chart):
         series, series (by index or name) for several. Defaults to None.
     values : bool, optional
         Write each bar's value at its end (each stack's total when stacked). Defaults to False.
-    log : bool, optional
-        A log value axis. Defaults to False.
+    value_scale : {"linear", "log"}, optional
+        The scale of the value axis. Defaults to ``"linear"``.
     format : str, optional
         Format of tick and value labels: a spec (``",.0f"``) or a template (``"{:.0%}"``). Defaults to None.
     x_label, y_label : str, optional
@@ -108,16 +115,24 @@ class Bar(Chart):
     labels: Any = None
     width: float = CHART_WIDTH
     height: float = CHART_HEIGHT
-    horizontal: bool = False
+    direction: Literal["vertical", "horizontal"] = "vertical"
     stacked: bool = False
     highlight: Any = None
     values: bool = False
-    log: bool = False
+    value_scale: Literal["linear", "log"] = "linear"
     format: str | None = None
     x_label: str | None = None
     y_label: str | None = None
     ticks: int = TICKS
     colors: Any = None
+
+    @property
+    def _horizontal(self) -> bool:
+        return _choice(self.direction, ("vertical", "horizontal"), "direction") == "horizontal"
+
+    @property
+    def _log(self) -> bool:
+        return _choice(self.value_scale, ("linear", "log"), "value_scale") == "log"
 
     def _table(self) -> Table:
         return series_table(self.data, self.labels, type(self).__name__)
@@ -151,21 +166,21 @@ class Bar(Chart):
             ends = np.where(finite >= 0, ends_up, ends_down)
             low, high = float(min(0.0, ends_down.min())), float(max(0.0, ends_up.max()))
             return table, ends - finite, ends, low, high
-        low, high = nan_range(table.values, include_zero=not self.log)
+        low, high = nan_range(table.values, include_zero=not self._log)
         return table, np.zeros_like(finite), finite, low, high
 
     def _axes(self) -> tuple[Axes | None, Axes | None]:
         table, _, _, low, high = self._levels()
-        value = value_axes(self.log, low, high, self.x_label if self.horizontal else self.y_label, self.format,
+        value = value_axes(self._log, low, high, self.x_label if self._horizontal else self.y_label, self.format,
                             self.ticks, labelled=self.values)
-        category = Axes("category", table.categories, self.y_label if self.horizontal else self.x_label,
+        category = Axes("category", table.categories, self.y_label if self._horizontal else self.x_label,
                         gap=BAR_GAP)
-        return (value, category) if self.horizontal else (category, value)
+        return (value, category) if self._horizontal else (category, value)
 
     def _room(self) -> tuple[float, float]:
         if not self.values:
             return 0.0, 0.0
-        if not self.horizontal:
+        if not self._horizontal:
             return font_size("chart.value") * VALUE_ROOM, 0.0
         _, _, ends, _, _ = self._levels()
         return 0.0, max(text_width(value_text(v, self.format), "chart.value") for v in ends.max(axis=0)) + 6
@@ -174,10 +189,10 @@ class Bar(Chart):
         table, starts, ends, _, _ = self._levels()
         values = table.values
         count = len(table.names)
-        value_scale, band = (frame.x, frame.y) if self.horizontal else (frame.y, frame.x)
+        value_scale, band = (frame.x, frame.y) if self._horizontal else (frame.y, frame.x)
         if not isinstance(band, BandScale):
             raise ValueError("Bar needs a category axis; it can't share a plot with numeric x values")
-        if self.log:
+        if self._log:
             starts = np.full_like(starts, value_scale.low)  # type: ignore[attr-defined]
         centres = locate(band, table.categories)
         slot = band.band if self.stacked else band.band / count
@@ -191,7 +206,7 @@ class Bar(Chart):
             a = value_scale.map(starts[index][shown])
             b = value_scale.map(ends[index][shown])
             across = centres[shown] + offset - thickness / 2
-            if self.horizontal:
+            if self._horizontal:
                 rects = (frame.left + np.minimum(a, b), frame.top + across, np.abs(b - a),
                          np.full(a.shape, thickness))
             else:
@@ -205,8 +220,8 @@ class Bar(Chart):
                         marks += bars(x, y, w, h, 0 if state else 1, {0}, self.colors, radius)
             else:
                 marks += bars(*rects, index, picked or None, self.colors, radius, edge=self.stacked, start=start)
-        zero = float(value_scale.map(0.0 if not self.log else value_scale.low))  # type: ignore[attr-defined]
-        if self.horizontal:
+        zero = float(value_scale.map(0.0 if not self._log else value_scale.low))  # type: ignore[attr-defined]
+        if self._horizontal:
             marks.append(role(LineShape(frame.left + zero, frame.top, frame.left + zero, frame.top + frame.height),
                               "chart.axis"))
         else:
@@ -231,7 +246,7 @@ class Bar(Chart):
         for across, end, value in spots:
             words = value_text(value, self.format)
             at = float(scale.map(end))
-            if self.horizontal:
+            if self._horizontal:
                 x = frame.left + at + (4 if value >= 0 else -4)
                 labels.append(text(words, x, frame.top + across, "chart.value", "start" if value >= 0 else "end",
                                    middle=True))
@@ -262,8 +277,8 @@ class Line(Chart):
         Series to draw in the accent color, the rest grayed. Defaults to None.
     values : bool, optional
         Write each point's value above it. Defaults to False.
-    log : bool, optional
-        A log value axis. Defaults to False.
+    value_scale : {"linear", "log"}, optional
+        The scale of the value axis. Defaults to ``"linear"``.
     format : str, optional
         Format of value ticks and labels. Defaults to None.
     x_label, y_label : str, optional
@@ -289,7 +304,7 @@ class Line(Chart):
     markers: bool = False
     highlight: Any = None
     values: bool = False
-    log: bool = False
+    value_scale: Literal["linear", "log"] = "linear"
     format: str | None = None
     x_label: str | None = None
     y_label: str | None = None
@@ -298,6 +313,10 @@ class Line(Chart):
 
     legend_swatch: ClassVar[str] = "line"
     _area: ClassVar[bool] = False
+
+    @property
+    def _log(self) -> bool:
+        return _choice(self.value_scale, ("linear", "log"), "value_scale") == "log"
 
     def _table(self) -> Table:
         return series_table(self.data, self.labels, type(self).__name__)
@@ -341,7 +360,7 @@ class Line(Chart):
              else Axes("time" if times_of(self.x) is not None else "linear", (float(np.nanmin(xs)),
                        float(np.nanmax(xs))), self.x_label, nice=False))
         _, _, (low, high) = self._levels(table)
-        return x, value_axes(self.log, low, high, self.y_label, self.format, self.ticks, labelled=self.values)
+        return x, value_axes(self._log, low, high, self.y_label, self.format, self.ticks, labelled=self.values)
 
     def _room(self) -> tuple[float, float]:
         return (font_size("chart.value") * VALUE_ROOM if self.values else 0.0), 0.0
@@ -404,7 +423,7 @@ class Area(Line):
     ----------
     data : list, dict, numpy array or pandas Series or DataFrame
         The series, as for :class:`Bar`.
-    x, labels, width, height, markers, highlight, values, log, format, x_label, y_label, ticks, colors
+    x, labels, width, height, markers, highlight, values, value_scale, format, x_label, y_label, ticks, colors
         As for :class:`Line`.
     stacked : bool, optional
         Stack each series on the ones before it. Defaults to False.
@@ -429,7 +448,7 @@ class Area(Line):
             bases = tops - values
         else:
             tops, bases = values, np.zeros_like(values)
-        low, high = nan_range(np.concatenate([tops.ravel(), bases.ravel()]), include_zero=not self.log)
-        if self.log:
+        low, high = nan_range(np.concatenate([tops.ravel(), bases.ravel()]), include_zero=not self._log)
+        if self._log:
             bases = np.full_like(bases, max(low, 1e-12))
         return bases, tops, (low, high)

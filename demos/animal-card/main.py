@@ -40,7 +40,7 @@ WIDTH = 240
 # %%
 @svg.widgets.controls(
     animal=svg.widgets.Dropdown(list(ANIMALS)),
-    accent=svg.widgets.Swatches(ACCENTS),
+    accent=svg.widgets.SwatchPicker(ACCENTS),
     radius=svg.widgets.Slider(0, 24, step=1, label="corner radius"),
 )
 def card(doc: svg.Document, *, animal: str = "Fox", accent: str = "#0d9488", radius: float = 16) -> svg.Document:
@@ -48,7 +48,7 @@ def card(doc: svg.Document, *, animal: str = "Fox", accent: str = "#0d9488", rad
     height = WIDTH * ASPECT
     group = card_face(doc, animal, ANIMALS[animal], svg.Color.from_string(accent), width=WIDTH, height=height,
                       radius=radius)
-    group.animate.apply(deal)
+    group.animate.pipe(deal)
     return doc.fit_to_content(padding=MARGIN)
 
 

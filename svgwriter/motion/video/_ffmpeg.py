@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from ..._internal._platform import Watchdog, find_executable, kill_tree, missing, open_tree
 from ...errors import FFmpegError, FFmpegNotFoundError
 from ._constants import FFMPEG, OUTPUTS, STALL_TIMEOUT, STDERR_TAIL
-from .frames import Frame
+from ._frames import Frame
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -112,7 +112,7 @@ def input_args(first: Frame, fps: float) -> list[str]:
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.motion.video.frames import to_frame
+    >>> from svgwriter.motion.video._frames import to_frame
     >>> from svgwriter.motion.video._ffmpeg import input_args
     >>> frame = to_frame(0, 0.0, np.zeros((6, 8, 4), dtype="uint8"))
     >>> input_args(frame, 12)[:2], input_args(frame, 12)[-4:]

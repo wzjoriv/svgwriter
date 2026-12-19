@@ -73,7 +73,7 @@ class ColorAdjustments:
         """
         return self.saturate(-amount)
 
-    def hue_shift(self, degrees: float) -> Color:
+    def hue_rotate(self, degrees: float) -> Color:
         """Turn the HSL hue.
 
         Parameters
@@ -89,7 +89,7 @@ class ColorAdjustments:
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> Color.from_string("red").hue_shift(120).hex
+        >>> Color.from_string("red").hue_rotate(120).hex
         '#00ff00'
         """
         from .color import Color
@@ -111,7 +111,7 @@ class ColorAdjustments:
         >>> Color.from_string("blue").complement().hex
         '#ffff00'
         """
-        return self.hue_shift(HALF_TURN)
+        return self.hue_rotate(HALF_TURN)
 
     def grayscale(self) -> Color:
         """The gray of the same perceived lightness (OKLab lightness of the exact color, no chroma).

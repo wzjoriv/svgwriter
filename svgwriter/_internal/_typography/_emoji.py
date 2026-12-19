@@ -86,7 +86,7 @@ def render_color_glyphs(color: ShapedGlyphs, alpha: float = 1.0,
     --------
     >>> import svgwriter as svg
     >>> from svgwriter._internal._typography._emoji import render_color_glyphs
-    >>> boxes = [b for b in svg.Text("\\U0001f600", x=0, y=0, font_size=20).layout() if b.color]
+    >>> boxes = [b for b in svg.Text("\\U0001f600", x=0, y=0, font_size=20).glyph_boxes() if b.color]
     >>> all(render_color_glyphs(b.color)[0].rgba().shape[0] > 0 for b in boxes)
     True
     """
@@ -151,7 +151,7 @@ def color_glyph_boxes(document: Document) -> Iterator[tuple[GlyphBox, Matrix, fl
             if text.characters.isascii() or _hidden(text, root):
                 continue
             placement, opacity = ancestry(text, root)
-            for box in text.layout():
+            for box in text.glyph_boxes():
                 if box.color is None or _paint(box.source, "fill", "black", rules) is None:
                     continue
                 alpha = opacity * _number(box.source, "fill-opacity", 1.0, rules)

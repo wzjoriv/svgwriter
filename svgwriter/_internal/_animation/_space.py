@@ -3,7 +3,7 @@
 
 SMIL can only animate 2D transforms, so ``el.animate.rotate_y(180)`` keeps a :class:`Track3D` on
 the element (the 3D intent) and is played two ways: :func:`play_tracks` applies the tracks at one
-moment (``Document.at``, video, animated rasters), and :func:`sampled_animations` writes them as
+moment (``Document.snapshot``, video, animated rasters), and :func:`sampled_animations` writes them as
 SMIL sampled at 30 per second: an
 affine motion as additive ``animateTransform`` steps on the element, a perspective one as ``d``
 values of its projected outlines (and frames for images).
@@ -33,7 +33,7 @@ class Track3D:
 
     Parameters
     ----------
-    kind : {"rotate_3d", "translate_3d", "perspective"}
+    kind : {"rotate3d", "translate3d", "perspective"}
         The operation.
     amount : tuple of float
         ``(x, y, z, degrees)``, ``(dx, dy, dz)`` or ``(distance,)``.
@@ -52,7 +52,7 @@ class Track3D:
     --------
     >>> from svgwriter.model.elements.animation import Ease
     >>> from svgwriter._internal._animation._space import Track3D
-    >>> turn = Track3D("rotate_3d", (0, 1, 0, 60), (0.0, 0.0), 0.0, 1.0, Ease("linear"), True, 1.0)
+    >>> turn = Track3D("rotate3d", (0, 1, 0, 60), (0.0, 0.0), 0.0, 1.0, Ease("linear"), True, 1.0)
     >>> turn.matrix_at(1.0).map(10, 0)
     Point(x=5.0, y=0.0)
     """
@@ -75,10 +75,10 @@ class Track3D:
         """The operation at *progress* (0 to 1), about the pivot."""
         from ...model.transform.matrix3d import Matrix3D
 
-        if self.kind == "rotate_3d":
+        if self.kind == "rotate3d":
             x, y, z, degrees = self.amount
-            op = Matrix3D.rotate_3d(x, y, z, degrees * progress)
-        elif self.kind == "translate_3d":
+            op = Matrix3D.rotate3d(x, y, z, degrees * progress)
+        elif self.kind == "translate3d":
             op = Matrix3D.translate(*(v * progress for v in self.amount))
         else:
             op = Matrix3D((1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0,
@@ -131,7 +131,7 @@ def play_tracks(root: Element, time: float) -> None:
     for node in root.iter():
         tracks = node.__dict__.pop(MOTION_3D, None)
         if tracks:
-            node.matrix_3d = state_at(node.matrix_3d, tracks, time)  # type: ignore[attr-defined]
+            node.matrix3d = state_at(node.matrix3d, tracks, time)  # type: ignore[attr-defined]
 
 
 def _schedule(tracks: list[Track3D]) -> tuple[list[float], float, float, dict[str, str]]:
@@ -211,7 +211,7 @@ def sampled_animations(element: Element) -> list[Element]:
     >>> import svgwriter as svg
     >>> from svgwriter._internal._animation._space import sampled_animations
     >>> card = svg.rect(0, 0, 10, 10)
-    >>> _ = card.animate.rotate_y(180, 1)
+    >>> _ = card.animate.rotate_y(180, duration=1)
     >>> [a.get("type") for a in sampled_animations(card)]
     ['translate', 'scale']
     """
@@ -240,7 +240,7 @@ def sampled_states(element: Element) -> list[Matrix3D]:
 
 def _states(element: Element) -> tuple[list[Matrix3D], dict[str, str]]:
     tracks: list[Track3D] = element.__dict__[MOTION_3D]
-    base = element.matrix_3d  # type: ignore[attr-defined]
+    base = element.matrix3d  # type: ignore[attr-defined]
     times, begin, span, extra = _schedule(tracks)
     timing = {"begin": f"{begin:g}s", "dur": f"{span:g}s", "keyTimes": _key_times(times, begin, span), **extra}
     return [state_at(base, tracks, t) for t in times], timing
@@ -306,7 +306,7 @@ def projected_frames(element: Element) -> Element | None:
     >>> import svgwriter as svg
     >>> from svgwriter._internal._animation._space import projected_frames
     >>> card = svg.rect(0, 0, 10, 10).perspective(50)
-    >>> _ = card.animate.rotate_y(60, 1)
+    >>> _ = card.animate.rotate_y(60, duration=1)
     >>> projected_frames(card).children[0].get("attributeName")
     'd'
     """

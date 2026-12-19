@@ -13,8 +13,8 @@ Example
 ...     def build(self, doc):
 ...         self.bell = self.attach(doc.rect(10, 10, 20, 20), wiggle, angle=15)
 >>> scene = Alarm()
->>> scene.update(0.0)
->>> scene.render_png(0.125)[:4]
+>>> scene.step(0.0)
+>>> scene.snapshot(0.125).export("png")[:4]
 b'\\x89PNG'
 """
 
@@ -132,7 +132,7 @@ def breathe(element: Transformable, seconds: float, *, amount: float = BREATHE_A
 def _register() -> None:
     for function in (wiggle, bob, breathe):
         function.per_frame = True  # type: ignore[attr-defined]
-        ANIMATIONS.add_builtin(function.__name__, function)
+        ANIMATIONS._add_builtin(function.__name__, function)
 
 
 _register()

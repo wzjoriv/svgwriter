@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Final
 from ..._internal._constants import DEFAULT_FPS
 from ..._internal._registry import Catalogue, Registry
 from ._constants import TIME_SCALE, TIMECOUNT_RE
-from .frames import Frame, frame_times, to_frame
+from ._frames import Frame, frame_times, to_frame
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -23,7 +23,7 @@ __all__ = [
     "RENDERERS",
     "renderers",
     "animation_duration",
-    "iter_frames",
+    "frames",
 ]
 
 
@@ -36,7 +36,7 @@ Examples
 >>> import svgwriter as svg
 >>> @svg.registry.renderer(name="myraster")
 ... def render(document, seconds):
-...     return document.render_png()
+...     return document.rasterize()
 >>> svg.renderers.get("myraster") is render
 True
 >>> _ = svg.registry.renderer.unregister("myraster")
@@ -45,13 +45,14 @@ renderers: Final[Catalogue[Callable[[Document, float], FrameData]]] = Catalogue(
 """Renderers by name, chosen with ``renderer="name"``: ``list()``, ``get(name)``."""
 
 
-def _skia(document: Document, seconds: float) -> FrameData:
+def _raster(document: Document, seconds: float) -> FrameData:
     from ...ops._render import render_frame
 
     return render_frame(document, seconds)
 
 
-RENDERERS.add_builtin("skia", _skia)
+RENDERERS._add_builtin("raster", _raster)
+RENDERERS.renamed.update(skia="raster")
 
 
 def _resolve_renderer(renderer: Renderer | str | None) -> Renderer:
@@ -83,13 +84,13 @@ def _resolve_renderer(renderer: Renderer | str | None) -> Renderer:
 
     Examples
     --------
-    >>> from svgwriter.motion.video.animation import _resolve_renderer
-    >>> callable(_resolve_renderer("skia"))
+    >>> from svgwriter.motion.video._animation import _resolve_renderer
+    >>> callable(_resolve_renderer("raster"))
     True
     >>> _resolve_renderer("nope")
     Traceback (most recent call last):
     ...
-    svgwriter.errors.UnknownNameError: unknown renderer 'nope'; it is one of 'skia' (svg.registry.renderer adds one)
+    svgwriter.errors.UnknownNameError: unknown renderer 'nope'; it is one of 'raster' (svg.registry.renderer adds one)
     """
     if callable(renderer):
         return renderer
@@ -103,7 +104,7 @@ def _resolve_renderer(renderer: Renderer | str | None) -> Renderer:
     if not sep:
         found = renderers.find(renderer)
         if found is None:
-            raise RENDERERS.missing(renderer)
+            raise RENDERERS._missing(renderer)
         return found
     found = getattr(importlib.import_module(module_name), attribute)
     if not callable(found):
@@ -136,7 +137,7 @@ def animation_duration(document: Document) -> float | None:
 
     See Also
     --------
-    iter_frames : Uses this as the default duration.
+    frames : Uses this as the default duration.
 
     Examples
     --------
@@ -148,7 +149,7 @@ def animation_duration(document: Document) -> float | None:
     """
     from ..._internal._constants import MOTION_3D
     from ...model.elements.animation import AnimationElement
-    from .element import Video
+    from ._element import Video
 
     ends = []
     for element in document.root.find_all(AnimationElement):
@@ -166,7 +167,7 @@ def animation_duration(document: Document) -> float | None:
     return max(ends) if ends else None
 
 
-def iter_frames(
+def frames(
     document: Document,
     *,
     fps: float = DEFAULT_FPS,
@@ -188,7 +189,7 @@ def iter_frames(
     duration : float, optional
         Seconds to render. Defaults to the end of the document's SMIL animations.
     renderer : callable, str or None, optional
-        ``renderer(document, seconds)``, a registered name such as ``"skia"`` or
+        ``renderer(document, seconds)``, a registered name such as ``"raster"`` or
         ``"module:function"``. Defaults to None, which raises; there is no
         default renderer.
     update : callable, optional
@@ -212,9 +213,9 @@ def iter_frames(
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.motion.video import iter_frames
+    >>> from svgwriter.motion.video import frames
     >>> doc = svg.Document(8, 6)
-    >>> [(f.index, f.width, f.height) for f in iter_frames(doc, fps=2, duration=1, renderer="skia")]
+    >>> [(f.index, f.width, f.height) for f in frames(doc, fps=2, duration=1, renderer="raster")]
     [(0, 8, 6), (1, 8, 6)]
     """
     draw = _resolve_renderer(renderer)

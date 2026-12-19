@@ -19,7 +19,7 @@ from ._lengths import edges
 from ._pass import MADE
 
 if TYPE_CHECKING:
-    from ...types import Child, LayoutLength, LayoutMeasure, PaddingLike, PaintLike, RadiusLike
+    from ...types import Child, LayoutLength, PaddingLike, PaintLike, RadiusLike, SizingMode
 
 __all__ = ["Layout"]
 
@@ -36,7 +36,7 @@ class Layout(LayoutBounds):
     measured and before any output, and never on attribute writes.
 
     A new layout subclasses it and defines :meth:`arrange`, which places the flowing children in the
-    content box and returns its size; the layout adds the padding, the box (`fill`, `stroke`, `radius`,
+    content box and returns its size; the layout adds the padding, the box (`fill`, `stroke`, `corner_radius`,
     `shadow`), size limits and pinned children (:meth:`pin`). Every subclass saves and reopens as
     itself; ``@svg.component`` also lists it.
 
@@ -70,14 +70,14 @@ class Layout(LayoutBounds):
     stroke_width : length or sequence of lengths, optional
         Outline width of the box: one length, or a width per side like `padding` (``(0, 0, 2, 0)``
         strokes the bottom only). Defaults to None.
-    radius : length or sequence of four lengths, optional
+    corner_radius : length or sequence of four lengths, optional
         Corner radius of the box: one length, or one per corner (top left, top right, bottom right,
         bottom left). Defaults to None (square corners, or the shadow role's radius).
     shadow : {"card", "raised", "overlay"}, optional
         Elevation of the box: the theme's shadow token of that level, from the role of the same name
         (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a
         `fill`, the box also takes that role's panel look. Defaults to None.
-    measure : {"visual", "geometry"}, optional
+    sizing : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` includes what paints outside the geometry
         (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
         keep clear of neighbors, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`.
@@ -106,7 +106,7 @@ class Layout(LayoutBounds):
     ...         x = y = 0.0
     ...         for child in children:
     ...             box = self.box_of(child)
-    ...             self.put(child, x, y)
+    ...             self.put(child, x=x, y=y)
     ...             x, y = x + box.width, y + box.height
     ...         return x, y
     >>> Diagonal(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), padding=2).bbox
@@ -120,7 +120,7 @@ class Layout(LayoutBounds):
 
     A rounded tile; anything the box parameters do not cover goes through :attr:`box`:
 
-    >>> tile = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", radius=8)
+    >>> tile = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", corner_radius=8)
     >>> tile.box.stroke_dasharray = "4 2"
     >>> tile.box.rx, tile.box.bbox.width, tile.box.stroke_dasharray
     (8.0, 52.0, '4 2')
@@ -141,16 +141,16 @@ class Layout(LayoutBounds):
         fill: PaintLike = None,
         stroke: PaintLike = None,
         stroke_width: PaddingLike | None = None,
-        radius: RadiusLike | None = None,
+        corner_radius: RadiusLike | None = None,
         shadow: str | None = None,
-        measure: LayoutMeasure = VISUAL,
+        sizing: SizingMode = VISUAL,
         parts: Mapping[str, Mapping[str, Any]] | None = None,
         **kwargs: Any,
     ) -> None:
         MADE[0] = True
-        self.measure = measure
+        self.sizing = sizing
         box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": check_widths(stroke_width),
-                               "radius": check_radius(radius), "shadow": check_shadow(shadow)}
+                               "corner_radius": check_radius(corner_radius), "shadow": check_shadow(shadow)}
         super().__init__(*children, **kwargs)
         edges(padding)
         self._padding = padding
@@ -227,7 +227,7 @@ class Layout(LayoutBounds):
             border = Path("M0 0Z")
             style_border(border, self._box_options)
             return dict(border.attributes)
-        fresh = Path("M0 0Z") if is_per_corner(self._box_options.get("radius")) else Rect(0, 0, 1, 1)
+        fresh = Path("M0 0Z") if is_per_corner(self._box_options.get("corner_radius")) else Rect(0, 0, 1, 1)
         style_box(fresh, self._box_options)
         return dict(fresh.attributes)
 

@@ -4,7 +4,7 @@ import svgwriter as svg
 
 
 def test_layer_is_a_group_with_the_inkscape_attributes() -> None:
-    layer = svg.Layer(svg.Rect(0, 0, 5, 5), name="Back", fill="red")
+    layer = svg.Layer(svg.Rect(0, 0, 5, 5), label="Back", fill="red")
     assert isinstance(layer, svg.Group) and layer.tag == "g" and len(layer) == 1
     assert layer.attributes["inkscape:groupmode"] == "layer"
     assert layer.attributes["inkscape:label"] == "Back" and layer.fill.name == "red"
@@ -12,10 +12,10 @@ def test_layer_is_a_group_with_the_inkscape_attributes() -> None:
 
 
 def test_properties_write_the_attributes_inkscape_reads() -> None:
-    layer = svg.Layer(name="A", visible=False, locked=True)
+    layer = svg.Layer(label="A", visible=False, locked=True)
     assert str(layer.attributes["style"]) == "display:none"
     assert layer.attributes["sodipodi:insensitive"] == "true"
-    layer.visible, layer.locked, layer.name = True, False, "B"
+    layer.visible, layer.locked, layer.label = True, False, "B"
     assert "style" not in layer.attributes and "sodipodi:insensitive" not in layer.attributes
     assert layer.label == "B"
 

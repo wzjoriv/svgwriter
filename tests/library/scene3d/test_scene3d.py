@@ -97,8 +97,8 @@ def test_closed_primitives_face_outwards(make) -> None:
 
 
 def test_primitives_are_registered_and_check_sizes() -> None:
-    assert {"box", "sphere", "plane"} <= set(svg.registry.shape_3d.list())
-    assert svg.registry.shape_3d.get("box") is scene3d.box
+    assert {"box", "sphere", "plane"} <= set(svg.registry.shape3d.list())
+    assert svg.registry.shape3d.get("box") is scene3d.box
     assert {"flat", "lambert"} <= set(svg.registry.material.list())
     with pytest.raises(ValueError, match="positive"):
         scene3d.box(0)
@@ -180,7 +180,7 @@ def test_view_is_a_group_sized_to_the_viewport() -> None:
     assert all(face.tag == "path" for face in view.faces)
     doc = svg.Document(300, 150)
     doc.add(view)
-    pixels = doc.to("numpy")
+    pixels = doc.to_object("numpy")
     assert pixels.shape[:2] == (150, 300) and pixels[75, 150, 2] > pixels[75, 150, 0]
     with pytest.raises(ValueError, match="positive size"):
         scene3d.View3D(world, _orbit(), width=0)
@@ -193,7 +193,7 @@ def test_translucent_faces_skip_the_seam_stroke() -> None:
 
 @pytest.mark.parametrize("item", [scene3d.World(), scene3d.box(), scene3d.Group3D(), scene3d.Node(),
                                   scene3d.PerspectiveCamera(position=(3, 3, 5)), scene3d.OrthographicCamera(),
-                                  scene3d.Flat(), scene3d.Lambert("accent"), svg.registry.shape_3d,
+                                  scene3d.Flat(), scene3d.Lambert("accent"), svg.registry.shape3d,
                                   svg.registry.material])
 def test_previews(item: Any) -> None:
     assert item._repr_svg_().startswith("<svg")

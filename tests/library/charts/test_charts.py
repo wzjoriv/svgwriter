@@ -15,7 +15,7 @@ LABELS = ["Q1", "Q2", "Q3"]
 
 KINDS = {
     "bar": lambda: svg.charts.Bar(SERIES, labels=LABELS, values=True),
-    "bar_horizontal_stacked": lambda: svg.charts.Bar(SERIES, labels=LABELS, horizontal=True, stacked=True),
+    "bar_horizontal_stacked": lambda: svg.charts.Bar(SERIES, labels=LABELS, direction="horizontal", stacked=True),
     "line": lambda: svg.charts.Line(SERIES, labels=LABELS, markers=True),
     "area": lambda: svg.charts.Area(SERIES, labels=LABELS, stacked=True),
     "scatter": lambda: svg.charts.Scatter([1, 2, 3, 4], [4, 1, 3, 2], size=[1, 2, 3, 4], color=[0.1, 0.5, 0.2, 0.9]),
@@ -89,10 +89,10 @@ def test_nice_ticks_and_short_labels() -> None:
 
 def test_bars_start_at_zero_and_axes_can_be_log() -> None:
     assert _texts(svg.charts.Bar([50, 60, 70], labels=LABELS))[3:5] == ["0", "20"]
-    labels = _texts(svg.charts.Line([1, 80, 5000], log=True, labels=LABELS))
+    labels = _texts(svg.charts.Line([1, 80, 5000], value_scale="log", labels=LABELS))
     assert labels[3:7] == ["1", "10", "100", "1,000"]
     with pytest.raises(ValueError, match="above zero"):
-        svg.charts.Line([0, -1], log=True)
+        svg.charts.Line([0, -1], value_scale="log")
 
 
 def test_negative_bars_hang_from_the_zero_line() -> None:
@@ -195,3 +195,14 @@ def test_a_chart_shown_in_a_notebook_reopens_as_itself(kind: str, theme: str) ->
             warnings.simplefilter("error")
             again = svg.Document.from_string(shown)[-1]
         assert type(again) is type(chart)
+
+
+def test_saved_flags_read_as_choices() -> None:
+    from svgwriter._internal._component import current_parameters
+
+    assert current_parameters(svg.charts.Bar, {"horizontal": True, "log": False}) == {
+        "direction": "horizontal", "value_scale": "linear"}
+    assert current_parameters(svg.charts.Area, {"log": True}) == {"value_scale": "log"}
+    assert current_parameters(svg.charts.Scatter, {"log_x": True}) == {"x_scale": "log"}
+    assert current_parameters(svg.charts.Axis, {"log": True, "scale": "linear"}) == {
+        "log": True, "scale": "linear"}

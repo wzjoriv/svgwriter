@@ -119,7 +119,7 @@ class PresetAccessor(Generic[R_co]):
             raise AttributeError(name)
         function = self.registry.find(name)
         if function is None:
-            raise self.registry.missing(name)
+            raise self.registry._missing(name)
 
         @functools.wraps(function)
         def bound(*args: Any, **options: Any) -> Any:
@@ -339,7 +339,7 @@ class Interactions(PresetAccessor[R_co]):
     >>> key = doc.rect(5, 5, 50, 20, id="key").interact.button()
     >>> "#key:hover" in doc.to_string() and "key.mousedown" in doc.to_string()
     True
-    >>> doc.rect(5, 5, 50, 20).interact("highlight", color="crimson").tag
+    >>> doc.rect(5, 5, 50, 20).interact("highlight", stroke="crimson").tag
     'rect'
     """
 

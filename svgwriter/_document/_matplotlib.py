@@ -301,7 +301,7 @@ def _drawable_text(text: Any) -> bool:
 
     if not native_text(text):
         return False
-    boxes = text.layout()
+    boxes = text.glyph_boxes()
     return not any(box.color is not None for box in boxes) and not needs_shaping("".join(box.char for box in boxes))
 
 
@@ -363,7 +363,7 @@ def figure_of(document: Document, **options: Any) -> Any:
     try:
         from matplotlib.figure import Figure
     except ImportError as error:
-        raise missing("matplotlib", "doc.to('matplotlib')") from error
+        raise missing("matplotlib", "doc.to_object('matplotlib')") from error
 
     from ..model.units import Length, Unit
     from ..ops._render import page_size

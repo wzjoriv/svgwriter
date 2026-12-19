@@ -60,7 +60,7 @@ class ComponentRegistry(Registry[Maker]):
         super().__init__("component", _load_builtins)
         self.natives: dict[type, dict[str, Callable[..., Any]]] = {}
 
-    def name_of(self, item: object) -> str:
+    def _name_of(self, item: object) -> str:
         """The name *item* is saved under: the one it was registered with, else its module path."""
         if isinstance(item, FunctionComponent):
             return item.name
@@ -71,7 +71,7 @@ class ComponentRegistry(Registry[Maker]):
         own = item.__dict__.get(_NAME)
         return own if isinstance(own, str) else _qualified(item)
 
-    def prepare(self, name: str, item: Maker) -> Maker:
+    def _prepare(self, name: str, item: Maker) -> Maker:
         """Check *item*: an element class records its constructor calls, a function is wrapped to record its calls."""
         from ..model.elements.core import Element
 
@@ -123,11 +123,11 @@ class ComponentRegistry(Registry[Maker]):
         if isinstance(item, type):
             type.__setattr__(item, _NAME, name)
             if importing_library(item) and self._load_builtins is not None:
-                self.user[name] = self.prepare(name, item)  # a library class, sealed as built in with its package
+                self.user[name] = self._prepare(name, item)  # a library class, sealed as built in with its package
                 return item
         current = self.find(name, plugins=False)
         same = current is not None and _qualified(current) == _qualified(item)
-        return self.add(name, self.prepare(name, item), replace=current is None or same)
+        return self._add(name, self._prepare(name, item), replace=current is None or same)
 
     def _plugins(self) -> bool:
         """Load the entry points, keeping only names that start with their package's import name and a dot."""

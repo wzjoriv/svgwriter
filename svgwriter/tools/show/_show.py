@@ -28,7 +28,7 @@ def _window(document: Document) -> None:
         import tkinter
     except ImportError:
         raise ImportError(TK_HINT) from None
-    png = document.render_png()
+    png = document._png()
     try:
         window = tkinter.Tk()
     except tkinter.TclError:
@@ -88,11 +88,6 @@ def show(*items: Any, seconds: float | None = None, window: bool = False,
     --------
     explore : The drawing beside controls that redraw it.
     svgwriter.Element.show : The same, as a method.
-
-    Notes
-    -----
-    Not to be confused with ``element.animate.show(at=)``, which makes an element appear at a moment
-    of its animation.
 
     Examples
     --------

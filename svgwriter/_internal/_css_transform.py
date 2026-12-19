@@ -58,7 +58,7 @@ def _function(name: str, body: str) -> Matrix3D:
         "rotatex": ([a], 1, Matrix3D.rotate_x),
         "rotatey": ([a], 1, Matrix3D.rotate_y),
         "rotatez": ([a], 1, Matrix3D.rotate_z),
-        "rotate3d": ([n, n, n, a], 4, Matrix3D.rotate_3d),
+        "rotate3d": ([n, n, n, a], 4, Matrix3D.rotate3d),
         "skew": ([a] * 2, 1, _skew),
         "skewx": ([a], 1, _skew),
         "skewy": ([a], 1, lambda y: _skew(0.0, y)),

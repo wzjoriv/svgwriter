@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from ...model.color import Color
 from ...model.units import Length
-from ._choices import ColorPicker, Text
+from ._choices import ColorPicker, TextInput
 from ._constants import DEBOUNCE_SECONDS, OPACITY_NAMES, PAINT_NAMES, TEXT_CONTROL
 from ._control import Control
 from ._infer import control
@@ -90,10 +90,10 @@ def element_controls(element: Element) -> dict[str, Control]:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.tools.widgets import element_controls
+    >>> from svgwriter.tools.widgets._element import element_controls
     >>> found = element_controls(svg.rect(0, 0, 40, 20, fill="red", opacity=0.5))
     >>> {name: type(c).__name__ for name, c in found.items()}
-    {'fill': 'ColorPicker', 'opacity': 'Slider', 'x': 'IntSlider', 'y': 'IntSlider', 'width': 'IntSlider', 'height': 'IntSlider'}
+    {'fill': 'ColorPicker', 'opacity': 'Slider', 'x': 'Slider', 'y': 'Slider', 'width': 'Slider', 'height': 'Slider'}
     """
     found: dict[str, Control] = {}
     parameters = _parameters(element)
@@ -112,7 +112,7 @@ def element_controls(element: Element) -> dict[str, Control]:
             if made is not None:
                 found[key.replace("-", "_")] = made
         if element.children and all(isinstance(child, str) for child in element.children):
-            found[TEXT_CONTROL] = Text(element.text_content)
+            found[TEXT_CONTROL] = TextInput(element.text_content)
     return {name: item.titled(name) for name, item in found.items()}
 
 
@@ -191,7 +191,7 @@ def explore_element(element: Element, *, backend: Backend | None = None, delay: 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.tools.widgets import explore_element
+    >>> from svgwriter.tools.widgets._element import explore_element
     >>> box = svg.rect(0, 0, 40, 20, fill="red")
     >>> view = explore_element(box, width=(10, 200), backend=svg.widgets.Recorder())
     >>> view.update(width=120).code()

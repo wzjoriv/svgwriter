@@ -58,7 +58,7 @@ def _marker_preset(text: str) -> Any:
 
     found = MARKERS.find(word)
     if found is None:
-        raise MARKERS.missing(word)
+        raise MARKERS._missing(word)
     preset = found()
     object.__setattr__(preset, FOLLOWS_STROKE, True)
     return preset

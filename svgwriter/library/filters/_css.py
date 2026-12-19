@@ -133,12 +133,12 @@ def saturate(amount: float = SATURATE_AMOUNT, **kwargs: Any) -> Filter:
 
 
 @filter
-def hue_rotate(angle: AngleLike | str = HUE_ANGLE, **kwargs: Any) -> Filter:
+def hue_rotate(degrees: AngleLike | str = HUE_ANGLE, **kwargs: Any) -> Filter:
     """Turn every hue around the color wheel, like CSS ``hue-rotate()``.
 
     Parameters
     ----------
-    angle : float, Angle or str, optional
+    degrees : float, Angle or str, optional
         How far to turn: degrees, an :class:`~svgwriter.Angle` or text such as ``"0.5turn"``. Defaults to 90
         (CSS's default, 0, would change nothing).
     **kwargs
@@ -155,7 +155,7 @@ def hue_rotate(angle: AngleLike | str = HUE_ANGLE, **kwargs: Any) -> Filter:
     >>> svg.filters.hue_rotate("0.5turn").children[0].get("values")
     180.0
     """
-    return region(FeColorMatrix(ColorMatrixType.HUE_ROTATE, Angle.from_string(angle).degrees), **kwargs)
+    return region(FeColorMatrix(ColorMatrixType.HUE_ROTATE, Angle.from_string(degrees).degrees), **kwargs)
 
 
 @filter

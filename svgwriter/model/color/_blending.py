@@ -279,29 +279,3 @@ class ColorBlending(ColorChannels):
             r, g, b = (min(max(c, 0.0), 1.0) for c in convert(mixed, target, "srgb"))
             return Color(r, g, b, alpha)
         return Color._single(mixed, alpha, css_space(space))
-
-    def scale(self, factor: float) -> Color:
-        """Multiply the color channels by a factor.
-
-        Alpha is unchanged and channels are clamped to ``0..1``.
-
-        Parameters
-        ----------
-        factor : float
-            Multiplier; above 1 brightens, below 1 darkens.
-
-        Returns
-        -------
-        Color
-            The scaled color.
-
-        Examples
-        --------
-        >>> from svgwriter.model.color import Color
-        >>> Color(0.5, 0.2, 0.1).scale(2).hex
-        '#ff6633'
-        """
-        from .color import Color, clamp
-
-        r, g, b = (clamp(c * factor, 0.0, 1.0) for c in self.rgb)
-        return Color(r, g, b, self.a)

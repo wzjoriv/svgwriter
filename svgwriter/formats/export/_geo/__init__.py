@@ -98,7 +98,7 @@ def read_geojson(data: bytes, **options: Any) -> Document:
 
 
 def wkt(document: Document, **options: Any) -> str:
-    """Well-known text of every shape as one geometry, as ``doc.to("shapely").wkt`` but without shapely.
+    """Well-known text of every shape as one geometry, as ``doc.to_object("shapely").wkt`` but without shapely.
 
     Parameters
     ----------

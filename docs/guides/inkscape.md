@@ -82,7 +82,7 @@ import svgwriter as svg
 
 doc = svg.Document.open("drawing.svg")
 star = doc["Logo"]                      # a svg.paths.Star
-star.sides = 6                          # redrawn, still an Inkscape star
+star.points = 6                          # redrawn, still an Inkscape star
 doc.save("drawing.svg")
 ```
 

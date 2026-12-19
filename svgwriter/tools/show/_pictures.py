@@ -36,7 +36,7 @@ def document_of(item: Any, seconds: float | None = None) -> Document:
             raise TypeError(f"show() draws documents, elements, components, charts and other objects with a "
                             f"picture; got {type(item).__name__}") from None
         page.fit_to_content()
-    return page.at(seconds) if seconds is not None else page
+    return page.snapshot(seconds) if seconds is not None else page
 
 
 def side_by_side(pages: Sequence[Document]) -> Document:

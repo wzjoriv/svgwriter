@@ -12,7 +12,7 @@ from collections.abc import Callable
 from ...errors import ThemeError
 from ..color.color import Color
 from ._constants import ABSOLUTE_UNITS, COMPARISONS, CONDITIONAL, EXPRESSION_MARK, LENGTH_UNIT, UNIT_DIGITS
-from ._functions import FUNCTIONS, Value, kind
+from ._functions import FUNCTIONS, Value, current, kind
 from ._lexer import ExpressionError
 from ._parser import Binary, Call, Literal, Node, Reference, Unary, check_magnitude, parse
 
@@ -165,7 +165,7 @@ class _Evaluator:
             return self.run(node.arguments[1 if test else 2])
         arguments = [self.run(argument) for argument in node.arguments]
         try:
-            return FUNCTIONS[node.name].call(arguments)
+            return FUNCTIONS[current(node.name)].call(arguments)
         except ExpressionError as error:
             raise ExpressionError(f"{node.name}(): {error}") from None
         except (ArithmeticError, TypeError, ValueError) as error:

@@ -72,13 +72,13 @@ def test_staggered_animation_per_item():
     batch.animate.fade_in(1, begin=np.array([0, 0.5, 1]), stagger=0.25)
     begins = [item.children[0].get("begin") for item in batch]
     assert begins == ["0s", "0.75s", "1.5s"]
-    frame = page(batch).at(0.75)
+    frame = page(batch).snapshot(0.75)
     assert frame.root.find(svg.Circle).get("opacity") is not None
 
 
 def test_show_and_hide_take_the_stagger_as_their_moment():
     batch = svg.batch.circles([10, 20], 50, 4)
-    batch.animate.show(at=1, stagger=1)
+    batch.animate.appear(at=1, stagger=1)
     assert [item.children[0].get("begin") for item in batch] == ["1s", "2s"]
 
 

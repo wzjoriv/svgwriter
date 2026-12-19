@@ -150,28 +150,28 @@ effect of the same name that just sets it (`el.effect.glow(4)` is `el.filter = s
 `el.effect.glitch()` is the animated `glitch` filter), including plugin filters and ones registered later.
 Where both exist (`neon`), the effect builds on the filter of that name, adds its paint and flicker, and wins.
 
-`glass`, `embossed`, `sticker`, `retro_print` and `spotlight` show what combining buys: each sets paint, a
+`glass`, `embossed_metal`, `sticker`, `retro_print` and `spotlight_sweep` show what combining buys: each sets paint, a
 stroke, a filter made of filter presets and an animation together, sized to the element, with colors from the
 theme roles (`tint=`, `base=`, `ink=`, `color=` override them).
 
 ```python
 looks = svg.Document(640, 120)
 looks.rect(0, 0, 640, 120, fill=svg.gradients.blend("#7c3aed", "#db2777", "#f59e0b", angle=20))
-for column, look in enumerate(["glass", "embossed", "sticker", "retro_print", "spotlight"]):
+for column, look in enumerate(["glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep"]):
     looks.rect(16 + column * 125, 20, 108, 80, rx=12, fill="#0ea5e9").effect(look)
 ```
 
 ```{svg-figure} effect_looks
-:alt: Glass, embossed metal, sticker, retro print and spotlight
+:alt: Glass, embossed metal, sticker, retro print and spotlight sweep
 ```
 
 | Effect | Combines |
 | --- | --- |
 | `glass` | a translucent gradient of the surface color, a bright rim, a soft `drop_shadow` and a gliding sheen |
-| `embossed` | a `metallic` gradient, `bevel >> grain` and a swinging light |
+| `embossed_metal` | a `metallic` gradient, `bevel >> grain` and a swinging light |
 | `sticker` | a thick border painted under the fill, a `drop_shadow` and a lift now and then |
 | `retro_print` | a halftone `dots` pattern on paper, `posterize >> grain` and flickering grain |
-| `spotlight` | a `spot_light` over a dark stage, sweeping across and back |
+| `spotlight_sweep` | a `spot_light` over a dark stage, sweeping across and back |
 
 ## Exporting
 

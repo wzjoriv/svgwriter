@@ -168,8 +168,8 @@ class TestArithmetic:
 
     def test_out_of_range_kept_then_clipped(self):
         bright = svg.colors.white * 2
-        assert bright.channels.tolist() == [2.0, 2.0, 2.0] and bright.clip().channels.tolist() == [1.0, 1.0, 1.0]
-        hues = svg.Color([[0.5, -0.2, 400.0]], "oklch").clip()
+        assert bright.channels.tolist() == [2.0, 2.0, 2.0] and bright.clamp().channels.tolist() == [1.0, 1.0, 1.0]
+        hues = svg.Color([[0.5, -0.2, 400.0]], "oklch").clamp()
         assert hues.channels.tolist() == [[0.5, 0.0, 40.0]]
 
     def test_to_gamut(self):

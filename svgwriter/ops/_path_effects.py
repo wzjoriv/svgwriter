@@ -27,7 +27,7 @@ from ._constants import (
     TAPER_SAMPLES,
     TAPER_WIDTHS,
 )
-from ._skia import from_skia, geometry_data, to_skia
+from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
     from ..types import Geometry, LengthLike, StampOrient
@@ -38,7 +38,7 @@ __all__ = ["dash", "roughen", "stamp", "taper"]
 def _apply(item: Geometry, effect: Any) -> PathData:
     data, evenodd = geometry_data(item)
     result = skia.Path()
-    if effect is None or not effect.filterPath(result, to_skia(data, evenodd=evenodd),
+    if effect is None or not effect.filterPath(result, filled_path(data, evenodd),
                                                skia.StrokeRec(skia.StrokeRec.kHairline_InitStyle), None):
         raise ValueError("the path effect produced nothing for this outline")
     return from_skia(result)
@@ -84,7 +84,7 @@ def roughen(item: Geometry, segment: LengthLike | None = None, deviation: Length
         raise ValueError(f"segment must be positive, got {pieces:g}")
     wobble = effect_length(deviation, item, ROUGHEN_DEVIATION)
     data, evenodd = geometry_data(item)
-    bounds = to_skia(data, evenodd=evenodd).computeTightBounds()
+    bounds = filled_path(data, evenodd).computeTightBounds()
     size = min(bounds.width(), bounds.height()) or max(bounds.width(), bounds.height())
     if size > 0:
         pieces, wobble = min(pieces, size / ROUGHEN_FIT[0]), min(wobble, size / ROUGHEN_FIT[1])
@@ -172,7 +172,7 @@ def stamp(item: Geometry, shape: Geometry, spacing: LengthLike | None = None, *,
         raise ValueError(f"orient must be one of {', '.join(STAMP_STYLES)}, got {orient!r}")
     data, evenodd = geometry_data(shape)
     style = getattr(skia.Path1DPathEffect, STAMP_STYLES[orient])
-    return _apply(item, skia.Path1DPathEffect.Make(to_skia(data, evenodd=evenodd), step, effect_length(offset, item),
+    return _apply(item, skia.Path1DPathEffect.Make(filled_path(data, evenodd), step, effect_length(offset, item),
                                                    style))
 
 
@@ -229,7 +229,7 @@ def taper(item: Geometry, *widths: LengthLike | Callable[[float], float],
     else:
         profile = [effect_length(None, item, value) for value in TAPER_WIDTHS]
     data, evenodd = geometry_data(item)
-    measure = skia.PathMeasure(to_skia(data, evenodd=evenodd), False)
+    measure = skia.PathMeasure(filled_path(data, evenodd), False)
     outline = skia.Path()
     while True:
         length = measure.getLength()

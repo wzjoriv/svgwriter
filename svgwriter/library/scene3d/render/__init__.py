@@ -119,9 +119,9 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
         colors.append(np.clip(material.shade(normals, light), 0.0, 1.0))
         opacity.append(np.full(count, material.opacity))
         orders.append(np.full(count, mesh.render_order))
-        priorities.append(np.full(count, material.priority))
+        priorities.append(np.full(count, material.render_order))
         clusters.append(np.arange(total, total + count))
-        keys.append((mesh.vertices, mesh.faces, matrix, mesh.render_order, material.priority))
+        keys.append((mesh.vertices, mesh.faces, matrix, mesh.render_order, material.render_order))
         total += count
     if not total:
         return []

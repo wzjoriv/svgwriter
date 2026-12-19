@@ -69,14 +69,14 @@ def test_a_saved_view_opens_as_a_view_with_its_world_and_camera() -> None:
 
 def test_visibility_options_and_coplanar_ranks_are_saved() -> None:
     world = _world()
-    decal = scene3d.plane(1, 1, material=scene3d.Flat("red", priority=3), name="decal")
+    decal = scene3d.plane(1, 1, material=scene3d.Flat("red", render_order=3), name="decal")
     decal.render_order = 2
     world.add(decal)
     camera = scene3d.PerspectiveCamera().orbit(azimuth=35, elevation=25, distance=6)
     opened, view = _saved(world, camera, visibility="sort", hidden="keep", seam=0.5)
     assert {key: opened.to_params()[key] for key in ("visibility", "hidden", "seam")} == {
         "visibility": "sort", "hidden": "keep", "seam": 0.5}
-    assert opened.world["decal"].render_order == 2 and opened.world["decal"].material.priority == 3
+    assert opened.world["decal"].render_order == 2 and opened.world["decal"].material.render_order == 3
     assert opened.to_string() == view.to_string()
 
 
@@ -135,3 +135,11 @@ def test_unregistered_materials_save_the_view_as_plain_svg() -> None:
     with pytest.warns(svg.errors.ComponentWarning, match="registered material"):
         text = doc.to_string()
     assert "svgwriter:params" not in text
+
+
+def test_material_priority_of_older_files_reads_as_render_order() -> None:
+    from svgwriter.library.scene3d._saved import read_material
+
+    material = read_material({"kind": "flat", "state": {"color": "red", "opacity": 1.0, "double_sided": False,
+                                                        "priority": 3}})
+    assert material.render_order == 3

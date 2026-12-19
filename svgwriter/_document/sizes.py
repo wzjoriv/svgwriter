@@ -38,8 +38,8 @@ class PageSize(Drawable):
     Parameters
     ----------
     width, height : float
-        The two sides, in `units`.
-    units : Unit, optional
+        The two sides, in `unit`.
+    unit : Unit, optional
         The unit both sides are counted in. Defaults to ``Unit.NONE``, user units (pixels).
 
     See Also
@@ -52,7 +52,7 @@ class PageSize(Drawable):
     >>> import svgwriter as svg
     >>> a4 = svg.sizes.a4
     >>> a4
-    PageSize(width=210.0, height=297.0, units=<Unit.MM: 'mm'>)
+    PageSize(width=210.0, height=297.0, unit=<Unit.MM: 'mm'>)
     >>> str(a4.landscape), a4.landscape.portrait == a4
     ('297mm x 210mm', True)
     >>> svg.Document(size=a4.landscape).root.get("viewBox").width
@@ -61,7 +61,7 @@ class PageSize(Drawable):
 
     width: float
     height: float
-    units: Unit = Unit.NONE
+    unit: Unit = Unit.NONE
 
     def __svgwriter__(self) -> Any:
         """The page to scale with its size (``doc.add(size)``, notebook display)."""
@@ -92,7 +92,7 @@ class PageSize(Drawable):
         --------
         >>> import svgwriter as svg
         >>> svg.PageSize.of("50cm", "70cm")
-        PageSize(width=50.0, height=70.0, units=<Unit.CM: 'cm'>)
+        PageSize(width=50.0, height=70.0, unit=<Unit.CM: 'cm'>)
         """
         first, second = _length(width), _length(height)
         if first.unit is not second.unit:
@@ -102,17 +102,17 @@ class PageSize(Drawable):
     @property
     def lengths(self) -> tuple[Length, Length]:
         """``(width, height)`` as :class:`~svgwriter.Length` values."""
-        return Length(self.width, self.units), Length(self.height, self.units)
+        return Length(self.width, self.unit), Length(self.height, self.unit)
 
     @property
     def landscape(self) -> PageSize:
         """The same size with the long side across."""
-        return self if self.width >= self.height else PageSize(self.height, self.width, self.units)
+        return self if self.width >= self.height else PageSize(self.height, self.width, self.unit)
 
     @property
     def portrait(self) -> PageSize:
         """The same size with the long side down."""
-        return self if self.height >= self.width else PageSize(self.height, self.width, self.units)
+        return self if self.height >= self.width else PageSize(self.height, self.width, self.unit)
 
     def __str__(self) -> str:
         width, height = self.lengths
@@ -130,7 +130,7 @@ class _Sizes(Catalogue[PageSize]):
     --------
     >>> import svgwriter as svg
     >>> svg.sizes.a4
-    PageSize(width=210.0, height=297.0, units=<Unit.MM: 'mm'>)
+    PageSize(width=210.0, height=297.0, unit=<Unit.MM: 'mm'>)
     >>> str(svg.sizes.get("a4-landscape"))
     '297mm x 210mm'
     >>> "slide-16:9" in svg.sizes, svg.sizes.slide_16_9.width
@@ -215,7 +215,7 @@ class _Sizes(Catalogue[PageSize]):
             for suffix in (LANDSCAPE_SUFFIX, PORTRAIT_SUFFIX):
                 if name.endswith(suffix) and SIZES.find(name, plugins=False) is None:
                     base = name.removesuffix(suffix)
-            raise SIZES.missing(base)
+            raise SIZES._missing(base)
         return page
 
     def __getattr__(self, name: str) -> PageSize:
@@ -246,4 +246,4 @@ def resolve_size(size: str | PageSize | tuple[LengthLike, LengthLike]) -> PageSi
 
 
 for _name, (_width, _height) in BUILTIN_SIZES.items():
-    SIZES.add_builtin(_name, PageSize.of(_width, _height))
+    SIZES._add_builtin(_name, PageSize.of(_width, _height))

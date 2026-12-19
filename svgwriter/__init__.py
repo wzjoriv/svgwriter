@@ -54,6 +54,7 @@ from typing import TYPE_CHECKING, Any
 
 from . import aliases as _aliases
 from . import errors
+from ._document.drawing import drawing
 from ._document.guides import Guide
 from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
@@ -80,7 +81,6 @@ from .library import (
 from .library import paths as paths
 from .library.components import component
 from .library.fonts import FontBuilder
-from .library.paths import drawing
 from .model import attributes as attributes
 from .model import elements as elements
 from .model import pathdata as pathdata
@@ -195,6 +195,7 @@ if TYPE_CHECKING:
     from .aliases import set as set
     from .formats.io.parser import Strictness
     from .library import charts, geo, graphs, math, path_effects, scene3d
+    from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
     from .library.math import latex
     from .model import batch as batch
     from .model import layout, theme
@@ -225,7 +226,7 @@ if TYPE_CHECKING:
         TSpan,
     )
     from .model.elements.structure import Pixels
-    from .model.layout import Box, Callout, Cascade, Grid, HStack, Layout, Spacer, TextBlock, VStack
+    from .model.layout import Callout, Cascade, Grid, HStack, Layout, Overlay, Spacer, TextBlock, VStack
     from .model.theme import Theme
     from .model.theme.theme import themes
     from .motion import video
@@ -252,6 +253,12 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "scene3d": ("library.scene3d", None),
     "video": ("motion.video", None),
     "renderers": ("motion.video", "renderers"),
+    "animations": ("library.catalogs", "animations"),
+    "callouts": ("library.catalogs", "callouts"),
+    "converters": ("library.catalogs", "converters"),
+    "events": ("library.catalogs", "events"),
+    "interpolators": ("library.catalogs", "interpolators"),
+    "shapes3d": ("library.catalogs", "shapes3d"),
     "Footage": ("motion.video", "Footage"),
     "Scene": ("motion.video", "Scene"),
     "Video": ("motion.video", "Video"),
@@ -308,7 +315,7 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "batch": ("model.batch", None),
     "layout": ("model.layout", None),
     "theme": ("model.theme", None),
-    "Box": ("model.layout", "Box"),
+    "Overlay": ("model.layout", "Overlay"),
     "Callout": ("model.layout", "Callout"),
     "Cascade": ("model.layout", "Cascade"),
     "Grid": ("model.layout", "Grid"),
@@ -425,7 +432,7 @@ __all__ = [
     "layout",
     "Grid",
     "HStack",
-    "Box",
+    "Overlay",
     "Callout",
     "Cascade",
     "Layout",
@@ -444,6 +451,12 @@ __all__ = [
     "pt",
     "px",
     "renderers",
+    "animations",
+    "callouts",
+    "converters",
+    "events",
+    "interpolators",
+    "shapes3d",
     "Registry",
     "Catalogue",
     "errors",

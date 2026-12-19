@@ -8,16 +8,16 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ._constants import BAKE_DOCUMENTS, SCENE_FORMAT, VIDEO_FORMATS
+from ._rendering import render_video
 from ._write import write_frames
-from .rendering import render_video
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from ...document import Document
     from ...types import PathLike, Renderer
-    from .footage import Footage
-    from .frames import Frame
+    from ._footage import Footage
+    from ._frames import Frame
 
 __all__ = ["SceneOutput"]
 
@@ -85,7 +85,7 @@ class SceneOutput:
 
         Notes
         -----
-        The cache key is a hash of the drawing at every frame time (after :meth:`update` and the per-frame
+        The cache key is a hash of the drawing at every frame time (after :meth:`step` and the per-frame
         animations), the frame rate, the renderer's name and the svgwriter version. A custom renderer is
         known only by its name, so pass ``cache=False`` while changing one.
 
@@ -96,7 +96,7 @@ class SceneOutput:
         ...     width, height, duration = 40, 40, 1.0
         ...     def build(self, doc):
         ...         self.dot = doc.circle(20, 20, 4, fill="tomato")
-        ...     def update(self, seconds):
+        ...     def step(self, seconds):
         ...         self.dot.r = 4 + 12 * seconds
         >>> footage = Grow().to_video()  # doctest: +SKIP
         >>> footage.save("grow.mp4")  # doctest: +SKIP

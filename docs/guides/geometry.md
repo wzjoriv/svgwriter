@@ -72,11 +72,11 @@ viewer. The pivot is the anchor, or `about=`, as for `rotate`.
 | `rotate_x(degrees)` | turn about the horizontal axis; positive tips the top away |
 | `rotate_y(degrees)` | turn about the vertical axis; positive swings the right side away |
 | `rotate_z(degrees)` | turn in the page plane (the same as `rotate`) |
-| `rotate_3d(x, y, z, degrees)` | turn about any axis |
-| `translate_z(dz)`, `translate_3d(dx, dy, dz)` | move towards (positive z) or away from the viewer |
-| `scale_z(sz)`, `scale_3d(sx, sy, sz)` | scale depth too |
+| `rotate3d(x, y, z, degrees)` | turn about any axis |
+| `translate_z(dz)`, `translate3d(dx, dy, dz)` | move towards (positive z) or away from the viewer |
+| `scale_z(sz)`, `scale3d(sx, sy, sz)` | scale depth too |
 | `perspective(distance, about=None)` | view from `distance` units in front; `about` is the perspective origin |
-| `apply(svg.Matrix3D(...))`, `matrix_3d = ...` | compose or set any 4x4 matrix (CSS `matrix3d`) |
+| `apply(svg.Matrix3D(...))`, `matrix3d = ...` | compose or set any 4x4 matrix (CSS `matrix3d`) |
 | `backface_visible = False` | hide the element while its back faces the viewer |
 
 Without perspective the view is orthographic: a turned element is an exact 2D affine transform, written as
@@ -101,7 +101,7 @@ The cards are: flat, turned 50 degrees without perspective, then with the eye 30
 SVG itself has no 3D transform, so with perspective svgwriter writes what the element looks like, the same
 in SVG, PNG, PDF and PowerPoint: shapes, paths and text become a `<path>` whose points are projected
 exactly (curves are split until they are within 0.02 user units of the true curve), images are resampled
-into a new picture, and groups project each child. The 3D transform stays on the element (`el.matrix_3d`),
+into a new picture, and groups project each child. The 3D transform stays on the element (`el.matrix3d`),
 so later edits and animations build on it, and the written group keeps it as `data-transform-3d`. Stroke
 widths follow the average stretch rather than thinning towards the far edge.
 
@@ -129,9 +129,9 @@ for i, turn in enumerate([0, 60, 120]):
 doc
 ```
 
-3D turns animate like the 2D ones: `el.animate.rotate_x`, `rotate_y`, `rotate_3d`, `translate_z` and
+3D turns animate like the 2D ones: `el.animate.rotate_x`, `rotate_y`, `rotate3d`, `translate_z` and
 `perspective`. SMIL cannot express them, so svgwriter writes them sampled 30 times a second (as
-`animateTransform` steps without perspective, as projected outlines' `d` values with it); `Document.at`,
+`animateTransform` steps without perspective, as projected outlines' `d` values with it); `Document.snapshot`,
 video and animated GIF/APNG play the exact motion.
 
 ```python
@@ -140,8 +140,8 @@ front = svg.rect(0, 0, 80, 100, rx=6, fill="steelblue")
 back = svg.rect(0, 0, 80, 100, rx=6, fill="tomato").rotate_y(180)
 front.backface_visible = back.backface_visible = False
 card = doc.add(svg.group(back, front).translate(30, 15).perspective(250))
-card.animate.rotate_y(180, 2, repeat="indefinite")
-doc.at(0.6)
+card.animate.rotate_y(180, duration=2, repeat="indefinite")
+doc.snapshot(0.6)
 ```
 
 ## Operators

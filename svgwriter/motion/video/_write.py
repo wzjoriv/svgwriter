@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from ._constants import FRAME_PATTERN, FRAME_SUFFIX, GIF_SUFFIX
 from ._ffmpeg import encode, find_ffmpeg
-from .frames import Frame
+from ._frames import Frame
 
 if TYPE_CHECKING:
     from ...types import PathLike

@@ -114,7 +114,7 @@ on arrival.
   element's own coordinates before its transform. Kind: none is the geometry, `visual_` what is painted
   (stroke, markers, filter effects), `exact_` the tight outline from the curves. All four (`bbox`,
   `local_bbox`, `visual_bbox`, `exact_bbox`) are properties, kept per element until anything changes;
-  `svg.ops.exact_bbox(item)` is the function form. Text adds `local_visible_bbox` (own coordinates, only characters not hidden), cached the same way.
+  `svg.ops.exact_bbox(item)` is the function form. Text also keeps a box of its visible characters only (hidden ones left out), cached the same way.
 - **Collections.** Plural module names for catalogs (`svg.paths`, `svg.gradients`, `svg.themes`); inside
   them, don't repeat the module name (`svg.graphs.draw`, not `draw_graph`).
 - **Preset names** name the look, so adjectives are fine (`"dashed"`, `"rounded"`).
@@ -207,7 +207,7 @@ namespaces and svgwriter's output is the correct one. Files skia cannot read and
 pixels differ. The suite's `$Revision$` label and `DRAFT` watermark are bookkeeping, often newer than
 the reference PNG, so they are not compared; animated tests are drawn once their animations have
 settled, the state the references show. Tests whose reference shows the state after a user action
-are driven with `Document.at(seconds, events=[...])` (clicks, pointer moves), link follows and zooms.
+are driven with `Document.snapshot(seconds, events=[...])` (clicks, pointer moves), link follows and zooms.
 
 | Chapter | Passed | Total |
 | --- | ---: | ---: |

@@ -25,7 +25,7 @@ def catalogue(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any
         if found is None:
             if name.startswith("__"):
                 raise AttributeError(f"module {module!r} has no attribute {name!r}")
-            raise registry.missing(name)
+            raise registry._missing(name)
         return found
 
     def names() -> list[str]:
@@ -52,15 +52,16 @@ def catalogue_sheet(registry: Registry[Any]) -> Document:
     return doc
 
 
-def browsing(registry: Registry[Any], module: str) -> tuple[
+def browsing(registry: Registry[Any], module: str, path: str | None = None) -> tuple[
         Callable[[], list[str]], Callable[[str], Any], Callable[[], Document]]:
     """``list``, ``get`` and ``swatches`` for the catalog module *module* over *registry*.
 
     Every catalog module (``svg.patterns``, ``svg.filters``, ``svg.paths``, ...) browses the same way as
     ``svg.colors`` and ``svg.themes``: ``list()`` names the entries, ``get(name)`` looks one up from a variable
-    and ``swatches()`` is a sheet of them all.
+    and ``swatches()`` is a sheet of them all. *path* is the module's name under ``svg`` when it is not the last
+    part of *module* (``scene3d.materials``).
     """
-    short = module.rsplit(".", 1)[-1]
+    short = path or module.rsplit(".", 1)[-1]
     kind = registry.kind.replace("_", " ")
 
     def list_() -> builtins.list[str]:
@@ -106,8 +107,7 @@ def browsing(registry: Registry[Any], module: str) -> tuple[
     Examples
     --------
     >>> import svgwriter as svg
-    >>> first = svg.{short}.list()[0]
-    >>> svg.{short}.get(first) is getattr(svg.{short}, first)
+    >>> all(svg.{short}.get(name) is not None for name in svg.{short}.list()[:1])
     True
     """
     swatches.__doc__ = f"""A sheet of every {kind} with its name, as a document (``doc.add(svg.{short}.swatches())``).

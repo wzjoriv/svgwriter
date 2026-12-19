@@ -137,9 +137,9 @@ import svgwriter as svg
 
 doc = svg.Document(200, 40)
 wave = doc.add(svg.batch.circles(np.arange(10) * 20 + 10, 20, 6, fill="navy"))
-wave.animate.fade_in(0.5, stagger=0.1).move_by(0, -10, duration=0.5, begin=np.linspace(1, 2, 10))
-print([item.get("opacity") for item in doc.at(0.3).root[0]][:4])
-doc.at(1.5)         # the dots part-way through their staggered hops
+wave.animate.fade_in(0.5, stagger=0.1).translate(0, -10, duration=0.5, begin=np.linspace(1, 2, 10))
+print([item.get("opacity") for item in doc.snapshot(0.3).root[0]][:4])
+doc.snapshot(1.5)         # the dots part-way through their staggered hops
 ```
 
 `svg.ops.interpolate(a, b, t)` blends two batches of the same size: compact batches column by column

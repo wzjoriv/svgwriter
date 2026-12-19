@@ -1,5 +1,5 @@
 """
-``Box``: children layered in one padded box, each aligned within it; with one child, the card around it.
+``Overlay``: children layered in one padded box, each aligned within it; with one child, the card around it.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from ._stack import check_choice
 if TYPE_CHECKING:
     from ...types import Child
 
-__all__ = ["Box"]
+__all__ = ["Overlay"]
 
 
 def _relative(child: Element) -> tuple[bool, bool]:
@@ -29,8 +29,8 @@ def _relative(child: Element) -> tuple[bool, bool]:
     return is_percent(child._width), is_percent(child._height)
 
 
-@component("box")
-class Box(Layout):
+@component("overlay")
+class Overlay(Layout):
     """Children on top of each other, later ones painted over earlier ones, aligned within the box.
 
     The box is as large as its largest child (plus padding) unless `width` or `height` fix
@@ -45,7 +45,7 @@ class Box(Layout):
         ``"left"``, ``"center"``, ``"right"``, ``"bottom_left"``, ``"bottom"`` or
         ``"bottom_right"`` (hyphens work too). Defaults to ``"center"``.
     **kwargs
-        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``<g>`` attributes.
+        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `corner_radius`, `shadow`) and ``<g>`` attributes.
 
     See Also
     --------
@@ -53,7 +53,7 @@ class Box(Layout):
 
     Notes
     -----
-    With one child a box is the card around it: ``svg.Box(logo, padding=6, fill="white", radius=4)``
+    With one child an overlay is the card around it: ``svg.Overlay(logo, padding=6, fill="white", corner_radius=4)``
     fits its :attr:`~Layout.box` to the child plus padding, and fits it again when the child changes.
 
     A child layout with ``width="100%"`` (or `height`) fills the box; in a box sized by its content,
@@ -63,7 +63,7 @@ class Box(Layout):
     --------
     >>> import svgwriter as svg
     >>> dot = svg.rect(0, 0, 10, 10)
-    >>> tag = svg.Box(svg.rect(0, 0, 60, 30, rx=6), dot, svg.text("Sale", font_size=12))
+    >>> tag = svg.Overlay(svg.rect(0, 0, 60, 30, rx=6), dot, svg.text("Sale", font_size=12))
     >>> tag.bbox.width, dot.bbox.center
     (60.0, Point(x=30.0, y=15.0))
     """
@@ -82,7 +82,7 @@ class Box(Layout):
         --------
         >>> import svgwriter as svg
         >>> dot = svg.rect(0, 0, 4, 4)
-        >>> stack = svg.Box(svg.rect(0, 0, 20, 20), dot)
+        >>> stack = svg.Overlay(svg.rect(0, 0, 20, 20), dot)
         >>> stack.align_items = "bottom_right"
         >>> dot.bbox.x, dot.bbox.y
         (16.0, 16.0)
@@ -96,7 +96,7 @@ class Box(Layout):
     def arrange(self, children: list[Element], width: float | None, height: float | None) -> tuple[float, float]:
         """Place the children in the content box and return its size (see :meth:`Layout.arrange`)."""
         pad, scale = self._pad, self._scale
-        measure = self.measure
+        measure = self.sizing
         placed = []
         for child in children:
             if isinstance(child, Spacer):

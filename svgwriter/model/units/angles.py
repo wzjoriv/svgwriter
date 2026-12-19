@@ -24,7 +24,7 @@ from ._default import default_angle_unit
 from .quantities import Quantity
 
 if TYPE_CHECKING:
-    from ...types import AngleLike
+    from ...types import AngleLike, TurnDirection
     from .lengths import Length
 
 __all__ = ["Angle"]
@@ -155,17 +155,17 @@ class Angle(Drawable):
         """
         return self._degrees_as_self(self.degrees % FULL_TURN_DEGREES)
 
-    def diff(self, other: AngleLike, ccw: bool | None = None) -> Angle:
+    def difference(self, other: AngleLike, *, direction: TurnDirection = "shorter") -> Angle:
         """The turn from this angle to *other*, the short way round unless a direction is given.
 
         Parameters
         ----------
         other : Angle or float
             The target angle; numbers are degrees.
-        ccw : bool, optional
-            None takes the shorter arc (at most half a turn either way);
-            True turns counter-clockwise on screen (negative angles) and False
-            clockwise (positive angles). Defaults to None.
+        direction : {"shorter", "clockwise", "counterclockwise"}, optional
+            ``"shorter"`` takes the shorter arc (at most half a turn either way);
+            ``"counterclockwise"`` turns counter-clockwise on screen (negative angles) and
+            ``"clockwise"`` clockwise (positive angles). Defaults to ``"shorter"``.
 
         Returns
         -------
@@ -175,18 +175,18 @@ class Angle(Drawable):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.deg(350).diff(10)), str(svg.deg(350).diff(10, ccw=True))
+        >>> str(svg.deg(350).difference(10)), str(svg.deg(350).difference(10, direction="counterclockwise"))
         ('20deg', '-340deg')
         """
         turn = (Angle.from_string(other).degrees - self.degrees) % FULL_TURN_DEGREES
-        if ccw is None:
+        if direction == "shorter":
             turn = turn - FULL_TURN_DEGREES if turn > HALF_TURN_DEGREES else turn
-        elif ccw:
+        elif direction == "counterclockwise":
             turn = turn - FULL_TURN_DEGREES if turn else 0.0
         return self._degrees_as_self(turn)
 
-    def lerp(self, other: AngleLike, t: float, ccw: bool | None = None) -> Angle:
-        """The angle a fraction *t* of the way to *other*, turning as `diff` does.
+    def interpolate(self, other: AngleLike, t: float, *, direction: TurnDirection = "shorter") -> Angle:
+        """The angle a fraction *t* of the way to *other*, turning as `difference` does.
 
         Parameters
         ----------
@@ -194,8 +194,8 @@ class Angle(Drawable):
             The end angle; numbers are degrees.
         t : float
             0 gives this angle, 1 gives *other* (as the same direction).
-        ccw : bool, optional
-            Turning direction, as in `diff`. Defaults to None (the shorter arc).
+        direction : {"shorter", "clockwise", "counterclockwise"}, optional
+            Turning direction, as in `difference`. Defaults to ``"shorter"``.
 
         Returns
         -------
@@ -205,12 +205,12 @@ class Angle(Drawable):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.deg(350).lerp(10, 0.5))
+        >>> str(svg.deg(350).interpolate(10, 0.5))
         '360deg'
         """
-        return self + self.diff(other, ccw) * t
+        return self + self.difference(other, direction=direction) * t
 
-    def clamp(self, low: AngleLike, high: AngleLike, circular: bool = False) -> Angle:
+    def clamp(self, low: AngleLike, high: AngleLike, *, circular: bool = False) -> Angle:
         """This angle limited to the range from *low* to *high*.
 
         Parameters
@@ -238,10 +238,10 @@ class Angle(Drawable):
         start, end = Angle.from_string(low), Angle.from_string(high)
         if not circular:
             return self._degrees_as_self(min(max(self.degrees, start.degrees), end.degrees))
-        width = start.diff(end, ccw=False).degrees
-        if start.diff(self, ccw=False).degrees <= width:
+        width = start.difference(end, direction="clockwise").degrees
+        if start.difference(self, direction="clockwise").degrees <= width:
             return self
-        before, after = abs(self.diff(start).degrees), abs(self.diff(end).degrees)
+        before, after = abs(self.difference(start).degrees), abs(self.difference(end).degrees)
         return start.to(self.unit) if before < after else end.to(self.unit)
 
     def sin(self) -> float:
@@ -256,7 +256,7 @@ class Angle(Drawable):
         """The tangent of this angle."""
         return math.tan(self.radians)
 
-    def arclength(self, radius: Length | float) -> Length:
+    def arc_length(self, radius: Length | float) -> Length:
         """Length of the arc this angle sweeps on a circle of *radius*.
 
         Parameters
@@ -272,7 +272,7 @@ class Angle(Drawable):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.turn(0.5).arclength(svg.mm(10)))
+        >>> str(svg.turn(0.5).arc_length(svg.mm(10)))
         '31.4159mm'
         """
         from .lengths import Length

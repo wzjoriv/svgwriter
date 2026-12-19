@@ -16,7 +16,7 @@ from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Point
 from ..model.units.angles import Angle
 from ._constants import ARC_HANDLE, CORNER_TOLERANCE, LENGTH_SEARCH_STEPS, PIXEL_EPSILON
-from ._skia import from_skia, geometry_data, to_skia
+from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
     from ..types import AngleLike, CornerFilter, Fillet, Geometry
@@ -113,7 +113,7 @@ def _subpaths(item: Geometry) -> list[_Subpath]:
     data, evenodd = geometry_data(item)
     result: list[_Subpath] = []
     start = pen = np.zeros(2)
-    for command in from_skia(to_skia(data, evenodd=evenodd)):
+    for command in from_skia(filled_path(data, evenodd)):
         if isinstance(command, MoveTo):
             start = pen = np.array([command.x, command.y])
             result.append(_Subpath([], False))

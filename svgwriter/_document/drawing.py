@@ -8,12 +8,12 @@ import functools
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Concatenate, overload
 
-from ..._internal._typing import P
-from ...document import Document
+from .._internal._typing import P
+from ..document import Document
 
 if TYPE_CHECKING:
-    from ..._document.sizes import PageSize
-    from ...types import LengthLike
+    from ..types import LengthLike
+    from .sizes import PageSize
 
 __all__ = ["drawing"]
 

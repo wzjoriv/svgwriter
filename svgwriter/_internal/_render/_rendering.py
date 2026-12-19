@@ -196,7 +196,7 @@ def outlined(text: Text) -> Element:
     """*text* as a ``<g>`` of per-run outline paths (keeps its transform, clip and opacity)."""
     from ...model.elements.structure import Group
 
-    runs = text.runs()
+    runs = text.run_outlines()
     group = Group(*runs, id=text.id, transform=text.matrix)
     for name in ("clip-path", "mask", "filter", "opacity", "display", "visibility"):
         if text.has(name):
@@ -316,7 +316,7 @@ def renderable_copy(root: Element, *, keep_text: Callable[[Text], bool] | None =
 
 
 def _has_color(text: Text) -> bool:
-    return any(box.color is not None for box in text.layout())
+    return any(box.color is not None for box in text.glyph_boxes())
 
 
 def _color_layer(text: Text) -> Text:

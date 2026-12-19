@@ -30,7 +30,8 @@ from .._live import (
     readouts,
     render_page,
 )
-from ..widgets import Control, controls_of
+from ..widgets import Control
+from ..widgets._infer import controls_of
 from ._build import View, page_views, scene_views, view_items, write_outputs
 from ._config import ProjectConfig, read_config
 from ._constants import (
@@ -150,7 +151,7 @@ class LiveProject:
         A notebook entry has no importable code, so it is built in its kernel and its SVG outputs are read back.
         """
         if self.notebook:
-            from .project import Project
+            from ._project import Project
 
             return [View(path.stem, path.read_text(encoding="utf-8"))
                     for path in Project(self.config).build(["svg"]) if path.suffix == ".svg"]
@@ -165,7 +166,7 @@ class LiveProject:
         """Write the output files with *values*: *formats*, or those of ``[outputs]``."""
         chosen = formats if formats is not None else self.config.formats
         if self.notebook:
-            from .project import Project
+            from ._project import Project
 
             return Project(self.config).build(chosen, values=values)
         return write_outputs(self.config, self._items, self._theme, chosen, values)

@@ -39,7 +39,7 @@ def test_registered_font_drives_layout_and_outlines():
     text = svg.text("A", x=0, y=100, font_family=name, font_size=100)
     box = text.to_path().exact_bbox
     assert (box.width, box.height) == pytest.approx((60, 70), abs=0.5)
-    assert svg.ops.text_width("AA", name, 100) == pytest.approx(140, abs=0.5)
+    assert svg.ops.text_width("AA", font_family=name, font_size=100) == pytest.approx(140, abs=0.5)
 
 
 def test_family_override_and_bad_data():
@@ -58,7 +58,7 @@ def test_complex_scripts_are_shaped_when_harfbuzz_is_installed():
     conjunct = "क्ष"
     if not _covered(conjunct[0]):
         pytest.skip("no Devanagari font installed")
-    boxes = svg.text(conjunct, x=0, y=40, font_size=32).layout()
+    boxes = svg.text(conjunct, x=0, y=40, font_size=32).glyph_boxes()
     assert len(boxes) == 3
     assert sum(1 for box in boxes if len(box.outline)) < 3
     assert boxes[-1].advance > 0 and not _shaping.needs_shaping("plain latin")
@@ -74,7 +74,7 @@ def test_missing_glyphs_fall_back_to_a_system_font(char):
 
 def test_language_hint_is_used_for_fallback():
     text = svg.text("你", x=0, y=20, xml_lang="zh")
-    assert text.layout()[0].advance > 0
+    assert text.glyph_boxes()[0].advance > 0
 
 
 def test_sans_serif_resolves_to_an_installed_candidate():
@@ -92,7 +92,7 @@ def test_text_length_stretches_to_the_given_advance(adjust, second_x, scale):
     [name] = svg.registry.font(_box_font("SvgwFitTest"), replace=True)
     text = svg.text(svg.tspan("AA", text_length=200, length_adjust=adjust), "A", x=0, y=100, font_family=name,
                     font_size=100)
-    first, second, third = text.layout()
+    first, second, third = text.glyph_boxes()
     assert second.x == pytest.approx(second_x, abs=0.05)
     assert first.outline.bbox is not None and first.outline.bbox.width == pytest.approx(60 * scale, rel=1e-3)
     assert third.x == pytest.approx(200, abs=0.05)

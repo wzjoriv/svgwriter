@@ -12,7 +12,7 @@ class Diagonal(svg.Layout):
         x = y = 0.0
         for child in children:
             box = self.box_of(child)
-            self.put(child, x, y)
+            self.put(child, x=x, y=y)
             x, y = x + box.width, y + box.height
         return x, y
 
@@ -40,14 +40,14 @@ def test_a_layout_without_arrange_names_the_class_and_the_method():
 
 def test_layout_is_a_plain_group_class():
     assert type(svg.Layout) is type(svg.Group)
-    assert all(issubclass(cls, svg.Layout) for cls in (svg.VStack, svg.HStack, svg.Grid, svg.Box, svg.TextBlock,
+    assert all(issubclass(cls, svg.Layout) for cls in (svg.VStack, svg.HStack, svg.Grid, svg.Overlay, svg.TextBlock,
                                                        svg.Cascade))
     assert not issubclass(svg.Spacer, svg.Layout)
 
 
 def test_arrange_places_children_inside_the_padding_and_box():
     a, b = square(), square()
-    diagonal = Diagonal(a, b, padding=2, fill="white", radius=3)
+    diagonal = Diagonal(a, b, padding=2, fill="white", corner_radius=3)
     assert diagonal.bbox == svg.BBox(0, 0, 24, 24)
     assert (b.bbox.x, b.bbox.y) == (12, 12)
     assert diagonal.box.bbox == svg.BBox(0, 0, 24, 24) and diagonal.box.rx == 3

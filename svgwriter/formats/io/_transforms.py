@@ -17,7 +17,7 @@ def read_css_transforms(root: Element) -> None:
     """Give every element under *root* the transform its CSS ``transform`` property or 3D ``transform`` text means.
 
     The ``transform`` property in ``style`` wins over the attribute. A 3D transform becomes the element's
-    :attr:`~svgwriter.model.elements.Transformable.matrix_3d`, so it is drawn as the same transform set from
+    :attr:`~svgwriter.model.elements.Transformable.matrix3d`, so it is drawn as the same transform set from
     Python would be. A ``transform`` attribute that is neither SVG nor CSS is dropped, as viewers ignore it.
 
     Parameters
@@ -72,4 +72,4 @@ def _apply(element: Element, matrix: Matrix3D) -> None:
     if matrix.is_affine and Matrix3D.from_matrix(flat := matrix.to_matrix()) == matrix:
         element.matrix = flat  # type: ignore[attr-defined]
     else:
-        element.matrix_3d = matrix  # type: ignore[attr-defined]
+        element.matrix3d = matrix  # type: ignore[attr-defined]

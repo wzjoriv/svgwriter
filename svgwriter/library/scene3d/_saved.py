@@ -29,6 +29,8 @@ __all__ = ["camera_data", "material_data", "node_data", "read_camera", "read_mat
 _IDENTITY: tuple[float, ...] = Matrix3D().values
 _FLOAT: str = "<f8"
 _INDEX_TYPES: tuple[str, ...] = ("<u1", "<u2", "<u4", "<u8")
+_RENAMED_STATE: dict[str, str] = {"priority": "render_order"}
+"""Material state names of older files, read under their current names."""
 
 
 def _kinds() -> dict[str, type]:
@@ -137,7 +139,7 @@ def material_data(material: Material) -> dict[str, Any]:
     --------
     >>> from svgwriter import scene3d
     >>> material_data(scene3d.Flat("teal"))
-    {'kind': 'flat', 'state': {'color': 'teal', 'opacity': 1.0, 'double_sided': False, 'priority': 0}}
+    {'kind': 'flat', 'state': {'color': 'teal', 'opacity': 1.0, 'double_sided': False, 'render_order': 0}}
     """
     return {"kind": _material_name(material),
             "state": {key: value_data(value) for key, value in vars(material).items()}}
@@ -159,7 +161,8 @@ def read_material(data: dict[str, Any]) -> Material:
     if not (isinstance(cls, type) and issubclass(cls, Material)):
         raise ValueError(f"material {data['kind']!r} is not a material class")
     material = cls.__new__(cls)
-    material.__dict__.update({str(key): read_value(value) for key, value in data["state"].items()})
+    material.__dict__.update({_RENAMED_STATE.get(str(key), str(key)): read_value(value)
+                              for key, value in data["state"].items()})
     return material
 
 

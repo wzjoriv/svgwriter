@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 from ._constants import EQUAL_DIGITS, SUPERSCRIPTS
+from ._default import default_angle_unit
 
 if TYPE_CHECKING:
     from .angles import Angle
@@ -90,7 +91,8 @@ class Quantity:
     length_unit : Unit, optional
         Unit used to show lengths and to give back a `Length`. Defaults to user units.
     angle_unit : str, optional
-        Unit used to show angles and to give back an `Angle`. Defaults to "rad".
+        Unit used to show angles and to give back an `Angle`. Defaults to the unit set by
+        `svg.units.default` (degrees unless changed).
 
     See Also
     --------
@@ -112,7 +114,7 @@ class Quantity:
     length: int = 0
     angle: int = 0
     length_unit: Unit | None = field(default=None, compare=False)
-    angle_unit: str = field(default="rad", compare=False)
+    angle_unit: str = field(default_factory=default_angle_unit, compare=False)
 
     @classmethod
     def of(cls, value: object) -> Quantity:

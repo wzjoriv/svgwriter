@@ -24,9 +24,9 @@ def test_morph_between_themed_shapes_keeps_the_role():
     square = doc.add(svg.rect(0, 0, 10, 10).as_role("shape").to_path())
     start = str(square.get("d"))
     square.animate.morph(svg.circle(30, 5, 5).to_path(), 2)
-    middle = doc.at(1.0).root.find(svg.Path)
+    middle = doc.snapshot(1.0).root.find(svg.Path)
     assert middle.classes == ["role-shape"] and str(middle.get("d")) != start
-    assert ".role-shape" in doc.at(1.0).to_string()
+    assert ".role-shape" in doc.snapshot(1.0).to_string()
 
 
 def test_per_frame_and_smil_play_together():
@@ -45,7 +45,7 @@ def test_per_frame_and_smil_play_together():
 
     try:
         baked = Both().bake()
-        frame = baked.at(0.5)
+        frame = baked.snapshot(0.5)
         box = frame.root.find(svg.Rect)
         assert float(box.get("opacity")) == pytest.approx(0.5)
         assert box.bbox.x == pytest.approx(SPEED * 0.5)

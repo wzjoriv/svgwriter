@@ -19,7 +19,7 @@ from ..transform.matrix import Matrix
 from ._constants import RESIZABLE_TAGS, TOLERANCE, VISUAL
 
 if TYPE_CHECKING:
-    from ...types import LayoutMeasure
+    from ...types import SizingMode
 
 __all__ = ["measuring", "move", "release", "resizable", "resize", "text_box"]
 
@@ -99,7 +99,7 @@ def text_box(text: Element) -> BBox | None:
 def _text_box(text: Element) -> BBox | None:
     from ..._internal._typography._variations import run_axes
 
-    boxes = text.layout()  # type: ignore[attr-defined]
+    boxes = text.glyph_boxes()  # type: ignore[attr-defined]
     if not boxes:
         return None
     metrics: dict[int, tuple[float, float]] = {}
@@ -120,7 +120,7 @@ def _text_box(text: Element) -> BBox | None:
     return BBox(left, top, right - left, bottom - top)
 
 
-def _child_bbox(child: Element, measure: LayoutMeasure = VISUAL) -> BBox | None:
+def _child_bbox(child: Element, measure: SizingMode = VISUAL) -> BBox | None:
     """The box a layout gives *child*, in the group's coordinates.
 
     Text counts by its line box (:func:`text_box`), everything else by its

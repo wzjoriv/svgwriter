@@ -12,7 +12,7 @@ from ._pass import open_pass
 from ._sizing import clamp
 
 if TYPE_CHECKING:
-    from ...types import LayoutLength, LayoutMeasure, PaddingLike
+    from ...types import LayoutLength, PaddingLike, SizingMode
 from ._layout_state import LayoutState
 
 __all__ = ['LayoutSizing']
@@ -205,7 +205,7 @@ class LayoutSizing(LayoutState):
                 done.pop(id(self), None)
 
     @property
-    def measure(self) -> LayoutMeasure:
+    def sizing(self) -> SizingMode:
         """The box children take up: ``"visual"`` (stroke and effects included) or ``"geometry"``.
 
         With ``"visual"`` (the default) an effect on a child, such as a glow on a label, grows
@@ -219,17 +219,17 @@ class LayoutSizing(LayoutState):
         >>> row = svg.HStack(ringed, svg.rect(0, 0, 10, 10))
         >>> row[1].bbox.x
         12.0
-        >>> row.measure = "geometry"
+        >>> row.sizing = "geometry"
         >>> row[1].bbox.x
         10.0
         """
-        return self._measure
+        return self._sizing
 
-    @measure.setter
-    def measure(self, value: LayoutMeasure) -> None:
+    @sizing.setter
+    def sizing(self, value: SizingMode) -> None:
         from ._stack import check_choice
 
-        self._measure: LayoutMeasure = check_choice(value, MEASURES, "measure")
+        self._sizing: SizingMode = check_choice(value, MEASURES, "sizing")
 
     @property
     def _stretch(self) -> tuple[float | None, float | None]:

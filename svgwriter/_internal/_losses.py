@@ -171,7 +171,7 @@ def count_links(document: Any) -> int:
                if getattr(element, "tag", None) == "a" and (element.get("href") or element.get("xlink:href")))
 def unexpressed_events(document: Any) -> list[str]:
     """The event name of every animation in *document* (or a list of documents) started by an event that has no
-    SVG token (``svg.registry.event(name)`` without ``svg=``)."""
+    SVG token (``svg.registry.event(name)`` without ``svg_event=``)."""
     from ..model.elements import EventStart
 
     documents = document if isinstance(document, (list, tuple)) else [document]

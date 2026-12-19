@@ -16,7 +16,8 @@ from ...document import Document
 from ...errors import ProjectError
 from ...model.theme import Theme
 from ...motion.video import Scene
-from ..widgets import Control, Interactive, controls_of, explore
+from ..widgets import Control, Interactive, explore
+from ..widgets._infer import controls_of
 from ._build import control_arguments, draw_page, write_outputs
 from ._config import ProjectConfig, check_formats, read_config
 from ._constants import NOTEBOOK_SUFFIX
@@ -172,7 +173,7 @@ class Project:
         """The themes of the manifest's ``[themes]`` table, loaded, by name.
 
         ``[themes]`` with ``light = "theme.toml"`` and ``dark = "theme-dark.toml"`` names a light and a dark
-        look; :class:`~svgwriter.tools.widgets.ThemeChoice` offers them as a control. Without a ``[themes]``
+        look; :class:`~svgwriter.tools.widgets.ThemePicker` offers them as a control. Without a ``[themes]``
         table it holds the project theme alone, under ``"project"``.
 
         Returns
@@ -444,7 +445,7 @@ class Project:
         """Draw page *function* as a build would: on a page of the project's size, in its theme, at *values*.
 
         Values go through the function's controls as they do in ``svgwriter preview``: a
-        :class:`~svgwriter.tools.widgets.ThemeChoice` takes a theme name, and controls left out start where
+        :class:`~svgwriter.tools.widgets.ThemePicker` takes a theme name, and controls left out start where
         they would in a build. In a notebook the returned document shows itself.
 
         Parameters
@@ -520,7 +521,7 @@ class Project:
             with self, self.theme:
                 return draw_page(self.config, function, arguments)
 
-        with self:   # controls such as ThemeChoice resolve against this project
+        with self:   # controls such as ThemePicker resolve against this project
             declared = {**controls_of(function, infer=False), **controls}
             return explore(page, **declared)
 
@@ -559,7 +560,7 @@ class Project:
         follows them as they move. Saving a file imports the project again and redraws; once the project has been
         quiet for a moment the output files are written too, as the page's Export button does. A failed
         drawing shows its traceback under the last drawing that worked. The manifest's ``[preview]`` table
-        (:class:`~svgwriter.tools.project.PreviewConfig`) sets the layout, backdrop, port and more.
+        sets the layout, backdrop, port and more.
 
         Parameters
         ----------

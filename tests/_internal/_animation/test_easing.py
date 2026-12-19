@@ -25,7 +25,7 @@ def _box(**animate):
 
 
 def _x(doc, t):
-    return float(doc.at(t)[0].get("x"))
+    return float(doc.snapshot(t)[0].get("x"))
 
 
 @pytest.mark.parametrize("name", ["ease", "ease-in", "ease-out", "ease-in-out"])
@@ -148,7 +148,7 @@ def test_colors_and_transforms_take_ease():
     box = doc.rect(0, 0, 5, 5, fill="black")
     box.append(svg.Animate(attribute_name="fill", from_="black", to="white", dur=1, ease=_bounce))
     box.append(svg.AnimateTransform("translate", from_="0 0", to="10 0", dur=1, ease="ease-in"))
-    frame = doc.at(0.5)[0]
+    frame = doc.snapshot(0.5)[0]
     assert frame.get("fill") != "#000000"
     assert frame.matrix.e == pytest.approx(10 * svg.Ease("ease-in")(0.5), abs=1e-4)
 
@@ -159,7 +159,7 @@ def test_motion_along_a_path_uses_key_points():
     doc = svg.Document(100, 10)
     dot = doc.circle(0, 0, 2)
     dot.animate.follow("M0 0L100 0", ease=_bounce, rotate=False)
-    assert doc.at(0.5)[0].matrix.e == pytest.approx(100 * _bounce(0.5), abs=1e-2)
+    assert doc.snapshot(0.5)[0].matrix.e == pytest.approx(100 * _bounce(0.5), abs=1e-2)
 
 
 def test_paced_spaces_values_by_distance():
@@ -168,7 +168,7 @@ def test_paced_spaces_values_by_distance():
     colors = svg.Document(10, 10)
     swatch = colors.rect(0, 0, 5, 5)
     swatch.append(svg.Animate(attribute_name="fill", values="#000000;#000000;#ffffff", calc_mode="paced", dur=1))
-    assert colors.at(0.5)[0].get("fill") == "#808080"
+    assert colors.snapshot(0.5)[0].get("fill") == "#808080"
 
 
 def test_spline_mode_written_by_hand_is_evaluated():
@@ -179,8 +179,8 @@ def test_spline_mode_written_by_hand_is_evaluated():
 
 @pytest.mark.parametrize(("preset", "args"), [
     ("tween", ("x", 0, 10)), ("fade_in", ()), ("fade_out", ()), ("grow", ()), ("shrink", ()), ("pulse", ()),
-    ("spin", ()), ("slide_in", ()), ("move_to", (50, 5)), ("shake", ()), ("bounce", ()), ("blink", ()),
-    ("color_cycle", (["red", "blue"],)), ("wipe", ()), ("draw", ()), ("create", ()), ("uncreate", ()),
+    ("spin", ()), ("slide_in", ()), ("place", (50, 5)), ("shake", ()), ("bounce", ()), ("blink", ()),
+    ("color_cycle", (["red", "blue"],)), ("wipe_in", ()), ("wipe_out", ()), ("draw", ()), ("create", ()), ("erase", ()),
     ("write", ()), ("follow", ("M0 0L10 10",)), ("morph", (svg.circle(5, 5, 5),)),
 ])
 def test_every_preset_takes_ease(preset, args):

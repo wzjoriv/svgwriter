@@ -89,7 +89,7 @@ def _image(data: bytes) -> Image:
 
 
 def _register(entry: ClipboardFormat) -> None:
-    CLIPBOARD_FORMATS.add_builtin(entry.mime, entry)
+    CLIPBOARD_FORMATS._add_builtin(entry.mime, entry)
 
 
 _register(ClipboardFormat("image/svg+xml", macos=("public.svg-image",), write=_drawing(_svg),

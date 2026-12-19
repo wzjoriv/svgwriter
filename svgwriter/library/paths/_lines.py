@@ -44,7 +44,7 @@ def grid(
     height: float,
     *,
     rows: int | None = ...,
-    cols: int | None = ...,
+    columns: int | None = ...,
     spacing: float | tuple[float, float] | None = ...,
     **kwargs: Any,
 ) -> Path: ...
@@ -56,7 +56,7 @@ def grid(
     height: NumbersLike,
     *,
     rows: NumbersLike | None = ...,
-    cols: NumbersLike | None = ...,
+    columns: NumbersLike | None = ...,
     spacing: float | tuple[float, float] | None = ...,
     **kwargs: Any,
 ) -> Path: ...
@@ -68,13 +68,13 @@ def grid(
     height: float,
     *,
     rows: int | None = None,
-    cols: int | None = None,
+    columns: int | None = None,
     spacing: float | tuple[float, float] | None = None,
     **kwargs: Any,
 ) -> Path:
     """Build graph paper: horizontal and vertical lines over a rectangle.
 
-    Give either `rows` and `cols`, which split the rectangle into that many cells, or `spacing`.
+    Give either `rows` and `columns`, which split the rectangle into that many cells, or `spacing`.
 
     Parameters
     ----------
@@ -82,7 +82,7 @@ def grid(
         Top-left corner.
     width, height : float
         Size of the grid.
-    rows, cols : int, optional
+    rows, columns : int, optional
         Number of cell rows and columns; the grid has one more line of each, border included.
     spacing : float or (float, float), optional
         Distance between lines, or ``(horizontal, vertical)`` distances. Lines start at the
@@ -113,19 +113,19 @@ def grid(
     Examples
     --------
     >>> from svgwriter.library.paths import grid
-    >>> str(grid(0, 0, 20, 10, rows=1, cols=2))
+    >>> str(grid(0, 0, 20, 10, rows=1, columns=2))
     '<path d="M0 0 L20 0 M0 10 L20 10 M0 0 L0 10 M10 0 L10 10 M20 0 L20 10" fill="none" class="role-grid"/>'
     >>> int(grid(0, 0, 20, 20, spacing=5).bbox.width)
     20
     """
-    by_count = rows is not None or cols is not None
-    if by_count == (spacing is not None) or (by_count and (rows is None or cols is None)):
-        raise ValueError("give rows and cols, or spacing")
+    by_count = rows is not None or columns is not None
+    if by_count == (spacing is not None) or (by_count and (rows is None or columns is None)):
+        raise ValueError("give rows and columns, or spacing")
     step_x, step_y = spacing if isinstance(spacing, tuple) else (spacing, spacing)
-    if any(value is not None and value <= 0 for value in (rows, cols, step_x, step_y)):
-        raise ValueError("rows, cols and spacing must be positive")
+    if any(value is not None and value <= 0 for value in (rows, columns, step_x, step_y)):
+        raise ValueError("rows, columns and spacing must be positive")
     ys = _steps(y, height, rows, step_y)
-    xs = _steps(x, width, cols, step_x)
+    xs = _steps(x, width, columns, step_x)
     builder = PathBuilder()
     for line in ys:
         builder.move_to(x, line).line_to(x + width, line)

@@ -108,7 +108,7 @@ class ColorMaths(ColorChannels, VectorMaths):
     def __neg__(self) -> Any:
         return self._arithmetic(-1.0, _multiply, False)
 
-    def clip(self) -> Any:
+    def clamp(self) -> Any:
         """The channels clamped to this color's space (sRGB ``0..1``, lightness, chroma above 0), hues wrapped.
 
         Returns
@@ -119,10 +119,10 @@ class ColorMaths(ColorChannels, VectorMaths):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> (svg.colors.white * 1.5).clip().hex, svg.Color.from_string("oklch(1.2 -0.1 400)").clip().to_css("oklch")
+        >>> (svg.colors.white * 1.5).clamp().hex, svg.Color.from_string("oklch(1.2 -0.1 400)").clamp().to_css("oklch")
         ('#ffffff', 'oklch(1 0 40)')
         """
-        return VectorMaths.clip(self)
+        return VectorMaths.clamp(self)
 
     def to_gamut(self, gamut: ColorSpaceName = "srgb") -> Any:
         """The color brought inside an RGB gamut by the CSS Color 4 algorithm: chroma reduced in OKLCH.

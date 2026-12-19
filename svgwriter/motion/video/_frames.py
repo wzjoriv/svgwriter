@@ -127,7 +127,7 @@ def to_frame(index: int, seconds: float, data: FrameData) -> Frame:
     Examples
     --------
     >>> import numpy as np
-    >>> from svgwriter.motion.video.frames import to_frame
+    >>> from svgwriter.motion.video._frames import to_frame
     >>> frame = to_frame(0, 0.0, np.zeros((6, 8, 4), dtype="uint8"))
     >>> frame.width, frame.height, frame.png
     (8, 6, False)
@@ -175,7 +175,7 @@ def frame_times(fps: float, duration: float) -> list[float]:
 
     See Also
     --------
-    iter_frames : Renders a frame at each of these times.
+    frames : Renders a frame at each of these times.
 
     Examples
     --------

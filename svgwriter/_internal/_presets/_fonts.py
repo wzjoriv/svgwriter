@@ -76,7 +76,7 @@ class FontPresets(Registry["Typeface"]):
                         f"font family {typeface.name!r} is already registered; register all of a family's files in "
                         f"one call, e.g. svg.registry.font('Brand-Regular.ttf', 'Brand-Bold.ttf'), or pass replace=True")
         for typeface in families:
-            self.add(typeface.name, typeface, replace=True)
+            self._add(typeface.name, typeface, replace=True)
         return [typeface.name for typeface in families]
 
     def register(self, item: Any = None, /, *, name: str | None = None, replace: bool = False) -> Any:
@@ -100,8 +100,8 @@ class FontPresets(Registry["Typeface"]):
             self._index = index
         return self._index.get(family.lower(), [])
 
-    def add(self, name: str, item: Typeface, *, replace: bool = False) -> Typeface:
-        added = super().add(name, item, replace=replace)
+    def _add(self, name: str, item: Typeface, *, replace: bool = False) -> Typeface:
+        added = super()._add(name, item, replace=replace)
         self._changed()
         return added
 

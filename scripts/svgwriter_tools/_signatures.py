@@ -33,7 +33,7 @@ FORWARD_MODULE = PACKAGE / "model" / "elements" / "core" / "_forward.py"
 FORWARD_FUNCTION = "forward_common"
 FORWARD_ATTRIBUTE = "_forward_common"
 PRESENTATION = "PresentationAttributes"
-ELEMENT_MODULES = ("svgwriter.motion.video.element",)
+ELEMENT_MODULES = ("svgwriter.motion.video._element",)
 """Modules outside ``svgwriter.model.elements`` whose element classes get generated signatures too."""
 INDENT = "    "
 WRAP = 116

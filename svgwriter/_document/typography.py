@@ -107,4 +107,4 @@ class Typography:
         faces = self.used_faces(*typefaces)
         if not faces:
             return None
-        return self.style("\n".join(face.to_css() for face in faces))  # type: ignore[attr-defined]
+        return self.add_style("\n".join(face.to_css() for face in faces))  # type: ignore[attr-defined]

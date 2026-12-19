@@ -24,7 +24,7 @@ def test_visual_runs(text: str, rtl: bool, expected: list[tuple[int, int, bool]]
 @pytest.mark.parametrize("script", [HEBREW, ARABIC])
 def test_numbers_and_latin_inside_right_to_left_text_read_left_to_right(script: str, direction: str) -> None:
     pytest.importorskip("uharfbuzz")
-    boxes = svg.Text(f"{script} 12 ab", x=0, y=20, font_size=20, direction=direction).layout()
+    boxes = svg.Text(f"{script} 12 ab", x=0, y=20, font_size=20, direction=direction).glyph_boxes()
     left: dict[str, float] = {}
     for box in boxes:
         bbox = box.placed().bbox
