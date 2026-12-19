@@ -34,7 +34,7 @@ from ._selectors import Selector, compile_selector, specificity
 if TYPE_CHECKING:
     from ..elements.core import Element
 
-__all__ = ["Rule", "RuleSet", "frozen_rules", "parse_css", "rule_set", "rules_of", "set_class_rules"]
+__all__ = ["Rule", "RuleSet", "forget_rules", "frozen_rules", "parse_css", "rule_set", "rules_of", "set_class_rules"]
 
 _FROZEN: ContextVar[dict[int, tuple[Element, RuleSet]] | None] = ContextVar("svgwriter_frozen_rules", default=None)
 """Each tree's rules for the open block, by root id; the root is kept so a reused id never matches."""
@@ -263,6 +263,31 @@ def frozen_rules() -> Generator[None, None, None]:
         _FROZEN.reset(token)
 
 
+def forget_rules(root: Element) -> None:
+    """Drop the rules an open :func:`frozen_rules` block keeps for *root*, after its rules change.
+
+    Parameters
+    ----------
+    root : Element
+        The root of a tree whose sheets or attached class rules were changed.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.attributes.rules import forget_rules, frozen_rules, rules_of
+    >>> doc = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style></svg>')
+    >>> with frozen_rules():
+    ...     _ = rules_of(doc)
+    ...     doc.remove(doc[0])
+    ...     forget_rules(doc)
+    ...     len(rules_of(doc))
+    0
+    """
+    cache = _FROZEN.get()
+    if cache is not None:
+        cache.pop(id(root), None)
+
+
 def rules_of(root: Element) -> RuleSet:
     """Collect the rules of every ``<style>`` element under an element.
 
@@ -371,4 +396,5 @@ def set_class_rules(root: Element, rules: dict[str, list[Rule]]) -> None:
     'red'
     """
     object.__setattr__(root, ROOT_RULES, rules)
+    forget_rules(root)
     bump()

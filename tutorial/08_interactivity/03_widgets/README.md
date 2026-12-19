@@ -51,7 +51,7 @@ card(rank="Q", suit="♥", hue=330, glow=True).save("03_card.svg")
 card()
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="174"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Widgets" width="174"></p>
 
 In a notebook, `svg.explore(card)` shows the controls beside the card (`pip install "pysvgwriter[widget]"`).
 `.code()` gives the call for the current settings, to paste into a script.
@@ -81,7 +81,7 @@ suits.save("03_suits.svg")
 suits
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Widgets" width="480"></p>
 
 `svg.sweep` turns settings into an animation: a `(start, end)` pair glides, a list steps through its values.
 It saves as an animated SVG or a GIF.
@@ -93,7 +93,7 @@ sweep.save("03_card_sweep.gif")
 sweep
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="174"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Widgets" width="174"></p>
 
 **Explore the layout from lesson 6.1.** The calculator there is a stack of stacks, so it too is a function of
 its settings: the card width, the padding, the gap between keys and the display text. The controls change
@@ -133,7 +133,7 @@ calculator().save("03_calculator.svg")
 calculator()
 ```
 
-<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="260"></p>
+<p align="center"><img src="outputs/11-1.png" alt="Figure 4 of Widgets" width="260"></p>
 
 ```python
 svg.explore(calculator)
