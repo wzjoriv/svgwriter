@@ -12,7 +12,7 @@ import threading
 import time
 from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 from ..._internal import _platform
 from ...document import Document
@@ -152,7 +152,24 @@ class LiveTab:
 def _interactive() -> bool:
     """Whether someone can press Ctrl+C: stdin is a terminal (not a test, a build or a pipe)."""
     stream = sys.stdin
-    return stream is not None and stream.isatty()
+    if stream is None or not stream.isatty():
+        return False
+    if sys.platform != "win32":
+        return True
+    return _windows_console(stream)
+
+
+def _windows_console(stream: TextIO) -> bool:
+    """Whether a Windows stream is a real console; the ``NUL`` device also reports ``isatty()``."""
+    import ctypes
+    import msvcrt
+
+    try:
+        handle = msvcrt.get_osfhandle(stream.fileno())
+    except (OSError, ValueError):
+        return False
+    mode = ctypes.c_uint32()
+    return bool(ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(mode)))
 
 
 class BrowserBackend:
