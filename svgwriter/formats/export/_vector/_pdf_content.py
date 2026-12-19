@@ -102,6 +102,8 @@ def draw_image(painter: _Painter, stream: Any) -> None:
     pixels, keywords = found
     rows, columns = pixels.shape[:2]
     image = Image(pixels, 0, 0, columns, rows, preserve_aspect_ratio="none", **keywords)
+    if stream.info.get("Interpolate") is False:
+        image.set("image-rendering", "pixelated")
     image.matrix = painter.state.ctm @ Matrix(1 / columns, 0, 0, -1 / rows, 0, 1)
     if painter.state.clip:
         _clip(image, painter.state.clip)

@@ -34,7 +34,7 @@ def test_an_eps_image_is_painted_in_document_order():
     doc.add(svg.Image(np.full((4, 4, 3), 0.0), 10, 5, 10, 10))
     doc.rect(15, 0, 25, 20, fill="red")
     text = doc.export("eps").decode()
-    white, image, red = text.index("1 1 1 setrgbcolor"), text.index("colorimage"), text.index("1 0 0 setrgbcolor")
+    white, image, red = text.index("1 1 1 setrgbcolor"), text.index(">> image"), text.index("1 0 0 setrgbcolor")
     assert white < image < red
 
 

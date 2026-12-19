@@ -62,6 +62,8 @@ class TextRun:
     decorations : frozenset of str
         The ``text-decoration`` lines over the run (``"underline"``, ``"overline"``,
         ``"line-through"``), from its element and every element up to its ``<text>``.
+    stroke_first : bool
+        Whether its ``paint-order`` paints the outline under the fill.
     """
 
     text: str
@@ -81,6 +83,7 @@ class TextRun:
     advances: tuple[float, ...] = field(default=(), compare=False, repr=False)
     ligatures: frozenset[str] = frozenset()
     decorations: frozenset[str] = frozenset()
+    stroke_first: bool = False
 
 
 def _font(source: Element, rules: list[Any]) -> tuple[str, float, bool, bool]:
@@ -245,6 +248,7 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
          face: Any = None) -> TextRun:
     from ...model.attributes.cascade import computed
     from ...model.transform.matrix import Matrix
+    from .._render._paint_order import stroke_first
     from .._typography._shaping import ligature_features
 
     first, last = boxes[0], boxes[-1]
@@ -266,7 +270,7 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
                    _text_of(first.source), face, stroke, outline,
                    number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0, advances,
                    frozenset(name for name, on in (features or {}).items() if on),
-                   _decorations(first.source, rules))
+                   _decorations(first.source, rules), stroke is not None and stroke_first(first.source))
 
 
 def _advances(boxes: list[Any]) -> tuple[float, ...]:

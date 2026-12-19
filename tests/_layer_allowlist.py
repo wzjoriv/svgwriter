@@ -258,6 +258,8 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter.ops._raster._markup", "svgwriter.formats.io.writer"): 1,
     ("svgwriter.ops.parallel", "svgwriter.document"): 1,
     ("svgwriter.ops.wireframe", "svgwriter.document"): 1,
+    ("svgwriter._internal._render._layers", "svgwriter.model.attributes.cascade"): 1,
+    ("svgwriter.formats.export._office._pptx_shapes", "svgwriter.document"): 1,
     ("svgwriter._internal._flat._text_runs", "svgwriter.model.batch"): 1,
     ("svgwriter.model.batch._batch", "svgwriter.ops.boolean"): 1,
 }
