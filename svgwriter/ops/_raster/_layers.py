@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import skia
 
-from ..._internal._constants import CONTAINERS, VISIBLE_OVERFLOW
+from ..._internal._constants import CONTAINERS, NEAREST_RENDERING, VISIBLE_OVERFLOW
 from ..._internal._render._layers import (
     ancestry,
     drawable_order,
@@ -20,7 +20,7 @@ from ..._internal._render._layers import (
     viewport_extent,
 )
 from ..._internal._tree import clip_outline
-from .._constants import CHANNEL_MAX, CONCEALED, NEAREST_RENDERING
+from .._constants import CHANNEL_MAX, CONCEALED
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element

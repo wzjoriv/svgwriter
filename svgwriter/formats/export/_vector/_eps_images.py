@@ -53,10 +53,11 @@ def _source_bytes(machine: _Machine, source: Any, need: int, depth: int) -> byte
 
 
 def _place_image(machine: _Machine, depth: int, operands: list[Any], sources: list[Any], channels: int,
-                 alpha: np.ndarray | None = None) -> None:
+                 alpha: np.ndarray | None = None, *, nearest: bool = False) -> None:
     """Add an ``Image`` for 8-bit samples read from *sources* (one interleaved source, or one per channel).
 
     *alpha*, shaped ``(rows, columns, 1)``, makes pixels transparent; without it the image is opaque.
+    *nearest* marks the image pixelated, for an image dictionary with ``/Interpolate false``.
     """
     from ....model.elements.structure import Image
 
@@ -84,6 +85,8 @@ def _place_image(machine: _Machine, depth: int, operands: list[Any], sources: li
     opaque = alpha is None or alpha.shape != (rows, columns, 1)
     pixels = np.concatenate([rgb, np.ones((rows, columns, 1), np.float32) if opaque else alpha], axis=2)
     image = Image(pixels, 0, 0, columns, rows, preserve_aspect_ratio="none")
+    if nearest:
+        image.set("image-rendering", "pixelated")
     image.matrix = machine.state.ctm @ Matrix(*(float(v) for v in matrix[:6])).inverse()
     if machine.state.clip:
         _clip(image, machine.state.clip)
@@ -162,7 +165,8 @@ def _image_dict(machine: _Machine, depth: int, info: dict[str, Any]) -> None:
     alpha = _mask(machine, depth, info.get("MaskDict")) if masked else None
     channels = len(data.get("Decode", [])) // 2 or RGB_CHANNELS
     size = [data.get("Width", 0), data.get("Height", 0), data.get("BitsPerComponent", 0), data.get("ImageMatrix")]
-    _place_image(machine, depth, size, [data.get("DataSource")], channels, alpha)
+    _place_image(machine, depth, size, [data.get("DataSource")], channels, alpha,
+                 nearest=data.get("Interpolate") is False)
 
 
 def _mask(machine: _Machine, depth: int, mask: Any) -> np.ndarray | None:
