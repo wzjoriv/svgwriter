@@ -33,7 +33,6 @@ Looking for something specific:
 start/installation
 start/extras
 start/quickstart
-start/tutorial
 demos
 ```
 
