@@ -466,7 +466,7 @@ configured in the <code class="docutils literal notranslate"><span class="pre">[
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">check</span></code></p></td>
-<td><p>Lint (ruff), the tests, the docs build with warnings as errors and the project’s own checks; non-zero when one fails. <code class="docutils literal notranslate"><span class="pre">--no-docs</span></code> skips the docs.</p></td>
+<td><p>Lint (ruff), the tests, the docs build with warnings as errors and the project’s own checks; exits 1 when a check finds problems, 2 on a usage or config error. <code class="docutils literal notranslate"><span class="pre">--no-docs</span></code> skips the docs.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">test</span> <span class="pre">[tier]</span> <span class="pre">[--</span> <span class="pre">pytest</span> <span class="pre">args]</span></code></p></td>
 <td><p>Runs a test tier, memory-capped and logged to <code class="docutils literal notranslate"><span class="pre">build/test-logs</span></code>.</p></td>
