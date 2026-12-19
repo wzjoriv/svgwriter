@@ -19,7 +19,7 @@ $ python scripts/dev.py --help
 
 | Command | What it does |
 |---|---|
-| `dev.py check` | Lint (ruff), the tests, the docs build with warnings as errors and the project's own checks; non-zero when one fails. `--no-docs` skips the docs. |
+| `dev.py check` | Lint (ruff), the tests, the docs build with warnings as errors and the project's own checks; exits 1 when a check finds problems, 2 on a usage or config error. `--no-docs` skips the docs. |
 | `dev.py test [tier] [-- pytest args]` | Runs a test tier, memory-capped and logged to `build/test-logs`. |
 | `dev.py svgwriter signatures check` | Fails when a generated element `__init__` is out of date; `write` regenerates them. |
 | `dev.py svgwriter typing sources` | Pyright (basic) on the `.py` files: no errors beyond `scripts/svgwriter_tools/pyright_baseline.json`. `--update` rewrites the baseline. |
