@@ -29,7 +29,8 @@
   };
 
   const addButton = (el) => {
-    const host = el.parentElement;
+    let host = el.parentElement;
+    if (host && host.tagName === "A") host = host.parentElement;
     if (!host || host.querySelector(":scope > .replay-button")) return;
     host.classList.add("replay-host");
     const button = document.createElement("button");
@@ -38,7 +39,11 @@
     button.title = "Replay the animation";
     button.setAttribute("aria-label", "Replay the animation");
     button.textContent = "↻";
-    button.addEventListener("click", () => restart(el));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      restart(el);
+    });
     host.appendChild(button);
   };
 

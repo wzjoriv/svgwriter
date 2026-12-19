@@ -98,7 +98,8 @@ def combine(first: Geometry, second: Geometry, op: BooleanOp) -> PathData:
 def union(first: Geometry, *others: Geometry) -> PathData:
     """Area covered by any of the outlines.
 
-    With a single outline this simplifies it.
+    With a single outline this simplifies it. Many outlines merge pairwise in a balanced tree,
+    so the cost grows close to linearly with their number.
 
     Parameters
     ----------
@@ -131,15 +132,18 @@ def union(first: Geometry, *others: Geometry) -> PathData:
     """
     if not others:
         return simplify(first)
-    builder = skia.OpBuilder()
     operands = []
+    paths = []
     for item in (first, *others):
         data, evenodd = geometry_data(item)
         operands.append(data)
-        builder.add(to_skia(data, evenodd=evenodd), skia.PathOp.kUnion_PathOp)
-    result = builder.resolve()
-    if result is None:
-        raise ValueError("skia could not compute the union of these outlines")
+        paths.append(to_skia(data, evenodd=evenodd))
+    while len(paths) > 1:
+        merged = [skia.Op(a, b, skia.PathOp.kUnion_PathOp) for a, b in zip(paths[::2], paths[1::2], strict=False)]
+        if any(path is None for path in merged):
+            raise ValueError("skia could not compute the union of these outlines")
+        paths = merged + paths[len(merged) * 2:]
+    result = paths[0]
     return _checked(from_skia(result), operands, "union")
 
 

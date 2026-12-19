@@ -4,6 +4,7 @@ Inline CSS declarations and small style sheets.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable, Iterator, MutableMapping
 from typing import TYPE_CHECKING
 
@@ -17,8 +18,23 @@ if TYPE_CHECKING:
 __all__ = ["Style", "StyleSheet"]
 
 
+_CSS_LENGTHS = frozenset({"font-size", "letter-spacing", "word-spacing", "baseline-shift", "x", "y", "cx", "cy", "r",
+                          "rx", "ry", "width", "height"})
+"""Properties whose CSS grammar takes a length but no plain number; a bare number there is invalid CSS."""
+_NUMBER = re.compile(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?")
+
+
 def _css_name(name: str) -> str:
     return svg_name(name) if "_" in name else name
+
+
+def _css_value(name: str, value: object, precision: int) -> str:
+    from .values import format_value
+
+    text = format_value(value, precision)
+    if name in _CSS_LENGTHS and not isinstance(value, bool) and _NUMBER.fullmatch(text) and float(text) != 0:
+        return f"{text}px"
+    return text
 
 
 class Style(MutableMapping[str, object]):
@@ -131,17 +147,18 @@ class Style(MutableMapping[str, object]):
         Returns
         -------
         str
-            Declarations joined by semicolons.
+            Declarations joined by semicolons. Bare numbers for length-only properties such as
+        ``font-size`` get a ``px`` unit, which CSS requires (presentation attributes stay unitless).
 
         Examples
         --------
         >>> from svgwriter.model.attributes import Style
         >>> Style(fill="red", stroke_width=1.5).svg_value()
         'fill:red;stroke-width:1.5'
+        >>> Style(font_size=44, letter_spacing="2em").svg_value()
+        'font-size:44px;letter-spacing:2em'
         """
-        from .values import format_value
-
-        return ";".join(f"{k}:{format_value(v, precision)}" for k, v in self._data.items())
+        return ";".join(f"{k}:{_css_value(k, v, precision)}" for k, v in self._data.items())
 
     def __str__(self) -> str:
         return self.svg_value()

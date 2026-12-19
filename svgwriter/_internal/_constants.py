@@ -8,6 +8,7 @@ import re
 from typing import Final
 
 __all__ = [
+    "NEAREST_RENDERING",
     "DEFAULT_FPS",
     "ELEVATION_ROLES",
     "ROLE_FILTER_KEY",
@@ -760,3 +761,6 @@ COMPONENT_LIMITS: Final = {
 }
 """Caps on component data read from a file: parameter text length, nesting depth, name length, ancestor count,
 nested element markup depth and array size."""
+
+NEAREST_RENDERING: Final = frozenset({"pixelated", "crisp-edges", "optimizeSpeed"})
+"""``image-rendering`` values that draw each image pixel as a hard square instead of blending neighbors."""

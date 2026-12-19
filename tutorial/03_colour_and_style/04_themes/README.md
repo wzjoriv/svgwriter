@@ -48,7 +48,7 @@ def card(theme: svg.Theme | str = "light") -> svg.Document:
 card()
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="320"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Themes" width="320"></p>
 
 The same drawing in other built-in themes: `dark`, `print`, `mono` and `brutalist`.
 
@@ -56,25 +56,25 @@ The same drawing in other built-in themes: `dark`, `print`, `mono` and `brutalis
 card("dark")
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="320"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Themes" width="320"></p>
 
 ```python
 card("print")
 ```
 
-<p align="center"><img src="outputs/06-1.svg" alt="Output of cell 6" width="320"></p>
+<p align="center"><img src="outputs/06-1.svg" alt="Figure 3 of Themes" width="320"></p>
 
 ```python
 card("mono")
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="320"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 4 of Themes" width="320"></p>
 
 ```python
 card("brutalist")
 ```
 
-<p align="center"><img src="outputs/08-1.png" alt="Output of cell 8" width="320"></p>
+<p align="center"><img src="outputs/08-1.png" alt="Figure 5 of Themes" width="320"></p>
 
 Each theme gives its roles a signature effect, subtle by default: `noir` and `dracula` let the title glow,
 the dark themes put a soft halo on `accent`, `sketch` draws outlines with a wobble. Layouts take part
@@ -96,7 +96,7 @@ def panel(theme: str) -> svg.Document:
 panel("dracula")
 ```
 
-<p align="center"><img src="outputs/10-1.png" alt="Output of cell 10" width="241"></p>
+<p align="center"><img src="outputs/10-1.png" alt="Figure 6 of Themes" width="241"></p>
 
 Every theme side by side. `svg.themes.list()` names them all, and a `Grid` (module 6) lays the cards out,
 four to a row. Each card is a whole document, and keeps its own theme on the sheet.
@@ -115,7 +115,7 @@ def sheet(names: list[str] | None = None) -> svg.Document:
 sheet()
 ```
 
-<p align="center"><img src="outputs/12-1.svg" alt="Output of cell 12" width="480"></p>
+<p align="center"><img src="outputs/12-1.svg" alt="Figure 7 of Themes" width="480"></p>
 
 Save the sheet and one file per theme. Next: [3.5 Custom themes](../05_custom_themes/) makes a theme
 of your own.

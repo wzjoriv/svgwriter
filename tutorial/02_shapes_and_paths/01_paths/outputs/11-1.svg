@@ -6,12 +6,12 @@
     <path d="M120 120 L34.4049 147.8115 A90 90 0 0 1 58.3908 54.3928 Z" fill="#10b981" stroke="white" stroke-width="3"/>
     <path d="M120 120 L58.3908 54.3928 A90 90 0 0 1 120 30 Z" fill="#94a3b8" stroke="white" stroke-width="3"/>
   </g>
-  <rect x="0" y="0" width="16" height="16" rx="4" fill="#6366f1" transform="translate(239.9827 54)"/>
-  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(262.8035 67.2625)">Rent  45%</text>
-  <rect x="0" y="0" width="16" height="16" rx="4" fill="#f59e0b" transform="translate(239.9827 88)"/>
-  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(262.7522 101.2625)">Food  25%</text>
-  <rect x="0" y="0" width="16" height="16" rx="4" fill="#10b981" transform="translate(239.9827 122)"/>
-  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(263.6311 135.2625)">Travel  18%</text>
-  <rect x="0" y="0" width="16" height="16" rx="4" fill="#94a3b8" transform="translate(239.9827 156)"/>
-  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(263.2576 169.2661)">Other  12%</text>
+  <rect x="0" y="0" width="16" height="16" rx="4" fill="#6366f1" transform="translate(240 54)"/>
+  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(262.8208 67.2625)">Rent  45%</text>
+  <rect x="0" y="0" width="16" height="16" rx="4" fill="#f59e0b" transform="translate(240 88)"/>
+  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(262.7695 101.2625)">Food  25%</text>
+  <rect x="0" y="0" width="16" height="16" rx="4" fill="#10b981" transform="translate(240 122)"/>
+  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(263.6484 135.2625)">Travel  18%</text>
+  <rect x="0" y="0" width="16" height="16" rx="4" fill="#94a3b8" transform="translate(240 156)"/>
+  <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" transform="translate(263.2749 169.2661)">Other  12%</text>
 </svg>

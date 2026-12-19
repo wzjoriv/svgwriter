@@ -12,7 +12,7 @@ from ..._internal._lazy import lazy_numpy
 from ..._internal._typing import Self
 from ..attributes.cascade import INHERITED
 from ..attributes.names import svg_name
-from ..elements.core import Element
+from ..elements.core import Category, Element
 from ..elements.structure import Defs, Group
 from ._columns import Columns, broadcast, frozen
 from ._expand import build_items, item_markup_names
@@ -25,15 +25,23 @@ if TYPE_CHECKING:
     import numpy as np
 
     from ...types import SortKey
+    from ..elements.shapes import Path
+    from ..pathdata.data import PathData
     from ._motion import BatchMotion
 else:
     np = lazy_numpy(globals())
 
 __all__ = ["Batch"]
 
+_NOT_ON_PATH = frozenset({"id", "transform", "clip-path"})
+"""Attributes of the ``<g>`` a path made from the batch does not copy: its transform is baked in."""
+
+_BESIDE_ITEMS = frozenset({"defs", "desc", "metadata", "script", "style", "title"})
+"""Tags of children that draw nothing among the items, so adding one keeps a batch compact."""
+
 
 class Batch(ItemTransforms, ItemMeasures, Group):
-    """A ``<g>`` of many similar items (circles, rects, lines, polylines, texts or instances).
+    """A ``<g>`` of many similar items (circles, ellipses, rects, lines, polylines, polygons, texts or instances).
 
     Made by :func:`~svgwriter.model.batch.circles` and the other factories of
     :mod:`svgwriter.batch <svgwriter.model.batch>`. While *compact* the items live as numpy
@@ -55,7 +63,10 @@ class Batch(ItemTransforms, ItemMeasures, Group):
     -----
     Exporters that draw shape by shape (PDF, PowerPoint, TikZ, ...) expand a copy; the raster
     renderer draws compact batches directly. Style sheet rules that select items individually
-    (``circle { ... }``) style expanded items only.
+    (``circle { ... }``) style expanded items only. Tree queries for the items' tag or class
+    (``find_all("circle")``) expand the batch and return them. Per-item transforms are
+    :meth:`translate`, :meth:`rotate`, :meth:`scale`, :meth:`skew`, :meth:`flip_x` and
+    :meth:`flip_y`; the 3D ones (``rotate_x``, ``translate_z``...) act on the whole ``<g>``.
 
     Examples
     --------
@@ -79,18 +90,19 @@ class Batch(ItemTransforms, ItemMeasures, Group):
     _offsets: np.ndarray | None
     _content: np.ndarray | None
     _item_z: np.ndarray | None = None
+    _pick: np.ndarray | None = None
 
     @classmethod
     def _create(cls, kind: Kind, columns: Columns, *, points: np.ndarray | None = None,
                 offsets: np.ndarray | None = None, content: np.ndarray | None = None,
-                shape: Element | None = None) -> Batch:
+                shapes: tuple[Element, ...] = ()) -> Batch:
         batch = cls()
         vars(batch).update(_kind=kind, _count=columns.count, _columns=columns.items, _matrix=None,
                               _points=points, _offsets=offsets, _content=content)
         for name, value in columns.shared.items():
             batch.set(name, value)
-        if shape is not None:
-            batch.append(Defs(shape))
+        if shapes:
+            Group.append(batch, Defs(*shapes))
         return batch
 
     @property
@@ -130,6 +142,21 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         if self._kind is not INSTANCES or not self.children or not isinstance(self.children[0], Defs):
             return None
         return next(iter(self.children[0]), None)
+
+    @property
+    def shapes(self) -> list[Element]:
+        """Every element an instance batch places (in its ``<defs>``, in the order given); empty for other batches.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> marks = svg.batch.instances([svg.rect(0, 0, 4, 4), svg.circle(0, 0, 2)], [0, 10], 0, pick=[1, 0])
+        >>> [shape.tag for shape in marks.shapes]
+        ['rect', 'circle']
+        """
+        if self._kind is not INSTANCES or not self.children or not isinstance(self.children[0], Defs):
+            return []
+        return [child for child in self.children[0] if isinstance(child, Element)]
 
     @property
     def items(self) -> list[Element]:
@@ -174,8 +201,187 @@ class Batch(ItemTransforms, ItemMeasures, Group):
                     item.__dict__["_z"] = depth
             self.children.extend(items)
             vars(self).update(_columns=None, _matrix=None, _points=None, _offsets=None, _content=None,
-                                 _item_z=None)
+                                 _item_z=None, _pick=None)
         return self
+
+    def _expand_for(self, child: object) -> None:
+        """Expand before *child* joins the items, so it draws in order among them."""
+        if self._columns is not None and not (isinstance(child, Element) and (
+                child.tag in _BESIDE_ITEMS or child.category is Category.ANIMATION)):
+            self.expand()
+
+    def union(self, *others: Any) -> Path:
+        """Area covered by any item (and any of *others*), as one ``<path>`` without overlaps.
+
+        The items merge pairwise in a balanced tree, so a thousand circles take a fraction of a
+        second; for a single path where overlaps may stay, :meth:`to_path` is much cheaper.
+
+        Parameters
+        ----------
+        *others : PathOperand, PathData or str
+            Further outlines to add.
+
+        Returns
+        -------
+        Path
+            A new ``<path>`` styled like the batch's ``<g>``.
+
+        See Also
+        --------
+        to_path : The items' outlines in one path, unmerged.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.batch.rects([0, 5], 0, 10, 10).union().exact_bbox.width
+        15.0
+        """
+        from ...ops.boolean import union
+
+        merged = self._placed(union(*self._outlined()))  # type: ignore[arg-type]
+        path = self._path_of(union(merged, *others) if others else merged)
+        path.discard("fill-rule")
+        return path
+
+    def _outlined(self) -> list[Element]:
+        """The items as elements, from an expanded copy while compact."""
+        source = self.clone().expand() if self._columns is not None else self
+        return [item for item in source.items if item.tag != "defs"]
+
+    def _placed(self, data: PathData) -> PathData:
+        """*data* in the batch's items' coordinates carried through the ``<g>``'s own transform."""
+        return data.transformed(self.matrix) if "transform" in self.attributes else data
+
+    def _path_of(self, data: PathData, **kwargs: Any) -> Path:
+        from ..elements.shapes import Path
+
+        path = Path(data)
+        path.attributes.update((k, v) for k, v in self.attributes.items() if k not in _NOT_ON_PATH)
+        path.update(**kwargs)
+        return path
+
+    def to_path(self, **kwargs: Any) -> Path:
+        """Every item's outline joined into one ``<path>``, with no boolean merge, and the batch unchanged.
+
+        Overlapping items stay overlapping subpaths (with the default nonzero fill rule they fill
+        the same area); per-item styles are dropped and the ``<g>``'s are copied.
+
+        Parameters
+        ----------
+        **kwargs
+            Attributes set on the new path, overriding copied ones.
+
+        Returns
+        -------
+        Path
+            A new ``<path>`` with the batch's own transform baked in.
+
+        Raises
+        ------
+        TypeError
+            If an item has no vector outline (an instance of an image, for example).
+
+        See Also
+        --------
+        union : Merge the items into one outline without overlaps.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> path = svg.batch.rects([0, 20], 0, 5, 5, fill="teal").to_path()
+        >>> path.get("fill"), str(path.d)
+        ('teal', 'M0 0 H5 V5 H0 Z M20 0 H25 V5 H20 Z')
+        """
+        from ..pathdata.data import PathData
+
+        items = self._outlined()
+        return self._path_of(self._placed(PathData([c for item in items for c in item.outline()])),  # type: ignore[attr-defined]
+                             **kwargs)
+
+    def _reveal(self, match: type[Element] | str) -> None:
+        """Expand when a query for *match* (a tag or class) would find the items; tree queries call it."""
+        if self._columns is not None and (
+                self._kind.element.tag == match if isinstance(match, str) else issubclass(self._kind.element, match)):
+            self.expand()
+
+    def append(self, child: Any) -> Any:
+        """Append a child after the items and return it, expanding the batch first.
+
+        Titles, descriptions, definitions, style sheets and animations of the ``<g>`` keep the
+        batch compact; anything drawn expands it, so the child draws above every item and
+        ``len`` counts it.
+
+        Parameters
+        ----------
+        child : Element or str
+            The child to append.
+
+        Returns
+        -------
+        Element or str
+            The appended child.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10], 0, 2)
+        >>> _ = dots.append(svg.rect(0, 0, 1, 1))
+        >>> dots.compact, len(dots), [item.tag for item in dots]
+        (False, 3, ['circle', 'circle', 'rect'])
+        """
+        self._expand_for(child)
+        return super().append(child)
+
+    def insert(self, index: int, child: Any) -> Any:
+        """Insert a child at *index* among the children and return it, expanding as :meth:`append` does.
+
+        Parameters
+        ----------
+        index : int
+            Position among the children (an instance batch's ``<defs>`` counts as the first).
+        child : Element or str
+            The child to insert.
+
+        Returns
+        -------
+        Element or str
+            The inserted child.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10], 0, 2)
+        >>> _ = dots.insert(0, svg.rect(0, 0, 1, 1))
+        >>> [item.tag for item in dots]
+        ['rect', 'circle', 'circle']
+        """
+        self._expand_for(child)
+        return super().insert(index, child)
+
+    def remove(self, child: Any = None) -> None:
+        """Remove a child, expanding the batch first, or with no argument remove the batch from its parent.
+
+        Parameters
+        ----------
+        child : Element or str, optional
+            The child to remove. Defaults to None, which removes the batch itself.
+
+        Raises
+        ------
+        ValueError
+            If the child is not present, or the batch has no parent.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> dots = svg.batch.circles([0, 10, 20], 0, 2)
+        >>> dots.remove(dots[0])
+        >>> len(dots)
+        2
+        """
+        if child is not None:
+            self._expand_for(child)
+        super().remove(child)
 
     def __len__(self) -> int:
         return self._count if self._columns is not None else len(self.items)
@@ -381,7 +587,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
             return self
         order = np.argsort(-self._item_z if reverse else self._item_z, kind="stable")
         self._columns = {name: frozen(column[order]) for name, column in self._columns.items()}
-        for name in ("_item_z", "_matrix", "_content"):
+        for name in ("_item_z", "_matrix", "_content", "_pick"):
             if self.__dict__.get(name) is not None:
                 vars(self)[name] = frozen(self.__dict__[name][order])
         bump()

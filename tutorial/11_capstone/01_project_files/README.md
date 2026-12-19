@@ -57,7 +57,7 @@ svg.Document.open(built[0])
 ['01_book_club-link.svg', '01_book_club-square.svg']
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Project files" width="480"></p>
 
 The words live in a data file, not in the code, so changing them needs no Python. Write new words into
 `assets/data/post.toml`.
@@ -73,7 +73,7 @@ link_card = project.build(["svg"])[0]
 svg.Document.open(link_card)
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Project files" width="480"></p>
 
 The colors live in `theme.toml`. Change the palette there and every card follows.
 
@@ -92,7 +92,7 @@ svg.Document.open(next(path for path in cards if path.name.endswith("link.svg"))
 ['01_book_club-link.svg', '01_book_club-square.svg', '01_book_club-link.png', '01_book_club-square.png']
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Project files" width="480"></p>
 
 Both cards, the wide link preview and the square post, come from one component that lays itself out from
 the page size. Here they are side by side, each scaled to 315 units tall, the square 20 units right of the
@@ -107,7 +107,7 @@ both.add(square).scale(315 / 1080).right_of(left, gap=20)
 both
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Project files" width="480"></p>
 
 Save the picture. Open `01_book_club` in your editor and run `svgwriter preview` inside it to keep going.
 Next: [11.2 Logo](../02_logo/) makes an app logo and every icon file it needs.

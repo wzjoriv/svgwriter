@@ -21,7 +21,7 @@ from ._constants import (
 from ._pptx_connect import connector, drawn_ids, glue, is_wire, line_end
 from ._pptx_guides import page_guides, slide_guides
 from ._pptx_shapes import Place, freeform, glue_targets, picture
-from ._pptx_textbox import equation_box, text_frame, textbox
+from ._pptx_textbox import equation_box, text_frame, text_layers, textbox
 from ._stable import stable_zip, stamp_properties
 
 if TYPE_CHECKING:
@@ -90,8 +90,9 @@ def write_pptx(documents: list[Document], *, effect_scale: float | None = None) 
                 animated.attach(shape, item.source)
                 glue_targets(glued, shape, item.source)
         for run in scene.texts:
-            shape = textbox(slide, run, place)
-            animated.attach(shape, run.source)
+            for layer in text_layers(run):
+                shape = textbox(slide, layer, place)
+                animated.attach(shape, run.source)
             glue_targets(glued, shape, run.source)
         for box in boxes:
             shape = text_frame(slide, box, place)

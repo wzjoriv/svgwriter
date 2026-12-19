@@ -28,7 +28,7 @@ from ._constants import (
 )
 from ._drawingml import _a
 from ._pptx_guides import read_slide_guides
-from ._pptx_outline_read import outline
+from ._pptx_outline_read import _custom_path, outline
 from ._pptx_text_read import read_text_body
 from ._pptx_timing_read import read_timing, read_triggers
 
@@ -128,6 +128,7 @@ def _read_shape(parent: Any, shape: Any, drawn: dict[int, list[Any]]) -> None:
     if hasattr(shape, "image"):
         pixels = Pixels.decode(shape.image.blob)
         element = Image(pixels.rgba(), left, top, width, height, preserve_aspect_ratio="none")
+        _clip_picture(element, shape, left, top, width, height)
     else:
         element = _outline(shape, left, top, width, height)
     if element is not None:
@@ -142,6 +143,17 @@ def _read_shape(parent: Any, shape: Any, drawn: dict[int, list[Any]]) -> None:
             text.rotate(shape.rotation, about=(left + width / 2, top + height / 2))
         parent.add(text)
         drawn.setdefault(shape.shape_id, []).append(text)
+
+
+def _clip_picture(image: Any, shape: Any, left: float, top: float, width: float, height: float) -> None:
+    """Clip *image* to the custom geometry of its picture *shape*, when it has one."""
+    from ....model.elements.shapes import Path
+
+    properties = getattr(shape._element, "spPr", None)
+    geometry = properties.find(_a("custGeom")) if properties is not None else None
+    data = _custom_path(geometry, left, top, width, height) if geometry is not None else None
+    if data is not None:
+        image.clip(Path(data[0] if isinstance(data, list) else data))
 
 
 def _link(shape: Any) -> str | None:

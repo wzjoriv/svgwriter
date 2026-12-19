@@ -207,7 +207,7 @@ explainer = Explainer()
 explainer
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 1 of Make a short explainer video" width="480"></p>
 
 `explainer.at(seconds)` shows one moment with both halves applied. Here is each beat in turn: the point at
 its angle, its height, the wave half drawn and the finished curve.
@@ -220,7 +220,7 @@ for index, seconds in enumerate((9.0, 13.0, 19.0, 25.5)):
 beats
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 2 of Make a short explainer video" width="480"></p>
 
 ## Render the video
 
@@ -243,7 +243,7 @@ Each frame is an image. `video[i]` is frame `i`, and `video.at(seconds)` the fra
 video.at(20.0)
 ```
 
-<p align="center"><img src="outputs/17-1.png" alt="Output of cell 17" width="480"></p>
+<p align="center"><img src="outputs/17-1.png" alt="Figure 3 of Make a short explainer video" width="480"></p>
 
 ## Cut it
 
@@ -271,7 +271,7 @@ thumbnail.text("Sine waves in 30 seconds", x=WIDTH / 2, y=42, font_size=24, text
 thumbnail
 ```
 
-<p align="center"><img src="outputs/21-1.png" alt="Output of cell 21" width="480"></p>
+<p align="center"><img src="outputs/21-1.png" alt="Figure 4 of Make a short explainer video" width="480"></p>
 
 ## Play it inside a drawing
 
@@ -288,7 +288,7 @@ page.text("A 30-second explainer", x=WIDTH + 24, y=138, font_size=14).as_role("s
 page
 ```
 
-<p align="center"><img src="outputs/23-1.png" alt="Output of cell 23" width="480"></p>
+<p align="center"><img src="outputs/23-1.png" alt="Figure 5 of Make a short explainer video" width="480"></p>
 
 `explainer.save("explainer.mp4")` writes the video (`.webm`, `.mov` and `.gif` too); it is already
 rendered, so it is copied out at once. `svg.video.clear_cache()` forgets the rendered videos.

@@ -95,6 +95,28 @@ def test_resolved_sheets_are_removed_so_inline_values_keep_winning():
     assert computed(rect, "fill") == "red"
 
 
+def test_inline_values_keep_winning_when_resolved_inside_frozen_rules():
+    from svgwriter.model.attributes.rules import frozen_rules, rules_of
+
+    rect = svg.Rect(0, 0, 1, 1, class_="a", style="fill:red")
+    root = svg.Svg(svg.StyleTag(".a { fill: blue }"), rect)
+    with frozen_rules():
+        assert len(rules_of(root)) == 1
+        resolve_styles(root)
+        assert computed(rect, "fill") == "red"
+
+
+@pytest.mark.parametrize("role", ["box", "raised"])
+def test_own_text_weight_beats_its_role_in_raster_output(role: str) -> None:
+    def ink(weight: int) -> float:
+        doc = svg.Document(200, 60, theme="light")
+        doc += svg.text("Forest", x=5, y=30, font_weight=weight).as_role("caption")
+        doc += svg.rect(0, 40, 10, 10).as_role(role)    # "raised" has a theme effect
+        return float(doc.rasterize(scale=2)[..., 3].sum())
+
+    assert ink(900) > ink(400) * 1.1
+
+
 def test_resolve_styles_can_keep_the_css_next_to_the_attributes():
     root = svg.Svg(svg.StyleTag(".a { fill: blue; stroke: green }"),
                    svg.Rect(0, 0, 1, 1, class_="a", style="fill:red", stroke="black"))

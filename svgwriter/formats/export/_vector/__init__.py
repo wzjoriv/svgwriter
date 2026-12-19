@@ -145,6 +145,9 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         from ._pdf_layers import merged_layers
 
         data = merged_layers(data, plans)
+    from ._pdf_sampling import image_sampling, with_sampling
+
+    data = with_sampling(data, image_sampling(pages))
     from ._pdf_cmyk import kept_images
 
     press = target is not None and target.space == "CMYK"

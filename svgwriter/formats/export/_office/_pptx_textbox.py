@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 import struct
 import warnings
+from dataclasses import replace
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 from xml.sax.saxutils import escape
@@ -33,9 +34,40 @@ from ._constants import (
 from ._drawingml import _a
 
 if TYPE_CHECKING:
+    from ...._internal._flat._text_runs import TextRun as PlacedRun
     from ._layout import Equation, TextBox
     from ._pptx_paragraphs import TextParagraph, TextRun
     from ._pptx_shapes import Place
+
+
+def text_layers(run: PlacedRun) -> list[PlacedRun]:
+    """*run* as the runs to draw back to front: an outline-only copy under a fill-only one when its stroke goes first.
+
+    PowerPoint always draws a text outline over its fill, so ``paint-order: stroke`` takes two text boxes.
+
+    Parameters
+    ----------
+    run : TextRun
+        A flattened text run.
+
+    Returns
+    -------
+    list of TextRun
+        *run* alone, or its outline and its fill.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._flat._text_runs import text_runs
+    >>> from svgwriter.formats.export._office._pptx_textbox import text_layers
+    >>> doc = svg.Document(60, 20)
+    >>> _ = doc.text("a", x=0, y=15, fill="gold", stroke="navy", attrs={"paint-order": "stroke"})
+    >>> [(layer.fill, layer.stroke) for layer in text_layers(text_runs(doc)[0])]
+    [(None, Color('navy')), (Color('gold'), None)]
+    """
+    if not run.stroke_first or run.fill is None or run.stroke is None or run.stroke_width <= 0:
+        return [run]
+    return [replace(run, fill=None), replace(run, stroke=None, stroke_width=0.0, stroke_first=False)]
 
 
 def textbox(slide: Any, run: Any, place: Place) -> Any:
@@ -72,6 +104,8 @@ def textbox(slide: Any, run: Any, place: Place) -> Any:
             fill = font.color._color._xClr  # noqa: SLF001 - python-pptx exposes no text alpha
             alpha = fill.makeelement(_a("alpha"), {"val": str(round(run.opacity * ALPHA_SCALE))})
             fill.append(alpha)
+    if run.fill is None:
+        text_run._r.get_or_add_rPr().insert(0, text_run._r.makeelement(_a("noFill"), {}))  # noqa: SLF001
     if run.stroke is not None and run.stroke_width > 0:
         _outline(text_run._r.get_or_add_rPr(), run, place.scale)  # noqa: SLF001 - python-pptx exposes no text outline
     return box
