@@ -2185,7 +2185,8 @@ converts.</p>
 <dt class="sig sig-object py" id="svgwriter.ops.union">
 <span class="sig-name descname"><span class="pre">union</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">others</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Geometry" title="svgwriter.types.Geometry"><span class="pre">Geometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><span class="pre">PathData</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/ops/boolean.html#union"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.ops.union" title="Link to this definition">¶</a></dt>
 <dd><p>Area covered by any of the outlines.</p>
-<p>With a single outline this simplifies it.</p>
+<p>With a single outline this simplifies it. Many outlines merge pairwise in a balanced tree,
+so the cost grows close to linearly with their number.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

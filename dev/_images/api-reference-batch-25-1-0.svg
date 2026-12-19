@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="87.3282" viewBox="-5.8042 -10 45.8042 20" version="1.1">
+  <style id="s1e17f3_svgwriter-theme" type="text/css">.s1e17f3_role-shape { fill:#0f766e;stroke:none }</style>
+  <g>
+    <defs>
+      <polygon id="s1e17f3_polygon1" points="0,-4 1.1756,-1.618 3.8042,-1.2361 1.9021,0.618 2.3511,3.2361 0,2 -2.3511,3.2361 -1.9021,0.618 -3.8042,-1.2361 -1.1756,-1.618" class="s1e17f3_role-shape" fill="#0f766e" stroke="none"/>
+      <polygon id="s1e17f3_polygon2" points="0,-4 1,-1.7321 3.4641,-2 2,0 3.4641,2 1,1.7321 0,4 -1,1.7321 -3.4641,2 -2,0 -3.4641,-2 -1,-1.7321" class="s1e17f3_role-shape" fill="#0f766e" stroke="none"/>
+      <polygon id="s1e17f3_polygon3" points="0,-4 0.7654,-1.8478 2.8284,-2.8284 1.8478,-0.7654 4,0 1.8478,0.7654 2.8284,2.8284 0.7654,1.8478 0,4 -0.7654,1.8478 -2.8284,2.8284 -1.8478,0.7654 -4,0 -1.8478,-0.7654 -2.8284,-2.8284 -0.7654,-1.8478" class="s1e17f3_role-shape" fill="#0f766e" stroke="none"/>
+    </defs>
+    <use xlink:href="#s1e17f3_polygon1" transform="translate(0 0.382)"/>
+    <use xlink:href="#s1e17f3_polygon3" transform="translate(10) scale(0.5)"/>
+    <use xlink:href="#s1e17f3_polygon2" transform="translate(20)"/>
+    <use xlink:href="#s1e17f3_polygon3" transform="matrix(2 0 0 2 30 0)"/>
+  </g>
+</svg>

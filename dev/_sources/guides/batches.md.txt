@@ -29,12 +29,14 @@ flattened in order.
 | Factory | Items |
 | --- | --- |
 | `svg.batch.circles(cx, cy, r)` | `<circle>` |
+| `svg.batch.ellipses(cx, cy, rx, ry)` | `<ellipse>` |
 | `svg.batch.points(x, y, size=2)` | dots: circles of diameter `size` |
 | `svg.batch.rects(x, y, width, height, rx=None, ry=None)` | `<rect>` |
 | `svg.batch.lines(x1, y1, x2, y2)` | `<line>` |
-| `svg.batch.polylines(points, closed=False)` | `<polyline>` (`<polygon>` when closed), any vertex count each |
-| `svg.batch.texts(text, x, y)` | `<text>`; the strings broadcast too |
-| `svg.batch.instances(shape, x, y, angle=0, scale=1)` | `<use>` copies of any element |
+| `svg.batch.polylines(points)` | `<polyline>`, any vertex count each |
+| `svg.batch.polygons(points)` | `<polygon>`, any vertex count each |
+| `svg.batch.texts(text, x=0, y=0)` | `<text>`; the strings broadcast too |
+| `svg.batch.instances(shape, x, y, angle=0, scale=1, pick=None)` | `<use>` copies of any element; given a list of shapes, `pick` chooses each copy's |
 
 Every other keyword is an SVG attribute in Python spelling, with one value for all items or an array
 with one value per item:
@@ -55,11 +57,13 @@ makes overlapping dots darker, as it would for separate shapes.
 
 ## Colors and colormaps
 
-`fill`, `stroke` and the other color attributes take one paint, a list of colors, or an `(N, 3)` or
-`(N, 4)` array: floats in `0..1` or integers in `0..255`, with alpha written as `fill-opacity` or
+`fill`, `stroke` and the other color attributes take one paint, a list of colors (names, hex text or
+`svg.Color` objects such as `svg.colors.tomato`), a `Color` array, or an `(N, 3)` or `(N, 4)` array: floats in `0..1` or integers in `0..255`, with alpha written as `fill-opacity` or
 `stroke-opacity`. `svg.batch.colormap(name, values, vmin=None, vmax=None)` turns data into such an array
 from a built-in perceptual map (`viridis`, `plasma`, `inferno`, `magma`, `cividis`, `turbo`, `grays`;
-`svg.batch.colormaps()` lists them):
+`svg.batch.colormaps()` lists them). A gradient or pattern applies to the whole batch: pass one, not one per
+item. For named colors and mixing whole ramps of colors (`svg.colors.red.mix("blue", t)`), see
+[Colors and images](colors-and-images.md):
 
 ```python
 import numpy as np
@@ -73,8 +77,8 @@ print(swatches.column("fill")[:3].tolist())
 
 ## Transforming and restyling
 
-`translate`, `rotate` and `scale` take broadcast arguments too and move each item on its own; rotation
-and scaling pivot about each item's center (a text's anchor point, an instance's placed anchor) unless
+`translate`, `rotate`, `scale`, `skew`, `flip_x` and `flip_y` take broadcast arguments too and move
+each item on its own; rotation, scaling and skewing pivot about each item's center (a text's anchor point, an instance's placed anchor) unless
 `about=(x, y)` gives pivots. `set` restyles every item, with the same rules as the factories, and
 `column(name)` reads one attribute for all items (`column("transform")` is an `(N, 6)` array of
 matrices).
@@ -92,13 +96,28 @@ field.set(opacity=np.linspace(1, 0.3, n))
 print(field.bbox)
 ```
 
+`batch.to_path()` joins every item's outline into one `<path>` without merging them (fast, a few
+milliseconds per thousand items), and `batch.union()` merges them into one outline without overlaps.
+
+The 3D transforms (`rotate_x`, `rotate_y`, `rotate_z`, `translate_z`, `scale_z`, `perspective`...) act
+on the whole batch's `<g>` instead and take one value; given one value per item they raise an error
+naming the per-item transforms. To turn items in 3D one by one, expand the batch and call them on each
+item.
+
 The batch's own `<g>` transform is `batch.matrix`, and roles style the whole batch: `batch.as_role("dot")`.
 
 ## Items, expanding and animation
 
 A batch stays *compact* (`batch.compact`) until an item is needed as an element: `batch[i]`, iteration,
 `batch.items` or `batch.expand()` turn the columns into real child elements, which then edit like any
-other. Batch methods keep working afterwards, item by item.
+other. Batch methods keep working afterwards, item by item. Adding a drawn child (`append`, `insert`,
+`+=`) or removing one expands the batch too, so the new child draws above the items; a title or an
+animation of the `<g>` keeps it compact.
+
+Queries see the items: `doc.root.find_all("circle")`, `find(svg.Circle)` and `iter("circle")` expand
+each compact batch whose items match and return them, ready to edit. Queries for other elements leave
+batches compact, and a plain `iter()` over every element visits the batch's `<g>` but not its compact
+items.
 
 ```python
 import svgwriter as svg

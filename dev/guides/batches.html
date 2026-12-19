@@ -480,23 +480,29 @@ flattened in order.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.circles(cx,</span> <span class="pre">cy,</span> <span class="pre">r)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;circle&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.points(x,</span> <span class="pre">y,</span> <span class="pre">size=2)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.ellipses(cx,</span> <span class="pre">cy,</span> <span class="pre">rx,</span> <span class="pre">ry)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;ellipse&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.points(x,</span> <span class="pre">y,</span> <span class="pre">size=2)</span></code></p></td>
 <td><p>dots: circles of diameter <code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.rects(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">rx=None,</span> <span class="pre">ry=None)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.rects(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">rx=None,</span> <span class="pre">ry=None)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;rect&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.lines(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.lines(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;line&gt;</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.polylines(points,</span> <span class="pre">closed=False)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&lt;polyline&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;polygon&gt;</span></code> when closed), any vertex count each</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.polylines(points)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;polyline&gt;</span></code>, any vertex count each</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.texts(text,</span> <span class="pre">x,</span> <span class="pre">y)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.polygons(points)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;polygon&gt;</span></code>, any vertex count each</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.texts(text,</span> <span class="pre">x=0,</span> <span class="pre">y=0)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>; the strings broadcast too</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.instances(shape,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">angle=0,</span> <span class="pre">scale=1)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> copies of any element</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.instances(shape,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">angle=0,</span> <span class="pre">scale=1,</span> <span class="pre">pick=None)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> copies of any element; given a list of shapes, <code class="docutils literal notranslate"><span class="pre">pick</span></code> chooses each copy’s</p></td>
 </tr>
 </tbody>
 </table>
@@ -521,11 +527,13 @@ makes overlapping dots darker, as it would for separate shapes.</p>
 </section>
 <section id="colors-and-colormaps">
 <h2>Colors and colormaps<a class="headerlink" href="#colors-and-colormaps" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code> and the other color attributes take one paint, a list of colors, or an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> or
-<code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">4)</span></code> array: floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> or integers in <code class="docutils literal notranslate"><span class="pre">0..255</span></code>, with alpha written as <code class="docutils literal notranslate"><span class="pre">fill-opacity</span></code> or
+<p><code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code> and the other color attributes take one paint, a list of colors (names, hex text or
+<code class="docutils literal notranslate"><span class="pre">svg.Color</span></code> objects such as <code class="docutils literal notranslate"><span class="pre">svg.colors.tomato</span></code>), a <code class="docutils literal notranslate"><span class="pre">Color</span></code> array, or an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> or <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">4)</span></code> array: floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> or integers in <code class="docutils literal notranslate"><span class="pre">0..255</span></code>, with alpha written as <code class="docutils literal notranslate"><span class="pre">fill-opacity</span></code> or
 <code class="docutils literal notranslate"><span class="pre">stroke-opacity</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.batch.colormap(name,</span> <span class="pre">values,</span> <span class="pre">vmin=None,</span> <span class="pre">vmax=None)</span></code> turns data into such an array
 from a built-in perceptual map (<code class="docutils literal notranslate"><span class="pre">viridis</span></code>, <code class="docutils literal notranslate"><span class="pre">plasma</span></code>, <code class="docutils literal notranslate"><span class="pre">inferno</span></code>, <code class="docutils literal notranslate"><span class="pre">magma</span></code>, <code class="docutils literal notranslate"><span class="pre">cividis</span></code>, <code class="docutils literal notranslate"><span class="pre">turbo</span></code>, <code class="docutils literal notranslate"><span class="pre">grays</span></code>;
-<code class="docutils literal notranslate"><span class="pre">svg.batch.colormaps()</span></code> lists them):</p>
+<code class="docutils literal notranslate"><span class="pre">svg.batch.colormaps()</span></code> lists them). A gradient or pattern applies to the whole batch: pass one, not one per
+item. For named colors and mixing whole ramps of colors (<code class="docutils literal notranslate"><span class="pre">svg.colors.red.mix(&quot;blue&quot;,</span> <span class="pre">t)</span></code>), see
+<a class="reference internal" href="colors-and-images.html"><span class="std std-doc">Colors and images</span></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -541,8 +549,8 @@ from a built-in perceptual map (<code class="docutils literal notranslate"><span
 </section>
 <section id="transforming-and-restyling">
 <h2>Transforming and restyling<a class="headerlink" href="#transforming-and-restyling" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">translate</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate</span></code> and <code class="docutils literal notranslate"><span class="pre">scale</span></code> take broadcast arguments too and move each item on its own; rotation
-and scaling pivot about each item’s center (a text’s anchor point, an instance’s placed anchor) unless
+<p><code class="docutils literal notranslate"><span class="pre">translate</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">skew</span></code>, <code class="docutils literal notranslate"><span class="pre">flip_x</span></code> and <code class="docutils literal notranslate"><span class="pre">flip_y</span></code> take broadcast arguments too and move
+each item on its own; rotation, scaling and skewing pivot about each item’s center (a text’s anchor point, an instance’s placed anchor) unless
 <code class="docutils literal notranslate"><span class="pre">about=(x,</span> <span class="pre">y)</span></code> gives pivots. <code class="docutils literal notranslate"><span class="pre">set</span></code> restyles every item, with the same rules as the factories, and
 <code class="docutils literal notranslate"><span class="pre">column(name)</span></code> reads one attribute for all items (<code class="docutils literal notranslate"><span class="pre">column(&quot;transform&quot;)</span></code> is an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">6)</span></code> array of
 matrices).</p>
@@ -561,13 +569,25 @@ matrices).</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-batches-3-0.svg" />
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">batch.to_path()</span></code> joins every item’s outline into one <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> without merging them (fast, a few
+milliseconds per thousand items), and <code class="docutils literal notranslate"><span class="pre">batch.union()</span></code> merges them into one outline without overlaps.</p>
+<p>The 3D transforms (<code class="docutils literal notranslate"><span class="pre">rotate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_y</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_z</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_z</span></code>, <code class="docutils literal notranslate"><span class="pre">scale_z</span></code>, <code class="docutils literal notranslate"><span class="pre">perspective</span></code>…) act
+on the whole batch’s <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> instead and take one value; given one value per item they raise an error
+naming the per-item transforms. To turn items in 3D one by one, expand the batch and call them on each
+item.</p>
 <p>The batch’s own <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> transform is <code class="docutils literal notranslate"><span class="pre">batch.matrix</span></code>, and roles style the whole batch: <code class="docutils literal notranslate"><span class="pre">batch.as_role(&quot;dot&quot;)</span></code>.</p>
 </section>
 <section id="items-expanding-and-animation">
 <h2>Items, expanding and animation<a class="headerlink" href="#items-expanding-and-animation" title="Link to this heading">¶</a></h2>
 <p>A batch stays <em>compact</em> (<code class="docutils literal notranslate"><span class="pre">batch.compact</span></code>) until an item is needed as an element: <code class="docutils literal notranslate"><span class="pre">batch[i]</span></code>, iteration,
 <code class="docutils literal notranslate"><span class="pre">batch.items</span></code> or <code class="docutils literal notranslate"><span class="pre">batch.expand()</span></code> turn the columns into real child elements, which then edit like any
-other. Batch methods keep working afterwards, item by item.</p>
+other. Batch methods keep working afterwards, item by item. Adding a drawn child (<code class="docutils literal notranslate"><span class="pre">append</span></code>, <code class="docutils literal notranslate"><span class="pre">insert</span></code>,
+<code class="docutils literal notranslate"><span class="pre">+=</span></code>) or removing one expands the batch too, so the new child draws above the items; a title or an
+animation of the <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> keeps it compact.</p>
+<p>Queries see the items: <code class="docutils literal notranslate"><span class="pre">doc.root.find_all(&quot;circle&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">find(svg.Circle)</span></code> and <code class="docutils literal notranslate"><span class="pre">iter(&quot;circle&quot;)</span></code> expand
+each compact batch whose items match and return them, ready to edit. Queries for other elements leave
+batches compact, and a plain <code class="docutils literal notranslate"><span class="pre">iter()</span></code> over every element visits the batch’s <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> but not its compact
+items.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>

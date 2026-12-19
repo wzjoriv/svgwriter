@@ -540,7 +540,8 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">union</span><span class="p">(</span><span class="n">first</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="o">*</span><span class="n">others</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Area covered by any of the outlines.</span>
 
-<span class="sd">    With a single outline this simplifies it.</span>
+<span class="sd">    With a single outline this simplifies it. Many outlines merge pairwise in a balanced tree,</span>
+<span class="sd">    so the cost grows close to linearly with their number.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -573,15 +574,18 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">others</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">simplify</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
-    <span class="n">builder</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">OpBuilder</span><span class="p">()</span>
     <span class="n">operands</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">others</span><span class="p">):</span>
         <span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span> <span class="o">=</span> <span class="n">geometry_data</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
         <span class="n">operands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-        <span class="n">builder</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span><span class="o">=</span><span class="n">evenodd</span><span class="p">),</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathOp</span><span class="o">.</span><span class="n">kUnion_PathOp</span><span class="p">)</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"skia could not compute the union of these outlines"</span><span class="p">)</span>
+        <span class="n">paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span><span class="o">=</span><span class="n">evenodd</span><span class="p">))</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">merged</span> <span class="o">=</span> <span class="p">[</span><span class="n">skia</span><span class="o">.</span><span class="n">Op</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathOp</span><span class="o">.</span><span class="n">kUnion_PathOp</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">paths</span><span class="p">[::</span><span class="mi">2</span><span class="p">],</span> <span class="n">paths</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">merged</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"skia could not compute the union of these outlines"</span><span class="p">)</span>
+        <span class="n">paths</span> <span class="o">=</span> <span class="n">merged</span> <span class="o">+</span> <span class="n">paths</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="p">:]</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">paths</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">_checked</span><span class="p">(</span><span class="n">from_skia</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="n">operands</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">)</span></div>
 
 
