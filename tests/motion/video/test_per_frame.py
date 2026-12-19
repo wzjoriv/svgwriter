@@ -177,3 +177,81 @@ class TestBuiltins:
         scene.snapshot(1.0).export("png")
         assert scene.box.matrix.map(20, 20).x == pytest.approx(20)
         assert scene.box.matrix.decompose().angle == pytest.approx(90)
+
+
+def widen(element: svg.Element, progress: float, *, extra: float = 10.0) -> None:
+    element.width = 20 + extra * progress
+
+
+class TestProgress:
+    def width(self, scene: svg.Scene, seconds: float) -> float:
+        return float(str(scene.snapshot(seconds).root[-1].get("width")))
+
+    def test_detected_once_at_registration(self) -> None:
+        from svgwriter._internal._presets import takes_progress
+
+        assert takes_progress(widen) and not takes_progress(sway)
+        svg.registry.animation(widen, per_frame=True)
+        try:
+            assert widen.progress is True
+        finally:
+            svg.registry.animation.unregister("widen")
+
+    def test_default_duration_and_clamping(self) -> None:
+        scene = Stage()
+        scene.attach(scene.box, widen)
+        assert [self.width(scene, t) for t in (0.0, 0.5, 1.0, 3.0)] == [20.0, 25.0, 30.0, 30.0]
+
+    def test_begin_duration_and_ease(self) -> None:
+        scene = Stage()
+        scene.attach(scene.box, widen, begin=0.5, duration=0.25, ease="ease-in")  # type: ignore[call-arg]
+        assert self.width(scene, 0.0) == 20.0 and self.width(scene, 0.5) == 20.0
+        assert 20.0 < self.width(scene, 0.625) < 25.0
+        assert self.width(scene, 0.75) == self.width(scene, 1.0) == 30.0
+
+    def test_options_pass_through(self) -> None:
+        scene = Stage()
+        scene.attach(scene.box, widen, extra=40)
+        assert self.width(scene, 1.0) == 60.0
+
+    def test_by_name_shows_the_keywords(self) -> None:
+        svg.registry.animation(widen, per_frame=True)
+        try:
+            scene = Stage()
+            motion = scene.box.animate.widen(duration=0.5)
+            assert list(inspect.signature(motion.widen).parameters) == ["extra", "begin", "duration", "ease"]
+            assert self.width(scene, 0.5) == 30.0
+        finally:
+            svg.registry.animation.unregister("widen")
+
+    def test_seconds_animations_keep_duration_as_an_option(self) -> None:
+        def slide(element: svg.Element, seconds: float, *, duration: float = 1.0) -> None:
+            element.width = 20 + duration * seconds
+
+        scene = Stage()
+        scene.attach(scene.box, slide, duration=4)
+        assert self.width(scene, 0.5) == 22.0
+
+
+class TestSnapshotProgress:
+    def test_equals_seconds(self) -> None:
+        a, b = Stage(), Stage()
+        a.attach(a.box, widen)
+        b.attach(b.box, widen)
+        assert a.snapshot(progress=0.5).root[-1].get("width") == b.snapshot(0.5).root[-1].get("width")
+
+    def test_both_or_neither_raises(self) -> None:
+        with pytest.raises(ValueError, match="seconds or progress"):
+            Stage().snapshot(1.0, progress=0.5)
+        with pytest.raises(ValueError, match="seconds or progress"):
+            Stage().snapshot()
+
+    def test_out_of_range_and_no_duration(self) -> None:
+        with pytest.raises(ValueError, match="0 to 1"):
+            Stage().snapshot(progress=1.5)
+
+        class Open(svg.Scene):
+            width, height = 10, 10
+
+        with pytest.raises(ValueError, match="duration"):
+            Open().snapshot(progress=0.5)
