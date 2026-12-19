@@ -152,6 +152,8 @@ __all__ = [
     "TRAILER_INFO_RE",
     "TRAILER_SIZE_RE",
     "XREF_ENTRY_RE",
+    "PDF_DESTINATION_KEY",
+    "PDF_JUMP_KEY",
     "PDF_LINK_KEY",
     "PDF_MAX_DEPTH",
     "PDF_TOKEN_RE",
@@ -498,6 +500,8 @@ BRACKETS: Final = {"(": ")", "[": "]", "{": "}"}
 BRACKET_RE: Final = re.compile(r"[{}\[\]()]")
 """Any bracket, so text without one is split at its commas directly."""
 PDF_LINK_KEY: Final = "SkAnnotationKey_URL"
+PDF_DESTINATION_KEY: Final = "SkAnnotationKey_Define_Named_Dest"
+PDF_JUMP_KEY: Final = "SkAnnotationKey_Link_Named_Dest"
 LINK_SLACK: Final = 1.0
 """User units an element may reach past a PDF link rectangle and still be read as inside the link."""
 BASE_ANCHORS: Final = {"base west": "start", "base": "middle", "base east": "end"}
