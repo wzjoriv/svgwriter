@@ -133,7 +133,7 @@ def _customize(root: Path, preset: str) -> None:
 
 
 def test_every_builtin_preset_is_covered() -> None:
-    assert set(OUTPUTS) <= set(svg.project.presets.list())
+    assert set(OUTPUTS) <= set(svg.Project.presets.list())
     assert set(HOOKS) == set(presets) == set(OUTPUTS)
 
 

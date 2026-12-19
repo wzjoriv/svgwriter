@@ -1,4 +1,4 @@
-"""Built-in per-frame animations: Python motion a :class:`~svgwriter.Scene` runs before every frame.
+"""Built-in per-frame animations: Python motion a :class:`~svgwriter.video.Scene` runs before every frame.
 
 Each one starts from the element's :attr:`~svgwriter.Element.home` and moves it relative to that, about its
 anchor, so it never drifts. Attach one by name (``element.animate.wiggle()``) or typed
@@ -8,7 +8,7 @@ Example
 -------
 >>> import svgwriter as svg
 >>> from svgwriter.motion.video.per_frame import wiggle
->>> class Alarm(svg.Scene):
+>>> class Alarm(svg.video.Scene):
 ...     width, height, duration = 40, 40, 1.0
 ...     def build(self, doc):
 ...         self.bell = self.attach(doc.rect(10, 10, 20, 20), wiggle, angle=15)
@@ -54,7 +54,7 @@ def wiggle(element: Transformable, seconds: float, *, angle: float = WIGGLE_ANGL
     Examples
     --------
     >>> import svgwriter as svg
-    >>> class Bell(svg.Scene):
+    >>> class Bell(svg.video.Scene):
     ...     width, height, duration = 40, 40, 1.0
     ...     def build(self, doc):
     ...         self.bell = doc.rect(10, 10, 20, 20).animate.wiggle(angle=10, period=1).element
@@ -85,7 +85,7 @@ def bob(element: Transformable, seconds: float, *, height: float = BOB_HEIGHT,
     Examples
     --------
     >>> import svgwriter as svg
-    >>> class Balloon(svg.Scene):
+    >>> class Balloon(svg.video.Scene):
     ...     width, height, duration = 40, 40, 2.0
     ...     def build(self, doc):
     ...         self.balloon = doc.circle(20, 20, 6).animate.bob().element
@@ -116,7 +116,7 @@ def breathe(element: Transformable, seconds: float, *, amount: float = BREATHE_A
     Examples
     --------
     >>> import svgwriter as svg
-    >>> class Heart(svg.Scene):
+    >>> class Heart(svg.video.Scene):
     ...     width, height, duration = 40, 40, 2.0
     ...     def build(self, doc):
     ...         self.heart = doc.circle(20, 20, 10).animate.breathe(amount=0.5).element

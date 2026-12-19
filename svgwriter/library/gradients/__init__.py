@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._presets import GRADIENTS, browsing, catalogue
+from ..._internal._presets import GRADIENTS, browsing, catalog
 from . import _library  # noqa: F401
 
 if TYPE_CHECKING:
@@ -27,5 +27,5 @@ if TYPE_CHECKING:
 __all__ = ["get", "list", "swatches", "blend", "iridescent", "mesh", "metallic", "ocean", "sunset", "theme"]
 
 GRADIENTS.seal()
-__getattr__, __dir__ = catalogue(GRADIENTS, __name__)
+__getattr__, __dir__ = catalog(GRADIENTS, __name__)
 list, get, swatches = browsing(GRADIENTS, __name__)

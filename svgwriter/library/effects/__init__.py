@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._presets import EFFECTS, browsing, catalogue
+from ..._internal._presets import EFFECTS, browsing, catalog
 from . import _elements, _looks, _materials  # noqa: F401
 
 if TYPE_CHECKING:
@@ -54,5 +54,5 @@ __all__ = [
 ]
 
 EFFECTS.seal()
-__getattr__, __dir__ = catalogue(EFFECTS, __name__)
+__getattr__, __dir__ = catalog(EFFECTS, __name__)
 list, get, swatches = browsing(EFFECTS, __name__)

@@ -169,7 +169,7 @@ class TestEncoding:
         assert written == target and target.stat().st_size > 0
 
     def test_png_path_writes_numbered_frames(self, tmp_path: Path) -> None:
-        written = svg.Scene(_doc()).save(tmp_path / "intro.png", fps=4, duration=0.75, renderer=gray_array)
+        written = svg.video.Scene(_doc()).save(tmp_path / "intro.png", fps=4, duration=0.75, renderer=gray_array)
         assert written.name == "intro_%04d.png"
         assert sorted(p.name for p in tmp_path.glob("intro_*.png")) == ["intro_0000.png", "intro_0001.png", "intro_0002.png"]
 
@@ -179,7 +179,7 @@ class TestEncoding:
 
     def test_ffmpeg_failure_is_reported(self, tmp_path: Path) -> None:
         with pytest.raises(svg.errors.FFmpegError, match="ffmpeg exited"):
-            svg.Scene(_doc()).save(tmp_path / "missing-dir" / "x.mkv", fps=5, duration=0.4, renderer=solid_png)
+            svg.video.Scene(_doc()).save(tmp_path / "missing-dir" / "x.mkv", fps=5, duration=0.4, renderer=solid_png)
 
     def test_renderer_error_stops_ffmpeg(self) -> None:
         def broken(document: svg.Document, seconds: float) -> bytes:
@@ -192,7 +192,7 @@ class TestEncoding:
         assert not [path for path in cache_folder().iterdir() if "partial" in path.name]
 
     def test_scene_update_is_rendered(self, tmp_path: Path) -> None:
-        class Grow(svg.Scene):
+        class Grow(svg.video.Scene):
             width, height, fps, duration = 16, 12, 6, 0.5
 
             def build(self, doc):
@@ -202,7 +202,7 @@ class TestEncoding:
                 self.dot.r = 2 + 8 * seconds
 
         target = Grow().save(tmp_path / "grow.gif")
-        footage = svg.Footage(target)
+        footage = svg.video.Footage(target)
         assert len(footage) == 3 and footage.width == 16
         assert (footage[-1].rgba()[..., 1] < 0.5).sum() > (footage[0].rgba()[..., 1] < 0.5).sum()
 
@@ -210,7 +210,7 @@ class TestEncoding:
         doc = _doc()
         doc.root.find(svg.Circle).animate.fade_in(duration=0.5)
         written = doc.save(tmp_path / "fade.webm", fps=6)
-        assert written == tmp_path / "fade.webm" and svg.Footage(written).fps == 6
+        assert written == tmp_path / "fade.webm" and svg.video.Footage(written).fps == 6
         assert doc.export("mp4", fps=6)[4:8] == b"ftyp"
         assert svg.formats.writer("clip.mov").name == "video"
 
@@ -233,7 +233,7 @@ class TestCache:
         assert _doc().to_video(fps=8, duration=0.5, renderer=counting).path != first.path
 
     def test_scene_hash_follows_update(self) -> None:
-        class Move(svg.Scene):
+        class Move(svg.video.Scene):
             width, height, fps, duration = 16, 12, 4, 0.5
             speed = 1.0
 
@@ -262,7 +262,7 @@ class TestCache:
 SCENE = '''
 import svgwriter as svg
 
-class Grow(svg.Scene):
+class Grow(svg.video.Scene):
     width, height, fps, duration = 16, 12, 4, 1.0
     renderer = "tests.motion.video.test_video:solid_png"
 
@@ -295,7 +295,7 @@ class TestAnimateCommand:
         empty = tmp_path / "empty.py"
         empty.write_text("x = 1\n", encoding="utf-8")
         assert main(["animate", str(empty)]) == 1
-        assert "defines no svgwriter.Scene" in capsys.readouterr().err
+        assert "defines no svgwriter.video.Scene" in capsys.readouterr().err
 
     def test_out_needs_one_scene(self, script: Path, capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["animate", str(script), "-o", "x.gif"]) == 1
@@ -347,7 +347,7 @@ class TestRenderAndOutlineCommands:
 
 
 def test_scene_at_combines_per_frame_animations_update_and_smil() -> None:
-    class Mixed(svg.Scene):
+    class Mixed(svg.video.Scene):
         width, height = 20, 20
 
         def build(self, doc):
@@ -388,4 +388,4 @@ def test_video_format_is_timed_and_needs_a_duration_for_a_still() -> None:
 
 @needs_ffmpeg
 def test_still_document_saves_as_video_with_a_duration(tmp_path: Path) -> None:
-    assert len(svg.Footage(_doc().save(tmp_path / "still.mp4", fps=4, duration=0.5))) == 2
+    assert len(svg.video.Footage(_doc().save(tmp_path / "still.mp4", fps=4, duration=0.5))) == 2

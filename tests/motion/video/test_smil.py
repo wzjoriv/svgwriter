@@ -39,7 +39,7 @@ def test_values_keytimes_discrete_and_repeat():
 def test_colors_set_transform_and_motion():
     doc, ball = _ball()
     ball.append(svg.Animate(attribute_name="fill", from_="red", to="blue", dur=2))
-    ball.append(svg.Set(attribute_name="stroke", to="black", begin=1))
+    ball.append(svg.elements.Set(attribute_name="stroke", to="black", begin=1))
     ball.append(svg.AnimateTransform(type="rotate", from_="0 50 20", to="90 50 20", dur=2))
     frame = doc.snapshot(1.0)[0]
     assert frame.get("fill") == "#800080" and frame.get("stroke") == "black"

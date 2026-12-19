@@ -475,7 +475,7 @@ class TestPageLengths:
     pytest.param(lambda: svg.Group(), id="group"),
     pytest.param(lambda: svg.Text(""), id="text"),
     pytest.param(lambda: svg.A(href="#x"), id="link"),
-    pytest.param(lambda: svg.Switch(), id="switch"),
+    pytest.param(lambda: svg.elements.Switch(), id="switch"),
 ])
 def test_nothing_to_measure_gives_no_box(empty) -> None:
     element = empty().translate(5, 5)

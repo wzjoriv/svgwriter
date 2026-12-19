@@ -8,6 +8,6 @@ Colors and paints. The named colors, `as_color` and `convert_array` live in
    :members:
    :inherited-members: Drawable
 
-.. autoclass:: svgwriter.PaintKeyword
+.. autoclass:: svgwriter.types.PaintKeyword
    :members:
 ```

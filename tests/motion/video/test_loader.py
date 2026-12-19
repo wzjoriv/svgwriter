@@ -12,7 +12,7 @@ SCRIPT = '''
 import svgwriter as svg
 from svgwriter.motion.video import Scene as Imported
 
-class _Base(svg.Scene):
+class _Base(svg.video.Scene):
     width = height = 8
 
 class Intro(_Base):

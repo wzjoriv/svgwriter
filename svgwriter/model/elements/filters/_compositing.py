@@ -28,6 +28,7 @@ if TYPE_CHECKING:
         FontVariations,
         OpticalSizing,
         PaintLike,
+        PaintOrder,
     )
     from .._behavior import XmlSpace
     from ..core import AttrValue, Element
@@ -43,7 +44,7 @@ class BlendMode(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.BlendMode.MULTIPLY.value
+    >>> svg.types.BlendMode.MULTIPLY.value
     'multiply'
     """
 
@@ -71,7 +72,7 @@ class CompositeOperator(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.CompositeOperator.ATOP.value
+    >>> svg.types.CompositeOperator.ATOP.value
     'atop'
     """
 
@@ -97,7 +98,7 @@ class FeBlend(TwoInputs, tag="feBlend"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeBlend(svg.BlendMode.MULTIPLY, in_="SourceGraphic", in2="shade"))
+    >>> str(svg.elements.FeBlend(svg.types.BlendMode.MULTIPLY, in_="SourceGraphic", in2="shade"))
     '<feBlend in="SourceGraphic" in2="shade" mode="multiply"/>'
     """
 
@@ -158,6 +159,7 @@ class FeBlend(TwoInputs, tag="feBlend"):
         font_optical_sizing: OpticalSizing | None = None,
         font_kerning: FontKerning | None = None,
         font_variant_ligatures: FontVariantLigatures | None = None,
+        paint_order: PaintOrder | None = None,
         glyph_orientation_horizontal: float | str | None = None,
         glyph_orientation_vertical: float | str | None = None,
         image_rendering: str | None = None,
@@ -193,7 +195,7 @@ class FeBlend(TwoInputs, tag="feBlend"):
         ----------
         mode, in2, in_, result, x, y, width, height
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
             The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -221,7 +223,7 @@ class FeBlend(TwoInputs, tag="feBlend"):
             alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,
             color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color,
             flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
-            font_optical_sizing, font_kerning, font_variant_ligatures, glyph_orientation_horizontal,
+            font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
             glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
             marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
             stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode
@@ -247,7 +249,7 @@ class FeComposite(TwoInputs, tag="feComposite"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeComposite(svg.CompositeOperator.IN))
+    >>> str(svg.elements.FeComposite(svg.types.CompositeOperator.IN))
     '<feComposite operator="in"/>'
     """
 
@@ -312,6 +314,7 @@ class FeComposite(TwoInputs, tag="feComposite"):
         font_optical_sizing: OpticalSizing | None = None,
         font_kerning: FontKerning | None = None,
         font_variant_ligatures: FontVariantLigatures | None = None,
+        paint_order: PaintOrder | None = None,
         glyph_orientation_horizontal: float | str | None = None,
         glyph_orientation_vertical: float | str | None = None,
         image_rendering: str | None = None,
@@ -347,7 +350,7 @@ class FeComposite(TwoInputs, tag="feComposite"):
         ----------
         operator, k1, k2, k3, k4, in2, in_, result, x, y, width, height
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
             The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -375,7 +378,7 @@ class FeComposite(TwoInputs, tag="feComposite"):
             alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,
             color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color,
             flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
-            font_optical_sizing, font_kerning, font_variant_ligatures, glyph_orientation_horizontal,
+            font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
             glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
             marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
             stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode

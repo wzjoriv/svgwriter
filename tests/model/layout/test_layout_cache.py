@@ -45,7 +45,7 @@ def test_reading_every_child_arranges_each_group_once(arranged):
 
 def test_settled_still_holds_the_arrangement(arranged):
     grid, keys = keyboard(20)
-    with svg.layout.settled(grid):
+    with svg.ops.settled(grid):
         boxes = [key.bbox for key in keys]
     assert len(arranged) == 21 and boxes == fresh_boxes(grid)
 
@@ -147,7 +147,7 @@ def test_a_role_font_size_follows_the_document_theme():
 
 def test_a_change_inside_settled_is_not_remembered_as_settled():
     grid, keys = keyboard(4)
-    with svg.layout.settled(grid):
+    with svg.ops.settled(grid):
         _ = keys[0].bbox
         keys[0][1].width = 300
     assert keys[1].bbox == fresh_boxes(grid)[1]

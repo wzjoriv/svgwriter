@@ -292,7 +292,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         Returns
         -------
         Element
-            The copy :meth:`Scene.attach <svgwriter.Scene.attach>` took.
+            The copy :meth:`Scene.attach <svgwriter.video.Scene.attach>` took.
 
         Raises
         ------
@@ -306,7 +306,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Hop(svg.Scene):
+        >>> class Hop(svg.video.Scene):
         ...     width, height, duration = 40, 40, 1.0
         ...     def build(self, doc):
         ...         self.dot = doc.circle(20, 30, 4).animate.bob(height=10).element

@@ -107,7 +107,7 @@ class LayoutArranging(LayoutChildren):
 
         See Also
         --------
-        svgwriter.layout.settle : Arrange every layout in a tree.
+        svgwriter.ops.settle : Arrange every layout in a tree.
 
         Examples
         --------

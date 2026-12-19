@@ -59,7 +59,9 @@ if TYPE_CHECKING:
 
     from .document import Document
     from .model.elements import PathOperand
-    from .model.elements.animation import Ease
+    from .model.elements.animation import (
+        Ease,
+    )
     from .model.elements.core import Element
     from .model.elements.text import Character, CharacterRange
     from .model.pathdata.data import PathData
@@ -118,6 +120,7 @@ __all__ = [
     "OpticalSizing",
     "PaddingLike",
     "PaintLike",
+    "PaintOrder",
     "PaletteSource",
     "PathDataLike",
     "PathLike",
@@ -214,7 +217,7 @@ StyleLike: TypeAlias = _Style | Mapping[str, object] | str
 MarkerOrient: TypeAlias = float | Literal["auto"]
 """A marker orientation: degrees or ``"auto"``."""
 FilterLike: TypeAlias = _Filter | _FilterPrimitive
-"""A filter operand: a whole :class:`~svgwriter.Filter` or one primitive (``svg.FeGaussianBlur(3)``)."""
+"""A filter operand: a whole :class:`~svgwriter.Filter` or one primitive (``svg.elements.FeGaussianBlur(3)``)."""
 BlendModeName: TypeAlias = _BlendModeName
 """A CSS blend mode name (``"multiply"``, ``"screen"``, ...), for ``mix_blend_mode=`` and filter blends."""
 Operator: TypeAlias = _CompositeOperator | _BlendMode | str
@@ -246,6 +249,12 @@ LigatureKeyword: TypeAlias = Literal[
     "normal", "none", "common-ligatures", "no-common-ligatures", "discretionary-ligatures",
     "no-discretionary-ligatures", "historical-ligatures", "no-historical-ligatures", "contextual", "no-contextual"]
 """One ``font-variant-ligatures`` keyword."""
+PaintOrder: TypeAlias = Literal[
+    "normal", "fill", "stroke", "markers", "fill stroke", "fill markers", "stroke fill", "stroke markers",
+    "markers fill", "markers stroke", "fill stroke markers", "fill markers stroke", "stroke fill markers",
+    "stroke markers fill", "markers fill stroke", "markers stroke fill"]
+"""``paint-order``: which of fill, stroke and markers paints first (``"stroke"`` puts the outline under the fill,
+for outlined text); the parts left out follow in their usual order."""
 FontVariantLigatures: TypeAlias = LigatureKeyword | Sequence[LigatureKeyword]
 """``font-variant-ligatures``: ``"normal"`` draws the font's common and contextual ligatures (``fi``, ``ffl``),
 ``"none"`` none; a list of keywords picks each kind (``["common-ligatures", "discretionary-ligatures"]``)."""
@@ -319,12 +328,30 @@ InterpolatorFunction: TypeAlias = Callable[[Any, Any, float], Any]
 """An interpolator (``svg.registry.interpolator``): blends two values at a fraction from 0 to 1."""
 
 
+_CLASSES: dict[str, str] = {
+    **dict.fromkeys(("Accumulate", "Additive", "AnimationFill", "CalcMode", "Restart", "TransformType"),
+                    "model.elements.animation"),
+    **dict.fromkeys(("EventStart", "Motion", "TextDecoration", "XmlSpace"), "model.elements"),
+    **dict.fromkeys(("BlendMode", "Channel", "ColorMatrixType", "CompositeOperator", "EdgeMode", "MorphologyOperator",
+                     "StandardInput", "TransferType", "TurbulenceType"), "model.elements.filters"),
+    **dict.fromkeys(("Align", "MeetOrSlice", "IRI", "FuncIRI", "StyleSheet"), "model.attributes"),
+    "PaintKeyword": "model.color",
+    "Quantity": "model.units",
+    "Strictness": "_internal._enums",
+}
+"""The keyword enums and value classes that annotate inputs (``svg.types.BlendMode``), loaded on first use."""
+
+
 def __getattr__(name: str) -> Any:
-    """Build the aliases that need numpy or the animation elements on first use."""
-    if name == "PointsLike":
+    """Build the aliases that need numpy or the animation elements, and load the enums, on first use."""
+    if name in _CLASSES:
+        import importlib
+
+        value: Any = getattr(importlib.import_module(f".{_CLASSES[name]}", __package__), name)
+    elif name == "PointsLike":
         import numpy as np
 
-        value: Any = np.ndarray | Sequence[Sequence[float]]
+        value = np.ndarray | Sequence[Sequence[float]]
     elif name == "EaseLike":
         from .model.elements.animation import Ease
 
@@ -338,4 +365,4 @@ def __getattr__(name: str) -> Any:
 
 from ._internal._namespace import public_dir as _public_dir  # noqa: E402
 
-__dir__ = _public_dir(globals(), ("EaseLike", "PointsLike"))
+__dir__ = _public_dir(globals(), ("EaseLike", "PointsLike", *_CLASSES))

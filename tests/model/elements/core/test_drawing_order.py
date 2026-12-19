@@ -122,7 +122,7 @@ def test_z_is_python_side():
 
 
 def test_light_z_stays_an_attribute():
-    light = svg.FePointLight(1, 2, 3)
+    light = svg.elements.FePointLight(1, 2, 3)
     assert light.z == 3
     light.z = 5
     assert 'z="5"' in str(light)
@@ -194,4 +194,4 @@ def test_z_keyword_sets_the_depth_except_on_lights():
     rect = svg.rect(width=1, height=1, z=3)
     assert rect.z == 3 and "z=" not in str(rect)
     assert svg.group(z=-1).z == -1 and svg.circle(0, 0, 1, z=2).z == 2
-    assert 'z="3"' in str(svg.FePointLight(1, 2, 3)) and 'z="4"' in str(svg.FeSpotLight(z=4))
+    assert 'z="3"' in str(svg.elements.FePointLight(1, 2, 3)) and 'z="4"' in str(svg.elements.FeSpotLight(z=4))

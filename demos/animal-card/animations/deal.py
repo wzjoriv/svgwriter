@@ -4,7 +4,7 @@ import svgwriter as svg
 
 
 @svg.registry.animation
-def deal(motion: svg.Motion, *, drop: float = 40, duration: float = 0.8, begin: float = 0) -> svg.Motion:
+def deal(motion: svg.types.Motion, *, drop: float = 40, duration: float = 0.8, begin: float = 0) -> svg.types.Motion:
     """Fall *drop* units into place over *duration* seconds while fading in, and stay there."""
     element = motion.element
     element.append(svg.AnimateTransform("translate", attribute_name="transform", additive="sum",

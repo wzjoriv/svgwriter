@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any, Final
 import tomlkit
 
 from ..._internal._constants import ENTRY_POINT_PREFIX
-from ..._internal._registry import Catalogue, Registry
+from ..._internal._registry import Catalog, Registry
 from ...errors import ProjectError
 from ._config import check_size
 from ._constants import (
@@ -58,7 +58,7 @@ class Preset:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.project.presets.get("poster").extends
+    >>> svg.Project.presets.get("poster").extends
     'blank'
     """
 
@@ -79,8 +79,8 @@ class ProjectPresets(Registry[Preset]):
     --------
     >>> import svgwriter as svg, tempfile
     >>> with tempfile.TemporaryDirectory() as folder:
-    ...     preset = svg.registry.project_preset.register(svg.project.Preset("badge", "A round badge", folder, "blank"))
-    ...     print("badge" in svg.project.presets.list())
+    ...     preset = svg.registry.project_preset.register(svg.Project.Preset("badge", "A round badge", folder, "blank"))
+    ...     print("badge" in svg.Project.presets.list())
     ...     _ = svg.registry.project_preset.unregister("badge")
     True
     """
@@ -97,7 +97,7 @@ class ProjectPresets(Registry[Preset]):
 PROJECT_PRESETS: Final = ProjectPresets("preset", group=ENTRY_POINT_PREFIX + "project_preset",
                                         adds="svg.registry.project_preset")
 """The project preset registry, ``svg.registry.project_preset``."""
-presets: Final[Catalogue[Preset]] = Catalogue(PROJECT_PRESETS)
+presets: Final[Catalog[Preset]] = Catalog(PROJECT_PRESETS)
 """Every project preset by name, built-in and registered; ``svgwriter presets`` lists them."""
 
 

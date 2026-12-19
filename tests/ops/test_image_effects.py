@@ -16,20 +16,20 @@ def test_plain_image_is_unchanged():
 
 
 def test_blur_spreads_beyond_the_image_up_to_the_filter_region():
-    pixels = _render(filter=svg.Filter(svg.FeGaussianBlur(4)))
+    pixels = _render(filter=svg.Filter(svg.elements.FeGaussianBlur(4)))
     assert pixels[30, 19, 1] < 0.95
     assert pixels[30, 17, 1] == pytest.approx(1)
 
 
 def test_saturate_zero_turns_gray():
-    pixels = _render(filter=svg.Filter(svg.FeColorMatrix(type="saturate", values=0)))
+    pixels = _render(filter=svg.Filter(svg.elements.FeColorMatrix(type="saturate", values=0)))
     red, green, blue, _ = pixels[30, 30]
     assert red == pytest.approx(green, abs=0.02) == pytest.approx(blue, abs=0.02)
 
 
 def test_offset_and_merge_graph():
-    shadow = svg.FeOffset(5, 5, in_="SourceAlpha")
-    pixels = _render(filter=svg.Filter(svg.FeMerge(shadow, "SourceGraphic")))
+    shadow = svg.elements.FeOffset(5, 5, in_="SourceAlpha")
+    pixels = _render(filter=svg.Filter(svg.elements.FeMerge(shadow, "SourceGraphic")))
     assert pixels[41, 41, :3].sum() < 0.3
 
 
@@ -41,7 +41,7 @@ def test_mask_keeps_only_the_masked_part():
 
 
 def test_arithmetic_composite_defaults_to_the_source_graphic():
-    pixels = _render(filter=svg.Filter(svg.FeComposite(operator="arithmetic", k2=0.5, k3=0.5)))
+    pixels = _render(filter=svg.Filter(svg.elements.FeComposite(operator="arithmetic", k2=0.5, k3=0.5)))
     assert pixels[30, 30].tolist() == pytest.approx([1, 0, 0, 1], abs=0.02)
 
 

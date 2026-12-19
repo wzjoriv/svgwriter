@@ -6,7 +6,7 @@ import re
 import pytest
 
 import svgwriter as svg
-from svgwriter import aliases
+from svgwriter import _aliases as aliases
 from svgwriter.model.elements import Element, ElementFactory, GraphicsContainer
 from tests.conftest import roundtrip, wellformed
 
@@ -21,7 +21,7 @@ SHORTCUTS_PLACED = {
     "text": (("hi",), {"x": 3, "y": 4}, svg.Text),
     "group": ((), {"opacity": 0.5}, svg.Group),
     "link": ((), {"href": "https://example.org"}, svg.A),
-    "switch": ((), {}, svg.Switch),
+    "switch": ((), {}, svg.elements.Switch),
     "use": (("#x",), {"x": 1}, svg.Use),
     "image": (("pic.png", 0, 0, 10, 10), {}, svg.Image),
 }
@@ -32,7 +32,7 @@ SHORTCUTS_DEFINED = {
     "clip_path": ((), {"clip_path_units": "userSpaceOnUse"}, svg.ClipPath),
     "mask": ((), {}, svg.Mask),
     "marker": ((), {"ref_x": 2, "orient": "auto"}, svg.Marker),
-    "filter": ((svg.FeGaussianBlur(2),), {}, svg.Filter),
+    "filter": ((svg.elements.FeGaussianBlur(2),), {}, svg.Filter),
     "symbol": ((), {"view_box": (0, 0, 4, 4)}, svg.Symbol),
 }
 
@@ -53,10 +53,10 @@ class TestAliases:
             assert getattr(aliases, alias) is cls
 
     def test_all_exports_skip_builtin_names(self) -> None:
-        assert "circle" in svg.__all__ and "linear_gradient" in svg.__all__ and "FeGaussianBlur" in svg.__all__
+        assert "circle" in svg.__all__ and "linear_gradient" in svg.__all__ and "FeGaussianBlur" not in svg.__all__
         assert "fe_gaussian_blur" not in svg.__all__ and "font_face" not in svg.__all__ and "Font" not in svg.__all__
         assert "filter" not in svg.__all__ and "set" not in svg.__all__
-        assert svg.filter is svg.Filter and svg.set is svg.Set
+        assert svg.filter is svg.Filter and not hasattr(svg, "Set")
         namespace: dict[str, object] = {}
         exec("from svgwriter import *", namespace)
         assert "filter" not in namespace and builtins.set is set
@@ -124,12 +124,12 @@ class TestDocumentShortcuts:
     def test_style_and_document_text_shortcuts(self) -> None:
         doc = svg.Document(10, 10)
         doc.accessible_title("T")
-        sheet = doc.add_style(svg.StyleSheet().rule("rect", fill="red"))
+        sheet = doc.add_style(svg.types.StyleSheet().rule("rect", fill="red"))
         assert doc.root.children[1] is sheet
         assert str(doc).startswith("<svg") and doc._repr_svg_() == str(doc)
 
     def test_shortcuts_work_on_every_graphics_container(self) -> None:
-        for cls in (svg.Group, svg.Defs, svg.Symbol, svg.Switch, svg.A, svg.ClipPath, svg.Mask, svg.Marker, svg.Pattern, svg.Svg):
+        for cls in (svg.Group, svg.Defs, svg.Symbol, svg.elements.Switch, svg.A, svg.ClipPath, svg.Mask, svg.Marker, svg.Pattern, svg.Svg):
             container = cls()
             assert isinstance(container, GraphicsContainer) and isinstance(container, ElementFactory)
             dot = container.circle(1, 1, 1)

@@ -70,7 +70,7 @@ def animate(source: str, names: tuple[str, ...], output: str | None, extension: 
             fps: float | None, duration: float | None, renderer: str | None, ffmpeg: str | None) -> None:
     """Render scenes to mp4/gif/webm/png frames through ffmpeg.
 
-    SCENE is a scene file (.py), file.py:Name, package.module:Name, or an .svg file. Each svgwriter.Scene
+    SCENE is a scene file (.py), file.py:Name, package.module:Name, or an .svg file. Each svgwriter.video.Scene
     subclass in it (or the NAMES given) is rendered frame by frame and encoded with ffmpeg to <Name>.<format>.
     """
     try:

@@ -24,7 +24,7 @@ class TestAttributeAccess:
         assert g.get("spreadMethod") == "reflect" and u.get("xlink:title") == "t"
 
     def test_reserved_words_use_trailing_underscore(self) -> None:
-        blur = svg.FeGaussianBlur()
+        blur = svg.elements.FeGaussianBlur()
         blur.in_ = "SourceGraphic"
         assert blur.get("in") == "SourceGraphic" and blur.in_ == "SourceGraphic"
 
@@ -82,7 +82,7 @@ class TestReferences:
 
     def test_href_reads_an_xlink_elements_own_link(self) -> None:
         track = svg.Path("M0 0 L1 1", id="track")
-        mpath = svg.MPath(track)
+        mpath = svg.elements.MPath(track)
         assert str(mpath.href) == "#track" and mpath.id is None
         use = svg.Use()
         use.href = track

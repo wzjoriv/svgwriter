@@ -41,7 +41,7 @@ def test_every_preset_has_its_own_readme_or_inherits_one(name: str) -> None:
 
 def test_multi_scene_presets_share_a_base_scene() -> None:
     base = (TEMPLATES / "slides" / "scenes" / "base.py-tpl").read_text(encoding="utf-8")
-    assert "class Slide(svg.Scene)" in base
+    assert "class Slide(svg.video.Scene)" in base
     for scene in (TEMPLATES / "slides" / "scenes").glob("*.py-tpl"):
         if scene.stem.removesuffix(".py") not in ("base", "__init__"):
             assert "(Slide)" in scene.read_text(encoding="utf-8"), scene.name

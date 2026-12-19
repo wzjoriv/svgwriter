@@ -5,7 +5,7 @@ import svgwriter as svg
 MARGIN = 80
 
 
-class LessonSlide(svg.Scene):
+class LessonSlide(svg.video.Scene):
     """A 720p slide at 30 fps on the theme's background, with a fading heading kept in front.
 
     Subclasses set `title` and `subtitle` and draw their content in :meth:`draw`; `speed` scales their clocks.

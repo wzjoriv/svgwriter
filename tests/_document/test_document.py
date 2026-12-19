@@ -230,7 +230,7 @@ def test_from_string_rejects_unknown_formats_and_svg_only_options() -> None:
     with pytest.raises(ValueError, match="no format can read 'nope'"):
         svg.Document.from_string("x", "nope")
     with pytest.raises(TypeError):
-        svg.Document.from_string("flowchart LR\n  A --> B", "mermaid", strictness=svg.Strictness.STRICT)
+        svg.Document.from_string("flowchart LR\n  A --> B", "mermaid", strictness=svg.types.Strictness.STRICT)
 
 
 def test_attribute_typos_suggest() -> None:

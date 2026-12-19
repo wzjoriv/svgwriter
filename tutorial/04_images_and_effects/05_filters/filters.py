@@ -52,8 +52,8 @@ doc
 # for the background.
 
 # %%
-noise = svg.FeTurbulence(0.04, 4, seed=7, type=svg.TurbulenceType.FRACTAL_NOISE)
-paper = svg.Filter(noise, svg.FeColorMatrix.saturate(0), x=0, y=0, width="100%", height="100%")
+noise = svg.elements.FeTurbulence(0.04, 4, seed=7, type=svg.types.TurbulenceType.FRACTAL_NOISE)
+paper = svg.Filter(noise, svg.elements.FeColorMatrix.saturate(0), x=0, y=0, width="100%", height="100%")
 background.update(filter=paper, opacity=0.3)
 doc
 
@@ -62,11 +62,11 @@ doc
 # (`FeSpecularLighting`), the light is kept inside the shape and added to its color: a shiny ball.
 
 # %%
-bump = svg.FeGaussianBlur(4, in_=svg.StandardInput.SOURCE_ALPHA)
-light = svg.FeSpecularLighting(svg.FePointLight(-50, -100, 200), in_=bump, surface_scale=5,
+bump = svg.elements.FeGaussianBlur(4, in_=svg.types.StandardInput.SOURCE_ALPHA)
+light = svg.elements.FeSpecularLighting(svg.elements.FePointLight(-50, -100, 200), in_=bump, surface_scale=5,
                                specular_constant=0.8, specular_exponent=20, lighting_color="white")
-shine = svg.FeComposite(svg.CompositeOperator.IN, in_=light, in2=svg.StandardInput.SOURCE_ALPHA)
-lit = svg.FeComposite(svg.CompositeOperator.ARITHMETIC, in_=svg.StandardInput.SOURCE_GRAPHIC, in2=shine,
+shine = svg.elements.FeComposite(svg.types.CompositeOperator.IN, in_=light, in2=svg.types.StandardInput.SOURCE_ALPHA)
+lit = svg.elements.FeComposite(svg.types.CompositeOperator.ARITHMETIC, in_=svg.types.StandardInput.SOURCE_GRAPHIC, in2=shine,
                       k1=0, k2=1, k3=1, k4=0)
 doc.circle(50, 170, 30, fill="darkorange", filter=svg.Filter(bump, light, shine, lit))
 doc

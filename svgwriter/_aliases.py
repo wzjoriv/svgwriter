@@ -1,14 +1,14 @@
 """
 Lowercase aliases for the top-level element classes.
 
-Filter primitives and the SVG-font elements are reached by their class names only (``svg.FeGaussianBlur``,
-``svg.elements.Font``).
+Filter primitives, the SVG-font elements and the rare or obsolete SVG elements are reached by their class names
+under ``svg.elements`` only (``svg.elements.FeGaussianBlur``, ``svg.elements.Font``, ``svg.elements.Set``).
 
 ``svg.circle`` is ``svg.Circle``, ``svg.linear_gradient`` is
 ``svg.LinearGradient`` and so on: the same class under the SVG-flavored
 snake_case spelling, for code that reads closer to the markup.
 
-``filter`` and ``set`` shadow builtins, so they are attributes of the
+``filter`` shadows a builtin, so it is an attribute of the
 package but left out of ``__all__``; ``from svgwriter import *`` will not
 replace the builtins. ``svg.path`` is the ``Path`` element class and the way
 to build paths (``svg.path().move_to(0, 0).line_to(5, 5)``); path data
@@ -31,7 +31,6 @@ from .model.elements import (
     A,
     Circle,
     ClipPath,
-    ColorProfile,
     Defs,
     Desc,
     Ellipse,
@@ -42,7 +41,6 @@ from .model.elements import (
     LinearGradient,
     Marker,
     Mask,
-    Metadata,
     Path,
     Pattern,
     Polygon,
@@ -52,55 +50,37 @@ from .model.elements import (
     Stop,
     StyleTag,
     Svg,
-    Switch,
     Symbol,
     Title,
     Use,
-    View,
 )
 
 if TYPE_CHECKING:
     from .model.elements import (
-        AltGlyph,
-        AltGlyphDef,
-        AltGlyphItem,
         Animate,
-        AnimateColor,
         AnimateMotion,
         AnimateTransform,
-        GlyphRef,
-        MPath,
-        Set,
         Text,
         TextPath,
-        TRef,
         TSpan,
     )
 
 __all__ = [
     "a",
-    "alt_glyph",
-    "alt_glyph_def",
-    "alt_glyph_item",
     "animate",
-    "animate_color",
     "animate_motion",
     "animate_transform",
     "circle",
     "clip_path",
-    "color_profile",
     "defs",
     "desc",
     "ellipse",
-    "glyph_ref",
     "group",
     "image",
     "line",
     "linear_gradient",
     "marker",
     "mask",
-    "metadata",
-    "mpath",
     "path",
     "pattern",
     "polygon",
@@ -110,21 +90,17 @@ __all__ = [
     "stop",
     "style_tag",
     "svg",
-    "switch",
     "symbol",
     "text",
     "text_path",
     "title",
-    "tref",
     "tspan",
     "use",
-    "view",
 ]
 
 a = A
 circle = Circle
 clip_path = ClipPath
-color_profile = ColorProfile
 defs = Defs
 desc = Desc
 ellipse = Ellipse
@@ -135,7 +111,6 @@ line = Line
 linear_gradient = LinearGradient
 marker = Marker
 mask = Mask
-metadata = Metadata
 path = Path
 pattern = Pattern
 polygon = Polygon
@@ -145,40 +120,22 @@ rect = Rect
 stop = Stop
 style_tag = StyleTag
 svg = Svg
-switch = Switch
 symbol = Symbol
 title = Title
 use = Use
-view = View
 
 if TYPE_CHECKING:
-    alt_glyph = AltGlyph
-    alt_glyph_def = AltGlyphDef
-    alt_glyph_item = AltGlyphItem
     animate = Animate
-    animate_color = AnimateColor
     animate_motion = AnimateMotion
     animate_transform = AnimateTransform
-    glyph_ref = GlyphRef
-    mpath = MPath
-    set = Set
-    tref = TRef
     tspan = TSpan
     text = Text
     text_path = TextPath
 
 _LAZY: dict[str, str] = {
-    "alt_glyph": "AltGlyph",
-    "alt_glyph_def": "AltGlyphDef",
-    "alt_glyph_item": "AltGlyphItem",
     "animate": "Animate",
-    "animate_color": "AnimateColor",
     "animate_motion": "AnimateMotion",
     "animate_transform": "AnimateTransform",
-    "glyph_ref": "GlyphRef",
-    "mpath": "MPath",
-    "set": "Set",
-    "tref": "TRef",
     "tspan": "TSpan",
     "text": "Text",
     "text_path": "TextPath",

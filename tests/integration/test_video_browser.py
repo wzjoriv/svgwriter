@@ -19,7 +19,7 @@ sync_api = pytest.importorskip("playwright.sync_api")
 PIL = pytest.importorskip("PIL.Image")
 
 BLUE = (0.1, 0.5, 0.9)
-RED = svg.FeColorMatrix(type="matrix", values="0 0 0 0 1  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0")
+RED = svg.elements.FeColorMatrix(type="matrix", values="0 0 0 0 1  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0")
 
 
 def _launch(playwright):
@@ -35,7 +35,7 @@ def _launch(playwright):
 @pytest.mark.parametrize("suffix", [".webm", ".mp4"])
 @pytest.mark.parametrize("filtered", [False, True])
 def test_video_plays_over_its_poster(tmp_path, suffix: str, filtered: bool) -> None:
-    svg.Footage.from_array(np.ones((12, 32, 64, 3)) * np.array(BLUE), fps=6).save(tmp_path / f"blue{suffix}")
+    svg.video.Footage.from_array(np.ones((12, 32, 64, 3)) * np.array(BLUE), fps=6).save(tmp_path / f"blue{suffix}")
     doc = svg.Document(100, 50)
     doc.rect(0, 0, 100, 50, fill="white")
     extra: dict[str, Any] = {"filter": doc.filter(RED)} if filtered else {}

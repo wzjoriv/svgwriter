@@ -23,7 +23,7 @@ ring.animate.draw(1.2, begin=0.2)
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="300"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Animation" width="300"></p>
 
 Animations chain: the star fades in, `morph`s into a circle and `tween`s its color at the same time.
 
@@ -35,7 +35,7 @@ star.animate.fade_in(0.4, begin=0.8).morph(svg.circle(80, 90, 30), 1.0, begin=1.
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="300"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Animation" width="300"></p>
 
 `stagger` animates each shape of a group a little after the one before.
 
@@ -47,7 +47,7 @@ dots.animate.stagger("fade_in", step=0.2, duration=0.3, begin=0.6).stagger("grow
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="300"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Animation" width="300"></p>
 
 `spin` turns a shape forever, and `typewriter` reveals text one letter at a time.
 
@@ -60,7 +60,7 @@ caption.animate.typewriter(1.2, begin=1.2)
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="300"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Animation" width="300"></p>
 
 `doc.snapshot(seconds)` is a still picture of any moment: here, after three seconds.
 
@@ -68,7 +68,7 @@ doc
 doc.snapshot(3.0)
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="300"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Animation" width="300"></p>
 
 ## Entrances and loops
 
@@ -116,7 +116,7 @@ presets += svg.Grid(*(svg.VStack(sample(name), svg.text(name, **LABEL), gap=10, 
 presets
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 6 of Animation" width="480"></p>
 
 ## Building blocks
 
@@ -131,13 +131,13 @@ blade.append(svg.AnimateTransform.spin(100, 100, dur=SPEED))
 
 track = blocks.define(svg.path().circle(100, 100, 70))
 dot = blocks.add(svg.circle(8, fill="tomato"))
-dot.append(svg.AnimateMotion(svg.MPath(track), dur=SPEED * 2, repeat_count=float("inf")))
+dot.append(svg.AnimateMotion(svg.elements.MPath(track), dur=SPEED * 2, repeat_count=float("inf")))
 dot.append(svg.Animate(attribute_name="r", values=[6, 10, 6], dur=1, repeat_count=float("inf")))
-dot.append(svg.Set("visibility", "hidden", begin=SPEED * 4, fill=svg.AnimationFill.FREEZE))
+dot.append(svg.elements.Set("visibility", "hidden", begin=SPEED * 4, fill=svg.types.AnimationFill.FREEZE))
 blocks
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="200"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 7 of Animation" width="200"></p>
 
 Save the animated SVG and a small GIF (`fps` and `duration` keep it light).
 Next: [7.2 Per-frame animations](../02_per_frame/) gives shapes motion written in Python.

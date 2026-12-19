@@ -30,7 +30,7 @@ def build(doc, size=20, shape="box"):
         doc.circle(size, size, size, fill="#0ea5e9")
 
 
-class Spin(svg.Scene):
+class Spin(svg.video.Scene):
     duration = 1.0
 
     def build(self, doc):
@@ -251,7 +251,7 @@ def box(doc, side=20, label="Hi"):
 
 
 @svg.widgets.controls(turns=(1, 4))
-class Spin(svg.Scene):
+class Spin(svg.video.Scene):
     duration = 1.0
 
     def __init__(self, turns=1):

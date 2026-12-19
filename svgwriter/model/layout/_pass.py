@@ -97,7 +97,7 @@ def settle(root: Element) -> None:
     >>> import svgwriter as svg
     >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)
     >>> stack = svg.VStack(a, b, gap=5)
-    >>> svg.layout.settle(stack)
+    >>> svg.ops.settle(stack)
     >>> b.matrix.map(0, 0)
     Point(x=0.0, y=15.0)
     """
@@ -135,7 +135,7 @@ def settled(root: Element) -> Generator[None, None, None]:
     --------
     >>> import svgwriter as svg
     >>> stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=5)
-    >>> with svg.layout.settled(stack):
+    >>> with svg.ops.settled(stack):
     ...     stack.bbox.height
     25.0
     """

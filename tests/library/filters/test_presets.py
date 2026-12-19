@@ -250,7 +250,7 @@ class TestGlitch:
 
     def test_no_longer_a_separate_effect(self) -> None:
         assert "glitch" not in svg.effects.__all__ and "glitch" in svg.filters.__all__
-        assert svg.rect(0, 0, 9, 9).effect.glitch().get("filter").element.find(svg.FeOffset) is not None
+        assert svg.rect(0, 0, 9, 9).effect.glitch().get("filter").element.find(svg.elements.FeOffset) is not None
 
 
 def _landscape(look: svg.Filter) -> svg.Document:

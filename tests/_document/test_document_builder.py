@@ -47,7 +47,7 @@ class TestDocument:
 
     def test_writing_context_manager(self, tmp_path: Path) -> None:
         target = tmp_path / "w.svg"
-        with svg.Document.writing(target, width=20, height=20, options=svg.SerializeOptions(pretty=False)) as doc:
+        with svg.Document.writing(target, width=20, height=20, options=svg.io.SerializeOptions(pretty=False)) as doc:
             doc.add(svg.Rect(1, 1, 2, 2))
         text = target.read_text(encoding="utf-8")
         assert text.count("\n") == 1

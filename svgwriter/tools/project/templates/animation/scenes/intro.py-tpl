@@ -9,7 +9,7 @@ MARGIN = 96
 DOTS = 5
 
 
-class Intro(svg.Scene):
+class Intro(svg.video.Scene):
     """Title, rising dots and a progress bar that grows frame by frame."""
 
     size = "video-720p"

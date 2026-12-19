@@ -5,7 +5,7 @@ import svgwriter as svg
 
 def _set(begin: str, end: str | None = None, attribute: str = "fill", to: str = "red") -> svg.Element:
     options = {"end": end} if end else {}
-    return svg.Set(attribute_name=attribute, to=to, begin=begin, **options)
+    return svg.elements.Set(attribute_name=attribute, to=to, begin=begin, **options)
 
 
 def _doc() -> tuple[svg.Document, svg.Element, svg.Element]:

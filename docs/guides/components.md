@@ -318,7 +318,7 @@ In a [scene](scenes-and-video.md) that owns the component, the scene redraws it 
 SVG, HTML or PowerPoint bakes it into SMIL the same way. Setting a parameter in `step` bakes the same:
 
 ```python
-class Fill(svg.Scene):
+class Fill(svg.video.Scene):
     width, height, duration = 120, 20, 1.0
 
     def build(self, doc):

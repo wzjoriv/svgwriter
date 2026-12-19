@@ -3,7 +3,7 @@
 Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
 effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape3d``) and
 materials register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
-the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
+the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
 (``svg.registry.profile(name, path)``), events by a call
@@ -14,13 +14,13 @@ purpose. Registered patterns, filters, gradients, markers and effects join their
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
 built-in ones, and registered themes, renderers and formats join ``svg.themes``, ``svg.renderers`` and
 ``svg.formats``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
-:class:`~svgwriter.Registry`).
+:class:`~svgwriter.registry.Registry`).
 
 Example
 -------
 >>> import svgwriter as svg
 >>> @svg.registry.animation
-... def lift(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
+... def lift(motion: svg.types.Motion, *, height: float = 8) -> svg.types.Motion:
 ...     return motion.translate(0, -height)
 >>> _ = svg.rect(0, 0, 4, 4).animate.lift(height=2)
 >>> "lift" in svg.registry.animation.list()
@@ -34,6 +34,7 @@ from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal import _presets
 from ..._internal._component import COMPONENTS as _COMPONENTS
+from ..._internal._registry import Registry
 from ...model.color import PROFILES as _PROFILES
 from ...model.color import SPACES as _SPACES
 
@@ -58,7 +59,6 @@ shape3d: Final = _presets.SHAPES3D
 material: Final = _presets.MATERIALS
 
 if TYPE_CHECKING:
-    from ..._internal._registry import Registry
     from ...formats import FormatRegistry
     from ...model.theme.theme import THEMES as theme
     from ...motion.video._animation import RENDERERS as renderer
@@ -128,4 +128,4 @@ def __getattr__(name: str) -> Any:
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}{hint}")
 
 
-__dir__ = _public_dir(globals(), _LAZY)
+__dir__ = _public_dir(globals(), _LAZY, hidden=("Registry",))

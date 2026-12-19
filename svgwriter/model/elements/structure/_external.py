@@ -32,7 +32,7 @@ class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
     Parameters
     ----------
     css : str or StyleSheet, optional
-        The style sheet text, or a :class:`~svgwriter.StyleSheet` to render.
+        The style sheet text, or a :class:`~svgwriter.types.StyleSheet` to render.
         Defaults to empty.
     type : str, optional
         Style language. Defaults to ``"text/css"``.
@@ -87,7 +87,7 @@ class StyleTag(CoreAttributes, tag="style", content=ContentModel.TEXT):
 
     @property
     def css(self) -> str:
-        """The style sheet text; assign a string or a :class:`~svgwriter.StyleSheet`.
+        """The style sheet text; assign a string or a :class:`~svgwriter.types.StyleSheet`.
 
         Examples
         --------
@@ -120,7 +120,7 @@ class View(FitToViewBox, ExternalResourcesAttribute, CoreAttributes, tag="view",
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.View(id="zoomed", view_box=(0, 0, 50, 50)))
+    >>> str(svg.elements.View(id="zoomed", view_box=(0, 0, 50, 50)))
     '<view id="zoomed" viewBox="0 0 50 50"/>'
     """
 
@@ -183,7 +183,7 @@ class ColorProfile(XLinkAttributes, CoreAttributes, tag="color-profile", content
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.ColorProfile("sRGB", "srgb.icc"))
+    >>> str(svg.elements.ColorProfile("sRGB", "srgb.icc"))
     '<color-profile xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="srgb.icc" name="sRGB"/>'
     """
 

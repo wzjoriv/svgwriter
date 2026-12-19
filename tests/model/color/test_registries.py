@@ -165,7 +165,7 @@ def test_unknown_profiles():
         svg.registry.profile("srgb", Profile.srgb())
 
 
-def test_catalogues_browse_and_do_not_register():
+def test_catalogs_browse_and_do_not_register():
     assert svg.colors.spaces.get("oklch") is svg.registry.color_space.get("oklch")
     assert svg.colors.spaces.oklab.channels == ("l", "a", "b")
     assert "coated-cmyk" in svg.colors.profiles

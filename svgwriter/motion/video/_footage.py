@@ -68,7 +68,7 @@ class Footage:
     --------
     >>> import numpy as np
     >>> import svgwriter as svg
-    >>> ramp = svg.Footage.from_array(np.linspace(0, 1, 10)[:, None, None] * np.ones((10, 4, 6)), fps=5)
+    >>> ramp = svg.video.Footage.from_array(np.linspace(0, 1, 10)[:, None, None] * np.ones((10, 4, 6)), fps=5)
     >>> len(ramp), ramp.duration, ramp[2].shape
     (10, 2.0, (4, 6))
     >>> later = ramp.trim(1.0, 2.0)
@@ -76,7 +76,7 @@ class Footage:
     (5, True)
     >>> len(ramp[::2])
     5
-    >>> clip = svg.Footage("talk.mp4")  # doctest: +SKIP
+    >>> clip = svg.video.Footage("talk.mp4")  # doctest: +SKIP
     """
 
     def __init__(self, path: PathLike, *, ffmpeg: str | None = None) -> None:
@@ -124,7 +124,7 @@ class Footage:
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> svg.Footage.from_array(np.zeros((3, 4, 6, 3)), fps=30)
+        >>> svg.video.Footage.from_array(np.zeros((3, 4, 6, 3)), fps=30)
         Footage(<array>, 6x4, 30 fps, 3 frames)
         """
         return cls._view(ArraySource(rgba_stack(frames), fps), None, None, None)
@@ -217,7 +217,7 @@ class Footage:
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> footage = svg.Footage.from_array(np.zeros((30, 2, 2)), fps=10)
+        >>> footage = svg.video.Footage.from_array(np.zeros((30, 2, 2)), fps=10)
         >>> footage.trim(0.5, 1.5).duration, footage.trim(2.0).duration
         (1.0, 1.0)
         """
@@ -242,7 +242,7 @@ class Footage:
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> footage = svg.Footage.from_array(np.arange(4)[:, None, None] / 3 * np.ones((4, 2, 2)), fps=2)
+        >>> footage = svg.video.Footage.from_array(np.arange(4)[:, None, None] / 3 * np.ones((4, 2, 2)), fps=2)
         >>> float(footage.frame(1.2).rgba()[0, 0, 0]), float(footage.frame(9).rgba()[0, 0, 0])
         (0.6666666865348816, 1.0)
         """
@@ -261,7 +261,7 @@ class Footage:
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> svg.Footage.from_array(np.zeros((2, 3, 5)), fps=1).poster.shape
+        >>> svg.video.Footage.from_array(np.zeros((2, 3, 5)), fps=1).poster.shape
         (3, 5)
         """
         return self[0]
@@ -299,7 +299,7 @@ class Footage:
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> svg.Footage.from_array(np.zeros((4, 8, 8)), fps=4).save("dark.gif")  # doctest: +SKIP
+        >>> svg.video.Footage.from_array(np.zeros((4, 8, 8)), fps=4).save("dark.gif")  # doctest: +SKIP
         PosixPath('dark.gif')
         """
         target = Path(path)

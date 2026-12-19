@@ -41,7 +41,7 @@ class ColorMatrixShortcuts:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.FeColorMatrix.saturate(0.5))
+        >>> str(svg.elements.FeColorMatrix.saturate(0.5))
         '<feColorMatrix type="saturate" values="0.5"/>'
         """
         from ._effects import ColorMatrixType
@@ -68,7 +68,7 @@ class ColorMatrixShortcuts:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.FeColorMatrix.hue_rotate(90))
+        >>> str(svg.elements.FeColorMatrix.hue_rotate(90))
         '<feColorMatrix type="hueRotate" values="90"/>'
         """
         from ._effects import ColorMatrixType
@@ -93,7 +93,7 @@ class ColorMatrixShortcuts:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.FeColorMatrix.luminance_to_alpha())
+        >>> str(svg.elements.FeColorMatrix.luminance_to_alpha())
         '<feColorMatrix type="luminanceToAlpha"/>'
         """
         from ._effects import ColorMatrixType
@@ -118,7 +118,7 @@ class ColorMatrixShortcuts:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FeColorMatrix.grayscale().get("type").value
+        >>> svg.elements.FeColorMatrix.grayscale().get("type").value
         'matrix'
         """
         row = (LUMA_RED, LUMA_GREEN, LUMA_BLUE, 0.0, 0.0)

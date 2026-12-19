@@ -2,7 +2,7 @@
 Choice attributes: the keyword sets SVG accepts for ``type``, ``mode``, ``edgeMode``, ``fill-rule``, ...
 
 Every choice attribute takes the Python spelling of a keyword (``"fractal_noise"``, ``"source-alpha"``), the
-exact SVG one (``"fractalNoise"``) or the enum member (``svg.TurbulenceType.FRACTAL_NOISE``), and is written
+exact SVG one (``"fractalNoise"``) or the enum member (``svg.types.TurbulenceType.FRACTAL_NOISE``), and is written
 as the exact SVG keyword.
 """
 
@@ -71,7 +71,8 @@ def _words(key: str, words: Any, tags: Iterable[str] | None = None) -> _Choice:
 
 
 def _build() -> dict[str, tuple[_Choice, ...]]:
-    from ... import (
+    from ..._internal._typing import CoordinateUnits, FillRule, LengthAdjust, LineCap, LineJoin, SpreadMethod
+    from ..elements import (
         Accumulate,
         Additive,
         AnimationFill,
@@ -89,7 +90,6 @@ def _build() -> dict[str, tuple[_Choice, ...]]:
         TurbulenceType,
         XmlSpace,
     )
-    from ..._internal._typing import CoordinateUnits, FillRule, LengthAdjust, LineCap, LineJoin, SpreadMethod
 
     units = ("gradientUnits", "patternUnits", "patternContentUnits", "clipPathUnits", "maskUnits",
              "maskContentUnits", "filterUnits", "primitiveUnits")

@@ -1,6 +1,6 @@
 # Animation export
 
-Scenes, frame rendering, ffmpeg encoding and footage. `svg.Scene`, `svg.Footage` and `svg.Video` are
+Scenes, frame rendering, ffmpeg encoding and footage. `svg.video.Scene`, `svg.video.Footage` and `svg.Video` are
 exported at the top level as well.
 
 ```{eval-rst}

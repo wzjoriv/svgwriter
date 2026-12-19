@@ -26,15 +26,15 @@ import difflib
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._errors import UnknownNameError
-from ..._internal._registry import Catalogue
+from ..._internal._registry import Catalog
 from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, as_color, convert_array, parse_color
 
 __all__ = ["as_color", "convert_array", "get", "list", "profiles", "spaces", "swatches"]
 
-spaces: Catalogue[Any] = Catalogue(SPACES)
+spaces: Catalog[Any] = Catalog(SPACES)
 """Every color space by name, built-in and registered (``svg.colors.spaces.oklch``); add one with
 ``svg.registry.color_space``."""
-profiles: Catalogue[Any] = Catalogue(PROFILES)
+profiles: Catalog[Any] = Catalog(PROFILES)
 """Every ICC profile by name, each answered as a loaded ``lcms2.Profile``; add one with ``svg.registry.profile``."""
 
 if TYPE_CHECKING:

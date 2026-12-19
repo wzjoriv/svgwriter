@@ -83,7 +83,7 @@ def test_a_path_effect_redraws_a_layout_background_at_its_final_size() -> None:
     group = next(element for element in root.iter() if element.tag == "g" and len(element) == 4)
     background = group[0]
     assert background.tag == "path" and "role-card" in str(background.get("class"))
-    with svg.layout.settled(stack):
+    with svg.ops.settled(stack):
         width, height = stack.bbox.width, stack.bbox.height
     box = background.bbox
     assert box.width == pytest.approx(width, abs=4) and box.height == pytest.approx(height, abs=4)

@@ -18,7 +18,7 @@ from svgwriter._internal._registry import Registry
 DOCS = Path(__file__).resolve().parents[3] / "docs"
 KINDS = sorted(svg.registry.__all__)
 
-CATALOGUES: dict[str, Callable[[], Any]] = {
+CATALOGS: dict[str, Callable[[], Any]] = {
     "animation": lambda: svg.animations,
     "callout": lambda: svg.callouts,
     "converter": lambda: svg.converters,
@@ -39,7 +39,7 @@ CATALOGUES: dict[str, Callable[[], Any]] = {
     "path_effect": lambda: svg.path_effects,
     "pattern": lambda: svg.patterns,
     "profile": lambda: svg.colors.profiles,
-    "project_preset": lambda: svg.project.presets,
+    "project_preset": lambda: svg.Project.presets,
     "renderer": lambda: svg.renderers,
     "shape": lambda: svg.paths,
     "size": lambda: svg.sizes,
@@ -54,7 +54,7 @@ NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event",
 
 
 def test_the_tables_cover_every_kind() -> None:
-    assert set(CATALOGUES) == set(KINDS)
+    assert set(CATALOGS) == set(KINDS)
     assert NO_PICTURE <= set(KINDS)
 
 
@@ -66,10 +66,10 @@ def test_registry_entry_point_group_and_hint(kind: str) -> None:
     assert registry.adds == f"svg.registry.{kind}"
 
 
-@pytest.mark.parametrize("kind", sorted(CATALOGUES))
-def test_catalogue_lists_the_registry(kind: str) -> None:
+@pytest.mark.parametrize("kind", sorted(CATALOGS))
+def test_catalog_lists_the_registry(kind: str) -> None:
     registry = getattr(svg.registry, kind)
-    assert set(CATALOGUES[kind]().list()) == set(registry.list())
+    assert set(CATALOGS[kind]().list()) == set(registry.list())
 
 
 @pytest.mark.parametrize("kind", KINDS)
@@ -85,7 +85,7 @@ def test_preview(kind: str) -> None:
     if kind in NO_PICTURE:
         assert not drawn, f"{kind} entries now have a picture; drop the kind from NO_PICTURE"
     elif registry.list():
-        assert drawn, f"no {kind} entry has a picture on its catalogue sheet"
+        assert drawn, f"no {kind} entry has a picture on its catalog sheet"
 
 
 @pytest.mark.parametrize("kind", KINDS)

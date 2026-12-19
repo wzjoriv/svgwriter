@@ -13,7 +13,7 @@ import svgwriter as svg
 from svgwriter._internal._presets import KINDS
 
 
-def _animation(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
+def _animation(motion: svg.types.Motion, *, height: float = 8) -> svg.types.Motion:
     return motion.translate(0, -height)
 
 
@@ -37,7 +37,7 @@ def _path_effect(data: svg.PathData) -> svg.PathData:
     return data
 
 
-class _Converter(svg.Converter):
+class _Converter(svg.formats.Converter):
     def to(self, document: svg.Document) -> str:
         return "converted"
 

@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal._drawable import Drawable
 from ..._internal._generation import bump
-from ..._internal._registry import Catalogue, Registry
+from ..._internal._registry import Catalog, Registry
 from ...errors import ThemeError
 from ..attributes.style import Style, StyleSheet
 from ._constants import (
@@ -52,7 +52,7 @@ def _builtin_themes() -> None:
 
 THEMES: Final[Registry[Theme]] = Registry("theme", _builtin_themes)
 """The theme registry, ``svg.registry.theme``: ``register(theme)``, ``list()``, ``get(name)``, ``unregister(name)``."""
-themes: Final[Catalogue[Theme]] = Catalogue(THEMES)
+themes: Final[Catalog[Theme]] = Catalog(THEMES)
 """Every theme by name, built-in and registered: ``list()``, ``get(name)`` or ``svg.themes.dark``."""
 _NONE: Final = "none"
 _ACTIVE: ContextVar[Theme | None] = ContextVar("svgwriter_theme", default=None)
@@ -349,7 +349,7 @@ class Theme(ThemeFiles, Drawable):
         """Animation defaults: ``duration`` and ``stagger`` (seconds) and ``easing`` (a name).
 
         ``element.animate`` presets use them when the caller gives no ``duration`` or ``ease``, and
-        :meth:`Motion.stagger <svgwriter.Motion.stagger>` when it gives no step; the theme is the element's
+        :meth:`Motion.stagger <svgwriter.types.Motion.stagger>` when it gives no step; the theme is the element's
         document theme, else :meth:`current`.
 
         Examples

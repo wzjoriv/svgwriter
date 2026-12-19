@@ -23,7 +23,7 @@ def registered():
     del sway.per_frame
 
 
-class Stage(svg.Scene):
+class Stage(svg.video.Scene):
     width, height, fps, duration = 40, 40, 4, 1.0
 
     def build(self, doc: svg.Document) -> None:

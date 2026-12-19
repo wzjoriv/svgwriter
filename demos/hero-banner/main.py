@@ -36,7 +36,7 @@ BLOBS = (           # radius, loop width, loop height, turns, phase; the first i
 # `speed` shortens the period, so the loop stays seamless at any speed.
 
 # %%
-class HeroBanner(svg.Scene):
+class HeroBanner(svg.video.Scene):
     """A hero banner: blobs merging and splitting around a large one, beside a headline and a button."""
 
     width, height = 960, 400

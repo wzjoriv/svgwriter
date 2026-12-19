@@ -328,7 +328,7 @@ class AttributeAccess(_Host):
         Raises
         ------
         TypeError
-            If a length, angle or `~svgwriter.Quantity` has the wrong
+            If a length, angle or `~svgwriter.types.Quantity` has the wrong
             dimension for the attribute (``width`` given an area).
         ValueError
             If the attribute is unsupported, a color string is not a valid

@@ -194,7 +194,7 @@ def test_every_preset_takes_ease(preset, args):
 def test_typewriter_and_stagger_follow_the_curve():
     text = svg.Text("abcd", x=0, y=10)
     text.animate.typewriter(1, ease="ease-in")
-    begins = [float(str(span.find(svg.Set).get("begin")).rstrip("s")) for span in text.children]
+    begins = [float(str(span.find(svg.elements.Set).get("begin")).rstrip("s")) for span in text.children]
     assert begins[0] == 0 and begins[2] == pytest.approx(svg.Ease("ease-in").time_of(0.5), abs=1e-6)
     group = svg.Group(svg.rect(0, 0, 1, 1), svg.rect(2, 0, 1, 1))
     group.animate.stagger("fade_in", ease="ease-out")

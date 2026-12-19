@@ -37,7 +37,7 @@ def test_linear_light_filters_keep_dark_shades(primitive):
 def test_transfer_functions_follow_the_spec(functions, expected):
     doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><filter>'
                                    f'<feComponentTransfer>{functions}</feComponentTransfer></filter></svg>')
-    color_filter = transfer_filter(doc.root.find(svg.FeComponentTransfer))
+    color_filter = transfer_filter(doc.root.find(svg.elements.FeComponentTransfer))
     surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(1, 1, skia.kRGBA_F32_ColorType, skia.kPremul_AlphaType))
     paint = skia.Paint(Color4f=skia.Color4f(0.5, 0.5, 0.5, 1.0))
     paint.setColorFilter(color_filter)
@@ -49,7 +49,7 @@ def test_transfer_functions_follow_the_spec(functions, expected):
 def test_transfer_keeps_alpha_unpremultiplied():
     doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><filter><feComponentTransfer>'
                                    '<feFuncR type="gamma" exponent="2"/></feComponentTransfer></filter></svg>')
-    color_filter = transfer_filter(doc.root.find(svg.FeComponentTransfer))
+    color_filter = transfer_filter(doc.root.find(svg.elements.FeComponentTransfer))
     surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(1, 1, skia.kRGBA_F32_ColorType, skia.kPremul_AlphaType))
     paint = skia.Paint(Color4f=skia.Color4f(0.5, 0.5, 0.5, 0.5))
     paint.setBlendMode(skia.BlendMode.kSrc)

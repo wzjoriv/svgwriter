@@ -211,8 +211,9 @@ class ThemeError(ValueError):
     Examples
     --------
     >>> import svgwriter as svg
+    >>> from svgwriter.model.theme import Palette
     >>> try:
-    ...     svg.theme.Palette({"a": "{palette.b}"})
+    ...     Palette({"a": "{palette.b}"})
     ... except svg.errors.ThemeError as error:
     ...     print(error)
     palette.a: unknown reference {palette.b}

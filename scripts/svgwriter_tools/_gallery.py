@@ -63,11 +63,11 @@ GALLERY = {
     "effects": Picture("04_images_and_effects/07_effects", "07_sentence.gif"),
     "goo": Picture("04_images_and_effects/07_effects", "07_goo.gif"),
     "effect_looks": Picture("04_images_and_effects/07_effects", "07_looks.gif"),
-    "pattern_catalogue": Picture("04_images_and_effects/06_presets", "06_patterns.svg"),
-    "gradient_catalogue": Picture("04_images_and_effects/06_presets", "06_gradients.svg"),
-    "filter_catalogue": Picture("04_images_and_effects/06_presets", "06_filters.svg"),
+    "pattern_catalog": Picture("04_images_and_effects/06_presets", "06_patterns.svg"),
+    "gradient_catalog": Picture("04_images_and_effects/06_presets", "06_gradients.svg"),
+    "filter_catalog": Picture("04_images_and_effects/06_presets", "06_filters.svg"),
     "filter_gallery": Picture("04_images_and_effects/06_presets", "06_filter_gallery.svg"),
-    "marker_catalogue": Picture("04_images_and_effects/06_presets", "06_markers.svg", background="white"),
+    "marker_catalog": Picture("04_images_and_effects/06_presets", "06_markers.svg", background="white"),
     "photo_poster": Picture("04_images_and_effects/02_photos", "02_poster.svg"),
 }
 

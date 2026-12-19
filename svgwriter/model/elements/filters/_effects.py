@@ -30,6 +30,7 @@ if TYPE_CHECKING:
         FontVariations,
         OpticalSizing,
         PaintLike,
+        PaintOrder,
     )
     from .._behavior import XmlSpace
     from ..core import AttrValue, Element
@@ -45,7 +46,7 @@ class ColorMatrixType(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.ColorMatrixType.HUE_ROTATE.value
+    >>> svg.types.ColorMatrixType.HUE_ROTATE.value
     'hueRotate'
     """
 
@@ -61,7 +62,7 @@ class EdgeMode(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.EdgeMode.WRAP.value
+    >>> svg.types.EdgeMode.WRAP.value
     'wrap'
     """
 
@@ -76,7 +77,7 @@ class Channel(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.Channel.RED.value
+    >>> svg.types.Channel.RED.value
     'R'
     """
 
@@ -96,7 +97,7 @@ class MorphologyOperator(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.MorphologyOperator.DILATE.value
+    >>> svg.types.MorphologyOperator.DILATE.value
     'dilate'
     """
 
@@ -110,7 +111,7 @@ class TurbulenceType(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.TurbulenceType.FRACTAL_NOISE.value
+    >>> svg.types.TurbulenceType.FRACTAL_NOISE.value
     'fractalNoise'
     """
 
@@ -143,7 +144,7 @@ class FeColorMatrix(ColorMatrixShortcuts, SingleInput, tag="feColorMatrix"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeColorMatrix.saturate(0))
+    >>> str(svg.elements.FeColorMatrix.saturate(0))
     '<feColorMatrix type="saturate" values="0"/>'
     """
 
@@ -204,6 +205,7 @@ class FeColorMatrix(ColorMatrixShortcuts, SingleInput, tag="feColorMatrix"):
         font_optical_sizing: OpticalSizing | None = None,
         font_kerning: FontKerning | None = None,
         font_variant_ligatures: FontVariantLigatures | None = None,
+        paint_order: PaintOrder | None = None,
         glyph_orientation_horizontal: float | str | None = None,
         glyph_orientation_vertical: float | str | None = None,
         image_rendering: str | None = None,
@@ -239,7 +241,7 @@ class FeColorMatrix(ColorMatrixShortcuts, SingleInput, tag="feColorMatrix"):
         ----------
         type, values, in_, result, x, y, width, height
             See the class docstring.
-        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
+        fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, xml_base, xml_lang, xml_space, id, attrs
             The attribute groups of :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -265,7 +267,7 @@ class FeColorMatrix(ColorMatrixShortcuts, SingleInput, tag="feColorMatrix"):
             alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,
             color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color,
             flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings,
-            font_optical_sizing, font_kerning, font_variant_ligatures, glyph_orientation_horizontal,
+            font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
             glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
             marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
             stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode

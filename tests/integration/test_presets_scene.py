@@ -17,7 +17,7 @@ def presets():
         return svg.circle(cx, cy, r, **kwargs)
 
     @svg.registry.animation
-    def integration_pop(motion: svg.Motion, *, duration: float = 1.0) -> svg.Motion:
+    def integration_pop(motion: svg.types.Motion, *, duration: float = 1.0) -> svg.types.Motion:
         return motion.fade_in(duration)
 
     @svg.registry.animation(per_frame=True)
@@ -33,7 +33,7 @@ def presets():
 
 
 def scene(badge):
-    class Card(svg.Scene):
+    class Card(svg.video.Scene):
         size = "integration-card"
         fps = 4
         duration = 1.0

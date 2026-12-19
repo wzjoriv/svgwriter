@@ -41,8 +41,8 @@ def test_unknown_operator_lists_choices():
 
 
 def test_enum_members_are_accepted():
-    assert _resolve_operator(svg.CompositeOperator.XOR) is svg.CompositeOperator.XOR
-    assert _resolve_operator(svg.BlendMode.SCREEN) is svg.BlendMode.SCREEN
+    assert _resolve_operator(svg.types.CompositeOperator.XOR) is svg.types.CompositeOperator.XOR
+    assert _resolve_operator(svg.types.BlendMode.SCREEN) is svg.types.BlendMode.SCREEN
 
 
 def test_broadcast_color_onto_image_and_transparent_stays_zero():

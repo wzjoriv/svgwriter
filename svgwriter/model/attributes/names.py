@@ -16,6 +16,7 @@ __all__ = [
     "EVENT_ATTRIBUTES",
     "LENGTH_ATTRIBUTES",
     "PRESENTATION_ATTRIBUTES",
+    "SVG2_ATTRIBUTES",
     "UNSUPPORTED_ATTRIBUTES",
     "py_name",
     "svg_name",
@@ -77,9 +78,14 @@ CSS_PROPERTIES: Final = frozenset({"font-variation-settings", "font-optical-sizi
                                     "font-variant-ligatures"})
 """CSS properties beyond SVG 1.1 that svgwriter honors; elements keep them in the inline ``style``."""
 
+SVG2_ATTRIBUTES: Final = frozenset({"paint-order"})
+"""SVG 2 presentation attributes svgwriter writes and draws (``paint-order`` in every export)."""
+
 UNSUPPORTED_ATTRIBUTES: Final = EVENT_ATTRIBUTES | {"contentScriptType"}
-KNOWN_ATTRIBUTES: Final = CAMEL_CASE_ATTRIBUTES | PRESENTATION_ATTRIBUTES | PLAIN_ATTRIBUTES | CSS_PROPERTIES
-"""Every SVG 1.1 attribute name svgwriter writes (web-only ones excluded), plus :data:`CSS_PROPERTIES`."""
+KNOWN_ATTRIBUTES: Final = (CAMEL_CASE_ATTRIBUTES | PRESENTATION_ATTRIBUTES | PLAIN_ATTRIBUTES | CSS_PROPERTIES
+                           | SVG2_ATTRIBUTES)
+"""Every SVG 1.1 attribute name svgwriter writes (web-only ones excluded), plus :data:`CSS_PROPERTIES` and
+:data:`SVG2_ATTRIBUTES`."""
 
 _CAMEL_LOOKUP: Final = {
     name.lower(): name for name in CAMEL_CASE_ATTRIBUTES

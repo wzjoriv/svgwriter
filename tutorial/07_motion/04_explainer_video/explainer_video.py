@@ -104,7 +104,7 @@ def angle_at(seconds: float) -> float:
 # each part crossfades into the next.
 
 # %%
-class Explainer(svg.Scene):
+class Explainer(svg.video.Scene):
     width, height = WIDTH, HEIGHT
     fps = 20
     duration = END
@@ -222,7 +222,7 @@ beats
 # %% [markdown]
 # ## Render the video
 #
-# `to_video()` draws every frame and encodes them with ffmpeg. It gives back `svg.Footage`: the video,
+# `to_video()` draws every frame and encodes them with ffmpeg. It gives back `svg.video.Footage`: the video,
 # frame by frame. Rendering is remembered, so asking again for the same scene returns at once; change a
 # color or a caption and it renders anew. Shown on its own in a notebook, `video` plays.
 

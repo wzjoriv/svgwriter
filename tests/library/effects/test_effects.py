@@ -209,7 +209,7 @@ class TestFiltersAsEffects:
     def test_filters_registered_later_answer(self) -> None:
         @svg.registry.filter
         def haze(amount: float = 2.0) -> svg.Filter:
-            return svg.Filter(svg.FeGaussianBlur(amount))
+            return svg.Filter(svg.elements.FeGaussianBlur(amount))
 
         try:
             dot = svg.circle(5, 5, 4).effect("haze", 3)
@@ -218,7 +218,7 @@ class TestFiltersAsEffects:
 
             @svg.registry.filter(name="haze", replace=True)
             def thicker(amount: float = 2.0) -> svg.Filter:
-                return svg.Filter(svg.FeMorphology("dilate", amount))
+                return svg.Filter(svg.elements.FeMorphology("dilate", amount))
 
             assert svg.circle(5, 5, 4).effect.haze().get("filter").element.children[0].tag == "feMorphology"
         finally:
@@ -251,7 +251,7 @@ class TestNeonBuildsOnTheFilter:
     def test_follows_a_replaced_neon_filter(self) -> None:
         @svg.registry.filter(name="neon", replace=True)
         def plain(color: object = None, *, blur: float = 1, **kwargs: Any) -> svg.Filter:
-            return svg.Filter(svg.FeGaussianBlur(blur), **kwargs)
+            return svg.Filter(svg.elements.FeGaussianBlur(blur), **kwargs)
 
         try:
             dot = svg.circle(0, 0, 16).effect.neon(animate=False)
@@ -286,12 +286,12 @@ class TestCombinedLooks:
     def test_retro_print(self) -> None:
         poster = svg.rect(0, 0, 80, 40).effect.retro_print(ink="crimson", seed=2)
         assert poster.fill.element.tag == "pattern"
-        turbulence = poster.get("filter").element.find(svg.FeTurbulence)
+        turbulence = poster.get("filter").element.find(svg.elements.FeTurbulence)
         assert turbulence.get("seed") == 2 and turbulence.find(svg.Animate).get("values") == "2;3;4;5"
 
     def test_spotlight_sweeps(self) -> None:
         stage = svg.rect(0, 0, 80, 40).effect.spotlight_sweep()
-        lamp = stage.get("filter").element.find(svg.FeSpotLight)
+        lamp = stage.get("filter").element.find(svg.elements.FeSpotLight)
         assert {child.get("attributeName") for child in lamp.children} == {"x", "pointsAtX"}
 
     def test_colors_follow_the_theme(self) -> None:

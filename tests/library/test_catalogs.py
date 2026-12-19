@@ -9,15 +9,15 @@ import svgwriter as svg
 from svgwriter._internal._presets import BROWSING
 from tests.conftest import wellformed
 
-CATALOGUES = {"pattern": svg.patterns, "filter": svg.filters, "gradient": svg.gradients, "marker": svg.markers,
+CATALOGS = {"pattern": svg.patterns, "filter": svg.filters, "gradient": svg.gradients, "marker": svg.markers,
               "effect": svg.effects}
-ENTRIES = [(kind, name) for kind, module in CATALOGUES.items() for name in module.__all__
+ENTRIES = [(kind, name) for kind, module in CATALOGS.items() for name in module.__all__
            if name not in BROWSING]
 
 
 def _drawing(kind: str, name: str) -> svg.Document:
     doc = svg.Document(160, 60)
-    preset = getattr(CATALOGUES[kind], name)
+    preset = getattr(CATALOGS[kind], name)
     if kind in ("pattern", "gradient"):
         doc.rect(10, 10, 140, 40, fill=preset())
     elif kind == "filter":
@@ -38,7 +38,7 @@ def _drawing(kind: str, name: str) -> svg.Document:
 class TestEveryPreset:
     def test_listed_and_named(self, kind: str, name: str) -> None:
         assert name in getattr(svg.registry, kind).list()
-        assert getattr(CATALOGUES[kind], name) is getattr(svg.registry, kind).get(name)
+        assert getattr(CATALOGS[kind], name) is getattr(svg.registry, kind).get(name)
 
     def test_writes_wellformed_svg(self, kind: str, name: str) -> None:
         wellformed(_drawing(kind, name).to_string())
@@ -55,12 +55,12 @@ class TestEveryPreset:
         assert (tmp_path / f"out.{extension}").stat().st_size > 0
 
 
-class TestCatalogues:
+class TestCatalogs:
     def test_unknown_name_suggests(self) -> None:
         with pytest.raises(AttributeError, match="did you mean 'stripes'"):
             svg.patterns.stripe  # noqa: B018
 
-    def test_user_presets_join_their_catalogue(self) -> None:
+    def test_user_presets_join_their_catalog(self) -> None:
         @svg.registry.pattern
         def bricks(size: float = 4) -> svg.Pattern:
             return svg.Pattern(svg.rect(0, 0, size, size / 2), width=size, height=size)

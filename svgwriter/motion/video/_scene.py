@@ -88,7 +88,7 @@ class Scene(SceneMotion, SceneOutput):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> class Grow(svg.Scene):
+    >>> class Grow(svg.video.Scene):
     ...     width, height, fps, duration = 40, 40, 4, 1.0
     ...     def build(self, doc):
     ...         self.dot = doc.circle(20, 20, 4, fill="tomato")
@@ -100,11 +100,11 @@ class Scene(SceneMotion, SceneOutput):
     >>> scene.snapshot(0.5).export("png")[:4]
     b'\\x89PNG'
     >>> scene.to_video().save("grow.mp4")  # doctest: +SKIP
-    >>> class Story(svg.Scene):
+    >>> class Story(svg.video.Scene):
     ...     size = "instagram-story"
     >>> Story.width, Story.height
     (1080.0, 1920.0)
-    >>> class Night(svg.Scene):
+    >>> class Night(svg.video.Scene):
     ...     theme = "dark"
     >>> Night().document.theme.name
     'dark'
@@ -141,7 +141,7 @@ class Scene(SceneMotion, SceneOutput):
             raise TypeError(
                 f"{type(self).__name__} defines build(), which draws into a new document of the class's size, so it "
                 f"cannot also take a finished document: create it as {type(self).__name__}() and draw in build(), "
-                "or animate an existing document with svg.Scene(document) and attach per-frame animations")
+                "or animate an existing document with svg.video.Scene(document) and attach per-frame animations")
         if document is None:
             document = (Document(size=self.size, theme=self.theme) if self.size
                         else Document(self.width, self.height, theme=self.theme))
@@ -168,7 +168,7 @@ class Scene(SceneMotion, SceneOutput):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Card(svg.Scene):
+        >>> class Card(svg.video.Scene):
         ...     width, height = 80, 40
         ...     def build(self, doc):
         ...         doc.rect(0, 0, 80, 40, fill="navy")
@@ -191,7 +191,7 @@ class Scene(SceneMotion, SceneOutput):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Slide(svg.Scene):
+        >>> class Slide(svg.video.Scene):
         ...     def build(self, doc):
         ...         self.box = doc.rect(0, 0, 10, 10)
         ...     def step(self, seconds):
@@ -212,7 +212,7 @@ class Scene(SceneMotion, SceneOutput):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Slide(svg.Scene):
+        >>> class Slide(svg.video.Scene):
         ...     width, height, duration = 40, 10, 1.0
         ...     def build(self, doc):
         ...         self.box = doc.rect(0, 0, 10, 10)
@@ -249,7 +249,7 @@ class Scene(SceneMotion, SceneOutput):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Scene().document.root.get("viewBox").width
+        >>> svg.video.Scene().document.root.get("viewBox").width
         640.0
         """
         return self._document
@@ -284,7 +284,7 @@ class Scene(SceneMotion, SceneOutput):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Blank(svg.Scene):
+        >>> class Blank(svg.video.Scene):
         ...     width, height, duration = 8, 6, 1.0
         >>> [(f.width, f.height) for f in Blank().frames(fps=2)]
         [(8, 6), (8, 6)]
@@ -313,7 +313,7 @@ class Scene(SceneMotion, SceneOutput):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> class Grow(svg.Scene):
+        >>> class Grow(svg.video.Scene):
         ...     width, height = 10, 10
         ...     def build(self, doc):
         ...         self.box = doc.rect(0, 0, 1, 1)

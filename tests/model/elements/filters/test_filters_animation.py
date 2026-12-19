@@ -134,39 +134,39 @@ def test_remaining_primitives_serialize() -> None:
 
 
 def test_animation_elements() -> None:
-    fade = svg.Animate.fade(1, 0, dur=2, begin="click", fill=svg.AnimationFill.FREEZE, repeat_count=float("inf"))
+    fade = svg.Animate.fade(1, 0, dur=2, begin="click", fill=svg.types.AnimationFill.FREEZE, repeat_count=float("inf"))
     assert str(fade) == '<animate attributeName="opacity" from="1" to="0" begin="click" dur="2s" repeatCount="indefinite" fill="freeze"/>'
     keyed = svg.Animate(
         attribute_name="x",
         values=[0, 10, 0],
         key_times=(0, 0.5, 1),
         key_splines=[(0.5, 0, 0.5, 1), (0.5, 0, 0.5, 1)],
-        calc_mode=svg.CalcMode.SPLINE,
-        restart=svg.Restart.NEVER,
-        additive=svg.Additive.SUM,
-        accumulate=svg.Accumulate.SUM,
+        calc_mode=svg.types.CalcMode.SPLINE,
+        restart=svg.types.Restart.NEVER,
+        additive=svg.types.Additive.SUM,
+        accumulate=svg.types.Accumulate.SUM,
     )
     text = str(keyed)
     assert 'values="0;10;0"' in text and 'keyTimes="0;0.5;1"' in text
     assert 'keySplines="0.5 0 0.5 1;0.5 0 0.5 1"' in text and 'restart="never"' in text
     assert 'restart' not in str(svg.Animate())
-    assert str(svg.Set("visibility", "hidden", begin=1)) == '<set attributeName="visibility" begin="1s" to="hidden"/>'
-    assert 'attributeName="fill"' in str(svg.AnimateColor(attribute_name="fill", from_="red", to="blue"))
+    assert str(svg.elements.Set("visibility", "hidden", begin=1)) == '<set attributeName="visibility" begin="1s" to="hidden"/>'
+    assert 'attributeName="fill"' in str(svg.elements.AnimateColor(attribute_name="fill", from_="red", to="blue"))
     spin = svg.AnimateTransform.spin(5, 5, dur=3)
     assert str(spin) == '<animateTransform attributeName="transform" from="0 5 5" to="360 5 5" dur="3s" repeatCount="indefinite" type="rotate"/>'
     route = svg.Path("M0 0 L10 10", id="route")
-    motion = svg.AnimateMotion(svg.MPath(route), rotate="auto", key_points=[0, 1], dur=5)
+    motion = svg.AnimateMotion(svg.elements.MPath(route), rotate="auto", key_points=[0, 1], dur=5)
     assert '<mpath xlink:href="#route"/>' in str(motion)
     motion2 = svg.AnimateMotion(path=svg.path().move_to(0, 0).line_to(5, 5))
     assert 'path="M0 0 L5 5"' in str(motion2)
 
 
 def test_animate_color_writes_animate_and_reads_from_animate_color() -> None:
-    shade = svg.AnimateColor(attribute_name="fill", from_="red", to="blue", dur=1)
+    shade = svg.elements.AnimateColor(attribute_name="fill", from_="red", to="blue", dur=1)
     assert str(shade) == '<animate attributeName="fill" from="red" to="blue" dur="1s"/>'
     read = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><rect><animateColor attributeName="fill" '
                      'from="red" to="blue" dur="1s"/></rect></svg>')
-    found = next(node for node in read.root.iter() if isinstance(node, svg.AnimateColor))
+    found = next(node for node in read.root.iter() if isinstance(node, svg.elements.AnimateColor))
     assert found.get("attribute_name") == "fill" and "<animate " in read.to_string()
 
 
@@ -179,29 +179,29 @@ def test_animation_round_trip() -> None:
 
 class TestFilterGraph:
     def test_filter_collects_upstream_primitives_in_order(self):
-        blur = svg.FeGaussianBlur(3, in_="SourceAlpha")
-        shadow = svg.FeOffset(2, 2, in_=blur)
-        merge = svg.FeMerge(shadow, "SourceGraphic")
+        blur = svg.elements.FeGaussianBlur(3, in_="SourceAlpha")
+        shadow = svg.elements.FeOffset(2, 2, in_=blur)
+        merge = svg.elements.FeMerge(shadow, "SourceGraphic")
         f = svg.Filter(merge)
         assert [p.tag for p in f.primitives] == ["feGaussianBlur", "feOffset", "feMerge"]
         assert shadow.get("in") == blur.result
 
     def test_listing_everything_still_works_without_duplicates(self):
-        blur = svg.FeGaussianBlur(3)
-        shadow = svg.FeOffset(2, 2, in_=blur)
+        blur = svg.elements.FeGaussianBlur(3)
+        shadow = svg.elements.FeOffset(2, 2, in_=blur)
         assert len(svg.Filter(blur, shadow).primitives) == 2
 
     def test_rshift_wires_input_and_merge_layers(self):
-        blur = svg.FeGaussianBlur(2, in_="SourceAlpha")
-        offset = blur >> svg.FeOffset(3, 3)
+        blur = svg.elements.FeGaussianBlur(2, in_="SourceAlpha")
+        offset = blur >> svg.elements.FeOffset(3, 3)
         assert offset.get("in") == blur.result
-        merge = offset >> svg.FeMerge("SourceGraphic")
+        merge = offset >> svg.elements.FeMerge("SourceGraphic")
         assert [n.get("in") for n in merge] == ["SourceGraphic", offset.result]
         assert len(svg.Filter(merge).primitives) == 3
 
     def test_chaining_filters_feeds_first_output_into_second(self):
-        soft = svg.Filter(svg.FeGaussianBlur(1))
-        drop = svg.Filter(svg.FeOffset(2, 2, in_="SourceGraphic"))
+        soft = svg.Filter(svg.elements.FeGaussianBlur(1))
+        drop = svg.Filter(svg.elements.FeOffset(2, 2, in_="SourceGraphic"))
         stacked = soft >> drop
         first, second = stacked.primitives
         assert second.get("in") == first.result
@@ -209,5 +209,5 @@ class TestFilterGraph:
 
     def test_chained_filter_renders(self):
         doc = svg.Document(40, 40)
-        doc.rect(10, 10, 20, 20, fill="red", filter=svg.Filter(svg.FeGaussianBlur(1)) >> svg.Filter(svg.FeOffset(2, 2)))
+        doc.rect(10, 10, 20, 20, fill="red", filter=svg.Filter(svg.elements.FeGaussianBlur(1)) >> svg.Filter(svg.elements.FeOffset(2, 2)))
         assert doc.rasterize()[..., 3].max() > 0

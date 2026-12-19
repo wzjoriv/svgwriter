@@ -16,6 +16,7 @@ if TYPE_CHECKING:
         FontVariations,
         LengthLike,
         OpticalSizing,
+        PaintOrder,
     )
     from ..core import Element
     from ..text import TextDecoration
@@ -28,7 +29,8 @@ class PresentationKeywords(TypedDict, total=False):
 
     Together with the parameters of :class:`PresentationAttributes` they cover
     every SVG 1.1 presentation attribute, plus the CSS font properties ``font_variation_settings``,
-    ``font_optical_sizing``, ``font_kerning`` and ``font_variant_ligatures``, which are written to the inline ``style``.
+    ``font_optical_sizing``, ``font_kerning`` and ``font_variant_ligatures``, which are written to the inline ``style``,
+    and the SVG 2 ``paint_order``.
     The generated element signatures
     list them as keyword-only parameters; the values reach the element
     through ``**kwargs`` like any other attribute.
@@ -67,6 +69,7 @@ class PresentationKeywords(TypedDict, total=False):
     font_optical_sizing: OpticalSizing | None
     font_kerning: FontKerning | None
     font_variant_ligatures: FontVariantLigatures | None
+    paint_order: PaintOrder | None
     glyph_orientation_horizontal: float | str | None
     glyph_orientation_vertical: float | str | None
     image_rendering: str | None

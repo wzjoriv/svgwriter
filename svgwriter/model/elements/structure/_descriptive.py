@@ -152,7 +152,7 @@ class Metadata(CoreAttributes, tag="metadata", category=Category.DESCRIPTIVE, co
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.Metadata("licensed"))
+    >>> str(svg.elements.Metadata("licensed"))
     '<metadata>licensed</metadata>'
     """
 

@@ -43,7 +43,7 @@ def test_blur_is_clipped_to_the_filter_region():
 
 def test_default_region_is_minus_ten_percent():
     shape = square()
-    shape.filter = svg.Filter(svg.FeGaussianBlur(std_deviation=10))
+    shape.filter = svg.Filter(svg.elements.FeGaussianBlur(std_deviation=10))
     assert shape.visual_bbox == pytest.approx((-1, -1, 12, 12))
 
 
@@ -62,7 +62,7 @@ def test_dilate_grows_by_radius():
 
 def test_flood_fills_the_region():
     shape = square()
-    shape.filter = svg.Filter(svg.FeFlood(flood_color="red"), x="-50%", y="-50%", width="200%", height="200%")
+    shape.filter = svg.Filter(svg.elements.FeFlood(flood_color="red"), x="-50%", y="-50%", width="200%", height="200%")
     assert shape.visual_bbox == svg.BBox(-5, -5, 20, 20)
 
 

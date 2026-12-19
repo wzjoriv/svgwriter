@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
-from svgwriter.model.attributes.names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES, py_name
+from svgwriter.model.attributes.names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES, SVG2_ATTRIBUTES, py_name
 from svgwriter.model.elements import Element, PresentationAttributes
 from svgwriter.model.elements._behavior._presentation import PresentationKeywords
 
@@ -48,7 +48,7 @@ def test_presentation_keywords_complete_the_presentation_attributes() -> None:
     named = _keywords(PresentationAttributes.__init__)
     extra = set(PresentationKeywords.__annotations__)
     assert not named & extra
-    assert named | extra == {py_name(name) for name in PRESENTATION_ATTRIBUTES | CSS_PROPERTIES}
+    assert named | extra == {py_name(name) for name in PRESENTATION_ATTRIBUTES | CSS_PROPERTIES | SVG2_ATTRIBUTES}
 
 
 def test_lowercase_aliases_share_the_signature() -> None:
@@ -62,7 +62,7 @@ def test_lowercase_aliases_share_the_signature() -> None:
 )
 def test_listed_keywords_reach_the_attributes(cls: type) -> None:
     sizes = {"Rect": (0, 0, 1, 1), "Circle": (0, 0, 1), "Ellipse": (0, 0, 1, 1),
-             "Video": (svg.Footage.from_array(np.zeros((1, 2, 2)), fps=1),)}.get(cls.__name__, ())
+             "Video": (svg.video.Footage.from_array(np.zeros((1, 2, 2)), fps=1),)}.get(cls.__name__, ())
     element = cls(*sizes, font_style="italic", fill="red", id="e", data_note="kept")
     assert element.get("font-style") == "italic" and element.get("fill") == "red"
     assert element.id == "e" and element.get("data-note") == "kept"

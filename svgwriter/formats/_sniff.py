@@ -1,5 +1,5 @@
 """
-Content sniffing helpers shared by the :meth:`~svgwriter.Format.recognizes` methods.
+Content sniffing helpers shared by the :meth:`~svgwriter.formats.Format.recognizes` methods.
 """
 
 from __future__ import annotations

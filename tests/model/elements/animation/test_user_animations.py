@@ -5,7 +5,7 @@ import pytest
 import svgwriter as svg
 
 
-def rise(motion: svg.Motion, *, height: float = 8.0, duration: float = 1.0, begin: float = 0.0) -> svg.Motion:
+def rise(motion: svg.types.Motion, *, height: float = 8.0, duration: float = 1.0, begin: float = 0.0) -> svg.types.Motion:
     motion.translate(0, -height, duration=duration / 2, begin=begin)
     return motion.translate(0, height, duration=duration / 2, begin=begin + duration / 2)
 
@@ -21,12 +21,12 @@ class TestAnimationPreset:
     def test_apply_without_registering(self) -> None:
         dot = svg.circle(0, 0, 2)
         motion = dot.animate.pipe(rise, height=4, begin=1).fade_in()
-        assert isinstance(motion, svg.Motion) and motion.element is dot
+        assert isinstance(motion, svg.types.Motion) and motion.element is dot
         assert [child.tag for child in dot.children] == ["animateTransform", "animateTransform", "animate"]
         assert dot.children[1].get("begin") == "1.5s"
 
     def test_none_return_still_chains(self) -> None:
-        def quiet(motion: svg.Motion, *, dx: float = 1.0) -> None:
+        def quiet(motion: svg.types.Motion, *, dx: float = 1.0) -> None:
             motion.translate(dx, 0)
 
         dot = svg.circle(0, 0, 2)
@@ -45,7 +45,7 @@ class TestAnimationPreset:
 
     def test_named_decorator(self) -> None:
         @svg.registry.animation(name="hop")
-        def jump(motion: svg.Motion, *, height: float = 2.0) -> svg.Motion:
+        def jump(motion: svg.types.Motion, *, height: float = 2.0) -> svg.types.Motion:
             return motion.translate(0, -height)
 
         try:
@@ -90,14 +90,14 @@ class TestAnimationPreset:
                 svg.registry.animation(name=name)(rise)
 
     def test_replace_user_and_builtin(self, registered: str) -> None:
-        def taller(motion: svg.Motion, *, height: float = 20.0) -> svg.Motion:
+        def taller(motion: svg.types.Motion, *, height: float = 20.0) -> svg.types.Motion:
             return rise(motion, height=height)
 
         svg.registry.animation(name="rise", replace=True)(taller)
         assert svg.registry.animation.get("rise") is taller
 
-        def slow_spin(motion: svg.Motion, *, duration: float = 9.0) -> svg.Motion:
-            return svg.Motion.spin(motion, duration)
+        def slow_spin(motion: svg.types.Motion, *, duration: float = 9.0) -> svg.types.Motion:
+            return svg.types.Motion.spin(motion, duration)
 
         svg.registry.animation(name="spin", replace=True)(slow_spin)
         try:

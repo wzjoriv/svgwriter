@@ -22,7 +22,7 @@ class TransferType(Keyword):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.TransferType.GAMMA.value
+    >>> svg.types.TransferType.GAMMA.value
     'gamma'
     """
 
@@ -56,7 +56,7 @@ class FeFunc(CoreAttributes, content=ContentModel.ELEMENTS):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeFuncR.linear(2, 0.1))
+    >>> str(svg.elements.FeFuncR.linear(2, 0.1))
     '<feFuncR type="linear" slope="2" intercept="0.1"/>'
     """
 
@@ -104,7 +104,7 @@ class FeFunc(CoreAttributes, content=ContentModel.ELEMENTS):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.FeFuncA.linear(0.5))
+        >>> str(svg.elements.FeFuncA.linear(0.5))
         '<feFuncA type="linear" slope="0.5" intercept="0"/>'
         """
         return cls(TransferType.LINEAR, slope=slope, intercept=intercept, **kwargs)
@@ -132,7 +132,7 @@ class FeFunc(CoreAttributes, content=ContentModel.ELEMENTS):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> str(svg.FeFuncR.table(0, 1))
+        >>> str(svg.elements.FeFuncR.table(0, 1))
         '<feFuncR type="table" tableValues="0 1"/>'
         """
         return cls(TransferType.TABLE, table_values=values, **kwargs)
@@ -160,7 +160,7 @@ class FeFunc(CoreAttributes, content=ContentModel.ELEMENTS):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FeFuncG.gamma(2, 3).evaluate(0.5)
+        >>> svg.elements.FeFuncG.gamma(2, 3).evaluate(0.5)
         0.25
         """
         return cls(TransferType.GAMMA, amplitude=amplitude, exponent=exponent, offset=offset, **kwargs)
@@ -181,7 +181,7 @@ class FeFunc(CoreAttributes, content=ContentModel.ELEMENTS):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.FeFuncR.linear(2, 0.1).evaluate(0.5)
+        >>> svg.elements.FeFuncR.linear(2, 0.1).evaluate(0.5)
         1.1
         """
         kind = TransferType(self.get("type", TransferType.IDENTITY))

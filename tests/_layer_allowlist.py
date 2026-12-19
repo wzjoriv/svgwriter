@@ -94,7 +94,7 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter._internal._pathbuilder", "svgwriter.model.pathdata.commands"): 1,
     ("svgwriter._internal._pathbuilder", "svgwriter.model.pathdata.data"): 1,
     ("svgwriter._internal._pathbuilder", "svgwriter.model.transform.matrix"): 1,
-    ("svgwriter._internal._presets._catalogue", "svgwriter.document"): 1,
+    ("svgwriter._internal._presets._catalog", "svgwriter.document"): 1,
     ("svgwriter._internal._presets._definitions", "svgwriter.model.elements"): 1,
     ("svgwriter._internal._presets._definitions", "svgwriter.model.theme.theme"): 2,
     ("svgwriter._internal._presets._effects", "svgwriter.model.elements.core"): 1,

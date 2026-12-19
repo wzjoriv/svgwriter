@@ -44,28 +44,26 @@ ops
 types
     Type aliases for every input form (``svg.types.PointLike``, ``svg.types.ColorLike``).
 
-Every sub-package listed above by name is also an attribute of this
-package (``svg.patterns``, ``svg.io``, ``svg.video``), except ``cli`` and ``export``.
+``dir(svg)`` lists the public names: element classes and their snake_case factories, the building blocks
+and values, the common units, a few functions and the namespaces (``svg.patterns``, ``svg.io``,
+``svg.video``). Rare and obsolete elements and filter primitives live in ``svg.elements``, keyword enums in
+``svg.types``, scenes and footage in ``svg.video``.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from . import aliases as _aliases
-from . import errors
+from . import _aliases, errors
+from ._aliases import __all__ as _aliases_all
+from ._aliases import filter as filter  # noqa: A004
 from ._document.drawing import drawing
 from ._document.guides import Guide
 from ._document.sizes import PageSize, sizes
 from ._internal._constants import SUGGESTIONS as _SUGGESTIONS
-from ._internal._presets import Converter
-from ._internal._registry import Catalogue, Registry
-from .aliases import __all__ as _aliases_all
-from .aliases import filter as filter  # noqa: A004
+from ._internal._registry import Catalog
 from .document import Document
-from .formats import Format
 from .formats import io as io
-from .formats.io.options import SerializeOptions
 from .library import (
     colors,
     components,
@@ -81,62 +79,19 @@ from .library import (
 from .library import paths as paths
 from .library.components import component
 from .library.fonts import FontBuilder
-from .model import attributes as attributes
 from .model import elements as elements
-from .model import pathdata as pathdata
-from .model import transform as transform
 from .model import units as units
-from .model.attributes import (
-    IRI,
-    Align,
-    FuncIRI,
-    MeetOrSlice,
-    PreserveAspectRatio,
-    Style,
-    StyleSheet,
-    ViewBox,
-)
-from .model.color import Color, PaintKeyword
-from .model.color import Color as color
-from .model.elements import (  # the drawing elements and their value types; bases and SVG-font elements stay in svg.elements
+from .model.attributes import PreserveAspectRatio, Style, ViewBox
+from .model.color import Color
+from .model.elements import (  # the common drawing elements; the rest stay in svg.elements
     A,
-    BlendMode,
-    Channel,
     Circle,
     ClipPath,
-    ColorMatrixType,
-    ColorProfile,
-    CompositeOperator,
     Connector,
     Defs,
     Desc,
-    EdgeMode,
     Element,
     Ellipse,
-    FeBlend,
-    FeColorMatrix,
-    FeComponentTransfer,
-    FeComposite,
-    FeConvolveMatrix,
-    FeDiffuseLighting,
-    FeDisplacementMap,
-    FeDistantLight,
-    FeFlood,
-    FeFuncA,
-    FeFuncB,
-    FeFuncG,
-    FeFuncR,
-    FeGaussianBlur,
-    FeImage,
-    FeMerge,
-    FeMergeNode,
-    FeMorphology,
-    FeOffset,
-    FePointLight,
-    FeSpecularLighting,
-    FeSpotLight,
-    FeTile,
-    FeTurbulence,
     Filter,
     Group,
     Image,
@@ -145,33 +100,24 @@ from .model.elements import (  # the drawing elements and their value types; bas
     LinearGradient,
     Marker,
     Mask,
-    Metadata,
-    MorphologyOperator,
     Path,
     Pattern,
     Polygon,
     Polyline,
     RadialGradient,
     Rect,
-    StandardInput,
     Stop,
     StyleTag,
     Svg,
-    Switch,
     Symbol,
     Title,
-    TransferType,
-    TurbulenceType,
     Use,
-    View,
-    XmlSpace,
 )
 from .model.pathdata import BBox, PathData
 from .model.transform import Matrix, Matrix3D, Point, Transform
 from .model.units import (
     Angle,
     Length,
-    Quantity,
     Unit,
     angle,
     cm,
@@ -189,50 +135,22 @@ from .model.units import (
 from .tools.show import show
 
 if TYPE_CHECKING:
-    from . import ops, types
+    from . import formats, ops, types
+    from ._aliases import *  # noqa: F403
     from ._internal._platform import capabilities
-    from .aliases import *  # noqa: F403
-    from .aliases import set as set
-    from .formats.io.parser import Strictness
     from .library import charts, geo, graphs, math, path_effects, scene3d
     from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
     from .library.math import latex
     from .model import batch as batch
-    from .model import layout, theme
-    from .model.elements import (
-        Accumulate,
-        Additive,
-        AltGlyph,
-        AltGlyphDef,
-        AltGlyphItem,
-        Animate,
-        AnimateColor,
-        AnimateMotion,
-        AnimateTransform,
-        AnimationFill,
-        CalcMode,
-        Ease,
-        EventStart,
-        GlyphRef,
-        Motion,
-        MPath,
-        Restart,
-        Set,
-        Text,
-        TextDecoration,
-        TextPath,
-        TransformType,
-        TRef,
-        TSpan,
-    )
+    from .model.elements import Animate, AnimateMotion, AnimateTransform, Ease, Text, TextPath, TSpan
     from .model.elements.structure import Pixels
     from .model.layout import Callout, Cascade, Grid, HStack, Layout, Overlay, Spacer, TextBlock, VStack
     from .model.theme import Theme
     from .model.theme.theme import themes
     from .motion import video
-    from .motion.video import Footage, Scene, Video, renderers
+    from .motion.video import Video, renderers
     from .ops.typeface import Typeface
-    from .tools import clipboard, project, widgets
+    from .tools import clipboard, widgets
     from .tools.project import Project
     from .tools.widgets import control, controls, explore, sweep
 
@@ -243,6 +161,7 @@ globals().update({name: getattr(_aliases, name) for name in _aliases_all if name
 
 _LAZY: dict[str, tuple[str, str | None]] = {
     "capabilities": ("_internal._platform", "capabilities"),
+    "formats": ("formats", None),
     "ops": ("ops", None),
     "types": ("types", None),
     "charts": ("library.charts", None),
@@ -259,12 +178,9 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "events": ("library.catalogs", "events"),
     "interpolators": ("library.catalogs", "interpolators"),
     "shapes3d": ("library.catalogs", "shapes3d"),
-    "Footage": ("motion.video", "Footage"),
-    "Scene": ("motion.video", "Scene"),
     "Video": ("motion.video", "Video"),
     "Typeface": ("ops.typeface", "Typeface"),
     "clipboard": ("tools.clipboard", None),
-    "project": ("tools.project", None),
     "widgets": ("tools.widgets", None),
     "Project": ("tools.project", "Project"),
     "control": ("tools.widgets", "control"),
@@ -273,48 +189,20 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "sweep": ("tools.widgets", "sweep"),
     "latex": ("library.math", "latex"),
     "Pixels": ("model.elements.structure", "Pixels"),
-    "Strictness": ("formats.io.parser", "Strictness"),
-    "Accumulate": ("model.elements", "Accumulate"),
-    "Additive": ("model.elements", "Additive"),
-    "AltGlyph": ("model.elements", "AltGlyph"),
-    "AltGlyphDef": ("model.elements", "AltGlyphDef"),
-    "AltGlyphItem": ("model.elements", "AltGlyphItem"),
     "Animate": ("model.elements", "Animate"),
-    "AnimateColor": ("model.elements", "AnimateColor"),
     "AnimateMotion": ("model.elements", "AnimateMotion"),
     "AnimateTransform": ("model.elements", "AnimateTransform"),
-    "AnimationFill": ("model.elements", "AnimationFill"),
-    "CalcMode": ("model.elements", "CalcMode"),
     "Ease": ("model.elements", "Ease"),
-    "EventStart": ("model.elements", "EventStart"),
-    "GlyphRef": ("model.elements", "GlyphRef"),
-    "Motion": ("model.elements", "Motion"),
-    "MPath": ("model.elements", "MPath"),
-    "Restart": ("model.elements", "Restart"),
-    "Set": ("model.elements", "Set"),
     "Text": ("model.elements", "Text"),
-    "TextDecoration": ("model.elements", "TextDecoration"),
     "TextPath": ("model.elements", "TextPath"),
-    "TransformType": ("model.elements", "TransformType"),
-    "TRef": ("model.elements", "TRef"),
     "TSpan": ("model.elements", "TSpan"),
-    "alt_glyph": ("aliases", "alt_glyph"),
-    "alt_glyph_def": ("aliases", "alt_glyph_def"),
-    "alt_glyph_item": ("aliases", "alt_glyph_item"),
-    "animate": ("aliases", "animate"),
-    "animate_color": ("aliases", "animate_color"),
-    "animate_motion": ("aliases", "animate_motion"),
-    "animate_transform": ("aliases", "animate_transform"),
-    "glyph_ref": ("aliases", "glyph_ref"),
-    "mpath": ("aliases", "mpath"),
-    "set": ("aliases", "set"),
-    "tref": ("aliases", "tref"),
-    "tspan": ("aliases", "tspan"),
-    "text": ("aliases", "text"),
-    "text_path": ("aliases", "text_path"),
+    "animate": ("_aliases", "animate"),
+    "animate_motion": ("_aliases", "animate_motion"),
+    "animate_transform": ("_aliases", "animate_transform"),
+    "tspan": ("_aliases", "tspan"),
+    "text": ("_aliases", "text"),
+    "text_path": ("_aliases", "text_path"),
     "batch": ("model.batch", None),
-    "layout": ("model.layout", None),
-    "theme": ("model.theme", None),
     "Overlay": ("model.layout", "Overlay"),
     "Callout": ("model.layout", "Callout"),
     "Cascade": ("model.layout", "Cascade"),
@@ -328,16 +216,41 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "themes": ("model.theme.theme", "themes"),
 }
 
-
 _TYPING_NAMES = frozenset({"Any", "TYPE_CHECKING", "annotations"})
 
 _OPEN_HINT = "use svg.Document.open(path)"
 _FROM_STRING_HINT = "use svg.Document.from_string(text) (or svg.io.parse for the root element)"
-_INSTEAD = {"export": "use doc.export(format) or svg.Document.export_all(documents, format)", "load": _OPEN_HINT,
-            "open": _OPEN_HINT, "parse": _FROM_STRING_HINT, "parse_file": _OPEN_HINT, "read": _OPEN_HINT,
-            "save": "use doc.save(path)", "to_string": "use doc.to_string()", "write": "use doc.save(path)",
-            "write_async": "use await doc.save_async(path)"}
-"""Natural guesses that are not top-level names, with what to write instead."""
+_ELEMENTS = ("AltGlyph", "AltGlyphDef", "AltGlyphItem", "AnimateColor", "ColorProfile", "GlyphRef", "Metadata", "MPath",
+             "Set", "Switch", "TRef", "View", "FeBlend", "FeColorMatrix", "FeComponentTransfer", "FeComposite",
+             "FeConvolveMatrix", "FeDiffuseLighting", "FeDisplacementMap", "FeDistantLight", "FeFlood", "FeFuncA",
+             "FeFuncB", "FeFuncG", "FeFuncR", "FeGaussianBlur", "FeImage", "FeMerge", "FeMergeNode", "FeMorphology",
+             "FeOffset", "FePointLight", "FeSpecularLighting", "FeSpotLight", "FeTile", "FeTurbulence")
+_FACTORIES = {"alt_glyph": "AltGlyph", "alt_glyph_def": "AltGlyphDef", "alt_glyph_item": "AltGlyphItem",
+              "animate_color": "AnimateColor", "color_profile": "ColorProfile", "glyph_ref": "GlyphRef",
+              "metadata": "Metadata", "mpath": "MPath", "set": "Set", "switch": "Switch", "tref": "TRef", "view": "View"}
+_TYPES = ("Accumulate", "Additive", "Align", "AnimationFill", "BlendMode", "CalcMode", "Channel", "ColorMatrixType",
+          "CompositeOperator", "EdgeMode", "EventStart", "FuncIRI", "IRI", "MeetOrSlice", "MorphologyOperator",
+          "Motion", "PaintKeyword", "Quantity", "Restart", "StandardInput", "Strictness", "StyleSheet",
+          "TextDecoration", "TransferType", "TransformType", "TurbulenceType", "XmlSpace")
+_INSTEAD = {
+    "export": "use doc.export(format) or svg.Document.export_all(documents, format)", "load": _OPEN_HINT,
+    "open": _OPEN_HINT, "parse": _FROM_STRING_HINT, "parse_file": _OPEN_HINT, "read": _OPEN_HINT,
+    "save": "use doc.save(path)", "to_string": "use doc.to_string()", "write": "use doc.save(path)",
+    "write_async": "use await doc.save_async(path)",
+    **{name: f"use svg.elements.{name}" for name in _ELEMENTS},
+    **{name: f"use svg.elements.{cls}" for name, cls in _FACTORIES.items()},
+    **{name: f"use svg.types.{name}" for name in _TYPES},
+    "Catalogue": "use svg.Catalog", "Scene": "use svg.video.Scene", "Footage": "use svg.video.Footage",
+    "Registry": "use svg.registry.Registry", "Converter": "use svg.formats.Converter",
+    "Format": "use svg.formats.Format", "SerializeOptions": "use svg.io.SerializeOptions",
+    "color": "use svg.Color (or svg.colors for the named colors)", "theme": "use svg.Theme or svg.themes",
+    "layout": "use svg.HStack, svg.VStack, svg.Grid or svg.Overlay (svg.ops.settle to arrange a tree now)",
+    "transform": "use svg.Transform or svg.Matrix", "pathdata": "use svg.PathData",
+    "attributes": "use svg.Style, svg.ViewBox or svg.PreserveAspectRatio",
+    "project": "use svg.Project (svg.Project.presets for the starter folders)",
+    "aliases": "the snake_case factories are top-level names (svg.circle)",
+}
+"""Natural guesses and former top-level names that are not top-level names, with what to write instead."""
 
 
 def __getattr__(name: str) -> Any:
@@ -360,208 +273,139 @@ def __getattr__(name: str) -> Any:
 
 
 def __dir__() -> list[str]:
-    return sorted(name for name in {*globals(), *_LAZY} if not name.startswith("_") and name not in _TYPING_NAMES)
+    return sorted({*__all__, *_BUILTIN_SHADOWS} - {"__author__", "__version__"})
 
 
-_BUILTIN_SHADOWS = ("filter", "set")
+_BUILTIN_SHADOWS = ("filter",)
 """Lower-case aliases that would hide Python builtins under ``from svgwriter import *`` (``svg.filter`` still works)."""
 
 __all__ = [
-    "BBox",
-    "FontBuilder",
-    "IRI",
-    "Point",
-    "Scene",
-    "Footage",
-    "Video",
-    "Align",
-    "Color",
-    "color",
-    "Document",
-    "FuncIRI",
-    "Length",
-    "Matrix",
-    "Matrix3D",
-    "MeetOrSlice",
-    "PageSize",
-    "PaintKeyword",
-    "PathData",
-    "Pixels",
-    "PreserveAspectRatio",
-    "Quantity",
-    "SerializeOptions",
-    "Strictness",
-    "Style",
-    "StyleSheet",
-    "themes",
-    "sizes",
-    "Theme",
-    "Transform",
-    "Typeface",
-    "Unit",
-    "ViewBox",
-    "__author__",
-    "__version__",
-    "capabilities",
-    "cm",
-    "drawing",
-    "em",
-    "inch",
-    "length",
-    "angle",
-    "Angle",
-    "deg",
-    "rad",
-    "turn",
-    "mm",
-    "latex",
-    "math",
-    "scene3d",
-    "clipboard",
-    "colors",
-    "component",
-    "charts",
-    "components",
-    "effects",
-    "interactions",
-    "filters",
-    "fonts",
-    "gradients",
-    "geo",
-    "graphs",
-    "layout",
-    "Grid",
-    "HStack",
-    "Overlay",
-    "Callout",
-    "Cascade",
-    "Layout",
-    "Spacer",
-    "TextBlock",
-    "VStack",
-    "markers",
-    "ops",
-    "path_effects",
-    "paths",
-    "patterns",
-    "registry",
-    "project",
-    "Project",
-    "percent",
-    "pt",
-    "px",
-    "renderers",
-    "animations",
-    "callouts",
-    "converters",
-    "events",
-    "interpolators",
-    "shapes3d",
-    "Registry",
-    "Catalogue",
-    "errors",
-    "Converter",
-    "Format",
-    "Guide",
-    "theme",
-    "types",
-    "units",
-    "video",
-    "widgets",
-    "control",
-    "controls",
-    "explore",
-    "show",
-    "sweep",
     "A",
-    "Accumulate",
-    "Additive",
-    "AltGlyph",
-    "AltGlyphDef",
-    "AltGlyphItem",
     "Animate",
-    "AnimateColor",
     "AnimateMotion",
     "AnimateTransform",
-    "AnimationFill",
-    "BlendMode",
-    "CalcMode",
-    "Channel",
     "Circle",
     "ClipPath",
-    "ColorMatrixType",
-    "ColorProfile",
-    "CompositeOperator",
-    "Connector",
     "Defs",
     "Desc",
-    "Ease",
-    "EdgeMode",
-    "Element",
     "Ellipse",
-    "EventStart",
-    "FeBlend",
-    "FeColorMatrix",
-    "FeComponentTransfer",
-    "FeComposite",
-    "FeConvolveMatrix",
-    "FeDiffuseLighting",
-    "FeDisplacementMap",
-    "FeDistantLight",
-    "FeFlood",
-    "FeFuncA",
-    "FeFuncB",
-    "FeFuncG",
-    "FeFuncR",
-    "FeGaussianBlur",
-    "FeImage",
-    "FeMerge",
-    "FeMergeNode",
-    "FeMorphology",
-    "FeOffset",
-    "FePointLight",
-    "FeSpecularLighting",
-    "FeSpotLight",
-    "FeTile",
-    "FeTurbulence",
     "Filter",
-    "GlyphRef",
     "Group",
     "Image",
-    "Layer",
     "Line",
     "LinearGradient",
-    "MPath",
     "Marker",
     "Mask",
-    "Metadata",
-    "MorphologyOperator",
-    "Motion",
     "Path",
     "Pattern",
     "Polygon",
     "Polyline",
     "RadialGradient",
     "Rect",
-    "Restart",
-    "Set",
-    "StandardInput",
     "Stop",
     "StyleTag",
     "Svg",
-    "Switch",
     "Symbol",
-    "TRef",
-    "TSpan",
     "Text",
-    "TextDecoration",
     "TextPath",
     "Title",
-    "TransferType",
-    "TransformType",
-    "TurbulenceType",
+    "TSpan",
     "Use",
-    "View",
-    "XmlSpace",
+    "Video",
+    "Document",
+    "Element",
+    "Callout",
+    "Cascade",
+    "Connector",
+    "Grid",
+    "HStack",
+    "VStack",
+    "Overlay",
+    "Layer",
+    "Layout",
+    "Spacer",
+    "TextBlock",
+    "Guide",
+    "Angle",
+    "BBox",
+    "Color",
+    "Length",
+    "Matrix",
+    "Matrix3D",
+    "PageSize",
+    "PathData",
+    "Pixels",
+    "Point",
+    "PreserveAspectRatio",
+    "Style",
+    "Theme",
+    "Transform",
+    "Typeface",
+    "Unit",
+    "ViewBox",
+    "Ease",
+    "Catalog",
+    "Project",
+    "FontBuilder",
+    "px",
+    "pt",
+    "mm",
+    "cm",
+    "inch",
+    "em",
+    "percent",
+    "deg",
+    "rad",
+    "turn",
+    "angle",
+    "length",
+    "drawing",
+    "show",
+    "explore",
+    "control",
+    "controls",
+    "sweep",
+    "latex",
+    "capabilities",
+    "component",
+    "batch",
+    "charts",
+    "clipboard",
+    "colors",
+    "components",
+    "effects",
+    "elements",
+    "errors",
+    "filters",
+    "fonts",
+    "formats",
+    "geo",
+    "gradients",
+    "graphs",
+    "interactions",
+    "io",
+    "markers",
+    "math",
+    "ops",
+    "path_effects",
+    "paths",
+    "patterns",
+    "registry",
+    "renderers",
+    "scene3d",
+    "sizes",
+    "themes",
+    "types",
+    "units",
+    "video",
+    "widgets",
+    "animations",
+    "callouts",
+    "converters",
+    "events",
+    "interpolators",
+    "shapes3d",
+    "__author__",
+    "__version__",
     *[name for name in _aliases_all if name not in _BUILTIN_SHADOWS],
 ]

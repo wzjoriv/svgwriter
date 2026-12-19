@@ -15,13 +15,13 @@ from svgwriter.motion.video.per_frame import breathe, wiggle
 PIXEL_TOLERANCE = 0.002
 
 
-def scene_of(build: Callable[[svg.Scene, svg.Document], None],
-             step: Callable[[svg.Scene, float], None] | None = None, *, duration: float = 1.0,
-             fps: float = 10) -> svg.Scene:
+def scene_of(build: Callable[[svg.video.Scene, svg.Document], None],
+             step: Callable[[svg.video.Scene, float], None] | None = None, *, duration: float = 1.0,
+             fps: float = 10) -> svg.video.Scene:
     namespace: dict[str, object] = {"width": 100, "height": 60, "fps": fps, "duration": duration, "build": build}
     if step is not None:
         namespace["step"] = step
-    return type("Made", (svg.Scene,), namespace)()
+    return type("Made", (svg.video.Scene,), namespace)()
 
 
 def smil(element: svg.Element) -> list[svg.Element]:
@@ -29,13 +29,13 @@ def smil(element: svg.Element) -> list[svg.Element]:
             "ANIMATION"]
 
 
-def baked_quietly(scene: svg.Scene, **options: object) -> svg.Document:
+def baked_quietly(scene: svg.video.Scene, **options: object) -> svg.Document:
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         return scene.bake(**options)  # type: ignore[arg-type]
 
 
-def mismatch(scene: svg.Scene, baked: svg.Document, seconds: float) -> float:
+def mismatch(scene: svg.video.Scene, baked: svg.Document, seconds: float) -> float:
     """Mean channel difference (0..1) between the Python-driven frame and the baked SVG's frame."""
     draw = _resolve_renderer("raster")
     scene._advance(scene.document, seconds)
@@ -71,7 +71,7 @@ class TestChannels:
         assert animate.get("values") == "#ff0000;#0000ff"
 
     def test_path_interpolates_while_commands_match(self) -> None:
-        def step(self: svg.Scene, t: float) -> None:
+        def step(self: svg.video.Scene, t: float) -> None:
             self.line.d = f"M0 0 L10 {10 + 20 * t:g}" if t < 0.5 else f"M0 0 Q5 5 10 {10 + 20 * t:g}"
 
         scene = scene_of(lambda self, doc: setattr(self, "line", doc.path("M0 0 L10 10", stroke="black")), step)
@@ -80,7 +80,7 @@ class TestChannels:
         assert second.get("begin") == "0.5s" and second.get("values").startswith("M0 0 Q5 5 10 20")
 
     def test_class_switches_with_sets(self) -> None:
-        def step(self: svg.Scene, t: float) -> None:
+        def step(self: svg.video.Scene, t: float) -> None:
             self.box.set("class", "on" if t >= 0.5 else None)
 
         scene = scene_of(lambda self, doc: setattr(self, "box", doc.rect(0, 0, 10, 10)), step)
@@ -95,7 +95,7 @@ class TestChannels:
         assert baked_quietly(scene).snapshot(1.0)[0].get("stroke-width") == "5"
 
     def test_text_becomes_one_copy_per_value(self) -> None:
-        def step(self: svg.Scene, t: float) -> None:
+        def step(self: svg.video.Scene, t: float) -> None:
             self.label.children[0] = str(int(t * 2))
 
         scene = scene_of(lambda self, doc: setattr(self, "label", doc.text("0", x=5, y=20, id="count")), step)
@@ -106,7 +106,7 @@ class TestChannels:
         assert shown == [[None, "hidden", "hidden"], ["hidden", "visible", "hidden"], ["hidden", "hidden", "visible"]]
 
     def test_a_repeated_text_is_one_copy_shown_in_turn(self) -> None:
-        def step(self: svg.Scene, t: float) -> None:
+        def step(self: svg.video.Scene, t: float) -> None:
             self.label.children[0] = "on" if int(t * 4) % 2 == 0 else "off"
 
         scene = scene_of(lambda self, doc: setattr(self, "label", doc.text("on", x=5, y=20)), step)
@@ -119,7 +119,7 @@ class TestChannels:
 
 class TestElementsAndTransforms:
     def test_added_and_removed_elements(self) -> None:
-        def step(self: svg.Scene, t: float) -> None:
+        def step(self: svg.video.Scene, t: float) -> None:
             inside = 0.3 <= t < 0.7
             if inside and self.extra is None:
                 self.extra = self.document.circle(5, 5, 2, fill="green")
@@ -136,7 +136,7 @@ class TestElementsAndTransforms:
                                                                                             "hidden"]
 
     def test_turning_about_the_centre_is_one_rotation(self) -> None:
-        def build(self: svg.Scene, doc: svg.Document) -> None:
+        def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.attach(doc.rect(40, 20, 20, 20), wiggle, angle=30, period=1)
 
         animations = smil(baked_quietly(scene_of(build))[0])
@@ -145,7 +145,7 @@ class TestElementsAndTransforms:
         assert all(a.get("additive") == "sum" for a in animations)
 
     def test_growing_from_nothing_replaces_the_transform(self) -> None:
-        def step(self: svg.Scene, t: float) -> None:
+        def step(self: svg.video.Scene, t: float) -> None:
             self.dot.matrix = None
             self.dot.scale(t)
 
@@ -156,7 +156,7 @@ class TestElementsAndTransforms:
         assert mismatch(scene, baked_quietly(scene), 0.45) < PIXEL_TOLERANCE
 
     def test_existing_smil_is_kept_and_plays_on_top(self) -> None:
-        def build(self: svg.Scene, doc: svg.Document) -> None:
+        def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.box = doc.rect(10, 10, 20, 20, fill="teal")
             self.box.animate.fade_in(0.5).spin(1)
 
@@ -168,9 +168,9 @@ class TestElementsAndTransforms:
             assert mismatch(scene, baked_quietly(scene), seconds) < PIXEL_TOLERANCE
 
     def test_same_attribute_as_smil_switches_from_the_start(self) -> None:
-        def build(self: svg.Scene, doc: svg.Document) -> None:
+        def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.box = doc.rect(0, 0, 10, 10)
-            self.box.append(svg.Set(attribute_name="class", to="lit", begin=0.8))
+            self.box.append(svg.elements.Set(attribute_name="class", to="lit", begin=0.8))
 
         scene = scene_of(build, lambda self, t: self.box.set("class", "a" if t < 0.5 else "b"))
         animate = smil(baked_quietly(scene)[0])[0]
@@ -180,7 +180,7 @@ class TestElementsAndTransforms:
 
 class TestScene:
     def test_without_python_motion_the_copy_is_unchanged(self) -> None:
-        scene = svg.Scene(svg.Document(10, 10))
+        scene = svg.video.Scene(svg.Document(10, 10))
         scene.document.rect(0, 0, 2, 2).animate.fade_in(1)
         baked = scene.bake()
         assert baked is not scene.document and str(baked) == str(scene.document)
@@ -190,14 +190,14 @@ class TestScene:
             scene_of(lambda self, doc: None, lambda self, t: None, duration=None).bake()  # type: ignore[arg-type]
 
     def test_one_warning_lists_what_cannot_be_expressed(self) -> None:
-        def step(self: svg.Scene, t: float) -> None:
+        def step(self: svg.video.Scene, t: float) -> None:
             self.box.id = f"box{int(t * 2)}"
             target = self.right if t >= 0.5 else self.left
             if self.dot.parent is not target:
                 self.dot.parent.remove(self.dot)
                 target.append(self.dot)
 
-        def build(self: svg.Scene, doc: svg.Document) -> None:
+        def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.box = doc.rect(0, 0, 4, 4)
             self.left, self.right = doc.add(svg.Group()), doc.add(svg.Group())
             self.dot = self.left.add(svg.circle(1, 1, 1))
@@ -209,7 +209,7 @@ class TestScene:
         assert "<circle> moved to another parent" in str(caught[0].message)
 
     def test_save_bakes_svg_and_powerpoint(self, tmp_path: Path) -> None:
-        def build(self: svg.Scene, doc: svg.Document) -> None:
+        def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.attach(doc.rect(10, 10, 20, 20, fill="gold"), breathe, amount=0.3, period=1)
 
         scene = scene_of(build)
@@ -220,7 +220,7 @@ class TestScene:
         assert "animateTransform" in scene._repr_svg_()
 
     def test_frames_match_the_python_animation(self) -> None:
-        def build(self: svg.Scene, doc: svg.Document) -> None:
+        def build(self: svg.video.Scene, doc: svg.Document) -> None:
             doc.rect(0, 0, 100, 60, fill="white")
             self.attach(doc.add(svg.registry.shape.get("star")(30, 30, 15, fill="gold")), wiggle, angle=25,
                         period=1)
@@ -228,7 +228,7 @@ class TestScene:
             self.ring.animate.fade_in(0.4)
             self.label = doc.text("0", x=5, y=55, font_size=10)
 
-        def step(self: svg.Scene, t: float) -> None:
+        def step(self: svg.video.Scene, t: float) -> None:
             self.ring.cx = 70 + 20 * math.sin(math.pi * t)
             self.ring.stroke = svg.Color(0, t, 1 - t)
             self.label.children[0] = str(int(t * 4))
@@ -240,7 +240,7 @@ class TestScene:
 
 
 def test_looping_scenes_repeat_forever():
-    class Spin(svg.Scene):
+    class Spin(svg.video.Scene):
         width, height, duration = 40, 40, 2.0
         loop = True
 
@@ -263,10 +263,10 @@ def test_a_component_redrawn_by_update_bakes_its_parts_in_place() -> None:
         def draw(self) -> dict[str, svg.Element]:
             return {"bar": svg.rect(0, 0, 100 * self.value, 8, fill="teal"), "dot": svg.circle(0, 20, 2)}
 
-    def build(scene: svg.Scene, doc: svg.Document) -> None:
+    def build(scene: svg.video.Scene, doc: svg.Document) -> None:
         scene.meter = doc.add(Meter())  # type: ignore[attr-defined]
 
-    def step(scene: svg.Scene, seconds: float) -> None:
+    def step(scene: svg.video.Scene, seconds: float) -> None:
         scene.meter.value = seconds  # type: ignore[attr-defined]
 
     try:
@@ -291,7 +291,7 @@ def test_a_sweep_of_laid_out_cards_bakes_their_wrapped_text_and_keeps_their_layo
 
     sweep = svg.sweep(card, animal=list(names), duration=2, fps=4)
     still = card(svg.Document())
-    svg.layout.settle(still.root)
+    svg.ops.settle(still.root)
     baked = sweep.bake(duration=2)
     text = baked.to_string()
     assert "Pounces" in text and "Owl" in text

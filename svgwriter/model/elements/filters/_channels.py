@@ -32,7 +32,7 @@ class FeFuncR(FeFunc, tag="feFuncR"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.FeFuncR.table(0, 1))
+    >>> str(svg.elements.FeFuncR.table(0, 1))
     '<feFuncR type="table" tableValues="0 1"/>'
     """
 
@@ -93,7 +93,7 @@ class FeFuncG(FeFunc, tag="feFuncG"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.FeFuncG.tag
+    >>> svg.elements.FeFuncG.tag
     'feFuncG'
     """
 
@@ -154,7 +154,7 @@ class FeFuncB(FeFunc, tag="feFuncB"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.FeFuncB.tag
+    >>> svg.elements.FeFuncB.tag
     'feFuncB'
     """
 
@@ -215,7 +215,7 @@ class FeFuncA(FeFunc, tag="feFuncA"):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.FeFuncA.tag
+    >>> svg.elements.FeFuncA.tag
     'feFuncA'
     """
 
