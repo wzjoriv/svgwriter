@@ -154,9 +154,16 @@ class Tape:
         self.frames.append(records)
 
     def _copy(self, element: Element, keys: _Keys) -> Element:
+        from ...model.layout._pass import settle
+
+        settle(element)
         copy = element.clone()
         for original, duplicate in zip(walk(element), walk(copy), strict=True):
             self.baked.setdefault(keys(original), duplicate)
+            if getattr(type(duplicate), "_arranges_children", False):
+                # Keep the recorded arrangement: laying the copy out again would move what the animations
+                # describe and rebuild generated parts (wrapped text lines) that they are attached to.
+                object.__setattr__(duplicate, "_arranging", True)
         return copy
 
     def place(self) -> None:
