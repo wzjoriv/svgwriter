@@ -4,10 +4,10 @@ Tree queries shared by every element: length, iteration, find, ids and the root.
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING, Any, TypeVar, cast, overload
 
-from ...._internal._generation import generation
+from ...._internal._generation import id_epoch
 
 if TYPE_CHECKING:
     from ._element import Element
@@ -152,19 +152,14 @@ class Queryable(_Host):
         >>> g.get_element_by_id("dot").tag
         'circle'
         """
-        stamp, index = self.__dict__.get("_id_index", (None, None))
-        if index is not None and stamp is generation():
-            return index.get(element_id)
-        found = index.get(element_id) if index is not None else None
-        if found is not None and found.get("id") == element_id and _within(found, cast("Element", self)):
-            return found
-        index = {}
-        for element in self.iter():
-            key = element.get("id")
-            if key is not None:
-                index.setdefault(str(key), element)
-        self.__dict__["_id_index"] = (generation(), index)
-        return index.get(element_id)
+        stamp, index, _ = self.__dict__.get("_id_index", (None, None, None))
+        if index is not None:
+            found = index.get(element_id)
+            if found is not None and found.get("id") == element_id and _within(found, cast("Element", self)):
+                return found
+            if found is None and stamp is id_epoch():
+                return None
+        return id_index(cast("Element", self), rebuild=True).get(element_id)  # type: ignore[union-attr]
 
     @property
     def root(self) -> Element:
@@ -199,3 +194,59 @@ def _within(element: Element, ancestor: Element) -> bool:
     return False
 
 
+def id_index(root: Element, *, rebuild: bool = False) -> dict[str, Element] | None:
+    """*root*'s id index when it is current (made again with *rebuild*), else None.
+
+    It maps each id to the first element holding it in document order; it stays current until an id is
+    written or a child list edited anywhere, and :func:`note_ids` and :func:`write_id` keep it current
+    through appends and renames.
+    """
+    stamp, index, _ = root.__dict__.get("_id_index", (None, None, None))
+    if index is not None and stamp is id_epoch():
+        return index
+    if not rebuild:
+        return None
+    index = {}
+    shared = set()
+    for element in root.iter():
+        key = element.get("id")
+        if key is not None:
+            if str(key) in index:
+                shared.add(str(key))
+            index.setdefault(str(key), element)
+    root.__dict__["_id_index"] = (id_epoch(), index, shared)
+    return index
+
+
+def note_ids(root: Element, index: dict[str, Element] | None, elements: Iterable[Element]) -> None:
+    """Record the ids *elements* now hold in *index*, *root*'s index from before they were placed.
+
+    An id another element already holds drops the index, to be made again, as document order decides
+    which of the two it names.
+    """
+    if index is None:
+        return
+    for element in elements:
+        key = element.get("id")
+        if key is None:
+            continue
+        held = index.setdefault(str(key), element)
+        if held is not element:
+            root.__dict__.pop("_id_index", None)
+            return
+    root.__dict__["_id_index"] = (id_epoch(), index, root.__dict__["_id_index"][2])
+
+
+def write_id(root: Element, element: Element, value: str) -> None:
+    """Set *element*'s id to *value*, keeping *root*'s id index current."""
+    index = id_index(root)
+    old = element.get("id")
+    element.attributes["id"] = value
+    if index is None:
+        return
+    if old is not None and index.get(str(old)) is element:
+        if str(old) in root.__dict__["_id_index"][2]:
+            root.__dict__.pop("_id_index", None)
+            return
+        del index[str(old)]
+    note_ids(root, index, (element,))
