@@ -16,7 +16,7 @@ def _pdf(*docs: svg.Document) -> bytes:
 
 
 def _links(data: bytes, page: int = 0) -> list[tuple[str, tuple[float, ...], int | str]]:
-    import pypdfium2.raw as raw
+    import pypdfium2.raw as raw  # type: ignore[import-not-found]
 
     document = pdfium.PdfDocument(data)
     leaf = document[page]
