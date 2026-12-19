@@ -7,7 +7,7 @@ from __future__ import annotations
 import functools
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._animation._parameters import PLAYERS, Track, timeline_of, whole_number
+from ..._internal._animation._parameters import Track, player, timeline_of, whole_number
 from ..._internal._animation._scenes import scene_of
 from ..theme.theme import motion_defaults
 from .animation import Ease
@@ -57,11 +57,11 @@ def tween_parameter(element: Element, name: str, end: Any, duration: float | Non
                                  freeze, whole_number(type(element), name)))
     scene = scene_of(element) if trigger is None else None
     if scene is None:
-        made = PLAYERS["bake"](element, timeline)
+        made = player("bake")(element, timeline)
         if trigger is not None:
             _start_on(made, *trigger)
     elif not timeline.playing:
-        scene.attach(element, PLAYERS["play"], timeline=timeline)
+        scene.attach(element, player("play"), timeline=timeline)
         timeline.playing = True
 
 

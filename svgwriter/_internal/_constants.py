@@ -285,6 +285,7 @@ __all__ = [
     "MEDIA_DATA",
     "PLAY_HOOK",
     "STAND_IN_HOOK",
+    "WRITTEN_TAG",
     "TRANSFORM_3D_DATA",
     "EYE_MARGIN",
     "PROJECTION_TOLERANCE",
@@ -318,6 +319,9 @@ PLAY_HOOK: Final = "_play_at"
 """The method an element defines to show itself at a document time (``element._play_at(seconds)``)."""
 STAND_IN_HOOK: Final = "_stand_in"
 """The method an element defines to be written as other SVG: ``(attributes left out, svgwriter data, children)``."""
+WRITTEN_TAG: Final = "_written_tag"
+"""The class attribute naming the tag an element is written as when it differs from its own (``animateColor``
+writes ``animate``, which every browser plays)."""
 MATRIX_3D: Final = "_matrix_3d"
 """Where an element keeps its 3D transform (in ``__dict__``), when it has one."""
 BACKFACE: Final = "_backface_visible"

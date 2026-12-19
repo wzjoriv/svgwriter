@@ -161,6 +161,15 @@ def test_animation_elements() -> None:
     assert 'path="M0 0 L5 5"' in str(motion2)
 
 
+def test_animate_color_writes_animate_and_reads_from_animate_color() -> None:
+    shade = svg.AnimateColor(attribute_name="fill", from_="red", to="blue", dur=1)
+    assert str(shade) == '<animate attributeName="fill" from="red" to="blue" dur="1s"/>'
+    read = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><rect><animateColor attributeName="fill" '
+                     'from="red" to="blue" dur="1s"/></rect></svg>')
+    found = next(node for node in read.root.iter() if isinstance(node, svg.AnimateColor))
+    assert found.get("attribute_name") == "fill" and "<animate " in read.to_string()
+
+
 def test_animation_round_trip() -> None:
     circle = svg.Circle(5, 5, 2)
     circle.append(svg.Animate(attribute_name="r", from_=2, to=4, dur=1, repeat_count=math.inf))

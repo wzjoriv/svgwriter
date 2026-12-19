@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import math
+import warnings
 import zipfile
 
 import pytest
@@ -129,3 +130,32 @@ class TestRoundTrip:
         doc = svg.Document(20, 20)
         doc.rect(0, 0, 5, 5)
         assert _read(doc.export("pptx")) == []
+
+
+def test_an_animated_position_becomes_a_motion_path():
+    across = svg.Animate(attribute_name="cx", values=[20, 180, 100], dur=2)
+    svg.Circle(20, 50, 8).append(across)
+    effect = smil_effect(across, svg.Matrix())
+    assert effect is not None and effect.kind == "motion"
+    assert effect.points == ((0, 0), (160, 0), (80, 0))
+    down = svg.Animate(attribute_name="y", from_=10, to=70, dur=1)
+    svg.Rect(10, 10, 20, 20).append(down)
+    effect = smil_effect(down, svg.Matrix.scale(2))
+    assert effect is not None and effect.points == ((0, 0), (0, 120))
+
+
+@pytest.mark.parametrize("extra", [{"calc_mode": "discrete"}, {"key_times": [0, 0.9, 1]}])
+def test_an_animated_position_that_no_motion_path_matches_is_left_out(extra):
+    across = svg.Animate(attribute_name="cx", values=[20, 180, 100], dur=2, **extra)
+    svg.Circle(20, 50, 8).append(across)
+    assert smil_effect(across, svg.Matrix()) is None
+
+
+def test_a_deck_moves_a_shape_whose_cx_animates():
+    doc = svg.Document(200, 100)
+    doc.circle(20, 50, 8).append(svg.Animate(attribute_name="cx", from_=20, to=180, dur=2))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        data = doc.export("pptx")
+    assert isinstance(data, bytes)
+    assert "<p:animMotion" in zipfile.ZipFile(io.BytesIO(data)).read("ppt/slides/slide1.xml").decode()
