@@ -5,12 +5,13 @@ Filter primitives as skia image filters, and masks, for content drawn outside sk
 from __future__ import annotations
 
 import math
-from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 import skia
 
+from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
 from ..._internal._numbers import number_values
+from ...model.transform.matrix import Matrix
 from .._constants import (
     BLEND,
     CHANNEL_MAX,
@@ -24,6 +25,7 @@ from .._constants import (
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
+    from ...model.pathdata.data import BBox
 
 __all__ = ["deviations", "paint_mask", "primitive_filter"]
 
@@ -180,14 +182,43 @@ def primitive_filter(primitive: Element, first: Any, second: Any, scale: tuple[f
     return first
 
 
-def paint_mask(canvas: skia.Canvas, mask: Element, paint_svg: Callable[[skia.Canvas, str, float, float], None]) -> None:
-    """Draw *mask*'s content as a luminance layer that keeps only the masked part of what is under it."""
-    from ...formats.io.writer import to_string
+def paint_mask(canvas: skia.Canvas, mask: Element, box: BBox | None, viewport: tuple[float, float]) -> None:
+    """Draw *mask*'s content as a luminance layer that keeps only the masked part of what is under it.
 
-    body = "".join(to_string(child, xml_declaration=False, pretty=False, plain=True) for child in mask)
-    text = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-            f'width="{MASK_CANVAS}" height="{MASK_CANVAS}">{body}</svg>')
+    The content goes through :func:`~svgwriter.ops._raster._painting.paint_tree`, so embedded images
+    and text in it are drawn too.
+
+    Parameters
+    ----------
+    canvas : skia.Canvas
+        Destination canvas, in the masked element's user space.
+    mask : Element
+        The ``<mask>``.
+    box : BBox or None
+        The masked element's bounding box in its user space.
+    viewport : tuple of (float, float)
+        The viewport size percentages in user units resolve against.
+    """
+    from ...model.elements.structure import Defs, Group, Svg
+    from .._raster import paint_tree
+    from ._filter_frame import filter_region
+
     layer = skia.Paint(BlendMode=skia.BlendMode.kDstIn, ColorFilter=skia.LumaColorFilter.Make())
     canvas.saveLayer(None, layer)
-    paint_svg(canvas, text, MASK_CANVAS, MASK_CANVAS)
+    region = filter_region(mask, box, viewport, "maskUnits")
+    if region is None:
+        canvas.restore()
+        return
+    canvas.clipRect(region, doAntiAlias=True)
+    content = Group(*(child.clone() for child in mask))
+    if str(mask.get("maskContentUnits", USER_SPACE)) == OBJECT_BOUNDING_BOX:
+        if box is None:
+            canvas.restore()
+            return
+        content.attributes["transform"] = Matrix(box.width, 0, 0, box.height, box.x, box.y)
+    source = mask.root
+    sheet = Svg(width=MASK_CANVAS, height=MASK_CANVAS)
+    sheet.append(Defs(*(child.clone() for child in source)) if source is not mask else Defs())
+    sheet.append(content)
+    paint_tree(canvas, sheet, lambda text: text, MASK_CANVAS, MASK_CANVAS, viewport=True)
     canvas.restore()

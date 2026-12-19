@@ -1,10 +1,35 @@
+# devkit notes
+
+The reference for every `[tool.devkit.*]` table: what the tool does, its commands, and a snippet with every key
+and its default. The [README](README.md) covers adopting the devkit in a project. A tool is offered only when
+its table exists; `python scripts/dev.py doctor` checks the setup and names unknown keys, and the same unknown
+keys are a warning in every command.
+
+- [Check](#check)
+- [Docs](#docs)
+- [Docs translations](#docs-translations)
+- [Build and release](#build-and-release)
+- [Licenses](#licenses)
+- [Diagrams](#diagrams)
+- [Stub](#stub)
+- [Tiers](#tiers)
+- [Bench](#bench)
+- [Version](#version)
+- [Notebooks](#notebooks)
+- [Logo](#logo)
+- [Deps](#deps)
+- [Doctor](#doctor)
+- [Internals](#internals)
+- [Extensions](#extensions)
+
 # Check
 
 `python scripts/dev.py check` runs the steps of a project in order and exits 1 when any fails: `ruff check`,
 pytest, a Sphinx build with warnings as errors, then the project's own check functions. Every step runs even
 when an earlier one failed; the summary names the failures. `--no-docs` skips the docs build. The steps run in
 the environment of `dev.py test`: `PYTHONPATH` unset (a stray one loads foreign pytest plugins) unless
-`--keep-pythonpath`, and `OMP_NUM_THREADS` from `omp_threads`.
+`--keep-pythonpath`, and `OMP_NUM_THREADS` from `omp_threads`. A table with nothing to run (no `lint`, `tests`,
+`docs` or `hooks`) is a warning.
 
 ```toml
 [tool.devkit.check]
@@ -226,7 +251,7 @@ also = [                                     # other places repeating the versio
 
 # Notebooks
 
-`python scripts/dev.py notebooks build` turns every example script into a Jupyter notebook next to it (or in
+`python scripts/dev.py notebooks build` turns every lesson script into a Jupyter notebook next to it (or in
 `out`) and runs it, so the notebook shows the results on GitHub without anyone running it. Scripts stay plain
 Python and remain the only source:
 
@@ -236,7 +261,7 @@ Python and remain the only source:
 - a script without markers becomes one code cell; files starting with `_` are skipped.
 
 A cell that should show a picture ends with an expression (`doc`), which a plain `python script.py` run
-ignores. Notebooks run in a temporary folder, so files the examples save do not land in the repository.
+ignores. Notebooks run in a temporary folder, so files the lessons save do not land in the repository. When a lesson is run by hand, git-ignore what it writes with patterns such as `tutorial/*/*/*.<ext>`.
 `build name ...` rebuilds only those scripts; `--no-run` writes the cells without outputs.
 `notebooks check` exits 1 when a notebook is missing or its cells differ from its script. It compares
 cell sources only, not outputs, so it is fast and gives the same answer on every OS; use it in CI.
@@ -244,8 +269,8 @@ Needs `nbformat`, `nbclient` and `ipykernel` (`dev.py deps` lists them).
 
 ```toml
 [tool.devkit.notebooks]
-source = "examples"        # folder of the scripts
-out = "examples"           # where the .ipynb files go (default: the source folder)
+source = "tutorial"        # folder of the scripts
+out = "tutorial"           # where the .ipynb files go (default: the source folder)
 pattern = "*.py"           # which scripts ("*/*.py" for one folder per example)
 exclude = ["helpers.py"]   # file names to skip
 execute = true             # run notebooks on build (false: cells only)
@@ -254,6 +279,7 @@ kernel = "python3"         # Jupyter kernel name
 drop = ["image/png"]       # output mimetypes to leave out when another picture type remains (smaller files)
 outputs = "tools:outputs"  # optional "module:function" in scripts/ that rewrites each output's mimetypes first
 link_notebooks = true      # markdown links to a sibling .py that has a notebook point at the .ipynb (default true)
+next_links = false         # end each lesson with "Next: [title](link)" to the following lesson (default false)
 readme = false             # also write a GitHub README per lesson (see below; default false)
 readme_index = false       # also write an index README per directory of lesson folders (default false)
 readme_title = ""          # heading of the index README of the source folder (default: the folder name)
@@ -265,7 +291,14 @@ readme_max_lines = 40      # text outputs longer than this are cut with a "... (
 With `link_notebooks`, a relative Markdown link in a markdown cell (or the docstring) that points at another
 built script, such as `[Widgets](../23_widgets/widgets.py)`, becomes a link to that script's notebook
 (`../23_widgets/widgets.ipynb`) in the notebook only; the `.py` stays unchanged. Links to other files,
-absolute URLs, `#anchors` and scripts that are excluded or not matched by `pattern` are left alone.
+absolute URLs, `#anchors` and scripts that are excluded or not matched by `pattern` are left alone. A link to
+a folder holding exactly one matched script resolves like a link to that script. A relative link whose target
+does not exist on disk is a warning in `build` and a failure in `check` (URLs and `#anchors` are not checked).
+
+With `next_links`, the last cell of each notebook (and README) is `Next: [<next lesson title>](<link>)`, the
+next lesson being the following script in sorted order, so the links cannot go stale. Picture alt texts in the
+README are the figure's title (matplotlib: the first Axes title, else the suptitle) or, without one,
+`Figure N of <lesson title>`.
 
 With one folder per example (`pattern = "*/*.py"` and `out` left as the source folder), each notebook is
 written beside its script and runs in a copy of that folder, so the example can read the files next to it.
@@ -358,6 +391,31 @@ the ones that depend on its table. Docs extras and `pytest-xdist` are the projec
 dev = ["pyinstaller", "pytest>=7.0", "ruff>=0.6", "sphinx", "stubpy>=1.7", "tomli; python_version < '3.11'", "typer>=0.12"]
 ```
 
+# Doctor
+
+`python scripts/dev.py doctor` reports and checks, in order: the Python version (3.10 or later), the devkit
+version (`devkit.__version__`, also `dev.py --version`), whether `pyproject.toml` exists and is valid TOML,
+the enabled tools, unknown keys and tables under `[tool.devkit]` and its tool tables (and tiers), and what
+`deps --check` finds: packages that are not installed and external programs that are not on `PATH`. It exits 1
+when anything is missing or invalid. It also runs when the configuration is broken, so it is the first thing
+to try after a failure.
+
+```
+python       3.11.0 (/path/to/python)
+devkit       1.0.0
+pyproject    pyproject.toml
+tools        check, docs, tiers
+packages     missing: ruff>=0.6
+programs     all on PATH
+
+problem: [tool.devkit.check] unknown key 'lnt'
+problem: missing packages: ruff>=0.6 (python scripts/dev.py deps --install)
+2 problem(s)
+```
+
+Without a `pyproject.toml`, or with one that is not valid TOML, every command prints one line,
+`devkit: <what is wrong>`, and exits 2.
+
 # Internals
 
 - `paths.py`: a copy in `scripts/devkit` works in the nearest project above it (found from the file's
@@ -366,6 +424,8 @@ dev = ["pyinstaller", "pytest>=7.0", "ruff>=0.6", "sphinx", "stubpy>=1.7", "toml
 - `config.py`: reads `pyproject.toml` (`tomli` on Python 3.10); `[tool.devkit]` holds one table per tool, and
   a tool is offered only when its table exists. A wrong value raises `ConfigError`, shown as
   `devkit: <message>` with exit 2.
+- `doctor.py`: `KEYS` lists the keys of each tool table; add a new setting there too, or it is reported as
+  unknown. `__version__` lives in `_version.py`.
 - `hooks.py`: a hook is a `"module:function"` string importable from `scripts/`, resolved when the tool runs.
 - `__init__.py`: `make_app()` registers the general tools, then the project's own; consoles that cannot encode
   a character print `?` instead of failing.

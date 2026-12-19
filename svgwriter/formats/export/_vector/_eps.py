@@ -5,6 +5,7 @@ Encapsulated PostScript output from a flattened scene.
 from __future__ import annotations
 
 import base64
+import itertools
 import math
 import zlib
 from typing import TYPE_CHECKING, Any
@@ -23,6 +24,7 @@ from .._units import unit_scale
 from ._constants import (
     AXIAL,
     BASE_LEVEL,
+    DEFAULT_MITER,
     EPS_CAPS,
     EPS_CHANNEL_MAX,
     EPS_JOINS,
@@ -67,8 +69,16 @@ def _packed(data: bytes) -> list[str]:
     return [(" " if text[i] == "%" else "") + text[i:i + HEX_LINE] for i in range(0, len(text), HEX_LINE)]
 
 
+def _interpolate(image: Any) -> str:
+    """``/Interpolate`` for *image*: false for pixelated images, true for those a browser smooths."""
+    from ...._internal._render._layers import pixelated
+
+    nearest = getattr(image, "tag", None) == "image" and pixelated(image)
+    return f"/Interpolate {'false' if nearest else 'true'}"
+
+
 def _image(image: Any, matrix: Matrix, height: float) -> str:
-    """An embedded image as ``colorimage`` in its pixel grid; alpha is composited onto white (EPS has none)."""
+    """An embedded image as an RGB ``image`` in its pixel grid; alpha is composited onto white (EPS has none)."""
     rgba = image.rgba()
     rgb = rgba[..., :3] * rgba[..., 3:] + (1.0 - rgba[..., 3:])
     data = np.clip(np.rint(rgb * EPS_CHANNEL_MAX), 0, EPS_CHANNEL_MAX).astype(np.uint8).tobytes()
@@ -76,7 +86,10 @@ def _image(image: Any, matrix: Matrix, height: float) -> str:
     flip = Matrix(1, 0, 0, -1, 0, height) @ matrix
     return "\n".join([
         "gsave", f"[{' '.join(_n(v) for v in flip.to_tuple())}] concat",
-        f"{columns} {rows} 8 [1 0 0 1 0 0] currentfile /ASCII85Decode filter /FlateDecode filter false 3 colorimage",
+        "/DeviceRGB setcolorspace",
+        f"<< /ImageType 1 /Width {columns} /Height {rows} /ImageMatrix [1 0 0 1 0 0] /BitsPerComponent 8",
+        f"/Decode [0 1 0 1 0 1] {_interpolate(image)}",
+        "/DataSource currentfile /ASCII85Decode filter /FlateDecode filter >> image",
         *_packed(data), "grestore",
     ])
 
@@ -100,7 +113,7 @@ def _masked_image(image: Any, matrix: Matrix, height: float) -> str:
         "<< /ImageType 3 /InterleaveType 3",
         f"/MaskDict << /ImageType 1 {grid} /BitsPerComponent 1 /Decode [1 0] /DataSource",
         "<~" + "\n".join(_packed(mask)) + " /FlateDecode filter >>",
-        f"/DataDict << /ImageType 1 {grid} /BitsPerComponent 8 /Decode [0 1 0 1 0 1]",
+        f"/DataDict << /ImageType 1 {grid} /BitsPerComponent 8 /Decode [0 1 0 1 0 1] {_interpolate(image)}",
         "/DataSource currentfile /ASCII85Decode filter /FlateDecode filter >>",
         ">> image", *_packed(color), "grestore",
     ])
@@ -167,25 +180,52 @@ def _shown(run: TextRun) -> str:
     return f"[{' '.join(_n(advance) for advance in run.advances)}] xshow"
 
 
+def _charpath(run: TextRun) -> str:
+    """The glyph outlines of *run* as the current path, each character at its laid-out advance when it has them."""
+    def escaped(text: str) -> str:
+        return "".join(PS_ESCAPES.get(char, char) for char in text)
+
+    if len(run.advances) != len(run.text):
+        return f"newpath 0 0 moveto ({escaped(run.text)}) false charpath"
+    offsets = itertools.accumulate(run.advances, initial=0.0)
+    return "\n".join(["newpath", *(f"{_n(x)} 0 moveto ({escaped(char)}) false charpath"
+                                    for x, char in zip(offsets, run.text, strict=False))])
+
+
+def _stroke_style(width: float) -> str:
+    """A text outline's line: *width* wide with the default miter joins of SVG."""
+    return f"{_n(width)} setlinewidth 0 setlinecap 0 setlinejoin {_n(DEFAULT_MITER)} setmiterlimit [] 0 setdash"
+
+
 def _text(run: TextRun, height: float) -> str:
-    """A text run as PostScript ``show`` in a standard font, or its glyph outlines when it is not ASCII."""
+    """A text run as PostScript ``show`` in a standard font, or its glyph outlines when it is not ASCII.
+
+    Its outline is stroked over the fill, or under it when its ``paint-order`` asks for the stroke first.
+    """
     from ....ops._text_ops import text_outline
 
     flip = Matrix(1, 0, 0, -1, 0, height)
-    paint = _set_color(run.fill) if run.fill is not None else "0 0 0 setrgbcolor"
+    stroked = run.stroke is not None and run.stroke_width > 0
     if run.text.isascii():
         frame = flip @ run.matrix @ Matrix.scale(1, -1)
         escaped = "".join(PS_ESCAPES.get(char, char) for char in run.text)
+        fill = [_set_color(run.fill), f"0 0 moveto ({escaped}) {_shown(run)}"] if run.fill is not None else []
+        stroke = ([_charpath(run), _set_color(run.stroke), _stroke_style(run.stroke_width), "stroke"]
+                  if stroked and run.stroke is not None else [])
         return "\n".join([
-            "gsave", f"[{' '.join(_n(v) for v in frame.to_tuple())}] concat", paint,
+            "gsave", f"[{' '.join(_n(v) for v in frame.to_tuple())}] concat",
             f"/{_postscript_font(run)} findfont {_n(run.size)} scalefont setfont",
-            f"0 0 moveto ({escaped}) {_shown(run)}", "grestore",
+            *(stroke + fill if run.stroke_first else fill + stroke), "grestore",
         ])
     outline = text_outline(run.text, font_family=run.family, font_size=run.size,
                            font_weight="bold" if run.bold else "normal",
                            font_style="italic" if run.italic else "normal").transformed(run.matrix)
-    item = Item(outline, run.fill, 1.0, False, None, 1.0, 0.0, "butt", "miter", 4.0, ())
-    return "\n".join([_path(item, height), paint, "fill"])
+    path = _path(Item(outline, run.fill, 1.0, False, None, 1.0, 0.0, "butt", "miter", DEFAULT_MITER, ()), height)
+    fill = [path, _set_color(run.fill), "fill"] if run.fill is not None else []
+    scale = math.sqrt(abs(run.matrix.determinant))
+    stroke = ([path, _set_color(run.stroke), _stroke_style(run.stroke_width * scale), "stroke"]
+              if stroked and run.stroke is not None else [])
+    return "\n".join(stroke + fill if run.stroke_first else fill + stroke)
 
 
 def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH, fallback: Fallback = "image",

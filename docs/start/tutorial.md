@@ -20,7 +20,7 @@ notebook controls and `fonts` for making fonts.
 | Module | You will learn |
 |---|---|
 | {doc}`../tutorial/01_basics/index` | shapes and text on a canvas, units, transforms (also in 3D), alignment |
-| {doc}`../tutorial/02_shapes_and_paths/index` | paths, measuring, booleans, path effects |
+| {doc}`../tutorial/02_shapes_and_paths/index` | paths, reuse, measuring, booleans, path effects |
 | {doc}`../tutorial/03_colour_and_style/index` | paint, colors, color spaces and profiles, themes |
 | {doc}`../tutorial/04_images_and_effects/index` | pixels, photos, filters, presets and effects |
 | {doc}`../tutorial/05_text/index` | typography, text blocks, variable fonts, making fonts, math |

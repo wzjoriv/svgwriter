@@ -13,8 +13,9 @@ import skia
 from ..._internal._constants import OBJECT_BOUNDING_BOX, USER_SPACE
 from ..._internal._render._layers import ancestry, drawable_order, viewport_extent
 from .._constants import ENGINE_PRIMITIVES, NATIVE_BLEND_MODES, OPACITY, PICTURE_BOUNDS, STANDARD_INPUTS
-from .._raster import draw_image, hidden, layer_markup, lifted, paint_svg, referenced, skia_matrix
+from .._raster import draw_image, hidden, layer_markup, lifted, local_box, paint_svg, referenced, skia_matrix
 from ._filter_inputs import background_layer, standard_inputs
+from ._image_effects import paint_mask
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
@@ -35,7 +36,8 @@ def needs_engine(element: Element) -> bool:
     -------
     bool
         True for a filtered embedded image or group holding one, which that renderer cannot draw, for a filter in
-        bounding-box ``primitiveUnits`` and for one holding a primitive (or blend mode) it cannot run.
+        bounding-box ``primitiveUnits``, for one holding a primitive (or blend mode) it cannot run, and for an
+        element masked by a mask holding an embedded image.
 
     Examples
     --------
@@ -44,7 +46,8 @@ def needs_engine(element: Element) -> bool:
     >>> needs_engine(svg.Rect(0, 0, 1, 1))
     False
     """
-
+    if _image_masked(element):
+        return True
     effects = referenced(element, "filter") if element.get("filter") is not None else None
     if effects is None:
         return False
@@ -59,6 +62,38 @@ def _embeds_image(element: Element) -> bool:
     from ...model.elements.structure import Image
 
     return any(isinstance(node, Image) and node.pixels is not None for node in element.iter())
+
+
+def _image_masked(element: Element) -> bool:
+    """Whether *element* (not an image, which masks its own pixels) has a mask holding an embedded image."""
+    from ...model.elements.structure import Image
+
+    if isinstance(element, Image) or element.get("mask") is None:
+        return False
+    mask = referenced(element, "mask")
+    return mask is not None and _embeds_image(mask)
+
+
+def _draw_masked(canvas: skia.Canvas, element: Element, root: Element, wrap: Callable[[str], str],
+                 size: tuple[float, float], view: Matrix) -> None:
+    """Paint *element* alone, then mask it with its mask's content drawn in the element's user space."""
+    mask = referenced(element, "mask")
+    if mask is None:
+        return
+    matrix = view @ ancestry(element, root)[0]
+    others = hidden(root, [element], atomic=needs_engine)
+    saved = element.attributes.pop("mask")
+    try:
+        with lifted(root, [element]):
+            canvas.saveLayer(None, skia.Paint())
+            _paint_content(canvas, element, root, wrap, size, view, others)
+            canvas.save()
+            canvas.concat(skia_matrix(matrix))
+            paint_mask(canvas, mask, local_box(element), viewport_extent(element))
+            canvas.restore()
+            canvas.restore()
+    finally:
+        element.attributes["mask"] = saved
 
 
 def _paint_content(canvas: skia.Canvas, element: Element, root: Element, wrap: Callable[[str], str],
@@ -101,6 +136,8 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
                   size: tuple[float, float], view: Matrix) -> None:
     """Paint *element* through its filter, run with skia image filters in the element's user space.
 
+    An element masked by a mask holding an embedded image is painted alone and masked instead.
+
     Parameters
     ----------
     canvas : skia.Canvas
@@ -124,6 +161,9 @@ def draw_filtered(canvas: skia.Canvas, element: Element, root: Element, wrap: Ca
     from ._filter_graph import image_filter
     from ._float_filter import filter_in_float
 
+    if _image_masked(element):
+        _draw_masked(canvas, element, root, wrap, size, view)
+        return
     effects = referenced(element, "filter")
     if effects is None:
         return

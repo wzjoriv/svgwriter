@@ -100,7 +100,9 @@ class Queryable(_Host):
         >>> g.find("circle").tag, g.find("rect")
         ('circle', None)
         """
-        return next(iter(self.find_all(match)), None)
+        if isinstance(match, str):
+            return next(self.iter(match), None)
+        return next((e for e in self.iter() if isinstance(e, match)), None)
 
     @overload
     def find_all(self, match: type[E]) -> list[E]: ...

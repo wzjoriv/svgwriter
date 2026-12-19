@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from ...._internal._constants import SVG_DATA_URI
 from ...._internal._frames import take_points
 from ...._internal._lazy import lazy_numpy
 from ...._internal._points import split_point
@@ -341,7 +342,8 @@ class Image(
     def pixels(self) -> Pixels | None:
         """The embedded :class:`Pixels`, or None for a linked image.
 
-        A ``data:`` URI read from a document is decoded on first use.
+        A ``data:`` URI read from a document is decoded on first use; an SVG ``data:`` URI is an
+        embedded document, not pixels, so it gives None like a link.
 
         Examples
         --------
@@ -352,7 +354,7 @@ class Image(
         raw = self.attributes.get(HREF)
         if isinstance(raw, Pixels):
             return raw
-        if raw is not None and str(raw).startswith(DATA_URI_PREFIX):
+        if raw is not None and str(raw).startswith(DATA_URI_PREFIX) and not str(raw).lower().startswith(SVG_DATA_URI):
             pixels = Pixels(None, source=str(raw))
             self.attributes[HREF] = pixels
             return pixels

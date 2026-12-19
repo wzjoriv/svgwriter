@@ -65,7 +65,7 @@ copybutton_prompt_is_regexp = True
 copybutton_only_copy_prompt_lines = False
 
 html_theme = "furo"
-html_title = f"svgwriter {release}"
+html_title = project
 html_static_path = ["_static"]
 html_logo = "_static/logo/logo.svg"
 html_favicon = "_static/logo/favicon.ico"

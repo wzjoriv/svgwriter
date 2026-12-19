@@ -226,6 +226,11 @@ class RevealPresets:
         Motion
             This object, for chaining.
 
+        Raises
+        ------
+        TypeError
+            If the element is not a ``<text>`` and holds none.
+
         See Also
         --------
         stagger : Any preset on each letter, word or line in turn (``by="letter"``).
@@ -244,7 +249,11 @@ class RevealPresets:
         duration, ease = motion_defaults(self.element, duration, ease)
         from .text import Text
 
+        typed = texts(self.element)
+        if not typed:
+            raise TypeError(f"typewriter() types text: use it on a <text> or a group holding text, "
+                            f"not <{self.element.tag}>")
         curve = Ease("linear" if ease is None else ease)
-        Text._type_out(texts(self.element), lambda fraction: begin + duration * curve.time_of(fraction))
+        Text._type_out(typed, lambda fraction: begin + duration * curve.time_of(fraction))
         return cast("Motion", self)
 

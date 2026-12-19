@@ -41,7 +41,7 @@ doc
 
 <p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="420"></p>
 
-Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.3). The word is centered on its
+Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.4). The word is centered on its
 plate first (lesson 1.4).
 
 ```python

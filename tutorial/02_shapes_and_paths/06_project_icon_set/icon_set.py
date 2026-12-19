@@ -5,8 +5,8 @@ on one sheet with their names.
 
 Run it from this folder with ``python icon_set.py``, or open ``icon_set.ipynb``.
 
-Skills from this module: paths (lesson 1), points along a path (lesson 2) and merging and cutting shapes
-(lesson 3).
+Skills from this module: paths (lesson 1), points along a path (lesson 3) and merging and cutting shapes
+(lesson 4).
 """
 
 import svgwriter as svg
@@ -93,7 +93,7 @@ sheet
 # Next: [3.1 Paint](../../03_colour_and_style/01_paint/paint.py) fills shapes with gradients, patterns and masks.
 
 # %%
-sheet.save("05_icon_set.svg")
+sheet.save("06_icon_set.svg")
 for name, icon in ICONS.items():
     one = svg.Document(SIZE, SIZE)
     one.add(icon.clone())

@@ -174,8 +174,6 @@ half4 main(half4 color) {{
     return half4(r.rgb * r.a, r.a);
 }}"""
 """The SkSL color filter of ``feComponentTransfer``: per-channel functions on unpremultiplied color."""
-NEAREST_RENDERING: Final = frozenset({"pixelated", "crisp-edges", "optimizeSpeed"})
-"""``image-rendering`` values that draw each image pixel as a hard square instead of blending neighbors."""
 CONCEALED: Final = (DISPLAY, "filter")
 PIXEL_EPSILON: Final = 1e-6
 FORMATS: Final = {"png": skia.kPNG, "jpeg": skia.kJPEG, "jpg": skia.kJPEG, "webp": skia.kWEBP}

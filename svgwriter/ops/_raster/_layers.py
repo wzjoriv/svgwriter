@@ -11,17 +11,24 @@ from typing import TYPE_CHECKING
 import numpy as np
 import skia
 
-from ..._internal._constants import CONTAINERS, VISIBLE_OVERFLOW
-from ..._internal._render._layers import ancestry, drawable_order, image_matrix, image_viewport
+from ..._internal._constants import CONTAINERS, NEAREST_RENDERING, VISIBLE_OVERFLOW
+from ..._internal._render._layers import (
+    ancestry,
+    drawable_order,
+    image_matrix,
+    image_viewport,
+    viewport_extent,
+)
 from ..._internal._tree import clip_outline
-from .._constants import CHANNEL_MAX, CONCEALED, NEAREST_RENDERING
+from .._constants import CHANNEL_MAX, CONCEALED
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...model.elements.structure import Image
+    from ...model.pathdata.data import BBox
     from ...model.transform.matrix import Matrix
 
-__all__ = ["concealed", "draw_image", "hidden", "layers", "referenced", "skia_matrix"]
+__all__ = ["concealed", "draw_image", "hidden", "layers", "local_box", "referenced", "skia_matrix"]
 
 
 def layers(root: Element, atomic: Callable[[Element], bool] | None = None,
@@ -176,6 +183,14 @@ def concealed(leaves: list[Element]) -> Generator[None, None, None]:
             leaf.attributes.update(values)
 
 
+def local_box(element: Element) -> BBox | None:
+    """*element*'s bounding box in its user space, or None when it has none."""
+    try:
+        return getattr(element, "local_bbox", None)
+    except (TypeError, ValueError):
+        return None
+
+
 def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -> None:
     """Paint *image* clipped to its viewport, with transforms, opacity, aspect ratio, clips and masks.
 
@@ -208,11 +223,9 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     premultiplied = np.concatenate([rgba[..., :3] * rgba[..., 3:], rgba[..., 3:]], axis=-1)
     pixels = np.ascontiguousarray(np.clip(np.rint(premultiplied * CHANNEL_MAX), 0, CHANNEL_MAX).astype(np.uint8))
     picture = skia.Image.fromarray(pixels, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
-    from ._canvas import paint_svg
-
     canvas.save()
     canvas.concat(skia_matrix(view))
-    group_masks: list[tuple[Element, skia.Matrix]] = []
+    group_masks: list[tuple[Element, Element, skia.Matrix]] = []
     for node in _chain(image, root):
         if isinstance(node, Transformable):
             canvas.concat(skia_matrix(node.matrix))
@@ -221,7 +234,7 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
             canvas.clipPath(to_skia(clip), doAntiAlias=True)
         group_mask = referenced(node, "mask") if node is not image else None
         if group_mask is not None:  # an ancestor's mask: masks the picture in that ancestor's user space
-            group_masks.append((group_mask, canvas.getTotalMatrix()))
+            group_masks.append((group_mask, node, canvas.getTotalMatrix()))
             canvas.saveLayer(None, skia.Paint())
     mask = referenced(image, "mask")
     canvas.saveLayer(None, skia.Paint())
@@ -238,12 +251,12 @@ def draw_image(canvas: skia.Canvas, image: Image, root: Element, view: Matrix) -
     canvas.drawImage(picture, 0, 0, sampling, paint)
     canvas.restore()
     if mask is not None:
-        paint_mask(canvas, mask, paint_svg)
+        paint_mask(canvas, mask, local_box(image), viewport_extent(image))
     canvas.restore()
-    for group_mask, matrix in reversed(group_masks):
+    for group_mask, node, matrix in reversed(group_masks):
         canvas.save()
         canvas.setMatrix(matrix)
-        paint_mask(canvas, group_mask, paint_svg)
+        paint_mask(canvas, group_mask, local_box(node), viewport_extent(node))
         canvas.restore()
         canvas.restore()
     canvas.restore()

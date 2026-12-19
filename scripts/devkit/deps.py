@@ -7,6 +7,7 @@ from __future__ import annotations
 import functools
 import importlib
 import importlib.metadata
+import importlib.util
 import re
 import shutil
 import subprocess
@@ -18,7 +19,7 @@ import typer
 from .config import REQUIRES as CORE
 from .config import settings
 
-__all__ = ["requirements", "externals", "merged", "missing", "register"]
+__all__ = ["requirements", "externals", "absent_programs", "merged", "missing", "register"]
 
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _PY_MARKER = re.compile(r"python_version\s*(<|<=|>|>=|==|!=)\s*['\"]([\d.]+)['\"]")
@@ -80,6 +81,11 @@ def externals() -> dict[str, tuple[str, ...]]:
     return {key: tuple(getattr(m, "EXTERNAL", ())) for key, m in _modules().items() if getattr(m, "EXTERNAL", ())}
 
 
+def absent_programs() -> list[str]:
+    """The external programs of the enabled tools that are not on ``PATH``, sorted."""
+    return sorted({p for programs in externals().values() for p in programs if shutil.which(p) is None})
+
+
 def merged(by_source: dict[str, tuple[str, ...]]) -> list[str]:
     """Every requirement once per package (the one with a version specifier wins), sorted."""
     chosen: dict[str, str] = {}
@@ -91,6 +97,14 @@ def merged(by_source: dict[str, tuple[str, ...]]) -> list[str]:
     return sorted(chosen.values(), key=lambda r: (_name(r), r))
 
 
+def _importable(name: str) -> bool:
+    """Whether a package without installed metadata is still importable (a project run from source via PYTHONPATH)."""
+    try:
+        return importlib.util.find_spec(name.replace("-", "_").lower()) is not None
+    except (ImportError, ValueError):
+        return False
+
+
 def missing(reqs: list[str]) -> list[str]:
     """The requirements (that apply to this interpreter) whose package is not installed."""
     absent = []
@@ -100,7 +114,8 @@ def missing(reqs: list[str]) -> list[str]:
         try:
             importlib.metadata.version(_name(req))
         except importlib.metadata.PackageNotFoundError:
-            absent.append(req)
+            if not _importable(_name(req)):
+                absent.append(req)
     return absent
 
 
@@ -121,9 +136,8 @@ def register(app: typer.Typer) -> None:
             typer.echo(f"{source} (external): {', '.join(programs)}")
         typer.echo("")
         typer.echo("dev = [" + ", ".join(f'"{r}"' for r in reqs) + "]")
-        absent_programs = sorted({p for programs in outside.values() for p in programs if shutil.which(p) is None})
-        if absent_programs:
-            typer.echo(f"not on PATH: {', '.join(absent_programs)}", err=True)
+        if programs := absent_programs():
+            typer.echo(f"not on PATH: {', '.join(programs)}", err=True)
         if install:
             raise typer.Exit(subprocess.call([sys.executable, "-m", "pip", "install", *reqs]))
         if check:
