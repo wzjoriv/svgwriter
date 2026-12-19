@@ -5,7 +5,7 @@ Child editing for ``Element``: append, insert, remove and text content.
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Container, Iterable, Iterator, Mapping
 from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast
 
@@ -14,6 +14,7 @@ from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
+from ._query import id_index, note_ids, write_id
 
 _append = list.append
 
@@ -153,31 +154,44 @@ def define_references(element: Element, root: Element) -> None:
     _localize(element, root)
 
 
-def _rename_copies(subtree: Element, root: Element) -> None:
+def _rename_copies(subtree: Element, root: Element, index: dict[str, Element] | None) -> None:
     """Give the ids a cloned *subtree* brought along fresh ones where *root*'s document already uses them.
 
     References inside the subtree written as text (``url(#a)``, ``#a``, ``begin="a.click"``) follow;
-    references held as elements follow by themselves.
+    references held as elements follow by themselves. *index* is *root*'s id index from before the subtree
+    was placed, or None to walk the document.
     """
     import re
 
-    flagged = [node for node in subtree.iter() if node.__dict__.pop("_copied_id", False)]
+    flagged = [node for node in subtree.iter()
+               if node.__dict__.pop("_copied_id", False) and not node._auto_id and "id" in node.attributes]
     if not flagged:
         return
-    inside = {id(node) for node in subtree.iter()}
-    taken = {str(node.attributes["id"]) for node in root.iter() if id(node) not in inside and "id" in node.attributes}
+    if index is None:
+        inside = {id(node) for node in subtree.iter()}
+        taken: Container[str] = {str(node.attributes["id"]) for node in root.iter()
+                                 if id(node) not in inside and "id" in node.attributes}
+        suffixes: dict[str, int] = {}
+    else:
+        taken = index
+        owner, suffixes = root.__dict__.get("_id_suffixes", (None, {}))
+        if owner is not index:
+            suffixes = {}
+            root.__dict__["_id_suffixes"] = (index, suffixes)
+    fresh: set[str] = set()
     renamed: dict[str, str] = {}
     for node in flagged:
         old = str(node.attributes.get("id"))
-        if node._auto_id or old not in taken:
+        if old not in taken and old not in fresh:
             continue
-        count = 2
-        while f"{old}-{count}" in taken:
+        count = suffixes.get(old, 2)
+        while f"{old}-{count}" in taken or f"{old}-{count}" in fresh:
             count += 1
         new = f"{old}-{count}"
-        taken.add(new)
+        suffixes[old] = count + 1
+        fresh.add(new)
         renamed[old] = new
-        node.attributes["id"] = new
+        write_id(root, node, new)
     if not renamed:
         return
     names = "|".join(re.escape(old) for old in sorted(renamed, key=len, reverse=True))
@@ -204,7 +218,7 @@ def _unnumber(subtree: Element, root: Element) -> None:
     for position, node in enumerate(subtree.iter()):
         if node._auto_id and node._id_owner is not root and "id" in node.attributes:
             old = node.attributes["id"]
-            node.attributes["id"] = f"{old}~{position}"
+            write_id(root, node, f"{old}~{position}")
             _rename_result(node, old, node.attributes["id"])
 
 
@@ -213,7 +227,7 @@ def _localize(element: Element, root: Element) -> None:
     if element._auto_id and element._id_owner is not root:
         object.__setattr__(element, "_id_owner", root)
         old = element.attributes.get("id")
-        element.attributes["id"] = root._auto_id_for(element.tag or "el", element)
+        write_id(root, element, root._auto_id_for(element.tag or "el", element))
         _rename_result(element, old, element.attributes["id"])
     for target in list(references_of(element)):
         if target.parent is None and target is not root:
@@ -387,8 +401,10 @@ class TreeEditing(_Host):
         root = self.root
         if root.tag != "svg":
             return
-        _rename_copies(subtree, root)
+        index = id_index(root)
+        _rename_copies(subtree, root, index)
         _unnumber(subtree, root)
+        note_ids(root, id_index(root), subtree.iter())
         for element in subtree.iter():
             _localize(element, root)
 

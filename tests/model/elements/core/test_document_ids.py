@@ -58,3 +58,47 @@ def test_a_clone_keeps_its_ids_until_they_clash():
     assert moved.id == "r1-2"
     third = doc.add(r.clone())
     assert third.id == "r1-3"
+
+
+def _walks_of(doc: svg.Document, monkeypatch) -> list[None]:
+    walks: list[None] = []
+    real = svg.Element.iter
+
+    def spy(self, *args, **kwargs):
+        if self is doc.root:
+            walks.append(None)
+        return real(self, *args, **kwargs)
+
+    monkeypatch.setattr(svg.Element, "iter", spy)
+    return walks
+
+
+def test_adding_copies_does_not_walk_the_document(monkeypatch):
+    star = svg.circle(0, 0, 1)
+    svg.Document(10, 10).define(star)  # gives the source a generated id
+    named = svg.group(svg.rect(0, 0, 1, 1, id="r"), id="m")
+    doc = svg.Document(10, 10)
+    doc.add(star.clone())
+    doc.add(named.copy())
+    walks = _walks_of(doc, monkeypatch)
+    for n in range(20):
+        doc.add(star.clone().translate(n, 0))
+        doc.add(named.copy().translate(n, 0))
+    assert len(walks) <= 1
+    ids = [e.id for e in doc.root.iter() if e.tag in ("g", "rect")]
+    assert ids[:4] == ["m", "r", "m-2", "r-2"] and len(set(ids)) == len(ids)
+    assert all(doc.root.get_element_by_id(str(i)) is not None for i in ids)
+
+
+def test_generated_ids_skip_ids_set_by_hand_between_adds():
+    doc = svg.Document(10, 10)
+    star = svg.circle(0, 0, 1)
+    svg.Document(10, 10).define(star)
+    doc.add(star.clone())
+    doc.add(svg.rect(0, 0, 1, 1)).id = "circle2"
+    later = doc.add(star.clone())
+    assert later.id == "circle3"
+    loose = doc.add(svg.rect(0, 0, 1, 1, id="x"))
+    loose.remove()
+    assert doc.root.get_element_by_id("x") is None
+    assert doc.add(svg.rect(0, 0, 1, 1, id="x")).id == "x"

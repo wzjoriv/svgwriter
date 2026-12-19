@@ -59,6 +59,12 @@ To let the theme decide again, remove the value: `el.fill = None`.
 Builder presets work the same way: `svg.paths.star(..., fill="gold")` keeps its gold fill and takes the
 rest of the `shape` role.
 
+A `<use>` of a defined element with a role works the same way: each copy takes the role, and a copy's own
+values win. `doc.use(star, (10, 10), fill="red")` draws a red star while plain uses of the same definition
+stay themed; a value set on the definition itself still wins for every copy. svgwriter writes this by
+moving the role onto each `<use>` and letting the definition inherit the properties it leaves to the role.
+Roles with an effect, a path effect or properties that do not inherit (`opacity`) stay on the definition.
+
 ## Standard roles
 
 | Role | Look |

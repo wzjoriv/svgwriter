@@ -13,8 +13,8 @@ from collections.abc import Iterable
 from contextvars import ContextVar
 from typing import Any, SupportsIndex, TypeVar
 
-__all__ = ["LAYOUT_PASS", "Attributes", "Children", "bump", "generation", "set_generation", "tracked_attributes",
-           "tracked_children"]
+__all__ = ["LAYOUT_PASS", "Attributes", "Children", "bump", "generation", "id_epoch", "set_generation",
+           "tracked_attributes", "tracked_children"]
 
 T = TypeVar("T")
 
@@ -22,6 +22,12 @@ _CURRENT: list[object | None] = [None]
 """The current generation, a fresh object made on demand; every change resets it to None.
 
 A write is a single store, and two reads with no change between them get the same object.
+"""
+
+_IDS: list[object | None] = [None]
+"""The id epoch, a fresh object made on demand; an id write or a child-list edit resets it to None.
+
+Attribute writes other than ``id`` leave it alone, so a document's id index survives styling and moving.
 """
 
 LAYOUT_PASS: ContextVar[Any] = ContextVar("svgwriter_layout_pass", default=None)
@@ -68,6 +74,33 @@ def generation() -> object:
     return current
 
 
+def id_epoch() -> object:
+    """The current id epoch; the same object means no id was written and no child list edited in between.
+
+    Returns
+    -------
+    object
+        A marker compared by identity.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._generation import id_epoch
+    >>> el = svg.rect(0, 0, 1, 1)
+    >>> before = id_epoch()
+    >>> el.attributes["width"] = 2
+    >>> id_epoch() is before
+    True
+    >>> el.attributes["id"] = "a"
+    >>> id_epoch() is before
+    False
+    """
+    current = _IDS[0]
+    if current is None:
+        current = _IDS[0] = object()
+    return current
+
+
 def set_generation(marker: object) -> None:
     """Put the generation back to *marker*, after work that changed only throwaway elements.
 
@@ -101,14 +134,18 @@ class Attributes(dict[str, Any]):
     def __setitem__(self, key: str, value: Any) -> None:
         dict.__setitem__(self, key, value)
         _CURRENT[0] = None
+        if key == "id":
+            _IDS[0] = None
 
     def __delitem__(self, key: str) -> None:
         dict.__delitem__(self, key)
         _CURRENT[0] = None
+        if key == "id":
+            _IDS[0] = None
 
     def __ior__(self, other: Any) -> Attributes:  # type: ignore[override,misc]
         dict.update(self, other)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
         return self
 
     def pop(self, *args: Any) -> Any:  # type: ignore[override]
@@ -116,26 +153,33 @@ class Attributes(dict[str, Any]):
             return dict.pop(self, *args)
         finally:
             _CURRENT[0] = None
+            if args and args[0] == "id":
+                _IDS[0] = None
 
     def popitem(self) -> tuple[str, Any]:
         try:
             return dict.popitem(self)
         finally:
-            _CURRENT[0] = None
+            _CURRENT[0] = _IDS[0] = None
 
     def clear(self) -> None:
         dict.clear(self)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def update(self, *args: Any, **kwargs: Any) -> None:
-        dict.update(self, *args, **kwargs)
+        items = dict(*args, **kwargs)
+        dict.update(self, items)
         _CURRENT[0] = None
+        if "id" in items:
+            _IDS[0] = None
 
     def setdefault(self, key: str, default: Any = None) -> Any:
         try:
             return dict.setdefault(self, key, default)
         finally:
             _CURRENT[0] = None
+            if key == "id":
+                _IDS[0] = None
 
 
 class Children(list[T]):
@@ -155,55 +199,55 @@ class Children(list[T]):
 
     def __setitem__(self, index: Any, value: Any) -> None:
         list.__setitem__(self, index, value)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def __delitem__(self, index: SupportsIndex | slice) -> None:
         list.__delitem__(self, index)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def __iadd__(self, other: Iterable[T]) -> Children[T]:  # type: ignore[override,misc]
         list.extend(self, other)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
         return self
 
     def __imul__(self, times: SupportsIndex) -> Children[T]:  # type: ignore[override,misc]
         list.__imul__(self, times)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
         return self
 
     def append(self, value: T) -> None:
         list.append(self, value)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def extend(self, values: Iterable[T]) -> None:
         list.extend(self, values)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def insert(self, index: SupportsIndex, value: T) -> None:
         list.insert(self, index, value)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def remove(self, value: T) -> None:
         list.remove(self, value)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def pop(self, index: SupportsIndex = -1) -> T:
         try:
             return list.pop(self, index)
         finally:
-            _CURRENT[0] = None
+            _CURRENT[0] = _IDS[0] = None
 
     def clear(self) -> None:
         list.clear(self)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def sort(self, *args: Any, **kwargs: Any) -> None:
         list.sort(self, *args, **kwargs)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
     def reverse(self) -> None:
         list.reverse(self)
-        _CURRENT[0] = None
+        _CURRENT[0] = _IDS[0] = None
 
 
 def tracked_attributes(value: Any) -> Attributes:
