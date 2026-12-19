@@ -105,7 +105,8 @@ def render(source: str, names: tuple[str, ...], output: str | None, seconds: flo
         raise fail(str(exc)) from None
     for scene, target in targets:
         written = target or Path(f"{scene.name}.{FRAME_FORMAT}")
-        written.write_bytes(scene.snapshot(seconds).export("png", scale=scale, background=background))
+        image = scene.snapshot(seconds).export("png", scale=scale, background=background)
+        written.write_bytes(image if isinstance(image, bytes) else image.encode())
         click.echo(written)
 
 

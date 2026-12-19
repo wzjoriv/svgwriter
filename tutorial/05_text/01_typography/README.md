@@ -26,7 +26,7 @@ title[0:10].wrap(fill="#be123c", font_style="italic")
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="420"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Typography" width="420"></p>
 
 Looping over text gives its letters, and each can move on its own: here they follow a wave, and the first
 word, sliced out, tilts.
@@ -39,7 +39,7 @@ wave[0:10].rotate(-8)
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="420"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Typography" width="420"></p>
 
 Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.4). The word is centered on its
 plate first (lesson 1.4).
@@ -52,7 +52,7 @@ doc += (plate - word).update(fill="#1c1917")
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="420"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Typography" width="420"></p>
 
 `glyphs()` turns text into one outline shape per letter. They are no longer text, but they can be resized
 like any shape: each letter here is a little bigger than the one before.
@@ -65,7 +65,7 @@ doc += outlines
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="420"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Typography" width="420"></p>
 
 ## Many languages
 
@@ -90,7 +90,7 @@ for row, (name, line, options) in enumerate(LINES):
 world
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="420"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Typography" width="420"></p>
 
 ## Font weights and sizes
 
@@ -113,7 +113,7 @@ faces.text("Hxg", x=20, y=110, font_family=sans, font_size=44, font_weight=700, 
 faces
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="420"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 6 of Typography" width="420"></p>
 
 Save them. Next: [5.2 Text blocks](../02_text_blocks/) wraps text into blocks and columns.
 
