@@ -154,7 +154,7 @@ class Tape:
         self.frames.append(records)
 
     def _copy(self, element: Element, keys: _Keys) -> Element:
-        from ...model.layout._pass import settle
+        from ...model.layout import settle
 
         settle(element)
         copy = element.clone()
