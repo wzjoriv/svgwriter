@@ -161,6 +161,8 @@ def _interactive() -> bool:
 
 def _windows_console(stream: TextIO) -> bool:
     """Whether a Windows stream is a real console; the ``NUL`` device also reports ``isatty()``."""
+    if sys.platform != "win32":
+        return True
     import ctypes
     import msvcrt
 
