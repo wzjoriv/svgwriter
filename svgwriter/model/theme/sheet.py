@@ -243,7 +243,8 @@ def applied(theme: Theme, root: Element, color_scheme: str = "auto") -> Generato
         check_families(theme, roles)
         if paired:
             check_families(theme.dark, [role for role in roles if role in theme.dark._styles])  # type: ignore[union-attr]
-        with _role_attributes(theme, roles, root), _sheet(theme, roles, root, existing, paired):
+        with _role_attributes(theme, roles, root), _role_instances(theme, roles, root), \
+                _sheet(theme, roles, root, existing, paired):
             yield
 
 
@@ -266,6 +267,65 @@ def _role_attributes(theme: Theme, roles: list[str], root: Element) -> Generator
     finally:
         for element, key in added:
             element.attributes.pop(key, None)
+
+
+@contextmanager
+def _role_instances(theme: Theme, roles: list[str], root: Element) -> Generator[None, None, None]:
+    """Let a ``<use>`` of a defined element with a role paint it, for the block.
+
+    A role's rule matches the instance too and beats the paint the ``<use>`` passes down. So a role that
+    sets only inherited properties moves onto each ``<use>`` (its own presentation attributes into its
+    inline style, where they keep priority), and the definition inherits the properties it leaves to the
+    role: every copy is themed, and a copy given its own fill draws in it.
+    """
+    from ..attributes.cascade import INHERITED
+    from ..attributes.style import Style
+    from ..elements.structure import Use
+
+    sides = [theme] if theme.dark is None else [theme, theme.dark]
+    by_class: dict[str, set[str]] = {}
+    for role in roles:
+        if role_state(role) is None:
+            keys = {key for side in sides for key in side._styles.get(role, {}) if key not in ROLE_ATTRIBUTES}
+            if keys <= INHERITED and not any(role in side._effects or role in side._path_effects for side in sides):
+                by_class[Theme.class_name(role)] = keys
+    saved: dict[int, tuple[Element, dict[str, Any]]] = {}
+
+    def edit(element: Element, classes: list[str], keys: set[str], inherit: bool) -> None:
+        saved.setdefault(id(element), (element, dict(element.attributes)))
+        style = Style(element.attributes.get("style"))
+        for key in sorted(keys):
+            if key in style:
+                continue
+            if inherit:
+                if key not in element.attributes:
+                    style[key] = "inherit"
+            elif key in element.attributes:
+                style[key] = element.attributes.pop(key)
+        if style:
+            element.attributes["style"] = style
+        if classes:
+            own = str(element.attributes.get("class", "")).split()
+            element.attributes["class"] = " ".join(own + [c for c in classes if c not in own])
+
+    if by_class:
+        for use in [e for e in root.iter() if isinstance(e, Use)]:
+            target = use.referenced()
+            if target is None or target.parent is None or target.parent.tag != "defs":
+                continue
+            classes = [c for c in str(target.attributes.get("class", "")).split() if c in by_class]
+            if not classes:
+                continue
+            keys = set().union(*(by_class[c] for c in classes))
+            if id(target) not in saved:
+                edit(target, [], keys, inherit=True)
+            edit(use, classes, keys, inherit=False)
+    try:
+        yield
+    finally:
+        for element, attributes in saved.values():
+            element.attributes.clear()
+            element.attributes.update(attributes)
 
 
 @contextmanager

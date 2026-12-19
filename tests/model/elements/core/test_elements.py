@@ -23,14 +23,16 @@ def test_every_element_serializes(any_tag: str) -> None:
     element = make(any_tag)
     assert element.tag == any_tag
     node = wellformed(element.to_string())
-    assert node.tag in (any_tag, SVG_NS + any_tag)
+    written = "animate" if any_tag == "animateColor" else any_tag  # animateColor writes <animate>
+    assert node.tag in (written, SVG_NS + written)
 
 
 def test_every_element_round_trips(any_tag: str) -> None:
     element = make(any_tag)
     first, second = roundtrip(element)
     assert first == second
-    assert type(svg.io.parse(first)) is type(element)
+    expected = svg.Animate if any_tag == "animateColor" else type(element)  # written as <animate>
+    assert type(svg.io.parse(first)) is expected
 
 
 def test_categories() -> None:

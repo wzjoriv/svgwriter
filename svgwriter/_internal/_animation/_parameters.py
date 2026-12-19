@@ -8,6 +8,7 @@ on the clock, or after one event.
 
 from __future__ import annotations
 
+import importlib
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Final
@@ -18,13 +19,23 @@ if TYPE_CHECKING:
     from ...model.elements.animation import Ease
     from ...model.elements.core import Element
 
-__all__ = ["PLAYERS", "TIMELINE", "Timeline", "Track", "blend", "same", "timeline_of", "whole_number"]
+__all__ = ["PLAYERS", "PLAYER_PROVIDER", "TIMELINE", "Timeline", "Track", "blend", "player", "same", "timeline_of", "whole_number"]
 
 TIMELINE = "_component_timeline"
 """Instance field: the component's :class:`Timeline`."""
 PLAYERS: Final[dict[str, Callable[..., Any]]] = {}
 """How a timeline plays, filled in by the video package: ``"bake"`` (``bake(component, timeline)`` writes SMIL and
-returns the animations made) and ``"play"`` (the per-frame animation a scene attaches)."""
+returns the animations made) and ``"play"`` (the per-frame animation a scene attaches). Read it through
+:func:`player`, which loads the provider on first use."""
+PLAYER_PROVIDER: Final = "svgwriter.motion.video._bake_parameters"
+"""The module that fills :data:`PLAYERS`, imported the first time a player is needed."""
+
+
+def player(name: str) -> Callable[..., Any]:
+    """The timeline player *name* (``"bake"`` or ``"play"``), importing :data:`PLAYER_PROVIDER` on first use."""
+    if name not in PLAYERS:
+        importlib.import_module(PLAYER_PROVIDER)
+    return PLAYERS[name]
 
 
 def same(a: Any, b: Any) -> bool:

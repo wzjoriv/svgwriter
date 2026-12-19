@@ -59,12 +59,13 @@ def expand_uses(root: Element) -> None:
     serial = 0
     for _ in range(USE_NESTING):
         expanded = False
+        places: dict[int, dict[int, int]] = {}
         for use in [e for e in root.iter() if isinstance(e, Use)]:
             target = use.referenced() or _external(use)
             if target is None or use.parent is None:
                 continue
             serial += 1
-            _replace(use, target, root, serial)
+            _replace(use, target, root, serial, places)
             expanded = True
         if not expanded:
             return
@@ -135,11 +136,10 @@ def _encloses(target: Element, use: Element) -> bool:
     return False
 
 
-def _replace(use: Element, target: Element, root: Element, serial: int) -> None:
+def _replace(use: Element, target: Element, root: Element, serial: int, places: dict[int, dict[int, int]]) -> None:
     from ...model.elements import Group
     from ...model.transform.matrix import Matrix
     from .._numbers import user_units
-    from .._tree import replace_in_parent
 
     group = Group()
     group.attributes.update((k, v) for k, v in use.attributes.items() if k not in USE_GEOMETRY)
@@ -154,7 +154,28 @@ def _replace(use: Element, target: Element, root: Element, serial: int) -> None:
         resources = _imported([child for child in group if not isinstance(child, str)], source, serial)
         if resources is not None:
             group.insert(0, resources)
-    replace_in_parent(use, group)
+    _swap(use, group, places)
+
+
+def _swap(use: Element, group: Element, places: dict[int, dict[int, int]]) -> None:
+    """Put *group* in *use*'s place, an explicit id moving with it; *places* caches child positions per parent.
+
+    Looking the position up in a cache keeps expanding many uses under one parent linear.
+    """
+    parent = use.parent
+    assert parent is not None
+    children = parent.children
+    index = places.get(id(parent), {}).get(id(use))
+    if index is None or index >= len(children) or children[index] is not use:
+        places[id(parent)] = {id(child): n for n, child in enumerate(children)}
+        index = places[id(parent)][id(use)]
+    explicit = None if use._auto_id else use.get("id")
+    if explicit is not None:
+        use.discard("id")
+        group.id = explicit
+    parent.append(group)
+    children[index] = children.pop()
+    use.parent = None
 
 
 def _imported(instances: list[Element], source: Element, serial: int) -> Element | None:
@@ -192,6 +213,8 @@ def _instance(target: Element) -> Element:
     copy = target.clone()
     for element in copy.iter():
         element.attributes.pop("id", None)
+        element.__dict__.pop("_copied_id", None)
+        object.__setattr__(element, "_auto_id", False)
     return copy
 
 

@@ -116,3 +116,36 @@ class TestUnknownRoles:
         doc = svg.Document(10, 10, theme=theme)
         doc.rect(0, 0, 1, 1).as_role("badge")
         assert ".role-badge { fill:red }" in doc.to_string()
+
+
+def _stars(theme: str | None = None) -> svg.Document:
+    doc = svg.Document(120, 40, theme=theme) if theme else svg.Document(120, 40)
+    star = doc.define(svg.paths.star(0, 0, 15))
+    doc.use(star, (20, 20))
+    doc.use(star, (60, 20), fill="red")
+    doc.use(star, (100, 20), fill="red", stroke="blue")
+    return doc
+
+
+def test_a_use_paints_a_defined_preset_and_the_role_fills_the_rest():
+    pixels = _stars().rasterize()
+    teal = svg.themes.get(svg.Theme.current().name).style("shape")["fill"]
+    assert np.allclose(pixels[20, 20][:3], svg.Color(str(teal)).rgb, atol=0.02)
+    assert np.allclose(pixels[20, 60][:3], (1, 0, 0), atol=0.02)
+    assert np.allclose(pixels[20, 100][:3], (1, 0, 0), atol=0.02)
+
+
+def test_role_instances_are_written_and_the_tree_restored():
+    doc = _stars()
+    before = [dict(e.attributes) for e in doc.root.iter()]
+    text = doc.to_string()
+    assert 'class="role-shape" style="fill:inherit;stroke:inherit"' in text
+    assert '<use x="60" y="20" xlink:href="#polygon1" style="fill:red" class="role-shape"/>' in text
+    assert [dict(e.attributes) for e in doc.root.iter()] == before
+
+
+def test_a_role_with_uninherited_properties_stays_on_the_definition():
+    doc = svg.Document(40, 40)
+    card = doc.define(svg.rect(0, 0, 10, 10).as_role("card"))
+    doc.use(card, (5, 5), fill="red")
+    assert "inherit" not in doc.to_string()

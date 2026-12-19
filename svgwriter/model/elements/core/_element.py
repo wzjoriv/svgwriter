@@ -12,7 +12,7 @@ from ...._internal import _generation
 from ...._internal._boxes import BOXES
 from ...._internal._component import declare, to_plain
 from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
-from ...._internal._generation import _CURRENT, Attributes, Children
+from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -189,6 +189,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 value = Children(value)
             object.__setattr__(self, name, value)
             _CURRENT[0] = None
+            if name != "parent" and (self.__dict__.get("parent") is not None or self.tag == "svg"):
+                _IDS[0] = None
             return
         key = svg_name(name)
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
@@ -446,6 +448,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         """The deep copy behind :meth:`clone`, ids and references untouched."""
         duplicate = type(self).__new__(type(self))
         object.__setattr__(duplicate, "__dict__", dict(self.__dict__))
+        duplicate.parent = None
         duplicate.attributes = {
             k: v.clone() if hasattr(v, "clone") and not isinstance(v, Element) else v
             for k, v in self.attributes.items()
@@ -454,17 +457,18 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         duplicate.__dict__.pop(FOLLOWERS, None)  # the original's pending layers and isolation cache stay its own
         duplicate.__dict__.pop(ISOLATED_LAYERS, None)
         duplicate.__dict__.pop(BOXES, None)  # boxes are kept per element
+        duplicate.__dict__.pop("_id_index", None)
         if "_id_counts" in self.__dict__:
             duplicate.__dict__["_id_counts"] = dict(self.__dict__["_id_counts"])
-        duplicate.parent = None
-        duplicate.children = []
+        children = []
         for child in self.children:
             if isinstance(child, Element):
                 copied = child._duplicate()
                 copied.parent = duplicate
-                duplicate.children.append(copied)
+                children.append(copied)
             else:
-                duplicate.children.append(child)
+                children.append(child)
+        duplicate.children = children
         if self.tag == "svg":
             duplicate.__dict__["_clone_source"] = self
         shared = self.__dict__.get("_foreign_definitions")

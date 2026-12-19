@@ -277,3 +277,23 @@ def test_a_component_redrawn_by_update_bakes_its_parts_in_place() -> None:
         assert not smil(group[1])
     finally:
         svg.registry.component.unregister("test.bake.meter")
+
+
+def test_a_sweep_of_laid_out_cards_bakes_their_wrapped_text_and_keeps_their_layout() -> None:
+    names = {"Fox": "Pounces on mice it hears under the snow", "Owl": "Turns its head about 270 degrees"}
+
+    def card(doc: svg.Document, *, animal: str = "Fox") -> svg.Document:
+        badge = svg.Box(svg.text("habitat"), padding=4, fill="#eee")
+        header = svg.HStack(svg.text(animal, font_weight="bold"), svg.Spacer(), badge, width=180)
+        fact = svg.TextBlock(names[animal], font_size=11, width=120)
+        doc.add(svg.VStack(header, fact, gap=8, padding=10)).animate.fade_in(0.5)
+        return doc
+
+    sweep = svg.sweep(card, animal=list(names), duration=2, fps=4)
+    still = card(svg.Document())
+    svg.layout.settle(still.root)
+    baked = sweep.bake(duration=2)
+    text = baked.to_string()
+    assert "Pounces" in text and "Owl" in text
+    badge_of = lambda doc: next(node for node in doc.root.iter() if isinstance(node, svg.Box))  # noqa: E731
+    assert badge_of(baked).matrix == badge_of(still).matrix
