@@ -448,7 +448,7 @@
 <p id="module-svgwriter.library.geo">Maps and geometry: GeoJSON and shapely geometries drawn as editable SVG, and drawings as geometries.</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.add(geom)</span></code> draws anything with <code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code> (shapely, geopandas) with the defaults;
 <code class="docutils literal notranslate"><span class="pre">draw</span></code> takes the options and GeoJSON mappings too. <code class="docutils literal notranslate"><span class="pre">geometry</span></code> goes the other way without shapely;
-<code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> wraps it as a shapely geometry. The <code class="docutils literal notranslate"><span class="pre">geojson</span></code> and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats read and
+<code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> wraps it as a shapely geometry. The <code class="docutils literal notranslate"><span class="pre">geojson</span></code> and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats read and
 write files.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -603,7 +603,7 @@ holes clockwise, as RFC 7946 asks.</p>
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">shapely.geometry.shape</span></code> of this. Text is flattened to outlines; images are
+<p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">shapely.geometry.shape</span></code> of this. Text is flattened to outlines; images are
 skipped.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>

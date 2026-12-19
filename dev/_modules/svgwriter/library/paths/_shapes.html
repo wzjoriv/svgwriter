@@ -487,8 +487,8 @@
     <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">outer</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">inner</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
-    <span class="n">points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
+    <span class="n">points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="n">parametric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
@@ -498,8 +498,8 @@
     <span class="n">center</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">,</span>
     <span class="n">outer</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">inner</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
-    <span class="n">points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
+    <span class="n">points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="n">parametric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
@@ -520,8 +520,8 @@
     <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="n">outer</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="n">inner</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
-    <span class="n">points</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
+    <span class="n">points</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="n">corner_radius</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="n">parametric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
@@ -544,8 +544,8 @@
     <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">outer</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">inner</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_STAR_POINTS</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
+    <span class="n">points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_STAR_POINTS</span><span class="p">,</span>
     <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">parametric</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
@@ -775,7 +775,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">regular_polygon</span><span class="p">(</span>
     <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
@@ -786,7 +786,7 @@
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">regular_polygon</span><span class="p">(</span>
     <span class="n">center</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">,</span>
-    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
@@ -796,7 +796,7 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span> <span class="o">|</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">regular_polygon</span><span class="p">(</span>
-    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
@@ -808,7 +808,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">regular_polygon</span><span class="p">(</span>
     <span class="n">cx</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="n">cy</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
-    <span class="n">r</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="n">sides</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">rotation</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
@@ -818,7 +818,7 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <span class="nd">@overload</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">regular_polygon</span><span class="p">(</span>
-    <span class="n">r</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="n">sides</span><span class="p">:</span> <span class="n">NumbersLike</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">rotation</span><span class="p">:</span> <span class="n">NumbersLike</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
@@ -828,11 +828,11 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span> <span class="o">...</span>
 <div class="viewcode-block" id="regular_polygon">
 <a class="viewcode-back" href="../../../../reference/paths.html#svgwriter.library.paths.regular_polygon">[docs]</a>
-<span class="nd">@shape</span><span class="p">(</span><span class="n">centered</span><span class="o">=</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="s2">"sides"</span><span class="p">))</span>
+<span class="nd">@shape</span><span class="p">(</span><span class="n">centered</span><span class="o">=</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="s2">"sides"</span><span class="p">))</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">regular_polygon</span><span class="p">(</span>
     <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-    <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
@@ -846,7 +846,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float or point, optional</span>
 <span class="sd">        Center; leave it out for the origin.</span>
-<span class="sd">    r : float</span>
+<span class="sd">    radius : float</span>
 <span class="sd">        Distance from the center to each corner before rounding.</span>
 <span class="sd">    sides : int</span>
 <span class="sd">        Number of sides, at least 3.</span>
@@ -878,7 +878,7 @@
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    The number of positional numbers decides their meaning.</span>
-<span class="sd">    ``regular_polygon(r, sides)`` leaves the center out: the polygon sits at the origin.</span>
+<span class="sd">    ``regular_polygon(radius, sides)`` leaves the center out: the polygon sits at the origin.</span>
 <span class="sd">    A point may replace ``cx, cy`` (``regular_polygon((5, 5), 10, 6)``), and a keyword size keeps the positionals as ``cx, cy``.</span>
 <span class="sd">    ``regular_polygon(10, sides=6)`` works too.</span>
 
@@ -902,9 +902,9 @@
     <span class="k">if</span> <span class="n">sides</span> <span class="o">&lt;</span> <span class="n">MIN_SIDES</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a polygon needs at least </span><span class="si">{</span><span class="n">MIN_SIDES</span><span class="si">}</span><span class="s2"> sides, got </span><span class="si">{</span><span class="n">sides</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">parametric</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">_parametric_star</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">r</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">sides</span><span class="p">),</span> <span class="n">sides</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">-</span> <span class="n">QUARTER_TURN</span><span class="p">,</span> <span class="n">corner_radius</span><span class="p">,</span>
+        <span class="k">return</span> <span class="n">_parametric_star</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">sides</span><span class="p">),</span> <span class="n">sides</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">-</span> <span class="n">QUARTER_TURN</span><span class="p">,</span> <span class="n">corner_radius</span><span class="p">,</span>
                               <span class="n">flatsided</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-    <span class="n">vertices</span> <span class="o">=</span> <span class="n">_ring</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">*</span> <span class="n">sides</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">-</span> <span class="n">QUARTER_TURN</span><span class="p">)</span>
+    <span class="n">vertices</span> <span class="o">=</span> <span class="n">_ring</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="p">[</span><span class="n">radius</span><span class="p">]</span> <span class="o">*</span> <span class="n">sides</span><span class="p">,</span> <span class="n">rotation</span> <span class="o">-</span> <span class="n">QUARTER_TURN</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">corner_radius</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">rounded_outline</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="p">[</span><span class="n">corner_radius</span><span class="p">]</span> <span class="o">*</span> <span class="n">sides</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">Polygon</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>

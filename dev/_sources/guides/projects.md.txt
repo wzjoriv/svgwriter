@@ -157,7 +157,7 @@ table holds settings of other tools and is ignored, as in `pyproject.toml`.
 `[themes]` names the looks a project offers. Each value is a theme file or a registered theme name, and a
 variant file can `extends = "theme.toml"` to hold only what differs (see
 [Theme files](themes.md#theme-files)). `project.theme` is the default look (the manifest's `project.theme`,
-else the first entry) and `project.themes["dark"]` any other. `svg.widgets.ThemeChoice()` offers them as a
+else the first entry) and `project.themes["dark"]` any other. `svg.widgets.ThemePicker()` offers them as a
 control, handing the page function the chosen `svg.Theme`:
 
 ```python
@@ -171,7 +171,7 @@ with open(kit.root / "svgwriter.toml", "a", encoding="utf-8") as manifest:
 kit = svg.Project.load("kit")
 
 with kit:    # main.py needs no `with`: builds and the preview make their project current
-    @svg.widgets.controls(theme=svg.widgets.ThemeChoice())
+    @svg.widgets.controls(theme=svg.widgets.ThemePicker())
     def page(doc, *, theme=None):
         if theme is not None:
             doc.theme = theme
@@ -222,7 +222,7 @@ The entry object decides what gets drawn:
 | A function taking a `Document` | One page: `output/<name>.<ext>` per format |
 | A list of such functions | One page each: one PDF or PowerPoint file, numbered files (`<name>-1.svg`) for other formats |
 | A dict of such functions | One page each, named by its key: `<name>-<key>.svg`; a page function may return a document of its own size |
-| A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `update` and per-frame animations baked into SMIL, `mp4`/`webm`/`mov` through ffmpeg |
+| A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `step` and per-frame animations baked into SMIL, `mp4`/`webm`/`mov` through ffmpeg |
 
 Still formats such as PDF and PNG show a page or scene once its animations (and a scene's clock) have
 ended; `png = { seconds = 0 }` shows the start instead. SVG, GIF and PowerPoint keep the animations.
@@ -242,7 +242,7 @@ A logo kept as a function that writes every size and variant of its assets is a 
 | `blank` ![](../_static/presets/blank.png) | an 800 x 600 canvas: a title component that returns its lines, and a star moved by the project's own `rise` animation | svg, png |
 | `poster` ![](../_static/presets/poster.png) | an A4 page drawn in millimeters: a bar chart from `assets/data/values.csv` (read by `data.py`), its tallest bar in the accent color | pdf, svg, png |
 | `slides` ![](../_static/presets/slides.png) | a 16:9 deck of scenes in `scenes/` on a shared `Slide` base; points that fade in one by one become PowerPoint effects | pptx, pdf |
-| `animation` ![](../_static/presets/animation.png) | a `Scene` in `scenes/intro.py`: a fading title, staggered `rise` dots and a bar grown in `update` | gif, svg |
+| `animation` ![](../_static/presets/animation.png) | a `Scene` in `scenes/intro.py`: a fading title, staggered `rise` dots and a bar grown in `step` | gif, svg |
 | `social` ![](../_static/presets/social.png) | one card design drawn as a 1200 x 630 link preview and a 1080 x 1080 square post (a dict entry), its words in `assets/data/post.toml` | png, svg |
 | `logo` ![](../_static/presets/logo.png) | a `logo(doc)` mark on a 512 x 512 square and every file a site or app needs from it | svg, png at 16, 32, 180, 192 and 512, ico (favicon), icns, webmanifest |
 | `icons` ![](../_static/presets/icons.png) | four line icons on a 24 x 24 grid, one function each, every stroke styled by the theme's `icon` role | one svg per icon, sprite, 96 px png previews |
@@ -288,7 +288,7 @@ PowerPoint slides read back as drawings.
 
 Page functions can be tried without building: `project.draw(build, theme="dark")` draws one on a page
 of the project's size in its theme, taking control values as the live preview does (a theme name for a
-`ThemeChoice`, a color for a `ColorPicker`), and returns the document, which shows itself in a
+`ThemePicker`, a color for a `ColorPicker`), and returns the document, which shows itself in a
 notebook. `project.explore(build)` puts the same drawing beside a live panel of its controls.
 
 ```python
@@ -302,7 +302,7 @@ notebook. `project.explore(build)` puts the same drawing beside a live panel of 
 
 The `animations/` folder holds animation presets made with `@svg.registry.animation` (see
 [the animation guide](animation.md#presets-of-your-own)); importing the package registers them, so
-`element.animate.rise()` works anywhere in the project, and `element.animate.apply(rise, height=8)` calls
+`element.animate.rise()` works anywhere in the project, and `element.animate.pipe(rise, height=8)` calls
 one with typed options. `components/` holds plain functions that take options and return what they made,
 styled by theme roles so they follow `theme.toml`.
 

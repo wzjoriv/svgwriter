@@ -451,7 +451,7 @@
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.gradients</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.markers</span></code> hold ready-made looks; <code class="docutils literal notranslate"><span class="pre">list()</span></code> gives the
 names in each. <code class="docutils literal notranslate"><span class="pre">sheet</span></code> lays out one sample per name in a <code class="docutils literal notranslate"><span class="pre">Grid</span></code> (module 6), each with its name under it.
-<code class="docutils literal notranslate"><span class="pre">measure=&quot;geometry&quot;</span></code> sizes the cells by the shapes alone, so a shadow or glow spills over its cell instead of
+<code class="docutils literal notranslate"><span class="pre">sizing=&quot;geometry&quot;</span></code> sizes the cells by the shapes alone, so a shadow or glow spills over its cell instead of
 pushing the others aside.
 Patterns are fills, such as <code class="docutils literal notranslate"><span class="pre">fill=svg.patterns.stripes(angle=45,</span> <span class="pre">gap=6)</span></code>; without a <code class="docutils literal notranslate"><span class="pre">color=</span></code> they follow the
 theme.</p>
@@ -462,10 +462,10 @@ theme.</p>
 <span class="w">    </span><span class="sd">"""A document with each sample above its name, in a grid of *columns*."""</span>
     <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
     <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#475569"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
-                                 <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
+                                 <span class="n">sizing</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
                       <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">samples</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span>
                     <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">justify</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">background</span><span class="p">,</span>
-                    <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
+                    <span class="n">sizing</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">doc</span>
 
 

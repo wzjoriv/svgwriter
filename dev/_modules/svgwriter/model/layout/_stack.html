@@ -459,7 +459,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._spacer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spacer</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">SizingMode</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"HStack"</span><span class="p">,</span> <span class="s2">"Stack"</span><span class="p">,</span> <span class="s2">"VStack"</span><span class="p">,</span> <span class="s2">"check_choice"</span><span class="p">]</span>
 
@@ -508,7 +508,7 @@
 <span class="w">    </span><span class="sd">"""Children in a row or column, with a gap, alignment across and distribution along the axis.</span>
 
 <span class="sd">    Use :class:`VStack` or :class:`HStack`; see :class:`Layout` for `padding`, `width`, `height`</span>
-<span class="sd">    and the box parameters (`fill`, `stroke`, `radius`, `shadow`).</span>
+<span class="sd">    and the box parameters (`fill`, `stroke`, `corner_radius`, `shadow`).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -523,11 +523,11 @@
 <span class="sd">    justify : {"start", "center", "end", "space_between", "space_around", "space_evenly"}, optional</span>
 <span class="sd">        Distribution of free space along the axis when the stack is larger than its content,</span>
 <span class="sd">        like CSS ``justify-content``. Defaults to ``"start"``.</span>
-<span class="sd">    measure : {"visual", "geometry"}, optional</span>
+<span class="sd">    sizing : {"visual", "geometry"}, optional</span>
 <span class="sd">        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors</span>
 <span class="sd">        keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.</span>
 <span class="sd">    **kwargs</span>
-<span class="sd">        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `radius`, `shadow`) and ``&lt;g&gt;`` attributes.</span>
+<span class="sd">        `padding`, `width`, `height`, the box parameters (`fill`, `stroke`, `stroke_width`, `corner_radius`, `shadow`) and ``&lt;g&gt;`` attributes.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -536,12 +536,12 @@
 <span class="sd">    &gt;&gt;&gt; row[1].bbox</span>
 <span class="sd">    BBox(x=15.0, y=3.0, width=10.0, height=4.0)</span>
 
-<span class="sd">    A stroked child takes up its stroke too; ``measure="geometry"`` aligns the bare shapes:</span>
+<span class="sd">    A stroked child takes up its stroke too; ``sizing="geometry"`` aligns the bare shapes:</span>
 
 <span class="sd">    &gt;&gt;&gt; thick = svg.rect(0, 0, 10, 10, stroke="black", stroke_width=8)</span>
 <span class="sd">    &gt;&gt;&gt; svg.HStack(thick, svg.rect(0, 0, 10, 10))[0].bbox.x</span>
 <span class="sd">    4.0</span>
-<span class="sd">    &gt;&gt;&gt; svg.HStack(thick, svg.rect(0, 0, 10, 10), measure="geometry")[0].bbox.x</span>
+<span class="sd">    &gt;&gt;&gt; svg.HStack(thick, svg.rect(0, 0, 10, 10), sizing="geometry")[0].bbox.x</span>
 <span class="sd">    0.0</span>
 <span class="sd">    """</span>
 
@@ -556,13 +556,13 @@
         <span class="n">gap</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
         <span class="n">align</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">STACK_ALIGN</span><span class="p">,</span>
         <span class="n">justify</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">START</span><span class="p">,</span>
-        <span class="n">measure</span><span class="p">:</span> <span class="n">LayoutMeasure</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
+        <span class="n">sizing</span><span class="p">:</span> <span class="n">SizingMode</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_gap</span> <span class="o">=</span> <span class="n">gap</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">align_items</span> <span class="o">=</span> <span class="n">align</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">justify_content</span> <span class="o">=</span> <span class="n">justify</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="n">measure</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">,</span> <span class="n">sizing</span><span class="o">=</span><span class="n">sizing</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">gap</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LayoutLength</span><span class="p">:</span>
@@ -627,7 +627,7 @@
         <span class="n">main</span><span class="p">,</span> <span class="n">cross</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span>
         <span class="n">gap</span> <span class="o">=</span> <span class="n">resolve</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_gap</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
         <span class="n">given</span> <span class="o">=</span> <span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
-        <span class="n">measure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">measure</span>
+        <span class="n">measure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sizing</span>
         <span class="n">fit</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
         <span class="n">fit</span><span class="p">[</span><span class="n">cross</span><span class="p">]</span> <span class="o">=</span> <span class="n">given</span><span class="p">[</span><span class="n">cross</span><span class="p">]</span>
         <span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>

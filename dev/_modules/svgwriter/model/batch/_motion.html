@@ -455,7 +455,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_timing_name</span><span class="p">(</span><span class="n">preset</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The keyword a preset takes its start time by: ``begin``, ``at`` (show, hide) or none (per-frame animations)."""</span>
+<span class="w">    </span><span class="sd">"""The keyword a preset takes its start time by: ``begin``, ``at`` (appear, disappear) or none (per-frame animations)."""</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">parameters</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">preset</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
@@ -482,7 +482,7 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; dots = svg.batch.circles([0, 10], 0, 2)</span>
-<span class="sd">    &gt;&gt;&gt; _ = dots.animate.move_to(np.array([5, 15]), 20, duration=1)</span>
+<span class="sd">    &gt;&gt;&gt; _ = dots.animate.place(np.array([5, 15]), 20, duration=1)</span>
 <span class="sd">    &gt;&gt;&gt; len(dots[0].children), len(dots[1].children)</span>
 <span class="sd">    (1, 1)</span>
 <span class="sd">    """</span>

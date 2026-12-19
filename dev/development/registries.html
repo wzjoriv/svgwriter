@@ -527,7 +527,7 @@ walk through writing entries of each kind; this page is the map.</p>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.callout</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">outline(box,</span> <span class="pre">tail,</span> <span class="pre">radius)</span></code> returning a path</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Callout(shape=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.paths.callout(shape=name)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.Callout(shape=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.paths.callout(shape=name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.callouts</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/layout.html"><span class="doc">Layout</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code></p></td>
@@ -579,14 +579,14 @@ walk through writing entries of each kind; this page is the map.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape_3d</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code></p></td>
 <td><p>a function returning a 3D mesh (<code class="docutils literal notranslate"><span class="pre">box</span></code>, <code class="docutils literal notranslate"><span class="pre">sphere</span></code>, <code class="docutils literal notranslate"><span class="pre">plane</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.scene3d.&lt;name&gt;()</span></code>, saved views</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.scene3d.&lt;name&gt;()</span></code>, saved views, <code class="docutils literal notranslate"><span class="pre">svg.shapes3d</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/3d.html"><span class="doc">3D</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.material</span></code></p></td>
 <td><p>a material class, or a function returning a material (<code class="docutils literal notranslate"><span class="pre">flat</span></code>, <code class="docutils literal notranslate"><span class="pre">lambert</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">material=&quot;name&quot;</span></code> on meshes, saved views</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">material=&quot;name&quot;</span></code> on meshes, saved views, <code class="docutils literal notranslate"><span class="pre">svg.scene3d.materials</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/3d.html"><span class="doc">3D</span></a></p></td>
 </tr>
 </tbody>
@@ -605,12 +605,12 @@ walk through writing entries of each kind; this page is the map.</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code></p></td>
 <td><p>a keyframe animation <code class="docutils literal notranslate"><span class="pre">f(motion,</span> <span class="pre">*,</span> <span class="pre">option=default)</span> <span class="pre">-&gt;</span> <span class="pre">Motion</span></code>, or with <code class="docutils literal notranslate"><span class="pre">per_frame=True</span></code> a per-frame one <code class="docutils literal notranslate"><span class="pre">f(element,</span> <span class="pre">seconds,</span> <span class="pre">*,</span> <span class="pre">option=default)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.animations</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/motion.html"><span class="doc">Animations, events and interpolators</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.registry.Event</span></code>: a name and the SVG 1.1 event it starts on (<code class="docutils literal notranslate"><span class="pre">svg.registry.event(name,</span> <span class="pre">svg=&quot;mousedown&quot;)</span></code>)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">el.animate.on(name)</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.types.Event</span></code>: a name and the SVG 1.1 event it starts on (<code class="docutils literal notranslate"><span class="pre">svg.registry.event(name,</span> <span class="pre">svg_event=&quot;mousedown&quot;)</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">el.animate.on(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.events</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/motion.html"><span class="doc">Animations, events and interpolators</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interaction</span></code></p></td>
@@ -620,7 +620,7 @@ walk through writing entries of each kind; this page is the map.</p>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.interpolator</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(a,</span> <span class="pre">b,</span> <span class="pre">t)</span> <span class="pre">-&gt;</span> <span class="pre">value</span></code> for a <code class="docutils literal notranslate"><span class="pre">kind=</span></code> (a class) or <code class="docutils literal notranslate"><span class="pre">attribute=</span></code> (names)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.ops.interpolate</span></code>, <code class="docutils literal notranslate"><span class="pre">el.animate.tween</span></code>, morphs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.ops.interpolate</span></code>, <code class="docutils literal notranslate"><span class="pre">el.animate.tween</span></code>, morphs, <code class="docutils literal notranslate"><span class="pre">svg.interpolators</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/motion.html"><span class="doc">Animations, events and interpolators</span></a></p></td>
 </tr>
 </tbody>
@@ -673,7 +673,7 @@ walk through writing entries of each kind; this page is the map.</p>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code></p></td>
 <td><p>an <code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclass, for Python objects you don’t own</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.to_object(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.converters</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/formats.html"><span class="doc">Formats, converters and renderers</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.renderer</span></code></p></td>
@@ -701,7 +701,7 @@ walk through writing entries of each kind; this page is the map.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.registry.Space</span></code>: conversions to and from CIE XYZ (D65) and channel names (<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space(name,</span> <span class="pre">to_xyz=,</span> <span class="pre">from_xyz=,</span> <span class="pre">channels=)</span></code>), or a 3-channel ICC profile (<code class="docutils literal notranslate"><span class="pre">profile=</span></code>)</p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">svg.types.ColorSpaceDefinition</span></code>: conversions to and from CIE XYZ (D65) and channel names (<code class="docutils literal notranslate"><span class="pre">svg.registry.color_space(name,</span> <span class="pre">to_xyz=,</span> <span class="pre">from_xyz=,</span> <span class="pre">channels=)</span></code>), or a 3-channel ICC profile (<code class="docutils literal notranslate"><span class="pre">profile=</span></code>)</p></td>
 <td><p>every <code class="docutils literal notranslate"><span class="pre">space=</span></code>: <code class="docutils literal notranslate"><span class="pre">Color(...,</span> <span class="pre">space=)</span></code>, <code class="docutils literal notranslate"><span class="pre">color.to(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code>, <code class="docutils literal notranslate"><span class="pre">shade</span></code>, <code class="docutils literal notranslate"><span class="pre">convert_array</span></code>; <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/colors-and-images.html"><span class="doc">Colors and images</span></a></p></td>
 </tr>

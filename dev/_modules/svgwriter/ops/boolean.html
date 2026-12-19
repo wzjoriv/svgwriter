@@ -446,12 +446,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.commands</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClosePath</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">OPEN_BOOLEAN_WARNING</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span><span class="p">,</span> <span class="n">to_skia</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._skia</span><span class="w"> </span><span class="kn">import</span> <span class="n">filled_path</span><span class="p">,</span> <span class="n">from_skia</span><span class="p">,</span> <span class="n">geometry_data</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BooleanOp"</span><span class="p">,</span> <span class="s2">"combine"</span><span class="p">,</span> <span class="s2">"difference"</span><span class="p">,</span> <span class="s2">"intersection"</span><span class="p">,</span> <span class="s2">"simplify"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">,</span> <span class="s2">"xor"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BooleanOperation"</span><span class="p">,</span> <span class="s2">"combine"</span><span class="p">,</span> <span class="s2">"difference"</span><span class="p">,</span> <span class="s2">"intersection"</span><span class="p">,</span> <span class="s2">"simplify"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">,</span> <span class="s2">"xor"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_checked</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">PathData</span><span class="p">,</span> <span class="n">operands</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PathData</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
@@ -463,9 +463,10 @@
     <span class="k">return</span> <span class="n">result</span>
 
 
-<div class="viewcode-block" id="BooleanOp">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.BooleanOp">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">BooleanOp</span><span class="p">(</span><span class="n">enum</span><span class="o">.</span><span class="n">Enum</span><span class="p">):</span>
+
+<div class="viewcode-block" id="BooleanOperation">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.BooleanOperation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BooleanOperation</span><span class="p">(</span><span class="n">enum</span><span class="o">.</span><span class="n">Enum</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""How :func:`combine` merges two outlines.</span>
 
 <span class="sd">    ``UNION``, ``INTERSECTION``, ``DIFFERENCE``, ``REVERSE_DIFFERENCE`` (what only the</span>
@@ -473,8 +474,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import BooleanOp</span>
-<span class="sd">    &gt;&gt;&gt; BooleanOp.XOR.name</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import BooleanOperation</span>
+<span class="sd">    &gt;&gt;&gt; BooleanOperation.XOR.name</span>
 <span class="sd">    'XOR'</span>
 <span class="sd">    """</span>
 
@@ -488,7 +489,7 @@
 
 <div class="viewcode-block" id="combine">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.combine">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">combine</span><span class="p">(</span><span class="n">first</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">op</span><span class="p">:</span> <span class="n">BooleanOp</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">combine</span><span class="p">(</span><span class="n">first</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">operation</span><span class="p">:</span> <span class="n">BooleanOperation</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Combine two outlines with a boolean operation.</span>
 
 <span class="sd">    The result has no self-intersections; the named helpers :func:`union`,</span>
@@ -502,7 +503,7 @@
 <span class="sd">    first, second : shape, text, PathData or str</span>
 <span class="sd">        Outlines in user units; each element's own ``transform`` and</span>
 <span class="sd">        ``fill-rule`` are honored.</span>
-<span class="sd">    op : BooleanOp</span>
+<span class="sd">    operation : BooleanOperation</span>
 <span class="sd">        The operation.</span>
 
 <span class="sd">    Returns</span>
@@ -521,16 +522,17 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import BooleanOp, combine</span>
-<span class="sd">    &gt;&gt;&gt; str(combine("M0 0H10V10H0Z", "M5 0H15V10H5Z", BooleanOp.UNION))</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import BooleanOperation, combine</span>
+<span class="sd">    &gt;&gt;&gt; str(combine("M0 0H10V10H0Z", "M5 0H15V10H5Z", BooleanOperation.UNION))</span>
 <span class="sd">    'M5 0 L0 0 L0 10 L15 10 L15 0 L5 0 Z'</span>
 <span class="sd">    """</span>
     <span class="n">a_data</span><span class="p">,</span> <span class="n">a_evenodd</span> <span class="o">=</span> <span class="n">geometry_data</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
     <span class="n">b_data</span><span class="p">,</span> <span class="n">b_evenodd</span> <span class="o">=</span> <span class="n">geometry_data</span><span class="p">(</span><span class="n">second</span><span class="p">)</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Op</span><span class="p">(</span><span class="n">to_skia</span><span class="p">(</span><span class="n">a_data</span><span class="p">,</span> <span class="n">evenodd</span><span class="o">=</span><span class="n">a_evenodd</span><span class="p">),</span> <span class="n">to_skia</span><span class="p">(</span><span class="n">b_data</span><span class="p">,</span> <span class="n">evenodd</span><span class="o">=</span><span class="n">b_evenodd</span><span class="p">),</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">skia</span><span class="o">.</span><span class="n">PathOp</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Op</span><span class="p">(</span><span class="n">filled_path</span><span class="p">(</span><span class="n">a_data</span><span class="p">,</span> <span class="n">a_evenodd</span><span class="p">),</span> <span class="n">filled_path</span><span class="p">(</span><span class="n">b_data</span><span class="p">,</span> <span class="n">b_evenodd</span><span class="p">),</span>
+                     <span class="nb">getattr</span><span class="p">(</span><span class="n">skia</span><span class="o">.</span><span class="n">PathOp</span><span class="p">,</span> <span class="n">operation</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"skia could not compute the </span><span class="si">{</span><span class="n">op</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> of these outlines"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">_checked</span><span class="p">(</span><span class="n">from_skia</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="p">[</span><span class="n">a_data</span><span class="p">,</span> <span class="n">b_data</span><span class="p">],</span> <span class="n">op</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span></div>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"skia could not compute the </span><span class="si">{</span><span class="n">operation</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> of these outlines"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_checked</span><span class="p">(</span><span class="n">from_skia</span><span class="p">(</span><span class="n">result</span><span class="p">),</span> <span class="p">[</span><span class="n">a_data</span><span class="p">,</span> <span class="n">b_data</span><span class="p">],</span> <span class="n">operation</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span></div>
 
 
 
@@ -578,7 +580,7 @@
     <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">others</span><span class="p">):</span>
         <span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span> <span class="o">=</span> <span class="n">geometry_data</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
         <span class="n">operands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-        <span class="n">paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span><span class="o">=</span><span class="n">evenodd</span><span class="p">))</span>
+        <span class="n">paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">filled_path</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span><span class="p">))</span>
     <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">merged</span> <span class="o">=</span> <span class="p">[</span><span class="n">skia</span><span class="o">.</span><span class="n">Op</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">skia</span><span class="o">.</span><span class="n">PathOp</span><span class="o">.</span><span class="n">kUnion_PathOp</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">paths</span><span class="p">[::</span><span class="mi">2</span><span class="p">],</span> <span class="n">paths</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">merged</span><span class="p">):</span>
@@ -616,7 +618,7 @@
 <span class="sd">    &gt;&gt;&gt; exact_bbox(overlap).width</span>
 <span class="sd">    5.0</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOp</span><span class="o">.</span><span class="n">INTERSECTION</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOperation</span><span class="o">.</span><span class="n">INTERSECTION</span><span class="p">)</span></div>
 
 
 
@@ -647,7 +649,7 @@
 <span class="sd">    &gt;&gt;&gt; exact_bbox(rest).width</span>
 <span class="sd">    5.0</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOp</span><span class="o">.</span><span class="n">DIFFERENCE</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOperation</span><span class="o">.</span><span class="n">DIFFERENCE</span><span class="p">)</span></div>
 
 
 
@@ -678,7 +680,7 @@
 <span class="sd">    &gt;&gt;&gt; contains(both, 2, 5), contains(both, 7, 5)</span>
 <span class="sd">    (True, False)</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOp</span><span class="o">.</span><span class="n">XOR</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">combine</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">BooleanOperation</span><span class="o">.</span><span class="n">XOR</span><span class="p">)</span></div>
 
 
 
@@ -713,7 +715,7 @@
 <span class="sd">    'M0 0 L10 0 L10 10 L0 10 Z'</span>
 <span class="sd">    """</span>
     <span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span> <span class="o">=</span> <span class="n">geometry_data</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Simplify</span><span class="p">(</span><span class="n">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span><span class="o">=</span><span class="n">evenodd</span><span class="p">))</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">skia</span><span class="o">.</span><span class="n">Simplify</span><span class="p">(</span><span class="n">filled_path</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">evenodd</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"skia could not simplify this outline"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">from_skia</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></div>

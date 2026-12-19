@@ -567,13 +567,13 @@
 <div class="viewcode-block" id="Matrix3D.translate">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Matrix3D.translate">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">translate</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Matrix3D</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A move by ``(x, y, z)``.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">translate</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">dz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Matrix3D</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A move by ``(dx, dy, dz)``.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        x, y, z : float</span>
-<span class="sd">            Offset; *y* and *z* default to 0.</span>
+<span class="sd">        dx, dy, dz : float</span>
+<span class="sd">            Offset; *dy* and *dz* default to 0.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -586,7 +586,7 @@
 <span class="sd">        &gt;&gt;&gt; Matrix3D.translate(1, 2, 3).map(0, 0)</span>
 <span class="sd">        Point(x=1.0, y=2.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">((</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">((</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">dz</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Matrix3D.scale">
@@ -615,15 +615,15 @@
         <span class="k">return</span> <span class="bp">cls</span><span class="p">((</span><span class="n">sx</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">sz</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="Matrix3D.rotate_3d">
-<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Matrix3D.rotate_3d">[docs]</a>
+<div class="viewcode-block" id="Matrix3D.rotate3d">
+<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Matrix3D.rotate3d">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">rotate_3d</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Matrix3D</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rotate3d</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Matrix3D</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A turn by *degrees* about the axis ``(x, y, z)`` through the origin (CSS ``rotate3d``).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        x, y, z : float</span>
+<span class="sd">        dx, dy, dz : float</span>
 <span class="sd">            Axis direction; its length does not matter.</span>
 <span class="sd">        degrees : float</span>
 <span class="sd">            Angle; positive turns clockwise when looking along the axis from the origin.</span>
@@ -641,12 +641,12 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter.model.transform import Matrix3D</span>
-<span class="sd">        &gt;&gt;&gt; Matrix3D.rotate_3d(0, 0, 1, 90).map(1, 0)</span>
+<span class="sd">        &gt;&gt;&gt; Matrix3D.rotate3d(0, 0, 1, 90).map(1, 0)</span>
 <span class="sd">        Point(x=0.0, y=1.0)</span>
 <span class="sd">        """</span>
         <span class="n">length</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">*</span> <span class="n">y</span> <span class="o">+</span> <span class="n">z</span> <span class="o">*</span> <span class="n">z</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;</span> <span class="n">EPSILON</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"rotate_3d needs a non-zero axis"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"rotate3d needs a non-zero axis"</span><span class="p">)</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">x</span> <span class="o">/</span> <span class="n">length</span><span class="p">,</span> <span class="n">y</span> <span class="o">/</span> <span class="n">length</span><span class="p">,</span> <span class="n">z</span> <span class="o">/</span> <span class="n">length</span>
         <span class="n">angle</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">degrees</span><span class="p">)</span>
         <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">_cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">_sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
@@ -681,7 +681,7 @@
 <span class="sd">        &gt;&gt;&gt; Matrix3D.rotate_x(60).map(0, 10)</span>
 <span class="sd">        Point(x=0.0, y=5.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">rotate_3d</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">degrees</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">rotate3d</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">degrees</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Matrix3D.rotate_y">
@@ -706,7 +706,7 @@
 <span class="sd">        &gt;&gt;&gt; Matrix3D.rotate_y(60).map(10, 0)</span>
 <span class="sd">        Point(x=5.0, y=0.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">rotate_3d</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">degrees</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">rotate3d</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">degrees</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Matrix3D.rotate_z">
@@ -731,7 +731,7 @@
 <span class="sd">        &gt;&gt;&gt; Matrix3D.rotate_z(90).map(1, 0)</span>
 <span class="sd">        Point(x=0.0, y=1.0)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">rotate_3d</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">degrees</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">rotate3d</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">degrees</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Matrix3D.perspective">

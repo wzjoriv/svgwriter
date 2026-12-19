@@ -650,7 +650,7 @@
 <div class="viewcode-block" id="Layer">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.structure.Layer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Layer</span><span class="p">(</span><span class="n">Group</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A layer: a :class:`Group` with a name, visibility and a lock.</span>
+<span class="w">    </span><span class="sd">"""A layer: a :class:`Group` with a label, visibility and a lock.</span>
 
 <span class="sd">    Everything a group does works on a layer. SVG files store it as an Inkscape</span>
 <span class="sd">    layer, DXF files as a DXF layer, and plotter exports draw one pass per layer. Layers are normally top-level</span>
@@ -661,7 +661,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    *children : Element</span>
 <span class="sd">        Initial content.</span>
-<span class="sd">    name : str, optional</span>
+<span class="sd">    label : str, optional</span>
 <span class="sd">        The name shown in Inkscape's Layers panel (``inkscape:label``). Defaults to None (unnamed).</span>
 <span class="sd">    visible : bool, optional</span>
 <span class="sd">        False hides the layer with ``style="display:none"``, as Inkscape does. Defaults to True.</span>
@@ -678,37 +678,19 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; layer = svg.Layer(svg.Rect(0, 0, 5, 5), name="Back", visible=False, locked=True)</span>
-<span class="sd">    &gt;&gt;&gt; layer.name, layer.visible, layer.locked</span>
+<span class="sd">    &gt;&gt;&gt; layer = svg.Layer(svg.Rect(0, 0, 5, 5), label="Back", visible=False, locked=True)</span>
+<span class="sd">    &gt;&gt;&gt; layer.label, layer.visible, layer.locked</span>
 <span class="sd">    ('Back', False, True)</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="n">Child</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">locked</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="n">Child</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">locked</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="p">[</span><span class="s2">"inkscape:groupmode"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"layer"</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="k">if</span> <span class="n">label</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">visible</span> <span class="o">=</span> <span class="n">visible</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">locked</span> <span class="o">=</span> <span class="n">locked</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The layer's name (``inkscape:label``); None when unnamed.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; layer = svg.Layer(name="Sky")</span>
-<span class="sd">        &gt;&gt;&gt; layer.name = "Clouds"</span>
-<span class="sd">        &gt;&gt;&gt; layer.attributes["inkscape:label"]</span>
-<span class="sd">        'Clouds'</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">label</span>
-
-    <span class="nd">@name</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">visible</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -717,7 +699,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; layer = svg.Layer(name="Guides", visible=False)</span>
+<span class="sd">        &gt;&gt;&gt; layer = svg.Layer(label="Guides", visible=False)</span>
 <span class="sd">        &gt;&gt;&gt; layer.visible, layer.style["display"]</span>
 <span class="sd">        (False, 'none')</span>
 <span class="sd">        """</span>

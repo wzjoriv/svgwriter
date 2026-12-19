@@ -465,7 +465,7 @@ and <code class="docutils literal notranslate"><span class="pre">wrap(...)</span
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-113.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-113.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/03-113.svg"><img alt="Figure 1 of Typography" class="align-center" src="../../../_images/03-113.svg" style="width: 420px;" />
 </a>
 <p>Looping over text gives its letters, and each can move on its own: here they follow a wave, and the first
 word, sliced out, tilts.</p>
@@ -476,7 +476,7 @@ word, sliced out, tilts.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-113.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-113.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/05-113.svg"><img alt="Figure 2 of Typography" class="align-center" src="../../../_images/05-113.svg" style="width: 420px;" />
 </a>
 <p>Subtracting text from a shape cuts the letters out, like a stencil (lesson 2.4). The word is centered on its
 plate first (lesson 1.4).</p>
@@ -487,7 +487,7 @@ plate first (lesson 1.4).</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-115.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-115.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/07-115.svg"><img alt="Figure 3 of Typography" class="align-center" src="../../../_images/07-115.svg" style="width: 420px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">glyphs()</span></code> turns text into one outline shape per letter. They are no longer text, but they can be resized
 like any shape: each letter here is a little bigger than the one before.</p>
@@ -498,7 +498,7 @@ like any shape: each letter here is a little bigger than the one before.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-114.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-114.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/09-114.svg"><img alt="Figure 4 of Typography" class="align-center" src="../../../_images/09-114.svg" style="width: 420px;" />
 </a>
 <section id="many-languages">
 <h2>Many languages<a class="headerlink" href="#many-languages" title="Link to this heading">¶</a></h2>
@@ -521,7 +521,7 @@ like any shape: each letter here is a little bigger than the one before.</p>
 <span class="n">world</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-113.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-113.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/11-113.svg"><img alt="Figure 5 of Typography" class="align-center" src="../../../_images/11-113.svg" style="width: 420px;" />
 </a>
 </section>
 <section id="font-weights-and-sizes">
@@ -535,7 +535,7 @@ and its metrics give the heights of small and capital letters (the lines behind 
 <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="mi">900</span><span class="p">):</span>
     <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Aa </span><span class="si">{</span><span class="n">weight</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">faces</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">sans</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="n">weight</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#1c1917"</span><span class="p">)</span>
-    <span class="n">x</span> <span class="o">+=</span> <span class="n">sans</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">weight</span><span class="p">)</span> <span class="o">+</span> <span class="mi">18</span>
+    <span class="n">x</span> <span class="o">+=</span> <span class="n">sans</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">weight</span><span class="p">)</span> <span class="o">+</span> <span class="mi">18</span>
 <span class="n">metrics</span> <span class="o">=</span> <span class="n">sans</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">weight</span><span class="o">=</span><span class="mi">700</span><span class="p">)</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">44</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">height</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"#78716c"</span><span class="p">),</span> <span class="p">(</span><span class="n">metrics</span><span class="o">.</span><span class="n">x_height</span><span class="p">,</span> <span class="s2">"#0f766e"</span><span class="p">),</span> <span class="p">(</span><span class="n">metrics</span><span class="o">.</span><span class="n">cap_height</span><span class="p">,</span> <span class="s2">"#be123c"</span><span class="p">)):</span>
     <span class="n">faces</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">110</span> <span class="o">-</span> <span class="n">height</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">110</span> <span class="o">-</span> <span class="n">height</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">0.75</span><span class="p">)</span>
@@ -543,7 +543,7 @@ and its metrics give the heights of small and capital letters (the lines behind 
 <span class="n">faces</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-15.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-15.svg" style="width: 420px;" />
+<a class="reference internal image-reference" href="../../../_images/13-15.svg"><img alt="Figure 6 of Typography" class="align-center" src="../../../_images/13-15.svg" style="width: 420px;" />
 </a>
 <p>Save them. Next: <a class="reference internal" href="../02_text_blocks/index.html"><span class="std std-doc">5.2 Text blocks</span></a> wraps text into blocks and columns.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"01_typography.svg"</span><span class="p">)</span>

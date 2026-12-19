@@ -444,7 +444,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._hover</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_hover_style</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">INTERACTIONS</span><span class="p">,</span> <span class="n">browsing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">INTERACTIONS</span> <span class="k">as</span> <span class="n">_INTERACTIONS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">browsing</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">HOVER_OPACITY</span><span class="p">,</span> <span class="n">HOVER_STROKE_WIDTH</span><span class="p">,</span> <span class="n">PRESS_OPACITY</span><span class="p">,</span> <span class="n">PRESS_SECONDS</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -456,7 +457,7 @@
 
 <div class="viewcode-block" id="hover">
 <a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.hover">[docs]</a>
-<span class="nd">@INTERACTIONS</span>
+<span class="nd">@_INTERACTIONS</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">hover</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fill</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">stroke</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
           <span class="n">stroke_width</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">fill_opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
           <span class="n">stroke_opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">properties</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -504,9 +505,9 @@
 
 <div class="viewcode-block" id="button">
 <a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.button">[docs]</a>
-<span class="nd">@INTERACTIONS</span>
+<span class="nd">@_INTERACTIONS</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">button</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">hover_opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">HOVER_OPACITY</span><span class="p">,</span> <span class="n">pressed_opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">PRESS_OPACITY</span><span class="p">,</span>
-           <span class="n">press</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">PRESS_SECONDS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+           <span class="n">press_duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">PRESS_SECONDS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Dim under the pointer and flash when pressed, like a push button.</span>
 
 <span class="sd">    Parameters</span>
@@ -517,7 +518,7 @@
 <span class="sd">        Opacity while the pointer is over it. Defaults to 0.85.</span>
 <span class="sd">    pressed_opacity : float, optional</span>
 <span class="sd">        Opacity at the bottom of the press flash. Defaults to 0.6.</span>
-<span class="sd">    press : float, optional</span>
+<span class="sd">    press_duration : float, optional</span>
 <span class="sd">        Length of the press flash in seconds. Defaults to 0.15.</span>
 
 <span class="sd">    Examples</span>
@@ -527,38 +528,38 @@
 <span class="sd">    &gt;&gt;&gt; _ = doc.rect(5, 5, 50, 20, rx=6, fill="teal").interact.button()</span>
 <span class="sd">    """</span>
     <span class="n">add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="n">hover_opacity</span><span class="p">)</span>
-    <span class="n">element</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"press"</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">pressed_opacity</span><span class="p">,</span> <span class="n">press</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+    <span class="n">element</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"press"</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">pressed_opacity</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">press_duration</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="highlight">
 <a class="viewcode-back" href="../../../reference/presets.html#svgwriter.library.interactions.highlight">[docs]</a>
-<span class="nd">@INTERACTIONS</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">highlight</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">HOVER_STROKE_WIDTH</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Outline the element in *color* while the pointer is over it.</span>
+<span class="nd">@_INTERACTIONS</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">highlight</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">stroke</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">HOVER_STROKE_WIDTH</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Outline the element in *stroke* while the pointer is over it.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    element : Element</span>
 <span class="sd">        The element to highlight.</span>
-<span class="sd">    color : str, optional</span>
+<span class="sd">    stroke : Color or str, optional</span>
 <span class="sd">        Outline color. Defaults to amber.</span>
-<span class="sd">    width : float, optional</span>
+<span class="sd">    stroke_width : float, optional</span>
 <span class="sd">        Outline width in user units. Defaults to 3.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(width=40, height=40)</span>
-<span class="sd">    &gt;&gt;&gt; _ = doc.circle(20, 20, 12, id="dot").interact.highlight(color="crimson")</span>
+<span class="sd">    &gt;&gt;&gt; _ = doc.circle(20, 20, 12, id="dot").interact.highlight(stroke="crimson")</span>
 <span class="sd">    &gt;&gt;&gt; "#dot:hover { stroke:crimson !important;stroke-width:3 !important }" in doc.to_string()</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
-    <span class="n">add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">width</span><span class="p">)</span></div>
+    <span class="n">add_hover_style</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">stroke</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">stroke_width</span><span class="p">)</span></div>
 
 
 
-<span class="nb">list</span><span class="p">,</span> <span class="n">get</span> <span class="o">=</span> <span class="n">browsing</span><span class="p">(</span><span class="n">INTERACTIONS</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># pointer behavior has no still picture</span>
+<span class="nb">list</span><span class="p">,</span> <span class="n">get</span> <span class="o">=</span> <span class="n">browsing</span><span class="p">(</span><span class="n">_INTERACTIONS</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># pointer behavior has no still picture</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
 

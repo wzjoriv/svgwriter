@@ -452,14 +452,14 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transformable</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"distribute"</span><span class="p">,</span> <span class="s2">"frames"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"distribute"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"sample_frames"</span><span class="p">]</span>
 
 <span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Transformable"</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="frames">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.frames">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">frames</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Point</span><span class="p">,</span> <span class="n">Point</span><span class="p">]]:</span>
+<div class="viewcode-block" id="sample_frames">
+<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.sample_frames">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_frames</span><span class="p">(</span><span class="n">item</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Point</span><span class="p">,</span> <span class="n">Point</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""Positions and unit tangents at *count* evenly spaced distances along the outline.</span>
 
 <span class="sd">    An outline whose subpaths are all closed is split into *count* equal</span>
@@ -488,8 +488,8 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import frames</span>
-<span class="sd">    &gt;&gt;&gt; frames("M0 0 L10 0", 2)[1]</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import sample_frames</span>
+<span class="sd">    &gt;&gt;&gt; sample_frames("M0 0 L10 0", 2)[1]</span>
 <span class="sd">    (Point(x=10.0, y=0.0), Point(x=1.0, y=0.0))</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
@@ -536,7 +536,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    numpy.ndarray</span>
-<span class="sd">        The points in drawing order, shape ``(count, 2)``; see `frames` for how closed outlines are split.</span>
+<span class="sd">        The points in drawing order, shape ``(count, 2)``; see `sample_frames` for how closed outlines are split.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -551,7 +551,7 @@
 <span class="sd">    &gt;&gt;&gt; sample("M0 0 H10 V10 H0 Z", 4).shape</span>
 <span class="sd">    (4, 2)</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">count</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">sample_frames</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">count</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span></div>
 
 
 
@@ -591,7 +591,7 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">shapes</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">shape</span><span class="p">,</span> <span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">tangent</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">shapes</span><span class="p">,</span> <span class="n">frames</span><span class="p">(</span><span class="n">along</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">shapes</span><span class="p">)),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">shape</span><span class="p">,</span> <span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">tangent</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">shapes</span><span class="p">,</span> <span class="n">sample_frames</span><span class="p">(</span><span class="n">along</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">shapes</span><span class="p">)),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
         <span class="n">shape</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
         <span class="n">heading</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">tangent</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">tangent</span><span class="o">.</span><span class="n">x</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">orient</span> <span class="ow">and</span> <span class="n">heading</span><span class="p">:</span>

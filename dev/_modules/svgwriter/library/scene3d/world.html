@@ -745,10 +745,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">rotate_z</span><span class="p">(</span><span class="n">_degrees</span><span class="p">(</span><span class="n">degrees</span><span class="p">)),</span> <span class="n">local</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Node.rotate_3d">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.rotate_3d">[docs]</a>
+<div class="viewcode-block" id="Node.rotate3d">
+<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.rotate3d">[docs]</a>
     <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">rotate_3d</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rotate3d</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Turn about the axis ``(x, y, z)`` through the node's origin and return ``self``.</span>
 
 <span class="sd">        Parameters</span>
@@ -768,10 +768,10 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; [round(v) for v in scene3d.Node().rotate_3d(0, 1, 0, 90).t.values[:3]]</span>
+<span class="sd">        &gt;&gt;&gt; [round(v) for v in scene3d.Node().rotate3d(0, 1, 0, 90).t.values[:3]]</span>
 <span class="sd">        [0, 0, 1]</span>
 <span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">rotate_3d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">_degrees</span><span class="p">(</span><span class="n">degrees</span><span class="p">)),</span> <span class="n">local</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">rotate3d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">_degrees</span><span class="p">(</span><span class="n">degrees</span><span class="p">)),</span> <span class="n">local</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Node.scale">

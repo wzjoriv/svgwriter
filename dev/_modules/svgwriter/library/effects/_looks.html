@@ -432,7 +432,7 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for svgwriter.library.effects._looks</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Looks that combine several things at once: glass, embossed, sticker, retro_print and spotlight.</span>
+<span class="sd">Looks that combine several things at once: glass, embossed_metal, sticker, retro_print and spotlight_sweep.</span>
 
 <span class="sd">Each sets the element's paint (a gradient or a pattern) and stroke, a filter built from the filter presets,</span>
 <span class="sd">and a small SMIL loop, sized to the element; colors default to the theme's roles, those of the document that writes the element.</span>
@@ -482,7 +482,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"embossed"</span><span class="p">,</span> <span class="s2">"glass"</span><span class="p">,</span> <span class="s2">"retro_print"</span><span class="p">,</span> <span class="s2">"spotlight"</span><span class="p">,</span> <span class="s2">"sticker"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"embossed_metal"</span><span class="p">,</span> <span class="s2">"glass"</span><span class="p">,</span> <span class="s2">"retro_print"</span><span class="p">,</span> <span class="s2">"spotlight_sweep"</span><span class="p">,</span> <span class="s2">"sticker"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_first</span><span class="p">(</span><span class="n">filter_</span><span class="p">:</span> <span class="n">Filter</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Element</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
@@ -536,10 +536,10 @@
 
 
 
-<div class="viewcode-block" id="embossed">
-<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.effects.embossed">[docs]</a>
+<div class="viewcode-block" id="embossed_metal">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.effects.embossed_metal">[docs]</a>
 <span class="nd">@effect</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">embossed</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">animate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">embossed_metal</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">animate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Embossed metal: a metallic gradient pressed up by a bevel, with fine grain and a light that swings.</span>
 
 <span class="sd">    Parameters</span>
@@ -554,7 +554,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; badge = svg.circle(40, 40, 30).effect.embossed(base="gold", animate=False)</span>
+<span class="sd">    &gt;&gt;&gt; badge = svg.circle(40, 40, 30).effect.embossed_metal(base="gold", animate=False)</span>
 <span class="sd">    &gt;&gt;&gt; badge.fill.element.tag, "feTurbulence" in [child.tag for child in badge.get("filter").element]</span>
 <span class="sd">    ('linearGradient', True)</span>
 <span class="sd">    """</span>
@@ -669,10 +669,10 @@
 
 
 
-<div class="viewcode-block" id="spotlight">
-<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.effects.spotlight">[docs]</a>
+<div class="viewcode-block" id="spotlight_sweep">
+<a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.effects.spotlight_sweep">[docs]</a>
 <span class="nd">@effect</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">spotlight</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">animate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spotlight_sweep</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">animate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A spotlight reveal: the element waits in the dark while a warm spot sweeps across it and back.</span>
 
 <span class="sd">    Parameters</span>
@@ -687,7 +687,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; stage = svg.text("Tonight", x=0, y=40, font_size=40).effect.spotlight(animate=False)</span>
+<span class="sd">    &gt;&gt;&gt; stage = svg.text("Tonight", x=0, y=40, font_size=40).effect.spotlight_sweep(animate=False)</span>
 <span class="sd">    &gt;&gt;&gt; stage.get("filter").element.children[0].children[0].tag</span>
 <span class="sd">    'feSpotLight'</span>
 <span class="sd">    """</span>

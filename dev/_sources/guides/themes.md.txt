@@ -14,7 +14,7 @@ doc.rect(16, 50, 90, 34, rx=6).as_role("box")
 doc += svg.paths.star(200, 60, 20, 8)          # builder shapes carry roles already
 doc += svg.paths.arrow(110, 67, 160, 67)
 
-dark = doc.at(0)                                  # a still of the dark one, to compare
+dark = doc.snapshot(0)                                  # a still of the dark one, to compare
 doc.theme = "paper"                               # restyle everything
 print(doc.to_string()[:200])
 ```
@@ -51,7 +51,7 @@ print(warn.style["stroke"], warn.style["fill"], warn.classes)
 | `fill=` when the element is made, then `.as_role(...)` | yes |
 | `.as_role(...)`, then `el.fill = ...`, `set` or `update` | yes |
 | `style=` on the element | yes |
-| a fallback a library builder writes for viewers without the sheet (`svg.paths.outline` writes `stroke="black"`) | no: the role restyles it |
+| a fallback a library builder writes for viewers without the sheet (`svg.paths.dashed_line` writes `stroke="black"`) | no: the role restyles it |
 | a plain attribute in a file read with `Document.open` | no: the file is kept as written |
 
 To let the theme decide again, remove the value: `el.fill = None`.
@@ -289,7 +289,7 @@ fill = {gradient = "theme", angle = 90}
 
 Presets that leave colors to the theme work the same way outside roles: `svg.gradients.theme()`,
 `svg.gradients.blend()`, `svg.gradients.mesh()`, `svg.filters.duotone()` and effects such as `neon`, `glass` or
-`embossed` remember that they read the theme, and a document with another palette rebuilds them from its own
+`embossed_metal` remember that they read the theme, and a document with another palette rebuilds them from its own
 when it is written. A gradient made outside any `with theme:` block is dark in a dark document:
 
 ```python
@@ -549,7 +549,7 @@ tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badg
 | `mix(a, b, weight?, space?, hue?)` | `a` blended toward `b` by `weight` (default 0.5) in a CSS `color-mix()` space: `'srgb'` (default), `'srgb-linear'`, `'display-p3'`, `'a98-rgb'`, `'rec2020'`, `'lab'`, `'oklab'`, `'xyz'`, `'xyz-d50'`, `'hsl'`, `'hwb'`, `'lch'` or `'oklch'`; `hue` is `'shorter'` (default), `'longer'`, `'increasing'` or `'decreasing'` |
 | `alpha(c, a)` | `c` with opacity `a` |
 | `saturate(c, amount)`, `desaturate(c, amount)` | HSL saturation raised or lowered |
-| `hue_shift(c, degrees)`, `complement(c)` | hue turned by `degrees`, or by 180 |
+| `hue_rotate(c, degrees)`, `complement(c)` | hue turned by `degrees`, or by 180 |
 | `grayscale(c)`, `invert(c)` | gray of the same luminance; inverted channels |
 | `luminance(c)` | WCAG relative luminance, 0 to 1 |
 | `contrast(a, b)` | WCAG contrast ratio, 1 to 21 |
@@ -670,7 +670,7 @@ print(figure.theme.name, svg.Theme.current().name)
 
 ## Theme files
 
-`theme.save(path)` writes TOML and `svg.Theme.load(path)` reads it. A file extends a registered theme
+`theme.save(path)` writes TOML and `svg.Theme.open(path)` reads it. A file extends a registered theme
 (`light` unless `extends` says otherwise) and holds only literals, references and
 [expressions](#expressions); nothing in it runs.
 
@@ -705,7 +705,7 @@ files, relative to the theme file, loaded as an `svg.Typeface` (see [Typography]
 `extends` may also name another theme file: a value ending in `.toml` is a path relative to the file
 that holds it, so a dark variant repeats nothing it shares with the main theme. Files chain (a file can
 extend a file that extends `paper`), and a cycle is an error naming every file in it. Only
-`svg.Theme.load` reads such files, since `from_toml` has no folder to resolve against.
+`svg.Theme.open` reads such files, since `from_toml` has no folder to resolve against.
 
 `extends` also takes a list, applied in order with later entries winning: `extends = ["dark", "roles.toml"]`
 starts from `dark`, then lays `roles.toml` (a built-in theme name or a `.toml` path relative to the file)

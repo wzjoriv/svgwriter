@@ -436,18 +436,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
 
-<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="k">pass</span>
-
-
-
 
 <div class="viewcode-block" id="Event">
-<a class="viewcode-back" href="../../../../reference/registry.html#svgwriter.library.registry.Event">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/types.html#svgwriter.types.Event">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Event</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""An event that starts animations: ``el.animate.on(name)``, registered in ``svg.registry.event``.</span>
@@ -456,11 +450,11 @@
 <span class="sd">    ----------</span>
 <span class="sd">    name : str</span>
 <span class="sd">        The name ``el.animate.on`` takes (``"click"``, ``"longpress"``).</span>
-<span class="sd">    svg : str, optional</span>
+<span class="sd">    svg_event : str, optional</span>
 <span class="sd">        The SVG 1.1 event it starts on in SVG and HTML, the token of a SMIL ``begin`` (``"mousedown"``).</span>
 <span class="sd">        Defaults to None: SVG can't express the event, so SVG and HTML keep the resting state and say so in</span>
 <span class="sd">        the export's loss warning, while a format of your own can still read the name from the model.</span>
-<span class="sd">    back : str, optional</span>
+<span class="sd">    back_event : str, optional</span>
 <span class="sd">        The SVG 1.1 event that plays the animations back to where they started (``"mouseout"`` for</span>
 <span class="sd">        ``"hover"``). Defaults to None: the animations play once and stay.</span>
 
@@ -468,14 +462,14 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; svg.registry.event.get("hover")</span>
-<span class="sd">    Event(name='hover', svg='mouseover', back='mouseout')</span>
+<span class="sd">    Event(name='hover', svg_event='mouseover', back_event='mouseout')</span>
 <span class="sd">    &gt;&gt;&gt; svg.registry.event.get("enter")</span>
-<span class="sd">    Event(name='enter', svg='mouseover', back=None)</span>
+<span class="sd">    Event(name='enter', svg_event='mouseover', back_event=None)</span>
 <span class="sd">    """</span>
 
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">svg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">back</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+    <span class="n">svg_event</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">back_event</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 
 
@@ -485,19 +479,19 @@
 <span class="sd">    The built-in ones are ``click``, ``hover`` (plays back when the pointer leaves), ``enter`` (plays once</span>
 <span class="sd">    when the pointer arrives), ``leave``, ``press``, ``release``, ``focus`` and ``blur``,</span>
 <span class="sd">    and the SVG 1.1 event names as written (``mousemove``, ``activate``, ``load``, ...). Register one with</span>
-<span class="sd">    a call, ``svg.registry.event(name, svg=None, replace=False)``, where *svg* is the SVG 1.1 event it</span>
+<span class="sd">    a call, ``svg.registry.event(name, svg_event=None, replace=False)``, where *svg_event* is the SVG 1.1 event it</span>
 <span class="sd">    starts on in SVG and HTML (the SMIL ``begin`` token). Each format maps the events it supports: SVG and</span>
 <span class="sd">    HTML write the token, PowerPoint turns events starting on ``click``, ``mousedown`` or ``mouseup`` into</span>
 <span class="sd">    click triggers; an event a format can't express leaves the animation at rest and joins the export's</span>
 <span class="sd">    single loss warning. The animation's ``begin`` keeps the event name (``begin.event``), so a format of</span>
 <span class="sd">    your own can map it. Packages add events through the ``svgwriter.event`` entry-point group, whose object</span>
-<span class="sd">    is an :class:`~svgwriter.registry.Event`.</span>
+<span class="sd">    is an :class:`~svgwriter.types.Event`.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.registry.event("longpress", svg="mousedown")</span>
-<span class="sd">    Event(name='longpress', svg='mousedown', back=None)</span>
+<span class="sd">    &gt;&gt;&gt; svg.registry.event("longpress", svg_event="mousedown")</span>
+<span class="sd">    Event(name='longpress', svg_event='mousedown', back_event=None)</span>
 <span class="sd">    &gt;&gt;&gt; key = svg.Document(20, 20).rect(0, 0, 20, 20, id="key")</span>
 <span class="sd">    &gt;&gt;&gt; _ = key.animate.on("longpress").pulse(0.5)</span>
 <span class="sd">    &gt;&gt;&gt; begin = key.children[-1].get("begin")</span>
@@ -510,18 +504,18 @@
 <span class="sd">    &gt;&gt;&gt; _ = svg.registry.event.unregister("longpress")</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">svg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">back</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># type: ignore[override]</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">svg_event</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">back_event</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># type: ignore[override]</span>
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Event</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Register the event *name*, started by the SVG 1.1 event *svg*, and return it.</span>
+<span class="w">        </span><span class="sd">"""Register the event *name*, started by the SVG 1.1 event *svg_event*, and return it.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        name : str</span>
 <span class="sd">            The name ``el.animate.on`` takes.</span>
-<span class="sd">        svg : str, optional</span>
+<span class="sd">        svg_event : str, optional</span>
 <span class="sd">            The SVG 1.1 event (SMIL ``begin`` token) it starts on in SVG and HTML. Defaults to None, for</span>
 <span class="sd">            events SVG can't express.</span>
-<span class="sd">        back : str, optional</span>
+<span class="sd">        back_event : str, optional</span>
 <span class="sd">            The SVG 1.1 event that plays the animations back (``"mouseout"``). Defaults to None.</span>
 <span class="sd">        replace : bool, optional</span>
 <span class="sd">            Replace an event registered under the name, a built-in one included. Defaults to False.</span>
@@ -536,19 +530,19 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If the name is taken and *replace* is False, or a name is not a single word.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Event</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">svg</span><span class="p">,</span> <span class="n">back</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Event</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">svg_event</span><span class="p">,</span> <span class="n">back_event</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Event</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Event</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Event</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Event</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Event</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"event </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> must be an svg.registry.Event; register one with "</span>
-                            <span class="sa">f</span><span class="s2">"svg.registry.event(</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">, svg='mousedown')"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"event </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> must be an svg.types.Event; register one with "</span>
+                            <span class="sa">f</span><span class="s2">"svg.registry.event(</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">, svg_event='mousedown')"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">character</span><span class="o">.</span><span class="n">isspace</span><span class="p">()</span> <span class="ow">or</span> <span class="n">character</span> <span class="ow">in</span> <span class="s2">".+;"</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">name</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"event names are single words without '.', '+' or ';', not </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">svg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">item</span><span class="o">.</span><span class="n">svg</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">():</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"event </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: svg= takes an SVG event name such as 'mousedown', not </span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">svg</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">back</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">item</span><span class="o">.</span><span class="n">back</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">():</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"event </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: back= takes an SVG event name such as 'mouseout', not </span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">back</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">item</span> <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span> <span class="k">else</span> <span class="n">Event</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">svg</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">back</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">svg_event</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">item</span><span class="o">.</span><span class="n">svg_event</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"event </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: svg_event= takes an SVG event name such as 'mousedown', not </span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">svg_event</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">back_event</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">item</span><span class="o">.</span><span class="n">back_event</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"event </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: back_event= takes an SVG event name such as 'mouseout', not </span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">back_event</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">item</span> <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span> <span class="k">else</span> <span class="n">Event</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">svg_event</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">back_event</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>

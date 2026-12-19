@@ -106,7 +106,7 @@ word = svg.text("Outline", x=0, y=40, font_size=36)
 path = word.to_path()                       # glyph outlines as a <path>
 path.update(fill="none", stroke="crimson", stroke_width=1.5)      # drawn as outlines only
 print(word.exact_bbox)
-print(svg.ops.text_width("Outline", "sans-serif", 36))
+print(svg.ops.text_width("Outline", font_family="sans-serif", font_size=36))
 ```
 
 Text takes part in boolean operations (`rect - text`) and clipping (`art.clip(text)`) through its
@@ -120,7 +120,7 @@ sit closer than their plain advances and measured widths match what a browser dr
 ```python
 tight = svg.text("AVATAR", x=0, y=40, font_size=36)
 loose = svg.text("AVATAR", x=0, y=80, font_size=36, font_kerning="none")
-print(svg.ops.text_width("AVATAR", size=36) < svg.ops.text_width("AVATAR", size=36, font_kerning="none"))
+print(svg.ops.text_width("AVATAR", font_size=36) < svg.ops.text_width("AVATAR", font_size=36, font_kerning="none"))
 ```
 
 Ligatures join letters such as `fi`, `ffl` and `ff` into one glyph in fonts that have them (Calibri,
@@ -200,8 +200,8 @@ upright), then the nearest weight, looking heavier for weights above 500, lighte
 ```python
 bold = sans.face(weight=700)
 metrics = bold.metrics.at(18)           # ascent, descent, x_height, cap_height at size 18
-width = bold.measure("Total", 18)       # shaped advance width
-sans.measure("Total", 18, weight=700) == width
+width = bold.measure("Total", font_size=18)       # shaped advance width
+sans.measure("Total", font_size=18, weight=700) == width
 ```
 
 Measure with the face, then draw with the family: `measure` uses the same shaping and fallback as layout.
@@ -246,7 +246,7 @@ A face takes axis values too, for measuring before drawing. `face.axes` lists ea
 sans = svg.Typeface("sans-serif")
 face = sans.face()
 narrow = face.at(axes={"wdth": face.axes["wdth"][0]}) if "wdth" in face.axes else face
-narrow.measure("Total", 18) <= face.measure("Total", 18)
+narrow.measure("Total", font_size=18) <= face.measure("Total", font_size=18)
 ```
 
 `Typeface.face(weight, style, axes={...})` and `Typeface.measure(..., axes={...})` take the same mapping,
@@ -297,7 +297,7 @@ of the same name, and every `Typeface` made from files registers itself here.
 data = svg.Typeface("sans-serif").faces[0].data          # any .ttf/.otf path, folder or bytes
 [family] = svg.registry.font(data, name="Brand Sans")
 label = svg.text("Hello", x=0, y=40, font_family=family, font_size=32)
-print(svg.ops.text_width("Hello", family, 32) > 0)
+print(svg.ops.text_width("Hello", font_family=family, font_size=32) > 0)
 svg.registry.font.unregister("Brand Sans")
 ```
 

@@ -512,7 +512,7 @@ involved:</p>
 </a>
 </figure>
 <p>A <strong>converter</strong> covers what <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> cannot: types you don’t own (matplotlib figures, PIL images,
-networkx graphs, …), objects made from a document (<code class="docutils literal notranslate"><span class="pre">doc.to(name)</span></code>), and live targets drawn on
+networkx graphs, …), objects made from a document (<code class="docutils literal notranslate"><span class="pre">doc.to_object(name)</span></code>), and live targets drawn on
 (<code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>). Override <code class="docutils literal notranslate"><span class="pre">reads</span></code> with <code class="docutils literal notranslate"><span class="pre">read</span></code> to take an object in, <code class="docutils literal notranslate"><span class="pre">to</span></code> to make one:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Swatch</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
@@ -571,7 +571,7 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
 <h2>Renderers<a class="headerlink" href="#renderers" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">flat</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">document</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">document</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">)</span>
 
 
 <span class="c1"># svgwriter animate scene.py --renderer flat</span>

@@ -467,7 +467,7 @@ frame. <code class="docutils literal notranslate"><span class="pre">&#64;svg.reg
 </pre></div>
 </div>
 <p>The scene gives each shape its animation in <code class="docutils literal notranslate"><span class="pre">build</span></code>: the gears turn, and the sign uses the built-in
-<code class="docutils literal notranslate"><span class="pre">wiggle</span></code>. <code class="docutils literal notranslate"><span class="pre">update</span></code> still runs on every frame for anything else, here a clock showing the time.</p>
+<code class="docutils literal notranslate"><span class="pre">wiggle</span></code>. <code class="docutils literal notranslate"><span class="pre">step</span></code> still runs on every frame for anything else, here a clock showing the time.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Workshop</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">fps</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mf">2.0</span>
 
@@ -482,7 +482,7 @@ frame. <code class="docutils literal notranslate"><span class="pre">&#64;svg.reg
         <span class="bp">self</span><span class="o">.</span><span class="n">clock</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"0.0 s"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">260</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">140</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span>
                               <span class="n">font_family</span><span class="o">=</span><span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">text_content</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span>
 
 
@@ -496,7 +496,7 @@ frame. <code class="docutils literal notranslate"><span class="pre">&#64;svg.reg
 as <code class="docutils literal notranslate"><span class="pre">.svg</span></code> or <code class="docutils literal notranslate"><span class="pre">.pptx</span></code> does the same. Next: <a class="reference internal" href="../03_scenes/index.html"><span class="std std-doc">7.3 Scenes and video</span></a> moves shapes frame by frame
 and renders video.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">baked</span> <span class="o">=</span> <span class="n">workshop</span><span class="o">.</span><span class="n">bake</span><span class="p">()</span>
-<span class="n">baked</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">baked</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/07-124.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-124.svg" style="width: 320px;" />

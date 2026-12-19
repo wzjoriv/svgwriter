@@ -456,16 +456,15 @@
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"DEFAULT_SIZE"</span><span class="p">,</span>
     <span class="s2">"document_size"</span><span class="p">,</span>
-    <span class="s2">"page_size"</span><span class="p">,</span>
     <span class="s2">"encode"</span><span class="p">,</span>
     <span class="s2">"encode_image"</span><span class="p">,</span>
+    <span class="s2">"page_size"</span><span class="p">,</span>
     <span class="s2">"paint_tree"</span><span class="p">,</span>
     <span class="s2">"rasterize"</span><span class="p">,</span>
     <span class="s2">"rasterize_prepared"</span><span class="p">,</span>
-    <span class="s2">"render_png"</span><span class="p">,</span>
-    <span class="s2">"render_svg"</span><span class="p">,</span>
-    <span class="s2">"render_tree"</span><span class="p">,</span>
     <span class="s2">"render_frame"</span><span class="p">,</span>
+    <span class="s2">"render_markup"</span><span class="p">,</span>
+    <span class="s2">"render_tree"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">DEFAULT_SIZE</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="mf">300.0</span>
@@ -538,12 +537,12 @@
             <span class="n">_dimension</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"height"</span><span class="p">),</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="k">if</span> <span class="n">box</span> <span class="k">else</span> <span class="n">DEFAULT_SIZE</span><span class="p">))</span>
 
 
-<div class="viewcode-block" id="render_svg">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.render_svg">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">render_svg</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">render_markup</span><span class="p">(</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Render SVG *text* at ``width x height`` user units into an RGBA array.</span>
+<span class="w">    </span><span class="sd">"""Render SVG *text* at ``width x height`` user units into an RGBA array with skia's own SVG reader.</span>
+
+<span class="sd">    For comparisons against an independent reader; :func:`rasterize` is the public way to draw markup.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -578,12 +577,12 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import render_svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops._render import render_markup</span>
 <span class="sd">    &gt;&gt;&gt; text = (</span>
 <span class="sd">    ...     '&lt;svg xmlns="http://www.w3.org/2000/svg" width="4" height="2"&gt;'</span>
 <span class="sd">    ...     '&lt;rect width="4" height="2" fill="red"/&gt;&lt;/svg&gt;'</span>
 <span class="sd">    ... )</span>
-<span class="sd">    &gt;&gt;&gt; pixels = render_svg(text, 4, 2)</span>
+<span class="sd">    &gt;&gt;&gt; pixels = render_markup(text, 4, 2)</span>
 <span class="sd">    &gt;&gt;&gt; pixels.shape</span>
 <span class="sd">    (2, 4, 4)</span>
 <span class="sd">    &gt;&gt;&gt; pixels[0, 0].tolist()</span>
@@ -591,28 +590,31 @@
 <span class="sd">    """</span>
     <span class="n">surface</span> <span class="o">=</span> <span class="n">make_surface</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="p">)</span>
     <span class="n">paint_svg</span><span class="p">(</span><span class="n">surface</span><span class="o">.</span><span class="n">getCanvas</span><span class="p">(),</span> <span class="n">text</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">read_pixels</span><span class="p">(</span><span class="n">surface</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">read_pixels</span><span class="p">(</span><span class="n">surface</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="rasterize">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.rasterize">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rasterize</span><span class="p">(</span>
-    <span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">,</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">Document</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
+    <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
     <span class="n">pixels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">padding</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
     <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">snapshot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Render *document* into an RGBA array, embedded images included.</span>
+<span class="w">    </span><span class="sd">"""Render a document, or SVG markup, into an RGBA array, embedded images included.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    document : Document</span>
-<span class="sd">        What to draw; SMIL animation is not evaluated. Its theme and layout groups are applied</span>
+<span class="sd">    source : Document or str</span>
+<span class="sd">        What to draw: a document, or the text of an SVG file. Its theme and layout groups are applied</span>
 <span class="sd">        first, as for every output.</span>
+<span class="sd">    seconds : float, optional</span>
+<span class="sd">        Draw the moment *seconds* into the animation (SMIL and events applied, as</span>
+<span class="sd">        :meth:`Document.snapshot &lt;svgwriter.Document.snapshot&gt;`). Defaults to None (the drawing as written).</span>
 <span class="sd">    scale : float, optional</span>
 <span class="sd">        Pixels per user unit of the document's size (see :func:`document_size`). Defaults to 1.0.</span>
 <span class="sd">    pixels : (int, int) or int, optional</span>
@@ -635,7 +637,7 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    render_png : Render straight to PNG bytes.</span>
+<span class="sd">    encode : Encode the pixels as PNG, JPEG or WebP bytes (or ``doc.export("png")``).</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
@@ -650,7 +652,14 @@
 <span class="sd">    (2, 4, 4)</span>
 <span class="sd">    &gt;&gt;&gt; rasterize(doc, pixels=(32, 32), padding=1).shape</span>
 <span class="sd">    (32, 32, 4)</span>
+<span class="sd">    &gt;&gt;&gt; rasterize(doc.to_string(), seconds=0.0)[0, 0].tolist()</span>
+<span class="sd">    [1.0, 0.0, 0.0, 1.0]</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+
+    <span class="n">document</span> <span class="o">=</span> <span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">source</span>
+    <span class="k">if</span> <span class="n">seconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">document</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">document</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">pixels</span><span class="o">=</span><span class="n">pixels</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">padding</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="n">snapshot</span><span class="o">=</span><span class="n">snapshot</span><span class="p">)</span></div>
 
 
@@ -770,42 +779,6 @@
 
 
 
-<div class="viewcode-block" id="render_png">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.render_png">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">render_png</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Render *document* to PNG bytes.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    document : Document</span>
-<span class="sd">        What to draw.</span>
-<span class="sd">    scale : float, optional</span>
-<span class="sd">        Pixels per user unit. Defaults to 1.0.</span>
-<span class="sd">    background : color, optional</span>
-<span class="sd">        Painted under the drawing; transparent when omitted. Defaults to None.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    bytes</span>
-<span class="sd">        The PNG file.</span>
-
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    rasterize : Get the pixels as an array.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import render_png</span>
-<span class="sd">    &gt;&gt;&gt; render_png(svg.Document(4, 4))[:4] == bytes.fromhex("89504e47")</span>
-<span class="sd">    True</span>
-<span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">document</span><span class="o">.</span><span class="n">render_png</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">)</span></div>
-
-
-
-<div class="viewcode-block" id="render_frame">
-<a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.render_frame">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">render_frame</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Frame renderer for :meth:`~svgwriter.Document.to_video`: an opaque uint8 RGBA frame.</span>
 
@@ -837,7 +810,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.ops import render_frame</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.ops._render import render_frame</span>
 <span class="sd">    &gt;&gt;&gt; frame = render_frame(svg.Document(4, 2), 0.0)</span>
 <span class="sd">    &gt;&gt;&gt; frame.shape, frame.dtype.name</span>
 <span class="sd">    ((2, 4, 4), 'uint8')</span>
@@ -851,8 +824,7 @@
     <span class="n">frame</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">image</span><span class="o">.</span><span class="n">height</span><span class="p">(),</span> <span class="n">image</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">image</span><span class="o">.</span><span class="n">readPixels</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">minRowBytes</span><span class="p">()):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"skia could not read the frame"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">frame</span></div>
-
+    <span class="k">return</span> <span class="n">frame</span>
 </pre></div>
         </article>
       </div>

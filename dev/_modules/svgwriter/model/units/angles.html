@@ -457,7 +457,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.quantities</span><span class="w"> </span><span class="kn">import</span> <span class="n">Quantity</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">TurnDirection</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Angle"</span><span class="p">]</span>
@@ -599,19 +599,19 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_degrees_as_self</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degrees</span> <span class="o">%</span> <span class="n">FULL_TURN_DEGREES</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Angle.diff">
-<a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Angle.diff">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">ccw</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Angle</span><span class="p">:</span>
+<div class="viewcode-block" id="Angle.difference">
+<a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Angle.difference">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">difference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">TurnDirection</span> <span class="o">=</span> <span class="s2">"shorter"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Angle</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The turn from this angle to *other*, the short way round unless a direction is given.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        other : Angle or float</span>
 <span class="sd">            The target angle; numbers are degrees.</span>
-<span class="sd">        ccw : bool, optional</span>
-<span class="sd">            None takes the shorter arc (at most half a turn either way);</span>
-<span class="sd">            True turns counter-clockwise on screen (negative angles) and False</span>
-<span class="sd">            clockwise (positive angles). Defaults to None.</span>
+<span class="sd">        direction : {"shorter", "clockwise", "counterclockwise"}, optional</span>
+<span class="sd">            ``"shorter"`` takes the shorter arc (at most half a turn either way);</span>
+<span class="sd">            ``"counterclockwise"`` turns counter-clockwise on screen (negative angles) and</span>
+<span class="sd">            ``"clockwise"`` clockwise (positive angles). Defaults to ``"shorter"``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -621,21 +621,21 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; str(svg.deg(350).diff(10)), str(svg.deg(350).diff(10, ccw=True))</span>
+<span class="sd">        &gt;&gt;&gt; str(svg.deg(350).difference(10)), str(svg.deg(350).difference(10, direction="counterclockwise"))</span>
 <span class="sd">        ('20deg', '-340deg')</span>
 <span class="sd">        """</span>
         <span class="n">turn</span> <span class="o">=</span> <span class="p">(</span><span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">other</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="p">)</span> <span class="o">%</span> <span class="n">FULL_TURN_DEGREES</span>
-        <span class="k">if</span> <span class="n">ccw</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s2">"shorter"</span><span class="p">:</span>
             <span class="n">turn</span> <span class="o">=</span> <span class="n">turn</span> <span class="o">-</span> <span class="n">FULL_TURN_DEGREES</span> <span class="k">if</span> <span class="n">turn</span> <span class="o">&gt;</span> <span class="n">HALF_TURN_DEGREES</span> <span class="k">else</span> <span class="n">turn</span>
-        <span class="k">elif</span> <span class="n">ccw</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">direction</span> <span class="o">==</span> <span class="s2">"counterclockwise"</span><span class="p">:</span>
             <span class="n">turn</span> <span class="o">=</span> <span class="n">turn</span> <span class="o">-</span> <span class="n">FULL_TURN_DEGREES</span> <span class="k">if</span> <span class="n">turn</span> <span class="k">else</span> <span class="mf">0.0</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_degrees_as_self</span><span class="p">(</span><span class="n">turn</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Angle.lerp">
-<a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Angle.lerp">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">lerp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">ccw</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Angle</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The angle a fraction *t* of the way to *other*, turning as `diff` does.</span>
+<div class="viewcode-block" id="Angle.interpolate">
+<a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Angle.interpolate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">interpolate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">TurnDirection</span> <span class="o">=</span> <span class="s2">"shorter"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Angle</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The angle a fraction *t* of the way to *other*, turning as `difference` does.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -643,8 +643,8 @@
 <span class="sd">            The end angle; numbers are degrees.</span>
 <span class="sd">        t : float</span>
 <span class="sd">            0 gives this angle, 1 gives *other* (as the same direction).</span>
-<span class="sd">        ccw : bool, optional</span>
-<span class="sd">            Turning direction, as in `diff`. Defaults to None (the shorter arc).</span>
+<span class="sd">        direction : {"shorter", "clockwise", "counterclockwise"}, optional</span>
+<span class="sd">            Turning direction, as in `difference`. Defaults to ``"shorter"``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -654,15 +654,15 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; str(svg.deg(350).lerp(10, 0.5))</span>
+<span class="sd">        &gt;&gt;&gt; str(svg.deg(350).interpolate(10, 0.5))</span>
 <span class="sd">        '360deg'</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">ccw</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span></div>
+        <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span></div>
 
 
 <div class="viewcode-block" id="Angle.clamp">
 <a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Angle.clamp">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">low</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">circular</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Angle</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">low</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">high</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">circular</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Angle</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""This angle limited to the range from *low* to *high*.</span>
 
 <span class="sd">        Parameters</span>
@@ -690,10 +690,10 @@
         <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">low</span><span class="p">),</span> <span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">high</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">circular</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_degrees_as_self</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">degrees</span><span class="p">,</span> <span class="n">start</span><span class="o">.</span><span class="n">degrees</span><span class="p">),</span> <span class="n">end</span><span class="o">.</span><span class="n">degrees</span><span class="p">))</span>
-        <span class="n">width</span> <span class="o">=</span> <span class="n">start</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">ccw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span>
-        <span class="k">if</span> <span class="n">start</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ccw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span> <span class="o">&lt;=</span> <span class="n">width</span><span class="p">:</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="n">start</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"clockwise"</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span>
+        <span class="k">if</span> <span class="n">start</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"clockwise"</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span> <span class="o">&lt;=</span> <span class="n">width</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span>
-        <span class="n">before</span><span class="p">,</span> <span class="n">after</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">start</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">end</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span><span class="p">)</span>
+        <span class="n">before</span><span class="p">,</span> <span class="n">after</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">start</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">end</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">start</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span> <span class="k">if</span> <span class="n">before</span> <span class="o">&lt;</span> <span class="n">after</span> <span class="k">else</span> <span class="n">end</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span></div>
 
 
@@ -718,9 +718,9 @@
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">radians</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Angle.arclength">
-<a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Angle.arclength">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">arclength</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span>
+<div class="viewcode-block" id="Angle.arc_length">
+<a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Angle.arc_length">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">arc_length</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="n">Length</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Length</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Length of the arc this angle sweeps on a circle of *radius*.</span>
 
 <span class="sd">        Parameters</span>
@@ -736,7 +736,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; str(svg.turn(0.5).arclength(svg.mm(10)))</span>
+<span class="sd">        &gt;&gt;&gt; str(svg.turn(0.5).arc_length(svg.mm(10)))</span>
 <span class="sd">        '31.4159mm'</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>

@@ -989,10 +989,6 @@
 <span class="sd">        Format or None</span>
 <span class="sd">            The format, or None when no format recognizes the content.</span>
 
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        identify : The same, raising with suggestions instead of returning None.</span>
-
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
 <span class="sd">        Formats are asked in descending :attr:`~Format.priority`, then registration order, so a binary</span>
@@ -1013,32 +1009,8 @@
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
-<div class="viewcode-block" id="FormatRegistry.identify">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.FormatRegistry.identify">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">identify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Format</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The readable format of *data*, like :meth:`detect`, but raising when nothing recognizes it.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        data : bytes</span>
-<span class="sd">            The file contents.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Format</span>
-<span class="sd">            The detected format.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        UnknownNameError</span>
-<span class="sd">            If no format recognizes the content; the message quotes its start and lists the readers.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.formats.identify(b"@startuml\\nA -&gt; B\\n@enduml").name</span>
-<span class="sd">        'plantuml'</span>
-<span class="sd">        """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_identify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Format</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The readable format of *data*, like :meth:`detect`, but raising with what the content looks like."""</span>
         <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">found</span>
@@ -1054,8 +1026,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">hint</span> <span class="o">=</span> <span class="s2">"text with no known signature; format='text' or format='markdown' reads it as lines"</span>
         <span class="k">raise</span> <span class="n">UnknownNameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot tell the format of data starting </span><span class="si">{</span><span class="n">data</span><span class="p">[:</span><span class="n">SNIFF_PREVIEW</span><span class="p">]</span><span class="si">!r}</span><span class="s2"> (</span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">); pass "</span>
-                               <span class="sa">f</span><span class="s2">"format= with one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">readers</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
-
+                               <span class="sa">f</span><span class="s2">"format= with one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">readers</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">way</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">able</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Format</span><span class="p">],</span> <span class="nb">bool</span><span class="p">],</span>
                <span class="n">extensions</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Format</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Format</span><span class="p">:</span>

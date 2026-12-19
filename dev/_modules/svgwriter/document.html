@@ -467,6 +467,15 @@
 <span class="n">E</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"E"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">Element</span><span class="p">)</span>
 
 
+<span class="n">_RENAMED_METHODS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"render_png"</span><span class="p">:</span> <span class="s1">'doc.export("png") (or doc.rasterize() for the pixels)'</span><span class="p">,</span>
+    <span class="s2">"style"</span><span class="p">:</span> <span class="s2">"doc.add_style(css)"</span><span class="p">,</span>
+    <span class="s2">"at"</span><span class="p">:</span> <span class="s2">"doc.snapshot(seconds)"</span><span class="p">,</span>
+    <span class="s2">"to"</span><span class="p">:</span> <span class="s2">"doc.to_object(name)"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="sd">"""Document methods of earlier versions and what to write instead."""</span>
+
+
 <div class="viewcode-block" id="Document">
 <a class="viewcode-back" href="../../reference/document.html#svgwriter.Document">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Document</span><span class="p">(</span><span class="n">Building</span><span class="p">,</span> <span class="n">Sizing</span><span class="p">,</span> <span class="n">Theming</span><span class="p">,</span> <span class="n">Typography</span><span class="p">,</span> <span class="n">Output</span><span class="p">,</span> <span class="n">Access</span><span class="p">,</span> <span class="n">DrawingAids</span><span class="p">,</span> <span class="n">ElementFactory</span><span class="p">):</span>
@@ -574,6 +583,8 @@
 <span class="sd">        'Document' object has no attribute 'sav'; did you mean 'save' or 'save_all' or 'save_async'?</span>
 <span class="sd">        """</span>
         <span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2"> object has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_RENAMED_METHODS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">; use </span><span class="si">{</span><span class="n">_RENAMED_METHODS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">):</span>
             <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">member</span> <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">member</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)]</span>
             <span class="n">close</span> <span class="o">=</span> <span class="p">[</span><span class="n">member</span> <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">member</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">name</span><span class="p">)][:</span><span class="n">SUGGESTIONS</span><span class="p">]</span> \
@@ -692,7 +703,7 @@
 <span class="sd">            The source; ``str`` is encoded as UTF-8 for formats read as bytes.</span>
 <span class="sd">        format : str, optional</span>
 <span class="sd">            A format name or extension (see ``svg.formats.readers()``). Defaults to None: the format</span>
-<span class="sd">            the content shows (``svg.formats.identify``), and SVG for markup no format recognizes.</span>
+<span class="sd">            the content shows (``svg.formats.detect``), and SVG for markup no format recognizes.</span>
 <span class="sd">        strictness : Strictness, optional</span>
 <span class="sd">            How SVG treats unknown elements and unsupported attributes. Defaults to</span>
 <span class="sd">            ``Strictness.LENIENT``. SVG only.</span>
@@ -710,7 +721,7 @@
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
-<span class="sd">        SVGParseError</span>
+<span class="sd">        SvgParseError</span>
 <span class="sd">            If the text is malformed or, when strict, unsupported.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If the root element is not ``&lt;svg&gt;``, *format* is not a registered importer, or no format</span>
@@ -732,14 +743,15 @@
 <span class="sd">        &gt;&gt;&gt; len(chart.root.children) &gt; 0</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect</span><span class="p">,</span> <span class="n">identify</span><span class="p">,</span> <span class="n">reader</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect</span><span class="p">,</span> <span class="n">reader</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.formats.io.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">Strictness</span><span class="p">,</span> <span class="n">parse</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.library.registry</span><span class="w"> </span><span class="kn">import</span> <span class="nb">format</span> <span class="k">as</span> <span class="n">formats</span>
 
         <span class="n">data</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">text</span>
         <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">found</span> <span class="o">=</span> <span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">"&lt;"</span><span class="p">):</span>
-                <span class="n">found</span> <span class="o">=</span> <span class="n">identify</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+                <span class="n">found</span> <span class="o">=</span> <span class="n">formats</span><span class="o">.</span><span class="n">_identify</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
             <span class="nb">format</span> <span class="o">=</span> <span class="s2">"svg"</span> <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">found</span><span class="o">.</span><span class="n">name</span>
         <span class="k">if</span> <span class="nb">format</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"svg"</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">strictness</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">plain</span><span class="p">:</span>
@@ -762,17 +774,15 @@
 <a class="viewcode-back" href="../../reference/document.html#svgwriter.Document.writing">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="nd">@contextmanager</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">writing</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Document</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">writing</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="n">Document</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Build a document and save it to *path* when the block exits.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        path : str or os.PathLike</span>
 <span class="sd">            Where to save the document.</span>
-<span class="sd">        width, height : float</span>
-<span class="sd">            Canvas size.</span>
 <span class="sd">        **kwargs</span>
-<span class="sd">            Forwarded to the constructor; ``options`` (a</span>
+<span class="sd">            The constructor's keywords (``width=``, ``height=``, ``size=``, ...); ``options`` (a</span>
 <span class="sd">            :class:`~svgwriter.formats.io.SerializeOptions`) is used when saving.</span>
 
 <span class="sd">        Yields</span>
@@ -789,13 +799,13 @@
 <span class="sd">        &gt;&gt;&gt; import tempfile, pathlib</span>
 <span class="sd">        &gt;&gt;&gt; with tempfile.TemporaryDirectory() as folder:</span>
 <span class="sd">        ...     path = pathlib.Path(folder) / "a.svg"</span>
-<span class="sd">        ...     with Document.writing(path, 10, 10) as doc:</span>
+<span class="sd">        ...     with Document.writing(path, width=10, height=10) as doc:</span>
 <span class="sd">        ...         _ = doc.circle(5, 5, 2)</span>
 <span class="sd">        ...     print("&lt;circle" in path.read_text(encoding="utf-8"))</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="n">options</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"options"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">doc</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">yield</span> <span class="n">doc</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span></div>
 </div>

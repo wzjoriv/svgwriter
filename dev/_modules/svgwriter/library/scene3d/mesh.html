@@ -435,7 +435,7 @@
 <span class="sd">Meshes: vertices, polygon faces and a material, placed in a world like any :class:`~svgwriter.scene3d.Node`.</span>
 
 <span class="sd">Primitives (``box``, ``sphere``, ``plane``) live in :mod:`svgwriter.library.scene3d.mesh.primitives` and in</span>
-<span class="sd">``svg.registry.shape_3d``.</span>
+<span class="sd">``svg.registry.shape3d``.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -478,7 +478,7 @@
 <span class="sd">        Whether the mesh is drawn. Defaults to True.</span>
 <span class="sd">    render_order : int, optional</span>
 <span class="sd">        Which of two coplanar faces of different meshes shows: the higher order paints on top, so a</span>
-<span class="sd">        decal laid on a wall wins. Ties go to the material :attr:`~svgwriter.scene3d.Material.priority`.</span>
+<span class="sd">        decal laid on a wall wins. Ties go to the material :attr:`~svgwriter.scene3d.Material.render_order`.</span>
 <span class="sd">        Defaults to 0.</span>
 
 <span class="sd">    Raises</span>

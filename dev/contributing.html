@@ -658,7 +658,7 @@ prefix means the element’s own coordinates. Geometry attributes (<code class="
 element’s own coordinates before its transform. Kind: none is the geometry, <code class="docutils literal notranslate"><span class="pre">visual_</span></code> what is painted
 (stroke, markers, filter effects), <code class="docutils literal notranslate"><span class="pre">exact_</span></code> the tight outline from the curves. All four (<code class="docutils literal notranslate"><span class="pre">bbox</span></code>,
 <code class="docutils literal notranslate"><span class="pre">local_bbox</span></code>, <code class="docutils literal notranslate"><span class="pre">visual_bbox</span></code>, <code class="docutils literal notranslate"><span class="pre">exact_bbox</span></code>) are properties, kept per element until anything changes;
-<code class="docutils literal notranslate"><span class="pre">svg.ops.exact_bbox(item)</span></code> is the function form. Text adds <code class="docutils literal notranslate"><span class="pre">local_visible_bbox</span></code> (own coordinates, only characters not hidden), cached the same way.</p></li>
+<code class="docutils literal notranslate"><span class="pre">svg.ops.exact_bbox(item)</span></code> is the function form. Text also keeps a box of its visible characters only (hidden ones left out), cached the same way.</p></li>
 <li><p><strong>Collections.</strong> Plural module names for catalogs (<code class="docutils literal notranslate"><span class="pre">svg.paths</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.gradients</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>); inside
 them, don’t repeat the module name (<code class="docutils literal notranslate"><span class="pre">svg.graphs.draw</span></code>, not <code class="docutils literal notranslate"><span class="pre">draw_graph</span></code>).</p></li>
 <li><p><strong>Preset names</strong> name the look, so adjectives are fine (<code class="docutils literal notranslate"><span class="pre">&quot;dashed&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rounded&quot;</span></code>).</p></li>
@@ -751,7 +751,7 @@ namespaces and svgwriter’s output is the correct one. Files skia cannot read a
 pixels differ. The suite’s <code class="docutils literal notranslate"><span class="pre">$Revision$</span></code> label and <code class="docutils literal notranslate"><span class="pre">DRAFT</span></code> watermark are bookkeeping, often newer than
 the reference PNG, so they are not compared; animated tests are drawn once their animations have
 settled, the state the references show. Tests whose reference shows the state after a user action
-are driven with <code class="docutils literal notranslate"><span class="pre">Document.at(seconds,</span> <span class="pre">events=[...])</span></code> (clicks, pointer moves), link follows and zooms.</p>
+are driven with <code class="docutils literal notranslate"><span class="pre">Document.snapshot(seconds,</span> <span class="pre">events=[...])</span></code> (clicks, pointer moves), link follows and zooms.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>

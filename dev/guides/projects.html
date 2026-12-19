@@ -637,7 +637,7 @@ table holds settings of other tools and is ignored, as in <code class="docutils 
 <p><code class="docutils literal notranslate"><span class="pre">[themes]</span></code> names the looks a project offers. Each value is a theme file or a registered theme name, and a
 variant file can <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">&quot;theme.toml&quot;</span></code> to hold only what differs (see
 <a class="reference internal" href="themes.html#theme-files"><span class="std std-ref">Theme files</span></a>). <code class="docutils literal notranslate"><span class="pre">project.theme</span></code> is the default look (the manifest’s <code class="docutils literal notranslate"><span class="pre">project.theme</span></code>,
-else the first entry) and <code class="docutils literal notranslate"><span class="pre">project.themes[&quot;dark&quot;]</span></code> any other. <code class="docutils literal notranslate"><span class="pre">svg.widgets.ThemeChoice()</span></code> offers them as a
+else the first entry) and <code class="docutils literal notranslate"><span class="pre">project.themes[&quot;dark&quot;]</span></code> any other. <code class="docutils literal notranslate"><span class="pre">svg.widgets.ThemePicker()</span></code> offers them as a
 control, handing the page function the chosen <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -649,7 +649,7 @@ control, handing the page function the chosen <code class="docutils literal notr
 <span class="n">kit</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"kit"</span><span class="p">)</span>
 
 <span class="k">with</span> <span class="n">kit</span><span class="p">:</span>    <span class="c1"># main.py needs no `with`: builds and the preview make their project current</span>
-    <span class="nd">@svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ThemeChoice</span><span class="p">())</span>
+    <span class="nd">@svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ThemePicker</span><span class="p">())</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">page</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">theme</span>
@@ -709,7 +709,7 @@ document stays free of hidden configuration, and only <code class="docutils lite
 <td><p>One page each, named by its key: <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;key&gt;.svg</span></code>; a page function may return a document of its own size</p></td>
 </tr>
 <tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class (or a list)</p></td>
-<td><p>GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with <code class="docutils literal notranslate"><span class="pre">update</span></code> and per-frame animations baked into SMIL, <code class="docutils literal notranslate"><span class="pre">mp4</span></code>/<code class="docutils literal notranslate"><span class="pre">webm</span></code>/<code class="docutils literal notranslate"><span class="pre">mov</span></code> through ffmpeg</p></td>
+<td><p>GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with <code class="docutils literal notranslate"><span class="pre">step</span></code> and per-frame animations baked into SMIL, <code class="docutils literal notranslate"><span class="pre">mp4</span></code>/<code class="docutils literal notranslate"><span class="pre">webm</span></code>/<code class="docutils literal notranslate"><span class="pre">mov</span></code> through ffmpeg</p></td>
 </tr>
 </tbody>
 </table>
@@ -747,7 +747,7 @@ ended; <code class="docutils literal notranslate"><span class="pre">png</span> <
 <td><p>pptx, pdf</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">animation</span></code> <img alt="" src="../_images/animation.png" /></p></td>
-<td><p>a <code class="docutils literal notranslate"><span class="pre">Scene</span></code> in <code class="docutils literal notranslate"><span class="pre">scenes/intro.py</span></code>: a fading title, staggered <code class="docutils literal notranslate"><span class="pre">rise</span></code> dots and a bar grown in <code class="docutils literal notranslate"><span class="pre">update</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Scene</span></code> in <code class="docutils literal notranslate"><span class="pre">scenes/intro.py</span></code>: a fading title, staggered <code class="docutils literal notranslate"><span class="pre">rise</span></code> dots and a bar grown in <code class="docutils literal notranslate"><span class="pre">step</span></code></p></td>
 <td><p>gif, svg</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">social</span></code> <img alt="" src="../_images/social.png" /></p></td>
@@ -806,7 +806,7 @@ notebook needs the <code class="docutils literal notranslate"><span class="pre">
 PowerPoint slides read back as drawings.</p>
 <p>Page functions can be tried without building: <code class="docutils literal notranslate"><span class="pre">project.draw(build,</span> <span class="pre">theme=&quot;dark&quot;)</span></code> draws one on a page
 of the project’s size in its theme, taking control values as the live preview does (a theme name for a
-<code class="docutils literal notranslate"><span class="pre">ThemeChoice</span></code>, a color for a <code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code>), and returns the document, which shows itself in a
+<code class="docutils literal notranslate"><span class="pre">ThemePicker</span></code>, a color for a <code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code>), and returns the document, which shows itself in a
 notebook. <code class="docutils literal notranslate"><span class="pre">project.explore(build)</span></code> puts the same drawing beside a live panel of its controls.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># project = svg.Project.load()</span>
 <span class="c1"># project.explore(build)                    # a panel of every control</span>
@@ -819,7 +819,7 @@ notebook. <code class="docutils literal notranslate"><span class="pre">project.e
 <h2>Animations and components of your own<a class="headerlink" href="#animations-and-components-of-your-own" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">animations/</span></code> folder holds animation presets made with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> (see
 <a class="reference internal" href="animation.html#presets-of-your-own"><span class="std std-ref">the animation guide</span></a>); importing the package registers them, so
-<code class="docutils literal notranslate"><span class="pre">element.animate.rise()</span></code> works anywhere in the project, and <code class="docutils literal notranslate"><span class="pre">element.animate.apply(rise,</span> <span class="pre">height=8)</span></code> calls
+<code class="docutils literal notranslate"><span class="pre">element.animate.rise()</span></code> works anywhere in the project, and <code class="docutils literal notranslate"><span class="pre">element.animate.pipe(rise,</span> <span class="pre">height=8)</span></code> calls
 one with typed options. <code class="docutils literal notranslate"><span class="pre">components/</span></code> holds plain functions that take options and return what they made,
 styled by theme roles so they follow <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>.</p>
 </section>

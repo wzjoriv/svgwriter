@@ -446,7 +446,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SLIDER_STEPS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._control</span><span class="w"> </span><span class="kn">import</span> <span class="n">Control</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"IntSlider"</span><span class="p">,</span> <span class="s2">"Number"</span><span class="p">,</span> <span class="s2">"RangeSlider"</span><span class="p">,</span> <span class="s2">"Slider"</span><span class="p">,</span> <span class="s2">"length_unit"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"NumberInput"</span><span class="p">,</span> <span class="s2">"RangeSlider"</span><span class="p">,</span> <span class="s2">"Slider"</span><span class="p">,</span> <span class="s2">"length_unit"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">length_unit</span><span class="p">(</span><span class="n">units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -554,6 +554,8 @@
 <span class="sd">        drawing function receive a :class:`~svgwriter.Length` in that unit. Defaults to None.</span>
 <span class="sd">    format : str, optional</span>
 <span class="sd">        A format spec for the readout (``".1f"``, ``"{:.0f}°"``). Defaults to None (``:g``).</span>
+<span class="sd">    integer : bool, optional</span>
+<span class="sd">        Whole numbers only; the step defaults to 1. Defaults to False.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -562,7 +564,6 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    IntSlider : Whole numbers.</span>
 <span class="sd">    RangeSlider : A pair of numbers.</span>
 
 <span class="sd">    Examples</span>
@@ -573,14 +574,18 @@
 <span class="sd">    (180.0, '120°')</span>
 <span class="sd">    &gt;&gt;&gt; svg.widgets.Slider(0, 10, units="mm").argument(2.5)</span>
 <span class="sd">    Length(value=2.5, unit=&lt;Unit.MM: 'mm'&gt;)</span>
+<span class="sd">    &gt;&gt;&gt; svg.widgets.Slider(1, 12, integer=True).initial</span>
+<span class="sd">    6</span>
 <span class="sd">    """</span>
 
     <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Length</span>
     <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Length</span>
     <span class="n">step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Length</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">integer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_integer"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
         <span class="n">_range</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_default</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
@@ -592,36 +597,6 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bounded</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 </div>
-
-
-
-<div class="viewcode-block" id="IntSlider">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.IntSlider">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">IntSlider</span><span class="p">(</span><span class="n">Slider</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A whole number between two ends; the step defaults to 1.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    min, max : int</span>
-<span class="sd">        The ends.</span>
-<span class="sd">    step : int, optional</span>
-<span class="sd">        The increment. Defaults to 1.</span>
-<span class="sd">    value : int, optional</span>
-<span class="sd">        The starting value. Defaults to the middle, rounded down.</span>
-
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    Slider : Any number.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.widgets.IntSlider(1, 12).initial</span>
-<span class="sd">    6</span>
-<span class="sd">    """</span>
-
-    <span class="n">_integer</span> <span class="o">=</span> <span class="kc">True</span></div>
 
 
 
@@ -676,10 +651,10 @@
 
 
 
-<div class="viewcode-block" id="Number">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Number">[docs]</a>
+<div class="viewcode-block" id="NumberInput">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.NumberInput">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Number</span><span class="p">(</span><span class="n">_Numeric</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NumberInput</span><span class="p">(</span><span class="n">_Numeric</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A typed-in number, optionally bounded; whole numbers when `value` is an int.</span>
 
 <span class="sd">    Parameters</span>
@@ -694,7 +669,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; count = svg.widgets.Number(5, min=1)</span>
+<span class="sd">    &gt;&gt;&gt; count = svg.widgets.NumberInput(5, min=1)</span>
 <span class="sd">    &gt;&gt;&gt; count.check(8), count.text(8)</span>
 <span class="sd">    (8, '8')</span>
 <span class="sd">    """</span>
@@ -707,14 +682,14 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_integer"</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">))</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number needs min &lt; max, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"NumberInput needs min &lt; max, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_default</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span>
 
-<div class="viewcode-block" id="Number.check">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Number.check">[docs]</a>
+<div class="viewcode-block" id="NumberInput.check">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.NumberInput.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bounded</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 </div>

@@ -461,7 +461,7 @@
         <span class="kn">import</span><span class="w"> </span><span class="nn">tkinter</span>
     <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="n">TK_HINT</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
-    <span class="n">png</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">render_png</span><span class="p">()</span>
+    <span class="n">png</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">_png</span><span class="p">()</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">window</span> <span class="o">=</span> <span class="n">tkinter</span><span class="o">.</span><span class="n">Tk</span><span class="p">()</span>
     <span class="k">except</span> <span class="n">tkinter</span><span class="o">.</span><span class="n">TclError</span><span class="p">:</span>
@@ -523,11 +523,6 @@
 <span class="sd">    --------</span>
 <span class="sd">    explore : The drawing beside controls that redraw it.</span>
 <span class="sd">    svgwriter.Element.show : The same, as a method.</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    Not to be confused with ``element.animate.show(at=)``, which makes an element appear at a moment</span>
-<span class="sd">    of its animation.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

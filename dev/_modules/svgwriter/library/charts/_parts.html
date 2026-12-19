@@ -438,7 +438,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
@@ -585,8 +585,8 @@
 <span class="sd">        Length of the axis in user units. Defaults to 200.</span>
 <span class="sd">    side : {"bottom", "left", "top", "right"}, optional</span>
 <span class="sd">        Where the axis sits on its plot. Defaults to "bottom".</span>
-<span class="sd">    log : bool, optional</span>
-<span class="sd">        A log-10 value axis, with ticks at powers of ten. Defaults to False.</span>
+<span class="sd">    scale : {"linear", "log"}, optional</span>
+<span class="sd">        ``"log"`` is a log-10 value axis, with ticks at powers of ten. Defaults to ``"linear"``.</span>
 <span class="sd">    ticks : int, optional</span>
 <span class="sd">        About how many ticks a value axis shows; it picks steps of 1, 2, 2.5 or 5 times a power of ten.</span>
 <span class="sd">        Defaults to 5.</span>
@@ -608,14 +608,14 @@
 <span class="sd">    &gt;&gt;&gt; axis = svg.charts.Axis((0, 87), size=240)</span>
 <span class="sd">    &gt;&gt;&gt; [label.text_content for label in axis.find_all("text")]</span>
 <span class="sd">    ['0', '20', '40', '60', '80', '100']</span>
-<span class="sd">    &gt;&gt;&gt; [label.text_content for label in svg.charts.Axis((1, 5000), log=True, side="left").find_all("text")]</span>
+<span class="sd">    &gt;&gt;&gt; [label.text_content for label in svg.charts.Axis((1, 5000), scale="log", side="left").find_all("text")]</span>
 <span class="sd">    ['1', '10', '100', '1,000', '10k']</span>
 <span class="sd">    """</span>
 
     <span class="n">domain</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
     <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">200.0</span>
     <span class="n">side</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"bottom"</span>
-    <span class="n">log</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">scale</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"log"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"linear"</span>
     <span class="n">ticks</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">TICKS</span>
     <span class="n">grid</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -639,7 +639,7 @@
 <span class="sd">        &gt;&gt;&gt; len(svg.charts.Axis(["a", "b", "c"]).draw())</span>
 <span class="sd">        4</span>
 <span class="sd">        """</span>
-        <span class="n">scale</span> <span class="o">=</span> <span class="n">axis_scale</span><span class="p">(</span><span class="n">domain_scale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">,</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">axis_scale</span><span class="p">(</span><span class="n">domain_scale</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span> <span class="o">==</span> <span class="s2">"log"</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ticks</span><span class="p">,</span>
                            <span class="n">nice</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">nice</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">draw_axis</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">baseline</span><span class="p">)</span></div>
 </div>

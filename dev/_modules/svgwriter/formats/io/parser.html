@@ -452,7 +452,7 @@
     <span class="n">XLINK_NS</span><span class="p">,</span>
     <span class="n">XML_NS</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVGParseError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SvgParseError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">UNSUPPORTED_ATTRIBUTES</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">ContentModel</span><span class="p">,</span> <span class="n">Element</span><span class="p">,</span> <span class="n">UnknownElement</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Connector</span><span class="p">,</span> <span class="n">Path</span>
@@ -508,7 +508,7 @@
 <span class="sd">    WARN : int</span>
 <span class="sd">        Accept everything but emit a warning for each problem.</span>
 <span class="sd">    STRICT : int</span>
-<span class="sd">        Raise :class:`SVGParseError` on the first problem.</span>
+<span class="sd">        Raise :class:`SvgParseError` on the first problem.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -529,7 +529,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_complain</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">strictness</span><span class="p">:</span> <span class="n">Strictness</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">strictness</span> <span class="ow">is</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">STRICT</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">SVGParseError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">SvgParseError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">strictness</span> <span class="ow">is</span> <span class="n">Strictness</span><span class="o">.</span><span class="n">WARN</span><span class="p">:</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
@@ -563,7 +563,7 @@
     <span class="n">poster</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">node</span> <span class="k">if</span> <span class="n">split_name</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">tag</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"image"</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">MEDIA_DATA</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">or</span> <span class="n">poster</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...motion.video.element</span><span class="w"> </span><span class="kn">import</span> <span class="n">Video</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...motion.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">Video</span>
 
     <span class="n">own</span> <span class="o">=</span> <span class="p">{</span><span class="n">prefix</span> <span class="k">for</span> <span class="n">uri</span><span class="p">,</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="n">prefixes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">uri</span><span class="p">)}</span>
     <span class="n">kept</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">own</span> <span class="ow">or</span> <span class="s2">":"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">key</span><span class="p">}</span>
@@ -668,7 +668,7 @@
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
-<span class="sd">    SVGParseError</span>
+<span class="sd">    SvgParseError</span>
 <span class="sd">        If the text is not well-formed XML, its root is not an SVG element, or,</span>
 <span class="sd">        when strict, it contains unknown elements or scripting attributes.</span>
 
@@ -691,12 +691,12 @@
         <span class="n">reader</span><span class="o">.</span><span class="n">feed</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
         <span class="n">root</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="k">except</span> <span class="n">ET</span><span class="o">.</span><span class="n">ParseError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">SVGParseError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">raise</span> <span class="n">SvgParseError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
     <span class="n">component_prefixes</span> <span class="o">=</span> <span class="p">{</span><span class="n">prefix</span> <span class="k">for</span> <span class="n">uri</span><span class="p">,</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="n">builder</span><span class="o">.</span><span class="n">prefixes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">uri</span><span class="p">)}</span>
     <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">ET</span><span class="o">.</span><span class="n">Element</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">component_prefixes</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="n">element</span> <span class="o">=</span> <span class="n">_convert</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">strictness</span><span class="p">,</span> <span class="n">builder</span><span class="o">.</span><span class="n">prefixes</span><span class="p">,</span> <span class="n">found</span><span class="p">,</span> <span class="n">plain</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">UnknownElement</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">SVGParseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; is not an SVG element; expected &lt;svg&gt; or an SVG fragment such as &lt;g&gt;"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">SvgParseError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; is not an SVG element; expected &lt;svg&gt; or an SVG fragment such as &lt;g&gt;"</span><span class="p">)</span>
     <span class="n">declared</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"xmlns:</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">uri</span> <span class="k">for</span> <span class="n">uri</span><span class="p">,</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="n">builder</span><span class="o">.</span><span class="n">prefixes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
                 <span class="k">if</span> <span class="n">uri</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_IMPLIED</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_component_uri</span><span class="p">(</span><span class="n">uri</span><span class="p">)}</span>
     <span class="n">element</span><span class="o">.</span><span class="n">attributes</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">element</span><span class="o">.</span><span class="n">attributes</span><span class="p">,</span> <span class="o">**</span><span class="n">declared</span><span class="p">}</span>
@@ -736,7 +736,7 @@
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
-<span class="sd">    SVGParseError</span>
+<span class="sd">    SvgParseError</span>
 <span class="sd">        If the content is malformed or, when strict, unsupported.</span>
 <span class="sd">    FileNotFoundError</span>
 <span class="sd">        If `path` does not exist.</span>

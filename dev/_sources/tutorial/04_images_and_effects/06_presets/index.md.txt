@@ -12,7 +12,7 @@ import svgwriter as svg
 
 `svg.patterns`, `svg.gradients`, `svg.filters` and `svg.markers` hold ready-made looks; `list()` gives the
 names in each. `sheet` lays out one sample per name in a `Grid` (module 6), each with its name under it.
-`measure="geometry"` sizes the cells by the shapes alone, so a shadow or glow spills over its cell instead of
+`sizing="geometry"` sizes the cells by the shapes alone, so a shadow or glow spills over its cell instead of
 pushing the others aside.
 Patterns are fills, such as `fill=svg.patterns.stripes(angle=45, gap=6)`; without a `color=` they follow the
 theme.
@@ -25,10 +25,10 @@ def sheet(samples: dict[str, svg.Element], columns: int, background: str = "whit
     """A document with each sample above its name, in a grid of *columns*."""
     doc = svg.Document()
     doc += svg.Grid(*(svg.VStack(sample, svg.text(name, font_size=12, fill="#475569"), gap=4, align="center",
-                                 measure="geometry")
+                                 sizing="geometry")
                       for name, sample in samples.items()),
                     columns=columns, gap=GAP, padding=GAP, align="start", justify="center", fill=background,
-                    measure="geometry")
+                    sizing="geometry")
     return doc
 
 

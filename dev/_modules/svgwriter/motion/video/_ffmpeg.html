@@ -447,7 +447,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._platform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Watchdog</span><span class="p">,</span> <span class="n">find_executable</span><span class="p">,</span> <span class="n">kill_tree</span><span class="p">,</span> <span class="n">missing</span><span class="p">,</span> <span class="n">open_tree</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FFmpegError</span><span class="p">,</span> <span class="n">FFmpegNotFoundError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">FFMPEG</span><span class="p">,</span> <span class="n">OUTPUTS</span><span class="p">,</span> <span class="n">STALL_TIMEOUT</span><span class="p">,</span> <span class="n">STDERR_TAIL</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">Frame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">Frame</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
@@ -548,7 +548,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video.frames import to_frame</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video._frames import to_frame</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.motion.video._ffmpeg import input_args</span>
 <span class="sd">    &gt;&gt;&gt; frame = to_frame(0, 0.0, np.zeros((6, 8, 4), dtype="uint8"))</span>
 <span class="sd">    &gt;&gt;&gt; input_args(frame, 12)[:2], input_args(frame, 12)[-4:]</span>

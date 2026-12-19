@@ -446,8 +446,8 @@
 <span class="sd">...     def build(self, doc):</span>
 <span class="sd">...         self.bell = self.attach(doc.rect(10, 10, 20, 20), wiggle, angle=15)</span>
 <span class="sd">&gt;&gt;&gt; scene = Alarm()</span>
-<span class="sd">&gt;&gt;&gt; scene.update(0.0)</span>
-<span class="sd">&gt;&gt;&gt; scene.render_png(0.125)[:4]</span>
+<span class="sd">&gt;&gt;&gt; scene.step(0.0)</span>
+<span class="sd">&gt;&gt;&gt; scene.snapshot(0.125).export("png")[:4]</span>
 <span class="sd">b'\\x89PNG'</span>
 <span class="sd">"""</span>
 
@@ -574,7 +574,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_register</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">function</span> <span class="ow">in</span> <span class="p">(</span><span class="n">wiggle</span><span class="p">,</span> <span class="n">bob</span><span class="p">,</span> <span class="n">breathe</span><span class="p">):</span>
         <span class="n">function</span><span class="o">.</span><span class="n">per_frame</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># type: ignore[attr-defined]</span>
-        <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">add_builtin</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">function</span><span class="p">)</span>
+        <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">_add_builtin</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">function</span><span class="p">)</span>
 
 
 <span class="n">_register</span><span class="p">()</span>

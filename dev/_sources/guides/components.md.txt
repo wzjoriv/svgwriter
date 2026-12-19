@@ -104,19 +104,19 @@ sale = tag("Sale")
 sale.parts.plate.fill = "crimson"     # saved and reopened with the call
 ```
 
-The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Box`, `Cascade`, `TextBlock`,
+The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Overlay`, `Cascade`, `TextBlock`,
 `Spacer`, `Callout`) come back as live layouts, and the shape classes in `svg.paths` (`Star`, `Arc`, `RegularPolygon`,
 `Gear`, `Arrow`, `Heart`, `Spiral`, `Wave`, `Cross`, `RoundedRect`) come back with their parameters, ready to
 edit:
 
 ```python
 doc = svg.Document(120, 60)
-doc.add(svg.VStack(svg.paths.Star(0, 0, 12, sides=5, fill="gold"), svg.TextBlock("Five tips"), gap=4))
+doc.add(svg.VStack(svg.paths.Star(0, 0, 12, points=5, fill="gold"), svg.TextBlock("Five tips"), gap=4))
 doc.save("card.svg")
 
 card = svg.Document.open("card.svg")[0]
 star = card.slots[0]
-star.sides = 7          # still a Star: it redraws with seven tips
+star.points = 7          # still a Star: it redraws with seven tips
 card.gap = 10           # still a VStack: it lays out again
 ```
 
@@ -270,7 +270,7 @@ again when the file opens, so nothing else is needed.
 On `element.animate`, every parameter of a component is a method too: `meter.animate.value(0.9, 1)` runs
 `value` to 0.9 over one second and the component draws itself along the way. It takes `duration`, `begin`,
 `ease` and `freeze` like the other presets, plus `start=` (by default the value the parameter has when the
-tween begins, so tweens chain), and `animate.tween("value", 0.2, 0.9, 1)` does the same by name.
+tween begins, so tweens chain), and `animate.tween("value", 0.2, 0.9, duration=1)` does the same by name.
 Numbers, points, numeric lists and colors blend; an `int` parameter stays whole; text and other values
 switch halfway. A preset of the same name (`scale`, `rotate`...) keeps the name, and `tween` still reaches
 the parameter:
@@ -291,7 +291,7 @@ doc = svg.Document(120, 20)
 load = doc.add(Load(0.2))
 load.parts.bar.fill = "crimson"                      # part edits stay through the animation
 load.animate.value(0.9, 1, ease="ease-out").value(0.5, 0.5, begin=1.5)
-print(doc.at(1.0)[0][1].get("width"))               # 72: the end of the first tween
+print(doc.snapshot(1.0)[0][1].get("width"))               # 72: the end of the first tween
 chart = svg.charts.Bar([3, 1, 2])
 chart.animate.data([1, 2, 3], 0.8)                   # the bars grow and shrink into place
 ```
@@ -299,7 +299,7 @@ chart.animate.data([1, 2, 3], 0.8)                   # the bars grow and shrink 
 Outside a scene the component is drawn 30 times a second and only what changes is written as SMIL on
 those parts: a bar's `width` becomes one `<animate>` with as few keyframes as keep it exact, and a label
 whose text changes becomes one copy per text, each shown in turn. So the animation plays wherever SMIL
-plays: `.svg`, `.svgz` and `.html` in browsers, `doc.at(t)`, GIF, APNG, WebP and video. PowerPoint plays
+plays: `.svg`, `.svgz` and `.html` in browsers, `doc.snapshot(t)`, GIF, APNG, WebP and video. PowerPoint plays
 the visibility switches but not changes of geometry, which the export lists in its loss warning. The
 parameters keep their values at the start (`load.value` is still 0.2), and the file saves as plain SVG
 with SMIL, since the drawing no longer matches one set of parameters. Setting a parameter afterwards
@@ -314,8 +314,8 @@ card.animate.on("hover").value(1.0, 0.4)             # fills while the pointer i
 ```
 
 In a [scene](scenes-and-video.md) that owns the component, the scene redraws it every frame instead, so
-`scene.at(t)` and video are exact and `scene.meter.value` follows the scene's time; saving the scene as
-SVG, HTML or PowerPoint bakes it into SMIL the same way. Setting a parameter in `update` bakes the same:
+`scene.snapshot(t)` and video are exact and `scene.meter.value` follows the scene's time; saving the scene as
+SVG, HTML or PowerPoint bakes it into SMIL the same way. Setting a parameter in `step` bakes the same:
 
 ```python
 class Fill(svg.Scene):
@@ -326,7 +326,7 @@ class Fill(svg.Scene):
         self.meter.animate.value(1.0, 1)
 
 
-print(Fill().at(0.5)[0][1].get("width"))              # 40.0: drawn at value 0.5
+print(Fill().snapshot(0.5)[0][1].get("width"))              # 40.0: drawn at value 0.5
 ```
 
 ## Native writers

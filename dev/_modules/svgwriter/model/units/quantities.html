@@ -448,6 +448,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_number</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">EQUAL_DIGITS</span><span class="p">,</span> <span class="n">SUPERSCRIPTS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._default</span><span class="w"> </span><span class="kn">import</span> <span class="n">default_angle_unit</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
@@ -528,7 +529,8 @@
 <span class="sd">    length_unit : Unit, optional</span>
 <span class="sd">        Unit used to show lengths and to give back a `Length`. Defaults to user units.</span>
 <span class="sd">    angle_unit : str, optional</span>
-<span class="sd">        Unit used to show angles and to give back an `Angle`. Defaults to "rad".</span>
+<span class="sd">        Unit used to show angles and to give back an `Angle`. Defaults to the unit set by</span>
+<span class="sd">        `svg.units.default` (degrees unless changed).</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -550,7 +552,7 @@
     <span class="n">length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">angle</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">length_unit</span><span class="p">:</span> <span class="n">Unit</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">angle_unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">"rad"</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">angle_unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">default_angle_unit</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Quantity.of">
 <a class="viewcode-back" href="../../../../reference/units.html#svgwriter.model.units.Quantity.of">[docs]</a>

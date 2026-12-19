@@ -452,7 +452,7 @@
     <span class="s2">"PathSyntaxError"</span><span class="p">,</span>
     <span class="s2">"ProjectError"</span><span class="p">,</span>
     <span class="s2">"RelativeLengthError"</span><span class="p">,</span>
-    <span class="s2">"SVGParseError"</span><span class="p">,</span>
+    <span class="s2">"SvgParseError"</span><span class="p">,</span>
     <span class="s2">"SceneError"</span><span class="p">,</span>
     <span class="s2">"ThemeError"</span><span class="p">,</span>
     <span class="s2">"UnknownAttributeError"</span><span class="p">,</span>
@@ -580,7 +580,7 @@
     <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">py_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">KNOWN_ATTRIBUTES</span><span class="p">})</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">SVGParseError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SvgParseError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Malformed SVG input or, when strict, unsupported content.</span>
 
 <span class="sd">    Examples</span>
@@ -588,7 +588,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; try:</span>
 <span class="sd">    ...     svg.io.parse("&lt;svg")</span>
-<span class="sd">    ... except svg.errors.SVGParseError:</span>
+<span class="sd">    ... except svg.errors.SvgParseError:</span>
 <span class="sd">    ...     print("malformed")</span>
 <span class="sd">    malformed</span>
 <span class="sd">    """</span>

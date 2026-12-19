@@ -470,7 +470,7 @@ of them on shared axes, with a second value axis, reference lines and notes. Eac
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Bar(data,</span> <span class="pre">horizontal=False,</span> <span class="pre">stacked=False)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Bar(data,</span> <span class="pre">direction=&quot;vertical&quot;,</span> <span class="pre">stacked=False)</span></code></p></td>
 <td><p>bars on a zero baseline; several series side by side or stacked</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Line(data,</span> <span class="pre">x=None,</span> <span class="pre">markers=False)</span></code></p></td>
@@ -495,7 +495,7 @@ of them on shared axes, with a second value axis, reference lines and notes. Eac
 </table>
 </div>
 <p>Every chart takes <code class="docutils literal notranslate"><span class="pre">width=</span></code> and <code class="docutils literal notranslate"><span class="pre">height=</span></code> (360 by 220 by default) for the whole picture, labels included.
-Charts with axes take <code class="docutils literal notranslate"><span class="pre">x_label=</span></code>, <code class="docutils literal notranslate"><span class="pre">y_label=</span></code>, <code class="docutils literal notranslate"><span class="pre">ticks=</span></code> (about how many value ticks), <code class="docutils literal notranslate"><span class="pre">log=True</span></code> and
+Charts with axes take <code class="docutils literal notranslate"><span class="pre">x_label=</span></code>, <code class="docutils literal notranslate"><span class="pre">y_label=</span></code>, <code class="docutils literal notranslate"><span class="pre">ticks=</span></code> (about how many value ticks), <code class="docutils literal notranslate"><span class="pre">value_scale=&quot;log&quot;</span></code> and
 <code class="docutils literal notranslate"><span class="pre">format=</span></code> (a format spec such as <code class="docutils literal notranslate"><span class="pre">&quot;,.0f&quot;</span></code> or a template such as <code class="docutils literal notranslate"><span class="pre">&quot;{:.0%}&quot;</span></code>); <code class="docutils literal notranslate"><span class="pre">values=True</span></code> writes the value
 on each bar, point or slice.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -558,7 +558,7 @@ slant, and the plot makes room for them.</p>
 
 <span class="n">axis</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Axis</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">87</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Count"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">label</span><span class="o">.</span><span class="n">text_content</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">axis</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)][:</span><span class="mi">3</span><span class="p">])</span>   <span class="c1"># ['0', '20', '40']</span>
-<span class="n">log</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Axis</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5000</span><span class="p">),</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">160</span><span class="p">)</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Axis</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5000</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"log"</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">160</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -594,7 +594,7 @@ next theme colors, and <code class="docutils literal notranslate"><span class="p
 </figure>
 <p>A layer’s own size is not used. Its axis titles and formats are, unless the plot sets <code class="docutils literal notranslate"><span class="pre">x_label=</span></code>,
 <code class="docutils literal notranslate"><span class="pre">y_label=</span></code>, <code class="docutils literal notranslate"><span class="pre">x_format=</span></code> or <code class="docutils literal notranslate"><span class="pre">y_format=</span></code>; <code class="docutils literal notranslate"><span class="pre">x_range=</span></code> and <code class="docutils literal notranslate"><span class="pre">y_range=</span></code> fix a value axis to <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">log_x=</span></code> / <code class="docutils literal notranslate"><span class="pre">log_y=</span></code> make it logarithmic. Category layers merge their labels in first-seen order, so bars
+<code class="docutils literal notranslate"><span class="pre">x_scale=&quot;log&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">y_scale=&quot;log&quot;</span></code> make it logarithmic. Category layers merge their labels in first-seen order, so bars
 and a line over the same months share the bands; numeric and category layers can’t share an axis. Setting
 <code class="docutils literal notranslate"><span class="pre">plot.layers</span></code>, or any other parameter, draws the plot again. Its parts are <code class="docutils literal notranslate"><span class="pre">x_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">y_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">series</span></code>
 (holding the layers) and, with a right axis, <code class="docutils literal notranslate"><span class="pre">right_axis</span></code>.</p>
@@ -668,7 +668,7 @@ datetimes too:</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-charts-7-0.svg" />
 </figure>
-<p>Log axes work in every chart with axes (<code class="docutils literal notranslate"><span class="pre">log=True</span></code>, <code class="docutils literal notranslate"><span class="pre">log_x=</span></code>, <code class="docutils literal notranslate"><span class="pre">log_y=</span></code>) and in a plot.</p>
+<p>Log axes work in every chart with axes (<code class="docutils literal notranslate"><span class="pre">value_scale=</span></code>, <code class="docutils literal notranslate"><span class="pre">x_scale=</span></code>, <code class="docutils literal notranslate"><span class="pre">y_scale=</span></code>) and in a plot.</p>
 </section>
 <section id="small-multiples">
 <h2>Small multiples<a class="headerlink" href="#small-multiples" title="Link to this heading">¶</a></h2>

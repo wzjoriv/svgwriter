@@ -476,7 +476,7 @@ go on moving it; <code class="docutils literal notranslate"><span class="pre">wo
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.Group3D()</span></code> holds nodes that move, turn and hide together.</p></li>
 <li><p>Every node keeps its transform as <code class="docutils literal notranslate"><span class="pre">node.t</span></code>, a 4x4 <code class="docutils literal notranslate"><span class="pre">svg.Matrix3D</span></code> (the same type flat elements use for
 their 3D transforms). The transform methods change the node and return it: <code class="docutils literal notranslate"><span class="pre">translate(dx,</span> <span class="pre">dy,</span> <span class="pre">dz)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">rotate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_y</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_z</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_3d(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">degrees)</span></code>, <code class="docutils literal notranslate"><span class="pre">scale(sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rotate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_y</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_z</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate3d(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">degrees)</span></code>, <code class="docutils literal notranslate"><span class="pre">scale(sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">apply(matrix)</span></code>, <code class="docutils literal notranslate"><span class="pre">reset()</span></code> and <code class="docutils literal notranslate"><span class="pre">look_at(target)</span></code>. Turns and scales pivot on the node’s origin; pass
 <code class="docutils literal notranslate"><span class="pre">local=True</span></code> to use its own axes. Angles are degrees, counter-clockwise by the right-hand rule.</p></li>
 </ul>
@@ -500,7 +500,7 @@ on the origin:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.sphere(radius,</span> <span class="pre">segments=32,</span> <span class="pre">rings=16)</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scene3d.plane(width,</span> <span class="pre">depth)</span></code>: a floor on the xz plane, facing up, shown from both sides.</p></li>
 </ul>
-<p>They are also in <code class="docutils literal notranslate"><span class="pre">svg.registry.shape_3d</span></code>; register your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape_3d</span></code>.
+<p>They are also in <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code>; register your own with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape3d</span></code>.
 <code class="docutils literal notranslate"><span class="pre">mesh.transformed(matrix)</span></code> returns a copy with a matrix baked into its vertices.</p>
 </section>
 <section id="materials">
@@ -512,7 +512,7 @@ away keep the ambient share. The light is a key light above, to the left of and 
 camera.</p></li>
 </ul>
 <p>Colors may be palette names of the active theme (<code class="docutils literal notranslate"><span class="pre">&quot;accent&quot;</span></code>). Both take <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>,
-<code class="docutils literal notranslate"><span class="pre">double_sided=</span></code> and <code class="docutils literal notranslate"><span class="pre">priority=</span></code> (which of two coplanar faces shows, see below). Meshes accept a material or the name of a registered one (<code class="docutils literal notranslate"><span class="pre">material=&quot;flat&quot;</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">double_sided=</span></code> and <code class="docutils literal notranslate"><span class="pre">render_order=</span></code> (which of two coplanar faces shows, see below). Meshes accept a material or the name of a registered one (<code class="docutils literal notranslate"><span class="pre">material=&quot;flat&quot;</span></code>), and
 <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.material</span></code> adds your own.</p>
 </section>
 <section id="cameras-and-the-view">

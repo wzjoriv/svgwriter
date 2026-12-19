@@ -444,7 +444,7 @@
           <section id="formats">
 <h1>Formats<a class="headerlink" href="#formats" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">svg.formats</span></code> is the catalog of file formats: <code class="docutils literal notranslate"><span class="pre">list()</span></code>, <code class="docutils literal notranslate"><span class="pre">get(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">find(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">writer(path)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">reader(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">writers()</span></code>, <code class="docutils literal notranslate"><span class="pre">readers()</span></code>, <code class="docutils literal notranslate"><span class="pre">detect(data)</span></code> and <code class="docutils literal notranslate"><span class="pre">identify(data)</span></code> are the methods of the
+<code class="docutils literal notranslate"><span class="pre">reader(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">writers()</span></code>, <code class="docutils literal notranslate"><span class="pre">readers()</span></code> and <code class="docutils literal notranslate"><span class="pre">detect(data)</span></code> are the methods of the
 <code class="docutils literal notranslate"><span class="pre">FormatRegistry</span></code> below. Subclassing <code class="docutils literal notranslate"><span class="pre">Format</span></code> adds a format; see
 <a class="reference internal" href="../guides/extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a> and the <a class="reference internal" href="../guides/export.html"><span class="std std-doc">Export guide</span></a>.</p>
 <dl class="py class">
@@ -834,13 +834,6 @@ conservative: a false positive hides the right format.</p>
 <dd class="field-even"><p><em>Format or None</em> – The format, or None when no format recognizes the content.</p>
 </dd>
 </dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.formats.FormatRegistry.identify" title="svgwriter.formats.FormatRegistry.identify"><code class="xref py py-obj docutils literal notranslate"><span class="pre">identify</span></code></a></dt><dd><p>The same, raising with suggestions instead of returning None.</p>
-</dd>
-</dl>
-</div>
 <p class="rubric">Notes</p>
 <p>Formats are asked in descending <code class="xref py py-attr docutils literal notranslate"><span class="pre">priority</span></code>, then registration order, so a binary
 signature wins over a text heuristic. Plain text is never detected: read it with <code class="docutils literal notranslate"><span class="pre">format=&quot;text&quot;</span></code>.</p>
@@ -850,29 +843,6 @@ signature wins over a text heuristic. Plain text is never detected: read it with
 <span class="go">('pdf', 'dot')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"just words"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
 <span class="go">True</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.formats.FormatRegistry.identify">
-<span class="sig-name descname"><span class="pre">identify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Format" title="svgwriter.formats._format.Format"><span class="pre">Format</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/_format.html#FormatRegistry.identify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.FormatRegistry.identify" title="Link to this definition">¶</a></dt>
-<dd><p>The readable format of <em>data</em>, like <a class="reference internal" href="#svgwriter.formats.FormatRegistry.detect" title="svgwriter.formats.FormatRegistry.detect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">detect()</span></code></a>, but raising when nothing recognizes it.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) – The file contents.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Format</em> – The detected format.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If no format recognizes the content; the message quotes its start and lists the readers.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="sa">b</span><span class="s2">"@startuml</span><span class="se">\n</span><span class="s2">A -&gt; B</span><span class="se">\n</span><span class="s2">@enduml"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-<span class="go">'plantuml'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -968,7 +938,6 @@ signature wins over a text heuristic. Plain text is never detected: read it with
 <li><a class="reference internal" href="#svgwriter.formats.FormatRegistry.writer"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.writer()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.FormatRegistry.reader"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.reader()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.FormatRegistry.detect"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.detect()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.FormatRegistry.identify"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.identify()</span></code></a></li>
 </ul>
 </li>
 </ul>

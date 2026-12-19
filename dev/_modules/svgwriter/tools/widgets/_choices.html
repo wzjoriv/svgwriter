@@ -449,7 +449,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Checkbox"</span><span class="p">,</span> <span class="s2">"ColorPicker"</span><span class="p">,</span> <span class="s2">"Dropdown"</span><span class="p">,</span> <span class="s2">"MultiSelect"</span><span class="p">,</span> <span class="s2">"Segmented"</span><span class="p">,</span> <span class="s2">"Swatches"</span><span class="p">,</span> <span class="s2">"Text"</span><span class="p">,</span> <span class="s2">"ThemeChoice"</span><span class="p">,</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ColorPicker"</span><span class="p">,</span> <span class="s2">"Dropdown"</span><span class="p">,</span> <span class="s2">"MultiSelect"</span><span class="p">,</span> <span class="s2">"Segmented"</span><span class="p">,</span> <span class="s2">"SwatchPicker"</span><span class="p">,</span> <span class="s2">"TextInput"</span><span class="p">,</span> <span class="s2">"ThemePicker"</span><span class="p">,</span>
            <span class="s2">"Toggle"</span><span class="p">,</span> <span class="s2">"hex_color"</span><span class="p">]</span>
 
 
@@ -476,10 +476,6 @@
 <span class="sd">    label : str, optional</span>
 <span class="sd">        Shown on the button.</span>
 
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    Checkbox : The same as a box to tick.</span>
-
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
@@ -505,26 +501,6 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"on"</span> <span class="k">if</span> <span class="n">value</span> <span class="k">else</span> <span class="s2">"off"</span></div>
 </div>
-
-
-
-<div class="viewcode-block" id="Checkbox">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Checkbox">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Checkbox</span><span class="p">(</span><span class="n">Toggle</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""On or off, shown as a box to tick.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    value : bool, optional</span>
-<span class="sd">        The starting state. Defaults to None: the function's default for the parameter, else False.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.widgets.Checkbox().check(True)</span>
-<span class="sd">    True</span>
-<span class="sd">    """</span></div>
 
 
 
@@ -561,7 +537,7 @@
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
 <span class="sd">    Segmented : The same as a row of buttons, every option visible at once.</span>
-<span class="sd">    Swatches : The same for colors, as color chips.</span>
+<span class="sd">    SwatchPicker : The same for colors, as color chips.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -689,10 +665,10 @@
 
 
 
-<div class="viewcode-block" id="Swatches">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Swatches">[docs]</a>
+<div class="viewcode-block" id="SwatchPicker">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.SwatchPicker">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Swatches</span><span class="p">(</span><span class="n">Dropdown</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SwatchPicker</span><span class="p">(</span><span class="n">Dropdown</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One of several colors, as a row of color chips: the colors themselves, no text.</span>
 
 <span class="sd">    Suits a fixed palette (brand accents). The function receives the option exactly as given (a ``"#rrggbb"``</span>
@@ -715,7 +691,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.widgets.Swatches(["tomato", "#0ea5e9"]).chips</span>
+<span class="sd">    &gt;&gt;&gt; svg.widgets.SwatchPicker(["tomato", "#0ea5e9"]).chips</span>
 <span class="sd">    ('#ff6347', '#0ea5e9')</span>
 <span class="sd">    """</span>
 
@@ -733,8 +709,8 @@
 <span class="w">        </span><span class="sd">"""The colors as ``#rrggbb``, for drawing the chips."""</span>
         <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">hex_color</span><span class="p">(</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 
-<div class="viewcode-block" id="Swatches.index">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Swatches.index">[docs]</a>
+<div class="viewcode-block" id="SwatchPicker.index">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.SwatchPicker.index">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The position of the swatch of color *value*, in any spelling (``"red"``, ``"#f00"``, a ``Color``).</span>
 
@@ -756,7 +732,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.widgets.Swatches({"red": "#ff0000", "blue": "#0000ff"}).index("blue")</span>
+<span class="sd">        &gt;&gt;&gt; svg.widgets.SwatchPicker({"red": "#ff0000", "blue": "#0000ff"}).index("blue")</span>
 <span class="sd">        1</span>
 <span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
@@ -864,10 +840,10 @@
 
 
 
-<div class="viewcode-block" id="Text">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Text">[docs]</a>
+<div class="viewcode-block" id="TextInput">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.TextInput">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Text</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TextInput</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A line of text.</span>
 
 <span class="sd">    Parameters</span>
@@ -878,14 +854,14 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.widgets.Text("Hello").initial</span>
+<span class="sd">    &gt;&gt;&gt; svg.widgets.TextInput("Hello").initial</span>
 <span class="sd">    'Hello'</span>
 <span class="sd">    """</span>
 
     <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
-<div class="viewcode-block" id="Text.check">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Text.check">[docs]</a>
+<div class="viewcode-block" id="TextInput.check">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.TextInput.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected text, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -897,10 +873,10 @@
 
 
 
-<div class="viewcode-block" id="ThemeChoice">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ThemeChoice">[docs]</a>
+<div class="viewcode-block" id="ThemePicker">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ThemePicker">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ThemeChoice</span><span class="p">(</span><span class="n">Segmented</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ThemePicker</span><span class="p">(</span><span class="n">Segmented</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One of the project's themes (its manifest's ``[themes]`` table), as a row of buttons.</span>
 
 <span class="sd">    The drawing function receives the chosen :class:`~svgwriter.Theme`, loaded by</span>
@@ -930,7 +906,7 @@
 <span class="sd">    ...         '[project]\\ntheme = "theme.toml"\\n[themes]\\nlight = "theme.toml"\\ndark = "dark"\\n')</span>
 <span class="sd">    ...     _ = (project.root / "theme.toml").write_text('extends = "light"\\n')</span>
 <span class="sd">    ...     with svg.Project.load(project.root):</span>
-<span class="sd">    ...         choice = svg.widgets.ThemeChoice()</span>
+<span class="sd">    ...         choice = svg.widgets.ThemePicker()</span>
 <span class="sd">    ...         print(choice.labels, choice.initial, choice.argument("dark").name)</span>
 <span class="sd">    ('light', 'dark') light dark</span>
 <span class="sd">    """</span>
@@ -961,8 +937,8 @@
             <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">theme_name</span> <span class="k">if</span> <span class="n">project</span><span class="o">.</span><span class="n">theme_name</span> <span class="ow">in</span> <span class="n">chosen</span> <span class="k">else</span> <span class="n">chosen</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__post_init__</span><span class="p">()</span>
 
-<div class="viewcode-block" id="ThemeChoice.argument">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ThemeChoice.argument">[docs]</a>
+<div class="viewcode-block" id="ThemePicker.argument">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.ThemePicker.argument">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">argument</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
 

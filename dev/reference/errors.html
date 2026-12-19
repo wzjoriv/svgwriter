@@ -651,15 +651,15 @@ none. Box properties (<code class="docutils literal notranslate"><span class="pr
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="svgwriter.errors.SVGParseError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SVGParseError</span></span><a class="headerlink" href="#svgwriter.errors.SVGParseError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.SvgParseError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SvgParseError</span></span><a class="headerlink" href="#svgwriter.errors.SvgParseError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>Malformed SVG input or, when strict, unsupported content.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"&lt;svg"</span><span class="p">)</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SVGParseError</span><span class="p">:</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SvgParseError</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"malformed"</span><span class="p">)</span>
 <span class="go">malformed</span>
 </pre></div>
@@ -842,7 +842,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 <li><a class="reference internal" href="#svgwriter.errors.PathSyntaxError"><code class="docutils literal notranslate"><span class="pre">PathSyntaxError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.ProjectError"><code class="docutils literal notranslate"><span class="pre">ProjectError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.RelativeLengthError"><code class="docutils literal notranslate"><span class="pre">RelativeLengthError</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.errors.SVGParseError"><code class="docutils literal notranslate"><span class="pre">SVGParseError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.SvgParseError"><code class="docutils literal notranslate"><span class="pre">SvgParseError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.SceneError"><code class="docutils literal notranslate"><span class="pre">SceneError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.ThemeError"><code class="docutils literal notranslate"><span class="pre">ThemeError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.UnknownAttributeError"><code class="docutils literal notranslate"><span class="pre">UnknownAttributeError</span></code></a></li>

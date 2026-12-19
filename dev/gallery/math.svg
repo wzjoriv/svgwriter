@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="420" height="237.8751" viewBox="0 0 420 237.8751" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[24,40]},&quot;width&quot;:420,&quot;fill&quot;:&quot;#f8fafc&quot;,&quot;radius&quot;:14,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cb5046f20604f3f0">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[24,40]},&quot;width&quot;:420,&quot;fill&quot;:&quot;#f8fafc&quot;,&quot;corner_radius&quot;:14,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cb5046f20604f3f0">
     <rect x="0" y="0" width="420" height="237.8751" rx="14" fill="#f8fafc"/>
     <g data-latex="e^{i\pi} + 1 = 0" data-math-size="10" role="img" aria-label="e^{i\pi} + 1 = 0" fill="#be123c" transform="matrix(2.1 0 0 2.1 158.1111 42.4301)">
       <title>e^{i\pi} + 1 = 0</title>

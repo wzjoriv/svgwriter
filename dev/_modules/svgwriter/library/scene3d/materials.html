@@ -436,7 +436,7 @@
 
 <span class="sd">Built in: :class:`Flat` (one color, no light) and :class:`Lambert` (matte, brighter where faces turn to</span>
 <span class="sd">the light). Add your own with ``@svg.registry.material``; meshes take a material object or a registered</span>
-<span class="sd">name (``material="flat"``).</span>
+<span class="sd">name (``material="flat"``). The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -454,7 +454,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Flat"</span><span class="p">,</span> <span class="s2">"Lambert"</span><span class="p">,</span> <span class="s2">"Material"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Flat"</span><span class="p">,</span> <span class="s2">"Lambert"</span><span class="p">,</span> <span class="s2">"Material"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Material">
@@ -473,9 +473,9 @@
 <span class="sd">        0 (invisible) to 1 (solid). Defaults to 1.</span>
 <span class="sd">    double_sided : bool, optional</span>
 <span class="sd">        Draw faces seen from behind too (for open surfaces such as planes). Defaults to False.</span>
-<span class="sd">    priority : int, optional</span>
-<span class="sd">        Which of two coplanar faces shows when their meshes have the same ``render_order``: the higher</span>
-<span class="sd">        priority paints on top. Defaults to 0.</span>
+<span class="sd">    render_order : int, optional</span>
+<span class="sd">        Which of two coplanar faces shows when their meshes have the same render order: the higher value</span>
+<span class="sd">        paints on top. Defaults to 0.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -485,13 +485,13 @@
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="n">DEFAULT_COLOR</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">double_sided</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-                 <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">opacity</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"opacity is between 0 and 1, got </span><span class="si">{</span><span class="n">opacity</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">opacity</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">opacity</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">double_sided</span> <span class="o">=</span> <span class="n">double_sided</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">priority</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">priority</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render_order</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">render_order</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A sphere and a box in this material (``doc.add(material)``, notebook display)."""</span>
@@ -565,7 +565,7 @@
 <span class="sd">        0 (invisible) to 1 (solid). Defaults to 1.</span>
 <span class="sd">    double_sided : bool, optional</span>
 <span class="sd">        Draw faces seen from behind too. Defaults to False.</span>
-<span class="sd">    priority : int, optional</span>
+<span class="sd">    render_order : int, optional</span>
 <span class="sd">        Which of two coplanar faces shows when their meshes have the same ``render_order``. Defaults to 0.</span>
 
 <span class="sd">    Examples</span>
@@ -596,7 +596,7 @@
 <span class="sd">        0 (invisible) to 1 (solid). Defaults to 1.</span>
 <span class="sd">    double_sided : bool, optional</span>
 <span class="sd">        Draw faces seen from behind too. Defaults to False.</span>
-<span class="sd">    priority : int, optional</span>
+<span class="sd">    render_order : int, optional</span>
 <span class="sd">        Which of two coplanar faces shows when their meshes have the same ``render_order``. Defaults to 0.</span>
 
 <span class="sd">    Examples</span>
@@ -609,10 +609,10 @@
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="n">DEFAULT_COLOR</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ambient</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">AMBIENT</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
-                 <span class="n">double_sided</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">double_sided</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">ambient</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ambient is between 0 and 1, got </span><span class="si">{</span><span class="n">ambient</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="n">opacity</span><span class="p">,</span> <span class="n">double_sided</span><span class="o">=</span><span class="n">double_sided</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="n">priority</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="n">opacity</span><span class="p">,</span> <span class="n">double_sided</span><span class="o">=</span><span class="n">double_sided</span><span class="p">,</span> <span class="n">render_order</span><span class="o">=</span><span class="n">render_order</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ambient</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ambient</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Lambert.shade">
@@ -644,6 +644,11 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Material</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"material is a Material or a registered name, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">browsing</span> <span class="k">as</span> <span class="n">_browsing</span>  <span class="c1"># noqa: E402</span>
+
+<span class="nb">list</span><span class="p">,</span> <span class="n">get</span><span class="p">,</span> <span class="n">swatches</span> <span class="o">=</span> <span class="n">_browsing</span><span class="p">(</span><span class="n">MATERIALS</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">,</span> <span class="s2">"scene3d.materials"</span><span class="p">)</span>  <span class="c1"># noqa: A001</span>
 </pre></div>
         </article>
       </div>

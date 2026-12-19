@@ -446,9 +446,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONIC_SUBDIVISION</span><span class="p">,</span> <span class="n">EVENODD</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..types</span><span class="w"> </span><span class="kn">import</span> <span class="n">FillRule</span><span class="p">,</span> <span class="n">Geometry</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"filled_path"</span><span class="p">,</span>
     <span class="s2">"from_skia"</span><span class="p">,</span>
     <span class="s2">"geometry_data"</span><span class="p">,</span>
     <span class="s2">"to_skia"</span><span class="p">,</span>
@@ -494,7 +495,7 @@
 
 <div class="viewcode-block" id="to_skia">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.ops.to_skia">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">PathData</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">evenodd</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">PathData</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fill_rule</span><span class="p">:</span> <span class="n">FillRule</span> <span class="o">=</span> <span class="s2">"nonzero"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Build a ``skia.Path`` from path data.</span>
 
 <span class="sd">    Relative commands, shorthands and arcs are normalized first, so any valid path data</span>
@@ -504,8 +505,8 @@
 <span class="sd">    ----------</span>
 <span class="sd">    data : PathData</span>
 <span class="sd">        The outline to convert.</span>
-<span class="sd">    evenodd : bool, optional</span>
-<span class="sd">        Give the path an even-odd fill type. Defaults to False.</span>
+<span class="sd">    fill_rule : {"nonzero", "evenodd"}, optional</span>
+<span class="sd">        The path's fill type, as the SVG ``fill-rule``. Defaults to ``"nonzero"``.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -539,10 +540,15 @@
             <span class="n">path</span><span class="o">.</span><span class="n">arcTo</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">rx</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">ry</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">rotation</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">command</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">ClosePath</span><span class="p">):</span>
             <span class="n">path</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">evenodd</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">fill_rule</span> <span class="o">==</span> <span class="s2">"evenodd"</span><span class="p">:</span>
         <span class="n">path</span><span class="o">.</span><span class="n">setFillType</span><span class="p">(</span><span class="n">skia</span><span class="o">.</span><span class="n">PathFillType</span><span class="o">.</span><span class="n">kEvenOdd</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">path</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">filled_path</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">PathData</span><span class="p">,</span> <span class="n">evenodd</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""":func:`to_skia` with the even-odd fill type when *evenodd* is true (the flag :func:`geometry_data` returns)."""</span>
+    <span class="k">return</span> <span class="n">to_skia</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">fill_rule</span><span class="o">=</span><span class="s2">"evenodd"</span> <span class="k">if</span> <span class="n">evenodd</span> <span class="k">else</span> <span class="s2">"nonzero"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="from_skia">

@@ -557,19 +557,19 @@ viewer. The pivot is the anchor, or <code class="docutils literal notranslate"><
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotate_z(degrees)</span></code></p></td>
 <td><p>turn in the page plane (the same as <code class="docutils literal notranslate"><span class="pre">rotate</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rotate_3d(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">degrees)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rotate3d(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">degrees)</span></code></p></td>
 <td><p>turn about any axis</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">translate_z(dz)</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_3d(dx,</span> <span class="pre">dy,</span> <span class="pre">dz)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">translate_z(dz)</span></code>, <code class="docutils literal notranslate"><span class="pre">translate3d(dx,</span> <span class="pre">dy,</span> <span class="pre">dz)</span></code></p></td>
 <td><p>move towards (positive z) or away from the viewer</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scale_z(sz)</span></code>, <code class="docutils literal notranslate"><span class="pre">scale_3d(sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scale_z(sz)</span></code>, <code class="docutils literal notranslate"><span class="pre">scale3d(sx,</span> <span class="pre">sy,</span> <span class="pre">sz)</span></code></p></td>
 <td><p>scale depth too</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">perspective(distance,</span> <span class="pre">about=None)</span></code></p></td>
 <td><p>view from <code class="docutils literal notranslate"><span class="pre">distance</span></code> units in front; <code class="docutils literal notranslate"><span class="pre">about</span></code> is the perspective origin</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply(svg.Matrix3D(...))</span></code>, <code class="docutils literal notranslate"><span class="pre">matrix_3d</span> <span class="pre">=</span> <span class="pre">...</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply(svg.Matrix3D(...))</span></code>, <code class="docutils literal notranslate"><span class="pre">matrix3d</span> <span class="pre">=</span> <span class="pre">...</span></code></p></td>
 <td><p>compose or set any 4x4 matrix (CSS <code class="docutils literal notranslate"><span class="pre">matrix3d</span></code>)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">backface_visible</span> <span class="pre">=</span> <span class="pre">False</span></code></p></td>
@@ -600,7 +600,7 @@ shrink.</p>
 <p>SVG itself has no 3D transform, so with perspective svgwriter writes what the element looks like, the same
 in SVG, PNG, PDF and PowerPoint: shapes, paths and text become a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> whose points are projected
 exactly (curves are split until they are within 0.02 user units of the true curve), images are resampled
-into a new picture, and groups project each child. The 3D transform stays on the element (<code class="docutils literal notranslate"><span class="pre">el.matrix_3d</span></code>),
+into a new picture, and groups project each child. The 3D transform stays on the element (<code class="docutils literal notranslate"><span class="pre">el.matrix3d</span></code>),
 so later edits and animations build on it, and the written group keeps it as <code class="docutils literal notranslate"><span class="pre">data-transform-3d</span></code>. Stroke
 widths follow the average stretch rather than thinning towards the far edge.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -630,17 +630,17 @@ widths follow the average stretch rather than thinning towards the far edge.</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-geometry-5-0.svg" />
 </figure>
-<p>3D turns animate like the 2D ones: <code class="docutils literal notranslate"><span class="pre">el.animate.rotate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_y</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_3d</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_z</span></code> and
+<p>3D turns animate like the 2D ones: <code class="docutils literal notranslate"><span class="pre">el.animate.rotate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_y</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate3d</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_z</span></code> and
 <code class="docutils literal notranslate"><span class="pre">perspective</span></code>. SMIL cannot express them, so svgwriter writes them sampled 30 times a second (as
-<code class="docutils literal notranslate"><span class="pre">animateTransform</span></code> steps without perspective, as projected outlines’ <code class="docutils literal notranslate"><span class="pre">d</span></code> values with it); <code class="docutils literal notranslate"><span class="pre">Document.at</span></code>,
+<code class="docutils literal notranslate"><span class="pre">animateTransform</span></code> steps without perspective, as projected outlines’ <code class="docutils literal notranslate"><span class="pre">d</span></code> values with it); <code class="docutils literal notranslate"><span class="pre">Document.snapshot</span></code>,
 video and animated GIF/APNG play the exact motion.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
 <span class="n">front</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
 <span class="n">back</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">180</span><span class="p">)</span>
 <span class="n">front</span><span class="o">.</span><span class="n">backface_visible</span> <span class="o">=</span> <span class="n">back</span><span class="o">.</span><span class="n">backface_visible</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">back</span><span class="p">,</span> <span class="n">front</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">perspective</span><span class="p">(</span><span class="mi">250</span><span class="p">))</span>
-<span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">0.6</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">

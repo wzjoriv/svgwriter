@@ -559,6 +559,75 @@ way: <code class="docutils literal notranslate"><span class="pre">def</span> <sp
 <dd><p>A <a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a>, a color string, or a 3/4-sequence of floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p>
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.types.ColorSpaceDefinition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ColorSpaceDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_xyz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_xyz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ranges</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">css</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'oklch'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/color/_registry.html#ColorSpaceDefinition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.types.ColorSpaceDefinition" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
+<p>A color space: how its three channels convert to and from CIE XYZ (D65), and what they are called.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The name every <code class="docutils literal notranslate"><span class="pre">space=</span></code> takes once registered.</p></li>
+<li><p><strong>to_xyz</strong> (<em>callable</em>) – Convert a numpy array of shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code> (channels on the last axis) to CIE XYZ with the D65
+white (Y of white is 1) and back. Both are vectorized: one call converts a whole image.</p></li>
+<li><p><strong>from_xyz</strong> (<em>callable</em>) – Convert a numpy array of shape <code class="docutils literal notranslate"><span class="pre">(...,</span> <span class="pre">3)</span></code> (channels on the last axis) to CIE XYZ with the D65
+white (Y of white is 1) and back. Both are vectorized: one call converts a whole image.</p></li>
+<li><p><strong>channels</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The three channel names, as <code class="docutils literal notranslate"><span class="pre">color.space.channels</span></code> lists them and image channel lookups take them.</p></li>
+<li><p><strong>ranges</strong> (<em>sequence</em><em> of </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>None</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>None</em><em>)</em><em>, </em><em>optional</em>) – Each channel’s nominal <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> for <code class="docutils literal notranslate"><span class="pre">clamp</span></code>; None leaves an end open. Defaults to None, all
+open.</p></li>
+<li><p><strong>hue</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – The index of a hue channel in degrees, which mixing interpolates round the wheel. Defaults to None.</p></li>
+<li><p><strong>css</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The CSS space <code class="docutils literal notranslate"><span class="pre">to_css()</span></code> writes a color of this space in, since CSS cannot name it. Defaults to
+<code class="docutils literal notranslate"><span class="pre">&quot;oklch&quot;</span></code>, which keeps every color (it has no gamut).</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">double</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">ColorSpaceDefinition</span><span class="p">(</span><span class="s2">"double-xyz"</span><span class="p">,</span> <span class="n">to_xyz</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span> <span class="n">from_xyz</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span>
+<span class="gp">... </span>                          <span class="n">channels</span><span class="o">=</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">double</span><span class="o">.</span><span class="n">channels</span>
+<span class="go">('x', 'y', 'z')</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.ColorSpaceDefinition.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.types.ColorSpaceDefinition.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.ColorSpaceDefinition.to_xyz">
+<span class="sig-name descname"><span class="pre">to_xyz</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.types.ColorSpaceDefinition.to_xyz" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.ColorSpaceDefinition.from_xyz">
+<span class="sig-name descname"><span class="pre">from_xyz</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.types.ColorSpaceDefinition.from_xyz" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.ColorSpaceDefinition.channels">
+<span class="sig-name descname"><span class="pre">channels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.types.ColorSpaceDefinition.channels" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.ColorSpaceDefinition.ranges">
+<span class="sig-name descname"><span class="pre">ranges</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.types.ColorSpaceDefinition.ranges" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.ColorSpaceDefinition.hue">
+<span class="sig-name descname"><span class="pre">hue</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.types.ColorSpaceDefinition.hue" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.ColorSpaceDefinition.css">
+<span class="sig-name descname"><span class="pre">css</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'oklch'</span></span><a class="headerlink" href="#svgwriter.types.ColorSpaceDefinition.css" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.ColorSpaceName">
 <span class="sig-name descname"><span class="pre">ColorSpaceName</span></span><a class="headerlink" href="#svgwriter.types.ColorSpaceName" title="Link to this definition">¶</a></dt>
@@ -644,6 +713,48 @@ for <code class="docutils literal notranslate"><span class="pre">Color.mix(space
 <p>alias of <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Concatenate" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Concatenate</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Element</span> <span class="pre">|</span> <span class="pre">CharacterRange</span> <span class="pre">|</span> <span class="pre">Character</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">P</span></code>]], <a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><code class="xref py py-class docutils literal notranslate"><span class="pre">Element</span></code></a>]</p>
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="svgwriter.types.Event">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">svg_event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">back_event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/_internal/_presets/_events.html#Event"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.types.Event" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>An event that starts animations: <code class="docutils literal notranslate"><span class="pre">el.animate.on(name)</span></code>, registered in <code class="docutils literal notranslate"><span class="pre">svg.registry.event</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The name <code class="docutils literal notranslate"><span class="pre">el.animate.on</span></code> takes (<code class="docutils literal notranslate"><span class="pre">&quot;click&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;longpress&quot;</span></code>).</p></li>
+<li><p><strong>svg_event</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The SVG 1.1 event it starts on in SVG and HTML, the token of a SMIL <code class="docutils literal notranslate"><span class="pre">begin</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;mousedown&quot;</span></code>).
+Defaults to None: SVG can’t express the event, so SVG and HTML keep the resting state and say so in
+the export’s loss warning, while a format of your own can still read the name from the model.</p></li>
+<li><p><strong>back_event</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The SVG 1.1 event that plays the animations back to where they started (<code class="docutils literal notranslate"><span class="pre">&quot;mouseout&quot;</span></code> for
+<code class="docutils literal notranslate"><span class="pre">&quot;hover&quot;</span></code>). Defaults to None: the animations play once and stay.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span>
+<span class="go">Event(name='hover', svg_event='mouseover', back_event='mouseout')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"enter"</span><span class="p">)</span>
+<span class="go">Event(name='enter', svg_event='mouseover', back_event=None)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.Event.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.types.Event.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.Event.svg_event">
+<span class="sig-name descname"><span class="pre">svg_event</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.types.Event.svg_event" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.types.Event.back_event">
+<span class="sig-name descname"><span class="pre">back_event</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.types.Event.back_event" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.EventLike">
 <span class="sig-name descname"><span class="pre">EventLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventName</span> <span class="pre">|</span> <span class="pre">Event</span> <span class="pre">|</span> <span class="pre">str'</span></span><a class="headerlink" href="#svgwriter.types.EventLike" title="Link to this definition">¶</a></dt>
@@ -716,6 +827,18 @@ for <code class="docutils literal notranslate"><span class="pre">Color.mix(space
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.FontStyle">
+<span class="sig-name descname"><span class="pre">FontStyle</span></span><a class="headerlink" href="#svgwriter.types.FontStyle" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">&quot;italic&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;oblique&quot;</span></code> pick the slanted face.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A font style</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘normal’, ‘italic’, ‘oblique’]</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.FontSource">
 <span class="sig-name descname"><span class="pre">FontSource</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">str</span> <span class="pre">|</span> <span class="pre">os.PathLike[str]</span> <span class="pre">|</span> <span class="pre">bytes</span> <span class="pre">|</span> <span class="pre">typing.BinaryIO</span></span><a class="headerlink" href="#svgwriter.types.FontSource" title="Link to this definition">¶</a></dt>
 <dd><p>a path, its bytes, or an open binary file.</p>
@@ -748,18 +871,6 @@ for <code class="docutils literal notranslate"><span class="pre">Color.mix(space
 <dd class="field-odd"><p>Variable font axis values</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py data">
-<dt class="sig sig-object py" id="svgwriter.types.FontWeight">
-<span class="sig-name descname"><span class="pre">FontWeight</span></span><a class="headerlink" href="#svgwriter.types.FontWeight" title="Link to this definition">¶</a></dt>
-<dd><p>a number from 100 to 900, <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;bold&quot;</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A font weight</p>
-</dd>
-</dl>
-<p>alias of <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘normal’, ‘bold’]</p>
 </dd></dl>
 
 <dl class="py data">
@@ -840,8 +951,8 @@ named for what layouts take it for.</p>
 </dd></dl>
 
 <dl class="py data">
-<dt class="sig sig-object py" id="svgwriter.types.LayoutMeasure">
-<span class="sig-name descname"><span class="pre">LayoutMeasure</span></span><a class="headerlink" href="#svgwriter.types.LayoutMeasure" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.types.SizingMode">
+<span class="sig-name descname"><span class="pre">SizingMode</span></span><a class="headerlink" href="#svgwriter.types.SizingMode" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">&quot;visual&quot;</span></code> boxes (stroke and filter effects included) or <code class="docutils literal notranslate"><span class="pre">&quot;geometry&quot;</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1124,8 +1235,20 @@ named for what layouts take it for.</p>
 </dd></dl>
 
 <dl class="py data">
-<dt class="sig sig-object py" id="svgwriter.types.Units">
-<span class="sig-name descname"><span class="pre">Units</span></span><a class="headerlink" href="#svgwriter.types.Units" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.types.TurnDirection">
+<span class="sig-name descname"><span class="pre">TurnDirection</span></span><a class="headerlink" href="#svgwriter.types.TurnDirection" title="Link to this definition">¶</a></dt>
+<dd><p>the shorter arc or a fixed direction on screen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Which way round <code class="docutils literal notranslate"><span class="pre">Angle.difference</span></code> and <code class="docutils literal notranslate"><span class="pre">Angle.interpolate</span></code> turn</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘shorter’, ‘clockwise’, ‘counterclockwise’]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.CoordinateUnits">
+<span class="sig-name descname"><span class="pre">CoordinateUnits</span></span><a class="headerlink" href="#svgwriter.types.CoordinateUnits" title="Link to this definition">¶</a></dt>
 <dd><p>The coordinate system of a paint server, clip, mask or filter (<code class="docutils literal notranslate"><span class="pre">gradient_units=</span></code>, <code class="docutils literal notranslate"><span class="pre">clip_path_units=</span></code>, …).</p>
 <p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘userSpaceOnUse’, ‘objectBoundingBox’]</p>
 </dd></dl>
@@ -1228,6 +1351,16 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.ClipboardPlatform"><code class="docutils literal notranslate"><span class="pre">ClipboardPlatform</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Clock"><code class="docutils literal notranslate"><span class="pre">Clock</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ColorLike"><code class="docutils literal notranslate"><span class="pre">ColorLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ColorSpaceDefinition"><code class="docutils literal notranslate"><span class="pre">ColorSpaceDefinition</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.types.ColorSpaceDefinition.name"><code class="docutils literal notranslate"><span class="pre">ColorSpaceDefinition.name</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ColorSpaceDefinition.to_xyz"><code class="docutils literal notranslate"><span class="pre">ColorSpaceDefinition.to_xyz</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ColorSpaceDefinition.from_xyz"><code class="docutils literal notranslate"><span class="pre">ColorSpaceDefinition.from_xyz</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ColorSpaceDefinition.channels"><code class="docutils literal notranslate"><span class="pre">ColorSpaceDefinition.channels</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ColorSpaceDefinition.ranges"><code class="docutils literal notranslate"><span class="pre">ColorSpaceDefinition.ranges</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ColorSpaceDefinition.hue"><code class="docutils literal notranslate"><span class="pre">ColorSpaceDefinition.hue</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.ColorSpaceDefinition.css"><code class="docutils literal notranslate"><span class="pre">ColorSpaceDefinition.css</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#svgwriter.types.ColorSpaceName"><code class="docutils literal notranslate"><span class="pre">ColorSpaceName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Copyable"><code class="docutils literal notranslate"><span class="pre">Copyable</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ProfileLike"><code class="docutils literal notranslate"><span class="pre">ProfileLike</span></code></a></li>
@@ -1236,6 +1369,12 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.EaseLike"><code class="docutils literal notranslate"><span class="pre">EaseLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.EaseName"><code class="docutils literal notranslate"><span class="pre">EaseName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.EffectFunction"><code class="docutils literal notranslate"><span class="pre">EffectFunction</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.Event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.types.Event.name"><code class="docutils literal notranslate"><span class="pre">Event.name</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.Event.svg_event"><code class="docutils literal notranslate"><span class="pre">Event.svg_event</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.Event.back_event"><code class="docutils literal notranslate"><span class="pre">Event.back_event</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#svgwriter.types.EventLike"><code class="docutils literal notranslate"><span class="pre">EventLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.EventName"><code class="docutils literal notranslate"><span class="pre">EventName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FillRule"><code class="docutils literal notranslate"><span class="pre">FillRule</span></code></a></li>
@@ -1243,10 +1382,10 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.FilterInput"><code class="docutils literal notranslate"><span class="pre">FilterInput</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FilterLike"><code class="docutils literal notranslate"><span class="pre">FilterLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontKerning"><code class="docutils literal notranslate"><span class="pre">FontKerning</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.FontStyle"><code class="docutils literal notranslate"><span class="pre">FontStyle</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontSource"><code class="docutils literal notranslate"><span class="pre">FontSource</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontVariantLigatures"><code class="docutils literal notranslate"><span class="pre">FontVariantLigatures</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FontVariations"><code class="docutils literal notranslate"><span class="pre">FontVariations</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.types.FontWeight"><code class="docutils literal notranslate"><span class="pre">FontWeight</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FrameData"><code class="docutils literal notranslate"><span class="pre">FrameData</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.HiddenFaces"><code class="docutils literal notranslate"><span class="pre">HiddenFaces</span></code></a></li>
@@ -1254,7 +1393,7 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.InterpolatorFunction"><code class="docutils literal notranslate"><span class="pre">InterpolatorFunction</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Join"><code class="docutils literal notranslate"><span class="pre">Join</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LayoutLength"><code class="docutils literal notranslate"><span class="pre">LayoutLength</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.types.LayoutMeasure"><code class="docutils literal notranslate"><span class="pre">LayoutMeasure</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.SizingMode"><code class="docutils literal notranslate"><span class="pre">SizingMode</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LengthAdjust"><code class="docutils literal notranslate"><span class="pre">LengthAdjust</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LigatureKeyword"><code class="docutils literal notranslate"><span class="pre">LigatureKeyword</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.LengthLike"><code class="docutils literal notranslate"><span class="pre">LengthLike</span></code></a></li>
@@ -1284,7 +1423,8 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.TrackLike"><code class="docutils literal notranslate"><span class="pre">TrackLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.TracksLike"><code class="docutils literal notranslate"><span class="pre">TracksLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.TransformLike"><code class="docutils literal notranslate"><span class="pre">TransformLike</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.types.Units"><code class="docutils literal notranslate"><span class="pre">Units</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.TurnDirection"><code class="docutils literal notranslate"><span class="pre">TurnDirection</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.CoordinateUnits"><code class="docutils literal notranslate"><span class="pre">CoordinateUnits</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Update"><code class="docutils literal notranslate"><span class="pre">Update</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ViewBoxLike"><code class="docutils literal notranslate"><span class="pre">ViewBoxLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Visibility3D"><code class="docutils literal notranslate"><span class="pre">Visibility3D</span></code></a></li>

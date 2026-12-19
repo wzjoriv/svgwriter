@@ -563,7 +563,7 @@ stay. Defaults to True.</p></li>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>LENIENT</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Accept everything silently; unknown elements become generic elements.</p></li>
 <li><p><strong>WARN</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Accept everything but emit a warning for each problem.</p></li>
-<li><p><strong>STRICT</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Raise <code class="xref py py-class docutils literal notranslate"><span class="pre">SVGParseError</span></code> on the first problem.</p></li>
+<li><p><strong>STRICT</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Raise <code class="xref py py-class docutils literal notranslate"><span class="pre">SvgParseError</span></code> on the first problem.</p></li>
 </ul>
 </dd>
 </dl>
@@ -825,7 +825,7 @@ Defaults to False, which rebuilds them.</p></li>
 <dd class="field-even"><p><em>Element</em> – The root, usually an <code class="xref py py-class docutils literal notranslate"><span class="pre">Svg</span></code>.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.SVGParseError" title="svgwriter.errors.SVGParseError"><strong>SVGParseError</strong></a> – If the text is not well-formed XML, its root is not an SVG element, or,
+<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.SvgParseError" title="svgwriter.errors.SvgParseError"><strong>SvgParseError</strong></a> – If the text is not well-formed XML, its root is not an SVG element, or,
     when strict, it contains unknown elements or scripting attributes.</p>
 </dd>
 </dl>
@@ -869,7 +869,7 @@ Defaults to False, which rebuilds them.</p></li>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference internal" href="errors.html#svgwriter.errors.SVGParseError" title="svgwriter.errors.SVGParseError"><strong>SVGParseError</strong></a> – If the content is malformed or, when strict, unsupported.</p></li>
+<li><p><a class="reference internal" href="errors.html#svgwriter.errors.SvgParseError" title="svgwriter.errors.SvgParseError"><strong>SvgParseError</strong></a> – If the content is malformed or, when strict, unsupported.</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><strong>FileNotFoundError</strong></a> – If <cite>path</cite> does not exist.</p></li>
 </ul>
 </dd>

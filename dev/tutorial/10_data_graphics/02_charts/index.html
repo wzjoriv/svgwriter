@@ -483,7 +483,7 @@ through every redraw, and in the saved file. Here the value axis fades back and 
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['x_axis', 'y_axis', 'series'] 0.45
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-133.svg"><img alt="Figure 3 of Charts" class="align-center" src="../../../_images/07-133.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/07-134.svg"><img alt="Figure 3 of Charts" class="align-center" src="../../../_images/07-134.svg" style="width: 313px;" />
 </a>
 <p>Anything else, like deleting a child, would be undone by the next redraw. For free edits take a plain
 copy: ordinary shapes that no longer redraw.</p>
@@ -492,7 +492,7 @@ copy: ordinary shapes that no longer redraw.</p>
 <span class="n">flat</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-128.svg"><img alt="Figure 4 of Charts" class="align-center" src="../../../_images/09-128.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/09-129.svg"><img alt="Figure 4 of Charts" class="align-center" src="../../../_images/09-129.svg" style="width: 313px;" />
 </a>
 <p>A dict of lists is several series. A line chart over months, with a legend that uses the same colors,
 and a title, put together with the layouts.</p>
@@ -508,7 +508,7 @@ and a title, put together with the layouts.</p>
     <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"background"</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Overlay</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"background"</span><span class="p">))</span>
 <span class="n">doc</span>
 </pre></div>
 </div>

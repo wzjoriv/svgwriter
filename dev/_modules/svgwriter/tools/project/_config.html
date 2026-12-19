@@ -480,8 +480,6 @@
 <span class="n">SizeSpec</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Length</span><span class="p">,</span> <span class="n">Length</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
 
 
-<div class="viewcode-block" id="PreviewConfig">
-<a class="viewcode-back" href="../../../../reference/project.html#svgwriter.tools.project.PreviewConfig">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">PreviewConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""How ``svgwriter preview`` shows a project, read from the manifest's ``[preview]`` table.</span>
@@ -510,7 +508,6 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter.tools.project import PreviewConfig</span>
 <span class="sd">    &gt;&gt;&gt; PreviewConfig().layout, PreviewConfig().port</span>
 <span class="sd">    ('auto', 8000)</span>
 <span class="sd">    """</span>
@@ -523,8 +520,7 @@
     <span class="nb">open</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">debounce_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PREVIEW_DEBOUNCE_MS</span>
     <span class="n">build_on_save</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="n">formats_on_build</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
-
+    <span class="n">formats_on_build</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 
 <div class="viewcode-block" id="ProjectConfig">
@@ -551,7 +547,7 @@
 <span class="sd">    themes : Mapping</span>
 <span class="sd">        Named themes the project offers (``[themes]``), name to theme file or registered theme name;</span>
 <span class="sd">        :attr:`Project.themes &lt;svgwriter.Project.themes&gt;` loads them and</span>
-<span class="sd">        :class:`~svgwriter.tools.widgets.ThemeChoice` offers them as a control.</span>
+<span class="sd">        :class:`~svgwriter.tools.widgets.ThemePicker` offers them as a control.</span>
 <span class="sd">    assets : str</span>
 <span class="sd">        Folder that :meth:`Project.asset &lt;svgwriter.Project.asset&gt;` resolves names against, relative to `root`.</span>
 <span class="sd">    fonts : str</span>
