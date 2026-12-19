@@ -49,6 +49,28 @@ svg.registry.animation.unregister("rise")
 svg.registry.animation.unregister("drift")
 ```
 
+Name the second parameter `progress` and the scene passes a number from 0 to 1 instead of seconds, so the
+animation works for any length. It is 0 before the call's `begin=` (seconds, default 0) and 1 from
+`begin + duration` on; `duration=` defaults to the scene's, and `ease=` shapes the curve (the keywords
+are added to the animation's own options). `snapshot(progress=0.5)` shows the middle of the scene:
+
+```python
+@svg.registry.animation(per_frame=True)
+def lengthen(element: svg.Element, progress: float, *, extra: float = 40) -> None:
+    element.width = element.home.width + extra * progress
+
+
+class Growing(svg.Scene):
+    width, height, duration = 100, 20, 4.0
+
+    def build(self, doc):
+        doc.rect(0, 5, 10, 10).animate.lengthen(begin=1, duration=2, ease="ease-in-out")
+
+
+print(Growing().snapshot(progress=0.5).root.find(svg.Rect).width)   # 2 s in: halfway, 30
+svg.registry.animation.unregister("lengthen")
+```
+
 The decorator marks the function with `drift.per_frame = True`; a package that ships a per-frame
 animation through the `svgwriter.animation` entry-point group sets that attribute itself.
 

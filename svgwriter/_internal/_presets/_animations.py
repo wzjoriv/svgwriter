@@ -36,13 +36,42 @@ def is_per_frame(function: object) -> bool:
     return getattr(function, "per_frame", False) is True
 
 
+def takes_progress(function: object) -> bool:
+    """Whether a per-frame *function* names its second positional parameter ``progress``, so it gets 0..1 instead of seconds.
+
+    The answer is read from the signature once and kept on the function (``function.progress``), where registration
+    stores it.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._presets import takes_progress
+    >>> def fade(element, progress): ...
+    >>> def drift(element, seconds): ...
+    >>> takes_progress(fade), takes_progress(drift)
+    (True, False)
+    """
+    known = getattr(function, "progress", None)
+    if isinstance(known, bool):
+        return known
+    try:
+        parameters = list(inspect.signature(function).parameters.values())  # type: ignore[arg-type]
+    except (TypeError, ValueError):  # pragma: no cover - builtins without signatures
+        return False
+    found = len(parameters) > 1 and parameters[1].name == "progress" and parameters[1].kind in _POSITIONAL
+    try:
+        function.progress = found  # type: ignore[attr-defined]
+    except AttributeError:  # pragma: no cover - objects that take no attributes
+        pass
+    return found
+
+
 def _check_motion(name: str, function: Callable[..., object]) -> None:
     """Raise unless *name* is usable on ``element.animate`` and *function* has the shape its kind needs."""
     if not name.isidentifier() or name.startswith("_") or name in MOTION_HELPERS:
         raise ValueError(f"animation names are Python identifiers, without a leading underscore and other than "
                          f"{', '.join(sorted(MOTION_HELPERS))}; not {name!r}")
     if is_per_frame(function):
-        leading, lead = 2, "the element and the time in seconds as its first two positional parameters"
+        leading, lead = 2, "the element and the time (seconds, or ``progress`` for 0..1) as its first two positional parameters"
         shape = f"def {name}(element: svg.Element, seconds: float, *, option: float = 1.0) -> None"
     else:
         leading, lead = 1, "the Motion as its first positional parameter"
@@ -68,7 +97,9 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
       function stays an ordinary typed function, so :meth:`Motion.pipe <svgwriter.Motion.pipe>` calls it
       with full completion, and :meth:`Motion.stagger <svgwriter.Motion.stagger>` takes its name.
     - A per-frame animation (``per_frame=True``), ``function(element, seconds, *, option=default, ...)``:
-      Python that a :class:`~svgwriter.Scene` runs before every frame. ``element.animate.<name>(...)``
+      Python that a :class:`~svgwriter.Scene` runs before every frame. Name the second parameter ``progress``
+      instead and the scene passes 0..1 over the call's ``duration=`` (default: the scene's), eased by ``ease=``
+      and starting at ``begin=``. ``element.animate.<name>(...)``
       attaches it to the scene owning the element (:meth:`Scene.attach <svgwriter.Scene.attach>` does it
       typed); saving the scene as SVG or PowerPoint bakes the motion into keyframes.
 
@@ -151,6 +182,7 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
         def decorate(function: F) -> F:
             if per_frame:
                 function.per_frame = True  # type: ignore[attr-defined]
+                takes_progress(function)
             return super(AnimationPresets, self).register(function, name=name, replace=replace)  # type: ignore[arg-type,return-value]
 
         return decorate if item is None else decorate(item)
