@@ -16,7 +16,7 @@ from ._control import Control
 if TYPE_CHECKING:
     from ...model.theme import Theme
 
-__all__ = ["Checkbox", "ColorPicker", "Dropdown", "MultiSelect", "Segmented", "Swatches", "Text", "ThemeChoice",
+__all__ = ["ColorPicker", "Dropdown", "MultiSelect", "Segmented", "SwatchPicker", "TextInput", "ThemePicker",
            "Toggle", "hex_color"]
 
 
@@ -41,10 +41,6 @@ class Toggle(Control):
     label : str, optional
         Shown on the button.
 
-    See Also
-    --------
-    Checkbox : The same as a box to tick.
-
     Examples
     --------
     >>> import svgwriter as svg
@@ -64,23 +60,6 @@ class Toggle(Control):
 
     def text(self, value: Any) -> str:
         return "on" if value else "off"
-
-
-@dataclass(frozen=True)
-class Checkbox(Toggle):
-    """On or off, shown as a box to tick.
-
-    Parameters
-    ----------
-    value : bool, optional
-        The starting state. Defaults to None: the function's default for the parameter, else False.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> svg.widgets.Checkbox().check(True)
-    True
-    """
 
 
 def _pairs(options: Sequence[Any] | Mapping[str, Any]) -> tuple[tuple[str, Any], ...]:
@@ -114,7 +93,7 @@ class Dropdown(Control):
     See Also
     --------
     Segmented : The same as a row of buttons, every option visible at once.
-    Swatches : The same for colors, as color chips.
+    SwatchPicker : The same for colors, as color chips.
 
     Examples
     --------
@@ -227,7 +206,7 @@ class Segmented(Dropdown):
 
 
 @dataclass(frozen=True)
-class Swatches(Dropdown):
+class SwatchPicker(Dropdown):
     """One of several colors, as a row of color chips: the colors themselves, no text.
 
     Suits a fixed palette (brand accents). The function receives the option exactly as given (a ``"#rrggbb"``
@@ -250,7 +229,7 @@ class Swatches(Dropdown):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.widgets.Swatches(["tomato", "#0ea5e9"]).chips
+    >>> svg.widgets.SwatchPicker(["tomato", "#0ea5e9"]).chips
     ('#ff6347', '#0ea5e9')
     """
 
@@ -289,7 +268,7 @@ class Swatches(Dropdown):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.widgets.Swatches({"red": "#ff0000", "blue": "#0000ff"}).index("blue")
+        >>> svg.widgets.SwatchPicker({"red": "#ff0000", "blue": "#0000ff"}).index("blue")
         1
         """
         try:
@@ -375,7 +354,7 @@ class ColorPicker(Control):
 
 
 @dataclass(frozen=True)
-class Text(Control):
+class TextInput(Control):
     """A line of text.
 
     Parameters
@@ -386,7 +365,7 @@ class Text(Control):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.widgets.Text("Hello").initial
+    >>> svg.widgets.TextInput("Hello").initial
     'Hello'
     """
 
@@ -402,7 +381,7 @@ class Text(Control):
 
 
 @dataclass(frozen=True)
-class ThemeChoice(Segmented):
+class ThemePicker(Segmented):
     """One of the project's themes (its manifest's ``[themes]`` table), as a row of buttons.
 
     The drawing function receives the chosen :class:`~svgwriter.Theme`, loaded by
@@ -432,7 +411,7 @@ class ThemeChoice(Segmented):
     ...         '[project]\\ntheme = "theme.toml"\\n[themes]\\nlight = "theme.toml"\\ndark = "dark"\\n')
     ...     _ = (project.root / "theme.toml").write_text('extends = "light"\\n')
     ...     with svg.Project.load(project.root):
-    ...         choice = svg.widgets.ThemeChoice()
+    ...         choice = svg.widgets.ThemePicker()
     ...         print(choice.labels, choice.initial, choice.argument("dark").name)
     ('light', 'dark') light dark
     """

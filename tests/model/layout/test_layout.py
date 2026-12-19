@@ -151,8 +151,8 @@ def test_grid_rows_and_implicit_rows():
 
 def test_nested_layouts_stretch_and_follow_changes():
     label = svg.text("Key", font_size=12)
-    key = svg.VStack(label, padding=4, fill="box", radius=3)
-    other = svg.VStack(svg.text("Other key", font_size=12), padding=4, fill="box", radius=3)
+    key = svg.VStack(label, padding=4, fill="box", corner_radius=3)
+    other = svg.VStack(svg.text("Other key", font_size=12), padding=4, fill="box", corner_radius=3)
     grid = svg.Grid(key, other, columns=2, gap=4)
     card = svg.VStack(svg.rect(0, 0, 200, 10), grid, gap=8, padding=10, align="stretch", fill="surface")
     assert key.bbox.width == other.bbox.width == pytest.approx(98)

@@ -1,5 +1,5 @@
 """
-Looks that combine several things at once: glass, embossed, sticker, retro_print and spotlight.
+Looks that combine several things at once: glass, embossed_metal, sticker, retro_print and spotlight_sweep.
 
 Each sets the element's paint (a gradient or a pattern) and stroke, a filter built from the filter presets,
 and a small SMIL loop, sized to the element; colors default to the theme's roles, those of the document that writes the element.
@@ -49,7 +49,7 @@ from ._parts import fit, loop
 if TYPE_CHECKING:
     from ...types import ColorLike
 
-__all__ = ["embossed", "glass", "retro_print", "spotlight", "sticker"]
+__all__ = ["embossed_metal", "glass", "retro_print", "spotlight_sweep", "sticker"]
 
 
 def _first(filter_: Filter, kind: type[Element]) -> Element:
@@ -101,7 +101,7 @@ def glass(element: Element, *, tint: ColorLike | None = None, animate: bool = Tr
 
 
 @effect
-def embossed(element: Element, *, base: ColorLike | None = None, animate: bool = True) -> None:
+def embossed_metal(element: Element, *, base: ColorLike | None = None, animate: bool = True) -> None:
     """Embossed metal: a metallic gradient pressed up by a bevel, with fine grain and a light that swings.
 
     Parameters
@@ -116,7 +116,7 @@ def embossed(element: Element, *, base: ColorLike | None = None, animate: bool =
     Examples
     --------
     >>> import svgwriter as svg
-    >>> badge = svg.circle(40, 40, 30).effect.embossed(base="gold", animate=False)
+    >>> badge = svg.circle(40, 40, 30).effect.embossed_metal(base="gold", animate=False)
     >>> badge.fill.element.tag, "feTurbulence" in [child.tag for child in badge.get("filter").element]
     ('linearGradient', True)
     """
@@ -225,7 +225,7 @@ def retro_print(element: Element, *, ink: ColorLike | None = None, paper: ColorL
 
 
 @effect
-def spotlight(element: Element, *, color: ColorLike | None = None, animate: bool = True) -> None:
+def spotlight_sweep(element: Element, *, color: ColorLike | None = None, animate: bool = True) -> None:
     """A spotlight reveal: the element waits in the dark while a warm spot sweeps across it and back.
 
     Parameters
@@ -240,7 +240,7 @@ def spotlight(element: Element, *, color: ColorLike | None = None, animate: bool
     Examples
     --------
     >>> import svgwriter as svg
-    >>> stage = svg.text("Tonight", x=0, y=40, font_size=40).effect.spotlight(animate=False)
+    >>> stage = svg.text("Tonight", x=0, y=40, font_size=40).effect.spotlight_sweep(animate=False)
     >>> stage.get("filter").element.children[0].children[0].tag
     'feSpotLight'
     """

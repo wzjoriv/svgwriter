@@ -5,7 +5,7 @@ name = "keyboard-kit"
 entry = "main:keyboard_kit"
 theme = "theme.toml"
 
-# The looks the theme control offers; main.py picks one with svg.widgets.ThemeChoice().
+# The looks the theme control offers; main.py picks one with svg.widgets.ThemePicker().
 [themes]
 light = "theme.toml"
 dark = "theme-dark.toml"

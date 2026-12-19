@@ -19,12 +19,12 @@ from svgwriter.model.transform.matrix import Matrix
 ALIASES = {
     "AlphaLike", "Anchor", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable",
     "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "EaseLike", "EaseName", "EffectFunction",
-    "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontVariantLigatures", "FontVariations", "FontWeight",
-    "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "LayoutMeasure",
+    "EventLike", "EventName", "FillRule", "Fillet", "FilterInput", "FilterLike", "FontKerning", "FontSource", "FontStyle", "FontVariantLigatures", "FontVariations", "FontWeight",
+    "FrameData", "Geometry", "HiddenFaces", "HueMethod", "InterpolatorFunction", "Join", "LayoutLength", "SizingMode",
     "LengthAdjust", "LengthLike", "LigatureKeyword", "MarkerOrient", "NumbersLike", "Operator", "OpticalSizing", "PaddingLike", "PaintLike", "PaletteSource",
     "PathDataLike", "PathLike", "Pivot", "Point3DLike", "PointLike", "PointsLike", "RadiusLike", "Renderer", "RepeatCount", "RoleSource",
     "SortKey", "SpreadMethod", "StampOrient", "StopSpec", "StyleLike", "StylerFunction", "TrackLike", "TracksLike",
-    "TransformLike", "Units", "Update", "ViewBoxLike", "Visibility3D",
+    "TransformLike", "TurnDirection", "CoordinateUnits", "Update", "ViewBoxLike", "Visibility3D",
 }
 
 ANY_ALLOWED = {
@@ -33,7 +33,7 @@ ANY_ALLOWED = {
       for name in ("from_", "to", "by")),
     "Set.__init__(to)",
     # objects of other libraries, or of any kind, handed to converters and registries
-    "Converter.read(item)", "Converter.draw_on(target)", "ConverterPresets.prepare(item)", "ConverterPresets.register(item)",
+    "Converter.read(item)", "Converter.draw_on(target)", "ConverterPresets.register(item)",
     "Document.from_object(item)", "FontPresets.register(item)", "InterpolatorPresets.register(item)",
     "PathEffectPresets.register(item)", "converter(item)", "interpolator(item)", "path_effect(item)",
     "draw(graph)", "from_skia(path)", "Face.__init__(typeface)", "Face.of(typeface)",
@@ -41,8 +41,8 @@ ANY_ALLOWED = {
     # widget values, whose type is the control's own
     "control(spec)", "Recorder.set(raw)",
 }
-WIDGETS = ("Control", "ColorPicker", "Dropdown", "MultiSelect", "Number", "RangeSlider", "Segmented", "Slider",
-           "Swatches", "Text", "ThemeChoice", "Toggle")
+WIDGETS = ("Control", "ColorPicker", "Dropdown", "MultiSelect", "NumberInput", "RangeSlider", "Segmented", "Slider",
+           "SwatchPicker", "TextInput", "ThemePicker", "Toggle")
 
 
 def _any_parameters() -> set[str]:
@@ -119,8 +119,12 @@ def test_animations_start_on_an_event_object():
     assert "r.click" in svg.io.to_string(rect)
 
 
+ENTRY_TYPES = {"ColorSpaceDefinition", "Event"}
+"""Classes a registry stores, built by hand to register one."""
+
+
 def test_types_exports_every_alias():
-    assert set(svg.types.__all__) == ALIASES
+    assert set(svg.types.__all__) == ALIASES | ENTRY_TYPES
     assert "types" in svg.__all__
     for name in ALIASES:
         assert getattr(svg.types, name) is not None

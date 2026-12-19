@@ -176,7 +176,7 @@ class Measurement(_Host):
             points = np.asarray(x, dtype=float)
             single = points.ndim == 1
             points = points.reshape(-1, 2)
-        outline = to_skia(self.outline(), evenodd=str(self.get("fill-rule", "nonzero")) == "evenodd")
+        outline = to_skia(self.outline(), fill_rule="evenodd" if str(self.get("fill-rule", "nonzero")) == "evenodd" else "nonzero")
         inside = np.fromiter((outline.contains(px, py) for px, py in points), dtype=bool, count=len(points))
         return bool(inside[0]) if single else inside
 

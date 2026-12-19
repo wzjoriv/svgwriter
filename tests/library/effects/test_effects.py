@@ -100,7 +100,7 @@ class TestAnimation:
     def test_frames_differ_over_time(self) -> None:
         doc, line = _line()
         svg.effects.glitch(line)
-        first, later = np.asarray(doc.at(0).rasterize()), np.asarray(doc.at(0.5).rasterize())
+        first, later = np.asarray(doc.snapshot(0).rasterize()), np.asarray(doc.snapshot(0.5).rasterize())
         assert (first != later).any()
 
     def test_user_effect_works_on_ranges(self) -> None:
@@ -138,7 +138,7 @@ class TestAnyElement:
     def test_text_keeps_its_glyph_sizing(self) -> None:
         tall = svg.text("Wide words here", x=0, y=40, font_size=32)
         area = svg.effects.fire(tall).get("filter").element
-        box = tall.local_visible_bbox
+        box = tall._local_visible_bbox
         assert area.get("filterUnits") is None   # relative to the text's own box: follows any font
         assert box is not None and tall.local_bbox is not None
         assert area.get("height") == pytest.approx(2.8 * box.height / tall.local_bbox.height, abs=0.01)
@@ -260,7 +260,7 @@ class TestNeonBuildsOnTheFilter:
             svg.registry.filter.unregister("neon")
 
 
-LOOKS = ("glass", "embossed", "sticker", "retro_print", "spotlight")
+LOOKS = ("glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep")
 
 
 class TestCombinedLooks:
@@ -270,7 +270,7 @@ class TestCombinedLooks:
         assert "feOffset" in _filter_tags(card) and card.fill.element.find(svg.Animate) is not None
 
     def test_embossed(self) -> None:
-        badge = svg.circle(40, 40, 30).effect.embossed(base="gold")
+        badge = svg.circle(40, 40, 30).effect.embossed_metal(base="gold")
         tags = _filter_tags(badge)
         assert badge.fill.element.tag == "linearGradient"
         assert {"feSpecularLighting", "feTurbulence", "feDistantLight", "animate"} <= set(tags)
@@ -290,7 +290,7 @@ class TestCombinedLooks:
         assert turbulence.get("seed") == 2 and turbulence.find(svg.Animate).get("values") == "2;3;4;5"
 
     def test_spotlight_sweeps(self) -> None:
-        stage = svg.rect(0, 0, 80, 40).effect.spotlight()
+        stage = svg.rect(0, 0, 80, 40).effect.spotlight_sweep()
         lamp = stage.get("filter").element.find(svg.FeSpotLight)
         assert {child.get("attributeName") for child in lamp.children} == {"x", "pointsAtX"}
 
@@ -306,5 +306,5 @@ class TestCombinedLooks:
         doc.rect(0, 0, 160, 100, fill="#7c3aed")
         doc.rect(20, 15, 120, 70, rx=10, fill="#0ea5e9").effect(name)
         doc.text("Hi", x=60, y=60, font_size=24).effect(name)
-        first, later = (svg.Document.from_string(doc.at(time).to_string()).rasterize() for time in (0, 1.0))
+        first, later = (svg.Document.from_string(doc.snapshot(time).to_string()).rasterize() for time in (0, 1.0))
         assert first.shape == (100, 160, 4) and (first != later).any()

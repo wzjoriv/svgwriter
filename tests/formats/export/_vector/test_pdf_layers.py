@@ -36,7 +36,7 @@ def test_layers_become_optional_content_groups() -> None:
 def test_layers_read_back_with_names_visibility_and_order() -> None:
     doc = layered()
     back = opened("pdf", exported(doc, "pdf"))
-    assert [(e.tag, getattr(e, "name", None)) for e in back] == [
+    assert [(e.tag, e.label) for e in back] == [
         ("path", None), ("g", "Back"), ("g", "Fore ü"), ("path", None)]
     assert [e.visible for e in back if isinstance(e, svg.Layer)] == [False, True]
     assert back[1][0].get("fill") == "#ff0000" and back[2][0].get("fill") == "#0000ff"

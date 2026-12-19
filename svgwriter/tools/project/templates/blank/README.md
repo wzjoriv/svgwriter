@@ -30,4 +30,4 @@ svgwriter build      # writes every output listed in svgwriter.toml into output/
 - Pieces: add a function to `components/` that returns the elements it made (a group, or a small named
   tuple of the parts a caller may animate), and export it from `components/__init__.py`.
 - Motion: add a function to `animations/`, decorate it with `@svg.registry.animation`, and call it with
-  `element.animate.apply(fn, ...)` or by name, `element.animate.<name>(...)`.
+  `element.animate.pipe(fn, ...)` or by name, `element.animate.<name>(...)`.

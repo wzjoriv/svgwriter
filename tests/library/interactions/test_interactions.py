@@ -58,7 +58,7 @@ def test_hover_takes_typed_presentation_keywords():
 
 
 def _hovered(doc, point, key):
-    frame = doc.at(1, events=[(point, "mouseover", 0.5)])
+    frame = doc.snapshot(1, events=[(point, "mouseover", 0.5)])
     return next(node for node in frame.root.iter() if node.get("id") == key).get("fill") == "tomato"
 
 

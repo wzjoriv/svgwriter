@@ -22,12 +22,6 @@ b'%PDF-'
 
 from __future__ import annotations
 
-from ._exchange import export as export  # plumbing behind Document.export/export_all, kept out of __all__
-from ._exchange import load as load  # plumbing behind Document.open, kept out of __all__
-from ._exchange import read_file as read_file  # plumbing for Document.open_all, kept out of __all__
-from ._exchange import save as save  # plumbing behind Document.save/save_all, kept out of __all__
-from ._units import dpi_scale as dpi_scale  # plumbing for Document.proof, kept out of __all__
-
 __all__: list[str] = []
 
 

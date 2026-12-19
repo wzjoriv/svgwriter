@@ -333,7 +333,7 @@ class Building:
         """
         return self.add(Desc(text))
 
-    def style(self, css: str | StyleSheet = "", **kwargs: Any) -> StyleTag:
+    def add_style(self, css: str | StyleSheet = "", **kwargs: Any) -> StyleTag:
         """Add a ``<style>`` sheet near the top of the document.
 
         Parameters
@@ -352,7 +352,7 @@ class Building:
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(10, 10)
-        >>> doc.style(".a { fill: red }").tag
+        >>> doc.add_style(".a { fill: red }").tag
         'style'
         """
         from ..model.elements.structure import StyleTag

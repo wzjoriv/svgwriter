@@ -102,7 +102,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
         target = inspect.Parameter("element", inspect.Parameter.POSITIONAL_ONLY, annotation="Element")
         styler.__signature__ = signature.replace(  # type: ignore[attr-defined]
             parameters=[target, *signature.parameters.values()], return_annotation="Element")
-        effect = self.prepare(name, styler)
+        effect = self._prepare(name, styler)
         self._from_filters[name] = (preset, effect)
         return effect
 
@@ -119,7 +119,7 @@ class EffectPresets(Registry[Callable[..., "Element"]]):
 
     __call__ = register
 
-    def prepare(self, name: str, item: Callable[..., Any]) -> Callable[..., Element]:
+    def _prepare(self, name: str, item: Callable[..., Any]) -> Callable[..., Element]:
         @functools.wraps(item)
         def effect(target: Element | CharacterRange | Character, /, *args: Any, **kwargs: Any) -> Element:
             from ...model.elements.core import Element

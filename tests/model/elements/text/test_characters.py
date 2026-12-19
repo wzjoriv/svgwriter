@@ -108,14 +108,14 @@ class TestTSpans:
     def test_tspan_font_and_position_apply(self) -> None:
         t = svg.Text("ab", x=0, y=20, font_size=10, font_family=FONT)
         t.span("cd", font_size=40, dy=5)
-        boxes = t.layout()
+        boxes = t.glyph_boxes()
         assert [b.char for b in boxes] == list("abcd") and boxes[2].y == 25 and boxes[3].y == 25
         assert boxes[2].advance > 2 * boxes[0].advance
 
     def test_innermost_positioning_wins(self) -> None:
         t = svg.Text(x=[0, 100], y=20, font_family=FONT)
         t.span("ab", x=[50])
-        assert [b.x for b in t.layout()][:1] == [50]
+        assert [b.x for b in t.glyph_boxes()][:1] == [50]
 
     def test_whitespace_collapses_across_runs(self) -> None:
         t = svg.Text("\n   a  ", font_family=FONT)
@@ -129,7 +129,7 @@ class TestTSpans:
     def test_runs_and_glyph_styles_follow_tspans(self) -> None:
         t = svg.Text("ab", x=0, y=20, fill="black", font_family=FONT)
         t.span("cd", fill="red")
-        runs = t.runs()
+        runs = t.run_outlines()
         assert len(runs) == 2 and str(runs[1].get("fill")) == "red" and str(runs[0].get("fill")) == "black"
         assert str(t.glyphs()[3].get("fill")) == "red"
 
@@ -236,7 +236,7 @@ class TestTextPath:
         return text
 
     def test_glyphs_sit_on_the_path(self) -> None:
-        boxes = self._text().layout()
+        boxes = self._text().glyph_boxes()
         assert len(boxes) == 3 and all(box.y == pytest.approx(50) for box in boxes)
 
     def test_vertical_path_turns_glyphs(self) -> None:
@@ -244,11 +244,11 @@ class TestTextPath:
         down = doc.define(svg.path(id="down").move_to(50, 0).line_to(50, 300))
         text = doc.text(font_size=10)
         text.append(svg.TextPath("ab", href=down))
-        assert text.layout()[0].angle == pytest.approx(90)
+        assert text.glyph_boxes()[0].angle == pytest.approx(90)
 
     def test_start_offset_percent_and_overflow_hidden(self) -> None:
-        assert self._text("50%").layout()[0].x == pytest.approx(100, abs=1)
-        assert not len(self._text(199).layout()[-1].outline)
+        assert self._text("50%").glyph_boxes()[0].x == pytest.approx(100, abs=1)
+        assert not len(self._text(199).glyph_boxes()[-1].outline)
 
 
 class TestSelections:

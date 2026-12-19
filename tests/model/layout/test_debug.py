@@ -67,6 +67,6 @@ def test_no_padding_draws_no_padding_area():
     assert "padding" not in areas(svg.VStack(square()).debug()[0])
 
 
-@pytest.mark.parametrize("layout", [svg.Box(square()), svg.Cascade(square(), square()), svg.TextBlock("Hi")])
+@pytest.mark.parametrize("layout", [svg.Overlay(square()), svg.Cascade(square(), square()), svg.TextBlock("Hi")])
 def test_every_layout_has_an_overlay(layout):
     assert "content" in areas(layout.debug()[0])

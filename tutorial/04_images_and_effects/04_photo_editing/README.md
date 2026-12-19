@@ -65,7 +65,7 @@ what a screen shows, so `clip()` clamps them to the space's range, and `to_gamut
 until each color fits sRGB.
 
 ```python
-brighter = (colors * 1.3).clip()
+brighter = (colors * 1.3).clamp()
 vivid = (colors.to("oklch") * [1.0, 2.5, 1.0]).to_gamut()
 print("all inside sRGB:", vivid.in_gamut.all())
 ```

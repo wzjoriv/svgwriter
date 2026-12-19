@@ -167,14 +167,14 @@ class AlongPath:
         >>> str(line.between(0.2, 0.5).d), str(line.between(1, 4, by="length").d)
         ('M2 0 L5 0', 'M1 0 L4 0')
         """
-        from ....ops.measure import segment
+        from ....ops.measure import between
 
         if by not in ("fraction", "length"):
             raise ValueError(f"by must be 'fraction' or 'length', got {by!r}")
         total = self.length  # type: ignore[attr-defined]
         low = to_page(start, cast("PathOperand", self)) * (total if by == "fraction" else 1.0)
         high = total if end is None else to_page(end, cast("PathOperand", self)) * (total if by == "fraction" else 1.0)
-        return self._result(segment(self, low, high))  # type: ignore[arg-type, attr-defined, no-any-return]
+        return self._result(between(self, low, high))  # type: ignore[arg-type, attr-defined, no-any-return]
 
     def corners(self) -> list[Corner]:
         """The sharp vertices of the outline.

@@ -25,4 +25,4 @@ class Cover(Slide):
         product += svg.rect(x - 86, y - 110, 22, 250, rx=11).as_role("sheen")
         product += svg.ellipse(x, y - 160, 64, 13).as_role("ring")
         product += svg.circle(x, y + 150, 6).as_role("accent")
-        product.animate.apply(rise, height=16)
+        product.animate.pipe(rise, height=16)

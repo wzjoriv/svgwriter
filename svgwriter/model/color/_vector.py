@@ -25,12 +25,12 @@ else:
 
 __all__ = ["ColorArrays", "as_vector", "bound_colors", "colors_of", "equal", "install", "lighten", "mix", "vector"]
 
-PER_COLOR = ("saturate", "desaturate", "hue_shift", "complement", "grayscale", "invert", "readable", "tint",
-             "shade", "posterize", "sepia", "gamma", "scale")
+PER_COLOR = ("saturate", "desaturate", "hue_rotate", "complement", "grayscale", "invert", "readable", "tint",
+             "shade", "posterize", "sepia", "gamma")
 """Color methods applied color by color on an array, giving a color array of the same shape."""
 KEEP_SPACE = frozenset(PER_COLOR) - {"readable"}
 """The color-by-color methods whose result an ink or profile color brings back into its own space."""
-PER_NUMBER = ("contrast", "delta", "delta_e2000")
+PER_NUMBER = ("contrast", "delta")
 """Color methods applied color by color on an array, giving an array of numbers of the same shape."""
 PER_PROPERTY = ("luminance", "is_dark", "is_light", "in_gamut", "hsl", "uint8")
 """Color properties read color by color on an array into an array of the leading shape (plus a channel axis)."""

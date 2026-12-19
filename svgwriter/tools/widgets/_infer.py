@@ -13,7 +13,7 @@ from typing import Any, TypeVar
 from ..._internal._numbers import is_real
 from ...model.color import Color
 from ...model.units import Length
-from ._choices import ColorPicker, Dropdown, Segmented, Swatches, Text, Toggle, hex_color
+from ._choices import ColorPicker, Dropdown, Segmented, SwatchPicker, TextInput, Toggle, hex_color
 from ._constants import (
     CONTROLS_ATTRIBUTE,
     FRACTION_SPAN,
@@ -24,7 +24,7 @@ from ._constants import (
     ZERO_SPAN,
 )
 from ._control import Control
-from ._numbers import IntSlider, Slider
+from ._numbers import Slider
 
 __all__ = ["accepts", "control", "controls", "controls_of", "is_color"]
 
@@ -54,8 +54,7 @@ def _slider(low: Any, high: Any, step: Any = None, value: Any = None, label: str
     if not all(is_real(end) for end in ends):
         raise TypeError(f"slider ends must be numbers or lengths, got {low!r} and {high!r}")
     whole = all(isinstance(part, int) for part in (low, high, step if step is not None else 1))
-    kind = IntSlider if whole else Slider
-    return kind(low, high, step, value, label=label)
+    return Slider(low, high, step, value, label=label, integer=whole)
 
 
 def _reach(number: float | int) -> float | int:
@@ -71,7 +70,7 @@ def _around(value: float | Length, label: str | None) -> Slider:
     if isinstance(value, Length):
         return Slider(low, high, value=number, label=label, units=value.unit.value)
     if isinstance(value, int):
-        return IntSlider(int(low), int(high), value=value, label=label)
+        return Slider(int(low), int(high), value=value, label=label, integer=True)
     return Slider(float(low), float(high), value=value, label=label)
 
 
@@ -83,13 +82,13 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     ===========================================  ==========================================
     a :class:`Control`                           itself
     ``True`` / ``False``                         :class:`Toggle`
-    ``(0, 10)``, ``(0, 1, 0.1)``                 :class:`Slider` (:class:`IntSlider` for ints)
+    ``(0, 10)``, ``(0, 1, 0.1)``                 :class:`Slider` (``integer=True`` for ints)
     ``(svg.mm(0), svg.mm(20))``                  :class:`Slider` in millimeters
     ``40``, ``0.5``, ``svg.mm(5)``               a slider from 0 to twice the value, at least 100 (1 for a fraction)
     ``"#ff6347"``, a :class:`~svgwriter.Color`   :class:`ColorPicker`
     any other str                                :class:`Text`
     ``["a", "b"]``, ``{"label": value}``         :class:`Segmented` up to 4 options, else :class:`Dropdown`
-    a list of colors                             :class:`Swatches`
+    a list of colors                             :class:`SwatchPicker`
     ===========================================  ==========================================
 
     Parameters
@@ -119,7 +118,7 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     --------
     >>> import svgwriter as svg
     >>> svg.widgets.control((0, 10))
-    IntSlider(label=None, units=None, format=None, min=0, max=10, step=1, value=None)
+    Slider(label=None, units=None, format=None, min=0, max=10, step=1, value=None, integer=True)
     >>> type(svg.widgets.control(["♠", "♥", "♦", "♣"])).__name__, type(svg.widgets.control(list("ABCDE"))).__name__
     ('Segmented', 'Dropdown')
     >>> svg.widgets.control(svg.mm(5)).units
@@ -132,7 +131,7 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     if is_color(spec):
         return ColorPicker(spec, label=label)
     if isinstance(spec, str):
-        return Text(spec, label=label)
+        return TextInput(spec, label=label)
     if is_real(spec) or isinstance(spec, Length):
         return _around(spec, label)
     if isinstance(spec, tuple) and len(spec) in (2, 3) and all(is_real(p) or isinstance(p, Length) for p in spec):
@@ -140,7 +139,7 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     if isinstance(spec, Mapping) or isinstance(spec, Sequence) and not isinstance(spec, (str, bytes)):
         options = list(spec.values()) if isinstance(spec, Mapping) else list(spec)
         if options and all(is_color(option) for option in options):
-            return Swatches(spec, label=label)
+            return SwatchPicker(spec, label=label)
         kind = Segmented if len(options) <= SEGMENTED_MAX else Dropdown
         return kind(spec, label=label)
     raise TypeError(f"no control for {spec!r}; pass a Control such as svg.widgets.Slider(...)")
@@ -185,7 +184,7 @@ def controls(**specs: Any) -> Callable[[F], F]:
 
     See Also
     --------
-    controls_of : The controls a function ends up with.
+    explore : A panel of the function's controls.
 
     Examples
     --------
@@ -193,7 +192,7 @@ def controls(**specs: Any) -> Callable[[F], F]:
     >>> @svg.widgets.controls(radius=(0, 40), filled=svg.widgets.Toggle(label="fill the badge"))
     ... def badge(doc, radius=12, filled=True):
     ...     doc.circle(50, 50, radius, fill="tomato" if filled else "none", stroke="black")
-    >>> {name: c.initial for name, c in svg.widgets.controls_of(badge).items()}
+    >>> {name: c.initial for name, c in svg.explore(badge, backend=svg.widgets.Recorder()).controls.items()}
     {'radius': 12, 'filled': True}
 
     Notes
@@ -249,7 +248,7 @@ def _inferred(parameters: Mapping[str, inspect.Parameter]) -> dict[str, Control]
         default = parameter.default
         if default is inspect.Parameter.empty or default is None:
             if _numeric(parameter):
-                found[name] = IntSlider(0, SLIDER_SPAN * REQUIRED_START, value=REQUIRED_START)
+                found[name] = Slider(0, SLIDER_SPAN * REQUIRED_START, value=REQUIRED_START, integer=True)
             continue
         try:
             found[name] = control(default)
@@ -291,9 +290,9 @@ def controls_of(function: Callable[..., Any], *, infer: bool = True, **specs: An
     >>> import svgwriter as svg
     >>> def ring(size=40, glow=False, label="Hi"):
     ...     return svg.circle(0, 0, size)
-    >>> {name: type(c).__name__ for name, c in svg.widgets.controls_of(ring).items()}
-    {'size': 'IntSlider', 'glow': 'Toggle', 'label': 'Text'}
-    >>> {name: c.initial for name, c in svg.widgets.controls_of(svg.rect).items()}
+    >>> {name: type(c).__name__ for name, c in controls_of(ring).items()}
+    {'size': 'Slider', 'glow': 'Toggle', 'label': 'TextInput'}
+    >>> {name: c.initial for name, c in controls_of(svg.rect).items()}
     {'x': 0, 'y': 0, 'width': 50, 'height': 50}
     """
     accepts(function, list(specs))

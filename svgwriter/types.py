@@ -22,39 +22,47 @@ import os
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, BinaryIO, Concatenate, Literal, TypeAlias
 
+from ._internal._presets import Event
 from ._internal._typing import AttributeType as _AttributeType
 from ._internal._typing import BlendModeName as _BlendModeName
 from ._internal._typing import Cap as _Cap
+from ._internal._typing import CoordinateUnits as _CoordinateUnits
 from ._internal._typing import FillRule as _FillRule
 from ._internal._typing import Join as _Join
 from ._internal._typing import LengthAdjust as _LengthAdjust
 from ._internal._typing import P as _P
 from ._internal._typing import SpreadMethod as _SpreadMethod
-from ._internal._typing import Units as _Units
-from .model.attributes.style import Style
-from .model.attributes.viewbox import ViewBox
-from .model.color.color import Color
-from .model.color.paint import Paint
-from .model.elements.core import Element
-from .model.elements.filters import BlendMode, CompositeOperator, Filter, FilterPrimitive, StandardInput
-from .model.pathdata.commands import PathCommand
-from .model.pathdata.data import PathData
-from .model.transform.matrix import Matrix, Point
-from .model.transform.ops import TransformOp
-from .model.transform.transform import Transform
-from .model.units.angles import Angle
-from .model.units.lengths import Length
+from .model.attributes.style import Style as _Style
+from .model.attributes.viewbox import ViewBox as _ViewBox
+from .model.color import ColorSpaceDefinition
+from .model.color.color import Color as _Color
+from .model.color.paint import Paint as _Paint
+from .model.elements.core import Element as _Element
+from .model.elements.filters import BlendMode as _BlendMode
+from .model.elements.filters import CompositeOperator as _CompositeOperator
+from .model.elements.filters import Filter as _Filter
+from .model.elements.filters import FilterPrimitive as _FilterPrimitive
+from .model.elements.filters import StandardInput as _StandardInput
+from .model.pathdata.commands import PathCommand as _PathCommand
+from .model.pathdata.data import PathData as _PathData
+from .model.transform.matrix import Matrix as _Matrix
+from .model.transform.matrix import Point as _Point
+from .model.transform.ops import TransformOp as _TransformOp
+from .model.transform.transform import Transform as _Transform
+from .model.units.angles import Angle as _Angle
+from .model.units.lengths import Length as _Length
 
 if TYPE_CHECKING:
     import lcms2
     import numpy as np
     import numpy.typing as npt
 
-    from ._internal._presets import Event
     from .document import Document
     from .model.elements import PathOperand
     from .model.elements.animation import Ease
+    from .model.elements.core import Element
     from .model.elements.text import Character, CharacterRange
+    from .model.pathdata.data import PathData
     from .model.theme import Palette, Theme
     from .motion.video import RGBAArray
     from .ops import Corner
@@ -71,6 +79,7 @@ __all__ = [
     "ClipboardPlatform",
     "Clock",
     "ColorLike",
+    "ColorSpaceDefinition",
     "ColorSpaceName",
     "Copyable",
     "ProfileLike",
@@ -79,6 +88,7 @@ __all__ = [
     "EaseLike",
     "EaseName",
     "EffectFunction",
+    "Event",
     "EventLike",
     "EventName",
     "FillRule",
@@ -86,6 +96,7 @@ __all__ = [
     "FilterInput",
     "FilterLike",
     "FontKerning",
+    "FontStyle",
     "FontSource",
     "FontVariantLigatures",
     "FontVariations",
@@ -97,7 +108,7 @@ __all__ = [
     "InterpolatorFunction",
     "Join",
     "LayoutLength",
-    "LayoutMeasure",
+    "SizingMode",
     "LengthAdjust",
     "LigatureKeyword",
     "LengthLike",
@@ -127,13 +138,14 @@ __all__ = [
     "TrackLike",
     "TracksLike",
     "TransformLike",
-    "Units",
+    "TurnDirection",
+    "CoordinateUnits",
     "Update",
     "ViewBoxLike",
     "Visibility3D",
 ]
 
-PointLike: TypeAlias = tuple[float, float] | Point
+PointLike: TypeAlias = tuple[float, float] | _Point
 """A :class:`~svgwriter.Point` or an ``(x, y)`` pair."""
 if TYPE_CHECKING:  # built on first use (see __getattr__), so svg.types needs no numpy
     PointsLike: TypeAlias = np.ndarray | Sequence[Sequence[float]]
@@ -146,11 +158,11 @@ HiddenFaces: TypeAlias = Literal["drop", "keep"]
 """What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
 Pivot: TypeAlias = PointLike | str
 """A point or an anchor name (``"center"``, ``"top-left"``)."""
-PathDataLike: TypeAlias = PathData | str | Iterable[PathCommand]
+PathDataLike: TypeAlias = _PathData | str | Iterable[_PathCommand]
 """A :class:`~svgwriter.PathData`, a ``d`` string, or path commands."""
-TransformLike: TypeAlias = Transform | TransformOp | Matrix | str
+TransformLike: TypeAlias = _Transform | _TransformOp | _Matrix | str
 """A :class:`~svgwriter.Transform`, one transform op, a :class:`~svgwriter.Matrix`, or a transform string."""
-ViewBoxLike: TypeAlias = ViewBox | tuple[float, float, float, float] | str
+ViewBoxLike: TypeAlias = _ViewBox | tuple[float, float, float, float] | str
 """A :class:`~svgwriter.ViewBox`, a ``(x, y, width, height)`` tuple, or a ``viewBox`` string."""
 Geometry: TypeAlias = "PathOperand | PathData | str"
 """Anything with an outline, as ``svg.ops`` takes it: a shape, text, path data or ``d`` text."""
@@ -165,16 +177,16 @@ CornerFilter: TypeAlias = "Callable[[Corner], bool] | Iterable[int] | int | None
 StampOrient: TypeAlias = Literal["rotate", "translate", "morph"]
 """How a stamped shape follows the path (``stamp(orient=)``): turned, only moved, or bent along it."""
 
-LengthLike: TypeAlias = Length | float | int | str
+LengthLike: TypeAlias = _Length | float | int | str
 """A :class:`~svgwriter.Length`, a number of user units, or a length string (``"5mm"``)."""
-AngleLike: TypeAlias = Angle | float
+AngleLike: TypeAlias = _Angle | float
 """An :class:`~svgwriter.Angle` or a number of degrees."""
 Coordinates: TypeAlias = LengthLike | Sequence[LengthLike]
 """One length or a list of them (``x=``, ``dy=`` on text)."""
 
-ColorLike: TypeAlias = Color | str | Sequence[float]
+ColorLike: TypeAlias = _Color | str | Sequence[float]
 """A :class:`~svgwriter.Color`, a color string, or a 3/4-sequence of floats in ``0..1``."""
-PaintLike: TypeAlias = Paint | str | Element | Sequence[float] | None
+PaintLike: TypeAlias = _Paint | str | _Element | Sequence[float] | None
 """A ``fill`` or ``stroke``: a color (name, CSS text, 0-1 tuple or array), keyword, reference, paint server or None."""
 ColorSpaceName: TypeAlias = Literal[
     "srgb", "srgb-linear", "display-p3", "a98-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d65", "xyz-d50",
@@ -187,25 +199,27 @@ ProfileLike: TypeAlias = "bytes | str | os.PathLike[str] | lcms2.Profile"
 (``Color(..., profile=)``)."""
 HueMethod: TypeAlias = Literal["shorter", "longer", "increasing", "decreasing"]
 """A CSS hue interpolation method: which way a hue travels round the wheel when mixing in a polar space."""
+TurnDirection: TypeAlias = Literal["shorter", "clockwise", "counterclockwise"]
+"""Which way round ``Angle.difference`` and ``Angle.interpolate`` turn: the shorter arc or a fixed direction on screen."""
 FillRule: TypeAlias = _FillRule
 """How overlapping subpaths fill (``fill_rule=``, ``clip_rule=``)."""
 SpreadMethod: TypeAlias = _SpreadMethod
 """What a gradient does past its ends (``spread_method=``): pad, reflect or repeat."""
-Units: TypeAlias = _Units
+CoordinateUnits: TypeAlias = _CoordinateUnits
 """The coordinate system of a paint server, clip, mask or filter (``gradient_units=``, ``clip_path_units=``, ...)."""
-StopSpec: TypeAlias = tuple[float, Color | str] | tuple[float, Color | str, float]
+StopSpec: TypeAlias = tuple[float, _Color | str] | tuple[float, _Color | str, float]
 """A gradient stop: ``(offset, color)`` or ``(offset, color, opacity)``."""
-StyleLike: TypeAlias = Style | Mapping[str, object] | str
+StyleLike: TypeAlias = _Style | Mapping[str, object] | str
 """A :class:`~svgwriter.Style`, a mapping of properties, or a CSS declaration string."""
 MarkerOrient: TypeAlias = float | Literal["auto"]
 """A marker orientation: degrees or ``"auto"``."""
-FilterLike: TypeAlias = Filter | FilterPrimitive
+FilterLike: TypeAlias = _Filter | _FilterPrimitive
 """A filter operand: a whole :class:`~svgwriter.Filter` or one primitive (``svg.FeGaussianBlur(3)``)."""
 BlendModeName: TypeAlias = _BlendModeName
 """A CSS blend mode name (``"multiply"``, ``"screen"``, ...), for ``mix_blend_mode=`` and filter blends."""
-Operator: TypeAlias = CompositeOperator | BlendMode | str
+Operator: TypeAlias = _CompositeOperator | _BlendMode | str
 """A compositing operator: a Porter-Duff operator or blend mode, as an enum member or its name."""
-FilterInput: TypeAlias = StandardInput | str | FilterPrimitive
+FilterInput: TypeAlias = _StandardInput | str | _FilterPrimitive
 """A filter primitive input: a standard input (``"SourceAlpha"``), a result name, or an earlier primitive."""
 PaletteSource: TypeAlias = "ColorLike | Callable[[Palette], ColorLike]"
 """A palette entry: a color, or a function of the palette that returns one."""
@@ -223,6 +237,8 @@ ClipboardPlatform: TypeAlias = Literal["windows", "macos", "linux"]
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""
 FontWeight: TypeAlias = int | Literal["normal", "bold"]
+FontStyle: TypeAlias = Literal["normal", "italic", "oblique"]
+"""A font style: ``"italic"`` and ``"oblique"`` pick the slanted face."""
 """A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""
 FontKerning: TypeAlias = Literal["auto", "normal", "none"]
 """``font-kerning``: ``"auto"`` and ``"normal"`` apply the font's pair kerning, as browsers do; ``"none"`` turns it off."""
@@ -249,9 +265,9 @@ AlphaLike: TypeAlias = "float | npt.ArrayLike"
 NumbersLike: TypeAlias = "float | npt.ArrayLike"
 """One number, or numbers to broadcast (numpy rules): shape functions then draw one subpath per item."""
 
-Child: TypeAlias = Element | str
+Child: TypeAlias = _Element | str
 """A child of an element: another element or a text node."""
-SortKey: TypeAlias = Callable[[Element], Any] | str
+SortKey: TypeAlias = Callable[[_Element], Any] | str
 """A drawing-order key: a function of each element, or an attribute name (``"y"``, ``"opacity"``)."""
 
 EaseName: TypeAlias = Literal["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]
@@ -284,7 +300,7 @@ EventLike: TypeAlias = "EventName | Event | str"
 LayoutLength: TypeAlias = LengthLike
 """A layout size: the same as :data:`LengthLike` (user units, a CSS length string or a :class:`~svgwriter.Length`),
 named for what layouts take it for."""
-LayoutMeasure: TypeAlias = Literal["visual", "geometry"]
+SizingMode: TypeAlias = Literal["visual", "geometry"]
 """What a layout measures: ``"visual"`` boxes (stroke and filter effects included) or ``"geometry"``."""
 PaddingLike: TypeAlias = LayoutLength | Sequence[LayoutLength]
 """One :data:`LayoutLength` for every side, or a CSS-style sequence of 2 or 4."""
@@ -295,9 +311,9 @@ TrackLike: TypeAlias = LengthLike
 TracksLike: TypeAlias = int | str | Sequence[TrackLike]
 """A track count, a track string, or a sequence of :data:`TrackLike`."""
 
-StylerFunction: TypeAlias = Callable[Concatenate[Element, _P], object]
+StylerFunction: TypeAlias = Callable[Concatenate[_Element, _P], object]
 """What ``@svg.registry.effect`` decorates: a function that styles an element in place, with its own options."""
-EffectFunction: TypeAlias = Callable[Concatenate["Element | CharacterRange | Character", _P], Element]
+EffectFunction: TypeAlias = Callable[Concatenate["Element | CharacterRange | Character", _P], _Element]
 """A registered effect: applies a :data:`StylerFunction` to an element, text range or character and returns it."""
 InterpolatorFunction: TypeAlias = Callable[[Any, Any, float], Any]
 """An interpolator (``svg.registry.interpolator``): blends two values at a fraction from 0 to 1."""

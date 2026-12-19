@@ -175,7 +175,7 @@ def _measure(chart: Flowchart) -> None:
     from ....ops._text_ops import text_width
 
     for node in chart.nodes.values():
-        width = text_width(node.label, "sans-serif", FONT_SIZE) + 2 * PADDING_X
+        width = text_width(node.label, font_family="sans-serif", font_size=FONT_SIZE) + 2 * PADDING_X
         height = FONT_SIZE + 2 * PADDING_Y
         if node.shape in ("circle", "double-circle"):
             width = height = max(width, height)

@@ -114,22 +114,22 @@ class TestShapes:
     def test_star_parameters(self, doc: svg.Document) -> None:
         star = doc["star"]
         assert isinstance(star, Star)
-        assert (star.sides, star.outer, star.inner, star.flatsided) == (5, 20, 10, False)
+        assert (star.points, star.outer, star.inner, star.flatsided) == (5, 20, 10, False)
         assert star.angle == pytest.approx(-90)
         assert star.twist == pytest.approx(0, abs=1e-5)
 
     def test_star_edit_redraws(self, doc: svg.Document) -> None:
         star = doc["star"]
-        star.sides = 7
+        star.points = 7
         assert doc["star"].get("sodipodi:sides") == 7
         assert len(doc["star"].d) == 2 * 7 + 1
         assert doc["star"].bbox.height == pytest.approx(20 + 20 * max(math.sin(math.radians(360 / 7 * k - 90)) for k in range(7)))
 
     def test_saved_star_stays_an_inkscape_star(self, doc: svg.Document) -> None:
-        doc["star"].sides = 6
+        doc["star"].points = 6
         back = svg.Document.from_string(doc.to_string())
         star = back["star"]
-        assert isinstance(star, Star) and star.sides == 6
+        assert isinstance(star, Star) and star.points == 6
         assert 'sodipodi:type="star"' in doc.to_string()
 
     def test_opening_reads_stars_and_arcs_as_their_classes(self, doc: svg.Document) -> None:

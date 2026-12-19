@@ -33,7 +33,7 @@ FORMULAS = (
 formulas = svg.Document()
 formulas += svg.VStack(*(svg.math.latex(source, display=True).update(fill=color).scale(2.1)
                          for source, color in FORMULAS),
-                       gap=30, padding=(24, 40), align="center", width=WIDTH, fill="#f8fafc", radius=14)
+                       gap=30, padding=(24, 40), align="center", width=WIDTH, fill="#f8fafc", corner_radius=14)
 formulas
 
 # %% [markdown]
@@ -77,7 +77,7 @@ for name, source in RULES:
 table = svg.Grid(*cells, columns=2, gap=(18, 24), align="center", justify="start")
 sheet = svg.Document()
 sheet += svg.VStack(svg.text("Formula sheet", font_size=22, font_weight="bold", fill="#0f172a", font_family=FONT),
-                    table, gap=18, padding=24, align="start", fill="white", radius=12, stroke="#cbd5e1")
+                    table, gap=18, padding=24, align="start", fill="white", corner_radius=12, stroke="#cbd5e1")
 sheet
 
 # %% [markdown]

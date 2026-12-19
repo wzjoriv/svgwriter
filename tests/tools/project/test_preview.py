@@ -14,7 +14,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.errors import ProjectError
-from svgwriter.tools.project import PreviewConfig
+from svgwriter.tools.project._config import PreviewConfig
 from svgwriter.tools.project._server import LiveProject, LiveServer
 
 MAIN = '''import svgwriter as svg
@@ -36,7 +36,7 @@ class Spin(svg.Scene):
     def build(self, doc):
         self.box = doc.rect(0, 0, 10, 10)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.box.x = 10 * seconds
 
 
@@ -261,7 +261,7 @@ class Spin(svg.Scene):
     def build(self, doc):
         self.box = doc.rect(0, 0, 10, 10)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.box.x = 10 * seconds * self.turns
 
 

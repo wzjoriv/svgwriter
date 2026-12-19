@@ -157,7 +157,7 @@ class Face(Drawable):
     --------
     >>> import svgwriter as svg
     >>> face = svg.Typeface("sans-serif").face(weight=700)
-    >>> face.measure("Hi", 20) > 0
+    >>> face.measure("Hi", font_size=20) > 0
     True
     """
 
@@ -326,14 +326,14 @@ class Face(Drawable):
             pinned = (value, value)
         return dataclasses.replace(self, weight=pinned, variation=variation)
 
-    def measure(self, text: str, size: float = DEFAULT_FONT_SIZE) -> float:
+    def measure(self, text: str, *, font_size: float = DEFAULT_FONT_SIZE) -> float:
         """Shaped advance width of *text* set in this face.
 
         Parameters
         ----------
         text : str
             The characters.
-        size : float, optional
+        font_size : float, optional
             Font size in user units. Defaults to 16.0.
 
         Returns
@@ -345,14 +345,15 @@ class Face(Drawable):
         --------
         >>> import svgwriter as svg
         >>> face = svg.Typeface("sans-serif").face()
-        >>> face.measure("WW", 20) > face.measure("ii", 20)
+        >>> face.measure("WW", font_size=20) > face.measure("ii", font_size=20)
         True
         """
         from .._text_ops import text_width
 
         weight = self.axes[AXIS_WEIGHT][1] if AXIS_WEIGHT in self.axes and self.weight[0] != self.weight[1] \
             else self.weight[0]
-        return text_width(text, css_family(self.family), size, weight=round(weight), italic=self.style != "normal",
+        return text_width(text, font_family=css_family(self.family), font_size=font_size, font_weight=round(weight),
+                          font_style="normal" if self.style == "normal" else "italic",
                           font_variation_settings=self.variation or None)
 
     def to_css(self, *, embed: bool = True) -> str:

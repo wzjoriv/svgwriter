@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from ._channels import ColorChannels
 from ._constants import (
@@ -99,54 +99,32 @@ class ColorDifference(ColorChannels):
 
     __slots__ = ()
 
-    def delta(self, other: ColorLike) -> float:
-        """The distance to another color in OKLab (ΔE OK).
+    def delta(self, other: ColorLike, *, formula: Literal["ok", "2000"] = "ok") -> float:
+        """The difference to another color.
 
         Parameters
         ----------
         other : Color or str or sequence of float
             The second color. Alpha is ignored.
+        formula : {"ok", "2000"}, optional
+            ``"ok"``: the Euclidean distance in OKLab (ΔE OK), 0 for the same color, about 0.02 for a just
+            noticeable difference, 1 from black to white. ``"2000"``: CIEDE2000 (ΔE00) from the CIE Lab
+            values, as print and color science use it; below 1 is hard to see, 2 to 10 is visible at a
+            glance, and very different colors reach 100 and more. Defaults to ``"ok"``.
 
         Returns
         -------
         float
-            The Euclidean distance between the exact OKLab values: 0 for the same color, about
-            0.02 for a just noticeable difference, 1 from black to white.
+            The difference.
+
+        Raises
+        ------
+        ValueError
+            For an unknown *formula*.
 
         See Also
         --------
-        delta_e2000 : The CIEDE2000 difference used in print and color science.
-
-        Examples
-        --------
-        >>> from svgwriter.model.color import Color
-        >>> round(Color.from_string("black").delta("white"), 4)
-        1.0
-        >>> Color.from_string("red").delta("#ff0000")
-        0.0
-        """
-        from .color import as_color
-
-        return math.dist(self._values("oklab"), as_color(other)._values("oklab"))
-
-    def delta_e2000(self, other: ColorLike) -> float:
-        """The CIEDE2000 difference to another color (ΔE00), from their CIE Lab values.
-
-        Parameters
-        ----------
-        other : Color or str or sequence of float
-            The second color. Alpha is ignored.
-
-        Returns
-        -------
-        float
-            ΔE00: below 1 is hard to see, 2 to 10 is visible at a glance, and very different
-            colors reach 100 and more.
-
-        See Also
-        --------
-        delta : The simpler OKLab distance.
-        ciede2000 : The formula on raw Lab values.
+        ciede2000 : The CIEDE2000 formula on raw Lab values.
 
         Notes
         -----
@@ -155,9 +133,17 @@ class ColorDifference(ColorChannels):
         Examples
         --------
         >>> from svgwriter.model.color import Color
-        >>> round(Color.from_string("lab(50 2.6772 -79.7751)").delta_e2000("lab(50 0 -82.7485)"), 4)
+        >>> round(Color.from_string("black").delta("white"), 4)
+        1.0
+        >>> Color.from_string("red").delta("#ff0000")
+        0.0
+        >>> round(Color.from_string("lab(50 2.6772 -79.7751)").delta("lab(50 0 -82.7485)", formula="2000"), 4)
         2.0425
         """
         from .color import as_color
 
-        return ciede2000(self._values("lab"), as_color(other)._values("lab"))
+        if formula == "ok":
+            return math.dist(self._values("oklab"), as_color(other)._values("oklab"))
+        if formula == "2000":
+            return ciede2000(self._values("lab"), as_color(other)._values("lab"))
+        raise ValueError(f"formula is 'ok' or '2000', not {formula!r}")

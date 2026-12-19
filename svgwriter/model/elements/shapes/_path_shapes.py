@@ -255,7 +255,7 @@ class PathShapes:
         return self._append([c for points_ in _point_sets(points) for c in Polyline(points_).outline()])
 
     def star(self, cx: NumbersLike, cy: NumbersLike, outer: NumbersLike, inner: NumbersLike | None = None,
-             points: NumbersLike | None = None, *, corner_radius: NumbersLike | None = None) -> Self:
+             *, points: NumbersLike | None = None, corner_radius: NumbersLike | None = None) -> Self:
         """Append a star pointing up (:func:`svgwriter.paths.star`).
 
         Parameters
@@ -284,7 +284,7 @@ class PathShapes:
         """
         return self._named("star", cx=cx, cy=cy, outer=outer, inner=inner, points=points, corner_radius=corner_radius)
 
-    def regular_polygon(self, cx: NumbersLike, cy: NumbersLike, r: NumbersLike, sides: NumbersLike, *,
+    def regular_polygon(self, cx: NumbersLike, cy: NumbersLike, radius: NumbersLike, sides: NumbersLike, *,
                         rotation: NumbersLike | None = None, corner_radius: NumbersLike | None = None) -> Self:
         """Append a regular polygon (:func:`svgwriter.paths.regular_polygon`).
 
@@ -292,7 +292,7 @@ class PathShapes:
         ----------
         cx, cy : float or array_like
             Center; arrays broadcast, one polygon per item.
-        r : float or array_like
+        radius : float or array_like
             Distance from the center to each corner.
         sides : int or array_like
             Number of sides, at least 3.
@@ -312,7 +312,7 @@ class PathShapes:
         >>> len(svg.path().regular_polygon([0, 30, 60], 0, 10, [3, 4, 5]).d.subpaths())
         3
         """
-        return self._named("regular_polygon", cx=cx, cy=cy, r=r, sides=sides, rotation=rotation, corner_radius=corner_radius)
+        return self._named("regular_polygon", cx=cx, cy=cy, radius=radius, sides=sides, rotation=rotation, corner_radius=corner_radius)
 
     def gear(self, cx: NumbersLike, cy: NumbersLike, radius: NumbersLike, teeth: NumbersLike | None = None) -> Self:
         """Append a gear outline (:func:`svgwriter.paths.gear`).
@@ -444,7 +444,7 @@ class PathShapes:
         return self._named("cross", cx=cx, cy=cy, size=size, thickness=thickness)
 
     def grid(self, x: NumbersLike, y: NumbersLike, width: NumbersLike, height: NumbersLike, *,
-             rows: NumbersLike | None = None, cols: NumbersLike | None = None,
+             rows: NumbersLike | None = None, columns: NumbersLike | None = None,
              spacing: float | tuple[float, float] | None = None) -> Self:
         """Append graph-paper lines (:func:`svgwriter.paths.grid`).
 
@@ -454,7 +454,7 @@ class PathShapes:
             Top-left corner; arrays broadcast, one grid per item.
         width, height : float or array_like
             Size.
-        rows, cols : int or array_like, optional
+        rows, columns : int or array_like, optional
             Number of cells down and across. Defaults to None (one, unless `spacing` is given).
         spacing : float or (float, float), optional
             Distance between lines instead of counts. Defaults to None.
@@ -467,10 +467,10 @@ class PathShapes:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.path().grid(0, 0, 10, 10, rows=2, cols=2).d.subpaths())
+        >>> len(svg.path().grid(0, 0, 10, 10, rows=2, columns=2).d.subpaths())
         6
         """
-        return self._named("grid", x=x, y=y, width=width, height=height, rows=rows, cols=cols, spacing=spacing)
+        return self._named("grid", x=x, y=y, width=width, height=height, rows=rows, columns=columns, spacing=spacing)
 
     def spiral(self, cx: NumbersLike, cy: NumbersLike, *, turns: NumbersLike, start_radius: NumbersLike,
                end_radius: NumbersLike) -> Self:

@@ -14,7 +14,7 @@ from svgwriter._internal._constants import EMOJI_PROBE
 from svgwriter._internal._render._rendering import renderable_copy
 from svgwriter._internal._typography import _emoji
 from svgwriter._internal._typography._fonts import color_font, font_for
-from svgwriter.formats.export import export
+from svgwriter.formats.export._exchange import export
 
 ZWJ, VS16 = chr(0x200D), chr(0xFE0F)
 SKIN = "\U0001f44d\U0001f3fd"
@@ -44,7 +44,7 @@ def _chroma(pixels: np.ndarray) -> float:
 
 
 def _color_boxes(text: str) -> list[object]:
-    return [box for box in svg.Text(text, x=0, y=20, font_size=20).layout() if box.color is not None]
+    return [box for box in svg.Text(text, x=0, y=20, font_size=20).glyph_boxes() if box.color is not None]
 
 
 def test_each_emoji_is_one_cluster() -> None:
@@ -55,7 +55,7 @@ def test_each_emoji_is_one_cluster() -> None:
 
 
 def test_emoji_have_no_outline_and_plain_text_no_colour() -> None:
-    assert not any(len(box.outline) for box in svg.Text(SKIN, x=0, y=20).layout())
+    assert not any(len(box.outline) for box in svg.Text(SKIN, x=0, y=20).glyph_boxes())
     assert _color_boxes(PLAIN) == []
 
 

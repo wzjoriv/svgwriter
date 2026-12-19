@@ -22,7 +22,7 @@ __all__ = ["BatchMotion"]
 
 
 def _timing_name(preset: Callable[..., Any]) -> str | None:
-    """The keyword a preset takes its start time by: ``begin``, ``at`` (show, hide) or none (per-frame animations)."""
+    """The keyword a preset takes its start time by: ``begin``, ``at`` (appear, disappear) or none (per-frame animations)."""
     try:
         parameters = inspect.signature(preset).parameters
     except (TypeError, ValueError):
@@ -47,7 +47,7 @@ class BatchMotion:
     >>> import numpy as np
     >>> import svgwriter as svg
     >>> dots = svg.batch.circles([0, 10], 0, 2)
-    >>> _ = dots.animate.move_to(np.array([5, 15]), 20, duration=1)
+    >>> _ = dots.animate.place(np.array([5, 15]), 20, duration=1)
     >>> len(dots[0].children), len(dots[1].children)
     (1, 1)
     """

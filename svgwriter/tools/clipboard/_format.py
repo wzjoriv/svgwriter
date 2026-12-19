@@ -194,7 +194,7 @@ class ClipboardFormats(Registry[ClipboardFormat]):
         entry = ClipboardFormat(mime, windows, macos, linux, write, converts or {}, rank, platforms)
         return self.register(entry, replace=replace)
 
-    def prepare(self, name: str, item: ClipboardFormat) -> ClipboardFormat:
+    def _prepare(self, name: str, item: ClipboardFormat) -> ClipboardFormat:
         if not isinstance(item, ClipboardFormat):
             raise TypeError(f"a clipboard format is a ClipboardFormat, not {type(item).__name__}")
         return item

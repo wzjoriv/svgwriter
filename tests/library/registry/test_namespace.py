@@ -14,7 +14,7 @@ from svgwriter._internal._presets import KINDS
 
 
 def _animation(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
-    return motion.move_by(0, -height)
+    return motion.translate(0, -height)
 
 
 def _element(**options: Any) -> svg.Element:
@@ -54,7 +54,7 @@ ENTRIES: dict[str, Any] = {
     "animation": _animation, "shape": _element, "pattern": _definition,
     "filter": _definition, "gradient": _definition, "marker": _definition, "effect": _effect,
     "interaction": _interaction, "path_effect": _path_effect, "converter": _Converter,
-    "shape_3d": _shape_3d, "material": _material,
+    "shape3d": _shape_3d, "material": _material,
 }
 """A sample entry per decorator kind (sizes, fonts, events and interpolators register differently)."""
 
@@ -92,9 +92,9 @@ def test_decorator_and_call_forms(kind: str) -> None:
 
 
 def test_events_register_by_call() -> None:
-    event = svg.registry.event("zz-tap", svg="click")
+    event = svg.registry.event("zz-tap", svg_event="click")
     try:
-        assert event == svg.registry.Event("zz-tap", "click") and svg.registry.event.get("zz-tap") is event
+        assert event == svg.types.Event("zz-tap", "click") and svg.registry.event.get("zz-tap") is event
     finally:
         svg.registry.event.unregister("zz-tap")
 
@@ -122,8 +122,8 @@ def test_plugins_load_from_entry_points(kind: str, monkeypatch: pytest.MonkeyPat
         registry.unregister("zz_plugin")
 
 
-def test_the_namespace_lists_only_the_registries_and_entry_types() -> None:
+def test_the_namespace_lists_only_the_registries() -> None:
     names = set(dir(svg.registry))
     assert names == {*KINDS, "callout", "clipboard_format", "component", "format", "project_preset", "renderer", "theme", "color_space",
-                     "profile", "Event", "Space"}
-    assert all(name.islower() or name in ("Event", "Space") for name in names)
+                     "profile"}
+    assert all(name.islower() for name in names)

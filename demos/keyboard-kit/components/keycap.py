@@ -43,10 +43,10 @@ def keycap(label: str, shift: str, *, top: svg.Color, side: svg.Color, ink: svg.
     centered = style.position == "center"
     face = svg.VStack(*legends, gap=size * 0.15, padding=style.size * 0.12,
                       align="center" if centered else "start", justify="center" if centered else "start",
-                      measure="geometry",
-                      radius=max(style.radius - beside * 0.6, 0), fill=top)
-    cap = svg.Grid(face, columns=1, padding=(above, beside, below, beside), height=style.size, measure="geometry",
-                   radius=style.radius, fill=side)
+                      sizing="geometry",
+                      corner_radius=max(style.radius - beside * 0.6, 0), fill=top)
+    cap = svg.Grid(face, columns=1, padding=(above, beside, below, beside), height=style.size, sizing="geometry",
+                   corner_radius=style.radius, fill=side)
     return cap
 
 

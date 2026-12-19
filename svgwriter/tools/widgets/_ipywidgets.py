@@ -12,7 +12,7 @@ from ..._internal._constants import MULTI_ROWS
 from ..._internal._platform import missing
 from ...model.color import parse_color
 from .._assets import asset
-from ._choices import ColorPicker, Dropdown, MultiSelect, Segmented, Swatches, Text, Toggle
+from ._choices import ColorPicker, Dropdown, MultiSelect, Segmented, SwatchPicker, TextInput, Toggle
 from ._constants import (
     CONTROLS_WIDTH,
     ERROR_STYLE,
@@ -29,7 +29,7 @@ from ._constants import (
 )
 from ._control import Control
 from ._interact import Changed
-from ._numbers import Number, RangeSlider, Slider
+from ._numbers import NumberInput, RangeSlider, Slider
 
 _PACKAGE = __name__.rpartition(".")[0]
 
@@ -60,7 +60,7 @@ def _slider(w: Any, control: Slider | RangeSlider, value: Any) -> tuple[Any, Any
     return widget, w.HBox([widget, readout], layout=w.Layout(flex="1 1 0", min_width="0"))
 
 
-def _swatches(w: Any, control: Swatches, value: Any, changed: Callable[[int], None]) -> tuple[Any, Setter]:
+def _swatches(w: Any, control: SwatchPicker, value: Any, changed: Callable[[int], None]) -> tuple[Any, Setter]:
     buttons = []
     for position, chip in enumerate(control.chips):
         button = w.Button(tooltip=control.labels[position], layout=w.Layout(width=SWATCH_SIZE, height=SWATCH_SIZE, padding="0"))
@@ -86,7 +86,7 @@ def _swatches(w: Any, control: Swatches, value: Any, changed: Callable[[int], No
 def _input(w: Any, control: Control, value: Any, send: Callable[[Any], None]) -> tuple[Any, Setter]:
     """The box shown for *control* and a setter that shows a new value; edits call ``send(raw)``."""
     shown_as: Callable[[Any], Any] = _same
-    if isinstance(control, Swatches):
+    if isinstance(control, SwatchPicker):
         return _swatches(w, control, value, send)
     if isinstance(control, (Slider, RangeSlider)):
         widget, shown = _slider(w, control, value)
@@ -109,10 +109,10 @@ def _input(w: Any, control: Control, value: Any, send: Callable[[Any], None]) ->
     elif isinstance(control, ColorPicker):
         widget = shown = w.ColorPicker(value=value[:7], concise=False)
         shown_as = _opaque
-    elif isinstance(control, Number):
+    elif isinstance(control, NumberInput):
         widget = shown = (w.IntText if isinstance(value, int) else w.FloatText)(
             value=value, **({"step": control.step} if control.step else {}))
-    elif isinstance(control, Text):
+    elif isinstance(control, TextInput):
         widget = shown = w.Text(value=value)
     else:
         raise TypeError(f"no notebook input for {type(control).__name__}")

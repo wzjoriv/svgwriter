@@ -1,4 +1,4 @@
-"""Project themes (``[themes]`` and ``ThemeChoice``), assets resolved from the project root, ``Project.current``
+"""Project themes (``[themes]`` and ``ThemePicker``), assets resolved from the project root, ``Project.current``
 and expected export losses."""
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import svgwriter as svg
 ROWS = svg.Project.current().asset("data", "rows.csv")
 
 
-@svg.widgets.controls(theme=svg.widgets.ThemeChoice(), label=svg.widgets.Text())
+@svg.widgets.controls(theme=svg.widgets.ThemePicker(), label=svg.widgets.TextInput())
 def build(doc, *, theme=None, label="hi"):
     if theme is not None:
         doc.theme = theme
@@ -51,7 +51,7 @@ def test_themes_table_and_theme_choice(tmp_path: Path) -> None:
     assert list(project.themes) == ["light", "dark"] and project.theme_name == "light"
     assert project.themes["dark"].palette["primary"].hex == "#123456"
     controls = project.controls()
-    assert isinstance(controls["theme"], svg.widgets.ThemeChoice)
+    assert isinstance(controls["theme"], svg.widgets.ThemePicker)
     assert controls["theme"].labels == ("light", "dark") and controls["theme"].initial == "light"
     plain = project.build()[0].read_text(encoding="utf-8")
     dark = project.build(values={"theme": "dark"})[0].read_text(encoding="utf-8")
@@ -66,8 +66,8 @@ def test_theme_defaults_to_first_of_themes_and_bad_entries(tmp_path: Path) -> No
     assert project.config.theme == "paper" and project.theme_name == "paper"
     with project:
         with pytest.raises(ProjectError, match="no theme 'night' in \\[themes\\]"):
-            svg.widgets.ThemeChoice(["paper", "night"])
-        assert svg.widgets.ThemeChoice(["mono"]).initial == "mono"
+            svg.widgets.ThemePicker(["paper", "night"])
+        assert svg.widgets.ThemePicker(["mono"]).initial == "mono"
     (root / "svgwriter.toml").write_text('[themes]\npaper = 3\n', encoding="utf-8")
     with pytest.raises(ProjectError, match="themes.paper is a theme file"):
         svg.Project.load(root)
@@ -154,7 +154,7 @@ def test_project_theme_property(tmp_path: Path) -> None:
 def test_draw_and_explore_use_size_theme_and_controls(tmp_path: Path) -> None:
     project = _project(tmp_path / "kit")
     with project:
-        @svg.widgets.controls(theme=svg.widgets.ThemeChoice(), ink=svg.widgets.ColorPicker())
+        @svg.widgets.controls(theme=svg.widgets.ThemePicker(), ink=svg.widgets.ColorPicker())
         def page(doc, *, theme=None, ink="#ff0000"):
             if theme is not None:
                 doc.theme = theme

@@ -18,7 +18,7 @@ What it shows:
   `+` and `Enter` span two rows), each keycap is a one-cell `Grid` whose background is the cap's sides and
   whose child is the top face, a `VStack` of legends, so every cap stretches to its cell and keeps its
   shading. The case stacks the badge strip above the key well.
-- `@svg.widgets.controls` with `ThemeChoice`, `Segmented`, `Dropdown`, `Swatches`, `Slider`, `Toggle`,
+- `@svg.widgets.controls` with `ThemePicker`, `Segmented`, `Dropdown`, `SwatchPicker`, `Slider`, `Toggle`,
   `ColorPicker` and `Text`; the function's keyword defaults are the starting values, so no control repeats one.
 - Theme files listed under `[themes]` in `svgwriter.toml` (`theme.toml`, `theme-dark.toml`, and
   `theme-retro.toml`, which extends `theme.toml`) for the case and keycap colours, a glow

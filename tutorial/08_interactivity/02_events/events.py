@@ -31,8 +31,8 @@ doc
 # plays them by itself.
 
 # %%
-lamp.animate.on("click", on).tween("opacity", 0.25, 1, 0.4)
-lamp.animate.on("click", off).tween("opacity", 1, 0.25, 0.4)
+lamp.animate.on("click", on).tween("opacity", 0.25, 1, duration=0.4)
+lamp.animate.on("click", off).tween("opacity", 1, 0.25, duration=0.4)
 print(len(lamp.children), "animations wait for clicks")
 
 # %% [markdown]
@@ -52,10 +52,10 @@ print(svg.registry.interaction.list())
 # "On" at 1 second the lamp is lit at 2 seconds; and a click on "Off" at 2 seconds puts it out again.
 
 # %%
-frames = [doc.at(0.5),
-          doc.at(0.5, events=[(on.center, "mousemove", 0.2)]),
-          doc.at(2, events=[(on, "click", 1)]),
-          doc.at(3, events=[(on, "click", 1), (off, "click", 2)])]
+frames = [doc.snapshot(0.5),
+          doc.snapshot(0.5, events=[(on.center, "mousemove", 0.2)]),
+          doc.snapshot(2, events=[(on, "click", 1)]),
+          doc.snapshot(3, events=[(on, "click", 1), (off, "click", 2)])]
 print([float(frame["lamp"].get("opacity")) for frame in frames])
 svg.show(*frames)
 

@@ -74,7 +74,7 @@ def visible_bbox(text: Text) -> BBox | None:
     from ...pathdata.data import PathData
 
     shown = [not any(str(element.get("visibility", "")) == HIDDEN for element in char.chain) for char in collect(text)]
-    data = sum((box.placed() for box, keep in zip(text.layout(), shown, strict=False) if keep), PathData())
+    data = sum((box.placed() for box, keep in zip(text.glyph_boxes(), shown, strict=False) if keep), PathData())
     return data.bbox if len(data) else None
 
 
@@ -158,7 +158,7 @@ class RangeEffects:
 
         The characters move onto a layer of their own (see :meth:`isolate`) and the effect styles that
         layer, which each preset returns. The built-in effects are ``fire``, ``ice``, ``smoke``, ``metal``,
-        ``wind``, ``snow``, ``neon``, ``glass``, ``embossed``, ``sticker``, ``retro_print`` and ``spotlight``;
+        ``wind``, ``snow``, ``neon``, ``glass``, ``embossed_metal``, ``sticker``, ``retro_print`` and ``spotlight_sweep``;
         every filter preset and the ones registered with :data:`svgwriter.registry.effect` appear too.
 
         Returns

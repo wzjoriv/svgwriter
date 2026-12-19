@@ -23,6 +23,7 @@ from ._layout_box import LayoutBox
 __all__ = ['LayoutChildren', 'SlotList']
 
 C = TypeVar("C", bound="Child")
+E = TypeVar("E", bound=Element)
 
 
 class SlotList(list[Element]):
@@ -185,7 +186,7 @@ class LayoutChildren(LayoutBox):
         slots[:] = kept
         return list(kept)
 
-    def move(self, item: Element, index: int) -> Self:
+    def reorder(self, item: Element, index: int) -> Self:
         """Put *item* in layout slot *index* (negative counts from the end) and return this layout.
 
         Only the position in the layout changes; the drawing order stays as it is.
@@ -217,7 +218,7 @@ class LayoutChildren(LayoutBox):
         >>> import svgwriter as svg
         >>> a, b, c = (svg.rect(0, 0, 4, 4, id=name) for name in "abc")
         >>> row = svg.HStack(a, b, c)
-        >>> _ = row.move(c, 0)
+        >>> _ = row.reorder(c, 0)
         >>> c.bbox.x, a.bbox.x, [child.id for child in row]
         (0.0, 4.0, ['a', 'b', 'c'])
         """
@@ -235,7 +236,7 @@ class LayoutChildren(LayoutBox):
         return self
 
     def box_of(self, child: Element) -> BBox:
-        """The box *child* takes up in this layout (what :attr:`measure` counts), in the layout's coordinates.
+        """The box *child* takes up in this layout (what :attr:`sizing` counts), in the layout's coordinates.
 
         Parameters
         ----------
@@ -254,21 +255,26 @@ class LayoutChildren(LayoutBox):
         >>> svg.VStack(dot).box_of(dot)
         BBox(x=0.0, y=0.0, width=4.0, height=4.0)
         """
-        box = _child_bbox(child, self.measure)
+        box = _child_bbox(child, self.sizing)
         return BBox(0.0, 0.0, 0.0, 0.0) if box is None else box
 
-    def put(self, child: Element, x: float, y: float) -> None:
-        """Move *child* so the top-left corner of its box is at ``(x, y)`` in the content box.
+    def put(self, child: E, *, x: float = 0.0, y: float = 0.0) -> E:
+        """Move *child* so the top-left corner of its box is at ``(x, y)`` in the content box, and return it.
 
-        The content box starts inside the padding, so ``put(child, 0, 0)`` is the top-left corner a
+        The content box starts inside the padding, so ``put(child)`` puts the child on the top-left corner a
         layout's content starts at.
 
         Parameters
         ----------
         child : Element
             A child of this layout.
-        x, y : float
-            The corner's place, right and down from the content box's corner.
+        x, y : float, optional
+            The corner's place, right and down from the content box's corner. Default to 0.
+
+        Returns
+        -------
+        Element
+            `child`.
 
         Examples
         --------
@@ -276,20 +282,21 @@ class LayoutChildren(LayoutBox):
         >>> class Indent(svg.Layout):
         ...     def arrange(self, children, width, height):
         ...         for child in children:
-        ...             self.put(child, 10, 0)
+        ...             self.put(child, x=10)
         ...         return 10 + max(self.box_of(c).width for c in children), max(self.box_of(c).height for c in children)
         >>> dot = svg.circle(0, 0, 2)
         >>> _ = Indent(dot, padding=3).settle()
         >>> dot.bbox.x
         13.0
         """
-        box = _child_bbox(child, self.measure)
+        box = _child_bbox(child, self.sizing)
         if box is None:
-            return
+            return child
         pad = self._pad if open_pass.get() is not None else edges(self._padding, user_scale(self))
         move(child, box, pad.left + x, pad.top + y)
+        return child
 
-    def pin(self, child: Element, point: str | Sequence[str], offset: Sequence[LayoutLength] = (0, 0)) -> Element:
+    def pin(self, child: E, point: str | Sequence[str], *, offset: Sequence[LayoutLength] = (0, 0)) -> E:
         """Float *child* on a point of this layout's box instead of laying it out, and return it.
 
         A pinned child is left out of :meth:`arrange` and of the layout's size; after arranging, its

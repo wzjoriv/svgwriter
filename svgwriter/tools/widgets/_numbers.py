@@ -13,7 +13,7 @@ from ...model.units import Length, length
 from ._constants import SLIDER_STEPS
 from ._control import Control
 
-__all__ = ["IntSlider", "Number", "RangeSlider", "Slider", "length_unit"]
+__all__ = ["NumberInput", "RangeSlider", "Slider", "length_unit"]
 
 
 def length_unit(units: str | None) -> str | None:
@@ -119,6 +119,8 @@ class Slider(_Numeric):
         drawing function receive a :class:`~svgwriter.Length` in that unit. Defaults to None.
     format : str, optional
         A format spec for the readout (``".1f"``, ``"{:.0f}°"``). Defaults to None (``:g``).
+    integer : bool, optional
+        Whole numbers only; the step defaults to 1. Defaults to False.
 
     Raises
     ------
@@ -127,7 +129,6 @@ class Slider(_Numeric):
 
     See Also
     --------
-    IntSlider : Whole numbers.
     RangeSlider : A pair of numbers.
 
     Examples
@@ -138,14 +139,18 @@ class Slider(_Numeric):
     (180.0, '120°')
     >>> svg.widgets.Slider(0, 10, units="mm").argument(2.5)
     Length(value=2.5, unit=<Unit.MM: 'mm'>)
+    >>> svg.widgets.Slider(1, 12, integer=True).initial
+    6
     """
 
     min: float | Length
     max: float | Length
     step: float | None = None
     value: float | Length | None = None
+    integer: bool = False
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "_integer", self.integer)
         _range(self)
 
     def _default(self) -> float | int:
@@ -154,33 +159,6 @@ class Slider(_Numeric):
 
     def check(self, value: Any) -> float | int:
         return self._bounded(value)
-
-
-@dataclass(frozen=True)
-class IntSlider(Slider):
-    """A whole number between two ends; the step defaults to 1.
-
-    Parameters
-    ----------
-    min, max : int
-        The ends.
-    step : int, optional
-        The increment. Defaults to 1.
-    value : int, optional
-        The starting value. Defaults to the middle, rounded down.
-
-    See Also
-    --------
-    Slider : Any number.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> svg.widgets.IntSlider(1, 12).initial
-    6
-    """
-
-    _integer = True
 
 
 @dataclass(frozen=True)
@@ -229,7 +207,7 @@ class RangeSlider(_Numeric):
 
 
 @dataclass(frozen=True)
-class Number(_Numeric):
+class NumberInput(_Numeric):
     """A typed-in number, optionally bounded; whole numbers when `value` is an int.
 
     Parameters
@@ -244,7 +222,7 @@ class Number(_Numeric):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> count = svg.widgets.Number(5, min=1)
+    >>> count = svg.widgets.NumberInput(5, min=1)
     >>> count.check(8), count.text(8)
     (8, '8')
     """
@@ -257,7 +235,7 @@ class Number(_Numeric):
     def __post_init__(self) -> None:
         object.__setattr__(self, "_integer", isinstance(self.value, int) and not isinstance(self.value, bool))
         if self.min is not None and self.max is not None and not self.min < self.max:
-            raise ValueError(f"Number needs min < max, got {self.min:g} and {self.max:g}")
+            raise ValueError(f"NumberInput needs min < max, got {self.min:g} and {self.max:g}")
         object.__setattr__(self, "value", self.check(self.value))
 
     def _default(self) -> float | int:

@@ -10,13 +10,13 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from ._animation import _resolve_renderer, animation_duration
 from ._cache import cached
 from ._constants import VIDEO_FORMATS
+from ._element import Video
+from ._footage import Footage
+from ._frames import Frame, frame_times, to_frame
 from ._write import write_frames
-from .animation import _resolve_renderer, animation_duration
-from .element import Video
-from .footage import Footage
-from .frames import Frame, frame_times, to_frame
 
 if TYPE_CHECKING:
     from ...document import Document
@@ -45,7 +45,7 @@ def video_suffix(format: str) -> str:
 
     Examples
     --------
-    >>> from svgwriter.motion.video.rendering import video_suffix
+    >>> from svgwriter.motion.video._rendering import video_suffix
     >>> video_suffix("MP4"), video_suffix(".webm")
     ('.mp4', '.webm')
     """
@@ -91,8 +91,8 @@ def render_video(document: Document, *, fps: float, duration: float | None, rend
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.motion.video.rendering import render_video
-    >>> render_video(svg.Document(8, 8), fps=4, duration=1, renderer="skia", format="mkv")
+    >>> from svgwriter.motion.video._rendering import render_video
+    >>> render_video(svg.Document(8, 8), fps=4, duration=1, renderer="raster", format="mkv")
     Traceback (most recent call last):
     ...
     ValueError: video format 'mkv' is not one of mp4, m4v, mov, webm, gif, apng

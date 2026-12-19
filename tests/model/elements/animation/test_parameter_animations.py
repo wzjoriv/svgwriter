@@ -30,7 +30,7 @@ def meter_class() -> Iterator[type[svg.Group]]:
 
 
 def _bar_width(doc: svg.Document, seconds: float, index: int = 0) -> float:
-    return float(doc.at(seconds)[index][1].get("width"))
+    return float(doc.snapshot(seconds)[index][1].get("width"))
 
 
 def _animations(element: svg.Element) -> list[svg.Element]:
@@ -59,10 +59,10 @@ def test_tweens_chain_from_where_the_last_ended(meter_class: type[svg.Group]) ->
 def test_tween_of_a_parameter_name(meter_class: type[svg.Group]) -> None:
     doc = svg.Document(100, 30)
     meter = doc.add(meter_class())
-    meter.animate.tween("value", 0, 1, 2, ease="ease-in")
+    meter.animate.tween("value", 0, 1, duration=2, ease="ease-in")
     assert _bar_width(doc, 1) < 40
     with pytest.raises(ValueError, match="tweens once"):
-        meter.animate.tween("value", 0, 1, 1, repeat=2)
+        meter.animate.tween("value", 0, 1, duration=1, repeat=2)
 
 
 def test_text_and_whole_number_parameters_switch(meter_class: type[svg.Group]) -> None:
@@ -71,7 +71,7 @@ def test_text_and_whole_number_parameters_switch(meter_class: type[svg.Group]) -
     meter.animate.label("busy", 1)
     texts = [node for node in meter.iter() if node.tag == "text"]
     assert ["".join(map(str, node.children[-1:])) for node in texts] == ["load", "busy"]
-    assert str(doc.at(0.75)[0][2].get("visibility")) == "hidden"
+    assert str(doc.snapshot(0.75)[0][2].get("visibility")) == "hidden"
 
 
 def test_freeze_false_returns(meter_class: type[svg.Group]) -> None:
@@ -116,8 +116,8 @@ def test_event_tween_of_a_parameter_and_of_an_attribute(meter_class: type[svg.Gr
     doc = svg.Document(100, 30)
     button = doc.rect(0, 0, 5, 5, id="go")
     meter = doc.add(meter_class(0.2))
-    meter.animate.on("click", button).tween("value", 0.2, 0.6, 1, begin=0.5)
-    meter.animate.on("click", button).tween("opacity", 1, 0.5, 1)
+    meter.animate.on("click", button).tween("value", 0.2, 0.6, duration=1, begin=0.5)
+    meter.animate.on("click", button).tween("opacity", 1, 0.5, duration=1)
     begins = re.findall(r'begin="([^"]+)"', doc.to_string())
     assert begins == ["go.click", "go.click"]
     assert meter.parts.bar.children[0].get("keyTimes").startswith("0;0.33")
@@ -189,7 +189,7 @@ def test_in_a_scene_the_scene_redraws_each_frame(meter_class: type[svg.Group]) -
 
     scene = Fill()
     assert not _animations(scene.meter)
-    assert float(scene.at(0.5)[0][1].get("width")) == pytest.approx(40)
+    assert float(scene.snapshot(0.5)[0][1].get("width")) == pytest.approx(40)
     assert scene.meter.value == pytest.approx(0.5)
     with warnings.catch_warnings():
         warnings.simplefilter("error")

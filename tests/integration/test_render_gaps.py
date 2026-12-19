@@ -36,7 +36,7 @@ CSS_3D = ('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect 
 def test_css_perspective_from_a_file_draws_like_the_python_api() -> None:
     doc = svg.Document.from_string(CSS_3D)
     built = svg.Document(40, 40)
-    built.rect(10, 10, 20, 20).matrix_3d = svg.Matrix3D.perspective(40) @ svg.Matrix3D.rotate_x(40)
+    built.rect(10, 10, 20, 20).matrix3d = svg.Matrix3D.perspective(40) @ svg.Matrix3D.rotate_x(40)
     built.rect(0, 0, 5, 5).translate(30, 30)
     assert np.abs(doc.rasterize() - built.rasterize()).max() < 0.02
 

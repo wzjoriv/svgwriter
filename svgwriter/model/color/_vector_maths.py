@@ -118,7 +118,7 @@ class VectorMaths:
         result = numpy_operation(theirs, mine) if reflected else numpy_operation(mine, theirs)
         return _vector_module().vector(np.array(result, dtype=float), colors._alpha, colors.space)
 
-    def clip(self) -> Color:
+    def clamp(self) -> Color:
         colors = cast("Color", self)
         return _vector_module().vector(_clipped(colors.channels, colors.space), colors._alpha, colors.space)
 

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from ...._internal._typing import Opacity, Units
+from ...._internal._typing import CoordinateUnits, Opacity
 from ...pathdata.data import BBox
 from .._behavior import (
     ConditionalAttributes,
@@ -95,8 +95,8 @@ class Pattern(
     def __init__(
         self,
         *children: Child,
-        pattern_units: Units | None = None,
-        pattern_content_units: Units | None = None,
+        pattern_units: CoordinateUnits | None = None,
+        pattern_content_units: CoordinateUnits | None = None,
         x: LengthLike | None = None,
         y: LengthLike | None = None,
         width: LengthLike | None = None,

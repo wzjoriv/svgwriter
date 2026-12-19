@@ -16,7 +16,7 @@ from ...model.elements.shapes import Path, Rect
 from ._constants import AXIS_GAP, NOTE_ARROW, NOTE_CLEAR, NOTE_HEAD, NOTE_HEAD_ANGLE, NOTE_OFFSET
 from ._data import times_of
 from ._frame import Axes, Frame, locate
-from ._plot import Layer
+from ._plot import PlotLayer
 from ._scale import seconds
 from ._style import font_size, role, text
 
@@ -42,7 +42,7 @@ def _one(x: Any, y: Any, owner: str) -> None:
         raise ValueError(f"{owner} takes x= or y=, not both or neither")
 
 
-class Annotation(Layer):
+class Annotation(PlotLayer):
     """What annotation layers share: no series, nothing drawn outside a :class:`Plot`.
 
     Examples

@@ -73,11 +73,11 @@ for index in range(len(word)):
 ramp
 
 # %% [markdown]
-# Measure before you draw: `face.measure(text, size)` gives the width of a line, so you can check it fits.
+# Measure before you draw: `face.measure(text, font_size=size)` gives the width of a line, so you can check it fits.
 
 # %%
 face = svg.Typeface(FAMILY).face()
-print(f"'River' at 28 is {face.measure('River', 28):.1f} units wide")
+print(f"'River' at 28 is {face.measure('River', font_size=28):.1f} units wide")
 
 # %% [markdown]
 # The specimen: the font's name, its axes and the three drawings above stacked on one page, every piece a few

@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from ..._internal._component import component
 from ..elements import Path, Rect
 from ..elements.core import Element
-from ._box import Box
 from ._constants import (
     CALLOUT_PADDING,
     CALLOUT_RADIUS,
@@ -22,6 +21,7 @@ from ._constants import (
 from ._corners import is_per_corner, is_per_side
 from ._layout_box import single_length, style_box
 from ._lengths import resolve
+from ._overlay import Overlay
 from ._pins import point_name
 from ._text import TextBlock
 
@@ -33,11 +33,11 @@ __all__ = ["Callout"]
 
 
 @component("callout")
-class Callout(Box):
+class Callout(Overlay):
     """A speech bubble: its content in a padded box whose outline runs out to a tail, as one path.
 
     The content is text (a string becomes a :class:`TextBlock`, which wraps when the callout has a `width`
-    or `max_width`) or any elements, layered and aligned like a :class:`Box`. The bubble is the callout's
+    or `max_width`) or any elements, layered and aligned like an :class:`Overlay`. The bubble is the callout's
     :attr:`~Layout.box`: it sizes to the content plus padding and is drawn again when the content or the
     tail changes. The tail's tip sits at a point of the box (`tail`) moved by `tail_offset`, so it follows the
     box as it grows. See :class:`Layout` for the size options and the box parameters.
@@ -61,10 +61,10 @@ class Callout(Box):
         Space between the outline and the content. Defaults to 8.
     fill : str, Color or paint, optional
         Bubble fill. Defaults to the theme's ``"surface"`` role.
-    radius : length, optional
+    corner_radius : length, optional
         Corner radius of the box. Defaults to 8.
     **kwargs
-        `stroke`, `stroke_width`, `shadow`, `align`, `width`, `max_width` and the other :class:`Box` and
+        `stroke`, `stroke_width`, `shadow`, `align`, `width`, `max_width` and the other :class:`Overlay` and
         ``<g>`` arguments.
 
     Examples
@@ -85,7 +85,7 @@ class Callout(Box):
 
     _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
         "shape": ("shape", CALLOUT_SHAPE), "tail": ("tail", CALLOUT_TAIL), "tail_offset": ("tail_offset", None),
-        "padding": ("padding", CALLOUT_PADDING), "radius": ("_bubble_radius", CALLOUT_RADIUS)}
+        "padding": ("padding", CALLOUT_PADDING), "corner_radius": ("_bubble_radius", CALLOUT_RADIUS)}
 
     def __init__(
         self,
@@ -95,14 +95,14 @@ class Callout(Box):
         tail_offset: Sequence[LayoutLength] | None = None,
         padding: PaddingLike = CALLOUT_PADDING,
         fill: PaintLike = "surface",
-        radius: LayoutLength | None = CALLOUT_RADIUS,
+        corner_radius: LayoutLength | None = CALLOUT_RADIUS,
         **kwargs: Any,
     ) -> None:
         self.shape = shape
         self.tail = tail
         self.tail_offset = tail_offset
         content = [TextBlock(item) if isinstance(item, str) else item for item in children]
-        super().__init__(*content, padding=padding, fill=fill, radius=radius, **kwargs)
+        super().__init__(*content, padding=padding, fill=fill, corner_radius=corner_radius, **kwargs)
 
     @property
     def shape(self) -> str | Outline:
@@ -183,7 +183,7 @@ class Callout(Box):
 
     @property
     def _bubble_radius(self) -> Any:
-        return self._box_options.get("radius")
+        return self._box_options.get("corner_radius")
 
     def _layout_parts(self) -> dict[str, Element]:
         """The bubble outline and the content (the first child)."""
@@ -212,8 +212,8 @@ class Callout(Box):
     def _build_box(self) -> None:
         """Make or restyle the bubble path (always present: a callout is its bubble)."""
         options = self._box_options
-        if is_per_corner(options.get("radius")) or is_per_side(options.get("stroke_width")):
-            raise ValueError("a callout's radius and stroke_width are one length each, the same all round")
+        if is_per_corner(options.get("corner_radius")) or is_per_side(options.get("stroke_width")):
+            raise ValueError("a callout's corner_radius and stroke_width are one length each, the same all round")
         bubble = self.box
         if bubble is None:
             bubble = Path("M0 0")
@@ -240,9 +240,9 @@ class Callout(Box):
                 ox = 0.0
             offset = (ox, oy)
         tip = (fx * width + resolve(offset[0], scale), fy * height + resolve(offset[1], scale))
-        radius = single_length(self._box_options.get("radius"))
+        corner_radius = single_length(self._box_options.get("corner_radius"))
         outline = callout(0.0, 0.0, max(width, 1e-6), max(height, 1e-6), tail=tip, shape=self._shape,
-                          corner_radius=CALLOUT_RADIUS if radius is None else resolve(radius, scale))
+                          corner_radius=CALLOUT_RADIUS if corner_radius is None else resolve(corner_radius, scale))
         d = outline.attributes.get("d")
         if rect.attributes.get("d") != d:
             rect.attributes["d"] = d

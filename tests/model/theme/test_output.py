@@ -142,6 +142,6 @@ def test_state_sheet_reopens() -> None:
 def test_hover_interactions_resolve_theme_values() -> None:
     doc = svg.Document(60, 30, theme="dark")
     doc.rect(0, 0, 20, 20, id="a").interact.hover(fill="{palette.accent}")
-    doc.rect(30, 0, 20, 20, id="b").interact.highlight(color="{palette.primary}")
+    doc.rect(30, 0, 20, 20, id="b").interact.highlight(stroke="{palette.primary}")
     out = doc.to_string()
     assert "#a:hover { fill:#b45309 !important }" in out and "#b:hover { stroke:#99f6e4 !important" in out

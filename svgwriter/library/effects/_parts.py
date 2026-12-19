@@ -60,7 +60,7 @@ def fit(element: Element) -> Fit:
     element by the shorter side of its bounding box (the longer one for a line), as if it were a glyph that tall.
     """
     text = loaded_instance(element, "svgwriter.model.elements.text._text", "Text")
-    box = element.local_visible_bbox if text else element.local_bbox
+    box = element._local_visible_bbox if text else element.local_bbox
     extent = 0.0 if box is None else box.height if text else         min(box.width, box.height) or max(box.width, box.height)
     if box is None or extent <= 0:
         return Fit(1.0, {"x": REGION_MARGIN, "y": REGION_MARGIN, "width": REGION_EXTENT, "height": REGION_EXTENT})

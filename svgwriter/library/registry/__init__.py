@@ -1,13 +1,13 @@
 """Registries of presets, one per kind, each preset found by name.
 
 Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
-effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape_3d``) and
+effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape3d``) and
 materials register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
 (``svg.registry.profile(name, path)``), events by a call
-(``svg.registry.event(name, svg="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
+(``svg.registry.event(name, svg_event="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
 components (``svg.registry.component``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
 taken name raises an error naming its owner, built-in presets included; ``replace=True`` replaces one on
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogs
@@ -21,7 +21,7 @@ Example
 >>> import svgwriter as svg
 >>> @svg.registry.animation
 ... def lift(motion: svg.Motion, *, height: float = 8) -> svg.Motion:
-...     return motion.move_by(0, -height)
+...     return motion.translate(0, -height)
 >>> _ = svg.rect(0, 0, 4, 4).animate.lift(height=2)
 >>> "lift" in svg.registry.animation.list()
 True
@@ -34,10 +34,8 @@ from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal import _presets
 from ..._internal._component import COMPONENTS as _COMPONENTS
-from ..._internal._presets import Event
 from ...model.color import PROFILES as _PROFILES
 from ...model.color import SPACES as _SPACES
-from ...model.color import Space
 
 animation: Final = _presets.ANIMATIONS
 shape: Final = _presets.SHAPES
@@ -56,33 +54,32 @@ converter: Final = _presets.CONVERTERS
 component: Final = _COMPONENTS
 color_space: Final = _SPACES
 profile: Final = _PROFILES
-shape_3d: Final = _presets.SHAPES_3D
+shape3d: Final = _presets.SHAPES3D
 material: Final = _presets.MATERIALS
 
 if TYPE_CHECKING:
+    from ..._internal._registry import Registry
     from ...formats import FormatRegistry
     from ...model.theme.theme import THEMES as theme
-    from ...motion.video.animation import RENDERERS as renderer
+    from ...motion.video._animation import RENDERERS as renderer
     from ...tools.clipboard import ClipboardFormats
-    from ...tools.project import ProjectPresets
+    from ...tools.project import Preset
     from ..paths import OUTLINES as callout
 
     format: FormatRegistry  # noqa: A001
     clipboard_format: ClipboardFormats
-    project_preset: ProjectPresets
+    project_preset: Registry[Preset]
 
 _LAZY: Final = {
     "format": ("svgwriter.formats._format", "FORMATS"),
     "theme": ("svgwriter.model.theme.theme", "THEMES"),
-    "renderer": ("svgwriter.motion.video.animation", "RENDERERS"),
+    "renderer": ("svgwriter.motion.video._animation", "RENDERERS"),
     "callout": ("svgwriter.library.paths", "OUTLINES"),
     "clipboard_format": ("svgwriter.tools.clipboard._format", "CLIPBOARD_FORMATS"),
     "project_preset": ("svgwriter.tools.project._presets", "PROJECT_PRESETS"),
 }
 
 __all__ = [
-    "Event",
-    "Space",
     "animation",
     "callout",
     "clipboard_format",
@@ -105,13 +102,16 @@ __all__ = [
     "project_preset",
     "renderer",
     "shape",
-    "shape_3d",
+    "shape3d",
     "size",
     "theme",
 ]
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+_MOVED = {"Event": "Event", "Space": "ColorSpaceDefinition"}
+"""Entry classes that live in ``svg.types``, for the error naming their place."""
 
 
 def __getattr__(name: str) -> Any:
@@ -121,7 +121,11 @@ def __getattr__(name: str) -> Any:
 
         module_name, attribute = _LAZY[name]
         return getattr(importlib.import_module(module_name), attribute)
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    import difflib
+
+    close = difflib.get_close_matches(name, __all__, n=1)
+    hint = f"; it is svg.types.{_MOVED[name]}" if name in _MOVED else f"; did you mean {close[0]!r}?" if close else ""
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}{hint}")
 
 
 __dir__ = _public_dir(globals(), _LAZY)

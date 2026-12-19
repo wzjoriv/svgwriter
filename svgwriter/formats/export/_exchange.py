@@ -32,7 +32,7 @@ def export(document: Document | Sequence[Document], format: str, *, seconds: flo
         A registered format name or an extension such as ``".pdf"``.
     seconds : float, optional
         Export the SMIL animation frame at this many seconds (see
-        :meth:`Document.at`) instead of the document as written. Defaults to
+        :meth:`Document.snapshot`) instead of the document as written. Defaults to
         None, which keeps animations (formats without animation draw the
         document as written and report the animations dropped).
     **options
@@ -76,8 +76,8 @@ def _frames(exporter: Format, document: Document | Sequence[Document], seconds: 
             several = ", ".join(name for name in FORMATS.writers() if FORMATS.get(name).multipage)
             raise ValueError(f"the {exporter.name} format holds one document; save or export each on its own, "
                              f"or several to one file of a multi-page format: {several}")
-        return [page.at(seconds) if seconds is not None else page for page in document]
-    return document.at(seconds) if seconds is not None else document
+        return [page.snapshot(seconds) if seconds is not None else page for page in document]
+    return document.snapshot(seconds) if seconds is not None else document
 
 
 def save(document: Document | Sequence[Document], path: str | os.PathLike[str], format: str | None = None, *,
@@ -175,7 +175,7 @@ def load(path: str | os.PathLike[str], format: str | None = None, **options: Any
     Notes
     -----
     Without *format*, a file with no or an unknown extension is read in the format its content shows
-    (``svg.formats.identify``). A known extension selects its format, unless the content carries another
+    (``svg.formats.detect``). A known extension selects its format, unless the content carries another
     format's signature: then that format reads it, with a warning, since a renamed file is more likely
     than content that lies.
 
@@ -238,7 +238,7 @@ def read_file(path: str | os.PathLike[str], format: str | None = None) -> tuple[
         found = FORMATS.detect(data)
         if found is None and suffix:
             FORMATS.reader(path)
-        return found or FORMATS.identify(data), data
+        return found or FORMATS._identify(data), data
     if named.recognizes(data):
         return named, data
     found = FORMATS.detect(data)

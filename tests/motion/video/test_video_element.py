@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
-from svgwriter.motion.video.animation import animation_duration
+from svgwriter.motion.video._animation import animation_duration
 
 needs_ffmpeg = pytest.mark.ffmpeg
 RED = svg.FeColorMatrix(type="matrix", values="0 0 0 0 1  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0")
@@ -33,7 +33,7 @@ class TestArrays:
         doc = svg.Document(32, 16)
         video = doc.video(svg.Footage.from_array(_ramp(), fps=6), start=0.5)
         assert video.time == 0.5 and _level(video) == 0.3
-        assert _level(doc.at(1.0).root.find(svg.Video)) == 0.8
+        assert _level(doc.snapshot(1.0).root.find(svg.Video)) == 0.8
         assert video.time == 0.5
 
     def test_holds_or_loops_at_the_end(self):
@@ -41,15 +41,15 @@ class TestArrays:
         held, looped = svg.Document(32, 16), svg.Document(32, 16)
         held.video(footage)
         looped.video(footage, loop=True)
-        assert _level(held.at(2.5).root.find(svg.Video)) == 1.0
-        assert _level(looped.at(2.5).root.find(svg.Video)) == 0.3
+        assert _level(held.snapshot(2.5).root.find(svg.Video)) == 1.0
+        assert _level(looped.snapshot(2.5).root.find(svg.Video)) == 0.3
 
     def test_paused_video_shows_its_time(self):
         doc = svg.Document(32, 16)
         video = doc.video(svg.Footage.from_array(_ramp(), fps=6), autoplay=False, time=1.0)
-        assert _level(doc.at(0.0).root.find(svg.Video)) == 0.5
+        assert _level(doc.snapshot(0.0).root.find(svg.Video)) == 0.5
         video.time = 0
-        assert _level(doc.at(1.5).root.find(svg.Video)) == 0.0
+        assert _level(doc.snapshot(1.5).root.find(svg.Video)) == 0.0
 
     def test_without_a_file_writes_the_poster(self):
         doc = svg.Document(32, 16)
@@ -104,7 +104,7 @@ class TestFiles:
         reopened = svg.Document.from_string(text)
         assert isinstance(reopened.root.find(svg.Video), svg.Video)
         with pytest.warns(UserWarning, match="poster"):
-            frame = reopened.at(0.5)
+            frame = reopened.snapshot(0.5)
         assert frame.root.find(svg.Image) is not None
 
     def test_video_output_plays_through_the_filter(self, folder):

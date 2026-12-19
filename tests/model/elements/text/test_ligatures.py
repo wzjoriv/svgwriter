@@ -41,7 +41,7 @@ def _text(family, **kwargs):
 
 
 def _end(text):
-    boxes = text.layout()
+    boxes = text.glyph_boxes()
     return boxes[-1].x + boxes[-1].advance
 
 
@@ -67,7 +67,7 @@ def test_an_unknown_keyword_is_refused():
 
 
 def test_ligatures_join_letters_into_one_glyph(family):
-    joined = _text(family, font_variant_ligatures="normal").layout()
+    joined = _text(family, font_variant_ligatures="normal").glyph_boxes()
     starts = [index for index, box in enumerate(joined) if box.ligature is not None]
     assert starts and {joined[index].char for index in starts} == {"f"}
     assert all(len(box.ligature.text) > 1 for box in joined if box.ligature is not None)
@@ -80,24 +80,24 @@ def test_ligatures_join_letters_into_one_glyph(family):
 @pytest.mark.parametrize("style", [{}, {"font_variant_ligatures": "none"},
                                    {"font_variant_ligatures": "normal", "letter_spacing": 2}])
 def test_without_ligatures_the_layout_is_letter_by_letter(family, style):
-    boxes = _text(family, **style).layout()
+    boxes = _text(family, **style).glyph_boxes()
     assert all(box.ligature is None for box in boxes) and all(box.advance > 0 for box in boxes)
 
 
 def test_ligatures_inherit_and_keep_kerning_switch(family):
     text = _text(family)
     svg.Group(text, style="font-variant-ligatures: normal")
-    assert any(box.ligature is not None for box in text.layout())
+    assert any(box.ligature is not None for box in text.glyph_boxes())
     assert any(box.ligature is not None for box in _text(family, font_variant_ligatures="normal",
-                                                          font_kerning="none").layout())
+                                                          font_kerning="none").glyph_boxes())
 
 
 def test_measuring_and_outlines_follow_the_keyword(family):
-    width = text_width(SAMPLE, family, 40, font_variant_ligatures="normal")
+    width = text_width(SAMPLE, font_family=family, font_size=40, font_variant_ligatures="normal")
     assert width == pytest.approx(_end(_text(family, font_variant_ligatures="normal")) - 10)
-    assert width < text_width(SAMPLE, family, 40)
-    joined = text_outline(SAMPLE, font_family=family, size=40, font_variant_ligatures="normal").bbox
-    plain = text_outline(SAMPLE, font_family=family, size=40).bbox
+    assert width < text_width(SAMPLE, font_family=family, font_size=40)
+    joined = text_outline(SAMPLE, font_family=family, font_size=40, font_variant_ligatures="normal").bbox
+    plain = text_outline(SAMPLE, font_family=family, font_size=40).bbox
     assert joined is not None and plain is not None and joined.width < plain.width
 
 

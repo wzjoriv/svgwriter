@@ -37,7 +37,7 @@ if TYPE_CHECKING:
 def _frames(document: Document, fps: float, duration: float | None, **options: Any) -> list[Any]:
     """Every frame of the SMIL animation as uint8 RGBA, or an empty list when nothing animates."""
     from ...._internal._codecs._rgba import to_uint8
-    from ....motion.video.animation import animation_duration, frame_times
+    from ....motion.video import animation_duration, frame_times
     from ....ops.parallel import rasterize_many
 
     processes = options.pop("processes", 1)
@@ -47,8 +47,8 @@ def _frames(document: Document, fps: float, duration: float | None, **options: A
     if isinstance(options.get("pixels"), int):
         options["pixels"] = (options["pixels"], options["pixels"])
     if processes == 1:
-        return [to_uint8(document.at(seconds).rasterize(**options)) for seconds in frame_times(fps, length)]
-    snapshots = [document.at(seconds) for seconds in frame_times(fps, length)]
+        return [to_uint8(document.snapshot(seconds).rasterize(**options)) for seconds in frame_times(fps, length)]
+    snapshots = [document.snapshot(seconds) for seconds in frame_times(fps, length)]
     return rasterize_many(snapshots, processes=processes, dtype="uint8", **options)
 
 
@@ -173,7 +173,7 @@ def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int
     from ...._internal._codecs._gif import encode_gif, encode_gif_animation
     from ...._internal._codecs._rgba import to_uint8
     from ....model.elements.animation import AnimationElement
-    from ....motion.video.animation import animation_duration
+    from ....motion.video import animation_duration
 
     del quality
     if dpi is not None:
@@ -298,7 +298,7 @@ def read_image(data: bytes) -> Document:
 
     See Also
     --------
-    svgwriter.formats.export.export : Rasterize a document to a PNG.
+    svgwriter.Document.export : Rasterize a document to a PNG.
 
     Examples
     --------

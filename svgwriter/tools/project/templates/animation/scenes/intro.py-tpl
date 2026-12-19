@@ -27,5 +27,5 @@ class Intro(svg.Scene):
         dots.animate.stagger("rise", step=0.15, height=40, duration=1.2)
         self.bar = doc.rect(MARGIN, 560, 0, 12, rx=6).as_role("shape")   # kept, so update can grow it
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         self.bar.width = (self.width - 2 * MARGIN) * seconds / self.duration

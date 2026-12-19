@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, Any, Concatenate, Final, Generic, ParamSpec, T
 from ...._internal._component_state import constructor_signature
 
 if TYPE_CHECKING:
-    from ....motion.video.element import Video
+    from ....motion.video import Video
     from ..filters import Filter
     from ..paint import ClipPath, LinearGradient, Marker, Mask, Pattern, RadialGradient
     from ..shapes import Circle, Connector, Ellipse, Line, Path, Polygon, Polyline, Rect
@@ -34,7 +34,7 @@ PLACED: Final = {
     "line": ("shapes", "Line"), "polyline": ("shapes", "Polyline"), "polygon": ("shapes", "Polygon"),
     "path": ("shapes", "Path"), "connector": ("shapes", "Connector"), "text": ("text", "Text"), "group": ("structure", "Group"),
     "link": ("structure", "A"), "switch": ("structure", "Switch"), "use": ("structure", "Use"),
-    "image": ("structure", "Image"), "video": ("svgwriter.motion.video.element", "Video"),
+    "image": ("structure", "Image"), "video": ("svgwriter.motion.video", "Video"),
 }
 DEFINED: Final = {
     "linear_gradient": ("paint", "LinearGradient"), "radial_gradient": ("paint", "RadialGradient"),
@@ -146,7 +146,7 @@ class ElementFactory:
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(100, 100)
-        >>> doc.paths.rounded_rect(10, 10, 80, 40, radius=8).parent is doc.root
+        >>> doc.paths.rounded_rect(10, 10, 80, 40, corner_radius=8).parent is doc.root
         True
         """
         from ._adding import AddedPaths

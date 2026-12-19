@@ -101,9 +101,9 @@ def test_font_keyword_sets_the_family():
 
 def test_measure_uses_the_shaped_advance(family):
     typeface = svg.Typeface.from_files(*family, name="SvgwMeasure")
-    assert typeface.measure("AA", 100) == pytest.approx(100)
-    assert typeface.measure("AA", 100, weight=BOLD) == pytest.approx(140)
-    assert typeface.face(style="italic").measure("A", 50) == pytest.approx(30)
+    assert typeface.measure("AA", font_size=100) == pytest.approx(100)
+    assert typeface.measure("AA", font_size=100, weight=BOLD) == pytest.approx(140)
+    assert typeface.face(style="italic").measure("A", font_size=50) == pytest.approx(30)
 
 
 def test_metrics_come_from_the_font(family):
@@ -152,12 +152,12 @@ def test_embed_fonts_writes_only_the_used_faces(family):
     assert doc.embed_fonts(typeface) is None
     doc.text("A", x=0, y=40, font=typeface, font_weight="bold")
     doc.text("A", x=0, y=80, font_family=f"{typeface}, serif", font_weight=800)
-    doc.style(".note { font-family: SvgwEmbed; font-style: italic }")
+    doc.add_style(".note { font-family: SvgwEmbed; font-style: italic }")
     doc.text("A", x=0, y=90, class_="note")
     assert [(face.weight[0], face.style) for face in doc.used_faces(typeface)] == [(700, "normal"), (400, "italic")]
     style = doc.embed_fonts()
     assert style.css.count("@font-face") == 2
-    assert svg.Document.from_string(doc.to_string()).render_png()
+    assert svg.Document.from_string(doc.to_string()).export("png")
 
 
 def test_embed_fonts_sees_theme_roles(family):
@@ -194,14 +194,14 @@ def test_installed_families_and_errors():
 def test_family_names_are_quoted_when_css_needs_it():
     typeface = svg.Typeface.from_files(_font("Svgw 2 Faces"))
     assert str(typeface) == "'Svgw 2 Faces'"
-    assert svg.ops.text_width("A", str(typeface), 100) == pytest.approx(50)
+    assert svg.ops.text_width("A", font_family=str(typeface), font_size=100) == pytest.approx(50)
 
 
 def test_theme_files_accept_font_files(tmp_path, family):
     path = tmp_path / "brand.toml"
     path.write_text(f'name = "brand"\n[fonts]\nfamily = ["{family[0].name}", "{family[1].name}"]\n',
                     encoding="utf-8")
-    theme = svg.Theme.load(path)
+    theme = svg.Theme.open(path)
     assert isinstance(theme.fonts.family, svg.Typeface) and len(theme.fonts.family) == 2
     assert theme.fonts.lookup("family") == "SvgwProbe"
     assert f'family = ["{family[0].name}", "{family[1].name}"]' in theme.to_toml()
@@ -249,7 +249,7 @@ def test_collections_load_every_face():
     bundle.save(buffer)
     typeface = svg.Typeface.from_files(buffer.getvalue())
     assert [face.weight[0] for face in typeface] == [REGULAR, BOLD]
-    assert typeface.measure("A", 100, weight=BOLD) == pytest.approx(70)
+    assert typeface.measure("A", font_size=100, weight=BOLD) == pytest.approx(70)
     single = skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(typeface.face(BOLD).data))
     assert single.fontStyle().weight() == BOLD
     from svgwriter._internal._typography._sfnt import collection_member

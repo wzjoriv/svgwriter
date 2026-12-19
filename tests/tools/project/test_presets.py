@@ -188,7 +188,7 @@ def _contrasts(doc: svg.Document) -> dict[str, float]:
     def color(pixels: np.ndarray) -> svg.Color:
         return svg.Color.from_string("#" + "".join(f"{round(float(v) * 255):02x}" for v in pixels))
 
-    doc = svg.Document.from_string(doc.at(60).to_string())   # every animation settled
+    doc = svg.Document.from_string(doc.snapshot(60).to_string())   # every animation settled
     full = doc.rasterize(background="white")
     found: dict[str, float] = {}
     for text in doc.root.find_all(svg.Text):
@@ -238,7 +238,7 @@ def test_logo_writes_icon_sizes_and_a_themed_manifest(tmp_path: Path) -> None:
     manifest = json.loads(written["brand.webmanifest"].read_text(encoding="utf-8"))
     assert manifest["name"] == manifest["short_name"] == "brand"
     assert {icon["sizes"] for icon in manifest["icons"]} == {"any", "16x16", "32x32", "180x180", "192x192", "512x512"}
-    theme = svg.Theme.load(project.root / "theme.toml")
+    theme = svg.Theme.open(project.root / "theme.toml")
     assert manifest["theme_color"] == str(theme.palette["primary"])
 
 

@@ -97,7 +97,7 @@ A few things stay put: text nodes, and children that are not drawn (`<defs>`, `<
 `<desc>`, `<metadata>`), so `to_back()` never moves anything in front of the definitions. In a layout
 group (`HStack`, `VStack`, `Grid`, ...), these methods change only the drawing order: the child keeps
 its place in the row or grid, and the frame's background stays behind everything. Use
-`stack.move(child, index)` to change the place (see the [layout guide](layout.md)). Moving an element
+`stack.reorder(child, index)` to change the place (see the [layout guide](layout.md)). Moving an element
 that has no parent, or swapping an element with one it contains, raises `ValueError`.
 
 ## Definitions
@@ -176,15 +176,15 @@ print(strip.root.width, strip.root.height)        # 40.0 20.0
 
 ### Out to Python objects
 
-`doc.to(name, **options)` goes the other way:
+`doc.to_object(name, **options)` goes the other way:
 
 | Call | Gives |
 | --- | --- |
-| `doc.to("numpy", scale=2)` | a float32 RGBA array (the options of `doc.rasterize`) |
-| `doc.to("matplotlib")` | a new `Figure` sized to the document, the drawing on it as vector artists (needs matplotlib) |
-| `doc.to("pil")` | a `PIL.Image` in RGBA (needs pillow) |
-| `doc.to("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
-| `doc.to("shapely", tolerance=0.1)` | one shapely geometry of every shape (needs `pysvgwriter[geo]`) |
+| `doc.to_object("numpy", scale=2)` | a float32 RGBA array (the options of `doc.rasterize`) |
+| `doc.to_object("matplotlib")` | a new `Figure` sized to the document, the drawing on it as vector artists (needs matplotlib) |
+| `doc.to_object("pil")` | a `PIL.Image` in RGBA (needs pillow) |
+| `doc.to_object("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
+| `doc.to_object("shapely", tolerance=0.1)` | one shapely geometry of every shape (needs `pysvgwriter[geo]`) |
 
 ### Drawing onto targets
 
@@ -204,7 +204,7 @@ surface = skia.Surface(80, 40)
 canvas = surface.getCanvas()
 canvas.scale(2, 2)
 strip.draw_on(canvas)
-picture = strip.to("skia")                        # the same drawing, recorded
+picture = strip.to_object("skia")                        # the same drawing, recorded
 ```
 
 On matplotlib axes, shapes become `PathPatch` artists with their fill, stroke, opacity, dashes, caps and
@@ -226,12 +226,12 @@ artists = badge.draw_on(ax, extent=(1.5, 2.5, 8.5, 10))
 fig.savefig("plot.pdf")                           # the badge stays vector
 ```
 
-`doc.to("matplotlib")` makes the figure for you: it is as large as the document (a physical size such as
+`doc.to_object("matplotlib")` makes the figure for you: it is as large as the document (a physical size such as
 `210 * svg.mm` stays in inches, plain user units count 100 per inch) and the drawing sits on the figure itself,
 in figure fractions, with no axes (`fig.axes` is empty). It takes `keep_aspect=`, `zorder=`, `fallback=` and `dpi=` like `draw_on`:
 
 ```python
-fig = badge.to("matplotlib")
+fig = badge.to_object("matplotlib")
 fig.savefig("badge.pdf")                          # vector
 ```
 
@@ -242,7 +242,7 @@ named in one `ExportLossWarning`.
 
 Add a converter of your own by decorating a `svg.Converter` subclass with `@svg.registry.converter` (see
 [Formats, converters and renderers](extending/formats.md)); one that overrides `draws_on(target)` and `draw_on(document, target, **options)`
-adds a target to `doc.draw_on`. For an element, `svg.Document.from_object(element).to("pil")` makes a picture
+adds a target to `doc.draw_on`. For an element, `svg.Document.from_object(element).to_object("pil")` makes a picture
 of just that element.
 
 ### Your own classes
@@ -279,7 +279,7 @@ doc.add(Badge()).translate(150, 10).scale(0.5)
 
 ### matplotlib, both ways
 
-`doc.to("matplotlib")` makes a figure of a drawing, and `doc.draw_on(ax)` draws onto axes you already have
+`doc.to_object("matplotlib")` makes a figure of a drawing, and `doc.draw_on(ax)` draws onto axes you already have
 (see [Drawing onto targets](#drawing-onto-targets)), so svgwriter shapes can annotate plots and stay editable there. With `doc.add(fig)` in the other direction,
 figures and drawings move both ways.
 
@@ -292,7 +292,7 @@ negated and north stays up; `svg.geo.draw(geom, flip=False)` keeps y as it is, `
 degrees and `radius=` sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
 element id and its properties as `data-*` attributes (`name` also as the label).
 
-`doc.to("shapely")` goes back: filled shapes become polygons, unfilled strokes line strings, transforms
+`doc.to_object("shapely")` goes back: filled shapes become polygons, unfilled strokes line strings, transforms
 applied and curves flattened to within `tolerance=` user units; it takes the same `flip=` and `scale=`.
 `svg.geo.geometry(doc)` gives the same as a GeoJSON mapping without shapely.
 
@@ -304,7 +304,7 @@ road = LineString([(-10, 20), (70, 20)])
 doc = svg.Document.from_object(field)
 doc.add(road)
 doc.fit_to_content()
-print(doc.to("shapely").geom_type)                # GeometryCollection
+print(doc.to_object("shapely").geom_type)                # GeometryCollection
 print(svg.geo.draw(field, scale=2).tag)           # path
 ```
 
@@ -344,7 +344,7 @@ A layer is an `svg.Layer`, a `Group` subclass that writes a `<g>` with `inkscape
 import svgwriter as svg
 
 doc = svg.Document(100, 100)
-doc.add(svg.Layer(svg.Rect(0, 0, 100, 100, fill="navy"), name="Sky", locked=True))
+doc.add(svg.Layer(svg.Rect(0, 0, 100, 100, fill="navy"), label="Sky", locked=True))
 with doc.layer("Notes"):
     doc.text("draft", x=10, y=50)
 doc.layers["Notes"].visible = False       # hidden in Inkscape and in every export
@@ -478,7 +478,7 @@ Where the picture goes depends on where the code runs:
   to a temporary file and its path printed. `show()` never stops a script for want of a screen.
 
 `seconds=` shows one moment of an animation as a still (`doc.show(seconds=1.5)`), the frame
-`doc.at(1.5)` draws. `window=True` opens a desktop window with the picture as PNG instead of the browser;
+`doc.snapshot(1.5)` draws. `window=True` opens a desktop window with the picture as PNG instead of the browser;
 it needs Tk (`python3-tk` on Debian and Ubuntu, `python-tk` on Homebrew) and blocks until the window is
 closed. `viewer=` takes any function to hand the shown document to, as tests do:
 
@@ -487,8 +487,8 @@ shown = []
 doc.show(viewer=shown.append)
 ```
 
-`show()` shows a drawing; `element.animate.show(at=2)` is different: it makes an element appear two
-seconds into its animation. For controls beside the picture, see {doc}`widgets`.
+`show()` shows a drawing; `element.animate.appear(at=2)` makes an element appear two seconds into its
+animation. For controls beside the picture, see {doc}`widgets`.
 
 ## Seeing objects in notebooks
 

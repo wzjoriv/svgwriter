@@ -251,7 +251,7 @@ def _fired(events: Iterable[tuple[EventPlace, EventLike, float]], original: Elem
     for where, event, moment in sorted(events, key=lambda item: float(item[2])):
         name = str(getattr(event, "name", event))
         try:
-            token = EVENTS.get(name).svg
+            token = EVENTS.get(name).svg_event
         except UnknownNameError:
             if not name.startswith("accessKey("):
                 raise

@@ -20,7 +20,15 @@ from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
 from ._text import GlyphBox, layout_glyphs
 
 if TYPE_CHECKING:
-    from ..types import Anchor, FontKerning, FontVariantLigatures, FontVariations, FontWeight, OpticalSizing
+    from ..types import (
+        Anchor,
+        FontKerning,
+        FontStyle,
+        FontVariantLigatures,
+        FontVariations,
+        FontWeight,
+        OpticalSizing,
+    )
 
 __all__ = [
     "GlyphBox", "glyph_shape", "layout_glyphs", "text_outline", "text_width",
@@ -40,10 +48,10 @@ def glyph_shape(char: str, font_family: str, size: float, weight: FontWeight = "
         Family name or comma-separated fallback list.
     size : float
         Font size in user units.
-    weight : int or {"normal", "bold"}, optional
+    font_weight : int or {"normal", "bold"}, optional
         Font weight. Defaults to "normal".
-    italic : bool, optional
-        Use the italic style. Defaults to False.
+    font_style : {"normal", "italic", "oblique"}, optional
+        Font style; ``"italic"`` and ``"oblique"`` use the slanted face. Defaults to "normal".
     language : str, optional
         BCP 47 language hint for font fallback. Defaults to None.
     axes : tuple of (str, float), optional
@@ -78,11 +86,11 @@ FONTS.on_change(glyph_shape.cache_clear)
 
 def text_width(
     text: str,
-    font_family: str = DEFAULT_FAMILY,
-    size: float = DEFAULT_FONT_SIZE,
     *,
-    weight: FontWeight = "normal",
-    italic: bool = False,
+    font_family: str = DEFAULT_FAMILY,
+    font_size: float = DEFAULT_FONT_SIZE,
+    font_weight: FontWeight = "normal",
+    font_style: FontStyle = "normal",
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing = "auto",
     font_kerning: FontKerning = "auto",
@@ -96,12 +104,12 @@ def text_width(
         The characters to measure.
     font_family : str, optional
         Family name or comma-separated fallback list. Defaults to "sans-serif".
-    size : float, optional
+    font_size : float, optional
         Font size in user units. Defaults to 16.0.
-    weight : int or {"normal", "bold"}, optional
+    font_weight : int or {"normal", "bold"}, optional
         Font weight. Defaults to "normal".
-    italic : bool, optional
-        Use the italic style. Defaults to False.
+    font_style : {"normal", "italic", "oblique"}, optional
+        Font style; ``"italic"`` and ``"oblique"`` use the slanted face. Defaults to "normal".
     font_variation_settings : mapping of str to float or str, optional
         Variable font axis values, as the CSS property: ``{"wght": 650, "GRAD": 50}``. Defaults to None.
     font_optical_sizing : {"auto", "none"}, optional
@@ -126,19 +134,20 @@ def text_width(
     >>> from svgwriter.ops import text_width
     >>> text_width("Hello") > text_width("Hi") > 0
     True
-    >>> text_width("AV", size=100) < text_width("AV", size=100, font_kerning="none")
+    >>> text_width("AV", font_size=100) < text_width("AV", font_size=100, font_kerning="none")
     True
     >>> text_width("office", font_variant_ligatures="normal") <= text_width("office")
     True
     """
+    italic = font_style != "normal"
     if text.isascii() and font_variant_ligatures is None:
-        axes = font_axes(font_variation_settings, font_optical_sizing, size)
-        font = resolve_font(font_family, size, weight, italic, axes)
+        axes = font_axes(font_variation_settings, font_optical_sizing, font_size)
+        font = resolve_font(font_family, font_size, font_weight, italic, axes)
         kerned = 0.0 if font_kerning == KERNING_OFF else sum(
             sum(pair_kerning(font, text[index:index + 2])) for index in range(len(text) - 1))
         return float(font.measureText(text)) + kerned
-    boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing,
-                      font_kerning, font_variant_ligatures)
+    boxes = _laid_out(text, font_family, font_size, font_weight, italic, font_variation_settings,
+                      font_optical_sizing, font_kerning, font_variant_ligatures)
     return float(boxes[-1].x + boxes[-1].advance - boxes[0].x) if boxes else 0.0
 
 
@@ -155,19 +164,19 @@ def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, ital
                    font_variant_ligatures=ligatures)
     if kerning == KERNING_OFF:
         element.set("font-kerning", kerning)
-    return element.layout()
+    return element.glyph_boxes()
 
 
 def text_outline(
     text: str,
     *,
     font_family: str = DEFAULT_FAMILY,
-    size: float = DEFAULT_FONT_SIZE,
+    font_size: float = DEFAULT_FONT_SIZE,
     x: float = 0.0,
     y: float = 0.0,
-    anchor: Anchor = "start",
-    weight: FontWeight = "normal",
-    italic: bool = False,
+    text_anchor: Anchor = "start",
+    font_weight: FontWeight = "normal",
+    font_style: FontStyle = "normal",
     font_variation_settings: FontVariations | None = None,
     font_optical_sizing: OpticalSizing = "auto",
     font_kerning: FontKerning = "auto",
@@ -184,16 +193,16 @@ def text_outline(
         The characters to outline.
     font_family : str, optional
         Family name or comma-separated fallback list. Defaults to "sans-serif".
-    size : float, optional
+    font_size : float, optional
         Font size in user units. Defaults to 16.0.
     x, y : float, optional
         Baseline position of the anchor point. Defaults to 0.0.
-    anchor : {"start", "middle", "end"}, optional
+    text_anchor : {"start", "middle", "end"}, optional
         Horizontal alignment, as ``text-anchor``. Defaults to "start".
-    weight : int or {"normal", "bold"}, optional
+    font_weight : int or {"normal", "bold"}, optional
         Font weight. Defaults to "normal".
-    italic : bool, optional
-        Use the italic style. Defaults to False.
+    font_style : {"normal", "italic", "oblique"}, optional
+        Font style; ``"italic"`` and ``"oblique"`` use the slanted face. Defaults to "normal".
     font_variation_settings : mapping of str to float or str, optional
         Variable font axis values, as the CSS property. Defaults to None.
     font_optical_sizing : {"auto", "none"}, optional
@@ -216,17 +225,17 @@ def text_outline(
     Examples
     --------
     >>> from svgwriter.ops import text_outline
-    >>> len(text_outline("Hi", size=24)) > 0
+    >>> len(text_outline("Hi", font_size=24)) > 0
     True
     >>> import svgwriter as svg
-    >>> svg.Path(text_outline("Hi", size=24), fill="navy").tag
+    >>> svg.Path(text_outline("Hi", font_size=24), fill="navy").tag
     'path'
     """
-    boxes = _laid_out(text, font_family, size, weight, italic, font_variation_settings, font_optical_sizing,
-                      font_kerning, font_variant_ligatures)
+    boxes = _laid_out(text, font_family, font_size, font_weight, font_style != "normal", font_variation_settings,
+                      font_optical_sizing, font_kerning, font_variant_ligatures)
     if not boxes:
         return PathData()
     width = boxes[-1].x + boxes[-1].advance - boxes[0].x
-    shift = Matrix.translate(x - ANCHOR_SHIFT[anchor] * width, y)
+    shift = Matrix.translate(x - ANCHOR_SHIFT[text_anchor] * width, y)
     return sum((box.placed() for box in boxes), PathData()).transformed(shift)
 

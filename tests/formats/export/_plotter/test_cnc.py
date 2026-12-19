@@ -146,10 +146,10 @@ def test_hpgl_without_page_flips_about_drawing_top():
 def layered() -> svg.Document:
     doc = svg.Document(96, 96)
     doc.rect(0, 0, 10, 10, fill="none", stroke="blue")
-    outer = doc.add(svg.Layer(svg.Rect(10, 10, 20, 20, fill="none", stroke="red"), name="Outer", locked=True))
-    outer.add(svg.Layer(svg.Circle(50, 50, 10, fill="none", stroke="green"), name="Inner"))
-    doc.add(svg.Layer(svg.Rect(60, 60, 10, 10, fill="none", stroke="black"), name="Guides", visible=False))
-    doc.add(svg.Layer(name="Spare"))
+    outer = doc.add(svg.Layer(svg.Rect(10, 10, 20, 20, fill="none", stroke="red"), label="Outer", locked=True))
+    outer.add(svg.Layer(svg.Circle(50, 50, 10, fill="none", stroke="green"), label="Inner"))
+    doc.add(svg.Layer(svg.Rect(60, 60, 10, 10, fill="none", stroke="black"), label="Guides", visible=False))
+    doc.add(svg.Layer(label="Spare"))
     return doc
 
 
@@ -158,14 +158,14 @@ def layer_strokes(doc: svg.Document) -> dict[str | None, list[str]]:
     for element in doc.root.iter():
         if element.tag == "path":
             owner = element.parent if isinstance(element.parent, svg.Layer) else None
-            found.setdefault(owner.name if owner else None, []).append(str(element.get("stroke")))
+            found.setdefault(owner.label if owner else None, []).append(str(element.get("stroke")))
     return found
 
 
 class TestLayers:
     def test_dxf_round_trip_keeps_layers(self) -> None:
         back = svg.formats.reader(".dxf").read(layered().export("dxf").encode())
-        layers = {layer.name: layer for layer in back.root.iter() if isinstance(layer, svg.Layer)}
+        layers = {layer.label: layer for layer in back.root.iter() if isinstance(layer, svg.Layer)}
         assert list(layers) == ["Outer", "Inner", "Guides", "Spare"]
         assert layers["Inner"].parent is layers["Outer"]
         assert layers["Outer"].locked and layers["Outer"].visible
@@ -193,7 +193,7 @@ class TestLayers:
         text = "\n".join(["0", "SECTION", "2", "ENTITIES", "0", "LINE", "8", "WALLS", "10", "0", "20", "0",
                           "11", "10", "21", "0", "0", "ENDSEC", "0", "EOF"])
         back = svg.formats.reader(".dxf").read(text.encode())
-        assert [layer.name for layer in back.root.iter() if isinstance(layer, svg.Layer)] == ["WALLS"]
+        assert [layer.label for layer in back.root.iter() if isinstance(layer, svg.Layer)] == ["WALLS"]
 
     def test_hpgl_pen_per_layer_skips_hidden(self) -> None:
         text = layered().export("hpgl", pens={"Outer/Inner": 5})
@@ -204,7 +204,7 @@ class TestLayers:
     def test_hpgl_layers_read_back(self) -> None:
         back = svg.formats.reader(".hpgl").read(str(layered().export("hpgl")).encode())
         assert isinstance(back, svg.Document)
-        assert [layer.name for layer in back.layers.values()] == ["Outer", "Inner"]
+        assert [layer.label for layer in back.layers.values()] == ["Outer", "Inner"]
         assert [e.tag for e in back if not isinstance(e, svg.Layer)] == ["path"]
 
     def test_gcode_pass_per_layer(self) -> None:
@@ -230,9 +230,9 @@ class TestLayers:
 @pytest.mark.parametrize("mode", ["mill", "laser"])
 def test_gcode_feed_is_modal(mode):
     doc = svg.Document(10, 10)
-    doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), name="Fast"))
+    doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), label="Fast"))
     doc.add(svg.Layer(svg.Rect(1, 1, 5, 5, stroke="black", fill="none"), svg.Circle(5, 5, 2, stroke="black", fill="none"),
-                      name="Slow"))
+                      label="Slow"))
     lines = str(doc.export("gcode", mode=mode, feeds={"Slow": 300})).splitlines()
     feeds = [line.split(" F")[1] for line in lines if line.startswith("G1") and " F" in line]
     assert feeds == ["1000", "300"]

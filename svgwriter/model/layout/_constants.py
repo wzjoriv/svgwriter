@@ -7,7 +7,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Final
 
 if TYPE_CHECKING:
-    from ...types import LayoutMeasure
+    from ...types import SizingMode
 
 __all__ = [
     "ALIGNMENTS",
@@ -54,7 +54,7 @@ __all__ = [
 VISUAL: Final = "visual"
 """Layouts measure children by their visual box unless told otherwise."""
 GEOMETRY: Final = "geometry"
-MEASURES: Final[tuple[LayoutMeasure, ...]] = (VISUAL, GEOMETRY)
+MEASURES: Final[tuple[SizingMode, ...]] = (VISUAL, GEOMETRY)
 """The boxes a layout can measure children by."""
 
 START: Final = "start"

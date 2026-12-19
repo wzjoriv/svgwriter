@@ -51,7 +51,7 @@ class PresentationMethods(_Host):
 
         ``el.effect.neon(color="deeppink")`` or, with the name as data, ``el.effect("neon", color="deeppink")``.
         The built-in effects are ``fire``, ``ice``, ``smoke``, ``metal``, ``wind``, ``snow``, ``neon``, ``glass``,
-        ``embossed``, ``sticker``, ``retro_print`` and ``spotlight``; ones registered with
+        ``embossed_metal``, ``sticker``, ``retro_print`` and ``spotlight_sweep``; ones registered with
         :data:`svgwriter.registry.effect` appear too, and every filter preset is an effect that sets it as the
         filter (``el.effect.glow(4)``). Each changes this element and returns it.
 

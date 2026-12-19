@@ -6,19 +6,19 @@ itself (presets, easing, tweening) is in the [Animation guide](animation.md).
 
 ## Python updates and SMIL together
 
-A scene can drive the same drawing from Python (`update`) and from SMIL. For each
+A scene can drive the same drawing from Python (`step`) and from SMIL. For each
 frame at time `t`:
 
-1. `update(t)` runs first and changes the document;
-2. SMIL is then applied at `t` on a copy of the result (`doc.at(t)`), and that copy is drawn.
+1. `step(t)` runs first and changes the document;
+2. SMIL is then applied at `t` on a copy of the result (`doc.snapshot(t)`), and that copy is drawn.
 
 Python and SMIL on different attributes simply combine. On the same attribute SMIL wins, since it is
-applied last, unless the animation has `additive="sum"`, which adds to whatever `update` set (every
-transform preset is additive, so `update` can move an element that a preset is spinning). The
+applied last, unless the animation has `additive="sum"`, which adds to whatever `step` set (every
+transform preset is additive, so `step` can move an element that a preset is spinning). The
 duration defaults to the end of the last SMIL animation. Python does not run in a browser, so
 `doc.save("x.svg")` keeps only the SMIL; a scene's `save("x.svg")` bakes the Python motion into SMIL
 first (see [Baking](#baking-python-animation-into-smil)). Video, GIF, APNG and WebP exports include both,
-and `scene.at(t)` returns the frame at `t` with per-frame animations, `update` and SMIL applied.
+and `scene.snapshot(t)` returns the frame at `t` with per-frame animations, `step` and SMIL applied.
 
 ```python
 import svgwriter as svg
@@ -28,13 +28,13 @@ class Drift(svg.Scene):
 
     def build(self, doc):
         self.dot = doc.circle(60, 60, 10, fill="gold")
-        self.dot.animate.fade_in(0.5).tween("r", 10, 30, 2)
+        self.dot.animate.fade_in(0.5).tween("r", 10, 30, duration=2)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.dot.cx = 30 + 30 * seconds   # Python moves it
         self.dot.r = 5                    # ignored: the r tween wins
 
-frame = Drift().at(1.0)                   # cx 60 from Python, r 20 from SMIL, fully faded in
+frame = Drift().snapshot(1.0)                   # cx 60 from Python, r 20 from SMIL, fully faded in
 ```
 
 ## Video through ffmpeg
@@ -56,7 +56,7 @@ the cached file at once, and any change to the drawing at any frame renders anew
 most recently used videos, up to 1 GB, and `svg.video.clear_cache()` empties it (`SVGWRITER_VIDEO_CACHE`
 moves it); `to_video(cache=False)` skips it.
 
-The built-in `"skia"` renderer returns raw RGBA frames. Any callable `renderer(document, seconds)` that
+The built-in `"raster"` renderer returns raw RGBA frames. Any callable `renderer(document, seconds)` that
 returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name; a custom
 renderer is known to the cache only by its name, so pass `cache=False` while changing one. Missing
 ffmpeg raises `FFmpegNotFoundError` before any rendering, except for GIF, which has a built-in encoder.
@@ -65,9 +65,9 @@ A stalled ffmpeg is stopped, with every process it started, after two minutes wi
 ## Scenes
 
 A `svg.Scene` subclass is one animation: class attributes set `width`, `height`, `fps`, `duration` and
-`renderer` (defaults 640 by 360, 30 fps, the SMIL length, `"skia"`), and `theme` the document's
+`renderer` (defaults 640 by 360, 30 fps, the SMIL length, `"raster"`), and `theme` the document's
 [theme](themes.md) (`theme = "dark"`; default the current one), `build(doc)` draws into an empty
-document of that size once, and `update(seconds)` sets the state for each frame. SMIL animations in
+document of that size once, and `step(seconds)` sets the state for each frame. SMIL animations in
 the drawing play as well, so a scene can use presets, Python, or both.
 
 ```python
@@ -79,12 +79,12 @@ class Pulse(svg.Scene):
         self.dot = doc.circle(60, 60, 10, fill="gold")
         self.dot.animate.fade_in(0.5)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.dot.r = 10 + 30 * seconds / self.duration
 
 pulse = Pulse()
-still = pulse.render_png(1.0)        # PNG bytes of the frame at 1 s
-pulse.at(1.0)                    # the same frame as a Document
+still = pulse.snapshot(1.0).export("png")  # PNG bytes of the frame at 1 s
+pulse.snapshot(1.0)                    # the same frame as a Document
 frames = list(pulse.frames())    # 48 frames, not encoded
 # pulse.to_video()               # the video as svg.Footage, cached
 # pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames
@@ -92,8 +92,8 @@ frames = list(pulse.frames())    # 48 frames, not encoded
 
 `build` receives the document rather than returning one, so the size is declared once, as class
 attributes, and `build` holds only drawing code. It runs when the scene is created; keep the elements
-that `update` changes on `self`. `update` gets absolute time, so frames can be drawn in any order. In a
-notebook a scene displays as its animated SVG; once you move it yourself (`scene.update(t)`, `scene.at(t)` or
+that `step` changes on `self`. `step` gets absolute time, so frames can be drawn in any order. In a
+notebook a scene displays as its animated SVG; once you move it yourself (`scene.step(t)`, `scene.snapshot(t)` or
 `scene.time = t`) it shows that moment as a still, and `scene.time = None` plays it again. `svg.Scene(doc)`
 animates an existing document as it is.
 
@@ -137,7 +137,7 @@ class Garden(svg.Scene):
         stem.animate.sway(angle=15)                        # by name, once it is in the scene
         self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), svg.video.per_frame.bob, height=6)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.sun.fill = svg.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
 
 garden = Garden()
@@ -149,7 +149,7 @@ svg.registry.animation.unregister("sway")
 complete and check them, and it returns the element; `element.animate.<name>(...)` does the same by
 name once the element is in a scene's document (outside one it raises `ValueError`). There it shows only
 the animation's options (`element.animate.bob(height=, period=)`), in editors and `inspect.signature` alike. They run in
-the order they were attached, all before `update(seconds)`, so `update` sees their result.
+the order they were attached, all before `step(seconds)`, so `step` sees their result.
 
 `element.home` is a copy of the element taken when its first per-frame animation is attached. Start each frame
 from it (`element.matrix = element.home.matrix`, then a relative move) rather than from the current state: the
@@ -161,12 +161,12 @@ for any registry.
 
 ## Baking Python animation into SMIL
 
-`scene.bake()` returns a copy of the document whose SMIL plays what the per-frame animations and `update` do, so
+`scene.bake()` returns a copy of the document whose SMIL plays what the per-frame animations and `step` do, so
 the animation runs anywhere SMIL does. Saving a scene as `.svg`, `.svgz`, `.html` or `.pptx` bakes it
 automatically (no ffmpeg needed):
 
 ```python
-frame = garden.bake().at(1.0)             # bake() is a Document; garden.document keeps its Python state
+frame = garden.bake().snapshot(1.0)             # bake() is a Document; garden.document keeps its Python state
                                           # the frame is the one the video shows at 1 s
 # garden.save("garden.svg")               # plays in a browser like the video
 # garden.save("garden.pptx")              # slide effects where PowerPoint has them
@@ -192,17 +192,17 @@ Each channel keeps only the keyframes it needs: a straight run becomes two keyfr
 as many as hold every sample within `tolerance` (default 0.01, in user units, degrees, scale factors or
 color channels from 0 to 1). A property set in the inline `style` moves to an attribute, which SMIL
 animates. The document's own SMIL is kept and plays on top of the baked animation, exactly as it plays
-on top of `update` in the video. What SMIL cannot express (an element moving to another parent, an id
+on top of `step` in the video. What SMIL cannot express (an element moving to another parent, an id
 changing, CSS declarations that are not SVG properties, an attribute removed with no initial value) is
-left out and listed in one warning. Baking runs `update` for every sample, so it leaves the scene at its
+left out and listed in one warning. Baking runs `step` for every sample, so it leaves the scene at its
 last moment.
 
 
 ## Video in
 
 `svg.Footage(path)` reads a video lazily through ffmpeg: `footage[i]` is frame `i` as an `svg.Image`,
-`footage.at(seconds)` the frame shown at that time, and iterating streams every frame. Slices and
-`footage.span(start, end)` (in seconds) are views of the same frames, so cutting costs nothing until a
+`footage.frame(seconds)` the frame shown at that time, and iterating streams every frame. Slices and
+`footage.trim(start, end)` (in seconds) are views of the same frames, so cutting costs nothing until a
 frame is used; `footage.save(path)` writes a view as a new file. `svg.Footage.from_array(frames, fps=)`
 makes footage from a `(count, height, width[, channels])` array or a list of images.
 
@@ -230,14 +230,14 @@ What each output does with a video:
 | Output | The video |
 |--------|-----------|
 | SVG, HTML | a live HTML `<video>` in a `<foreignObject>` over the poster `<image>`, so browsers play it and other viewers show the poster; `to_string(plain=True)` writes the poster alone |
-| PNG, PDF, EPS and other stills | the poster; `doc.at(t)` shows the frame at that moment |
+| PNG, PDF, EPS and other stills | the poster; `doc.snapshot(t)` shows the frame at that moment |
 | `to_video()`, `.mp4`, `.gif`, ... | the footage frame by frame in time with the document, through any filter on the video |
 | PowerPoint | the file embedded as a movie, with the poster |
 | Opening a saved SVG | an `svg.Video` again; a relative path is found next to the SVG file |
 
 A filter on the video applies to every frame in every output, browsers included. Footage made with
 `Footage.from_array` has no file to play, so it is written as its poster. With `autoplay=False` the
-poster stays until `video.time` changes, so a scene's `update` can drive the footage by hand:
+poster stays until `video.time` changes, so a scene's `step` can drive the footage by hand:
 
 ```python
 class Overlay(svg.Scene):
@@ -246,7 +246,7 @@ class Overlay(svg.Scene):
     def build(self, doc):
         self.backdrop = doc.video("footage.mp4", autoplay=False)
 
-    def update(self, seconds):
+    def step(self, seconds):
         self.backdrop.time = 5 + seconds / 2   # half speed
 
 # Overlay().to_video().save("overlay.mp4")

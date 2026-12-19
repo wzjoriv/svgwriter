@@ -29,7 +29,7 @@ def turn(element: svg.Element, seconds: float, *, speed: float = 90.0) -> None:
 
 # %% [markdown]
 # The scene gives each shape its animation in `build`: the gears turn, and the sign uses the built-in
-# `wiggle`. `update` still runs on every frame for anything else, here a clock showing the time.
+# `wiggle`. `step` still runs on every frame for anything else, here a clock showing the time.
 
 # %%
 class Workshop(svg.Scene):
@@ -46,7 +46,7 @@ class Workshop(svg.Scene):
         self.clock = doc.text("0.0 s", x=260, y=140, font_size=24, fill=INK, text_anchor="middle",
                               font_family="Arial, Helvetica, sans-serif")
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         self.clock.text_content = f"{seconds:.1f} s"
 
 
@@ -60,7 +60,7 @@ workshop
 
 # %%
 baked = workshop.bake()
-baked.at(1.0)
+baked.snapshot(1.0)
 
 # %%
 if __name__ == "__main__":

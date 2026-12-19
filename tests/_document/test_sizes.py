@@ -91,7 +91,7 @@ class TestRegistry:
 class TestPageSize:
     def test_orientation(self) -> None:
         a4 = svg.sizes.a4
-        assert (a4.width, a4.height, a4.units) == (210.0, 297.0, svg.Unit.MM)
+        assert (a4.width, a4.height, a4.unit) == (210.0, 297.0, svg.Unit.MM)
         assert (a4.landscape.width, a4.landscape.height) == (297.0, 210.0)
         assert a4.landscape.landscape == a4.landscape and a4.landscape.portrait == a4
         assert svg.sizes.slide_16_9.portrait.height == 1280.0
@@ -116,7 +116,7 @@ class TestPageSize:
 
     def test_namespace_names_are_identifiers(self) -> None:
         assert svg.sizes.slide_16_9 == svg.registry.size.get("slide-16:9")
-        assert svg.sizes.business_card.units is svg.Unit.IN
+        assert svg.sizes.business_card.unit is svg.Unit.IN
         with pytest.raises(AttributeError, match="no size 'nope'"):
             _ = svg.sizes.nope
 

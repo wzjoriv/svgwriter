@@ -4,7 +4,7 @@ import svgwriter as svg
 
 
 def test_a_paint_shared_by_two_documents_is_written_in_both():
-    hatch = svg.patterns.hatch(gap=2, width=0.5)
+    hatch = svg.patterns.hatch(gap=2, stroke_width=0.5)
     gradient = svg.LinearGradient.horizontal("red", "blue")
     texts = []
     for _ in range(2):

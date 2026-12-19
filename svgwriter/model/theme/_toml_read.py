@@ -175,7 +175,7 @@ def _entry(name: str, folder: Path | None, chain: tuple[Path, ...], current: The
 
     if name.lower().endswith(THEME_FILE_SUFFIX):
         if folder is None:
-            raise ThemeError(f"extends: {name!r} is a file; read the theme with Theme.load so it resolves against "
+            raise ThemeError(f"extends: {name!r} is a file; read the theme with Theme.open so it resolves against "
                              "the theme file's folder")
         return load_theme_file(folder / name, chain, current)
     try:

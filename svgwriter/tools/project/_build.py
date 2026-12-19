@@ -25,10 +25,10 @@ from ..._internal._codecs._rgba import to_uint8
 from ..._internal._losses import expecting
 from ...document import Document
 from ...formats import find as find_format
-from ...formats.export import save
+from ...formats.export._exchange import save
 from ...model.theme import Theme
 from ...motion.video import Scene, animation_duration, frame_times
-from ..widgets import controls_of
+from ..widgets._infer import controls_of
 from ._config import ProjectConfig
 from ._constants import (
     ANIMATED_FORMATS,
@@ -142,7 +142,7 @@ def _write_manifest(config: ProjectConfig, theme: Theme | None, written: Sequenc
 
 
 def _gif(scene: Scene, options: Mapping[str, Any]) -> bytes | None:
-    """The scene's frames, ``update`` included, as an animated GIF; None when nothing moves."""
+    """The scene's frames, ``step`` included, as an animated GIF; None when nothing moves."""
     fps = float(options.get("fps", DEFAULT_GIF_FPS))
     length = options.get("duration") or scene.duration or animation_duration(scene.document)
     if not length:
@@ -151,7 +151,7 @@ def _gif(scene: Scene, options: Mapping[str, Any]) -> bytes | None:
     frames = []
     for seconds in frame_times(fps, float(length)):
         scene._advance(scene.document, seconds)
-        frames.append(to_uint8(scene.document.at(seconds).rasterize(**raster)))
+        frames.append(to_uint8(scene.document.snapshot(seconds).rasterize(**raster)))
     return encode_gif_animation(frames, fps, loop=int(options.get("loop", 0)))
 
 
@@ -188,13 +188,13 @@ def _still(scene: Scene, options: Mapping[str, Any]) -> Document:
         return scene.document
     end = max(float(scene.duration or 0.0), animation_duration(scene.document) or 0.0)
     scene._advance(scene.document, end)
-    return scene.document.at(end) if end else scene.document
+    return scene.document.snapshot(end) if end else scene.document
 
 
 def _settled(page: Document) -> Document:
     """*page* as it looks once its animations have ended, for still formats."""
     end = animation_duration(page)
-    return page.at(end) if end else page
+    return page.snapshot(end) if end else page
 
 
 def _write_pages(pages: Sequence[Document], targets: list[Path], format: str, options: Mapping[str, Any]) -> list[Path]:
@@ -290,7 +290,7 @@ def write_outputs(config: ProjectConfig, items: Sequence[Item], theme: Theme | N
                   formats: Sequence[str], values: Mapping[str, Any] | None = None) -> list[Path]:
     """Draw every page and scene with the project's size and theme, then write each format; return the files.
 
-    Each format builds its scenes afresh, so what ``update`` adds while one format renders never reaches the next.
+    Each format builds its scenes afresh, so what ``step`` adds while one format renders never reaches the next.
 
     Page functions with declared controls receive *values* for them, or their starting values.
     """

@@ -23,16 +23,15 @@ if TYPE_CHECKING:
 __all__ = [
     "DEFAULT_SIZE",
     "document_size",
-    "page_size",
     "encode",
     "encode_image",
+    "page_size",
     "paint_tree",
     "rasterize",
     "rasterize_prepared",
-    "render_png",
-    "render_svg",
-    "render_tree",
     "render_frame",
+    "render_markup",
+    "render_tree",
 ]
 
 DEFAULT_SIZE: Final = 300.0
@@ -105,10 +104,12 @@ def page_size(document: Document) -> tuple[float, float]:
             _dimension(root.get("height"), box.height if box else DEFAULT_SIZE))
 
 
-def render_svg(
+def render_markup(
     text: str, width: float, height: float, *, scale: float = 1.0, background: ColorLike | None = None
 ) -> np.ndarray:
-    """Render SVG *text* at ``width x height`` user units into an RGBA array.
+    """Render SVG *text* at ``width x height`` user units into an RGBA array with skia's own SVG reader.
+
+    For comparisons against an independent reader; :func:`rasterize` is the public way to draw markup.
 
     Parameters
     ----------
@@ -143,12 +144,12 @@ def render_svg(
 
     Examples
     --------
-    >>> from svgwriter.ops import render_svg
+    >>> from svgwriter.ops._render import render_markup
     >>> text = (
     ...     '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="2">'
     ...     '<rect width="4" height="2" fill="red"/></svg>'
     ... )
-    >>> pixels = render_svg(text, 4, 2)
+    >>> pixels = render_markup(text, 4, 2)
     >>> pixels.shape
     (2, 4, 4)
     >>> pixels[0, 0].tolist()
@@ -160,21 +161,25 @@ def render_svg(
 
 
 def rasterize(
-    document: Document,
+    source: Document | str,
     *,
+    seconds: float | None = None,
     scale: float = 1.0,
     pixels: tuple[int, int] | int | None = None,
     padding: float = 0.0,
     background: ColorLike | None = None,
     snapshot: bool = False,
 ) -> Any:
-    """Render *document* into an RGBA array, embedded images included.
+    """Render a document, or SVG markup, into an RGBA array, embedded images included.
 
     Parameters
     ----------
-    document : Document
-        What to draw; SMIL animation is not evaluated. Its theme and layout groups are applied
+    source : Document or str
+        What to draw: a document, or the text of an SVG file. Its theme and layout groups are applied
         first, as for every output.
+    seconds : float, optional
+        Draw the moment *seconds* into the animation (SMIL and events applied, as
+        :meth:`Document.snapshot <svgwriter.Document.snapshot>`). Defaults to None (the drawing as written).
     scale : float, optional
         Pixels per user unit of the document's size (see :func:`document_size`). Defaults to 1.0.
     pixels : (int, int) or int, optional
@@ -197,7 +202,7 @@ def rasterize(
 
     See Also
     --------
-    render_png : Render straight to PNG bytes.
+    encode : Encode the pixels as PNG, JPEG or WebP bytes (or ``doc.export("png")``).
 
     Notes
     -----
@@ -212,7 +217,14 @@ def rasterize(
     (2, 4, 4)
     >>> rasterize(doc, pixels=(32, 32), padding=1).shape
     (32, 32, 4)
+    >>> rasterize(doc.to_string(), seconds=0.0)[0, 0].tolist()
+    [1.0, 0.0, 0.0, 1.0]
     """
+    from ..document import Document
+
+    document = Document.from_string(source) if isinstance(source, str) else source
+    if seconds is not None:
+        document = document.snapshot(seconds)
     return document.rasterize(scale=scale, pixels=pixels, padding=padding, background=background, snapshot=snapshot)
 
 
@@ -328,37 +340,6 @@ def encode(pixels: np.ndarray, format: str = "png", *, quality: int = DEFAULT_QU
     return encode_image(image, format, quality=quality)
 
 
-def render_png(document: Document, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
-    """Render *document* to PNG bytes.
-
-    Parameters
-    ----------
-    document : Document
-        What to draw.
-    scale : float, optional
-        Pixels per user unit. Defaults to 1.0.
-    background : color, optional
-        Painted under the drawing; transparent when omitted. Defaults to None.
-
-    Returns
-    -------
-    bytes
-        The PNG file.
-
-    See Also
-    --------
-    rasterize : Get the pixels as an array.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter.ops import render_png
-    >>> render_png(svg.Document(4, 4))[:4] == bytes.fromhex("89504e47")
-    True
-    """
-    return document.render_png(scale=scale, background=background)
-
-
 def render_frame(document: Document, seconds: float) -> np.ndarray:
     """Frame renderer for :meth:`~svgwriter.Document.to_video`: an opaque uint8 RGBA frame.
 
@@ -390,7 +371,7 @@ def render_frame(document: Document, seconds: float) -> np.ndarray:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> from svgwriter.ops import render_frame
+    >>> from svgwriter.ops._render import render_frame
     >>> frame = render_frame(svg.Document(4, 2), 0.0)
     >>> frame.shape, frame.dtype.name
     ((2, 4, 4), 'uint8')

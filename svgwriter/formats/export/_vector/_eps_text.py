@@ -81,7 +81,8 @@ def _run(machine: _Machine, text: str) -> tuple[float, float]:
         if machine.state.clip:
             _clip(run, machine.state.clip)
         machine.shapes.append(run)
-    width = text_width(text, family, size, weight="bold" if bold else "normal", italic=italic)
+    width = text_width(text, font_family=family, font_size=size,
+                       font_weight="bold" if bold else "normal", font_style="italic" if italic else "normal")
     return _xy(unit.map(width, 0.0))
 
 

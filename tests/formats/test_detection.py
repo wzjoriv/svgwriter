@@ -56,7 +56,7 @@ def test_each_sample_is_recognized_by_exactly_its_reader(samples: dict[str, tupl
     hits = [found for found in svg.formats.readers() if svg.formats.get(found).recognizes(data)]
     assert hits == [reader]
     assert svg.formats.detect(data).name == reader
-    assert svg.formats.identify(data).name == reader
+    assert svg.registry.format._identify(data).name == reader
 
 
 @pytest.mark.parametrize("writer", ["svg", "svgz", "png", "pdf", "eps", "tikz", "excalidraw", "dxf", "hpgl",
@@ -108,10 +108,10 @@ def test_priority_resolves_overlaps() -> None:
 
 def test_unknown_data_raises_with_suggestions() -> None:
     with pytest.raises(UnknownNameError, match="format='text'") as caught:
-        svg.formats.identify(b"just some words")
+        svg.registry.format._identify(b"just some words")
     assert "pass format=" in str(caught.value) and "mermaid" in str(caught.value)
     with pytest.raises(UnknownNameError, match="binary"):
-        svg.formats.identify(b"\x00\x01\x02")
+        svg.registry.format._identify(b"\x00\x01\x02")
     with pytest.raises(ValueError, match="cannot tell the format"):
         svg.Document.from_string("just some words")
 

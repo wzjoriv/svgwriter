@@ -1,6 +1,6 @@
 """# {{ project_name }}
 
-An animation as a `Scene` class: `build` draws it once, SMIL presets move parts of it, and `update` changes
+An animation as a `Scene` class: `build` draws it once, SMIL presets move parts of it, and `step` changes
 it on every frame from Python.
 """
 
@@ -11,7 +11,7 @@ import svgwriter as svg
 
 # %% [markdown]
 # The scene lives in `scenes/intro.py`: its dots rise one after another through this project's `rise`
-# preset, found by name in `stagger`, and its bar grows in `update`. `scenes` is the entry: add a class in
+# preset, found by name in `stagger`, and its bar grows in `step`. `scenes` is the entry: add a class in
 # `scenes/` and list it here to render it too (each scene then writes its own files).
 
 # %%

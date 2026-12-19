@@ -111,7 +111,7 @@ def to_dxf(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm:
     With layers:
 
     >>> doc = svg.Document(10, 10)
-    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="red", fill="none"), name="Cut"))
+    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="red", fill="none"), label="Cut"))
     >>> "Cut" in to_dxf(doc).splitlines()
     True
     """
@@ -193,8 +193,8 @@ def to_hpgl(document: Document, *, tolerance: float = DEFAULT_TOLERANCE, unit_mm
     With layers, one pen each:
 
     >>> doc = svg.Document(10, 10)
-    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), name="Outline"))
-    >>> _ = doc.add(svg.Layer(svg.Rect(2, 2, 5, 5, stroke="black", fill="none"), name="Detail"))
+    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), label="Outline"))
+    >>> _ = doc.add(svg.Layer(svg.Rect(2, 2, 5, 5, stroke="black", fill="none"), label="Detail"))
     >>> [line for line in to_hpgl(doc, pens={"Detail": 3}).splitlines() if "SP" in line]
     ['CO"Outline";SP1;', 'CO"Detail";SP3;', 'SP0;']
     """
@@ -284,7 +284,7 @@ def to_gcode(
     A slower pass for one layer:
 
     >>> doc = svg.Document(10, 10)
-    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), name="Engrave"))
+    >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5, stroke="black", fill="none"), label="Engrave"))
     >>> "(layer Engrave)" in to_gcode(doc, feeds={"Engrave": 300}).splitlines()
     True
     """

@@ -16,12 +16,17 @@ from svgwriter._internal._previews import _registry_sample
 from svgwriter._internal._registry import Registry
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
-NOT_KINDS = frozenset({"Event", "Space"})
-"""Types exported beside the registries, not registries themselves."""
-
-KINDS = sorted(name for name in svg.registry.__all__ if name not in NOT_KINDS)
+KINDS = sorted(svg.registry.__all__)
 
 CATALOGUES: dict[str, Callable[[], Any]] = {
+    "animation": lambda: svg.animations,
+    "callout": lambda: svg.callouts,
+    "converter": lambda: svg.converters,
+    "event": lambda: svg.events,
+    "font": lambda: svg.fonts,
+    "interpolator": lambda: svg.interpolators,
+    "material": lambda: svg.scene3d.materials,
+    "shape3d": lambda: svg.shapes3d,
     "clipboard_format": lambda: svg.clipboard.known,
     "color_space": lambda: svg.colors.spaces,
     "component": lambda: svg.components,
@@ -42,9 +47,6 @@ CATALOGUES: dict[str, Callable[[], Any]] = {
 }
 """Where each kind is browsed: an object whose ``list()`` names the registry's entries."""
 
-NO_CATALOGUE = frozenset({"animation", "callout", "converter", "event", "font", "interpolator", "material",
-                          "shape_3d"})
-"""Kinds browsed only through ``svg.registry.<kind>`` so far."""
 
 NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event", "format", "interaction",
                         "interpolator", "profile", "project_preset", "renderer"})
@@ -52,8 +54,7 @@ NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event",
 
 
 def test_the_tables_cover_every_kind() -> None:
-    assert set(CATALOGUES).isdisjoint(NO_CATALOGUE)
-    assert {*CATALOGUES, *NO_CATALOGUE} == set(KINDS)
+    assert set(CATALOGUES) == set(KINDS)
     assert NO_PICTURE <= set(KINDS)
 
 

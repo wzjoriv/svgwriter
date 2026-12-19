@@ -12,7 +12,7 @@ from .._internal._constants import DEFAULT_MITER_LIMIT
 from ..model.pathdata.data import BBox, PathData
 from ..model.transform.matrix import Point
 from ._constants import CAPS, DEFAULT_STROKE_WIDTH, JOINS, MEASURE_PRECISION
-from ._skia import from_skia, geometry_data, to_skia
+from ._skia import filled_path, from_skia, geometry_data
 
 if TYPE_CHECKING:
     from ..types import Cap, Geometry, Join
@@ -20,12 +20,12 @@ if TYPE_CHECKING:
 __all__ = [
     "at",
     "at_length",
+    "between",
     "contains",
     "exact_bbox",
     "length",
     "normal_at",
     "normal_at_length",
-    "segment",
     "stroked",
     "tangent_at",
     "tangent_at_length",
@@ -34,7 +34,7 @@ __all__ = [
 
 def _skia_path(item: Geometry) -> Any:
     data, evenodd = geometry_data(item)
-    return to_skia(data, evenodd=evenodd)
+    return filled_path(data, evenodd)
 
 
 def exact_bbox(item: Geometry) -> BBox:
@@ -348,7 +348,7 @@ def normal_at(item: Geometry, t: float) -> Point:
     return normal_at_length(item, t * length(item))
 
 
-def segment(item: Geometry, start: float, end: float) -> PathData:
+def between(item: Geometry, start: float, end: float) -> PathData:
     """The part of the outline between two distances from its start.
 
     Subpaths are walked in order, as for :func:`length`; a stretch that
@@ -377,8 +377,8 @@ def segment(item: Geometry, start: float, end: float) -> PathData:
 
     Examples
     --------
-    >>> from svgwriter.ops import segment
-    >>> str(segment("M0 0 L10 0 L10 10", 5, 15))
+    >>> from svgwriter.ops import between
+    >>> str(between("M0 0 L10 0 L10 10", 5, 15))
     'M5 0 L10 0 L10 5'
     """
     if end < start:

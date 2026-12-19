@@ -60,7 +60,7 @@ blue_suit
 # until each color fits sRGB.
 
 # %%
-brighter = (colors * 1.3).clip()
+brighter = (colors * 1.3).clamp()
 vivid = (colors.to("oklch") * [1.0, 2.5, 1.0]).to_gamut()
 print("all inside sRGB:", vivid.in_gamut.all())
 

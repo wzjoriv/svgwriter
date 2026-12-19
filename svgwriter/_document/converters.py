@@ -134,7 +134,7 @@ class PilConverter(Converter):
         try:
             from PIL import Image
         except ImportError as error:
-            raise missing("pillow", "doc.to('pil')") from error
+            raise missing("pillow", "doc.to_object('pil')") from error
         pixels = document.rasterize(**options)
         return Image.fromarray(np.round(np.clip(pixels, 0, 1) * 255).astype(np.uint8), "RGBA")
 
@@ -210,7 +210,7 @@ class ShapelyConverter(Converter):
         try:
             from shapely.geometry import shape
         except ImportError as error:
-            raise missing("shapely", "doc.to('shapely')") from error
+            raise missing("shapely", "doc.to_object('shapely')") from error
         from ..library.geo import geometry
 
         return shape(geometry(document, **options))

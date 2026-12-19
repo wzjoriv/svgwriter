@@ -24,7 +24,7 @@ __all__ = ["ChangePresets"]
 
 
 def _start(preset: Callable[..., Any], at: float, options: dict[str, Any]) -> None:
-    """Run *preset* from *at* seconds: through its ``begin``, or ``at`` for ``show`` and ``hide``."""
+    """Run *preset* from *at* seconds: through its ``begin``, or ``at`` for ``appear`` and ``disappear``."""
     try:
         names = inspect.signature(preset).parameters
     except (TypeError, ValueError):  # pragma: no cover - builtins without signatures
@@ -144,7 +144,7 @@ class ChangePresets:
         Parameters
         ----------
         preset : str
-            An animation preset by name: ``"fade_in"``, ``"rise"``, ``"show"`` or one you registered.
+            An animation preset by name: ``"fade_in"``, ``"rise"``, ``"appear"`` or one you registered.
         step : float, optional
             Seconds between the starts of two parts. Defaults to None, the theme's motion ``stagger``
             (0.2 s unless set).
@@ -154,7 +154,7 @@ class ChangePresets:
             ``<path>`` that starts with a move, such as the strokes of a handwritten word). On a group,
             every text or path in it takes part, one after another. Defaults to ``"child"``.
         **options
-            The preset's options. ``begin`` (``at`` for ``show`` and ``hide``) is when the first part
+            The preset's options. ``begin`` (``at`` for ``appear`` and ``disappear``) is when the first part
             starts.
 
         Returns
@@ -182,7 +182,7 @@ class ChangePresets:
         >>> [str(layer.children[-1].get("begin")) for layer in title.children[1:]]
         ['0s', '0.1s', '0.2s', '0.3s', '0.4s']
         >>> words = svg.group()
-        >>> _ = words.text("one two", x=0, y=10).animate.stagger("show", 0.5, by="word")
+        >>> _ = words.text("one two", x=0, y=10).animate.stagger("appear", 0.5, by="word")
         >>> [str(layer.children[-1].get("begin")) for layer in words.children[1:]]
         ['0s', '0.5s']
         >>> strokes = svg.group()

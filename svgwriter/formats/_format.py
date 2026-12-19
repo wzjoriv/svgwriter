@@ -519,10 +519,6 @@ class FormatRegistry(Registry[Format]):
         Format or None
             The format, or None when no format recognizes the content.
 
-        See Also
-        --------
-        identify : The same, raising with suggestions instead of returning None.
-
         Notes
         -----
         Formats are asked in descending :attr:`~Format.priority`, then registration order, so a binary
@@ -542,30 +538,8 @@ class FormatRegistry(Registry[Format]):
                 return found
         return None
 
-    def identify(self, data: bytes) -> Format:
-        """The readable format of *data*, like :meth:`detect`, but raising when nothing recognizes it.
-
-        Parameters
-        ----------
-        data : bytes
-            The file contents.
-
-        Returns
-        -------
-        Format
-            The detected format.
-
-        Raises
-        ------
-        UnknownNameError
-            If no format recognizes the content; the message quotes its start and lists the readers.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> svg.formats.identify(b"@startuml\\nA -> B\\n@enduml").name
-        'plantuml'
-        """
+    def _identify(self, data: bytes) -> Format:
+        """The readable format of *data*, like :meth:`detect`, but raising with what the content looks like."""
         found = self.detect(data)
         if found is not None:
             return found

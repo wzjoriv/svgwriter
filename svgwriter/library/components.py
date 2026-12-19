@@ -18,7 +18,7 @@ from __future__ import annotations
 import builtins
 from typing import TYPE_CHECKING, Any
 
-from .._internal._component import COMPONENTS, FunctionComponent, component
+from .._internal._component import COMPONENTS, component
 from .._internal._presets import browsing
 
 if TYPE_CHECKING:
@@ -62,6 +62,14 @@ if TYPE_CHECKING:
 
         def __getattr__(self, name: str) -> Any: ...
 
+    class _FormatsComponents:
+        """The built-in components under ``formats.``."""
+
+        pptx_text: Any
+        PptxText: Any
+
+        def __getattr__(self, name: str) -> Any: ...
+
     class _Scene3DComponents:
         """The built-in components under ``scene3d.``."""
 
@@ -73,16 +81,12 @@ if TYPE_CHECKING:
     Arc: type[svgwriter.library.paths.Arc]
     arrow: type[svgwriter.library.paths.Arrow]
     Arrow: type[svgwriter.library.paths.Arrow]
-    box: type[svgwriter.model.layout.Box]
-    Box: type[svgwriter.model.layout.Box]
     callout: type[svgwriter.model.layout.Callout]
     Callout: type[svgwriter.model.layout.Callout]
     cascade: type[svgwriter.model.layout.Cascade]
     Cascade: type[svgwriter.model.layout.Cascade]
     cross: type[svgwriter.library.paths.Cross]
     Cross: type[svgwriter.library.paths.Cross]
-    dashed_line: svgwriter.library.components.FunctionComponent[..., Any]
-    dot: svgwriter.library.components.FunctionComponent[..., Any]
     gear: type[svgwriter.library.paths.Gear]
     Gear: type[svgwriter.library.paths.Gear]
     grid: type[svgwriter.model.layout.Grid]
@@ -91,9 +95,8 @@ if TYPE_CHECKING:
     Heart: type[svgwriter.library.paths.Heart]
     hstack: type[svgwriter.model.layout.HStack]
     HStack: type[svgwriter.model.layout.HStack]
-    outline: svgwriter.library.components.FunctionComponent[..., Any]
-    pptx_text: Any
-    PptxText: Any
+    overlay: type[svgwriter.model.layout.Overlay]
+    Overlay: type[svgwriter.model.layout.Overlay]
     regular_polygon: type[svgwriter.library.paths.RegularPolygon]
     RegularPolygon: type[svgwriter.library.paths.RegularPolygon]
     rounded_rect: type[svgwriter.library.paths.RoundedRect]
@@ -111,11 +114,12 @@ if TYPE_CHECKING:
     wave: type[svgwriter.library.paths.Wave]
     Wave: type[svgwriter.library.paths.Wave]
     charts: _ChartsComponents
+    formats: _FormatsComponents
     scene3d: _Scene3DComponents
 # -- end of built-in component names
 
 
-__all__ = ["ComponentGroup", "FunctionComponent", "categories", "component", "get", "list", "swatches"]
+__all__ = ["categories", "component", "get", "list", "swatches"]
 
 _UNSORTED = "other"
 """The category of components that declare none."""
@@ -212,8 +216,8 @@ def _resolve(prefix: str, name: str) -> Any:
         if "." not in entry and _key(entry) == _key(name):
             return COMPONENTS.get(start + entry)
     if any(entry.startswith(f"{name}.") for entry in local):
-        return ComponentGroup(full)
-    raise COMPONENTS.missing(full)
+        return _ComponentGroup(full)
+    raise COMPONENTS._missing(full)
 
 
 def _listing(prefix: str) -> builtins.list[str]:
@@ -235,7 +239,7 @@ def _listing(prefix: str) -> builtins.list[str]:
     return sorted(names)
 
 
-class ComponentGroup:
+class _ComponentGroup:
     """The components under a dotted prefix (``svg.components.charts``): read them as attributes.
 
     Parameters

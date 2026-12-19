@@ -97,7 +97,7 @@ def angle_at(seconds: float) -> float:
 Ready-made animations (lesson 7.1) do what needs no Python: the title's underline and the circle draw
 themselves at their `begin` times. The formula is real typesetting from `svg.math.latex` (lesson 5.5).
 
-`update` is the Python half (lesson 7.3). It reads the clock, works out the angle and redraws what follows
+`step` is the Python half (lesson 7.3). It reads the clock, works out the angle and redraws what follows
 it: the radius, the arc, the height and the wave so far. The groups and captions fade with `visible`, so
 each part crossfades into the next.
 
@@ -167,7 +167,7 @@ class Explainer(svg.Scene):
                   text_anchor="middle").as_role("subtitle")
         return card
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         self.title_card.opacity = visible(seconds, -1, TITLE_END)
         self.diagram.opacity = visible(seconds, TITLE_END - 0.3, OUTRO_START + 0.3)
         self.outro.opacity = visible(seconds, OUTRO_START, END + 1)
@@ -209,13 +209,13 @@ explainer
 
 <p align="center"><img src="outputs/11-1.svg" alt="Figure 1 of Make a short explainer video" width="480"></p>
 
-`explainer.at(seconds)` shows one moment with both halves applied. Here is each beat in turn: the point at
+`explainer.snapshot(seconds)` shows one moment with both halves applied. Here is each beat in turn: the point at
 its angle, its height, the wave half drawn and the finished curve.
 
 ```python
 beats = svg.Document(WIDTH * 2 + 10, HEIGHT * 2 + 10, theme=THEME)
 for index, seconds in enumerate((9.0, 13.0, 19.0, 25.5)):
-    beats.add(explainer.at(seconds).root).place(index % 2 * (WIDTH + 10), index // 2 * (HEIGHT + 10),
+    beats.add(explainer.snapshot(seconds).root).place(index % 2 * (WIDTH + 10), index // 2 * (HEIGHT + 10),
                                                  at="top_left")
 beats
 ```
@@ -237,21 +237,21 @@ len(video), video.duration
 (620, 31.0)
 ```
 
-Each frame is an image. `video[i]` is frame `i`, and `video.at(seconds)` the frame shown at that time.
+Each frame is an image. `video[i]` is frame `i`, and `video.frame(seconds)` the frame shown at that time.
 
 ```python
-video.at(20.0)
+video.frame(20.0)
 ```
 
 <p align="center"><img src="outputs/17-1.png" alt="Figure 3 of Make a short explainer video" width="480"></p>
 
 ## Cut it
 
-`video.span(15, 27)` is the part where the wave is drawn, and `video[::2]` every other frame. Both are views:
+`video.trim(15, 27)` is the part where the wave is drawn, and `video[::2]` every other frame. Both are views:
 nothing is copied or encoded until you save one with `.save("wave.mp4")`.
 
 ```python
-wave_part = video.span(15, 27)
+wave_part = video.trim(15, 27)
 len(wave_part), wave_part.duration
 ```
 
@@ -261,11 +261,11 @@ len(wave_part), wave_part.duration
 
 ## A thumbnail from a frame
 
-`video.at(25.5)` is the finished diagram as an image. Under a title band it makes a thumbnail.
+`video.frame(25.5)` is the finished diagram as an image. Under a title band it makes a thumbnail.
 
 ```python
 thumbnail = svg.Document(WIDTH, HEIGHT, theme=THEME)
-thumbnail.add(video.at(25.5))
+thumbnail.add(video.frame(25.5))
 thumbnail.rect(0, 0, WIDTH, 66, fill=COLORS.background)
 thumbnail.text("Sine waves in 30 seconds", x=WIDTH / 2, y=42, font_size=24, text_anchor="middle").as_role("title")
 thumbnail

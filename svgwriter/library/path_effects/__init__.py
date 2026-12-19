@@ -17,13 +17,14 @@ True
 
 from __future__ import annotations
 
-from ..._internal._presets import PATH_EFFECTS, browsing
+from ..._internal._presets import PATH_EFFECTS as _PATH_EFFECTS
+from ..._internal._presets import browsing
 from ...ops import dash, roughen, stamp, taper
 
 __all__ = ["dash", "get", "list", "roughen", "stamp", "swatches", "taper"]
 
 
-list, get, swatches = browsing(PATH_EFFECTS, __name__)
+list, get, swatches = browsing(_PATH_EFFECTS, __name__)
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 

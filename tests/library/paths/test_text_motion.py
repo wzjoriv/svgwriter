@@ -9,7 +9,7 @@ import svgwriter as svg
 
 def _ink(doc: svg.Document, seconds: float) -> int:
     """Pixels with any paint in the frame at *seconds*."""
-    frame = Image.open(io.BytesIO(doc.at(seconds).render_png()))
+    frame = Image.open(io.BytesIO(doc.snapshot(seconds).export("png")))
     return int((np.asarray(frame.convert("RGBA"))[..., 3] > 0).sum())
 
 
@@ -30,7 +30,7 @@ def test_stagger_by_letter_skips_spaces_and_keeps_the_text():
 @pytest.mark.parametrize(("by", "count"), [("word", 3), ("letter", 11), ("line", 1)])
 def test_stagger_counts_words_letters_and_lines(by, count):
     group = svg.group()
-    group.text("one  two three", x=0, y=20).animate.stagger("show", 0.1, by=by)
+    group.text("one  two three", x=0, y=20).animate.stagger("appear", 0.1, by=by)
     assert len(group.children) == 1 + count
     assert _starts(group) == pytest.approx([0.1 * index for index in range(count)])
 
@@ -41,13 +41,13 @@ def test_stagger_by_line_follows_a_text_block():
     block.animate.stagger("fade_in", 0.3, by="line", duration=0.2)
     shown = block.children[1:]
     assert len(shown) == 4
-    assert doc.at(0.1).to_string().count("hello") == 2  # the hidden text and the first line's layer
+    assert doc.snapshot(0.1).to_string().count("hello") == 2  # the hidden text and the first line's layer
     assert svg.Document.from_string(doc.to_string()).to_string() == doc.to_string()
 
 
 def test_stagger_runs_one_preset_per_letter_on_screen():
     doc = svg.Document(200, 40)
-    doc.text("abc", x=0, y=30, font_size=20).animate.stagger("show", 1, by="letter")
+    doc.text("abc", x=0, y=30, font_size=20).animate.stagger("appear", 1, by="letter")
     ink = [_ink(doc, t) for t in (0.5, 1.5, 2.5)]
     assert 0 < ink[0] < ink[1] < ink[2]
 
@@ -61,7 +61,7 @@ def test_stagger_rejects_unknown_parts_and_shapes_without_text():
 
 def test_stagger_by_child_still_steps_through_children():
     row = svg.group(*[svg.rect(i * 10, 0, 5, 5) for i in range(3)])
-    row.animate.stagger("show", 0.5)
+    row.animate.stagger("appear", 0.5)
     assert [str(child.children[-1].get("begin")) for child in row] == ["0s", "0.5s", "1s"]
 
 
@@ -97,7 +97,7 @@ def test_typewriter_runs_the_texts_of_a_group_in_turn():
 
 def test_a_letter_keeps_its_accent():
     group = svg.group()
-    group.text("ne\u0301e", x=0, y=20).animate.stagger("show", 1, by="letter")
+    group.text("ne\u0301e", x=0, y=20).animate.stagger("appear", 1, by="letter")
     assert len(group.children) == 1 + 3
 
 
@@ -120,7 +120,7 @@ def test_staggered_text_ends_looking_like_the_text(by):
         if stagger:
             block.animate.stagger("fade_in", 0.05, by=by, duration=0.1)
             line.animate.stagger("fade_in", 0.05, by=by, duration=0.1)
-        return np.asarray(doc.at(5).rasterize(scale=2, background="white"))
+        return np.asarray(doc.snapshot(5).rasterize(scale=2, background="white"))
 
     difference = np.abs(draw(True) - draw(False))
     assert difference.mean() < 0.002

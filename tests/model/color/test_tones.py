@@ -35,9 +35,9 @@ def test_tint_of_a_wide_gamut_color_stays_wide():
     assert green.tint(0.1).space == "oklab"
 
 
-@pytest.mark.parametrize(("steps", "expected"), [(2, "#00ffff"), (3, "#8080ff"), (5, "#4080bf")])
-def test_posterize_rounds_each_channel_to_even_levels(steps, expected):
-    assert svg.Color.from_string("#5a9ad0").posterize(steps).hex == expected
+@pytest.mark.parametrize(("levels", "expected"), [(2, "#00ffff"), (3, "#8080ff"), (5, "#4080bf")])
+def test_posterize_rounds_each_channel_to_even_levels(levels, expected):
+    assert svg.Color.from_string("#5a9ad0").posterize(levels).hex == expected
 
 
 def test_posterize_needs_two_steps():

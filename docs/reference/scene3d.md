@@ -1,7 +1,7 @@
 # 3D
 
 Worlds of meshes seen through a camera, rendered as vector SVG (`svg.scene3d`, the `[3d]` extra); see
-[3D](../guides/3d.md). New primitives register in `svg.registry.shape_3d` and new materials in
+[3D](../guides/3d.md). New primitives register in `svg.registry.shape3d` and new materials in
 `svg.registry.material` ({doc}`registry`).
 
 The world is right-handed with y up; the flip to the page's y down happens inside the view. Nothing here

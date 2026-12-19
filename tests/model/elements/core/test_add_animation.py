@@ -16,7 +16,7 @@ def test_the_animation_moves_the_shape():
     doc = svg.Document(60, 60)
     ball = doc.circle(30, 50, 6, id="ball")
     ball += svg.Animate(attribute_name="cy", from_=50, to=10, dur=1)
-    assert float(doc.at(0.5).root.get_element_by_id("ball").get("cy")) == 30
+    assert float(doc.snapshot(0.5).root.get_element_by_id("ball").get("cy")) == 30
 
 
 def test_plus_returns_a_shape_holding_the_animations():

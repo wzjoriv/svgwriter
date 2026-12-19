@@ -33,7 +33,7 @@ class Orbit(svg.Scene):
         doc.circle(center, center, 18, fill=glow)
         self.planet = doc.circle(center + ORBIT, center, 7, fill="deepskyblue")
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         angle = 2 * math.pi * seconds / self.duration
         center = self.width / 2
         self.planet.cx = center + ORBIT * math.cos(angle)
@@ -44,11 +44,11 @@ orbit = Orbit()
 orbit
 
 # %% [markdown]
-# Shown in a notebook, a scene plays. `update(seconds)` moves things to one moment, and `scene.document` is
+# Shown in a notebook, a scene plays. `step(seconds)` moves things to one moment, and `scene.document` is
 # the drawing as it is now: a quarter of the way through, the planet is a quarter round.
 
 # %%
-orbit.update(Orbit.duration / 4)
+orbit.step(Orbit.duration / 4)
 orbit.document
 
 # %% [markdown]
@@ -71,7 +71,7 @@ class _Card(svg.Scene):
 
 
 # %% [markdown]
-# `Title` needs no `update`: the ready-made animations from lesson 7.1 are enough.
+# `Title` needs no `step`: the ready-made animations from lesson 7.1 are enough.
 
 # %%
 class Title(_Card):
@@ -101,7 +101,7 @@ class Bars(_Card):
         super().build(doc)
         chart = doc.add(svg.charts.Bar(SALES, width=self.width, height=self.height, colors=[ACCENT]))
         for step, bar in enumerate(chart.parts.series.find_all("rect")):
-            bar.animate.wipe("bottom", 0.6, begin=0.25 * step)
+            bar.animate.wipe_in("bottom", 0.6, begin=0.25 * step)
 
 
 bars = Bars()
@@ -115,6 +115,6 @@ bars
 
 # %%
 if __name__ == "__main__":
-    orbit.update(0)
+    orbit.step(0)
     for scene in (orbit, Title(), bars):
         scene.document.save(f"03_{scene.name}.svg")

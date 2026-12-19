@@ -18,12 +18,12 @@ from ...model.pathdata import BBox
 from ...model.units import Length
 from ...motion.video import DEFAULT_FPS, Scene, frame_times
 from ...ops import interpolate
-from ._choices import ColorPicker, Dropdown, MultiSelect, Text, Toggle, hex_color
+from ._choices import ColorPicker, Dropdown, MultiSelect, TextInput, Toggle, hex_color
 from ._constants import BOUNDS_SAMPLES, GIF_SUFFIX, SWEEP_DURATION
 from ._control import Control
 from ._draw import draw, morph
 from ._infer import accepts, controls_of, is_color
-from ._numbers import IntSlider, Number, RangeSlider, Slider
+from ._numbers import NumberInput, RangeSlider, Slider
 
 if TYPE_CHECKING:
     from ...types import EaseLike, PathLike, Renderer
@@ -56,15 +56,15 @@ def _between(start: Any, end: Any, whole: bool = False) -> Track:
 def _track(spec: Any, declared: Control | None) -> Track | None:
     """How a sweep argument changes with progress ``0..1``; None for a fixed value."""
     if isinstance(spec, Slider):
-        return lambda p: spec.argument(_between(spec.min, spec.max, isinstance(spec, IntSlider))(p))
+        return lambda p: spec.argument(_between(spec.min, spec.max, spec.integer)(p))
     if isinstance(spec, Dropdown) and not isinstance(spec, MultiSelect):
         return _steps(spec.values)
     if isinstance(spec, Toggle):
         return _steps((False, True))
-    if isinstance(spec, (RangeSlider, MultiSelect, ColorPicker, Text, Number, Control)):
+    if isinstance(spec, (RangeSlider, MultiSelect, ColorPicker, TextInput, NumberInput, Control)):
         return None
     if isinstance(spec, tuple) and len(spec) == 2:
-        return _between(*spec, whole=isinstance(declared, IntSlider))
+        return _between(*spec, whole=isinstance(declared, Slider) and declared.integer)
     if isinstance(spec, list):
         return _steps(spec)
     return None
@@ -168,7 +168,7 @@ class Sweep(Scene):
                                 ("viewBox", ViewBox(box.x, box.y, box.width, box.height))):
                 document.root.set(name, value)
 
-    def update(self, seconds: float) -> None:
+    def step(self, seconds: float) -> None:
         """Redraw the function for the values at *seconds* onto the scene's drawing.
 
         Parameters
@@ -180,7 +180,7 @@ class Sweep(Scene):
         --------
         >>> import svgwriter as svg
         >>> grow = svg.sweep(lambda r: svg.circle(20, 20, r), r=(2, 20), duration=1)
-        >>> grow.update(1.0)
+        >>> grow.step(1.0)
         >>> grow.document.root[0].get("r")
         20.0
         """
@@ -227,7 +227,7 @@ class Sweep(Scene):
         frames = []
         for seconds in frame_times(rate, length):  # type: ignore[arg-type]
             self._advance(self.document, seconds)
-            frames.append(to_uint8(self.document.at(seconds).rasterize()))
+            frames.append(to_uint8(self.document.snapshot(seconds).rasterize()))
         target.write_bytes(encode_gif_animation(frames, rate))
         return target
 
@@ -237,7 +237,7 @@ def sweep(function: Callable[..., Any], *, duration: float = SWEEP_DURATION, fps
     """Step *function*'s parameters over time and return the animation as a scene.
 
     Each keyword is a parameter: ``(start, end)`` of numbers, lengths or colors runs smoothly from one to
-    the other (whole numbers when the parameter is declared with an :class:`IntSlider`); a list steps
+    the other (whole numbers when the parameter is declared with ``Slider(integer=True)``); a list steps
     through its items; a slider runs from its ``min`` to its ``max``, options and
     toggles step through their values. Anything else is passed unchanged, and parameters with declared
     controls (:func:`~svgwriter.tools.widgets.controls`) that are not given keep their starting value.

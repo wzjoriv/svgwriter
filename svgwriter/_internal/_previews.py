@@ -472,7 +472,7 @@ def _registry_sample(registry: Any, name: str) -> Any:
         return entry(SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, SAMPLE_SIZE * 0.4, fill="steelblue")
     if kind == "animation":
         square = Rect(0, 0, SAMPLE_SIZE / 2, SAMPLE_SIZE / 2, fill="steelblue")
-        square.animate.apply(entry)
+        square.animate.pipe(entry)
         group = _group()
         group.add(square)
         return group
@@ -482,7 +482,7 @@ def _registry_sample(registry: Any, name: str) -> Any:
         return ring.path_effect(name)
     if kind == "size":
         return page_picture(entry)
-    if kind in ("shape_3d", "material"):
+    if kind in ("shape3d", "material"):
         return entry().__svgwriter__()
     if kind == "component":
         return registry.preview(name)

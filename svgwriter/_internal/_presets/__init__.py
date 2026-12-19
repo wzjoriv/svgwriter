@@ -59,7 +59,7 @@ __all__ = [
     "MATERIALS",
     "PATTERNS",
     "SHAPES",
-    "SHAPES_3D",
+    "SHAPES3D",
     "SIZES",
     "AnimationPresets",
     "DefinitionPresets",
@@ -73,7 +73,8 @@ __all__ = [
     "catalogue_sheet",
 ]
 
-ANIMATIONS: Final = AnimationPresets("animation")
+ANIMATIONS: Final = AnimationPresets("animation", lambda: [importlib.import_module(f"svgwriter.{name}")
+                                                           for name in ("model.elements._motion", "motion.video.per_frame")])
 SHAPES: Final = ShapePresets("shape")
 SIZES: Final = SizePresets("size")
 PATTERNS: Final[DefinitionPresets[Pattern]] = DefinitionPresets("pattern", _types("Pattern"))
@@ -86,11 +87,14 @@ INTERACTIONS: Final = InteractionPresets("interaction")
 PATH_EFFECTS: Final = PathEffectPresets("path_effect", lambda: importlib.import_module(PATH_EFFECT_LIBRARY))
 INTERPOLATORS: Final = InterpolatorPresets("interpolator", lambda: importlib.import_module(INTERPOLATOR_LIBRARY))
 FONTS: Final = FontPresets("font")
+ANIMATIONS.renamed.update(move_by="translate", move_to="place", show="appear", hide="disappear", uncreate="erase",
+                          wipe="wipe_in", apply="pipe")
+EFFECTS.renamed.update(embossed="embossed_metal", spotlight="spotlight_sweep")
 EVENTS: Final = EventPresets(
-    "event", lambda: [EVENTS.add(name, Event(name, token, BUILTIN_EVENT_BACKS.get(name)))
+    "event", lambda: [EVENTS._add(name, Event(name, token, BUILTIN_EVENT_BACKS.get(name)))
                        for name, token in BUILTIN_EVENTS.items()])
 CONVERTERS: Final = ConverterPresets("converter", lambda: importlib.import_module(CONVERTER_LIBRARY))
-SHAPES_3D: Final[Registry[Callable[..., Any]]] = Registry("shape_3d", lambda: importlib.import_module(SHAPE_3D_LIBRARY))
+SHAPES3D: Final[Registry[Callable[..., Any]]] = Registry("shape3d", lambda: importlib.import_module(SHAPE_3D_LIBRARY))
 """Mesh primitives by name (``box``, ``sphere``, ``plane``): functions returning a 3D mesh."""
 MATERIALS: Final[Registry[Callable[..., Any]]] = Registry("material", lambda: importlib.import_module(MATERIAL_LIBRARY))
 """3D materials by name (``flat``, ``lambert``): classes, or functions, returning a material."""
@@ -98,4 +102,4 @@ KINDS: Final[dict[str, Registry[Any]]] = {
     "animation": ANIMATIONS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
     "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
     "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
-    "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape_3d": SHAPES_3D, "material": MATERIALS}
+    "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape3d": SHAPES3D, "material": MATERIALS}

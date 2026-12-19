@@ -89,7 +89,7 @@ def _build() -> dict[str, tuple[_Choice, ...]]:
         TurbulenceType,
         XmlSpace,
     )
-    from ..._internal._typing import FillRule, LengthAdjust, LineCap, LineJoin, SpreadMethod, Units
+    from ..._internal._typing import CoordinateUnits, FillRule, LengthAdjust, LineCap, LineJoin, SpreadMethod
 
     units = ("gradientUnits", "patternUnits", "patternContentUnits", "clipPathUnits", "maskUnits",
              "maskContentUnits", "filterUnits", "primitiveUnits")
@@ -121,7 +121,7 @@ def _build() -> dict[str, tuple[_Choice, ...]]:
         _words("color-interpolation", ("auto", "sRGB", "linearRGB", "inherit")),
         _words("color-interpolation-filters", ("auto", "sRGB", "linearRGB", "inherit")),
         _words("text-anchor", ("start", "middle", "end", "inherit")),
-        *(_words(key, Units) for key in units),
+        *(_words(key, CoordinateUnits) for key in units),
     ]
     table: dict[str, list[_Choice]] = {}
     for entry in entries:

@@ -88,6 +88,8 @@ class Registry(Generic[T], Drawable):
         self.user: dict[str, T] = {}
         self._load_builtins = builtins
         self._plugins_loaded = False
+        self.renamed: dict[str, str] = {}
+        """Former built-in names and their current ones, named by the unknown-name error."""
         REGISTRIES.append(self)
 
     @overload
@@ -122,32 +124,32 @@ class Registry(Generic[T], Drawable):
         """
 
         def decorate(entry: T) -> T:
-            label = name or self.name_of(entry)
-            return self.add(label, self.prepare(label, entry), replace=replace)
+            label = name or self._name_of(entry)
+            return self._add(label, self._prepare(label, entry), replace=replace)
 
         return decorate if item is None else decorate(item)
 
     __call__ = register
 
-    def name_of(self, item: object) -> str:
+    def _name_of(self, item: object) -> str:
         """The name *item* registers under when none is given."""
         label = getattr(item, "__name__", None) or getattr(item, "name", None)
         if not isinstance(label, str):
             raise TypeError(f"{self.kind} {item!r} has no name; pass name=")
         return label
 
-    def prepare(self, name: str, item: T) -> T:
+    def _prepare(self, name: str, item: T) -> T:
         """Check *item* and return what is stored under *name* (the item itself unless a kind wraps it)."""
         return item
 
-    def add(self, name: str, item: T, *, replace: bool = False) -> T:
+    def _add(self, name: str, item: T, *, replace: bool = False) -> T:
         """Store *item* under *name*; a taken name raises ValueError naming its owner unless *replace*.
 
         A library entry registered while its module is being imported (one imported for another registry
         included, before or after it sets off the loading of the built-ins) is stored as built in with them.
         """
         if importing_library(item) and name not in self.builtins:
-            return self.add_builtin(name, item)
+            return self._add_builtin(name, item)
         self._builtins()
         current = self.user.get(name, self.builtins.get(name))
         if current is not None and not replace:
@@ -158,7 +160,7 @@ class Registry(Generic[T], Drawable):
         bump()
         return item
 
-    def add_builtin(self, name: str, item: T) -> T:
+    def _add_builtin(self, name: str, item: T) -> T:
         """Store a built-in entry."""
         self.builtins[name] = item
         return item
@@ -190,7 +192,7 @@ class Registry(Generic[T], Drawable):
         if name not in self.user:
             if name in self.builtins:
                 raise UnknownNameError(f"{self.kind} {name!r} is built in; replace it with replace=True instead")
-            raise self.missing(name)
+            raise self._missing(name)
         try:
             return self.user.pop(name)
         finally:
@@ -216,7 +218,7 @@ class Registry(Generic[T], Drawable):
         """
         found = self.find(name)
         if found is None:
-            raise self.missing(name)
+            raise self._missing(name)
         return found
 
     def find(self, name: str, *, plugins: bool = True) -> T | None:
@@ -248,15 +250,17 @@ class Registry(Generic[T], Drawable):
             self._plugins()
         return [*self.builtins, *(name for name in self.user if name not in self.builtins)]
 
-    def unknown(self, name: str) -> str:
+    def _unknown(self, name: str) -> str:
         """The message for an unknown *name*: the closest names (or every name, when there are few), and what adds one.
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.registry.effect.unknown("neonn")
+        >>> svg.registry.effect._unknown("neonn")
         "unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)"
         """
+        if name in self.renamed and name not in self.user:
+            return f"unknown {self.kind} {name!r}; it is now {self.renamed[name]!r}"
         names = self.list()
         close = difflib.get_close_matches(name, names, n=SUGGESTIONS)
         hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
@@ -264,12 +268,12 @@ class Registry(Generic[T], Drawable):
             hint = f"; it is one of {', '.join(map(repr, names))}"
         return f"unknown {self.kind} {name!r}{hint} ({self.adds} adds one)"
 
-    def missing(self, name: str) -> UnknownNameError:
+    def _missing(self, name: str) -> UnknownNameError:
         """The error every lookup of an unknown *name* raises (``get``, attribute access, ``unregister``).
 
         It is an ``AttributeError``, a ``KeyError`` and a ``ValueError``, so each access style catches it.
         """
-        return UnknownNameError(self.unknown(name))
+        return UnknownNameError(self._unknown(name))
 
     def state(self) -> dict[str, T]:
         """A copy of the user entries, for :meth:`restore`."""
@@ -378,7 +382,7 @@ class Catalogue(Generic[T], Drawable):
             raise AttributeError(name)
         found = self._registry.find(name)
         if found is None:
-            raise self._registry.missing(name)
+            raise self._registry._missing(name)
         return found
 
     def __dir__(self) -> builtins.list[str]:

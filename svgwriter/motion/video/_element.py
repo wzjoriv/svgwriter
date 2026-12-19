@@ -9,8 +9,8 @@ from typing import TYPE_CHECKING, Any, overload
 
 from ...model.elements.structure import Image
 from ._constants import IMAGE_HREF
+from ._footage import Footage
 from ._media import address, footage_at, stand_in
-from .footage import Footage
 
 if TYPE_CHECKING:
     from ...model.attributes.viewbox import PreserveAspectRatio
@@ -80,7 +80,7 @@ class Video(Image):
     controls : bool, optional
         Show the browser's playback controls. Defaults to False.
     autoplay : bool, optional
-        Play with the document: in browsers on load, and in :meth:`~svgwriter.Document.at` and
+        Play with the document: in browsers on load, and in :meth:`~svgwriter.Document.snapshot` and
         :meth:`~svgwriter.Document.to_video` the frame at ``start + t``. Off, the poster stays until
         :attr:`time` changes. Defaults to True.
     loop : bool, optional
@@ -114,7 +114,7 @@ class Video(Image):
     SVG has no video element, so SVG and HTML output write the poster ``<image>`` with a
     ``<foreignObject>`` above it holding an HTML ``<video>``; browsers play it and other viewers show the
     poster. ``to_string(plain=True)`` writes the poster alone. Stills (PNG, PDF, EPS, ...) show the poster,
-    or with :meth:`~svgwriter.Document.at` the frame at that moment; video output plays the footage frame
+    or with :meth:`~svgwriter.Document.snapshot` the frame at that moment; video output plays the footage frame
     by frame, through any filter on the element; PowerPoint embeds the file as a movie. A saved document
     opens again with the video, its file found next to the SVG when the path was relative. Footage made
     with :meth:`Footage.from_array` has no file to play, so it is written as its poster.
@@ -128,7 +128,7 @@ class Video(Image):
     >>> video = doc.video(footage, 8, 4, start=0.5)
     >>> video.width, video.time, video.footage is footage
     (16.0, 0.5, True)
-    >>> round(float(doc.at(1.0)[0].rgba()[0, 0, 0]), 2)
+    >>> round(float(doc.snapshot(1.0)[0].rgba()[0, 0, 0]), 2)
     0.8
     >>> clip = doc.video("talk.mp4", 0, 0, 32, 18, controls=True)  # doctest: +SKIP
     """

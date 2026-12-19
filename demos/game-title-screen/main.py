@@ -41,7 +41,7 @@ def heading(title: str, first: str, second: str) -> svg.Group:
     return block
 
 
-@svg.widgets.controls(title=svg.widgets.Text(), first=effect_choice("first word"),
+@svg.widgets.controls(title=svg.widgets.TextInput(), first=effect_choice("first word"),
                       second=effect_choice("second word"), buttons=effect_choice("buttons"))
 def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "fire", second: str = "metal",
                  buttons: str = "neon") -> svg.Document:
@@ -56,7 +56,7 @@ def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "
     prompt.effect.glow(3)
     prompt.animate.twinkle(low=0.0, duration=1.2)
     block = svg.VStack(heading(title, first, second), tagline, prompt, menu(MENU, effect=buttons), gap=28,
-                       align="center", measure="geometry")   # glows bleed into the gaps
+                       align="center", sizing="geometry")   # glows bleed into the gaps
     doc += block
     block.place(box.width / 2, TOP, at="top")
     doc.text("v1.0", x=INSET + 24, y=box.height - INSET - 16).as_role("caption")

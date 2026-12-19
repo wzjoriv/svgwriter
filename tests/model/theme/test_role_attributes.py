@@ -45,7 +45,7 @@ def test_element_values_beat_the_role_in_either_order():
     plain = svg.rect(0, 0, 4, 4)
     plain.fill = "red"
     assert plain.has("fill") and plain.get("style") is None      # no role: stays an attribute
-    fallback = svg.paths.outline(0, 0, 5, 5)
+    fallback = svg.paths.dashed_line(0, 0, 5, 5)
     assert fallback.get("stroke") == "black"                      # a builder fallback the role restyles
     doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><rect class="role-box" fill="blue" '
                                    'width="1" height="1"/></svg>')

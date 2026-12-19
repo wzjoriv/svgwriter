@@ -106,8 +106,8 @@ def test_icc_color_text_reads_profile_channels(press):
 def test_inks_are_in_gamut_of_their_own_device():
     ink = svg.Color([0, 1, 1, 0], space="cmyk")
     assert ink.to_gamut() == ink
-    assert ink.clip() == ink
-    assert (ink * 2).clip() == svg.Color([0, 1, 1, 0], space="cmyk")
+    assert ink.clamp() == ink
+    assert (ink * 2).clamp() == svg.Color([0, 1, 1, 0], space="cmyk")
 
 
 @pytest.mark.parametrize(("name", "full", "empty"), [

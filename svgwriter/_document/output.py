@@ -25,7 +25,7 @@ if TYPE_CHECKING:
     from ..document import Document
     from ..model.attributes.protocols import TextSink
     from ..model.elements.structure import Image, Svg
-    from ..motion.video.footage import Footage
+    from ..motion.video import Footage
     from ..types import ColorLike, EventLike, PathLike, PointLike, Renderer
 else:
     np = lazy_numpy(globals())
@@ -186,7 +186,7 @@ class Output:
 
         show(self, seconds=seconds, window=window, viewer=viewer)
 
-    def at(self, seconds: float, *,
+    def snapshot(self, seconds: float, *,
            events: Iterable[tuple[Element | str | PointLike | None, EventLike, float]] = ()) -> Document:
         """A static copy with every SMIL animation applied at *seconds* (and removed).
 
@@ -227,11 +227,11 @@ class Output:
         >>> doc = svg.Document(100, 20)
         >>> ball = doc.circle(10, 10, 5)
         >>> _ = ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
-        >>> doc.at(1.0)[0].get("cx")
+        >>> doc.snapshot(1.0)[0].get("cx")
         '50'
         >>> button = doc.rect(0, 0, 10, 10, id="go")
         >>> _ = ball.animate.on("click", button).fade_out(1)
-        >>> doc.at(5.0, events=[("go", "click", 4.5)])[0].get("opacity")
+        >>> doc.snapshot(5.0, events=[("go", "click", 4.5)])[0].get("opacity")
         '0.5'
         """
         from .._internal._animation._smil import snapshot
@@ -239,7 +239,7 @@ class Output:
         return snapshot(cast("Document", self), seconds, events)
 
     def _repr_png_(self) -> bytes:
-        return self.render_png()
+        return self._png()
 
     @overload
     def rasterize(self, *, scale: float = ..., pixels: tuple[int, int] | int | None = ..., padding: float = ...,
@@ -272,14 +272,14 @@ class Output:
 
         See Also
         --------
-        render_png : Encode the result as PNG bytes.
+        export : Encode the drawing as a PNG file (``export("png")``).
         to_image : The page as an ``<image>`` element that can be added and saved.
         svgwriter.Image : Wrap an array (``svg.Image(arr)``) to place or save the pixels.
 
         Notes
         -----
         The result is a plain array, so it has no ``.save``; use :meth:`to_image` or
-        ``svg.Image(arr)`` for an element, or :meth:`render_png` for PNG bytes.
+        ``svg.Image(arr)`` for an element, or ``export("png")`` for PNG bytes.
 
         Examples
         --------
@@ -389,7 +389,7 @@ class Output:
         from .._internal._color._icc_output import output_profile
         from .._internal._color._proof import proof_pixels
         from ..document import Document
-        from ..formats.export import dpi_scale
+        from ..formats.export._units import dpi_scale
         from ..model.color import as_color
         from ..model.elements.structure import Image
         from ..ops._render import page_size
@@ -409,33 +409,8 @@ class Output:
         result.add(Image(pixels, 0, 0, page_width, page_height, preserveAspectRatio="none"))
         return result
 
-    def render_png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
-        """Render to PNG bytes.
-
-        Parameters
-        ----------
-        scale : float, optional
-            Pixels per user unit. Defaults to 1.0.
-        background : str, optional
-            Background color. Defaults to None (transparent).
-
-        Returns
-        -------
-        bytes
-            A PNG file.
-
-        See Also
-        --------
-        rasterize : The pixels without encoding.
-
-        Examples
-        --------
-
-        >>> from svgwriter import Document, Rect
-        >>> doc = Document(8, 6)
-        >>> doc.render_png()[1:4]
-        b'PNG'
-        """
+    def _png(self, *, scale: float = 1.0, background: ColorLike | None = None) -> bytes:
+        """PNG bytes of the drawing, for previews (``export("png")`` is the public way)."""
         from ..ops._render import encode_image
 
         return encode_image(self.rasterize(scale=scale, background=background, snapshot=True))
@@ -493,10 +468,14 @@ class Output:
             with self._prepared():
                 self.root.save(target, **options)
             return FilePath(target) if isinstance(target, (str, os.PathLike)) else None
-        from ..formats.export import save
+        from ..formats.export._exchange import save
 
         return save(self, target, format, **options)  # type: ignore[arg-type]
 
+    @overload
+    def export(self, format: Literal["png", "pdf"], **options: Any) -> bytes: ...
+    @overload
+    def export(self, format: str, **options: Any) -> bytes | str: ...
     def export(self, format: str, **options: Any) -> bytes | str:
         """This document in *format* (``"png"``, ``"pdf"``, ``"tikz"``, ... or an extension).
 
@@ -525,7 +504,7 @@ class Output:
         >>> Document(10, 10).export("png")[1:4]
         b'PNG'
         """
-        from ..formats.export import export
+        from ..formats.export._exchange import export
 
         return export(cast("Document", self), format, **options)
 
@@ -569,7 +548,7 @@ class Output:
         ...     len(svg.Document.open_all(path))
         2
         """
-        from ..formats.export import save
+        from ..formats.export._exchange import save
 
         return save(list(documents), target, format, **options)
 
@@ -607,16 +586,16 @@ class Output:
         >>> svg.Document.export_all([svg.Document(4, 4), svg.Document(8, 2)], "pdf")[:5]
         b'%PDF-'
         """
-        from ..formats.export import export
+        from ..formats.export._exchange import export
 
         return export(list(documents), format, **options)
 
     @overload
-    def to(self, name: Literal["numpy"], *, scale: float = ..., pixels: tuple[int, int] | int | None = ...,
-           padding: float = ..., background: ColorLike | None = ...) -> np.ndarray: ...
+    def to_object(self, name: Literal["numpy"], *, scale: float = ..., pixels: tuple[int, int] | int | None = ...,
+                  padding: float = ..., background: ColorLike | None = ...) -> np.ndarray: ...
     @overload
-    def to(self, name: str, **options: Any) -> Any: ...
-    def to(self, name: str, **options: Any) -> Any:
+    def to_object(self, name: str, **options: Any) -> Any: ...
+    def to_object(self, name: str, **options: Any) -> Any:
         """Convert into a Python object with the converter *name* from ``svg.registry.converter``.
 
         Built in: ``"numpy"`` (a float32 RGBA array; :meth:`rasterize` options), ``"pil"`` (a ``PIL.Image``
@@ -655,9 +634,9 @@ class Output:
         >>> import svgwriter as svg
         >>> doc = svg.Document(4, 2)
         >>> _ = doc.rect(0, 0, 4, 2, fill="red")
-        >>> doc.to("numpy")[0, 0].tolist()
+        >>> doc.to_object("numpy")[0, 0].tolist()
         [1.0, 0.0, 0.0, 1.0]
-        >>> doc.to("skia").cullRect()
+        >>> doc.to_object("skia").cullRect()
         Rect(0, 0, 4, 2)
         """
         from .._internal._presets import CONVERTERS
@@ -711,7 +690,7 @@ class Output:
 
         See Also
         --------
-        to : ``doc.to("skia")`` records a ``skia.Picture`` instead.
+        to : ``doc.to_object("skia")`` records a ``skia.Picture`` instead.
         Converter.draw_on : Add a target of your own.
 
         Notes
@@ -805,7 +784,7 @@ class Output:
         0
         """
         from .._internal._views import apply_view, split_fragment
-        from ..formats.export import load
+        from ..formats.export._exchange import load
 
         path, fragment = split_fragment(path)
         result = load(path, format, **options)
@@ -848,7 +827,7 @@ class Output:
         ...     [page.root.get("width") for page in svg.Document.open_all(path)]
         [10.0, 20.0]
         """
-        from ..formats.export import read_file
+        from ..formats.export._exchange import read_file
 
         importer, data = read_file(path, format)
         if importer.page_option is not None:
@@ -892,7 +871,7 @@ class Output:
         *,
         fps: float = DEFAULT_FPS,
         duration: float | None = None,
-        renderer: Renderer | str = "skia",
+        renderer: Renderer | str = "raster",
         format: str = "mp4",
         ffmpeg: str | None = None,
         cache: bool = True,
@@ -909,7 +888,7 @@ class Output:
             Seconds to render. Defaults to the end of the document's SMIL animations.
         renderer : callable or str, optional
             ``renderer(document, seconds)`` returning PNG bytes or an RGBA array, a registered name or
-            ``"module:function"``. Defaults to ``"skia"``.
+            ``"module:function"``. Defaults to ``"raster"``.
         format : str, optional
             ``"mp4"``, ``"webm"``, ``"mov"``, ``"m4v"``, ``"gif"`` or ``"apng"``. Defaults to ``"mp4"``.
         ffmpeg : str, optional
@@ -946,7 +925,7 @@ class Output:
         <...>
         >>> doc.to_video(fps=12).save("fade.mp4")  # doctest: +SKIP
         """
-        from ..motion.video.rendering import render_video
+        from ..motion.video._rendering import render_video
 
         return render_video(cast("Document", self), fps=fps, duration=duration, renderer=renderer, format=format,
                             ffmpeg=ffmpeg, cache=cache)

@@ -207,12 +207,12 @@ def chromatic_aberration(shift: float = ABERRATION_SHIFT, **kwargs: Any) -> Filt
 
 
 @filter
-def sketch(strength: float = SKETCH_STRENGTH, **kwargs: Any) -> Filter:
+def sketch(amount: float = SKETCH_STRENGTH, **kwargs: Any) -> Filter:
     """A pencil sketch: dark gray lines where the picture has edges, on white paper.
 
     Parameters
     ----------
-    strength : float, optional
+    amount : float, optional
         Line darkness; higher picks up fainter edges. Defaults to 2.
     **kwargs
         Forwarded to :class:`~svgwriter.Filter`.
@@ -234,8 +234,8 @@ def sketch(strength: float = SKETCH_STRENGTH, **kwargs: Any) -> Filter:
     """
     grey = FeColorMatrix(ColorMatrixType.MATRIX, list(LUMA) + [0, 0] + list(LUMA) + [0, 0] + list(LUMA) + [0, 0]
                          + list(ALPHA_ROW))
-    edge = -strength
-    edges = FeConvolveMatrix([edge, edge, edge, edge, 8 * strength, edge, edge, edge, edge], 3, divisor=1,
+    edge = -amount
+    edges = FeConvolveMatrix([edge, edge, edge, edge, 8 * amount, edge, edge, edge, edge], 3, divisor=1,
                              preserve_alpha=True, in_=grey)
     paper = FeColorMatrix(ColorMatrixType.MATRIX, [-1, 0, 0, 0, 1, 0, -1, 0, 0, 1, 0, 0, -1, 0, 1] + list(ALPHA_ROW),
                           in_=edges)

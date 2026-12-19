@@ -217,9 +217,9 @@ def _text(run: TextRun, height: float) -> str:
             f"/{_postscript_font(run)} findfont {_n(run.size)} scalefont setfont",
             *(stroke + fill if run.stroke_first else fill + stroke), "grestore",
         ])
-    outline = text_outline(run.text, font_family=run.family, size=run.size,
-                           weight="bold" if run.bold else "normal",
-                           italic=run.italic).transformed(run.matrix)
+    outline = text_outline(run.text, font_family=run.family, font_size=run.size,
+                           font_weight="bold" if run.bold else "normal",
+                           font_style="italic" if run.italic else "normal").transformed(run.matrix)
     path = _path(Item(outline, run.fill, 1.0, False, None, 1.0, 0.0, "butt", "miter", DEFAULT_MITER, ()), height)
     fill = [path, _set_color(run.fill), "fill"] if run.fill is not None else []
     scale = math.sqrt(abs(run.matrix.determinant))

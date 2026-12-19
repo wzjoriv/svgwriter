@@ -57,13 +57,13 @@ def apply_effect(element: Element, effect: Effect) -> None:
     timing = _timing(effect)
     dur, kind = effect.dur, effect.kind
     if kind == "appear":
-        motion.show(effect.begin)
+        motion.appear(effect.begin)
     elif kind == "disappear":
-        motion.hide(effect.begin)
+        motion.disappear(effect.begin)
     elif kind in ("fade_in", "fade_out"):
         getattr(motion, kind)(dur, freeze=effect.freeze, **timing)
     elif kind == "rotate":
-        motion.rotate(effect.angle, dur, freeze=effect.freeze, **timing)
+        motion.rotate(effect.angle, duration=dur, freeze=effect.freeze, **timing)
     elif kind == "motion":
         _move(motion, element, effect, timing)
     elif kind == "scale":
@@ -73,13 +73,13 @@ def apply_effect(element: Element, effect: Effect) -> None:
         if effect.reverse:
             motion.color_cycle([start, effect.color], dur, attribute=effect.attribute, **timing)
         else:
-            motion.tween(effect.attribute, start, effect.color, dur, freeze=effect.freeze, **timing)
+            motion.tween(effect.attribute, start, effect.color, duration=dur, freeze=effect.freeze, **timing)
 
 
 def _move(motion: Any, element: Any, effect: Effect, timing: dict[str, Any]) -> None:
     points = effect.points
     if len(points) == 2 and points[0] == (0.0, 0.0):
-        motion.move_by(*points[1], effect.dur, freeze=effect.freeze, **timing)
+        motion.translate(*points[1], duration=effect.dur, freeze=effect.freeze, **timing)
     else:
         motion.follow(_local(element, points), effect.dur, rotate=False, freeze=effect.freeze, **timing)
 
@@ -93,4 +93,4 @@ def _scale(motion: Any, effect: Effect, timing: dict[str, Any]) -> None:
     elif ex == ey == 0:
         motion.shrink(effect.dur, freeze=effect.freeze, **timing)
     else:
-        motion.scale((ex / sx, ey / sy), effect.dur, freeze=effect.freeze, **timing)
+        motion.scale((ex / sx, ey / sy), duration=effect.dur, freeze=effect.freeze, **timing)

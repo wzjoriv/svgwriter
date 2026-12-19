@@ -318,7 +318,7 @@ class TestStructure:
         parsed = svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/><rect onclick="go()" cursor="help"/></svg>')
         assert isinstance(parsed.children[0], UnknownElement)
         assert parsed.find(svg.Rect).attributes == {"cursor": "help"}  # type: ignore[union-attr]
-        with pytest.raises(svg.errors.SVGParseError):
+        with pytest.raises(svg.errors.SvgParseError):
             svg.io.parse('<svg xmlns="http://www.w3.org/2000/svg"><rect onclick="go()"/></svg>', strictness=svg.Strictness.STRICT)
 
 

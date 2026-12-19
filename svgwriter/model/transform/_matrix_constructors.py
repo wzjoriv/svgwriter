@@ -25,16 +25,16 @@ class MatrixConstructors:
         def __matmul__(self, other: Self) -> Self: ...
 
     @classmethod
-    def translate(cls, tx: float, ty: float = 0.0) -> Self:
+    def translate(cls, dx: float, dy: float = 0.0) -> Self:
         """Return a translation.
 
         Parameters
         ----------
-        tx : float
+        dx : float
             Offset along x. A matrix knows no page, so a length such as ``svg.mm(5)``
             converts as in SVG (96 user units per inch); move elements with
             :meth:`Transformable.translate` for page units.
-        ty : float, optional
+        dy : float, optional
             Offset along y. Defaults to 0.
 
         Returns
@@ -48,7 +48,7 @@ class MatrixConstructors:
         >>> Matrix.translate(3, 4).map(1, 1)
         Point(x=4.0, y=5.0)
         """
-        return cls(1.0, 0.0, 0.0, 1.0, float(tx), float(ty))
+        return cls(1.0, 0.0, 0.0, 1.0, float(dx), float(dy))
 
     @classmethod
     def scale(cls, sx: float, sy: float | None = None) -> Self:
@@ -159,12 +159,12 @@ class MatrixConstructors:
         return cls(1.0, 0.0, 0.0, -1.0, 0.0, 2.0 * y)
 
     @classmethod
-    def skew_x(cls, angle: float) -> Self:
+    def skew_x(cls, degrees: float) -> Self:
         """Return a horizontal skew.
 
         Parameters
         ----------
-        angle : float
+        degrees : float
             Skew angle in degrees along the x axis.
 
         Returns
@@ -182,15 +182,15 @@ class MatrixConstructors:
         >>> str(Matrix.skew_x(30))
         'skewX(30)'
         """
-        return cls(1.0, 0.0, math.tan(math.radians(angle)), 1.0, 0.0, 0.0)
+        return cls(1.0, 0.0, math.tan(math.radians(degrees)), 1.0, 0.0, 0.0)
 
     @classmethod
-    def skew_y(cls, angle: float) -> Self:
+    def skew_y(cls, degrees: float) -> Self:
         """Return a vertical skew.
 
         Parameters
         ----------
-        angle : float
+        degrees : float
             Skew angle in degrees along the y axis.
 
         Returns
@@ -208,4 +208,4 @@ class MatrixConstructors:
         >>> Matrix.skew_y(45).isclose(Matrix(1, 1, 0, 1, 0, 0))
         True
         """
-        return cls(1.0, math.tan(math.radians(angle)), 0.0, 1.0, 0.0, 0.0)
+        return cls(1.0, math.tan(math.radians(degrees)), 0.0, 1.0, 0.0, 0.0)

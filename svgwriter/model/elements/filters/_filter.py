@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from ...._internal._typing import Self, Units
+from ...._internal._typing import CoordinateUnits, Self
 from .._behavior import (
     CoreAttributes,
     ExternalResourcesAttribute,
@@ -103,8 +103,8 @@ class Filter(
     def __init__(
         self,
         *primitives: Child,
-        filter_units: Units | None = None,
-        primitive_units: Units | None = None,
+        filter_units: CoordinateUnits | None = None,
+        primitive_units: CoordinateUnits | None = None,
         filter_res: float | tuple[float, float] | None = None,
         x: LengthLike | None = None,
         y: LengthLike | None = None,

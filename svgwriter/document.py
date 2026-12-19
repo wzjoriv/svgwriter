@@ -34,6 +34,15 @@ __all__ = ["Document"]
 E = TypeVar("E", bound=Element)
 
 
+_RENAMED_METHODS: dict[str, str] = {
+    "render_png": 'doc.export("png") (or doc.rasterize() for the pixels)',
+    "style": "doc.add_style(css)",
+    "at": "doc.snapshot(seconds)",
+    "to": "doc.to_object(name)",
+}
+"""Document methods of earlier versions and what to write instead."""
+
+
 class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAids, ElementFactory):
     """An SVG document under construction.
 
@@ -139,6 +148,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         'Document' object has no attribute 'sav'; did you mean 'save' or 'save_all' or 'save_async'?
         """
         message = f"{type(self).__name__!r} object has no attribute {name!r}"
+        if name in _RENAMED_METHODS:
+            raise AttributeError(f"{message}; use {_RENAMED_METHODS[name]}", name=name, obj=self)
         if not name.startswith("_"):
             names = [member for member in dir(type(self)) if not member.startswith("_")]
             close = [member for member in names if member.startswith(name)][:SUGGESTIONS] \
@@ -249,7 +260,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
             The source; ``str`` is encoded as UTF-8 for formats read as bytes.
         format : str, optional
             A format name or extension (see ``svg.formats.readers()``). Defaults to None: the format
-            the content shows (``svg.formats.identify``), and SVG for markup no format recognizes.
+            the content shows (``svg.formats.detect``), and SVG for markup no format recognizes.
         strictness : Strictness, optional
             How SVG treats unknown elements and unsupported attributes. Defaults to
             ``Strictness.LENIENT``. SVG only.
@@ -267,7 +278,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
 
         Raises
         ------
-        SVGParseError
+        SvgParseError
             If the text is malformed or, when strict, unsupported.
         ValueError
             If the root element is not ``<svg>``, *format* is not a registered importer, or no format
@@ -289,14 +300,15 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         >>> len(chart.root.children) > 0
         True
         """
-        from .formats import detect, identify, reader
+        from .formats import detect, reader
         from .formats.io.parser import Strictness, parse
+        from .library.registry import format as formats
 
         data = text.encode("utf-8") if isinstance(text, str) else text
         if format is None:
             found = detect(data)
             if found is None and not data.lstrip().startswith(b"<"):
-                found = identify(data)
+                found = formats._identify(data)
             format = "svg" if found is None else found.name
         if format.lower() != "svg":
             if strictness is not None or plain:
@@ -316,17 +328,15 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
 
     @classmethod
     @contextmanager
-    def writing(cls, path: PathLike, width: float, height: float, **kwargs: Any) -> Generator[Document, None, None]:
+    def writing(cls, path: PathLike, **kwargs: Any) -> Generator[Document, None, None]:
         """Build a document and save it to *path* when the block exits.
 
         Parameters
         ----------
         path : str or os.PathLike
             Where to save the document.
-        width, height : float
-            Canvas size.
         **kwargs
-            Forwarded to the constructor; ``options`` (a
+            The constructor's keywords (``width=``, ``height=``, ``size=``, ...); ``options`` (a
             :class:`~svgwriter.formats.io.SerializeOptions`) is used when saving.
 
         Yields
@@ -343,13 +353,13 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         >>> import tempfile, pathlib
         >>> with tempfile.TemporaryDirectory() as folder:
         ...     path = pathlib.Path(folder) / "a.svg"
-        ...     with Document.writing(path, 10, 10) as doc:
+        ...     with Document.writing(path, width=10, height=10) as doc:
         ...         _ = doc.circle(5, 5, 2)
         ...     print("<circle" in path.read_text(encoding="utf-8"))
         True
         """
         options = kwargs.pop("options", None)
-        doc = cls(width, height, **kwargs)
+        doc = cls(**kwargs)
         yield doc
         doc.save(path, options=options)
 

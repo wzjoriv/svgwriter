@@ -14,7 +14,7 @@ from svgwriter._internal._presets import SHAPES
 SAMPLES: dict[str, tuple[tuple[Any, ...], dict[str, Any]]] = {
     "arrow": ((0, 0, 40, 0), {}),
     "callout": ((0, 0, 100, 40), {"tail": (20, 70)}),
-    "grid": ((0, 0, 40, 40), {"rows": 4, "cols": 4}),
+    "grid": ((0, 0, 40, 40), {"rows": 4, "columns": 4}),
     "polygon": ((25, 25, 20, 6), {}),
     "regular_polygon": ((25, 25, 20, 6), {}),
     "rounded_rect": ((0, 0, 80, 40), {"radius": (8, 8, 0, 0)}),
@@ -58,7 +58,7 @@ def test_plain_copies_keep_inkscape_data_and_drop_svgwriters() -> None:
     doc = svg.Document(100, 100)
     layer = doc.layer("Background")
     star = layer.add(svg.paths.Star(20, 20, 10, id="star", inkscape_label="Logo"))
-    end = layer.add(svg.paths.RoundedRect(60, 60, 20, 20, radius=4, id="end"))
+    end = layer.add(svg.paths.RoundedRect(60, 60, 20, 20, corner_radius=4, id="end"))
     layer.add(svg.Connector(star, end, id="wire"))
     text = doc.plain().to_string()
     assert "svgwriter:" not in text

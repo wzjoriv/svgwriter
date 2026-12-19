@@ -45,7 +45,7 @@ def test_gradients_patterns_and_filters_share_when_equal():
     doc = svg.Document(40, 20)
     for x in (0, 10, 20):
         doc.rect(x, 0, 10, 10, fill=svg.LinearGradient.horizontal("red", "blue"), filter=svg.filters.blur(2))
-        doc.rect(x, 10, 10, 10, fill=svg.patterns.hatch(gap=2, width=0.5))
+        doc.rect(x, 10, 10, 10, fill=svg.patterns.hatch(gap=2, stroke_width=0.5))
     assert _count(doc, "linearGradient") == 1
     assert _count(doc, "filter") == 1
     assert _count(doc, "pattern") == 1
@@ -129,7 +129,7 @@ def test_a_marker_preset_name_follows_a_stroke_changed_later():
     assert _count(doc, "marker") == 3
     later.stroke = "red"  # back to red: shares the red head again, the blue one is dropped
     assert _count(doc, "marker") == 2
-    pixels = doc.at(0).rasterize(background="white")
+    pixels = doc.snapshot(0).rasterize(background="white")
     assert pixels[20, 92][0] > 0.8 > pixels[20, 92][2]
 
 

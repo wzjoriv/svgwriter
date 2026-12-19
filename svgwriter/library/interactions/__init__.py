@@ -11,7 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._hover import add_hover_style
-from ..._internal._presets import INTERACTIONS, browsing
+from ..._internal._presets import INTERACTIONS as _INTERACTIONS
+from ..._internal._presets import browsing
 from ._constants import HOVER_OPACITY, HOVER_STROKE_WIDTH, PRESS_OPACITY, PRESS_SECONDS
 
 if TYPE_CHECKING:
@@ -21,7 +22,7 @@ if TYPE_CHECKING:
 __all__ = ["button", "get", "highlight", "hover", "list"]
 
 
-@INTERACTIONS
+@_INTERACTIONS
 def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike | None = None,
           stroke_width: LengthLike | None = None, opacity: float | None = None, fill_opacity: float | None = None,
           stroke_opacity: float | None = None, filter: str | Element | None = None, **properties: Any) -> None:
@@ -66,9 +67,9 @@ def hover(element: Element, *, fill: ColorLike | None = None, stroke: ColorLike 
     add_hover_style(element, **{name: value for name, value in given.items() if value is not None}, **properties)
 
 
-@INTERACTIONS
+@_INTERACTIONS
 def button(element: Element, *, hover_opacity: float = HOVER_OPACITY, pressed_opacity: float = PRESS_OPACITY,
-           press: float = PRESS_SECONDS) -> None:
+           press_duration: float = PRESS_SECONDS) -> None:
     """Dim under the pointer and flash when pressed, like a push button.
 
     Parameters
@@ -79,7 +80,7 @@ def button(element: Element, *, hover_opacity: float = HOVER_OPACITY, pressed_op
         Opacity while the pointer is over it. Defaults to 0.85.
     pressed_opacity : float, optional
         Opacity at the bottom of the press flash. Defaults to 0.6.
-    press : float, optional
+    press_duration : float, optional
         Length of the press flash in seconds. Defaults to 0.15.
 
     Examples
@@ -89,34 +90,34 @@ def button(element: Element, *, hover_opacity: float = HOVER_OPACITY, pressed_op
     >>> _ = doc.rect(5, 5, 50, 20, rx=6, fill="teal").interact.button()
     """
     add_hover_style(element, opacity=hover_opacity)
-    element.animate.on("press").tween("opacity", 1, pressed_opacity, press, freeze=False)
+    element.animate.on("press").tween("opacity", 1, pressed_opacity, duration=press_duration, freeze=False)
 
 
-@INTERACTIONS
-def highlight(element: Element, *, color: str = "#f59e0b", width: float = HOVER_STROKE_WIDTH) -> None:
-    """Outline the element in *color* while the pointer is over it.
+@_INTERACTIONS
+def highlight(element: Element, *, stroke: ColorLike = "#f59e0b", stroke_width: float = HOVER_STROKE_WIDTH) -> None:
+    """Outline the element in *stroke* while the pointer is over it.
 
     Parameters
     ----------
     element : Element
         The element to highlight.
-    color : str, optional
+    stroke : Color or str, optional
         Outline color. Defaults to amber.
-    width : float, optional
+    stroke_width : float, optional
         Outline width in user units. Defaults to 3.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> doc = svg.Document(width=40, height=40)
-    >>> _ = doc.circle(20, 20, 12, id="dot").interact.highlight(color="crimson")
+    >>> _ = doc.circle(20, 20, 12, id="dot").interact.highlight(stroke="crimson")
     >>> "#dot:hover { stroke:crimson !important;stroke-width:3 !important }" in doc.to_string()
     True
     """
-    add_hover_style(element, stroke=color, stroke_width=width)
+    add_hover_style(element, stroke=stroke, stroke_width=stroke_width)
 
 
-list, get = browsing(INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture
+list, get = browsing(_INTERACTIONS, __name__)[:2]  # pointer behavior has no still picture
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
 

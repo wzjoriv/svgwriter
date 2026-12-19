@@ -21,49 +21,42 @@ Example
 from __future__ import annotations
 
 from ._choices import (
-    Checkbox,
     ColorPicker,
     Dropdown,
     MultiSelect,
     Segmented,
-    Swatches,
-    Text,
-    ThemeChoice,
+    SwatchPicker,
+    TextInput,
+    ThemePicker,
     Toggle,
 )
 from ._control import Control
-from ._element import element_controls, explore_element
-from ._infer import control, controls, controls_of
+from ._infer import control, controls
 from ._interact import Backend, Interactive, explore
-from ._numbers import IntSlider, Number, RangeSlider, Slider
+from ._numbers import NumberInput, RangeSlider, Slider
 from ._recorder import Recorder
 from ._sweep import Sweep, sweep
 
 __all__ = [
     "Backend",
-    "Checkbox",
     "ColorPicker",
     "Control",
     "Dropdown",
-    "IntSlider",
     "Interactive",
     "MultiSelect",
-    "Number",
+    "NumberInput",
     "RangeSlider",
     "Recorder",
     "Segmented",
     "Slider",
     "Sweep",
-    "Swatches",
-    "Text",
-    "ThemeChoice",
+    "SwatchPicker",
+    "TextInput",
+    "ThemePicker",
     "Toggle",
     "control",
     "controls",
-    "controls_of",
-    "element_controls",
     "explore",
-    "explore_element",
     "sweep",
 ]
 

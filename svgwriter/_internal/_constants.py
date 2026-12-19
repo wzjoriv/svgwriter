@@ -686,13 +686,13 @@ INTERPOLATOR_LIBRARY: Final = "svgwriter.library.interpolators"
 CONVERTER_LIBRARY: Final = "svgwriter._document.converters"
 """The module that registers the built-in converters of ``svg.registry.converter``."""
 SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
-"""The module that registers the built-in mesh primitives of ``svg.registry.shape_3d``."""
+"""The module that registers the built-in mesh primitives of ``svg.registry.shape3d``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
 """The module that registers the built-in materials of ``svg.registry.material``."""
 FILTER_LIBRARY: Final = "svgwriter.library.filters"
 PATH_EFFECT_LIBRARY: Final = "svgwriter.ops._path_effects"
 """The module that registers the built-in path effects of ``svg.registry.path_effect``."""
-MOTION_HELPERS: Final = frozenset({"apply", "stagger", "element"})
+MOTION_HELPERS: Final = frozenset({"pipe", "stagger", "element"})
 WIPE_SIDES: Final = ("left", "right", "top", "bottom", "center")
 """Where ``Motion.wipe`` starts its reveal: a side, or the center (a growing circle)."""
 WIPE_PAD: Final = 0.01

@@ -7,59 +7,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, overload
 
 from ..._internal._broadcast import broadcast_shape
-from ..._internal._component import recorded
 from ..._internal._points import centered
 from ..._internal._roles import with_role
-from ...model.elements.shapes import Circle, Line, Path, Rect
+from ...model.elements.shapes import Circle, Line, Path
 from ._constants import DASH_PATTERN, DOT_RADIUS, FALLBACK_INK
 
 if TYPE_CHECKING:
     from ...types import NumbersLike, PointLike
 
-__all__ = ["dashed_line", "dot", "outline"]
-
-
-@overload
-def outline(x: float, y: float, width: float, height: float, **kwargs: Any) -> Rect: ...
-@overload
-def outline(
-    x: NumbersLike,
-    y: NumbersLike,
-    width: NumbersLike,
-    height: NumbersLike,
-    **kwargs: Any,
-) -> Path: ...
-@recorded("outline", category="shapes", preview=(0, 0, 40, 24))
-@broadcast_shape
-def outline(x: float, y: float, width: float, height: float, **kwargs: Any) -> Rect:
-    """An unfilled rectangle with the theme role ``"outline"``.
-
-    Parameters
-    ----------
-    x, y : float
-        Top-left corner.
-    width, height : float
-        Size.
-    **kwargs
-        Forwarded to :class:`~svgwriter.model.elements.Rect`; presentation attributes keep priority over the role.
-
-    Returns
-    -------
-    Rect
-        The rectangle; unfilled and black-stroked when written without a document theme.
-
-    Notes
-    -----
-    Numeric arguments broadcast (numpy rules): arrays draw one subpath per item and return a single
-    :class:`~svgwriter.model.elements.Path`, e.g. ``svg.paths.outline([0, 20], 0, 10, 10)``.
-
-    Examples
-    --------
-    >>> from svgwriter.library.paths import outline
-    >>> outline(0, 0, 5, 5).to_string(plain=True, xml_declaration=False, pretty=False)
-    '<rect x="0" y="0" width="5" height="5" fill="none" stroke="black" class="role-outline"/>'
-    """
-    return with_role(Rect(x, y, width, height, **kwargs), "outline", kwargs, {"fill": "none", "stroke": FALLBACK_INK})
+__all__ = ["dashed_line", "dot"]
 
 
 @overload
@@ -72,7 +28,6 @@ def dashed_line(
     y2: NumbersLike,
     **kwargs: Any,
 ) -> Path: ...
-@recorded("dashed_line", category="shapes", preview=(0, 0, 60, 20))
 @broadcast_shape
 def dashed_line(x1: float, y1: float, x2: float, y2: float, **kwargs: Any) -> Line:
     """A dashed line with the theme role ``"line"``.
@@ -118,7 +73,6 @@ def dot(cx: NumbersLike, cy: NumbersLike, r: NumbersLike = ..., **kwargs: Any) -
 @overload
 def dot(r: NumbersLike = ..., **kwargs: Any) -> Path: ...
 @centered(())
-@recorded("dot", category="shapes", preview=(0, 0, 6))
 @broadcast_shape
 def dot(cx: float, cy: float, r: float = DOT_RADIUS, **kwargs: Any) -> Circle:
     """A small filled circle with the theme role ``"dot"``.

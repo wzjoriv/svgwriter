@@ -99,7 +99,7 @@ class Star(_Shape):
         Radius of the tips.
     inner : float, optional
         Radius of the notches. Defaults to None, half of `outer`.
-    sides : int, optional
+    points : int, optional
         Number of tips (corners for a polygon). Defaults to 5.
     angle : float, optional
         Direction of the first tip in degrees. Defaults to -90 (up).
@@ -128,7 +128,7 @@ class Star(_Shape):
     --------
     >>> import svgwriter as svg
     >>> star = svg.paths.Star(50, 50, 40, 20)
-    >>> star.sides = 6
+    >>> star.points = 6
     >>> star.get("sodipodi:sides"), len(star.d)
     (6, 13)
     >>> svg.paths.Star(40).get("sodipodi:cx"), svg.paths.Star((5, 5), 40, 20).get("sodipodi:cx")
@@ -145,7 +145,7 @@ class Star(_Shape):
         cy: float,
         outer: float,
         inner: float | None = ...,
-        sides: int = ...,
+        points: int = ...,
         *,
         angle: float = ...,
         twist: float = ...,
@@ -159,7 +159,7 @@ class Star(_Shape):
         center: PointLike,
         outer: float,
         inner: float | None = ...,
-        sides: int = ...,
+        points: int = ...,
         /,
         *,
         angle: float = ...,
@@ -175,7 +175,7 @@ class Star(_Shape):
         inner: float | None = ...,
         /,
         *,
-        sides: int = ...,
+        points: int = ...,
         angle: float = ...,
         twist: float = ...,
         flatsided: bool = ...,
@@ -189,7 +189,7 @@ class Star(_Shape):
         /,
         *,
         inner: float | None = ...,
-        sides: int = ...,
+        points: int = ...,
         angle: float = ...,
         twist: float = ...,
         flatsided: bool = ...,
@@ -199,16 +199,16 @@ class Star(_Shape):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         self._construct(*center_call(tuple(take_points(self, list(args))), kwargs, ("outer",)), **kwargs)
 
-    def _construct(self, cx: float, cy: float, outer: float, inner: float | None = None, sides: int = 5, *,
+    def _construct(self, cx: float, cy: float, outer: float, inner: float | None = None, points: int = 5, *,
                  angle: float = -QUARTER_TURN, twist: float = 0.0, flatsided: bool = False, rounded: float = 0.0,
                  **kwargs: Any) -> None:
         super().__init__(**kwargs)
         inner = outer / 2 if inner is None else inner
         first = math.radians(angle)
         self.attributes.update({
-            PARAMETRIC_TYPE: self.shape_type, "sodipodi:sides": int(sides), "sodipodi:cx": float(cx),
+            PARAMETRIC_TYPE: self.shape_type, "sodipodi:sides": int(points), "sodipodi:cx": float(cx),
             "sodipodi:cy": float(cy), "sodipodi:r1": float(outer), "sodipodi:r2": float(inner),
-            "sodipodi:arg1": _angle(first), "sodipodi:arg2": _angle(first + math.pi / sides + math.radians(twist)),
+            "sodipodi:arg1": _angle(first), "sodipodi:arg2": _angle(first + math.pi / points + math.radians(twist)),
             STAR_FLATSIDED: XML_TRUE if flatsided else XML_FALSE, STAR_ROUNDED: float(rounded), STAR_RANDOMIZED: 0,
         })
         self.redraw()
@@ -226,10 +226,10 @@ class Star(_Shape):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.paths.Star(0, 0, 10, 4, 3).to_params()["sides"]
+        >>> svg.paths.Star(0, 0, 10, 4, 3).to_params()["points"]
         3
         """
-        return {"cx": self.cx, "cy": self.cy, "outer": self.outer, "inner": self.inner, "sides": self.sides,
+        return {"cx": self.cx, "cy": self.cy, "outer": self.outer, "inner": self.inner, "points": self.points,
                 "angle": round(self.angle, DEGREE_PRECISION), "twist": round(self.twist, DEGREE_PRECISION),
                 "flatsided": self.flatsided, "rounded": self.rounded}
 
@@ -247,7 +247,7 @@ class Star(_Shape):
         """
         outline = star_outline(self.cx, self.cy, (self.outer, self.inner),
                                (self._parameter(STAR_ATTRIBUTES["arg1"]), self._parameter(STAR_ATTRIBUTES["arg2"])),
-                               self.sides, flatsided=self.flatsided, rounded=self.rounded)
+                               self.points, flatsided=self.flatsided, rounded=self.rounded)
         self.d = outline.build()
 
     @property
@@ -269,12 +269,12 @@ class Star(_Shape):
         self._set_parameters({STAR_ATTRIBUTES["r2"]: float(value)})
 
     @property
-    def sides(self) -> int:
+    def points(self) -> int:
         """Number of tips or corners (``sodipodi:sides``); the notch angle follows."""
         return int(self._parameter(STAR_ATTRIBUTES["sides"]))
 
-    @sides.setter
-    def sides(self, value: int) -> None:
+    @points.setter
+    def points(self, value: int) -> None:
         twist = self._twist()
         self.attributes[STAR_ATTRIBUTES["sides"]] = int(value)
         self._set_parameters({STAR_ATTRIBUTES["arg2"]: _angle(self._parameter(STAR_ATTRIBUTES["arg1"]) + math.pi / value + twist)})
@@ -292,7 +292,7 @@ class Star(_Shape):
 
     def _twist(self) -> float:
         arg1, arg2 = self._parameter(STAR_ATTRIBUTES["arg1"]), self._parameter(STAR_ATTRIBUTES["arg2"])
-        return arg2 - arg1 - math.pi / max(self.sides, 1)
+        return arg2 - arg1 - math.pi / max(self.points, 1)
 
     @property
     def twist(self) -> float:
@@ -302,7 +302,7 @@ class Star(_Shape):
     @twist.setter
     def twist(self, value: float) -> None:
         arg1 = self._parameter(STAR_ATTRIBUTES["arg1"])
-        self._set_parameters({STAR_ATTRIBUTES["arg2"]: _angle(arg1 + math.pi / self.sides + math.radians(value))})
+        self._set_parameters({STAR_ATTRIBUTES["arg2"]: _angle(arg1 + math.pi / self.points + math.radians(value))})
 
     @property
     def flatsided(self) -> bool:
@@ -540,7 +540,7 @@ def parametric(element: Element) -> Star | Arc | None:
     ...                                "sodipodi:cy": 0, "sodipodi:r1": 4, "sodipodi:r2": 2,
     ...                                "sodipodi:arg1": 0, "sodipodi:arg2": 0.6})
     >>> star = svg.paths.parametric(path)
-    >>> star is path, type(star).__name__, star.sides
+    >>> star is path, type(star).__name__, star.points
     (True, 'Star', 5)
     >>> svg.paths.parametric(svg.rect(0, 0, 1, 1)) is None
     True

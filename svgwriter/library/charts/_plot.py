@@ -1,5 +1,5 @@
 """
-The base classes of charts: ``Layer`` (what a plot draws from: axes wanted and marks) and ``Chart``.
+The base classes of charts: ``PlotLayer`` (what a plot draws from: axes wanted and marks) and ``Chart``.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from ._style import box, role, series_role
 if TYPE_CHECKING:
     from ...model.color import Color
 
-__all__ = ["Chart", "Layer", "nan_range", "paint", "value_text"]
+__all__ = ["Chart", "PlotLayer", "nan_range", "paint", "value_text"]
 
 TIMED = ("x", "y")
 """Parameters that may hold datetimes, kept as numpy ``datetime64`` arrays so files save them."""
@@ -60,7 +60,7 @@ def paint(element: Element, index: int, kind: str, highlight: set[int] | None, c
     return element
 
 
-class Layer(Group):
+class PlotLayer(Group):
     """What a plot draws from: the axes a layer wants and its marks on a fitted frame.
 
     Charts with axes and annotations are layers; :class:`~svgwriter.charts.Plot` merges the axes of its
@@ -69,7 +69,7 @@ class Layer(Group):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> isinstance(svg.charts.Line([1, 2]), svg.charts.Layer)
+    >>> isinstance(svg.charts.Line([1, 2]), svg.charts.PlotLayer)
     True
     """
 
@@ -109,7 +109,7 @@ class Layer(Group):
         redraw(self)
 
     @property
-    def plot(self) -> Layer | None:
+    def plot(self) -> PlotLayer | None:
         """The :class:`~svgwriter.charts.Plot` drawing this layer, or None for a layer on its own.
 
         A layer in a plot is a child of it and holds only its marks on the plot's axes; changing it
@@ -127,9 +127,9 @@ class Layer(Group):
         plot = ref() if ref is not None else None
         if plot is None or not any(layer is self for layer in plot.layers):
             return None
-        return cast("Layer", plot)
+        return cast("PlotLayer", plot)
 
-    def _place(self, plot: Layer, frame: Frame, start: int) -> None:
+    def _place(self, plot: PlotLayer, frame: Frame, start: int) -> None:
         """Join *plot* and draw only the marks on its *frame*, the first series in color slot *start*."""
         fields = cast("dict[str, Any]", self.__dict__)
         fields[PLOT] = weakref.ref(plot)
@@ -193,7 +193,7 @@ class Layer(Group):
         return True
 
 
-class Chart(Layer):
+class Chart(PlotLayer):
     """What every chart shares: a plain size for layouts, pandas input and a matching legend.
 
     Each chart is a component (:func:`~svgwriter.component`): assigning a parameter (``chart.data = new``)

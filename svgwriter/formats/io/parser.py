@@ -19,7 +19,7 @@ from ..._internal._constants import (
     XLINK_NS,
     XML_NS,
 )
-from ...errors import SVGParseError
+from ...errors import SvgParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
 from ...model.elements.shapes import Connector, Path
@@ -73,7 +73,7 @@ class Strictness(enum.IntEnum):
     WARN : int
         Accept everything but emit a warning for each problem.
     STRICT : int
-        Raise :class:`SVGParseError` on the first problem.
+        Raise :class:`SvgParseError` on the first problem.
 
     See Also
     --------
@@ -93,7 +93,7 @@ class Strictness(enum.IntEnum):
 
 def _complain(message: str, strictness: Strictness) -> None:
     if strictness is Strictness.STRICT:
-        raise SVGParseError(message)
+        raise SvgParseError(message)
     if strictness is Strictness.WARN:
         warnings.warn(message, stacklevel=4)
 
@@ -127,7 +127,7 @@ def _media(node: ET.Element, attributes: dict[str, str], strictness: Strictness,
     poster = next((child for child in node if split_name(child.tag)[1] == "image"), None)
     if MEDIA_DATA not in data or poster is None:
         return None
-    from ...motion.video.element import Video
+    from ...motion.video import Video
 
     own = {prefix for uri, prefix in prefixes.items() if is_component_uri(uri)}
     kept = {key: value for key, value in attributes.items() if key.partition(":")[0] not in own or ":" not in key}
@@ -230,7 +230,7 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
 
     Raises
     ------
-    SVGParseError
+    SvgParseError
         If the text is not well-formed XML, its root is not an SVG element, or,
         when strict, it contains unknown elements or scripting attributes.
 
@@ -253,12 +253,12 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
         reader.feed(source)
         root = reader.close()
     except ET.ParseError as exc:
-        raise SVGParseError(str(exc)) from exc
+        raise SvgParseError(str(exc)) from exc
     component_prefixes = {prefix for uri, prefix in builder.prefixes.items() if is_component_uri(uri)}
     found: list[tuple[Element, ET.Element]] | None = [] if component_prefixes else None
     element = _convert(root, strictness, builder.prefixes, found, plain)
     if isinstance(element, UnknownElement):
-        raise SVGParseError(f"<{element.tag}> is not an SVG element; expected <svg> or an SVG fragment such as <g>")
+        raise SvgParseError(f"<{element.tag}> is not an SVG element; expected <svg> or an SVG fragment such as <g>")
     declared = {f"xmlns:{prefix}": uri for uri, prefix in builder.prefixes.items()
                 if uri not in _IMPLIED and not is_component_uri(uri)}
     element.attributes = {**element.attributes, **declared}
@@ -295,7 +295,7 @@ def parse_file(path: PathLike, *, strictness: Strictness = Strictness.LENIENT, p
 
     Raises
     ------
-    SVGParseError
+    SvgParseError
         If the content is malformed or, when strict, unsupported.
     FileNotFoundError
         If `path` does not exist.

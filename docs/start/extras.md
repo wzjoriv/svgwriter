@@ -90,7 +90,7 @@ marked **Not in Pyodide** need something the browser cannot provide, so they wil
   :::
   ::::
 
-- **geo**: `doc.to("shapely")` and drawing shapely geometries through [shapely](https://shapely.readthedocs.io/); GeoJSON and WKT need nothing extra.
+- **geo**: `doc.to_object("shapely")` and drawing shapely geometries through [shapely](https://shapely.readthedocs.io/); GeoJSON and WKT need nothing extra.
 
   ::::{tab-set}
   :sync-group: installer

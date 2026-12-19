@@ -154,7 +154,7 @@ class Displayable(_Host):
         >>> dot.get("r")
         25
         """
-        from ....tools.widgets import explore_element
+        from ....tools.widgets._element import explore_element
 
         return explore_element(cast("Element", self), backend=backend, **controls)
 
@@ -198,7 +198,7 @@ class Displayable(_Host):
         if not self._draws_something():
             return None
         try:
-            return self._preview().render_png(scale=PREVIEW_SCALE)
+            return self._preview()._png(scale=PREVIEW_SCALE)
         except (TypeError, ValueError):
             return None
 

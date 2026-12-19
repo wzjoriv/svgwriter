@@ -124,13 +124,13 @@ class Matrix3D:
         return cls((m.a, m.c, 0.0, m.e, m.b, m.d, 0.0, m.f, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0))
 
     @classmethod
-    def translate(cls, x: float, y: float = 0.0, z: float = 0.0) -> Matrix3D:
-        """A move by ``(x, y, z)``.
+    def translate(cls, dx: float, dy: float = 0.0, dz: float = 0.0) -> Matrix3D:
+        """A move by ``(dx, dy, dz)``.
 
         Parameters
         ----------
-        x, y, z : float
-            Offset; *y* and *z* default to 0.
+        dx, dy, dz : float
+            Offset; *dy* and *dz* default to 0.
 
         Returns
         -------
@@ -143,7 +143,7 @@ class Matrix3D:
         >>> Matrix3D.translate(1, 2, 3).map(0, 0)
         Point(x=1.0, y=2.0)
         """
-        return cls((1.0, 0.0, 0.0, x, 0.0, 1.0, 0.0, y, 0.0, 0.0, 1.0, z, 0.0, 0.0, 0.0, 1.0))
+        return cls((1.0, 0.0, 0.0, dx, 0.0, 1.0, 0.0, dy, 0.0, 0.0, 1.0, dz, 0.0, 0.0, 0.0, 1.0))
 
     @classmethod
     def scale(cls, sx: float, sy: float | None = None, sz: float = 1.0) -> Matrix3D:
@@ -169,12 +169,12 @@ class Matrix3D:
         return cls((sx, 0.0, 0.0, 0.0, 0.0, sy, 0.0, 0.0, 0.0, 0.0, sz, 0.0, 0.0, 0.0, 0.0, 1.0))
 
     @classmethod
-    def rotate_3d(cls, x: float, y: float, z: float, degrees: float) -> Matrix3D:
+    def rotate3d(cls, x: float, y: float, z: float, degrees: float) -> Matrix3D:
         """A turn by *degrees* about the axis ``(x, y, z)`` through the origin (CSS ``rotate3d``).
 
         Parameters
         ----------
-        x, y, z : float
+        dx, dy, dz : float
             Axis direction; its length does not matter.
         degrees : float
             Angle; positive turns clockwise when looking along the axis from the origin.
@@ -192,12 +192,12 @@ class Matrix3D:
         Examples
         --------
         >>> from svgwriter.model.transform import Matrix3D
-        >>> Matrix3D.rotate_3d(0, 0, 1, 90).map(1, 0)
+        >>> Matrix3D.rotate3d(0, 0, 1, 90).map(1, 0)
         Point(x=0.0, y=1.0)
         """
         length = math.sqrt(x * x + y * y + z * z)
         if length < EPSILON:
-            raise ValueError("rotate_3d needs a non-zero axis")
+            raise ValueError("rotate3d needs a non-zero axis")
         x, y, z = x / length, y / length, z / length
         angle = math.radians(degrees)
         c, s = _cos(angle), _sin(angle)
@@ -229,7 +229,7 @@ class Matrix3D:
         >>> Matrix3D.rotate_x(60).map(0, 10)
         Point(x=0.0, y=5.0)
         """
-        return cls.rotate_3d(1.0, 0.0, 0.0, degrees)
+        return cls.rotate3d(1.0, 0.0, 0.0, degrees)
 
     @classmethod
     def rotate_y(cls, degrees: float) -> Matrix3D:
@@ -251,7 +251,7 @@ class Matrix3D:
         >>> Matrix3D.rotate_y(60).map(10, 0)
         Point(x=5.0, y=0.0)
         """
-        return cls.rotate_3d(0.0, 1.0, 0.0, degrees)
+        return cls.rotate3d(0.0, 1.0, 0.0, degrees)
 
     @classmethod
     def rotate_z(cls, degrees: float) -> Matrix3D:
@@ -273,7 +273,7 @@ class Matrix3D:
         >>> Matrix3D.rotate_z(90).map(1, 0)
         Point(x=0.0, y=1.0)
         """
-        return cls.rotate_3d(0.0, 0.0, 1.0, degrees)
+        return cls.rotate3d(0.0, 0.0, 1.0, degrees)
 
     @classmethod
     def perspective(cls, distance: float) -> Matrix3D:
