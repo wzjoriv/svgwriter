@@ -271,8 +271,7 @@ ROLE_PREFIX = "role-"
 
 def _is_color(value: str) -> bool:
     """Whether a box paint string is a color rather than a role; a role wins over a CSS system color."""
-    from ..color._constants import SYSTEM_COLORS
-    from ..color.color import parse_color
+    from ..color.color import SYSTEM_COLORS, parse_color
     from ..theme.theme import Theme
 
     if value.lower() in SYSTEM_COLORS and value in Theme.current().roles:
