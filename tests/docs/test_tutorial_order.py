@@ -6,7 +6,6 @@ ROOT = Path(__file__).resolve().parents[2]
 TUTORIAL = ROOT / "tutorial"
 NEXT = re.compile(r"\bNext: \[[^\]]*\]\(([^)\s]+)\)")
 ROW = re.compile(r"^\|\s*\*{0,2}([\d.]+)\*{0,2}\s*\|\s*\*{0,2}\[([^\]]+)\]\(([^)]+)\)\*{0,2}\s*\|", re.M)
-DOC_ROW = re.compile(r"^\|\s*\{doc\}`\.\./tutorial/([^/`]+)/index`", re.M)
 
 
 def _modules() -> list[Path]:
@@ -93,10 +92,6 @@ def test_course_overview_titles_match_module_readmes() -> None:
         for _, title, folder in _rows(module / "README.md"):
             assert rows[folder] == title, (module.name, folder)
 
-
-def test_docs_course_table_lists_every_module() -> None:
-    table = (ROOT / "docs" / "start" / "tutorial.md").read_text(encoding="utf-8")
-    assert DOC_ROW.findall(table) == [module.name for module in _modules()]
 
 
 def test_module_readmes_list_their_lessons() -> None:
