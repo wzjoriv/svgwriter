@@ -195,7 +195,7 @@ def warp_image(element: Any, full: np.ndarray, keep_id: bool = True) -> Element 
     sy = inverse[1, 0] * gx + inverse[1, 1] * gy + inverse[1, 2]
     sw = inverse[2, 0] * gx + inverse[2, 1] * gy + inverse[2, 2]
     u, v = sx / sw - 0.5, sy / sw - 0.5
-    rgba = np.asarray(element.pixels.rgba(), dtype=np.float32)
+    rgba = np.asarray(element._rgba(), dtype=np.float32)
     padded = np.zeros((rows + 2, columns + 2, 4), dtype=np.float32)
     padded[1:-1, 1:-1, :3] = rgba[..., :3] * rgba[..., 3:]
     padded[1:-1, 1:-1, 3] = rgba[..., 3]

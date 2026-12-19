@@ -71,7 +71,7 @@ def test_percent_resolves_against_the_nearest_viewport():
     nested = doc.add(svg.Svg(width="50%", height="50%"))
     assert nested.add(svg.rect(0, 0, "100%", "100%")).bbox == svg.BBox(0, 0, 100, 50)
     boxed = doc.add(svg.Svg(width=10, height=10, view_box=(0, 0, 40, 20)))
-    assert boxed.add(svg.circle(0, 0, "10%")).bbox.width == pytest.approx(2 * 0.1 * (40**2 + 20**2) ** 0.5 / 2**0.5)
+    assert boxed.add(svg.circle(0, 0, "10%")).bbox.width == pytest.approx(2 * 0.1 * (40**2 + 20**2) ** 0.5 / 2**0.5)  # pyright: ignore[reportOptionalMemberAccess]
 
 
 def test_auto_size_measures_only_resolvable_content():
@@ -94,7 +94,7 @@ def test_auto_size_with_only_relative_content_still_saves():
 def test_em_and_ex_use_the_inherited_font_size():
     group = svg.group(font_size=10)
     box = group.add(svg.rect(0, 0, "2em", "2ex"))
-    assert (box.bbox.width, box.bbox.height) == (20.0, 10.0)
+    assert box.bbox is not None and (box.bbox.width, box.bbox.height) == (20.0, 10.0)
     one_em = svg.rect(0, 0, "1em", 1).bbox
     assert one_em is not None and one_em.width == 16.0
 

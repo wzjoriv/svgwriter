@@ -39,7 +39,8 @@ def test_video_plays_over_its_poster(tmp_path, suffix: str, filtered: bool) -> N
     doc = svg.Document(100, 50)
     doc.rect(0, 0, 100, 50, fill="white")
     extra: dict[str, Any] = {"filter": doc.filter(RED)} if filtered else {}
-    video = doc.video(tmp_path / f"blue{suffix}", 10, 10, 64, 32, src=f"blue{suffix}", **extra)
+    video = doc.video(tmp_path / f"blue{suffix}", 10, 10, 64, 32, **extra)
+    video.src = f"blue{suffix}"
     video.attributes["xlink:href"] = svg.Image(np.full((32, 64, 3), 0.3)).pixels
     doc.save(tmp_path / "page.svg")
     with sync_api.sync_playwright() as p:

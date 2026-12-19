@@ -233,7 +233,6 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter.model.elements.core._access", "svgwriter.ops.typeface"): 1,
     ("svgwriter.model.elements.core._adding", "svgwriter.library.components"): 3,
     ("svgwriter.model.elements.core._adding", "svgwriter.library.paths"): 1,
-    ("svgwriter.model.elements.core._container", "svgwriter._document.ingest"): 1,
     ("svgwriter.model.elements.core._display", "svgwriter.document"): 1,
     ("svgwriter.model.elements.core._display", "svgwriter.formats.io.writer"): 2,
     ("svgwriter.model.elements.core._display", "svgwriter.tools.show"): 1,

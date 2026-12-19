@@ -184,7 +184,7 @@ def _blocky_png(image: Image, width: float, height: float) -> bytes:
 
     if not pixelated(image):
         return image.encode("png")
-    rgba = image.pixels.rgba()
+    rgba = image._rgba()
     rows, columns = rgba.shape[:2]
     wanted = max(width * BLOCK_SCALE / columns, height * BLOCK_SCALE / rows)
     factor = max(1, min(math.ceil(wanted), BLOCK_PIXELS // max(rows, columns, 1)))

@@ -531,6 +531,10 @@ class Image(
         return copy
 
 
+    def _rgba(self) -> np.ndarray:
+        """The embedded pixels as straight ``(H, W, 4)`` RGBA; raises for a linked file."""
+        return self._require().rgba()
+
     def encode(self, format: str = "png", *, quality: int = 90) -> bytes:
         """Encode the pixels as an image file.
 

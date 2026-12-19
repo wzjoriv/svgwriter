@@ -53,7 +53,7 @@ def test_built_in_events_and_their_svg_tokens():
 def test_the_begin_keeps_the_event_name_and_writes_the_token():
     doc, key = _keyed("enter")
     begin = key.children[-1].get("begin")
-    assert isinstance(begin, svg.types.EventStart) and begin.event == "enter" and begin.svg_event == "mouseover"
+    assert isinstance(begin, svg.elements.EventStart) and begin.event == "enter" and begin.svg_event == "mouseover"
     assert 'begin="key.mouseover+0.25s"' in str(doc)
 
 
@@ -130,7 +130,7 @@ def test_powerpoint_maps_click_tokens_to_triggers(tmp_path, longpress):
     assert xml.count('nodeType="interactiveSeq"') == 1
     back = svg.Document.open(path)
     begins = [node.get("begin") for node in back.root.iter() if node.get("begin") is not None]
-    assert begins and all(isinstance(begin, svg.types.EventStart) and begin.event == "click" for begin in begins)
+    assert begins and all(isinstance(begin, svg.elements.EventStart) and begin.event == "click" for begin in begins)
     assert re.search(r'begin="[^"]+\.click\+0\.25s"', back.to_string())
 
 
@@ -147,7 +147,7 @@ def test_a_custom_format_reads_the_event_name(swipe):
     class Events(svg.formats.Format, name="zz-events", extensions=(".zzev",), binary=False):
         def write(self, document, **options):
             return ",".join(node.get("begin").event for node in document.root.iter()
-                            if isinstance(node.get("begin"), svg.types.EventStart))
+                            if isinstance(node.get("begin"), svg.elements.EventStart))
 
     try:
         doc, _ = _keyed("swipe")

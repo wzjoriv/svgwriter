@@ -500,7 +500,7 @@ class FilterOperators:
         if not isinstance(self, Filter):
             return combined
         self.clear()
-        self.add_all(list(combined.children))
+        self.add_all(list(combined.children))  # type: ignore[arg-type]
         self.attributes.update({k: v for k, v in combined.attributes.items() if k != "id"})
         return self
 

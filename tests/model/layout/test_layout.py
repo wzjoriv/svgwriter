@@ -108,6 +108,7 @@ def test_text_is_measured_by_its_line_box():
     labels = [svg.text(t, font_size=20) for t in "7-"]
     row = svg.HStack(*labels, gap=4)
     first, second = (svgwriter.model.layout._measure.text_box(t) for t in labels)
+    assert first is not None and second is not None
     assert first.height == second.height
     assert row.bbox.height == pytest.approx(first.height)
     assert labels[1].bbox.x > labels[0].bbox.x

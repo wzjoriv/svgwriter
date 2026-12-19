@@ -113,7 +113,7 @@ class TestFiles:
         frames = list(doc.to_video(fps=6, cache=False))
         assert len(frames) == 12
         assert all(frame.to_array(alpha=True)[8, 16, 0] > 0.95 for frame in frames)
-        assert frames[0].pixels.rgba()[8, 16, 1] < 0.1 < 0.9 < frames[-1].pixels.rgba()[8, 16, 1]
+        assert frames[0]._rgba()[8, 16, 1] < 0.1 < 0.9 < frames[-1]._rgba()[8, 16, 1]
 
     def test_pptx_embeds_the_movie(self, folder, tmp_path):
         pytest.importorskip("pptx")

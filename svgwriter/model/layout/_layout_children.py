@@ -92,7 +92,7 @@ class LayoutChildren(LayoutBox):
         >>> late.bbox.x
         4.0
         """
-        child = super().add(child)
+        child = super().add(child)  # type: ignore[assignment, arg-type]
         if isinstance(child, Element) and not self._is_frame(child):
             slots = self._slot_list()
             if slots.holds(child):

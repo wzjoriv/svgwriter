@@ -142,6 +142,7 @@ if TYPE_CHECKING:
     from .library.catalogs import animations, callouts, converters, events, interpolators, shapes3d
     from .library.math import latex
     from .model import batch as batch
+    from .model import layout as _layout  # noqa: F401  (svgwriter.model.layout for annotations)
     from .model.elements import Animate, AnimateMotion, AnimateTransform, Ease, Text, TextPath, TSpan
     from .model.elements.structure import Pixels
     from .model.layout import Callout, Cascade, Grid, HStack, Layout, Overlay, Spacer, TextBlock, VStack

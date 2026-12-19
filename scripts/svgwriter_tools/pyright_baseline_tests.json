@@ -541,8 +541,7 @@
  },
  "tests/model/layout/test_layout.py": {
   "reportArgumentType": 5,
-  "reportAttributeAccessIssue": 5,
-  "reportGeneralTypeIssues": 2,
+  "reportAttributeAccessIssue": 4,
   "reportOptionalMemberAccess": 33
  },
  "tests/model/layout/test_layout_base.py": {

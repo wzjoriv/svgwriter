@@ -26,7 +26,7 @@ LAYERS = {
 """Layer of each top-level name under ``svgwriter``; a module may import its own layer and lower ones.
 The package root is exempt. See ``DESIGN/structure.md`` for the model."""
 
-CEILING = 445
+CEILING = 444
 """Total count of upward imports that may exist. Lower it with every migration step; at zero, delete the allowlist."""
 
 
