@@ -58,16 +58,17 @@ shape3d: Final = _presets.SHAPES3D
 material: Final = _presets.MATERIALS
 
 if TYPE_CHECKING:
+    from ..._internal._registry import Registry
     from ...formats import FormatRegistry
     from ...model.theme.theme import THEMES as theme
     from ...motion.video._animation import RENDERERS as renderer
     from ...tools.clipboard import ClipboardFormats
-    from ...tools.project import ProjectPresets
+    from ...tools.project import Preset
     from ..paths import OUTLINES as callout
 
     format: FormatRegistry  # noqa: A001
     clipboard_format: ClipboardFormats
-    project_preset: ProjectPresets
+    project_preset: Registry[Preset]
 
 _LAZY: Final = {
     "format": ("svgwriter.formats._format", "FORMATS"),

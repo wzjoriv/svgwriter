@@ -32,14 +32,14 @@ PAGE = 24            # margin around the keyboard
 
 # %%
 @svg.widgets.controls(
-    theme=svg.widgets.ThemeChoice(),
+    theme=svg.widgets.ThemePicker(),
     layout=svg.widgets.Dropdown(list(LAYOUTS)),
     iso=svg.widgets.Toggle(label="ISO (tall Enter, short Shift)"),
     profile=svg.widgets.Segmented(list(PROFILES), label="keycap profile"),
-    accent=svg.widgets.Swatches(ACCENTS),
+    accent=svg.widgets.SwatchPicker(ACCENTS),
     highlight=svg.widgets.Segmented(list(HIGHLIGHTS), label="accent keys"),
-    brand=svg.widgets.Text(label="badge"),
-    typed=svg.widgets.Text(label="typed word"),
+    brand=svg.widgets.TextInput(label="badge"),
+    typed=svg.widgets.TextInput(label="typed word"),
     font=svg.widgets.Segmented(list(FONTS), label="legend font"),
     weight=svg.widgets.Segmented(WEIGHTS, label="legend weight"),
     legend=svg.widgets.Slider(8, 24, step=1, label="legend size"),

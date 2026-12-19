@@ -4,30 +4,28 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.tools.widgets import (
-    Checkbox,
     ColorPicker,
     Dropdown,
-    IntSlider,
     MultiSelect,
-    Number,
+    NumberInput,
     RangeSlider,
     Segmented,
     Slider,
-    Swatches,
-    Text,
+    SwatchPicker,
+    TextInput,
     Toggle,
     control,
     controls,
-    controls_of,
 )
+from svgwriter.tools.widgets._infer import controls_of
 
 
 class TestInference:
     @pytest.mark.parametrize("spec, kind", [
-        ((0, 10), IntSlider), ((0.0, 1.0), Slider), ((0, 10, 2), IntSlider), ((0, 1, 0.1), Slider),
-        (True, Toggle), (False, Toggle), ("#ff0000", ColorPicker), ("hello", Text), ("red", Text),
+        ((0, 10), Slider), ((0.0, 1.0), Slider), ((0, 10, 2), Slider), ((0, 1, 0.1), Slider),
+        (True, Toggle), (False, Toggle), ("#ff0000", ColorPicker), ("hello", TextInput), ("red", TextInput),
         (["a", "b"], Segmented), (list("abcd"), Segmented), (list("abcde"), Dropdown),
-        ({"light": 300, "bold": 700}, Segmented), (["#f00", "#0f0"], Swatches), (40, IntSlider), (0.5, Slider), (svg.mm(5), Slider),
+        ({"light": 300, "bold": 700}, Segmented), (["#f00", "#0f0"], SwatchPicker), (40, Slider), (0.5, Slider), (svg.mm(5), Slider),
         ((svg.mm(0), svg.mm(20)), Slider),
     ])
     def test_kinds(self, spec, kind) -> None:
@@ -35,6 +33,7 @@ class TestInference:
 
     def test_details(self) -> None:
         assert control((0, 10, 2)).step == 2
+        assert control((0, 10)).integer and control(40).integer and not control((0.0, 1.0)).integer
         assert control(80).max == 160 and control(-4).min == -100 and control(0).max == 100 and control(0.0).max == 1
         length = control(svg.mm(5))
         assert (length.min, length.max, length.units, length.initial) == (0, 100, "mm", 5)
@@ -69,7 +68,7 @@ class TestValidation:
             Slider(0, 1, value=2)
 
     def test_int_slider_and_units(self) -> None:
-        ints = IntSlider(1, 12)
+        ints = Slider(1, 12, integer=True)
         assert ints.initial == 6 and ints.check(4.0) == 4
         with pytest.raises(ValueError, match="whole"):
             ints.check(4.5)
@@ -91,13 +90,13 @@ class TestValidation:
         with pytest.raises(TypeError):
             band.check(5)
         assert RangeSlider(0, 10, integer=True).check((1, 2)) == (1, 2)
-        count = Number(5, min=1, max=9)
+        count = NumberInput(5, min=1, max=9)
         assert count.check(8) == 8 and count.initial == 5
         with pytest.raises(ValueError):
             count.check(10)
         with pytest.raises(ValueError, match="whole"):
             count.check(2.5)
-        assert Number(0.5).check(2) == 2.0
+        assert NumberInput(0.5).check(2) == 2.0
 
     def test_choices(self) -> None:
         sizes = Dropdown({"S": 1, "M": 2})
@@ -117,22 +116,22 @@ class TestValidation:
             layers.check("grid")
         with pytest.raises(ValueError):
             layers.from_form(0)
-        chips = Swatches(["tomato", "#0ea5e9"])
+        chips = SwatchPicker(["tomato", "#0ea5e9"])
         assert chips.chips == ("#ff6347", "#0ea5e9") and chips.initial == "tomato"
         with pytest.raises(ValueError, match="colour"):
-            Swatches(["tomato", "not a colour"])
+            SwatchPicker(["tomato", "not a colour"])
 
     def test_toggles_colours_text(self) -> None:
         assert Toggle().initial is False and Toggle().text(True) == "on"
         with pytest.raises(TypeError):
-            Checkbox().check(1)
+            Toggle().check(1)
         picker = ColorPicker("tomato")
         assert picker.initial == "#ff6347" and picker.check(svg.Color(0, 0, 1, 0.5)) == "#0000ff80"
         with pytest.raises(ValueError, match="colour"):
             picker.check("nope")
-        assert Text("a").check("b") == "b" and Text().code("x") == "'x'"
+        assert TextInput("a").check("b") == "b" and TextInput().code("x") == "'x'"
         with pytest.raises(TypeError):
-            Text().check(3)
+            TextInput().check(3)
 
 
 class TestDeclaration:
@@ -162,7 +161,7 @@ class TestDeclaration:
         def ring(doc, size=40, color="#ff0000", note=None, weird=print):
             return doc
 
-        assert {name: type(c) for name, c in controls_of(ring).items()} == {"size": IntSlider, "color": ColorPicker}
+        assert {name: type(c) for name, c in controls_of(ring).items()} == {"size": Slider, "color": ColorPicker}
         assert controls_of(ring, infer=False) == {}
 
     def test_unknown_names(self) -> None:
@@ -182,27 +181,27 @@ class TestOptionEdgeCases:
     @pytest.mark.parametrize("colors", [["red", "#f00"], ["#ff0000", "rgb(255, 0, 0)"], ["red", "blue", "RED"]])
     def test_same_colour_spelled_differently(self, colors) -> None:
         with pytest.raises(ValueError, match="same colour"):
-            Swatches(colors)
+            SwatchPicker(colors)
 
     def test_spellings(self) -> None:
-        chips = Swatches(["tomato", "#0af", "#00aaff80", "rgb(1, 2, 3)"], value="#0af")
+        chips = SwatchPicker(["tomato", "#0af", "#00aaff80", "rgb(1, 2, 3)"], value="#0af")
         assert chips.chips == ("#ff6347", "#00aaff", "#00aaff80", "#010203") and chips.initial == "#0af"
         with pytest.raises(ValueError, match="not one of"):
-            Swatches(["red", "blue"], value="green")
+            SwatchPicker(["red", "blue"], value="green")
 
     def test_equal_labels_keep_distinct_values(self) -> None:
         control = Segmented([1, "1"])
         assert control.labels == ("1", "1") and control.index("1") == 1 and control.from_form(1) == "1"
 
     def test_many(self) -> None:
-        assert len(Swatches([f"#{n:06x}" for n in range(200)]).chips) == 200
+        assert len(SwatchPicker([f"#{n:06x}" for n in range(200)]).chips) == 200
         assert not Segmented([str(n) for n in range(20)]).compact
         assert MultiSelect([str(n) for n in range(300)]).check(["299", "0"]) == ("0", "299")
 
 
 class TestDefaultsAreTheSource:
     def test_controls_without_value_take_the_function_default(self) -> None:
-        @controls(on=Toggle(), note=Text(), tone=ColorPicker(), size=(0, 10))
+        @controls(on=Toggle(), note=TextInput(), tone=ColorPicker(), size=(0, 10))
         def card(doc, on=True, note="hi", tone="#ff0000", size=4):
             return doc
 
@@ -225,7 +224,7 @@ class TestDefaultsAreTheSource:
                 return doc
 
     def test_unset_controls_keep_natural_defaults(self) -> None:
-        assert (Toggle().initial, Text().initial, ColorPicker().initial) == (False, "", "#000000")
+        assert (Toggle().initial, TextInput().initial, ColorPicker().initial) == (False, "", "#000000")
 
     def test_color_picker_passes_a_color(self) -> None:
         picker = ColorPicker("tomato")
@@ -235,7 +234,7 @@ class TestDefaultsAreTheSource:
 
 
 def test_swatches_match_by_colour_and_pass_options_as_given() -> None:
-    chips = Swatches({"coral": svg.Color.from_string("#f0603c"), "teal": "#0f9b8e"})
+    chips = SwatchPicker({"coral": svg.Color.from_string("#f0603c"), "teal": "#0f9b8e"})
     assert chips.index("#F0603C") == 0 and chips.check("#0f9b8e") == "#0f9b8e"
     assert isinstance(chips.argument(chips.check("#f0603c")), svg.Color)
     with pytest.raises(ValueError, match="is not one of"):

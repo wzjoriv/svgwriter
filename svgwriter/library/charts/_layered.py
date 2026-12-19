@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import inspect
 import weakref
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from ..._internal._component import component
 from ...model.elements.core import Element
@@ -14,7 +14,7 @@ from ...model.elements.structure import Group
 from ._constants import CHART_HEIGHT, CHART_WIDTH, HELD, PLOT
 from ._frame import Axes, Frame, merge_axes
 from ._parts import Legend
-from ._plot import Chart, Layer
+from ._plot import Chart, PlotLayer
 from ._style import highlighted
 
 __all__ = ["Plot", "share"]
@@ -32,19 +32,19 @@ class Plot(Chart):
 
     Parameters
     ----------
-    *layers : Layer
+    *layers : PlotLayer
         The layers, bottom first. Also accepted as ``layers=[...]``.
     width, height : float, optional
         Size of the whole plot, labels included. Defaults to 360 by 220.
-    right : Layer, int or list of them, optional
+    right : PlotLayer, int or list of them, optional
         Layers (or their positions) drawn against a second value axis on the right. Defaults to None.
     x_label, y_label, right_label : str, optional
         Axis titles. Defaults to None (the first title among the layers).
     x_range, y_range, right_range : tuple of float or list of str, optional
         ``(low, high)`` of a value axis, or the categories of a category axis in order, kept as given.
         Defaults to None (every layer's values, rounded out, or their categories in first-seen order).
-    log_x, log_y : bool, optional
-        Log axes; a layer with ``log=True`` also makes its axis log. Defaults to False.
+    x_scale, y_scale : {"linear", "log"}, optional
+        Axis scales; a layer with ``value_scale="log"`` also makes its axis log. Defaults to ``"linear"``.
     x_format, y_format, right_format : str, optional
         Tick label formats. Defaults to None (the first format among the layers).
     ticks : int, optional
@@ -74,27 +74,28 @@ class Plot(Chart):
     x_range: Any = None
     y_range: Any = None
     right_range: Any = None
-    log_x: bool = False
-    log_y: bool = False
+    x_scale: Literal["linear", "log"] = "linear"
+    y_scale: Literal["linear", "log"] = "linear"
     x_format: str | None = None
     y_format: str | None = None
     right_format: str | None = None
     ticks: int | None = None
 
     if TYPE_CHECKING:
-        def __init__(self, *layers: Layer, width: float = CHART_WIDTH, height: float = CHART_HEIGHT,
+        def __init__(self, *layers: PlotLayer, width: float = CHART_WIDTH, height: float = CHART_HEIGHT,
                      right: Any = None, x_label: str | None = None, y_label: str | None = None,
                      right_label: str | None = None, x_range: Any = None, y_range: Any = None,
-                     right_range: Any = None, log_x: bool = False, log_y: bool = False, x_format: str | None = None,
+                     right_range: Any = None, x_scale: Literal["linear", "log"] = "linear",
+                     y_scale: Literal["linear", "log"] = "linear", x_format: str | None = None,
                      y_format: str | None = None, right_format: str | None = None, ticks: int | None = None,
                      **kwargs: Any) -> None: ...
 
-    def _layers(self) -> list[Layer]:
+    def _layers(self) -> list[PlotLayer]:
         layers = list(self.layers)
         if not layers:
             raise ValueError("Plot has no layers to draw: pass charts such as svg.charts.Line(...)")
         for layer in layers:
-            if not isinstance(layer, Layer) or isinstance(layer, Plot) or not getattr(layer, "plotted", True):
+            if not isinstance(layer, PlotLayer) or isinstance(layer, Plot) or not getattr(layer, "plotted", True):
                 raise TypeError(f"Plot layers are charts with axes or annotations, got {type(layer).__name__}")
         return layers
 
@@ -119,10 +120,10 @@ class Plot(Chart):
         layers = self._layers()
         right = self._on_right()
         wanted = [layer._axes() for layer in layers]
-        x = merge_axes([w[0] for w in wanted], "x", label=self.x_label, log=self.log_x, format=self.x_format,
+        x = merge_axes([w[0] for w in wanted], "x", label=self.x_label, log=self.x_scale == "log", format=self.x_format,
                        ticks=self.ticks, domain=self.x_range)
         y = merge_axes([w[1] for i, w in enumerate(wanted) if i not in right], "y", label=self.y_label,
-                       log=self.log_y, format=self.y_format, ticks=self.ticks, domain=self.y_range)
+                       log=self.y_scale == "log", format=self.y_format, ticks=self.ticks, domain=self.y_range)
         side = merge_axes([w[1] for i, w in enumerate(wanted) if i in right], "right", label=self.right_label,
                           format=self.right_format, ticks=self.ticks, domain=self.right_range)
         if x is None or y is None:
@@ -258,7 +259,7 @@ class Plot(Chart):
 _generated = Plot.__init__
 
 
-def _plot_init(self: Plot, *layers: Layer, **kwargs: Any) -> None:
+def _plot_init(self: Plot, *layers: PlotLayer, **kwargs: Any) -> None:
     if layers:
         if "layers" in kwargs:
             raise TypeError("Plot got layers both by position and as layers=")
@@ -341,6 +342,6 @@ def _copied(chart: Chart) -> Plot:
     return Plot(**{**params, "layers": [_rebuilt(layer) for layer in chart.layers]})
 
 
-def _rebuilt(layer: Layer) -> Layer:
+def _rebuilt(layer: PlotLayer) -> PlotLayer:
     """A layer made again from its parameters, on its own."""
     return type(layer)(**layer.to_params())

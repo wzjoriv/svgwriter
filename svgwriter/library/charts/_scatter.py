@@ -4,7 +4,7 @@ Point and bin charts: ``Scatter`` and ``Histogram``, each also a plot layer.
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Literal
 
 import numpy as np
 
@@ -48,8 +48,8 @@ class Scatter(Chart):
         Size of the whole chart. Defaults to 360 by 220.
     colormap : str, optional
         Color map for `color` values (``svg.batch.colormaps()`` lists them). Defaults to "viridis".
-    log_x, log_y : bool, optional
-        Log axes. Defaults to False.
+    x_scale, y_scale : {"linear", "log"}, optional
+        Axis scales. Defaults to ``"linear"``.
     x_label, y_label : str, optional
         Axis titles. Defaults to None.
     x_format, y_format : str, optional
@@ -76,8 +76,8 @@ class Scatter(Chart):
     width: float = CHART_WIDTH
     height: float = CHART_HEIGHT
     colormap: str = "viridis"
-    log_x: bool = False
-    log_y: bool = False
+    x_scale: Literal["linear", "log"] = "linear"
+    y_scale: Literal["linear", "log"] = "linear"
     x_label: str | None = None
     y_label: str | None = None
     x_format: str | None = None
@@ -124,8 +124,8 @@ class Scatter(Chart):
         elif times_of(self.x) is not None:
             x = Axes("time", nan_range(xs[shown]), self.x_label, nice=False, format=self.x_format, grid=True)
         else:
-            x = value_axes(self.log_x, *nan_range(xs[shown]), self.x_label, self.x_format, self.ticks, grid=True)
-        return x, value_axes(self.log_y, *nan_range(ys[shown]), self.y_label, self.y_format, self.ticks)
+            x = value_axes(self.x_scale == "log", *nan_range(xs[shown]), self.x_label, self.x_format, self.ticks, grid=True)
+        return x, value_axes(self.y_scale == "log", *nan_range(ys[shown]), self.y_label, self.y_format, self.ticks)
 
     def _marks(self, frame: Frame, start: int) -> list[Element]:
         xs, ys, shown = self._points()

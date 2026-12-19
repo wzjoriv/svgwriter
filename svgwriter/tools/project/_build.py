@@ -28,7 +28,7 @@ from ...formats import find as find_format
 from ...formats.export._exchange import save
 from ...model.theme import Theme
 from ...motion.video import Scene, animation_duration, frame_times
-from ..widgets import controls_of
+from ..widgets._infer import controls_of
 from ._config import ProjectConfig
 from ._constants import (
     ANIMATED_FORMATS,

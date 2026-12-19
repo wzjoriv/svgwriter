@@ -75,7 +75,6 @@ class PreviewConfig:
 
     Examples
     --------
-    >>> from svgwriter.tools.project import PreviewConfig
     >>> PreviewConfig().layout, PreviewConfig().port
     ('auto', 8000)
     """
@@ -113,7 +112,7 @@ class ProjectConfig:
     themes : Mapping
         Named themes the project offers (``[themes]``), name to theme file or registered theme name;
         :attr:`Project.themes <svgwriter.Project.themes>` loads them and
-        :class:`~svgwriter.tools.widgets.ThemeChoice` offers them as a control.
+        :class:`~svgwriter.tools.widgets.ThemePicker` offers them as a control.
     assets : str
         Folder that :meth:`Project.asset <svgwriter.Project.asset>` resolves names against, relative to `root`.
     fonts : str

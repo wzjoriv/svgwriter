@@ -14,7 +14,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.errors import ProjectError
-from svgwriter.tools.project import PreviewConfig
+from svgwriter.tools.project._config import PreviewConfig
 from svgwriter.tools.project._server import LiveProject, LiveServer
 
 MAIN = '''import svgwriter as svg

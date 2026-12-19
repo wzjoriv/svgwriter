@@ -27,7 +27,7 @@ class TestValues:
         sweep = svg.sweep(bar, width=svg.widgets.Slider(0, 100), color=svg.widgets.Segmented(["#000000", "#ffffff"]),
                           tall=svg.widgets.Toggle(), duration=1)
         assert sweep.values_at(0.5) == {"width": 50.0, "color": "#ffffff", "tall": True}
-        fixed = svg.sweep(bar, width=svg.widgets.Number(33), color="#123456", duration=1)
+        fixed = svg.sweep(bar, width=svg.widgets.NumberInput(33), color="#123456", duration=1)
         assert fixed.values_at(0.5) == {"width": 33, "color": "#123456", "tall": False}
         assert fixed.tracks == {}
 

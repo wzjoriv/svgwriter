@@ -182,25 +182,44 @@ def declare(cls: type, native: Mapping[str, Callable[..., Any]] | None, *, tag: 
 RENAMED: Final[dict[str, str]] = {"box": "overlay", "pptx_text": "formats.pptx_text"}
 """Component names saved by earlier versions, read as their current names."""
 
-RENAMED_PARAMETERS: Final[dict[str, dict[str, str]]] = {
+def _log_scale(log: Any) -> str:
+    return "log" if log else "linear"
+
+
+RENAMED_PARAMETERS: Final[dict[str, dict[str, str | tuple[str, Callable[[Any], Any]]]]] = {
     "Layout": {"radius": "corner_radius", "measure": "sizing"},
     "Star": {"sides": "points"},
     "RegularPolygon": {"r": "radius"},
     "RoundedRect": {"radius": "corner_radius"},
+    "Bar": {"horizontal": ("direction", lambda on: "horizontal" if on else "vertical"),
+            "log": ("value_scale", _log_scale)},
+    "Line": {"log": ("value_scale", _log_scale)},
+    "Plot": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
+    "Scatter": {"log_x": ("x_scale", _log_scale), "log_y": ("y_scale", _log_scale)},
+    "Axis": {"log": ("scale", _log_scale)},
 }
-"""Parameter names saved by earlier versions, per class name (its subclasses included), read as their current names."""
+"""Parameter names saved by earlier versions, per class name (its subclasses included), read as their current names.
+
+A ``(name, convert)`` pair also converts the saved value."""
 
 
 def current_parameters(cls: Any, params: dict[str, Any]) -> dict[str, Any]:
     """*params* saved for *cls* with parameter names of earlier versions renamed to the current ones."""
-    renames: dict[str, str] = {}
+    renames: dict[str, str | tuple[str, Callable[[Any], Any]]] = {}
     for klass in getattr(cls, "__mro__", ()):
         if klass.__module__.startswith("svgwriter."):
             renames.update(RENAMED_PARAMETERS.get(klass.__qualname__, {}))
     if not renames or not any(old in params for old in renames):
         return params
-    return {(renames[key] if key in renames and renames[key] not in params else key): value
-            for key, value in params.items()}
+    current: dict[str, Any] = {}
+    for key, value in params.items():
+        rename = renames.get(key)
+        if rename is not None:
+            new, convert = rename if isinstance(rename, tuple) else (rename, None)
+            if new not in params:
+                key, value = new, (convert(value) if convert else value)
+        current[key] = value
+    return current
 
 
 def find_maker(name: str) -> Maker | None:

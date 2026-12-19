@@ -137,12 +137,12 @@ def test_notebook_backend_widgets() -> None:
 
     panel = _ipywidgets.NotebookBackend()
     controls = {
-        "r": Slider(1, 10, units="mm").titled("r"), "n": svg.widgets.IntSlider(0, 5).titled("n"),
+        "r": Slider(1, 10, units="mm").titled("r"), "n": svg.widgets.Slider(0, 5, integer=True).titled("n"),
         "band": svg.widgets.RangeSlider(0, 10).titled("band"), "on": svg.widgets.Toggle().titled("on"),
-        "tick": svg.widgets.Checkbox().titled("tick"), "pick": svg.widgets.Dropdown(list("abcde")).titled("pick"),
+        "tick": svg.widgets.Toggle().titled("tick"), "pick": svg.widgets.Dropdown(list("abcde")).titled("pick"),
         "seg": svg.widgets.Segmented(list("ab")).titled("seg"), "many": svg.widgets.MultiSelect(["x", "y"]).titled("many"),
-        "chip": svg.widgets.Swatches(["red", "blue"]).titled("chip"), "count": svg.widgets.Number(3).titled("count"),
-        "text": svg.widgets.Text("hi").titled("text"), "color": svg.widgets.ColorPicker("#ff000080").titled("color"),
+        "chip": svg.widgets.SwatchPicker(["red", "blue"]).titled("chip"), "count": svg.widgets.NumberInput(3).titled("count"),
+        "text": svg.widgets.TextInput("hi").titled("text"), "color": svg.widgets.ColorPicker("#ff000080").titled("color"),
     }
     view = Interactive(lambda **kw: svg.circle(5, 5, 5), controls, panel, delay=0)
     stage, side = panel._box.children
@@ -198,7 +198,7 @@ class TestNotebookSelection:
     @pytest.mark.parametrize("count", [1, 2, 50, 200])
     def test_one_check_after_clicks(self, nb, count: int) -> None:
         colors = [f"#{position:06x}" for position in range(count)]
-        control = svg.widgets.Swatches(colors)
+        control = svg.widgets.SwatchPicker(colors)
         sent = []
         box, show = nb._input(nb._widgets(), control, control.initial, sent.append)
         assert self.checks(box) == [0]
@@ -209,14 +209,14 @@ class TestNotebookSelection:
         assert self.checks(box) == [count // 2] and sent == [count - 1, count // 2, 0, count - 1]
 
     def test_check_colour_follows_chip_lightness(self, nb) -> None:
-        control = svg.widgets.Swatches(["yellow", "white", "navy", "black"])
+        control = svg.widgets.SwatchPicker(["yellow", "white", "navy", "black"])
         box, _ = nb._input(nb._widgets(), control, control.initial, print)
         assert [button.style.text_color for button in box.children] == ["#000000", "#000000", "#ffffff", "#ffffff"]
 
     def test_update_from_code_shows_on_every_input(self, nb) -> None:
         panel = nb.NotebookBackend()
         controls = {
-            "chip": svg.widgets.Swatches(["red", "lime", "blue"]).titled("chip"),
+            "chip": svg.widgets.SwatchPicker(["red", "lime", "blue"]).titled("chip"),
             "seg": svg.widgets.Segmented(list("abc")).titled("seg"),
             "pick": svg.widgets.Dropdown([str(n) for n in range(150)]).titled("pick"),
             "many": svg.widgets.MultiSelect([str(n) for n in range(120)]).titled("many"),
@@ -239,7 +239,7 @@ class TestNotebookSelection:
 
     def test_many_controls(self, nb) -> None:
         panel = nb.NotebookBackend()
-        controls = {f"c{n}": svg.widgets.Swatches(["red", "blue"]).titled(f"c{n}") for n in range(40)}
+        controls = {f"c{n}": svg.widgets.SwatchPicker(["red", "blue"]).titled(f"c{n}") for n in range(40)}
         Interactive(lambda **kw: svg.circle(5, 5, 5), controls, panel, delay=0)
         assert len(panel._box.children[1].children[0].children) == 40
 

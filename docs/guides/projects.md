@@ -157,7 +157,7 @@ table holds settings of other tools and is ignored, as in `pyproject.toml`.
 `[themes]` names the looks a project offers. Each value is a theme file or a registered theme name, and a
 variant file can `extends = "theme.toml"` to hold only what differs (see
 [Theme files](themes.md#theme-files)). `project.theme` is the default look (the manifest's `project.theme`,
-else the first entry) and `project.themes["dark"]` any other. `svg.widgets.ThemeChoice()` offers them as a
+else the first entry) and `project.themes["dark"]` any other. `svg.widgets.ThemePicker()` offers them as a
 control, handing the page function the chosen `svg.Theme`:
 
 ```python
@@ -171,7 +171,7 @@ with open(kit.root / "svgwriter.toml", "a", encoding="utf-8") as manifest:
 kit = svg.Project.load("kit")
 
 with kit:    # main.py needs no `with`: builds and the preview make their project current
-    @svg.widgets.controls(theme=svg.widgets.ThemeChoice())
+    @svg.widgets.controls(theme=svg.widgets.ThemePicker())
     def page(doc, *, theme=None):
         if theme is not None:
             doc.theme = theme
@@ -288,7 +288,7 @@ PowerPoint slides read back as drawings.
 
 Page functions can be tried without building: `project.draw(build, theme="dark")` draws one on a page
 of the project's size in its theme, taking control values as the live preview does (a theme name for a
-`ThemeChoice`, a color for a `ColorPicker`), and returns the document, which shows itself in a
+`ThemePicker`, a color for a `ColorPicker`), and returns the document, which shows itself in a
 notebook. `project.explore(build)` puts the same drawing beside a live panel of its controls.
 
 ```python

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import svgwriter as svg
-from svgwriter.tools.widgets import ColorPicker, IntSlider, Recorder, Slider, Text, element_controls
+from svgwriter.tools.widgets import ColorPicker, Recorder, Slider, TextInput
+from svgwriter.tools.widgets._element import element_controls
 
 
 class TestInferred:
@@ -10,7 +11,7 @@ class TestInferred:
         assert isinstance(found["fill"], ColorPicker) and found["fill"].initial == "#ff0000"
         assert isinstance(found["stroke"], ColorPicker) and found["stroke_width"].initial == 2
         assert isinstance(found["opacity"], Slider) and (found["opacity"].min, found["opacity"].max) == (0, 1)
-        assert isinstance(found["x"], IntSlider) and found["x"].max == 100 and found["width"].max == 100
+        assert found["x"].integer and found["x"].max == 100 and found["width"].max == 100
 
     def test_unpaintable_values_are_skipped(self) -> None:
         found = element_controls(svg.rect(0, 0, 4, 4, fill="none", stroke="url(#g)", id="box"))
@@ -18,7 +19,7 @@ class TestInferred:
 
     def test_text_gets_a_text_box(self) -> None:
         found = element_controls(svg.text("Hello", x=4))
-        assert isinstance(found["text"], Text) and found["text"].initial == "Hello"
+        assert isinstance(found["text"], TextInput) and found["text"].initial == "Hello"
 
     def test_component_parameters(self) -> None:
         @svg.component("test.square_badge")

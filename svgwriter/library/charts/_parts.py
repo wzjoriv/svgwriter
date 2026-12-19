@@ -5,7 +5,7 @@ Chart building blocks: ``Axis``, ``Legend`` and ``Title``, each a component that
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, Literal
 
 from ..._internal._component import component
 from ...model.elements import Group
@@ -150,8 +150,8 @@ class Axis(Group):
         Length of the axis in user units. Defaults to 200.
     side : {"bottom", "left", "top", "right"}, optional
         Where the axis sits on its plot. Defaults to "bottom".
-    log : bool, optional
-        A log-10 value axis, with ticks at powers of ten. Defaults to False.
+    scale : {"linear", "log"}, optional
+        ``"log"`` is a log-10 value axis, with ticks at powers of ten. Defaults to ``"linear"``.
     ticks : int, optional
         About how many ticks a value axis shows; it picks steps of 1, 2, 2.5 or 5 times a power of ten.
         Defaults to 5.
@@ -173,14 +173,14 @@ class Axis(Group):
     >>> axis = svg.charts.Axis((0, 87), size=240)
     >>> [label.text_content for label in axis.find_all("text")]
     ['0', '20', '40', '60', '80', '100']
-    >>> [label.text_content for label in svg.charts.Axis((1, 5000), log=True, side="left").find_all("text")]
+    >>> [label.text_content for label in svg.charts.Axis((1, 5000), scale="log", side="left").find_all("text")]
     ['1', '10', '100', '1,000', '10k']
     """
 
     domain: Any = (0.0, 1.0)
     size: float = 200.0
     side: str = "bottom"
-    log: bool = False
+    scale: Literal["linear", "log"] = "linear"
     ticks: int = TICKS
     grid: float = 0.0
     label: str | None = None
@@ -202,7 +202,7 @@ class Axis(Group):
         >>> len(svg.charts.Axis(["a", "b", "c"]).draw())
         4
         """
-        scale = axis_scale(domain_scale(self.domain, self.log), self.domain, self.size, self.side, ticks=self.ticks,
+        scale = axis_scale(domain_scale(self.domain, self.scale == "log"), self.domain, self.size, self.side, ticks=self.ticks,
                            nice=self.nice, format=self.format)
         return draw_axis(scale, self.side, self.size, grid=self.grid, label=self.label, line=self.baseline)
 

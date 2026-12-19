@@ -379,8 +379,8 @@ def explore(function: Callable[..., Any], *, backend: Backend | None = None, del
         Seconds to wait after the last change before redrawing. Defaults to 0.08.
     **controls : object
         A :class:`Control` or a shorthand per parameter (see :func:`~svgwriter.control`), added to those
-        declared with :func:`~svgwriter.controls` and those inferred from the function's parameters (see
-        :func:`~svgwriter.tools.widgets.controls_of`); given ones win.
+        declared with :func:`~svgwriter.controls` and those inferred from the function's parameters; given
+        ones win.
 
     Returns
     -------

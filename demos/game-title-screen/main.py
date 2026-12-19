@@ -41,7 +41,7 @@ def heading(title: str, first: str, second: str) -> svg.Group:
     return block
 
 
-@svg.widgets.controls(title=svg.widgets.Text(), first=effect_choice("first word"),
+@svg.widgets.controls(title=svg.widgets.TextInput(), first=effect_choice("first word"),
                       second=effect_choice("second word"), buttons=effect_choice("buttons"))
 def title_screen(doc: svg.Document, *, title: str = "Star Drift", first: str = "fire", second: str = "metal",
                  buttons: str = "neon") -> svg.Document:

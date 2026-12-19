@@ -10,9 +10,6 @@ Controls for drawing functions and elements, notebook panels and sweeps. `svg.ex
    svgwriter.tools.widgets.sweep
    svgwriter.tools.widgets.controls
    svgwriter.tools.widgets.control
-   svgwriter.tools.widgets.controls_of
-   svgwriter.tools.widgets.explore_element
-   svgwriter.tools.widgets.element_controls
 ```
 
 ```{eval-rst}

@@ -12,7 +12,8 @@ PACKAGE = Path(__file__).resolve().parent.parent / "svgwriter"
 SHARED = "svgwriter._internal"
 SHARED_PLUMBING = ("svgwriter.ops._render", "svgwriter.ops._text_ops", "svgwriter.motion.video._animation",
                    "svgwriter.motion.video._rendering", "svgwriter.formats.export._exchange",
-                   "svgwriter.formats.export._units")
+                   "svgwriter.formats.export._units", "svgwriter.tools.widgets._infer",
+                   "svgwriter.tools.widgets._element")
 """Private modules whose rendering, text and video helpers every package may import."""
 
 

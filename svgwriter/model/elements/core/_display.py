@@ -154,7 +154,7 @@ class Displayable(_Host):
         >>> dot.get("r")
         25
         """
-        from ....tools.widgets import explore_element
+        from ....tools.widgets._element import explore_element
 
         return explore_element(cast("Element", self), backend=backend, **controls)
 

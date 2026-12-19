@@ -95,7 +95,7 @@ LABELS = ["C", "±", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", 
     width=svg.widgets.Slider(220, 400, step=10),
     padding=svg.widgets.Slider(8, 40, step=1),
     gap=svg.widgets.Slider(2, 20, step=1, label="key gap"),
-    number=svg.widgets.Text(),
+    number=svg.widgets.TextInput(),
 )
 def calculator(width: float = 260, padding: float = 16, gap: float = 8, number: str = "1,234.5") -> svg.Document:
     """The lesson 6.1 calculator, sized by *width* and spaced by *padding* and *gap*."""

@@ -10,17 +10,16 @@ from typing import Any
 
 from ..._internal._constants import MULTI_ROWS
 from ..widgets import (
-    Checkbox,
     ColorPicker,
     Control,
     Dropdown,
     MultiSelect,
-    Number,
+    NumberInput,
     RangeSlider,
     Segmented,
     Slider,
-    Swatches,
-    Text,
+    SwatchPicker,
+    TextInput,
     Toggle,
 )
 from ._constants import OPTION_CHARACTER, OPTION_PADDING
@@ -72,13 +71,12 @@ def _input(name: str, control: Control, value: Any) -> tuple[str, str]:
         return "pair", _range(name, control, value[0]) + _range(name, control, value[1])
     if isinstance(control, Slider):
         return "number", _range(name, control, value)
-    if isinstance(control, Number):
+    if isinstance(control, NumberInput):
         bounds = _attributes(min=control.min, max=control.max, step=control.step or "any", value=value)
         return "number", f"<input type='number'{bounds}{_labelled(name)}>"
     if isinstance(control, Toggle):
-        style = "" if isinstance(control, Checkbox) else " class='switch'"
-        return "bool", f"<input type='checkbox'{style}{_attributes(checked=bool(value))}{_labelled(name)}>"
-    if isinstance(control, Swatches):
+        return "bool", f"<input type='checkbox' class='switch'{_attributes(checked=bool(value))}{_labelled(name)}>"
+    if isinstance(control, SwatchPicker):
         return "index", _radios(name, control, value, control.chips)
     if isinstance(control, MultiSelect):
         return "indices", _options(name, control, {control.index(item) for item in value}, multiple=True)
@@ -88,7 +86,7 @@ def _input(name: str, control: Control, value: Any) -> tuple[str, str]:
         return "index", _options(name, control, {control.index(value)}, multiple=False)
     if isinstance(control, ColorPicker):
         return "text", f"<input type='color'{_attributes(value=value[:7])}{_labelled(name)}>"
-    if isinstance(control, Text):
+    if isinstance(control, TextInput):
         return "text", f"<input type='text'{_attributes(value=value)}{_labelled(name)}>"
     raise TypeError(f"no preview input for {type(control).__name__}")
 

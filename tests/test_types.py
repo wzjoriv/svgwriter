@@ -41,8 +41,8 @@ ANY_ALLOWED = {
     # widget values, whose type is the control's own
     "control(spec)", "Recorder.set(raw)",
 }
-WIDGETS = ("Control", "ColorPicker", "Dropdown", "MultiSelect", "Number", "RangeSlider", "Segmented", "Slider",
-           "Swatches", "Text", "ThemeChoice", "Toggle")
+WIDGETS = ("Control", "ColorPicker", "Dropdown", "MultiSelect", "NumberInput", "RangeSlider", "Segmented", "Slider",
+           "SwatchPicker", "TextInput", "ThemePicker", "Toggle")
 
 
 def _any_parameters() -> set[str]:

@@ -102,7 +102,7 @@ def test_many_points_stay_one_batch() -> None:
     ((svg.charts.Bar([1, 2]), svg.charts.Scatter([1, 2], [1, 2])), ValueError),
     ((svg.charts.Rule(y=3),), ValueError),
 ])
-def test_bad_layers_explain_themselves(layers: tuple[svg.charts.Layer, ...], error: type[Exception]) -> None:
+def test_bad_layers_explain_themselves(layers: tuple[svg.charts.PlotLayer, ...], error: type[Exception]) -> None:
     with pytest.raises(error):
         svg.charts.Plot(*layers)
 

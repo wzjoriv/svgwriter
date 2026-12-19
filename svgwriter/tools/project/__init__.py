@@ -16,19 +16,17 @@ a4 ['.svg', '.png']
 
 from __future__ import annotations
 
-from ._config import PreviewConfig, ProjectConfig
+from ._config import ProjectConfig
 from ._gallery import Preview
-from ._presets import Preset, ProjectPresets, presets
-from .project import Project
+from ._presets import Preset, presets
+from ._project import Project
 
 __all__ = [
     "presets",
     "Preset",
-    "PreviewConfig",
     "Preview",
     "Project",
     "ProjectConfig",
-    "ProjectPresets",
 ]
 
 
