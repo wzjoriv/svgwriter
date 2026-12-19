@@ -738,13 +738,22 @@
 
 <div class="viewcode-block" id="Scene.snapshot">
 <a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.Scene.snapshot">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The scene as it is at *seconds*: per-frame animations and :meth:`step` run, SMIL sampled.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">progress</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The scene as it is at *seconds* or *progress*: per-frame animations and :meth:`step` run, SMIL sampled.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        seconds : float</span>
+<span class="sd">        seconds : float, optional</span>
 <span class="sd">            The moment, from the start of the scene.</span>
+<span class="sd">        progress : float, optional</span>
+<span class="sd">            The moment as a fraction of the scene's total duration, ``0..1``; use it instead of *seconds*.</span>
+<span class="sd">            The total is the scene's ``duration``, else the end of its SMIL.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If both or neither of *seconds* and *progress* are given, or *progress* is outside 0..1, or the</span>
+<span class="sd">            scene has no duration to take it of.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -767,7 +776,17 @@
 <span class="sd">        ...         self.box.width = 1 + seconds</span>
 <span class="sd">        &gt;&gt;&gt; Grow().snapshot(2).root[-1].get("width")</span>
 <span class="sd">        3</span>
+<span class="sd">        &gt;&gt;&gt; class Slow(Grow):</span>
+<span class="sd">        ...     duration = 4.0</span>
+<span class="sd">        &gt;&gt;&gt; Slow().snapshot(progress=0.5).root[-1].get("width")</span>
+<span class="sd">        3.0</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">seconds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">progress</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pass seconds or progress, one of them: snapshot(1.5) or snapshot(progress=0.4)"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">seconds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">progress</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># type: ignore[operator]</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"progress is a fraction from 0 to 1, not </span><span class="si">{</span><span class="n">progress</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">seconds</span> <span class="o">=</span> <span class="n">progress</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total</span><span class="p">()</span>  <span class="c1"># type: ignore[operator]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_advance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_held</span> <span class="o">=</span> <span class="n">seconds</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span></div>
