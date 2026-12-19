@@ -78,7 +78,7 @@ def test_builder_swaps_unshowable_svg_for_png(tools):
     cell_outputs = [{"data": _bundle(_plain())}, {"data": _bundle(filtered)}]
     for output in cell_outputs:
         output["data"] = outputs.github_view(output["data"])
-    sys.modules["devkit.notebooks.execute"]._drop(cell_outputs, ["image/png", "text/html"])
+    notebooks.drop_mimetypes(cell_outputs, ["image/png", "text/html"])
     plain, swapped = (sorted(output["data"]) for output in cell_outputs)
     assert plain == ["image/svg+xml", "text/plain"]
     assert swapped == ["image/png", "text/plain"]

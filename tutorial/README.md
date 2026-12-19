@@ -42,10 +42,11 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 1.5 | [Project: name badge](01_basics/05_project_name_badge/) | A conference name badge |
 | **2** | **[Shapes and paths](02_shapes_and_paths/)** | |
 | 2.1 | [Paths](02_shapes_and_paths/01_paths/) | A trail map with an arrow, and a pie chart |
-| 2.2 | [Measuring](02_shapes_and_paths/02_measuring/) | Kilometer markers along a trail, and campsites tested against a lake |
-| 2.3 | [Booleans](02_shapes_and_paths/03_booleans/) | A flower sticker with a hole and a cut-out letter |
-| 2.4 | [Path effects](02_shapes_and_paths/04_path_effects/) | A hand-drawn treasure map |
-| 2.5 | [Project: icon set](02_shapes_and_paths/05_project_icon_set/) | Four matching map icons on one sheet |
+| 2.2 | [Reuse](02_shapes_and_paths/02_reuse/) | Sparkles drawn once and copied, and a deep-space picture of nebulae, stars and galaxies |
+| 2.3 | [Measuring](02_shapes_and_paths/03_measuring/) | Kilometer markers along a trail, and campsites tested against a lake |
+| 2.4 | [Booleans](02_shapes_and_paths/04_booleans/) | A flower sticker with a hole and a cut-out letter |
+| 2.5 | [Path effects](02_shapes_and_paths/05_path_effects/) | A hand-drawn treasure map |
+| 2.6 | [Project: icon set](02_shapes_and_paths/06_project_icon_set/) | Four matching map icons on one sheet |
 | **3** | **[Color and style](03_colour_and_style/)** | |
 | 3.1 | [Paint](03_colour_and_style/01_paint/) | A sunset through a round window, with gradients, a pattern, a mask and a clip |
 | 3.2 | [Colors](03_colour_and_style/02_colours/) | A palette card with tints, OKLCH blends and readable labels |

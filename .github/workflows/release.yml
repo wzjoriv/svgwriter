@@ -27,7 +27,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1 fonts-dejavu-core
       - name: Generate stubs
         run: |
-          python -m pip install -e . stubpy typer "tomli; python_version < '3.11'"
+          python -m pip install -e . "stubpy!=1.24.*,!=1.25.0" typer "tomli; python_version < '3.11'"
           python scripts/dev.py stub generate
       - name: Build
         run: pipx run build

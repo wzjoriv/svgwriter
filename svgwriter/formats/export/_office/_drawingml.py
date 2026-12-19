@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from ....model.elements.core import Element
     from ....model.pathdata.data import BBox
 
-__all__ = ["gradient_xml", "line_style", "read_gradient", "read_line_style"]
+__all__ = ["gradient_xml", "line_style", "read_gradient", "read_line_style", "shapes_radial"]
 
 Rgba = tuple[float, float, float, float]
 
@@ -63,8 +63,9 @@ def gradient_xml(shading: Shading, box: BBox, opacity: float) -> str:
     Returns
     -------
     str
-        The fill, with its namespace declared. Linear gradients are exact;
-        radial ones are centered on the gradient center and reach its radius.
+        The fill, with its namespace declared. Linear gradients are exact, as
+        are radial ones that :func:`shapes_radial` accepts; other radial ones
+        are centered on the gradient center and reach its radius.
 
     Examples
     --------
@@ -77,7 +78,9 @@ def gradient_xml(shading: Shading, box: BBox, opacity: float) -> str:
     >>> '<a:lin ang="0" scaled="0"/>' in gradient_xml(item.shading, item.data.bbox, 1.0)
     True
     """
-    stops = [(offset, _quantized(color)) for offset, color in shading.stops]
+    opacities = shading.opacities or (1.0,) * len(shading.stops)
+    stops = [(offset, (*_quantized(color)[:3], _quantized(color)[3] * opacity))
+             for (offset, color), opacity in zip(shading.stops, opacities, strict=True)]
     matrix = shading.matrix
     corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                (box.x + box.width, box.y + box.height)]
@@ -111,6 +114,41 @@ def gradient_xml(shading: Shading, box: BBox, opacity: float) -> str:
         f'<a:alpha val="{round(color[3] * opacity * ALPHA_SCALE)}"/></a:srgbClr></a:gs>'
         for offset, color in placed)
     return f'<a:gradFill xmlns:a="{A_NS}" rotWithShape="1"><a:gsLst>{entries}</a:gsLst>{shape}</a:gradFill>'
+
+
+def shapes_radial(shading: Shading) -> bool:
+    """Whether DrawingML draws *shading* as it is: an axial one, or a radial one that stays a centered circle.
+
+    Parameters
+    ----------
+    shading : Shading
+        The gradient with its page matrix.
+
+    Returns
+    -------
+    bool
+        False for a radial gradient with a focal point off its center, or
+        whose matrix stretches or skews it into an ellipse.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._flat._paints import Shading
+    >>> from svgwriter.formats.export._office._drawingml import shapes_radial
+    >>> from svgwriter.model.transform.matrix import Matrix
+    >>> shapes_radial(Shading("radial", (5, 5, 0, 5, 5, 5), [], Matrix(2, 0, 0, 2, 0, 0)))
+    True
+    >>> shapes_radial(Shading("radial", (5, 5, 0, 5, 5, 5), [], Matrix(2, 0, 0, 1, 0, 0)))
+    False
+    """
+    if shading.kind != "radial":
+        return True
+    fx, fy, _, cx, cy, radius = shading.coords
+    m = shading.matrix
+    size = max(abs(m.a), abs(m.b), abs(m.c), abs(m.d)) or 1.0
+    tolerance = 1e-6 * size
+    conformal = ((abs(m.a - m.d) <= tolerance and abs(m.b + m.c) <= tolerance)
+                 or (abs(m.a + m.d) <= tolerance and abs(m.b - m.c) <= tolerance))
+    return conformal and math.hypot(fx - cx, fy - cy) <= 1e-6 * (abs(radius) or 1.0)
 
 
 def _hex(color: Rgba) -> str:
