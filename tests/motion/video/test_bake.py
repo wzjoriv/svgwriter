@@ -283,7 +283,7 @@ def test_a_sweep_of_laid_out_cards_bakes_their_wrapped_text_and_keeps_their_layo
     names = {"Fox": "Pounces on mice it hears under the snow", "Owl": "Turns its head about 270 degrees"}
 
     def card(doc: svg.Document, *, animal: str = "Fox") -> svg.Document:
-        badge = svg.Box(svg.text("habitat"), padding=4, fill="#eee")
+        badge = svg.Overlay(svg.text("habitat"), padding=4, fill="#eee")
         header = svg.HStack(svg.text(animal, font_weight="bold"), svg.Spacer(), badge, width=180)
         fact = svg.TextBlock(names[animal], font_size=11, width=120)
         doc.add(svg.VStack(header, fact, gap=8, padding=10)).animate.fade_in(0.5)
@@ -295,5 +295,5 @@ def test_a_sweep_of_laid_out_cards_bakes_their_wrapped_text_and_keeps_their_layo
     baked = sweep.bake(duration=2)
     text = baked.to_string()
     assert "Pounces" in text and "Owl" in text
-    badge_of = lambda doc: next(node for node in doc.root.iter() if isinstance(node, svg.Box))  # noqa: E731
+    badge_of = lambda doc: next(node for node in doc.root.iter() if isinstance(node, svg.Overlay))  # noqa: E731
     assert badge_of(baked).matrix == badge_of(still).matrix
