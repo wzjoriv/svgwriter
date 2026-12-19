@@ -287,7 +287,7 @@ def _picture(image: Image, matrix: Matrix, to_data: Matrix, zorder: float, ax: A
     from ..model.attributes.cascade import computed
 
     sharp = str(computed(image, "image-rendering", "auto", [])) in SHARP_RENDERING
-    return _pixels(image.rgba(), matrix, to_data, zorder, ax, interpolation="nearest" if sharp else "bilinear")
+    return _pixels(image.pixels.rgba(), matrix, to_data, zorder, ax, interpolation="nearest" if sharp else "bilinear")
 
 
 def _drawable_text(text: Any) -> bool:

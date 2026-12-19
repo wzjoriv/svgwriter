@@ -49,7 +49,7 @@ def test_anything_that_strokes_is_left_as_it_was():
     with doc.group().as_role("outline"):
         doc.line(0, 0, 5, 5)
     animated = doc.line(0, 0, 5, 5)
-    animated.append(svg.Animate(attribute_name="stroke", from_="red", to="blue", dur="1s"))
+    animated.add(svg.Animate(attribute_name="stroke", from_="red", to="blue", dur="1s"))
     assert "role-ink" not in doc.to_string()
 
 

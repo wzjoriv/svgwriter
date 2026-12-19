@@ -10,7 +10,7 @@ Example
 >>> import svgwriter as svg
 >>> doc = svg.Document(80, 40)
 >>> sky = doc.rect(0, 0, 80, 40, fill=svg.gradients.sunset())
->>> doc.root.defs()[0].tag
+>>> doc.root.defs[0].tag
 'linearGradient'
 """
 

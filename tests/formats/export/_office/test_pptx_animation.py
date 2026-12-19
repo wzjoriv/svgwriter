@@ -60,7 +60,7 @@ class TestExport:
     def test_a_visibility_window_becomes_an_appear_and_a_disappear(self) -> None:
         doc = svg.Document(20, 20)
         rect = doc.rect(0, 0, 5, 5, visibility="hidden")
-        rect.append(svg.elements.Set("visibility", "visible", begin="1s;3s", end="2s;4s"))
+        rect.add(svg.elements.Set("visibility", "visible", begin="1s;3s", end="2s;4s"))
         effects = slide_animations(doc).effects
         assert sorted((e.begin, e.kind) for e in next(iter(effects.values()))) == [
             (1.0, "appear"), (2.0, "disappear"), (3.0, "appear"), (4.0, "disappear")]
@@ -134,12 +134,12 @@ class TestRoundTrip:
 
 def test_an_animated_position_becomes_a_motion_path():
     across = svg.Animate(attribute_name="cx", values=[20, 180, 100], dur=2)
-    svg.Circle(20, 50, 8).append(across)
+    svg.Circle(20, 50, 8).add(across)
     effect = smil_effect(across, svg.Matrix())
     assert effect is not None and effect.kind == "motion"
     assert effect.points == ((0, 0), (160, 0), (80, 0))
     down = svg.Animate(attribute_name="y", from_=10, to=70, dur=1)
-    svg.Rect(10, 10, 20, 20).append(down)
+    svg.Rect(10, 10, 20, 20).add(down)
     effect = smil_effect(down, svg.Matrix.scale(2))
     assert effect is not None and effect.points == ((0, 0), (0, 120))
 
@@ -147,13 +147,13 @@ def test_an_animated_position_becomes_a_motion_path():
 @pytest.mark.parametrize("extra", [{"calc_mode": "discrete"}, {"key_times": [0, 0.9, 1]}])
 def test_an_animated_position_that_no_motion_path_matches_is_left_out(extra):
     across = svg.Animate(attribute_name="cx", values=[20, 180, 100], dur=2, **extra)
-    svg.Circle(20, 50, 8).append(across)
+    svg.Circle(20, 50, 8).add(across)
     assert smil_effect(across, svg.Matrix()) is None
 
 
 def test_a_deck_moves_a_shape_whose_cx_animates():
     doc = svg.Document(200, 100)
-    doc.circle(20, 50, 8).append(svg.Animate(attribute_name="cx", from_=20, to=180, dur=2))
+    doc.circle(20, 50, 8).add(svg.Animate(attribute_name="cx", from_=20, to=180, dur=2))
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         data = doc.export("pptx")

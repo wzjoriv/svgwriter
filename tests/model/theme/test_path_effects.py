@@ -18,7 +18,7 @@ def _rough(**options: object) -> svg.Theme:
 def test_role_path_effect_redraws_shapes_at_output_and_restores() -> None:
     doc = svg.Document(100, 60, theme=_rough(deviation=2))
     box = doc.rect(10, 10, 50, 30, id="card").as_role("box")
-    box.append(svg.Title("tip"))
+    box.add(svg.Title("tip"))
     text = doc.to_string()
     assert '<path id="card" d="M' in text and "<rect" not in text and "<title>tip</title>" in text
     assert doc.root[-1] is box and box.tag == "rect" and box.children[0].parent is box

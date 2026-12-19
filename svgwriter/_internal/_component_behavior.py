@@ -224,7 +224,9 @@ def redraw(self: Drawn) -> None:
     draw = getattr(type(self), "draw", None)
     if draw is None:
         return
-    holds = callable(getattr(type(self), "add", None))
+    from ..model.elements.core import Container
+
+    holds = isinstance(self, Container)
     if holds:
         capture(self)
         self.clear()

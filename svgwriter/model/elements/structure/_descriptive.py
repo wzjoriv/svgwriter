@@ -61,7 +61,7 @@ class Desc(_Descriptive, tag="desc"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<desc>`` element.
@@ -70,14 +70,14 @@ class Desc(_Descriptive, tag="desc"):
         ----------
         text
             See the class docstring.
-        class_, style, xml_base, xml_lang, xml_space, id, attrs
+        class_, style, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None, None,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None, None,
             None, class_, style
         )
         super().__init__(text, **kwargs)
@@ -116,7 +116,7 @@ class Title(_Descriptive, tag="title"):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<title>`` element.
@@ -125,14 +125,14 @@ class Title(_Descriptive, tag="title"):
         ----------
         text
             See the class docstring.
-        class_, style, xml_base, xml_lang, xml_space, id, attrs
+        class_, style, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None, None,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None, None,
             None, class_, style
         )
         super().__init__(text, **kwargs)
@@ -164,7 +164,7 @@ class Metadata(CoreAttributes, tag="metadata", category=Category.DESCRIPTIVE, co
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<metadata>`` element.
@@ -173,14 +173,14 @@ class Metadata(CoreAttributes, tag="metadata", category=Category.DESCRIPTIVE, co
         ----------
         *children
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         # endregion
         super().__init__(*children, **kwargs)

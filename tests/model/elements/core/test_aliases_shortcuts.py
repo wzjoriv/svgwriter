@@ -142,7 +142,7 @@ class TestDocumentShortcuts:
         assert grad.parent is doc.defs
         loose = svg.Group()
         local = loose.radial_gradient()
-        assert local.parent is loose.definitions() and loose[0].tag == "defs"
+        assert local.parent is loose.defs and loose[0].tag == "defs"
         defs = svg.Defs()
         assert defs.marker().parent is defs
 

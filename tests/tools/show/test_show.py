@@ -56,7 +56,7 @@ class TestPictures:
     def test_seconds_shows_a_still(self) -> None:
         doc = svg.Document(100, 20)
         ball = doc.circle(10, 10, 5)
-        ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
+        ball.add(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
         shown = []
         doc.show(seconds=1, viewer=shown.append)
         assert shown[0][0].get("cx") == "50" and not shown[0].root.find(svg.Animate)

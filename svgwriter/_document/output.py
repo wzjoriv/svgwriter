@@ -226,7 +226,7 @@ class Output:
         >>> import svgwriter as svg
         >>> doc = svg.Document(100, 20)
         >>> ball = doc.circle(10, 10, 5)
-        >>> _ = ball.append(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
+        >>> _ = ball.add(svg.Animate(attribute_name="cx", from_=10, to=90, dur=2))
         >>> doc.snapshot(1.0)[0].get("cx")
         '50'
         >>> button = doc.rect(0, 0, 10, 10, id="go")

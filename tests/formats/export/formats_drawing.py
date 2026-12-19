@@ -55,7 +55,7 @@ def formats_drawing(*, formula: bool = True) -> svg.Document:
     tilted.add(svg.rect(30, 180, 60, 30, fill="#a855f7", stroke="#3b0764", stroke_width=2))
     head = svg.markers.arrow(6, color="#dc2626")
     doc.path("M110 220 Q150 160 190 220", fill="none", stroke="#dc2626", stroke_width=3, marker_end=head)
-    doc.add(svg.paths.star(240, 240, 35, 15, points=5, fill="#fbbf24", stroke="#92400e", stroke_width=2))
+    doc.add(svg.paths.star(240, 240, 35, 15, tips=5, fill="#fbbf24", stroke="#92400e", stroke_width=2))
     doc.add(svg.Image(_picture(), 300, 215, 60, 60))
     title = doc.text("Formats audit", x=20, y=275, font_size=22, font_family="Helvetica", fill="#111827")
     title[8:13].wrap(fill="#be123c", font_weight="bold")

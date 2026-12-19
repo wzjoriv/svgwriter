@@ -35,9 +35,9 @@ def _launch(playwright):
 def _document(kind: str) -> str:
     doc = svg.Svg(width=20, height=20)
     if kind == "style":
-        doc.append(svg.rect(0, 0, 20, 20, style={"fill": PAINTS["ink"]}))
+        doc.add(svg.rect(0, 0, 20, 20, style={"fill": PAINTS["ink"]}))
     else:
-        doc.append(svg.rect(0, 0, 20, 20, fill=PAINTS[kind]))
+        doc.add(svg.rect(0, 0, 20, 20, fill=PAINTS[kind]))
     return svg.io.parse(doc.to_string()).to_string() if kind == "legacy" else doc.to_string()
 
 

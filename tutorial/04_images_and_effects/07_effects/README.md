@@ -34,7 +34,7 @@ sentence.save("07_sentence.gif")
 sentence
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="480"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Effects" width="480"></p>
 
 The same effects work on shapes: a row of stars, each 32 units right of the one before.
 
@@ -43,7 +43,7 @@ shapes = svg.Document(500, 110)
 frame = shapes.rect(0, 0, 500, 110, fill="#0f172a")
 star = None
 for effect in ("fire", "ice", "metal", "neon", "glitch"):
-    previous, star = star, shapes.add(svg.paths.star(0, 0, 34, points=5))
+    previous, star = star, shapes.add(svg.paths.star(0, 0, 34, tips=5))
     if previous is None:
         star.align(frame, "center_left", offset=(16, 0))
     else:
@@ -53,7 +53,7 @@ shapes.save("07_shapes.svg")
 shapes
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Effects" width="480"></p>
 
 Effects are looks that combine several things at once: `glass`, `embossed_metal`, `sticker`, `retro_print` and
 `spotlight_sweep` each set a gradient or pattern, a stroke, a filter made of filter presets and a small animation.
@@ -82,7 +82,7 @@ looks.save("07_looks.gif")
 looks
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 3 of Effects" width="480"></p>
 
 `svg.filters.goo` melts shapes that come close: two drops stretch a bridge before they part.
 
@@ -100,7 +100,7 @@ goo.save("07_goo.gif")
 goo
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="240"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Effects" width="240"></p>
 
 Path effects reshape an outline into a new path: `roughen(6, 2)` redraws it in 6-unit pieces that wobble up
 to 2 units, `dash(6, 4)` cuts it into 6-unit dashes with 4-unit gaps, and `taper(1, 8, 1)` makes a brush
@@ -109,7 +109,7 @@ stroke 1 unit wide at the ends and 8 in the middle.
 ```python
 strokes = svg.Document(420, 110)
 strokes.rect(0, 0, 420, 110, fill="#f8fafc")
-star = svg.paths.star(70, 55, 40, points=5, fill="none", stroke="#1e3a8a", stroke_width=2)
+star = svg.paths.star(70, 55, 40, tips=5, fill="none", stroke="#1e3a8a", stroke_width=2)
 strokes += star.roughen(6, 2)
 strokes += svg.paths.heart(210, 55, 80, fill="none", stroke="#be123c", stroke_width=2).dash(6, 4)
 wave = svg.path("M300 70 C330 20 360 100 400 40", fill="#0f766e")
@@ -118,7 +118,7 @@ strokes.save("07_strokes.svg")
 strokes
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="420"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Effects" width="420"></p>
 
 Make your own: `@svg.registry.effect` registers a function by name, and it works like the built-in ones.
 (`@svg.registry.pattern`, `filter`, `gradient` and `marker` do the same.)
@@ -139,7 +139,7 @@ embers.save("07_ember.svg")
 embers
 ```
 
-<p align="center"><img src="outputs/13-1.png" alt="Output of cell 13" width="320"></p>
+<p align="center"><img src="outputs/13-1.png" alt="Figure 6 of Effects" width="320"></p>
 
 Next: [4.8 Project: photo poster](../08_project_photo_poster/) puts this module together in a photo
 poster.

@@ -348,7 +348,7 @@ class PptxText(TextBlock):
                 if number == 0 and label is not None and lead is not None:
                     mark = TSpan(label, x=round(pad.left + paragraph.margin + paragraph.indent, TEXT_DIGITS), y=baseline)
                     _apply(mark, lead, font_scale)
-                    text.append(mark)
+                    text.add(mark)
                     x = max(x, round(pad.left + paragraph.margin, TEXT_DIGITS)) if paragraph.indent < 0 else x + round(
                         TextBlock._line_width(_style(lead, font_scale), label + " "), TEXT_DIGITS)
                 spaces = sum(chunk == " " for chunk, _ in line.pieces)
@@ -358,7 +358,7 @@ class PptxText(TextBlock):
                     spread = max(free - (x - pad.left - shift), 0.0) / spaces
                 if spread:
                     for span in _justified(line.pieces, x, baseline, spread, font_scale):
-                        text.append(span)
+                        text.add(span)
                     y += step
                     continue
                 glyphs = sum(len(chunk) for chunk, _ in line.pieces)
@@ -371,7 +371,7 @@ class PptxText(TextBlock):
                     _apply(span, run, font_scale)
                     if letters:
                         span.set("letter-spacing", letters)
-                    text.append(span)
+                    text.add(span)
                 y += step
             if index < len(laid) - 1:
                 y += paragraph.space_after

@@ -21,7 +21,7 @@ doc.save("ball.svg")
 doc.snapshot(1.0)        # the ball halfway along, as a still
 ```
 
-`+=` puts an animation inside the shape it animates (`ball.append(...)` does the same).
+`+=` puts an animation inside the shape it animates (`ball.add(...)` does the same).
 
 ## Presets
 
@@ -312,7 +312,7 @@ To give each step its own feel, pass a list with one name or bézier per interva
 ```python
 hop = svg.Document(60, 60)
 ball = hop.circle(30, 50, 6, fill="tomato")
-ball.append(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_count="indefinite",
+ball.add(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_count="indefinite",
                         ease=["ease-out", "ease-in"]))     # slows at the top, speeds into the floor
 ```
 

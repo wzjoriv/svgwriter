@@ -127,7 +127,7 @@ class TestKeywordForwarding:
         assert rect.transform.isclose(Transform().rotate(5))
 
     def test_unknown_presentation_attributes_pass_through(self) -> None:
-        g = svg.Group(shape_rendering="crispEdges", marker_end="url(#m)", attrs={"data:x": "1"})
+        g = svg.Group(shape_rendering="crispEdges", marker_end="url(#m)", attributes={"data:x": "1"})
         assert g.get("shape-rendering") == "crispEdges"
         assert g.get("marker-end") == "url(#m)"
         assert g.get("data:x") == "1"
@@ -201,7 +201,7 @@ class TestElementApi:
         assert list(g) == [a, b]
         assert g[1] is b and g[:1] == [a]
         other = svg.Group()
-        other.append(a)
+        other.add(a)
         assert a.parent is other and len(g) == 1
         g.insert(0, a)
         assert g[0] is a
@@ -212,11 +212,11 @@ class TestElementApi:
 
     def test_content_model_enforced(self) -> None:
         with pytest.raises(TypeError):
-            svg.Rect(0, 0, 1, 1).append("text")
+            svg.Rect(0, 0, 1, 1).add("text")
         with pytest.raises(TypeError):
-            svg.elements.GlyphRef().append(svg.Rect(0, 0, 1, 1))
+            svg.elements.GlyphRef().add(svg.Rect(0, 0, 1, 1))
         with pytest.raises(TypeError):
-            svg.Group().append(42)  # type: ignore[type-var]
+            svg.Group().add(42)  # type: ignore[type-var]
         assert ContentModel.MIXED == ContentModel.TEXT | ContentModel.ELEMENTS
 
     def test_iteration_and_search(self) -> None:
@@ -277,8 +277,8 @@ class TestStructure:
 
     def test_defs_created_once(self) -> None:
         root = svg.Svg(svg.Rect(0, 0, 1, 1))
-        assert root.defs() is root.defs()
-        assert root[0] is root.defs()
+        assert root.defs is root.defs
+        assert root[0] is root.defs
 
     def test_symbol_use_switch_a(self) -> None:
         sym = svg.Symbol(svg.Circle(5, 5, 5), id="dot", view_box=(0, 0, 10, 10))

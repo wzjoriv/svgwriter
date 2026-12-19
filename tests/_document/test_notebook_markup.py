@@ -11,7 +11,7 @@ def _drawing(color: str) -> svg.Document:
     doc.rect(0, 0, 40, 20, fill=svg.LinearGradient.horizontal(color, "white"))
     dot = doc.circle(10, 10, 4, id="dot")
     dot.animate.fade_in(1)
-    doc.circle(30, 10, 4).append(svg.Animate(attribute_name="r", from_=4, to=8, dur="1s", begin="dot.end"))
+    doc.circle(30, 10, 4).add(svg.Animate(attribute_name="r", from_=4, to=8, dur="1s", begin="dot.end"))
     return doc
 
 

@@ -88,9 +88,6 @@ class Video(Image):
         Start again at the end; otherwise the last frame holds. Defaults to False.
     muted : bool, optional
         Play without sound; browsers only autoplay muted video. Defaults to True.
-    src : str, optional
-        The address browsers play, such as a URL for a published page. Defaults to None: the footage's file,
-        relative when it was given relative.
     format : {"png", "jpeg"}, optional
         How the poster is embedded. Defaults to ``"png"``.
     quality : int, optional
@@ -129,7 +126,7 @@ class Video(Image):
     >>> video = doc.video(footage, 8, 4, start=0.5)
     >>> video.width, video.time, video.footage is footage
     (16.0, 0.5, True)
-    >>> round(float(doc.snapshot(1.0)[0].rgba()[0, 0, 0]), 2)
+    >>> round(float(doc.snapshot(1.0)[0].to_array(alpha=True)[0, 0, 0]), 2)
     0.8
     >>> clip = doc.video("talk.mp4", 0, 0, 32, 18, controls=True)  # doctest: +SKIP
     """
@@ -154,7 +151,6 @@ class Video(Image):
         autoplay: bool = True,
         loop: bool = False,
         muted: bool = True,
-        src: str | None = None,
         format: Literal["png", "jpeg"] = "png",
         quality: int = 90,
         preserve_aspect_ratio: PreserveAspectRatio | str | None = None,
@@ -242,23 +238,23 @@ class Video(Image):
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a :class:`Video`.
 
         Parameters
         ----------
-        source, x, y, width, height, start, time, controls, autoplay, loop, muted, src, format, quality, preserve_aspect_ratio
+        source, x, y, width, height, start, time, controls, autoplay, loop, muted, format, quality, preserve_aspect_ratio
             See the class docstring.
-        transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
+        transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.Transformable`, :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, required_features, required_extensions,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, required_features, required_extensions,
             system_language, external_resources_required, href, xlink_title, xlink_show, xlink_actuate, xlink_role,
             xlink_arcrole, class_, style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity,
             stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity,
@@ -273,12 +269,19 @@ class Video(Image):
             anchor
         )
         # endregion
+        if "src" in kwargs:
+            raise TypeError("Video() takes the footage or its file as source; set video.src = url afterwards for "
+                            "the address browsers play")
         footage = source if isinstance(source, Footage) else Footage(source)
         shown = float(start if time is None else time)
         super().__init__(footage._array_at(shown), x, y, width, height, format=format, quality=quality,
                          preserve_aspect_ratio=preserve_aspect_ratio, **kwargs)
-        self.__dict__.update(_footage=footage, _src=src, _start=float(start), _time=shown, _controls=controls,
+        self.__dict__.update(_footage=footage, _src=None, _start=float(start), _time=shown, _controls=controls,
                              _autoplay=autoplay, _loop=loop, _muted=muted)
+
+    @classmethod
+    def open(cls, *args: Any, **kwargs: Any) -> Any:  # noqa: D102
+        raise AttributeError("svg.Video has no open(); use svg.Video(path) for a video file, or svg.Image.open for a picture")
 
     @classmethod
     def _reopened(cls, attributes: dict[str, str], poster: dict[str, Any], data: dict[str, str]) -> Video:
@@ -305,7 +308,7 @@ class Video(Image):
 
     @property
     def src(self) -> str | None:
-        """The address browsers play: the one given, else the footage's file; None for footage without a file.
+        """The address browsers play: the one set, else the footage's file; None for footage without a file.
 
         Examples
         --------
@@ -340,7 +343,7 @@ class Video(Image):
         >>> import svgwriter as svg
         >>> video = svg.Video(svg.video.Footage.from_array(np.linspace(0, 1, 5)[:, None, None] * np.ones((5, 2, 2)), fps=1))
         >>> video.time = 4
-        >>> video.time, float(video.rgba()[0, 0, 0])
+        >>> video.time, float(video.to_array(alpha=True)[0, 0, 0])
         (4.0, 1.0)
         """
         return self.__dict__["_time"]  # type: ignore[no-any-return]

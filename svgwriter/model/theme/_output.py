@@ -75,7 +75,7 @@ def _place_paint(root: Element, paint: Element, name: str, held: Held) -> None:
         parent.children = [child for child in parent.children if child is not old]
         old.parent = None
     paint.id = name
-    root.defs().append(paint)  # type: ignore[attr-defined]
+    root.defs.add(paint)  # type: ignore[attr-defined]
 
 
 def _apply_path_effects(theme: Theme, effects: dict[str, tuple[str, RolePathEffect]], root: Element,

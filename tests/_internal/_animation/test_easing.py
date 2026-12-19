@@ -20,7 +20,7 @@ def _bounce(t: float) -> float:
 def _box(**animate):
     doc = svg.Document(100, 40)
     box = doc.rect(0, 0, 10, 10)
-    box.append(svg.Animate(attribute_name="x", dur=1, fill="freeze", **animate))
+    box.add(svg.Animate(attribute_name="x", dur=1, fill="freeze", **animate))
     return doc
 
 
@@ -146,8 +146,8 @@ def test_ease_conflicts_with_paced_or_spline_and_sampling_needs_a_start():
 def test_colors_and_transforms_take_ease():
     doc = svg.Document(10, 10)
     box = doc.rect(0, 0, 5, 5, fill="black")
-    box.append(svg.Animate(attribute_name="fill", from_="black", to="white", dur=1, ease=_bounce))
-    box.append(svg.AnimateTransform("translate", from_="0 0", to="10 0", dur=1, ease="ease-in"))
+    box.add(svg.Animate(attribute_name="fill", from_="black", to="white", dur=1, ease=_bounce))
+    box.add(svg.AnimateTransform("translate", from_="0 0", to="10 0", dur=1, ease="ease-in"))
     frame = doc.snapshot(0.5)[0]
     assert frame.get("fill") != "#000000"
     assert frame.matrix.e == pytest.approx(10 * svg.Ease("ease-in")(0.5), abs=1e-4)
@@ -167,7 +167,7 @@ def test_paced_spaces_values_by_distance():
     assert [_x(doc, t) for t in (0.05, 0.1, 0.55)] == pytest.approx([5, 10, 55])
     colors = svg.Document(10, 10)
     swatch = colors.rect(0, 0, 5, 5)
-    swatch.append(svg.Animate(attribute_name="fill", values="#000000;#000000;#ffffff", calc_mode="paced", dur=1))
+    swatch.add(svg.Animate(attribute_name="fill", values="#000000;#000000;#ffffff", calc_mode="paced", dur=1))
     assert colors.snapshot(0.5)[0].get("fill") == "#808080"
 
 

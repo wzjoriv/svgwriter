@@ -111,12 +111,12 @@ edit:
 
 ```python
 doc = svg.Document(120, 60)
-doc.add(svg.VStack(svg.paths.Star(0, 0, 12, points=5, fill="gold"), svg.TextBlock("Five tips"), gap=4))
+doc.add(svg.VStack(svg.paths.Star(0, 0, 12, tips=5, fill="gold"), svg.TextBlock("Five tips"), gap=4))
 doc.save("card.svg")
 
 card = svg.Document.open("card.svg")[0]
 star = card.slots[0]
-star.points = 7          # still a Star: it redraws with seven tips
+star.tips = 7          # still a Star: it redraws with seven tips
 card.gap = 10           # still a VStack: it lays out again
 ```
 

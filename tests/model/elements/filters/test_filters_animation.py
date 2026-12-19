@@ -172,7 +172,7 @@ def test_animate_color_writes_animate_and_reads_from_animate_color() -> None:
 
 def test_animation_round_trip() -> None:
     circle = svg.Circle(5, 5, 2)
-    circle.append(svg.Animate(attribute_name="r", from_=2, to=4, dur=1, repeat_count=math.inf))
+    circle.add(svg.Animate(attribute_name="r", from_=2, to=4, dur=1, repeat_count=math.inf))
     first, second = roundtrip(svg.Svg(circle))
     assert first == second
 

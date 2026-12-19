@@ -28,5 +28,5 @@ def test_uint8_output():
 def test_animated_export_with_processes():
     doc = svg.Document(40, 20)
     ball = doc.circle(4, 10, 4, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
+    ball.add(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
     assert doc.export("gif", fps=4, processes=2) == doc.export("gif", fps=4)

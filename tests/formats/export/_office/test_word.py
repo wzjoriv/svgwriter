@@ -91,7 +91,7 @@ def test_pictures_keep_their_place_in_the_flow():
     assert tags == ["text", "image", "text"]
     above, image, below = group
     assert above.get("y") < image.get("y") and image.get("y") + image.height < below.get("y")
-    assert image.width == pytest.approx(60, abs=0.1) and image.rgba()[0, 0, 0] > 0.9
+    assert image.width == pytest.approx(60, abs=0.1) and image.to_array(alpha=True)[0, 0, 0] > 0.9
 
 
 def test_a_line_break_starts_a_new_line():

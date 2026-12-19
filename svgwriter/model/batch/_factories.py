@@ -404,7 +404,7 @@ def instances(shape: Element | Sequence[Element], x: ArrayLike, y: ArrayLike, *,
 
     Several shapes, each copy picking one:
 
-    >>> stars = [svg.paths.star(0, 0, 4, 2, points=count) for count in (5, 6, 8)]
+    >>> stars = [svg.paths.star(0, 0, 4, 2, tips=count) for count in (5, 6, 8)]
     >>> sky = svg.batch.instances(stars, [0, 10, 20, 30], 0, scale=[1, 0.5, 1, 2], pick=[0, 2, 1, 2])
     >>> [use.href == sky.shapes[index].iri for use, index in zip(sky, [0, 2, 1, 2])]
     [True, True, True, True]

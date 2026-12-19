@@ -218,7 +218,7 @@ def paint_mask(canvas: skia.Canvas, mask: Element, box: BBox | None, viewport: t
         content.attributes["transform"] = Matrix(box.width, 0, 0, box.height, box.x, box.y)
     source = mask.root
     sheet = Svg(width=MASK_CANVAS, height=MASK_CANVAS)
-    sheet.append(Defs(*(child.clone() for child in source)) if source is not mask else Defs())
-    sheet.append(content)
+    sheet.add(Defs(*(child.clone() for child in source)) if source is not mask else Defs())
+    sheet.add(content)
     paint_tree(canvas, sheet, lambda text: text, MASK_CANVAS, MASK_CANVAS, viewport=True)
     canvas.restore()

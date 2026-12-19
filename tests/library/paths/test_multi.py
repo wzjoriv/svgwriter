@@ -115,7 +115,7 @@ class TestBroadcast:
         assert centres[:4] == pytest.approx([0, 0, 0, 0]) and centres[4] == pytest.approx(10)
 
     def test_keyword_and_integer_arguments_broadcast(self) -> None:
-        stars = svg.paths.star(0, 0, 10, points=[4, 5, 6])
+        stars = svg.paths.star(0, 0, 10, tips=[4, 5, 6])
         assert [len(part) for part in stars.d.subpaths()] == [9, 11, 13]
         polygons = svg.path().regular_polygon(0, 0, 10, [3, 4, 5])
         assert [len(part) for part in polygons.d.subpaths()] == [4, 5, 6]

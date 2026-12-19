@@ -29,6 +29,7 @@ class PresentationMethods(_Host):
 
     __slots__ = ()
 
+    @property
     def presentation(self) -> dict[str, Any]:
         """Presentation attributes currently set as XML attributes.
 
@@ -40,7 +41,7 @@ class PresentationMethods(_Host):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.rect(0, 0, 1, 1, fill="red").presentation()
+        >>> svg.rect(0, 0, 1, 1, fill="red").presentation
         {'fill': 'red'}
         """
         return {k: v for k, v in self.attributes.items() if k in PRESENTATION_ATTRIBUTES}
@@ -100,7 +101,7 @@ class PresentationMethods(_Host):
         (False, 'red')
         """
         style = self.style
-        for name, value in self.presentation().items():
+        for name, value in self.presentation.items():
             style[name] = value
             del self.attributes[name]
         self.style = style

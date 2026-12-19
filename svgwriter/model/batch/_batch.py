@@ -102,7 +102,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         for name, value in columns.shared.items():
             batch.set(name, value)
         if shapes:
-            Group.append(batch, Defs(*shapes))
+            Group.add(batch, Defs(*shapes))
         return batch
 
     @property
@@ -304,8 +304,8 @@ class Batch(ItemTransforms, ItemMeasures, Group):
                 self._kind.element.tag == match if isinstance(match, str) else issubclass(self._kind.element, match)):
             self.expand()
 
-    def append(self, child: Any) -> Any:
-        """Append a child after the items and return it, expanding the batch first.
+    def add(self, child: Any) -> Any:
+        """Add a child after the items and return it, expanding the batch first.
 
         Titles, descriptions, definitions, style sheets and animations of the ``<g>`` keep the
         batch compact; anything drawn expands it, so the child draws above every item and
@@ -325,15 +325,15 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         --------
         >>> import svgwriter as svg
         >>> dots = svg.batch.circles([0, 10], 0, 2)
-        >>> _ = dots.append(svg.rect(0, 0, 1, 1))
+        >>> _ = dots.add(svg.rect(0, 0, 1, 1))
         >>> dots.compact, len(dots), [item.tag for item in dots]
         (False, 3, ['circle', 'circle', 'rect'])
         """
         self._expand_for(child)
-        return super().append(child)
+        return super().add(child)
 
     def insert(self, index: int, child: Any) -> Any:
-        """Insert a child at *index* among the children and return it, expanding as :meth:`append` does.
+        """Insert a child at *index* among the children and return it, expanding as :meth:`add` does.
 
         Parameters
         ----------
@@ -504,9 +504,9 @@ class Batch(ItemTransforms, ItemMeasures, Group):
 
     @property
     def item_z(self) -> np.ndarray:
-        """Every item's :attr:`~svgwriter.model.elements.Element.z`, items without one giving 0.
+        """Every item's :attr:`~svgwriter.model.elements.Element.z_index`, items without one giving 0.
 
-        Assign a number or one value per item; ``sort(key="z")`` then orders the items by it.
+        Assign a number or one value per item; ``sort(key="z_index")`` then orders the items by it.
         Like ``z`` itself, the values are never written to the SVG output.
 
         Returns
@@ -531,7 +531,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         """
         if self._columns is not None:
             return self._item_z if self._item_z is not None else np.zeros(self._count)
-        return np.array([float(item.z) for item in self.items])
+        return np.array([float(item.z_index) for item in self.items])
 
     @item_z.setter
     def item_z(self, values: Any) -> None:
@@ -540,12 +540,12 @@ class Batch(ItemTransforms, ItemMeasures, Group):
             vars(self)["_item_z"] = frozen(depths.copy())
             return
         for item, depth in zip(self.items, depths.tolist(), strict=True):
-            item.z = depth
+            item.z_index = depth
 
     def sort(self, key: SortKey | None = None, *, reverse: bool = False) -> Self:
         """Reorder the items by *key*, back to front, and return the batch.
 
-        ``key="z"`` orders by :attr:`item_z` and keeps a compact batch compact, reordering its
+        ``key="z_index"`` orders by :attr:`item_z` and keeps a compact batch compact, reordering its
         columns at once; any other key expands the batch first. The sort is stable.
 
         Parameters
@@ -573,10 +573,10 @@ class Batch(ItemTransforms, ItemMeasures, Group):
         [1.0, 2.0, 3.0]
         >>> deep = svg.batch.circles([0, 10, 20], 0, 2)
         >>> deep.item_z = [3, 1, 2]
-        >>> deep.sort(key="z").column("cx").tolist(), deep.compact
+        >>> deep.sort(key="z_index").column("cx").tolist(), deep.compact
         ([10.0, 20.0, 0.0], True)
         """
-        if key == "z" and self._columns is not None:
+        if key == "z_index" and self._columns is not None:
             return self._sort_columns(reverse)
         self.expand()
         return super().sort(key, reverse=reverse)

@@ -17,7 +17,7 @@ def _ramp(count: int = 12, fps: float = 6) -> np.ndarray:
 
 
 def _level(image: svg.Image) -> float:
-    return round(float(image.rgba()[8, 16, 1]), 1)
+    return round(float(image.to_array(alpha=True)[8, 16, 1]), 1)
 
 
 @pytest.fixture(scope="module")
@@ -68,7 +68,7 @@ class TestArrays:
 
     def test_signature_is_typed(self):
         parameters = inspect.signature(svg.Video).parameters
-        assert {"start", "time", "controls", "autoplay", "loop", "muted", "src", "filter", "opacity"} <= set(parameters)
+        assert {"start", "time", "controls", "autoplay", "loop", "muted", "filter", "opacity"} <= set(parameters)
         assert all(p.annotation is not inspect.Parameter.empty for p in parameters.values())
         assert list(inspect.signature(svg.Document.video).parameters)[:3] == ["self", "source", "x"]
 
@@ -112,8 +112,8 @@ class TestFiles:
         doc.video(folder / "ramp.mp4", filter=doc.filter(RED))
         frames = list(doc.to_video(fps=6, cache=False))
         assert len(frames) == 12
-        assert all(frame.rgba()[8, 16, 0] > 0.95 for frame in frames)
-        assert frames[0].rgba()[8, 16, 1] < 0.1 < 0.9 < frames[-1].rgba()[8, 16, 1]
+        assert all(frame.to_array(alpha=True)[8, 16, 0] > 0.95 for frame in frames)
+        assert frames[0].pixels.rgba()[8, 16, 1] < 0.1 < 0.9 < frames[-1].pixels.rgba()[8, 16, 1]
 
     def test_pptx_embeds_the_movie(self, folder, tmp_path):
         pytest.importorskip("pptx")
@@ -135,7 +135,7 @@ class TestFiles:
         calls = []
         decode = source._decode
         monkeypatch.setattr(source, "_decode", lambda index: calls.append(index) or decode(index))
-        levels = [round(float(footage[index].rgba()[8, 16, 1]), 2) for index in (0, 1, 1, 2, 3, 7)]
+        levels = [round(float(footage[index].to_array(alpha=True)[8, 16, 1]), 2) for index in (0, 1, 1, 2, 3, 7)]
         source.close()
         assert calls == [0, 7] and levels == sorted(levels)
 

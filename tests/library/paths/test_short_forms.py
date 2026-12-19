@@ -36,7 +36,7 @@ class TestShapes:
         same(paths.star(10, 4), paths.star(0, 0, 10, 4))
         same(paths.star((5, 5), 10), paths.star(5, 5, 10))
         same(paths.star((5, 5), 10, 4), paths.star(5, 5, 10, 4))
-        same(paths.star(10, points=7), paths.star(0, 0, 10, points=7))
+        same(paths.star(10, tips=7), paths.star(0, 0, 10, tips=7))
         same(paths.star(5, 5, outer=10), paths.star(5, 5, 10))
 
     def test_gear(self):

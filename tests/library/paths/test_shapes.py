@@ -64,7 +64,7 @@ class TestStarCorners:
         assert star.bbox.height < builder.star(0, 0, 40).bbox.height
 
     def test_four_pointed_star_rounds_concave_notches(self) -> None:
-        star = builder.star(0, 0, 30, inner=8, points=4, corner_radius=2)
+        star = builder.star(0, 0, 30, inner=8, tips=4, corner_radius=2)
         valid(star)
         assert str(star.d).count("A") == 8
 

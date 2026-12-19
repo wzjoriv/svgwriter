@@ -81,7 +81,7 @@ class RevealPresets:
             pieces: list[tuple[Element, float, tuple[bool, float]]] = []
             for char in text:
                 span = TSpan(char)
-                element.append(span)
+                element.add(span)
                 pieces.append((span, length, paint))
         else:
             pieces = [(part, longest_contour(part), ink(part)) for part in parts(element)]
@@ -191,12 +191,12 @@ class RevealPresets:
         window = Rect(box.x, box.y, 0 if horizontal else box.width, box.height if horizontal else 0)
         size_name, full = ("width", box.width) if horizontal else ("height", box.height)
         window.set(size_name, full if out else 0)
-        window.append(Animate(attribute_name=size_name, from_=full if out else 0, to=0 if out else full, **clock))
+        window.add(Animate(attribute_name=size_name, from_=full if out else 0, to=0 if out else full, **clock))
         if side in ("right", "bottom"):
             position, start = ("x", box.x + box.width) if horizontal else ("y", box.y + box.height)
             end = box.x if horizontal else box.y
             window.set(position, end if out else start)
-            window.append(Animate(attribute_name=position, from_=end if out else start, to=start if out else end,
+            window.add(Animate(attribute_name=position, from_=end if out else start, to=start if out else end,
                                   **clock))
         self.element.clip(window)  # type: ignore[attr-defined]
         return cast("Motion", self)

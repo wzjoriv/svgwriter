@@ -335,7 +335,7 @@ def projected_frames(element: Element) -> Element | None:
         if leaf.tag == "path":
             values = [str(s.get("d")) for s in sampled]
             if len(set(values)) > 1:
-                leaf.append(_animation("animate", {"attributeName": "d", "values": ";".join(values), **timing}))
+                leaf.add(_animation("animate", {"attributeName": "d", "values": ";".join(values), **timing}))
         else:
             for name in ("x", "y", "width", "height", "xlink:href"):
                 values = [str(s.get(name)) for s in sampled]
@@ -346,7 +346,7 @@ def projected_frames(element: Element) -> Element | None:
         if any(faces_away(node) for node in owners):
             leaf.attributes["visibility"] = "hidden"
         for made in _visibility(owners, states, element, timing):
-            leaf.append(made)
+            leaf.add(made)
     return rest
 
 

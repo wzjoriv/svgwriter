@@ -51,7 +51,7 @@ def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: s
 
 def photo(path: str, width: float, height: float, *, x: float = 0, focus: float = 0.5) -> svg.Image:
     """A photo cropped to *width* by *height* (no stretching), *focus* picking how far down the crop sits."""
-    pixels = svg.Image.open(path).rgba()
+    pixels = svg.Image.open(path).to_array(alpha=True)
     rows, cols = pixels.shape[:2]
     keep_rows, keep_cols = min(rows, round(cols * height / width)), min(cols, round(rows * width / height))
     top, left = round((rows - keep_rows) * focus), (cols - keep_cols) // 2

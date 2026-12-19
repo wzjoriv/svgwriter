@@ -10,7 +10,7 @@ needs_ffmpeg = pytest.mark.ffmpeg
 def _ball() -> svg.Document:
     doc = svg.Document(32, 24)
     ball = doc.circle(4, 12, 4, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=4, to=28, dur=1, fill="freeze"))
+    ball.add(svg.Animate(attribute_name="cx", from_=4, to=28, dur=1, fill="freeze"))
     return doc
 
 
@@ -22,7 +22,7 @@ def clip(tmp_path_factory):
 
 
 def _ball_x(image: svg.Image) -> int:
-    return int(np.argmin(image.rgba()[12, :, 1]))
+    return int(np.argmin(image.to_array(alpha=True)[12, :, 1]))
 
 
 def _ramp(count: int = 10, fps: float = 5) -> svg.video.Footage:
@@ -32,12 +32,12 @@ def _ramp(count: int = 10, fps: float = 5) -> svg.video.Footage:
 class TestArrays:
     def test_from_array_shapes(self):
         assert _ramp()[0].shape == (4, 6)
-        assert svg.video.Footage.from_array([np.zeros((2, 3, 4)), np.ones((2, 3, 4))], fps=2)[1].rgba()[0, 0, 3] == 1.0
+        assert svg.video.Footage.from_array([np.zeros((2, 3, 4)), np.ones((2, 3, 4))], fps=2)[1].to_array(alpha=True)[0, 0, 3] == 1.0
         assert svg.video.Footage.from_array(np.zeros((2, 3, 5, 3), np.uint8), fps=1).width == 5
 
     def test_from_images(self):
         frames = [svg.Image(np.full((2, 2, 3), value)) for value in (0.0, 1.0)]
-        assert svg.video.Footage.from_array(frames, fps=1).frame(1).rgba()[0, 0, 0] == 1.0
+        assert svg.video.Footage.from_array(frames, fps=1).frame(1).to_array(alpha=True)[0, 0, 0] == 1.0
 
     def test_bad_input(self):
         with pytest.raises(ValueError, match="at least one"):
@@ -50,14 +50,14 @@ class TestArrays:
     def test_slices_and_spans_are_views(self):
         ramp = _ramp()
         assert len(ramp[2:8]) == 6 and len(ramp[2:8][1:3]) == 2
-        assert ramp[2:8][1].rgba()[0, 0, 0] == ramp[3].rgba()[0, 0, 0]
-        assert [round(float(i.rgba()[0, 0, 0]) * 9) for i in ramp[::-3]] == [9, 6, 3, 0]
+        assert ramp[2:8][1].pixels.rgba()[0, 0, 0] == ramp[3].pixels.rgba()[0, 0, 0]
+        assert [round(float(i.to_array(alpha=True)[0, 0, 0]) * 9) for i in ramp[::-3]] == [9, 6, 3, 0]
         assert ramp.trim(1.0, 1.4).duration == pytest.approx(0.4) and len(ramp.trim(5)) == 0
         assert ramp[2:4]._source is ramp._source
 
     def test_at_clamps(self):
         ramp = _ramp()
-        assert ramp.frame(-1).rgba()[0, 0, 0] == 0.0 and ramp.frame(100).rgba()[0, 0, 0] == 1.0
+        assert ramp.frame(-1).pixels.rgba()[0, 0, 0] == 0.0 and ramp.frame(100).pixels.rgba()[0, 0, 0] == 1.0
         with pytest.raises(IndexError):
             ramp[10]
 
@@ -66,9 +66,9 @@ class TestArrays:
         video = doc.add(_ramp())
         assert isinstance(video, svg.Video) and video.tag == "image" and video.parent is doc.root
         assert video.clone().footage is video.footage
-        assert svg.Video(_ramp(), time=10).rgba()[0, 0, 0] == 1.0
+        assert svg.Video(_ramp(), time=10).to_array(alpha=True)[0, 0, 0] == 1.0
         video.time = 1.0
-        assert video.time == 1.0 and video.rgba()[0, 0, 0] == pytest.approx(5 / 9, abs=1 / 255)
+        assert video.time == 1.0 and video.to_array(alpha=True)[0, 0, 0] == pytest.approx(5 / 9, abs=1 / 255)
         assert "data:image/png" in doc.to_string()
 
     def test_four_d_arrays_never_become_video(self):

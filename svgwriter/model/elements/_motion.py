@@ -152,7 +152,7 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
         return Triggered(self, event, source)
 
     def _add(self, animation: Element) -> Motion:
-        self.element.append(animation)
+        self.element.add(animation)
         return self
 
     def __call__(self, name: str, /, *args: Any, **options: Any) -> Motion:

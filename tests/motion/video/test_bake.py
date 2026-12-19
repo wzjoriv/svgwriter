@@ -170,7 +170,7 @@ class TestElementsAndTransforms:
     def test_same_attribute_as_smil_switches_from_the_start(self) -> None:
         def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.box = doc.rect(0, 0, 10, 10)
-            self.box.append(svg.elements.Set(attribute_name="class", to="lit", begin=0.8))
+            self.box.add(svg.elements.Set(attribute_name="class", to="lit", begin=0.8))
 
         scene = scene_of(build, lambda self, t: self.box.set("class", "a" if t < 0.5 else "b"))
         animate = smil(baked_quietly(scene)[0])[0]
@@ -195,7 +195,7 @@ class TestScene:
             target = self.right if t >= 0.5 else self.left
             if self.dot.parent is not target:
                 self.dot.parent.remove(self.dot)
-                target.append(self.dot)
+                target.add(self.dot)
 
         def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.box = doc.rect(0, 0, 4, 4)

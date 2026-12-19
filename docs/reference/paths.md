@@ -7,7 +7,7 @@ operations like any other element.
 
 | Preset | Signature | Returns |
 | --- | --- | --- |
-| `star` | `star(cx, cy, outer, inner=None, points=5, *, corner_radius=0, parametric=False)` | `Polygon`, or `Path` when rounded or parametric |
+| `star` | `star(cx, cy, outer, inner=None, *, tips=5, corner_radius=0, parametric=False)` | `Polygon`, or `Path` when rounded or parametric |
 | `regular_polygon` | `regular_polygon(cx, cy, r, sides, *, rotation=0, corner_radius=0, parametric=False)` | `Polygon`, or `Path` when rounded or parametric |
 | `gear` | `gear(cx, cy, radius, teeth=12)` | `Polygon` |
 | `heart` | `heart(cx, cy, size)` | `Path` |
@@ -69,11 +69,11 @@ import svgwriter as svg
 from svgwriter import paths
 
 doc = svg.Document(200, 100)
-star = doc.paths.Star(50, 50, 30, 12, points=5, fill="gold")
+star = doc.paths.Star(50, 50, 30, 12, tips=5, fill="gold")
 hexagon = doc.paths.regular_polygon(150, 50, 25, 6, parametric=True, fill="teal")
 wheel = doc.paths.Gear(150, 50, 12, teeth=8, fill="slategray")
 
-star.points = 7                          # 7 tips, redrawn
+star.tips = 7                          # 7 tips, redrawn
 star.rounded = 0.2                      # smooth corners
 wheel.teeth = 10
 pie = doc.paths.Arc(100, 80, 15, 15, start=0, end=270, fill="tomato")

@@ -39,7 +39,7 @@ class TestConstruction:
         assert g.to_array().shape == (2, 3, 1)
         ga = svg.Image(np.dstack([np.zeros((2, 3)), np.eye(2, 3)]))
         assert ga.to_array().shape == (2, 3, 1) and ga.alpha.shape == (2, 3, 1)
-        assert g.rgba().shape == (2, 3, 4)
+        assert g.pixels.rgba().shape == (2, 3, 4)
 
     @pytest.mark.parametrize("alpha", [0.5, np.full((2, 3), 0.5), np.full((2, 3, 1), 0.5), np.full((1, 3), 0.5)])
     def test_uniform_alpha_compacts_to_float(self, alpha: object) -> None:
@@ -62,7 +62,7 @@ class TestConstruction:
         assert img.alpha.shape == stored and img.alpha.dtype == np.float32
         full = np.broadcast_to(alpha.reshape(stored) if alpha.ndim < 3 else alpha, (2, 3, 1))
         expected = svg.Image(np.dstack([color, full[..., 0]]))
-        assert np.array_equal(img.rgba(), expected.rgba())
+        assert np.array_equal(img.pixels.rgba(), expected.pixels.rgba())
         assert img.encode("png") == expected.encode("png")
         assert (img.to_array() * img.alpha).shape == (2, 3, 3)
         assert img.pixels.clone() == img.pixels
@@ -99,7 +99,7 @@ class TestEditing:
         values[0, 0] = (1, 0, 0)
         img.color = svg.Color(values)
         img.alpha = np.array([[1, 0.5], [1, 1]])
-        assert np.allclose(img.rgba()[0, 1, 3], 0.5) and np.allclose(img.rgba()[0, 0], (1, 0, 0, 1))
+        assert np.allclose(img.pixels.rgba()[0, 1, 3], 0.5) and np.allclose(img.pixels.rgba()[0, 0], (1, 0, 0, 1))
         img.color = svg.Color(np.ones((2, 2, 3)))
         assert np.allclose(img.to_array(), 1) and img.alpha.shape == (2, 2, 1)
 
@@ -117,7 +117,7 @@ class TestRoundTrip:
         text = str(img)
         assert 'xlink:href="data:image/png;base64,' in text
         back = svg.io.parse(text)
-        assert isinstance(back.pixels, Pixels) and np.allclose(back.rgba(), img.rgba(), atol=1 / 255)
+        assert isinstance(back.pixels, Pixels) and np.allclose(back.pixels.rgba(), img.pixels.rgba(), atol=1 / 255)
 
     def test_unmodified_parsed_uri_is_written_verbatim(self) -> None:
         uri = svg.Image(np.zeros((1, 1, 3))).pixels.svg_value()
@@ -237,7 +237,7 @@ def test_edited_jpeg_falls_back_to_png(tmp_path) -> None:
 
 
 def test_jpeg_format_option(tmp_path) -> None:
-    pixels = svg.Image.open(_photo(tmp_path)).rgba()[..., :3]
+    pixels = svg.Image.open(_photo(tmp_path)).to_array(alpha=True)[..., :3]
     png = len(svg.Image(pixels).pixels.svg_value())
     low = svg.Image(pixels, format="jpeg", quality=40)
     high = svg.Image(pixels, format="jpeg", quality=95)

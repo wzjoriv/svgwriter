@@ -10,7 +10,7 @@ Example
 >>> import svgwriter as svg
 >>> doc = svg.Document(80, 20)
 >>> line = doc.line(5, 10, 70, 10, stroke="black", stroke_width=2, marker_end=svg.markers.arrow())
->>> doc.root.defs()[0].tag
+>>> doc.root.defs[0].tag
 'marker'
 """
 

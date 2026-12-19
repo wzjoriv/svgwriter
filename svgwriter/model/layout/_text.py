@@ -362,7 +362,7 @@ class TextBlock(Layout, BaselinePoints):
         if drawn != self._drawn or len(text.children) != len(lines):
             text.clear()
             for index, line in enumerate(lines):
-                text.append(TSpan(line, x=x, y=round(first + index * step, DIGITS)))
+                text.add(TSpan(line, x=x, y=round(first + index * step, DIGITS)))
             anchor = ANCHORS[self._text_align]
             if anchor is None:
                 text.attributes.pop("text-anchor", None)

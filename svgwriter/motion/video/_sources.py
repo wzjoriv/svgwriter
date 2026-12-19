@@ -193,8 +193,10 @@ def _probe(ffmpeg: str, path: Path) -> tuple[int, int, float, int]:
 
 
 def _rgba(frame: Any) -> np.ndarray:
-    if hasattr(frame, "rgba") and not isinstance(frame, np.ndarray):
-        frame = frame.rgba()
+    if not isinstance(frame, np.ndarray):
+        pixels = getattr(frame, "pixels", frame)  # an Image or its Pixels
+        if hasattr(pixels, "rgba"):
+            frame = pixels.rgba()
     array = np.asarray(frame)
     if array.ndim == 2:
         array = array[..., None]

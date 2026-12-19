@@ -190,7 +190,7 @@ def test_bake_text_group_and_image() -> None:
     image = svg.Image(np.ones((4, 4, 3)), 0, 0, 40, 40)
     warped = warp_image(image, (Matrix3D.perspective(60) @ Matrix3D.rotate_x(40)).homography)
     assert warped is not None and warped.shape[0] > 4
-    rgba = warped.rgba()
+    rgba = warped.to_array(alpha=True)
     assert rgba[1, -2, 3] < 0.5 < rgba[-2, -2, 3]  # the far (top) edge is narrower than the near one
 
 

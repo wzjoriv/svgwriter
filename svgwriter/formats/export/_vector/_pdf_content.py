@@ -373,13 +373,13 @@ def _join_line(painter: _Painter, text: str, style: tuple[Any, ...]) -> bool:
     spaced = step.e > space * SPACE_FRACTION
     flowing = abs(step.e - (space if spaced else 0.0)) <= size * GAP_TOLERANCE
     if style == line.style and flowing:
-        line.run.append(" " + text if spaced else text)
+        line.run.add(" " + text if spaced else text)
         return True
     if spaced:
-        line.text.append(" ")
+        line.text.add(" ")
     changes = _style_changes(line.base, style)
     if not changes and flowing:
-        line.text.append(text)
+        line.text.add(text)
         line.run, line.style = line.text, style
         return True
     line.run = line.text.span(text, **changes, **({} if flowing else {"x": round(local.e, TEXT_DIGITS)}))

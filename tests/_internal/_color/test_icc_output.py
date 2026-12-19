@@ -79,7 +79,7 @@ def test_a_large_profile_spans_several_jpeg_segments():
 def test_an_animated_png_carries_the_profile_and_converted_frames():
     doc = svg.Document(20, 10)
     ball = doc.circle(5, 5, 4, fill="red")
-    ball.append(svg.Animate(attribute_name="cx", from_=5, to=15, dur=1))
+    ball.add(svg.Animate(attribute_name="cx", from_=5, to=15, dur=1))
     data = doc.export("png", animate=True, fps=4, icc="display-p3")
     assert b"acTL" in data and data.count(b"iCCP") == 1
     assert np.asarray(opened(data).convert("RGBA"))[5, 5, :3].tolist() == pytest.approx(P3_RED, abs=2)

@@ -351,7 +351,7 @@ import svgwriter as svg
 card = svg.VStack(svg.text("Draft", font_size=14), padding=12, fill="surface", stroke="#a1a1aa", corner_radius=8)
 card.box.stroke_dasharray = "4 2"                       # anything the parameters do not cover
 card.box.effect.glass()
-card.append(svg.text("grows, the box follows", font_size=11))
+card.add(svg.text("grows, the box follows", font_size=11))
 ```
 
 Other keywords of a layout (`id=`, `opacity=`, `transform=`, ...) go to its `<g>`, never to the box.

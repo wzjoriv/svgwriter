@@ -124,9 +124,9 @@ class TestRenderers:
             list(video.frames(doc, fps=4, renderer=solid_png))
         circle = doc.root.find(svg.Circle)
         assert circle is not None
-        circle.append(svg.Animate(attribute_name="r", from_=3, to=5, dur=1.5, begin=0.5))
-        circle.append(svg.Animate(attribute_name="cx", dur="500ms"))
-        circle.append(svg.Animate(attribute_name="cy", dur="indefinite"))
+        circle.add(svg.Animate(attribute_name="r", from_=3, to=5, dur=1.5, begin=0.5))
+        circle.add(svg.Animate(attribute_name="cx", dur="500ms"))
+        circle.add(svg.Animate(attribute_name="cy", dur="indefinite"))
         assert video.animation_duration(doc) == 2.0
         assert len(list(video.frames(doc, fps=2, renderer=solid_png))) == 4
 
@@ -204,7 +204,7 @@ class TestEncoding:
         target = Grow().save(tmp_path / "grow.gif")
         footage = svg.video.Footage(target)
         assert len(footage) == 3 and footage.width == 16
-        assert (footage[-1].rgba()[..., 1] < 0.5).sum() > (footage[0].rgba()[..., 1] < 0.5).sum()
+        assert (footage[-1].pixels.rgba()[..., 1] < 0.5).sum() > (footage[0].pixels.rgba()[..., 1] < 0.5).sum()
 
     def test_document_saves_video_through_the_formats(self, tmp_path: Path) -> None:
         doc = _doc()
@@ -353,7 +353,7 @@ def test_scene_at_combines_per_frame_animations_update_and_smil() -> None:
         def build(self, doc):
             self.box = doc.rect(0, 0, 1, 1)
             self.dot = doc.circle(0, 5, 1)
-            self.dot.append(svg.Animate(attribute_name="cx", from_=0, to=10, dur=2))
+            self.dot.add(svg.Animate(attribute_name="cx", from_=0, to=10, dur=2))
             self.spun = self.attach(doc.rect(5, 5, 2, 2), lambda element, seconds: element.set("x", 5 + seconds))
 
         def step(self, seconds):

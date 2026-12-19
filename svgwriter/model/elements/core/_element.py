@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import functools
 from collections.abc import Callable, Mapping
-from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar, overload
+from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, TypeVar, overload
 
 from ...._internal import _generation
 from ...._internal._boxes import BOXES
@@ -47,12 +47,12 @@ T = TypeVar("T")
 C = TypeVar("C", bound="Element | str")
 
 AttrValue = Any
-"""A value for ``attrs=``, written as the attribute's SVG text.
+"""A value for ``attributes=``, written as the attribute's SVG text.
 
 Examples
 --------
 >>> import svgwriter as svg
->>> svg.rect(0, 0, 4, 4, attrs={"data-kind": "key", "rx": 1}).get("data-kind")
+>>> svg.rect(0, 0, 4, 4, attributes={"data-kind": "key", "rx": 1}).get("data-kind")
 'key'
 """
 _ABSENT: Any = object()
@@ -62,6 +62,10 @@ _ABSENT: Any = object()
 def _shortcut(cls: type, name: str) -> bool:
     """Whether *name* on *cls* is a child-building shortcut (``g.filter(...)``), so assigning sets the attribute."""
     return any(isinstance(klass.__dict__.get(name), _Shortcut) for klass in cls.__mro__)
+
+_RENAMED: Final = {"append": ".add(child)", "extend": ".add_all(children)", "z": ".z_index for the drawing order",
+                   "definitions": ".defs", "rgba": ".to_array(alpha=True)"}
+"""Former element methods and properties, with what to write instead."""
 
 class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryable, Displayable, Composable):
     """Base class for every SVG element.
@@ -76,7 +80,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         Child elements and text nodes.
     id : str, optional
         The element id. Defaults to None.
-    attrs : mapping, optional
+    attributes : mapping, optional
         Extra attributes given by their SVG names. Defaults to None.
     **extra
         Any other attribute, Python spelling.
@@ -141,7 +145,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         self,
         *children: Child,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **extra: AttrValue,
     ) -> None:
         fields = self.__dict__
@@ -153,21 +157,27 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         self.parent: Element | None
         if id is not None:
             self.id = id
-        for name, value in (attrs or {}).items():
+        for name, value in (attributes or {}).items():
             self.set(name, value)
+        if "attrs" in extra:
+            raise TypeError(f"{type(self).__name__}() takes attributes={{...}} for custom attributes (formerly attrs=)")
+        if "z_index" in extra:
+            self.z_index = extra.pop("z_index")  # type: ignore[assignment]
         if "z" in extra and not self._z_attribute:
-            self.z = extra.pop("z")  # type: ignore[assignment]
+            raise TypeError(f"{type(self).__name__}() takes z_index= for the drawing order (z is the light position of fePointLight and feSpotLight)")
         for name in extra:
             key = svg_name(name)
             if key not in KNOWN_ATTRIBUTES and key not in UNSUPPORTED_ATTRIBUTES and not key.startswith(OPEN_PREFIXES):
                 raise UnknownKeywordError(type(self).__name__, name)
         self._assign(**extra)
-        self.extend(children)
+        self.add_all(children)
 
     def __getattr__(self, name: str) -> AttrValue:
         """Any SVG attribute by its Python name: ``el.stroke_width``, ``el.view_box``."""
         if name.startswith("__") or name.startswith("_") and not name.endswith("_") or name in INSTANCE_FIELDS:
             raise AttributeError(name)
+        if name in _RENAMED and not (name == "z" and self._z_attribute):
+            raise AttributeError(f"{type(self).__name__} has no {name!r}; use {_RENAMED[name]}", name=name, obj=self)
         key = svg_name(name)
         if "attributes" in self.__dict__:
             value = self.get(key, _ABSENT)
@@ -192,6 +202,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             if name != "parent" and (self.__dict__.get("parent") is not None or self.tag == "svg"):
                 _IDS[0] = None
             return
+        if name == "z" and not self._z_attribute:
+            raise AttributeError(f"{type(self).__name__} has no 'z'; use .z_index for the drawing order", name=name, obj=self)
         key = svg_name(name)
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
             object.__setattr__(self, name, value)

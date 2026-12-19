@@ -195,7 +195,7 @@ def warp_image(element: Any, full: np.ndarray, keep_id: bool = True) -> Element 
     sy = inverse[1, 0] * gx + inverse[1, 1] * gy + inverse[1, 2]
     sw = inverse[2, 0] * gx + inverse[2, 1] * gy + inverse[2, 2]
     u, v = sx / sw - 0.5, sy / sw - 0.5
-    rgba = np.asarray(element.rgba(), dtype=np.float32)
+    rgba = np.asarray(element.pixels.rgba(), dtype=np.float32)
     padded = np.zeros((rows + 2, columns + 2, 4), dtype=np.float32)
     padded[1:-1, 1:-1, :3] = rgba[..., :3] * rgba[..., 3:]
     padded[1:-1, 1:-1, 3] = rgba[..., 3]
@@ -278,7 +278,7 @@ def bake(element: Any, outer: np.ndarray | None = None, *, keep_id: bool = True,
             elif hasattr(child, "matrix") or child.tag in PROJECTED_CONTAINERS:
                 baked = bake(child, full, splits=splits, record=record, backfaces=backfaces, pairs=pairs)
                 if baked is not None:
-                    copy.append(baked)
+                    copy.add(baked)
             elif child.tag not in TRANSFORM_ANIMATIONS:
                 copy.append(child.clone())
         return copy
@@ -382,7 +382,7 @@ def baked_stand_in(element: Any) -> tuple[frozenset[str], dict[str, str], list[E
             if faces_away(element):
                 copy.attributes["visibility"] = "hidden"
             for animation in sampled_animations(element):
-                copy.append(animation)
+                copy.add(animation)
             return omit, data, [copy]
         baked = projected_frames(element)
     elif faces_away(element):

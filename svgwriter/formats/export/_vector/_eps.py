@@ -79,7 +79,7 @@ def _interpolate(image: Any) -> str:
 
 def _image(image: Any, matrix: Matrix, height: float) -> str:
     """An embedded image as an RGB ``image`` in its pixel grid; alpha is composited onto white (EPS has none)."""
-    rgba = image.rgba()
+    rgba = getattr(image, "pixels", image).rgba()  # an Image or bare Pixels
     rgb = rgba[..., :3] * rgba[..., 3:] + (1.0 - rgba[..., 3:])
     data = np.clip(np.rint(rgb * EPS_CHANNEL_MAX), 0, EPS_CHANNEL_MAX).astype(np.uint8).tobytes()
     rows, columns = rgba.shape[:2]
@@ -100,7 +100,7 @@ def _masked_image(image: Any, matrix: Matrix, height: float) -> str:
     PostScript masks are one bit deep: fully transparent pixels are left unpainted, and partly
     transparent ones are composited onto white, which looks right on white paper.
     """
-    rgba = image.rgba()
+    rgba = getattr(image, "pixels", image).rgba()  # an Image or bare Pixels
     rows, columns = rgba.shape[:2]
     alpha = rgba[..., 3:]
     rgb = rgba[..., :3] * alpha + (1.0 - alpha)

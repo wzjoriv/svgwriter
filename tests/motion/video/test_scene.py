@@ -62,7 +62,7 @@ def test_render_moves_and_plays_smil() -> None:
     scene = Orbit()
     assert scene.snapshot(0.5).export("png").startswith(b"\x89PNG") and scene.dot.cx == 10
     doc = svg.Document(10, 10)
-    doc.circle(5, 5, 1).append(svg.Animate(attribute_name="r", from_=1, to=4, dur=1))
+    doc.circle(5, 5, 1).add(svg.Animate(attribute_name="r", from_=1, to=4, dur=1))
     smil = Scene(doc, name="pulse")
     assert smil.name == "pulse" and len(list(smil.frames())) == 30
 

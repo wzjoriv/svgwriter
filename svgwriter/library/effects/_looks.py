@@ -258,7 +258,7 @@ def spotlight_sweep(element: Element, *, color: ColorLike | None = None, animate
 
         values = ";".join(f"{value:g}" for value in SPOTLIGHT_SWEEP)
         for attribute in ("x", "pointsAtX"):
-            lamp.append(Animate(attribute_name=attribute, values=values, dur=SPOTLIGHT_DURATION,
+            lamp.add(Animate(attribute_name=attribute, values=values, dur=SPOTLIGHT_DURATION,
                                 repeat_count="indefinite"))
         lamp.set("x", start)
         lamp.set("pointsAtX", start)

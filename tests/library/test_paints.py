@@ -22,7 +22,7 @@ class TestPatterns:
     def test_lands_in_defs(self) -> None:
         doc = svg.Document(20, 20)
         doc.rect(0, 0, 20, 20, fill=svg.patterns.checker())
-        assert doc.root.defs()[0].tag == "pattern"
+        assert doc.root.defs[0].tag == "pattern"
 
     def test_background_and_angle(self) -> None:
         tile = svg.patterns.hatch(angle=30, background="white")

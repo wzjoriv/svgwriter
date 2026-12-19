@@ -396,7 +396,7 @@ class TextAccess(_Host):
             data = box.placed()
             if skip_blank and not len(data):
                 continue
-            group.append(self._styled_path(data, box.source))
+            group.add(self._styled_path(data, box.source))
         return group
 
     def span(self, text: str, **kwargs: Any) -> TSpan:
@@ -426,4 +426,4 @@ class TextAccess(_Host):
         """
         from ._spans import TSpan
 
-        return self.append(TSpan(text, **kwargs))
+        return self.add(TSpan(text, **kwargs))

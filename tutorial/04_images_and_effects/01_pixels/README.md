@@ -27,7 +27,7 @@ doc += picture.rotate(-6)
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.png" alt="Output of cell 3" width="400"></p>
+<p align="center"><img src="outputs/03-1.png" alt="Figure 1 of Pixels" width="400"></p>
 
 `picture.alpha` sets how opaque each pixel is, from 0 (clear) to 1 (solid): here 1 in the middle, fading to
 0 at the edges, so the square becomes a soft round glow.
@@ -37,7 +37,7 @@ picture.alpha = np.clip(1.4 - 2.8 * np.hypot(x - 0.5, y - 0.5), 0, 1)
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="400"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Pixels" width="400"></p>
 
 Shapes sit beside the pixels. `to_image()` goes the other way: it turns shapes into a picture made of
 pixels, which can be moved and scaled like any element. Here a small copy of the gear sits to its right.
@@ -51,7 +51,7 @@ doc.add(snapshot).scale(0.4).right_of(vector, gap=24)
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="400"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 3 of Pixels" width="400"></p>
 
 ## Combining pixels with shapes
 
@@ -64,7 +64,7 @@ TILE = 96
 tile = svg.Image(pixels[:TILE, :TILE], 0, 0, TILE, TILE).pixels
 
 masked = tile & svg.circle(48, 48, 46)
-cut = tile - svg.paths.star(48, 48, 40, points=5)
+cut = tile - svg.paths.star(48, 48, 40, tips=5)
 label = svg.text("pixels", font_size=20, font_family="Arial, Helvetica, sans-serif", font_weight="bold",
                  fill="white")
 label.center = (TILE / 2, TILE / 2)
@@ -91,7 +91,7 @@ board = row(tile, masked, cut, labelled)
 board
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="444"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Pixels" width="444"></p>
 
 `composite` mixes a color into every pixel with a blend mode: `"multiply"` darkens the tile towards amber,
 `"screen"` lightens it towards amber. The color can be a name, a hex string or an `svg.Color`.
@@ -104,7 +104,7 @@ blends = row(tinted, screened)
 blends
 ```
 
-<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="228"></p>
+<p align="center"><img src="outputs/11-1.png" alt="Figure 5 of Pixels" width="228"></p>
 
 Save them. Next: [4.2 Photos](../02_photos/) fills words with photos and turns one into a halftone.
 

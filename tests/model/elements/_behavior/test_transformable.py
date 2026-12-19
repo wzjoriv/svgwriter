@@ -497,7 +497,7 @@ def test_measurable_elements_give_a_box(shape) -> None:
 
 def test_empty_shapes_survive_layout_fit_and_wireframe() -> None:
     doc = svg.Document(20, 20)
-    doc.root.append(svg.Path())
+    doc.root.add(svg.Path())
     doc.rect(0, 0, 4, 2)
     doc.fit_to_content()
     assert "<path" in str(doc.wireframe())

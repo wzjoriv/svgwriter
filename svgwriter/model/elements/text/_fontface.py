@@ -73,7 +73,7 @@ class FontFace(CoreAttributes, Container[Element], tag="font-face", category=Cat
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **descriptors: Any,
     ) -> None:
         """Create a ``<font-face>`` element.
@@ -82,14 +82,14 @@ class FontFace(CoreAttributes, Container[Element], tag="font-face", category=Cat
         ----------
         *children, font_family, font_style, font_variant, font_weight, font_stretch, font_size, unicode_range, units_per_em, ascent, descent, cap_height, x_height
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **descriptors
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            descriptors, id, attrs, xml_base, xml_lang, xml_space
+            descriptors, id, attributes, xml_base, xml_lang, xml_space
         )
         # endregion
         super().__init__(*children, **descriptors)
@@ -137,7 +137,7 @@ class FontFaceSrc(CoreAttributes, Container[Element], tag="font-face-src", categ
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<font-face-src>`` element.
@@ -146,14 +146,14 @@ class FontFaceSrc(CoreAttributes, Container[Element], tag="font-face-src", categ
         ----------
         *args
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         super().__init__(*args, **kwargs)
     # endregion
@@ -188,7 +188,7 @@ class FontFaceFormat(CoreAttributes, tag="font-face-format", category=Category.F
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<font-face-format>`` element.
@@ -197,14 +197,14 @@ class FontFaceFormat(CoreAttributes, tag="font-face-format", category=Category.F
         ----------
         string
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         # endregion
         super().__init__(**kwargs)
@@ -247,7 +247,7 @@ class FontFaceUri(XLinkAttributes, CoreAttributes, Container[FontFaceFormat], ta
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<font-face-uri>`` element.
@@ -256,14 +256,14 @@ class FontFaceUri(XLinkAttributes, CoreAttributes, Container[FontFaceFormat], ta
         ----------
         href, *formats
             See the class docstring.
-        xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, xml_base, xml_lang, xml_space, id, attrs
+        xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, None, None, None, None, None, xlink_title,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, xlink_title,
             xlink_show, xlink_actuate, xlink_role, xlink_arcrole
         )
         # endregion
@@ -299,7 +299,7 @@ class FontFaceName(CoreAttributes, tag="font-face-name", category=Category.FONT,
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<font-face-name>`` element.
@@ -308,14 +308,14 @@ class FontFaceName(CoreAttributes, tag="font-face-name", category=Category.FONT,
         ----------
         name
             See the class docstring.
-        xml_base, xml_lang, xml_space, id, attrs
+        xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space
+            kwargs, id, attributes, xml_base, xml_lang, xml_space
         )
         # endregion
         super().__init__(**kwargs)

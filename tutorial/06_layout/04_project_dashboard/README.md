@@ -42,7 +42,7 @@ class Meter(svg.Group):
 Meter(0.6)
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="200"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Project: a dashboard card" width="200"></p>
 
 One tile per reading: a `VStack` of a label, a big value and a meter, on a rounded background.
 
@@ -61,7 +61,7 @@ def tile(label: str, value: str, level: float) -> svg.VStack:
 tile(*READINGS[0])
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="200"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Project: a dashboard card" width="200"></p>
 
 A `Grid` of two columns holds the tiles; a header `HStack` puts the title on the left and the time on the
 right with a `Spacer` between them.
@@ -79,7 +79,7 @@ dashboard += card
 dashboard
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="350"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Project: a dashboard card" width="350"></p>
 
 One change re-lays out the card: a wider gap moves every tile and grows the card around them. A meter
 redraws when its value changes, and an edit to its `bar` part (a warning outline) stays.
@@ -92,7 +92,7 @@ wind.value = 0.9
 dashboard
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="359"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Project: a dashboard card" width="359"></p>
 
 A `Callout` pinned to the wind tile's top-right corner flags the gusts. Pinned children float over the
 layout, so the tile keeps its size.
@@ -101,12 +101,12 @@ layout, so the tile keeps its size.
 alert = svg.Callout("Gusts!", tail="bottom-left", tail_offset=(10, 8), padding=(4, 8),
                     fill="#fee2e2", stroke="#dc2626", font_size=11, font_family=FONT)
 wind_tile = grid.slots[2]
-wind_tile.append(alert)
+wind_tile.add(alert)
 wind_tile.pin(alert, "top-right", offset=(-10, 10))
 dashboard
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="359"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Project: a dashboard card" width="359"></p>
 
 Save it, then open the file again: the meters come back as `Meter` objects, and the four meters share a
 single gradient in the file.
@@ -123,6 +123,6 @@ again
 4 meters; 1 gradient definition
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="359"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 6 of Project: a dashboard card" width="359"></p>
 
 Next: [7.1 Animation](../../07_motion/01_animation/) makes things move.

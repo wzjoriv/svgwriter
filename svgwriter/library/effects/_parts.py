@@ -82,7 +82,7 @@ def loop(element: Element, attribute: str, values: Sequence[str], duration: floa
     from ...model.elements.animation import Animate
 
     extra: dict[str, Any] = {"calc_mode": DISCRETE} if discrete else {}
-    element.append(Animate(attribute_name=attribute, values=";".join(values), dur=duration, repeat_count=INDEFINITE,
+    element.add(Animate(attribute_name=attribute, values=";".join(values), dur=duration, repeat_count=INDEFINITE,
                            **extra))
     return element
 

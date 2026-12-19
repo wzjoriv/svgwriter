@@ -72,7 +72,7 @@ class Footage:
     >>> len(ramp), ramp.duration, ramp[2].shape
     (10, 2.0, (4, 6))
     >>> later = ramp.trim(1.0, 2.0)
-    >>> len(later), bool(later[0].rgba()[0, 0, 0] == ramp[5].rgba()[0, 0, 0])
+    >>> len(later), bool(later[0].to_array(alpha=True)[0, 0, 0] == ramp[5].to_array(alpha=True)[0, 0, 0])
     (5, True)
     >>> len(ramp[::2])
     5
@@ -243,7 +243,7 @@ class Footage:
         >>> import numpy as np
         >>> import svgwriter as svg
         >>> footage = svg.video.Footage.from_array(np.arange(4)[:, None, None] / 3 * np.ones((4, 2, 2)), fps=2)
-        >>> float(footage.frame(1.2).rgba()[0, 0, 0]), float(footage.frame(9).rgba()[0, 0, 0])
+        >>> float(footage.frame(1.2).to_array(alpha=True)[0, 0, 0]), float(footage.frame(9).to_array(alpha=True)[0, 0, 0])
         (0.6666666865348816, 1.0)
         """
         from ...model.elements.structure import Image

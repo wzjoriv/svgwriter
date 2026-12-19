@@ -170,7 +170,7 @@ def test_a_pixelated_powerpoint_picture_keeps_hard_edges() -> None:
 def _outlined_text(order: str | None) -> svg.Document:
     doc = svg.Document(120, 40)
     doc.text("Abc", x=5, y=30, font_size=24, fill="gold", stroke="navy", stroke_width=4,
-             attrs={"paint-order": order} if order else {})
+             attributes={"paint-order": order} if order else {})
     return doc
 
 

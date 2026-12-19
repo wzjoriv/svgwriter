@@ -66,7 +66,7 @@ class TestKeywordChecking:
             svg.circle(0, 0, 1, fil="red")
 
     def test_custom_attributes_stay_possible(self) -> None:
-        r = svg.Rect(0, 0, 1, 1, data_role="x", aria_label="box", attrs={"my-attr": 1})
+        r = svg.Rect(0, 0, 1, 1, data_role="x", aria_label="box", attributes={"my-attr": 1})
         assert r.get("data-role") == "x" and r.get("aria-label") == "box" and r.get("my-attr") == 1
 
     def test_shortcuts_check_too(self) -> None:

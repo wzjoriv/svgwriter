@@ -11,7 +11,7 @@ Example
 >>> import svgwriter as svg
 >>> doc = svg.Document(60, 40)
 >>> box = doc.rect(0, 0, 60, 40, fill=svg.patterns.hatch(gap=4, color="slategray"))
->>> doc.root.defs()[0].tag
+>>> doc.root.defs[0].tag
 'pattern'
 """
 

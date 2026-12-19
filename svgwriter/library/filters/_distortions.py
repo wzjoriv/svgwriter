@@ -248,7 +248,7 @@ def glitch(shift: float = GLITCH_SHIFT, *, colors: tuple[ColorLike, ColorLike] =
             from ...model.elements.animation import Animate
 
             values = ";".join(f"{round(sign * shift * step, 3) + 0.0:g}" for step in GLITCH_STEPS)
-            moved.append(Animate(attribute_name="dx", values=values, dur=GLITCH_DURATION, repeat_count="indefinite",
+            moved.add(Animate(attribute_name="dx", values=values, dur=GLITCH_DURATION, repeat_count="indefinite",
                                  calc_mode="discrete"))
         primitives += [fill, copy, moved]
         copies.append(moved)

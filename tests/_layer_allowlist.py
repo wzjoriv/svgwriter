@@ -33,6 +33,7 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter._internal._color._profiles", "svgwriter.model.elements.structure"): 2,
     ("svgwriter._internal._color._sentinels", "svgwriter.model.color.color"): 3,
     ("svgwriter._internal._component", "svgwriter.model.elements.core"): 2,
+    ("svgwriter._internal._component_behavior", "svgwriter.model.elements.core"): 1,
     ("svgwriter._internal._component", "svgwriter.model.layout"): 1,
     ("svgwriter._internal._component_registry", "svgwriter.model.elements.core"): 2,
     ("svgwriter._internal._component_state", "svgwriter.model.elements.core"): 1,

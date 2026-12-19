@@ -232,7 +232,7 @@ class TestTextPath:
         doc = svg.Document(220, 120)
         line = doc.define(svg.path(id="line").move_to(0, 50).line_to(200, 50))
         text = doc.text(font_size=10)
-        text.append(svg.TextPath("abc", href=line, start_offset=offset))
+        text.add(svg.TextPath("abc", href=line, start_offset=offset))
         return text
 
     def test_glyphs_sit_on_the_path(self) -> None:
@@ -243,7 +243,7 @@ class TestTextPath:
         doc = svg.Document(100, 300)
         down = doc.define(svg.path(id="down").move_to(50, 0).line_to(50, 300))
         text = doc.text(font_size=10)
-        text.append(svg.TextPath("ab", href=down))
+        text.add(svg.TextPath("ab", href=down))
         assert text.glyph_boxes()[0].angle == pytest.approx(90)
 
     def test_start_offset_percent_and_overflow_hidden(self) -> None:

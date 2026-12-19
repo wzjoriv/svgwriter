@@ -124,7 +124,7 @@ def follow_strokes(root: Element) -> None:
                              _stroke_color(element)))
     if not uses:
         return
-    defs = root.defs()  # type: ignore[attr-defined]
+    defs = root.defs  # type: ignore[attr-defined]
     plain = {id(base) for *_, base, color in uses if color is None}
     used: set[int] = set()
     for element, key, value, base, color in uses:
@@ -145,7 +145,7 @@ def follow_strokes(root: Element) -> None:
                 if ident is not None:
                     wanted.attributes["id"] = ident
             else:
-                defs.append(wanted)
+                defs.add(wanted)
         if wanted is not value.element:
             element.attributes[key] = dataclasses.replace(value, element=wanted)
         used.add(id(wanted))

@@ -61,7 +61,7 @@ def text_layers(run: PlacedRun) -> list[PlacedRun]:
     >>> from svgwriter._internal._flat._text_runs import text_runs
     >>> from svgwriter.formats.export._office._pptx_textbox import text_layers
     >>> doc = svg.Document(60, 20)
-    >>> _ = doc.text("a", x=0, y=15, fill="gold", stroke="navy", attrs={"paint-order": "stroke"})
+    >>> _ = doc.text("a", x=0, y=15, fill="gold", stroke="navy", attributes={"paint-order": "stroke"})
     >>> [(layer.fill, layer.stroke) for layer in text_layers(text_runs(doc)[0])]
     [(None, Color('navy')), (Color('gold'), None)]
     """

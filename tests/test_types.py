@@ -29,7 +29,7 @@ ALIASES = {
 
 ANY_ALLOWED = {
     # svg.batch columns: per-copy values of any attribute (a scalar, a sequence or an array)
-    "Batch.append(child)", "Batch.insert(child)", "Batch.remove(child)", "Batch.set(value)", "colormap(values)",
+    "Batch.add(child)", "Batch.insert(child)", "Batch.remove(child)", "Batch.set(value)", "colormap(values)",
     *(f"{name}({column})" for name in ("circles", "ellipses", "rects", "polygons", "polylines", "lines", "points",
                                        "instances", "texts") for column in ("fill", "stroke", "points", "text")),
     # attribute values of any SVG attribute, from the generated element signatures

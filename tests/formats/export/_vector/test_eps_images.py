@@ -35,7 +35,7 @@ def test_images_are_compressed_and_read_back() -> None:
     assert len(text) < 2000
     (image,) = images(read(data))
     assert image.bbox == pytest.approx((10, 10, 50, 30), abs=0.5)
-    rgba = image.rgba()
+    rgba = image.to_array(alpha=True)
     assert rgba[0, 0].tolist() == pytest.approx([1, 0, 0, 1], abs=0.01)
     assert rgba[0, -1].tolist() == pytest.approx([0, 0, 0, 1], abs=0.01)
 
@@ -47,7 +47,7 @@ def test_masked_fallback_pictures_read_back_with_their_mask() -> None:
     text = data.decode() if isinstance(data, bytes) else data
     assert "/ImageType 3" in text
     (image,) = images(read(data))
-    alpha = image.rgba()[..., 3]
+    alpha = image.to_array(alpha=True)[..., 3]
     assert alpha.min() == 0 and alpha.max() == 1
 
 
@@ -55,7 +55,7 @@ def test_partly_transparent_pixels_blend_onto_white() -> None:
     doc = svg.Document(40, 40)
     doc.rect(0, 0, 40, 40, fill="blue", filter=svg.filters.opacity(0.5))
     (image,) = images(read(exported(doc, "eps")))
-    rgba = image.rgba()
+    rgba = image.to_array(alpha=True)
     middle = rgba[rgba.shape[0] // 2, rgba.shape[1] // 2]
     assert middle.tolist() == pytest.approx([0.5, 0.5, 1, 1], abs=0.03)
 

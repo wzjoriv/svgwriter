@@ -64,7 +64,7 @@ class Container(Element, Generic[ChildT]):
             from ...._document.ingest import to_element
 
             child = to_element(child)
-        return self.append(child)
+        return super().add(child)
 
     def add_all(self, children: Iterable[ChildT]) -> list[ChildT]:
         """Append every child and return them as a list.
@@ -85,11 +85,11 @@ class Container(Element, Generic[ChildT]):
         >>> len(svg.group().add_all([svg.circle(0, 0, 1), svg.circle(1, 1, 1)]))
         2
         """
-        return [self.append(child) for child in children]
+        return [self.add(child) for child in children]
 
     def __iadd__(self, children: ChildT | Iterable[ChildT]) -> Self:
         """``container += child`` or ``container += [a, b]`` appends."""
-        self.extend(element_list(children))
+        self.add_all(element_list(children))
         return self
 
     def __iter__(self) -> Iterator[ChildT]:
@@ -180,20 +180,21 @@ class GraphicsContainer(  # type: ignore[misc]
 
     def _place(self, element: E) -> E:
         attach_cursor(element, cursor_of(self))
-        return self.append(element)
+        return self.add(element)
 
     def _define(self, element: E) -> E:
         element.ensure_id()
-        defs = self.definitions()
+        defs = self.defs
         root = defs.root
         if root.tag == "svg" and foreign_definition(element, root):
             share_definition(element, root)
         elif element.parent is not defs:
-            defs.append(element)
+            defs.add(element)
         attach_cursor(element, cursor_of(self))
         return element
 
-    def definitions(self) -> Defs:
+    @property
+    def defs(self) -> Defs:
         """The ``<defs>`` used by definition shortcuts.
 
         The root ``<svg>``'s when this container is inside one, otherwise a
@@ -207,14 +208,14 @@ class GraphicsContainer(  # type: ignore[misc]
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.group().definitions().tag
+        >>> svg.group().defs.tag
         'defs'
         """
         from ..structure import Defs, Svg
 
         root = self.root
         if isinstance(root, Svg):
-            return root.defs()
+            return root.defs
         if isinstance(self, Defs):
             return self
         for child in self:

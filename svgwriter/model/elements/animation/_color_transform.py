@@ -85,7 +85,7 @@ class AnimateColor(AnimationElement, _ValueAnimation, _AttributeTarget, tag="ani
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<animateColor>`` element.
@@ -94,7 +94,7 @@ class AnimateColor(AnimationElement, _ValueAnimation, _AttributeTarget, tag="ani
         ----------
         *args, begin, dur, end, min, max, restart, repeat_count, repeat_dur, fill, values, from_, to, by, calc_mode, key_times, key_splines, additive, accumulate, ease, attribute_name, attribute_type
             See the class docstring.
-        href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
+        href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -143,7 +143,7 @@ class AnimateColor(AnimationElement, _ValueAnimation, _AttributeTarget, tag="ani
         if attribute_type is not None:
             kwargs["attribute_type"] = attribute_type
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, required_features, required_extensions,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, required_features, required_extensions,
             system_language, external_resources_required, href, xlink_title, xlink_show, xlink_actuate, xlink_role,
             xlink_arcrole
         )
@@ -212,7 +212,7 @@ class AnimateTransform(SpinShortcut, AnimationElement, _ValueAnimation, _Attribu
         xml_lang: str | None = None,
         xml_space: XmlSpace | Literal["default", "preserve"] | None = None,
         id: str | None = None,
-        attrs: Mapping[str, AttrValue] | None = None,
+        attributes: Mapping[str, AttrValue] | None = None,
         **kwargs: Any,
     ) -> None:
         """Create a ``<animateTransform>`` element.
@@ -221,7 +221,7 @@ class AnimateTransform(SpinShortcut, AnimationElement, _ValueAnimation, _Attribu
         ----------
         type, begin, dur, end, min, max, restart, repeat_count, repeat_dur, fill, values, from_, to, by, calc_mode, key_times, key_splines, additive, accumulate, ease, attribute_name, attribute_type
             See the class docstring.
-        href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attrs
+        href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
         **kwargs
             Any other SVG attribute in Python spelling, including namespaced and open ones
@@ -270,7 +270,7 @@ class AnimateTransform(SpinShortcut, AnimationElement, _ValueAnimation, _Attribu
         if attribute_type is not None:
             kwargs["attribute_type"] = attribute_type
         self._forward_common(
-            kwargs, id, attrs, xml_base, xml_lang, xml_space, required_features, required_extensions,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, required_features, required_extensions,
             system_language, external_resources_required, href, xlink_title, xlink_show, xlink_actuate, xlink_role,
             xlink_arcrole
         )

@@ -166,7 +166,7 @@ def gif(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int
     >>> import svgwriter as svg
     >>> doc = svg.Document(20, 10)
     >>> ball = doc.circle(2, 5, 2)
-    >>> _ = ball.append(svg.Animate(attribute_name="cx", from_=2, to=18, dur=1))
+    >>> _ = ball.add(svg.Animate(attribute_name="cx", from_=2, to=18, dur=1))
     >>> doc.export("gif").count(b"NETSCAPE2.0")
     1
     """

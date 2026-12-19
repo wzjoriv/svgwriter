@@ -82,7 +82,7 @@ RING = svg.circle(0, 0, 40) - svg.circle(0, 0, 20)
 
 
 @pytest.mark.parametrize("a, b", [
-    (RING, star(0, 0, 45, points=5)),
+    (RING, star(0, 0, 45, tips=5)),
     (svg.rect(-35, -35, 70, 70), svg.circle(0, 0, 40)),
     (svg.circle(0, 0, 40), svg.Polygon([(0, -45), (40, 30), (-40, 30)])),
     (svg.Path(svg.ops.text_outline("A", font_size=100)), svg.Path(svg.ops.text_outline("B", font_size=100))),
