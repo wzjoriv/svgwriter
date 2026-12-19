@@ -906,6 +906,34 @@ ends when they are the line’s color, and other markers stay shapes of their ow
 <img alt="What the code above draws" src="../_images/guides-documents-20-0.svg" />
 </figure>
 </section>
+<section id="links">
+<h2>Links<a class="headerlink" href="#links" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">doc.link(href=...)</span></code> (or <code class="xref py py-class docutils literal notranslate"><span class="pre">A</span></code>) makes what it holds clickable. A URL opens in a browser;
+<code class="docutils literal notranslate"><span class="pre">href</span></code> set to an object, or <code class="docutils literal notranslate"><span class="pre">&quot;#id&quot;</span></code>, jumps to that object. Links work in SVG and HTML, in PDF (a clickable
+area over each child; a jump goes to the object’s position, on any page) and in PowerPoint (shapes and text
+runs; a jump goes to the slide holding the object, and a target on no slide is dropped with a warning).
+Raster formats cannot hold links. Reading a PDF or PowerPoint file back wraps the linked content in <code class="docutils literal notranslate"><span class="pre">A</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Docs"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="s2">"https://example.com"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Jump"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">70</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="n">target</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"links.pdf"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="sans-serif">
+  <rect id="s6af731_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
+  <a xlink:href="https://example.com">
+    <text x="10" y="30">Docs</text>
+  </a>
+  <a xlink:href="#s6af731_rect1">
+    <text x="10" y="70">Jump</text>
+  </a>
+</svg>
+</div></figure>
+</section>
 <section id="attributes">
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
 <p>Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;
@@ -916,7 +944,7 @@ custom attributes go through <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-21-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-22-0.svg" />
 </figure>
 <p>Presentation attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity</span></code>, …) can live as attributes or inside the <code class="docutils literal notranslate"><span class="pre">style</span></code>
 attribute. <code class="docutils literal notranslate"><span class="pre">el.inline_style()</span></code> moves them into <code class="docutils literal notranslate"><span class="pre">style</span></code>, and <code class="docutils literal notranslate"><span class="pre">el.expand_style()</span></code> moves them back out into
@@ -937,8 +965,16 @@ make a file’s styling uniform before saving.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-23-0.svg" />
-</figure>
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="sans-serif">
+  <rect id="s6af731_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
+  <a xlink:href="https://example.com">
+    <text x="10" y="30">Docs</text>
+  </a>
+  <a xlink:href="#s6af731_rect1">
+    <text x="10" y="70">Jump</text>
+  </a>
+</svg>
+</div></figure>
 </section>
 <section id="documents-inside-documents">
 <h2>Documents inside documents<a class="headerlink" href="#documents-inside-documents" title="Link to this heading">¶</a></h2>
@@ -952,8 +988,8 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-24-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-24-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-25-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-25-1.svg" />
 </figcaption>
 </figure>
 <p>Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.</p>
@@ -975,7 +1011,7 @@ page fitted to it. <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-25-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-26-0.svg" />
 </figure>
 <p>Where the picture goes depends on where the code runs:</p>
 <ul class="simple">
@@ -1056,7 +1092,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-27-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-28-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
@@ -1065,7 +1101,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-28-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-29-0.svg" />
 </figure>
 <p>The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
 viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
@@ -1089,8 +1125,8 @@ outline. The original is not changed.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-documents-29-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-documents-29-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-30-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-documents-30-1.svg" />
 </figcaption>
 </figure>
 </section>
@@ -1174,6 +1210,7 @@ outline. The original is not changed.</p>
 <li><a class="reference internal" href="#layers">Layers</a></li>
 <li><a class="reference internal" href="#guides">Guides</a></li>
 <li><a class="reference internal" href="#connectors">Connectors</a></li>
+<li><a class="reference internal" href="#links">Links</a></li>
 <li><a class="reference internal" href="#attributes">Attributes</a></li>
 <li><a class="reference internal" href="#parsing-and-writing">Parsing and writing</a></li>
 <li><a class="reference internal" href="#documents-inside-documents">Documents inside documents</a></li>
