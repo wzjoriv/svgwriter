@@ -7,13 +7,13 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>7.4 Make a short explainer video - svgwriter 2.40.0</title>
+        <title>7.4 Make a short explainer video - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -212,7 +212,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -228,10 +227,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -529,7 +529,7 @@ time keeps every frame independent, so any moment can be shown on its own.</p>
 <p><code class="docutils literal notranslate"><span class="pre">build</span></code> draws every part once, each in its own group: the title card, the diagram and the closing card.
 Ready-made animations (lesson 7.1) do what needs no Python: the title’s underline and the circle draw
 themselves at their <code class="docutils literal notranslate"><span class="pre">begin</span></code> times. The formula is real typesetting from <code class="docutils literal notranslate"><span class="pre">svg.math.latex</span></code> (lesson 5.5).</p>
-<p><code class="docutils literal notranslate"><span class="pre">update</span></code> is the Python half (lesson 7.3). It reads the clock, works out the angle and redraws what follows
+<p><code class="docutils literal notranslate"><span class="pre">step</span></code> is the Python half (lesson 7.3). It reads the clock, works out the angle and redraws what follows
 it: the radius, the arc, the height and the wave so far. The groups and captions fade with <code class="docutils literal notranslate"><span class="pre">visible</span></code>, so
 each part crossfades into the next.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Explainer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
@@ -597,7 +597,7 @@ each part crossfades into the next.</p>
                   <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"subtitle"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">card</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">title_card</span><span class="o">.</span><span class="n">opacity</span> <span class="o">=</span> <span class="n">visible</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">TITLE_END</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">diagram</span><span class="o">.</span><span class="n">opacity</span> <span class="o">=</span> <span class="n">visible</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="n">TITLE_END</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">OUTRO_START</span> <span class="o">+</span> <span class="mf">0.3</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">outro</span><span class="o">.</span><span class="n">opacity</span> <span class="o">=</span> <span class="n">visible</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="n">OUTRO_START</span><span class="p">,</span> <span class="n">END</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
@@ -637,18 +637,18 @@ each part crossfades into the next.</p>
 <span class="n">explainer</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-120.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-120.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-120.svg"><img alt="Figure 1 of Make a short explainer video" class="align-center" src="../../../_images/11-120.svg" style="width: 480px;" />
 </a>
-<p><code class="docutils literal notranslate"><span class="pre">explainer.at(seconds)</span></code> shows one moment with both halves applied. Here is each beat in turn: the point at
+<p><code class="docutils literal notranslate"><span class="pre">explainer.snapshot(seconds)</span></code> shows one moment with both halves applied. Here is each beat in turn: the point at
 its angle, its height, the wave half drawn and the finished curve.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">beats</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">THEME</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">seconds</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="mf">9.0</span><span class="p">,</span> <span class="mf">13.0</span><span class="p">,</span> <span class="mf">19.0</span><span class="p">,</span> <span class="mf">25.5</span><span class="p">)):</span>
-    <span class="n">beats</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">explainer</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">index</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">10</span><span class="p">),</span> <span class="n">index</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">HEIGHT</span> <span class="o">+</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">beats</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">explainer</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">index</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">WIDTH</span> <span class="o">+</span> <span class="mi">10</span><span class="p">),</span> <span class="n">index</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">HEIGHT</span> <span class="o">+</span> <span class="mi">10</span><span class="p">),</span>
                                                  <span class="n">at</span><span class="o">=</span><span class="s2">"top_left"</span><span class="p">)</span>
 <span class="n">beats</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-112.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-112.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/13-112.svg"><img alt="Figure 2 of Make a short explainer video" class="align-center" src="../../../_images/13-112.svg" style="width: 480px;" />
 </a>
 </section>
 <section id="render-the-video">
@@ -663,18 +663,18 @@ color or a caption and it renders anew. Shown on its own in a notebook, <code cl
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(620, 31.0)
 </pre></div>
 </div>
-<p>Each frame is an image. <code class="docutils literal notranslate"><span class="pre">video[i]</span></code> is frame <code class="docutils literal notranslate"><span class="pre">i</span></code>, and <code class="docutils literal notranslate"><span class="pre">video.at(seconds)</span></code> the frame shown at that time.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">video</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">20.0</span><span class="p">)</span>
+<p>Each frame is an image. <code class="docutils literal notranslate"><span class="pre">video[i]</span></code> is frame <code class="docutils literal notranslate"><span class="pre">i</span></code>, and <code class="docutils literal notranslate"><span class="pre">video.frame(seconds)</span></code> the frame shown at that time.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">video</span><span class="o">.</span><span class="n">frame</span><span class="p">(</span><span class="mf">20.0</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/17-12.png"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-12.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/17-12.png"><img alt="Figure 3 of Make a short explainer video" class="align-center" src="../../../_images/17-12.png" style="width: 480px;" />
 </a>
 </section>
 <section id="cut-it">
 <h2>Cut it<a class="headerlink" href="#cut-it" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">video.span(15,</span> <span class="pre">27)</span></code> is the part where the wave is drawn, and <code class="docutils literal notranslate"><span class="pre">video[::2]</span></code> every other frame. Both are views:
+<p><code class="docutils literal notranslate"><span class="pre">video.trim(15,</span> <span class="pre">27)</span></code> is the part where the wave is drawn, and <code class="docutils literal notranslate"><span class="pre">video[::2]</span></code> every other frame. Both are views:
 nothing is copied or encoded until you save one with <code class="docutils literal notranslate"><span class="pre">.save(&quot;wave.mp4&quot;)</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wave_part</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">27</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wave_part</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">trim</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">27</span><span class="p">)</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">wave_part</span><span class="p">),</span> <span class="n">wave_part</span><span class="o">.</span><span class="n">duration</span>
 </pre></div>
 </div>
@@ -684,15 +684,15 @@ nothing is copied or encoded until you save one with <code class="docutils liter
 </section>
 <section id="a-thumbnail-from-a-frame">
 <h2>A thumbnail from a frame<a class="headerlink" href="#a-thumbnail-from-a-frame" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">video.at(25.5)</span></code> is the finished diagram as an image. Under a title band it makes a thumbnail.</p>
+<p><code class="docutils literal notranslate"><span class="pre">video.frame(25.5)</span></code> is the finished diagram as an image. Under a title band it makes a thumbnail.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">thumbnail</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">THEME</span><span class="p">)</span>
-<span class="n">thumbnail</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">video</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mf">25.5</span><span class="p">))</span>
+<span class="n">thumbnail</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">video</span><span class="o">.</span><span class="n">frame</span><span class="p">(</span><span class="mf">25.5</span><span class="p">))</span>
 <span class="n">thumbnail</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">COLORS</span><span class="o">.</span><span class="n">background</span><span class="p">)</span>
 <span class="n">thumbnail</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Sine waves in 30 seconds"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">WIDTH</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
 <span class="n">thumbnail</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/21-1.png"><img alt="Output of cell 21" class="align-center" src="../../../_images/21-1.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/21-1.png"><img alt="Figure 4 of Make a short explainer video" class="align-center" src="../../../_images/21-1.png" style="width: 480px;" />
 </a>
 </section>
 <section id="play-it-inside-a-drawing">
@@ -708,7 +708,7 @@ the frame at <code class="docutils literal notranslate"><span class="pre">time</
 <span class="n">page</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/23-1.png"><img alt="Output of cell 23" class="align-center" src="../../../_images/23-1.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/23-1.png"><img alt="Figure 5 of Make a short explainer video" class="align-center" src="../../../_images/23-1.png" style="width: 480px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">explainer.save(&quot;explainer.mp4&quot;)</span></code> writes the video (<code class="docutils literal notranslate"><span class="pre">.webm</span></code>, <code class="docutils literal notranslate"><span class="pre">.mov</span></code> and <code class="docutils literal notranslate"><span class="pre">.gif</span></code> too); it is already
 rendered, so it is copied out at once. <code class="docutils literal notranslate"><span class="pre">svg.video.clear_cache()</span></code> forgets the rendered videos.
@@ -799,13 +799,13 @@ an animated title.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

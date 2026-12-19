@@ -6,13 +6,13 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.elements._motion - svgwriter 2.40.0</title>
+        <title>svgwriter.model.elements._motion - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -211,7 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -227,10 +226,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -493,7 +493,7 @@
 <span class="w">    </span><span class="sd">"""Animation presets for one element; every method adds SMIL children and returns ``self`` to chain.</span>
 
 <span class="sd">    Reach it as ``element.animate``. The SMIL plays in browsers, and</span>
-<span class="sd">    :meth:`svgwriter.Document.at`, video export and animated GIF/APNG/WebP</span>
+<span class="sd">    :meth:`svgwriter.Document.snapshot`, video export and animated GIF/APNG/WebP</span>
 <span class="sd">    play it too. Each preset takes ``duration`` (seconds), ``begin`` (seconds),</span>
 <span class="sd">    ``repeat`` (a count, or ``"indefinite"``), ``freeze`` (keep the end</span>
 <span class="sd">    state; default True) and ``ease``, a timing curve over the whole preset</span>
@@ -520,7 +520,7 @@
 <span class="sd">    &gt;&gt;&gt; _ = dot.animate.fade_in(0.5).spin(2, begin=0.5)</span>
 <span class="sd">    &gt;&gt;&gt; [child.tag for child in dot.children]</span>
 <span class="sd">    ['animate', 'animateTransform']</span>
-<span class="sd">    &gt;&gt;&gt; _ = dot.animate.move_to(80, 10, ease="ease-in-out")</span>
+<span class="sd">    &gt;&gt;&gt; _ = dot.animate.place(80, 10, ease="ease-in-out")</span>
 <span class="sd">    &gt;&gt;&gt; dot.children[-1].get("keySplines")</span>
 <span class="sd">    '0.42 0 0.58 1'</span>
 <span class="sd">    """</span>
@@ -578,7 +578,7 @@
 <span class="sd">        &gt;&gt;&gt; doc = svg.Document(width=80, height=30)</span>
 <span class="sd">        &gt;&gt;&gt; button = doc.rect(0, 0, 30, 20, id="go")</span>
 <span class="sd">        &gt;&gt;&gt; ball = doc.circle(50, 10, 5)</span>
-<span class="sd">        &gt;&gt;&gt; _ = ball.animate.on("click", button).move_to(70, 10, begin=0.2)</span>
+<span class="sd">        &gt;&gt;&gt; _ = ball.animate.on("click", button).place(70, 10, begin=0.2)</span>
 <span class="sd">        &gt;&gt;&gt; str(ball.children[-1].get("begin"))</span>
 <span class="sd">        'go.click+0.2s'</span>
 <span class="sd">        """</span>
@@ -632,7 +632,7 @@
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_preset</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">function</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">parameters_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">parameter_preset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">_missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
         <span class="k">return</span> <span class="nb">sorted</span><span class="p">({</span><span class="o">*</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__dir__</span><span class="p">(),</span> <span class="o">*</span><span class="n">ANIMATIONS</span><span class="p">,</span> <span class="o">*</span><span class="n">parameters_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)})</span>
@@ -644,7 +644,7 @@
 
         <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
         <span class="k">def</span><span class="w"> </span><span class="nf">preset</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="n">function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">preset</span>
 
@@ -657,7 +657,7 @@
             <span class="k">if</span> <span class="n">scene</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"per-frame animation </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> runs only in a Scene: call it on an element of the "</span>
                                  <span class="s2">"document inside the Scene's build(), or use a SMIL animation that plays anywhere, "</span>
-                                 <span class="s2">"such as el.animate.rotate(10, 0.5, repeat='indefinite')"</span><span class="p">)</span>
+                                 <span class="s2">"such as el.animate.rotate(10, duration=0.5, repeat='indefinite')"</span><span class="p">)</span>
             <span class="n">scene</span><span class="o">.</span><span class="n">attach</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">function</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
             <span class="k">return</span> <span class="bp">self</span>
 
@@ -669,10 +669,10 @@
             <span class="k">pass</span>
         <span class="k">return</span> <span class="n">attach</span>
 
-<div class="viewcode-block" id="Motion.apply">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.apply">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">Motion</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="n">Motion</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">args</span><span class="p">,</span>
-              <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
+<div class="viewcode-block" id="Motion.pipe">
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.pipe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pipe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">Motion</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="n">Motion</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">args</span><span class="p">,</span>
+             <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Run an animation function on this element: ``function(self, *args, **kwargs)``.</span>
 
 <span class="sd">        Typed with the function's own parameters, so editors complete and check its options. The</span>
@@ -695,9 +695,9 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; def lift(motion: svg.Motion, *, height: float = 8) -&gt; svg.Motion:</span>
-<span class="sd">        ...     return motion.move_by(0, -height)</span>
+<span class="sd">        ...     return motion.translate(0, -height)</span>
 <span class="sd">        &gt;&gt;&gt; dot = svg.circle(0, 0, 2)</span>
-<span class="sd">        &gt;&gt;&gt; dot.animate.apply(lift, height=3).fade_in().element is dot</span>
+<span class="sd">        &gt;&gt;&gt; dot.animate.pipe(lift, height=3).fade_in().element is dot</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="n">function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -706,7 +706,7 @@
 
 <div class="viewcode-block" id="Motion.tween">
 <a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.tween">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">tween</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tween</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
               <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Change any attribute from *start* to *end* (numbers, lengths, colors, lists).</span>
 
@@ -722,7 +722,7 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; dot = svg.circle(10, 10, 5)</span>
-<span class="sd">        &gt;&gt;&gt; _ = dot.animate.tween("r", 5, 9, 1)</span>
+<span class="sd">        &gt;&gt;&gt; _ = dot.animate.tween("r", 5, 9, duration=1)</span>
 <span class="sd">        &gt;&gt;&gt; dot.children[-1].get("to")</span>
 <span class="sd">        9</span>
 <span class="sd">        """</span>
@@ -735,17 +735,17 @@
                                  <span class="o">**</span><span class="n">timing</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span> <span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="p">,</span> <span class="n">ease</span><span class="p">)))</span></div>
 
 
-<div class="viewcode-block" id="Motion.show">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.show">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
+<div class="viewcode-block" id="Motion.appear">
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.appear">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">appear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Hidden until *at* seconds, then shown at once."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"visibility"</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">Set</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"visibility"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"visible"</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">at</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"freeze"</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="Motion.hide">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.hide">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">hide</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
+<div class="viewcode-block" id="Motion.disappear">
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.disappear">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">disappear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Shown until *at* seconds, then hidden at once."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">Set</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"visibility"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"hidden"</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">at</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"freeze"</span><span class="p">))</span></div>
 
@@ -759,7 +759,7 @@
         <span class="n">own</span> <span class="o">=</span> <span class="n">_opacity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">1.0</span>
         <span class="k">if</span> <span class="n">begin</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">own</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">own</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
                           <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">)</span></div>
 
 
@@ -769,7 +769,7 @@
                  <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Opacity from the element's own opacity (1 when it has none) to 0."""</span>
         <span class="n">duration</span><span class="p">,</span> <span class="n">ease</span> <span class="o">=</span> <span class="n">motion_defaults</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">ease</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="n">_opacity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="n">_opacity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">begin</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="n">repeat</span><span class="p">,</span> <span class="n">freeze</span><span class="o">=</span><span class="n">freeze</span><span class="p">,</span>
                           <span class="n">ease</span><span class="o">=</span><span class="n">ease</span><span class="p">)</span></div>
 </div>
 
@@ -780,7 +780,7 @@
 <span class="k">for</span> <span class="n">_presets</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Motion</span><span class="p">,</span> <span class="n">RevealPresets</span><span class="p">,</span> <span class="n">ChangePresets</span><span class="p">,</span> <span class="n">TransformPresets</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">_name</span><span class="p">,</span> <span class="n">_member</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">_presets</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">MOTION_HELPERS</span> <span class="ow">and</span> <span class="nb">callable</span><span class="p">(</span><span class="n">_member</span><span class="p">):</span>
-            <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">add_builtin</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[..., Motion | None]"</span><span class="p">,</span> <span class="n">_member</span><span class="p">))</span>
+            <span class="n">ANIMATIONS</span><span class="o">.</span><span class="n">_add_builtin</span><span class="p">(</span><span class="n">_name</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[..., Motion | None]"</span><span class="p">,</span> <span class="n">_member</span><span class="p">))</span>
 </pre></div>
         </article>
       </div>
@@ -813,13 +813,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

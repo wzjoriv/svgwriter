@@ -17,7 +17,7 @@ import svgwriter as svg
 
 @svg.controls(
     size=svg.widgets.Slider(10, 80, label="size", format="{:.0f}px"),
-    color=svg.widgets.Swatches(["#0ea5e9", "#f43f5e", "#22c55e"]),
+    color=svg.widgets.SwatchPicker(["#0ea5e9", "#f43f5e", "#22c55e"]),
     shape=svg.widgets.Segmented(["box", "dot"]),
     outline=svg.widgets.Toggle(),
 )
@@ -35,17 +35,17 @@ badge(size=60, shape="dot")
 
 | Control | Value | Input |
 | --- | --- | --- |
-| `Slider(min, max, step=None, value=None)` | a number (`IntSlider` for whole numbers) | a slider with a readout |
+| `Slider(min, max, step=None, value=None)` | a number (`integer=True` for whole numbers) | a slider with a readout |
 | `RangeSlider(min, max)` | a `(low, high)` pair | a slider with two handles |
-| `Number(value, min=, max=)` | a typed-in number | a number field |
-| `Toggle(value=None)`, `Checkbox` | `True` or `False` | a switch, a box |
+| `NumberInput(value, min=, max=)` | a typed-in number | a number field |
+| `Toggle(value=None)` | `True` or `False` | a switch |
 | `Segmented(options)` | one option | a row of buttons, every label visible (a menu past six) |
 | `Dropdown(options)` | one option | a menu showing only the chosen label |
-| `Swatches(colors)` | one of the colors, as given | color chips, no text (labels as tooltips) |
+| `SwatchPicker(colors)` | one of the colors, as given | color chips, no text (labels as tooltips) |
 | `MultiSelect(options)` | a tuple of options | a list to pick from |
 | `ColorPicker(value=None)` | a `svg.Color` | a color picker |
-| `ThemeChoice()` | a `svg.Theme` from the project's `[themes]` | a row of buttons with the theme names |
-| `Text(value=None)` | a string | a text field |
+| `ThemePicker()` | a `svg.Theme` from the project's `[themes]` | a row of buttons with the theme names |
+| `TextInput(value=None)` | a string | a text field |
 
 Options are a list, or a `{label: value}` mapping when the shown label differs from the value. Every
 control takes `label=`; numeric ones also take `units=` and `format=` for the readout. A length unit
@@ -54,7 +54,7 @@ control takes `label=`; numeric ones also take `units=` and `format=` for the re
 option, off, black or empty text.
 
 **Which picker for one choice:** `Segmented` for two to six short labels you want seen at once (`light /
-dark`, `S M L`); `Dropdown` for long lists (layouts, fonts, data sets) where buttons would wrap; `Swatches`
+dark`, `S M L`); `Dropdown` for long lists (layouts, fonts, data sets) where buttons would wrap; `SwatchPicker`
 for a fixed palette, where the color itself is the label; `ColorPicker` for any color at all.
 
 ### Defaults live in the function
@@ -69,7 +69,7 @@ import svgwriter as svg
 def ring(doc, size=40, glow=False, ink="#0ea5e9"):
     doc.circle(50, 50, size, fill=ink)       # ink arrives as a svg.Color
 
-print({name: c.initial for name, c in svg.widgets.controls_of(ring).items()})
+print({name: c.initial for name, c in svg.explore(ring, backend=svg.widgets.Recorder()).controls.items()})
 ```
 
 A control may still give `value=` (a parameter without a default needs one). If the parameter has a
@@ -77,7 +77,7 @@ default as well, the two must agree; a mismatch raises a `ValueError` naming bot
 decorated. Shorthands that are values themselves (`True`, `"#ff0000"`, `"Title"`) count as a given value.
 
 `ColorPicker` hands the function a `svg.Color`, so `ink.shade(0.2)` or `ink.readable()` work at once; the
-form, the readout and `.code()` show `#rrggbb`. `Swatches` passes its options exactly as given (give it
+form, the readout and `.code()` show `#rrggbb`. `SwatchPicker` passes its options exactly as given (give it
 `svg.Color` values to receive colors), and matches values by color, so `"#f00"` selects a `"red"` swatch.
 
 Shorthands stand in for controls, as in the table below; `svg.widgets.control(spec)` shows what one
@@ -85,14 +85,14 @@ becomes.
 
 | Shorthand | Control |
 | --- | --- |
-| `(0, 10)`, `(0, 1, 0.05)` | `Slider` (`IntSlider` when every number is an int) |
+| `(0, 10)`, `(0, 1, 0.05)` | `Slider` (`integer=True` when every number is an int) |
 | `(svg.mm(0), svg.mm(20))`, `svg.mm(5)` | `Slider` in millimeters |
 | `40`, `0.5` | a slider from 0 to twice the value |
 | `True`, `False` | `Toggle` |
 | `"#ff6347"`, a `svg.Color` | `ColorPicker` |
-| any other string | `Text` |
+| any other string | `TextInput` |
 | `["a", "b"]` | `Segmented` with up to four options, `Dropdown` with more |
-| `["#f00", "#0f0"]` | `Swatches` |
+| `["#f00", "#0f0"]` | `SwatchPicker` |
 
 ```python
 import svgwriter as svg
@@ -229,7 +229,7 @@ import svgwriter as svg
 
 grow = svg.sweep(badge, size=(10, 80), color=["#0ea5e9", "#f43f5e"], duration=2, fps=12, ease="ease-in-out")
 print(grow.values_at(1.0))
-grow.at(1.0)              # the drawing half way through
+grow.snapshot(1.0)              # the drawing half way through
 grow.save("badge.svg")    # baked SMIL: plays in a browser
 grow.save("badge.gif")    # frame by frame, no ffmpeg needed
 # grow.save("badge.mp4")  # through ffmpeg; .pptx works as well

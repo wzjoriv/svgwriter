@@ -7,13 +7,13 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Projects - svgwriter 2.40.0</title>
+        <title>Projects - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=42988c28" />
     
     
 
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -212,7 +212,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -228,10 +227,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -633,7 +633,7 @@ table holds settings of other tools and is ignored, as in <code class="docutils 
 <p><code class="docutils literal notranslate"><span class="pre">[themes]</span></code> names the looks a project offers. Each value is a theme file or a registered theme name, and a
 variant file can <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">&quot;theme.toml&quot;</span></code> to hold only what differs (see
 <a class="reference internal" href="themes.html#theme-files"><span class="std std-ref">Theme files</span></a>). <code class="docutils literal notranslate"><span class="pre">project.theme</span></code> is the default look (the manifest’s <code class="docutils literal notranslate"><span class="pre">project.theme</span></code>,
-else the first entry) and <code class="docutils literal notranslate"><span class="pre">project.themes[&quot;dark&quot;]</span></code> any other. <code class="docutils literal notranslate"><span class="pre">svg.widgets.ThemeChoice()</span></code> offers them as a
+else the first entry) and <code class="docutils literal notranslate"><span class="pre">project.themes[&quot;dark&quot;]</span></code> any other. <code class="docutils literal notranslate"><span class="pre">svg.widgets.ThemePicker()</span></code> offers them as a
 control, handing the page function the chosen <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -645,7 +645,7 @@ control, handing the page function the chosen <code class="docutils literal notr
 <span class="n">kit</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"kit"</span><span class="p">)</span>
 
 <span class="k">with</span> <span class="n">kit</span><span class="p">:</span>    <span class="c1"># main.py needs no `with`: builds and the preview make their project current</span>
-    <span class="nd">@svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ThemeChoice</span><span class="p">())</span>
+    <span class="nd">@svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ThemePicker</span><span class="p">())</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">page</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">theme</span>
@@ -705,7 +705,7 @@ document stays free of hidden configuration, and only <code class="docutils lite
 <td><p>One page each, named by its key: <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;key&gt;.svg</span></code>; a page function may return a document of its own size</p></td>
 </tr>
 <tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class (or a list)</p></td>
-<td><p>GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with <code class="docutils literal notranslate"><span class="pre">update</span></code> and per-frame animations baked into SMIL, <code class="docutils literal notranslate"><span class="pre">mp4</span></code>/<code class="docutils literal notranslate"><span class="pre">webm</span></code>/<code class="docutils literal notranslate"><span class="pre">mov</span></code> through ffmpeg</p></td>
+<td><p>GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with <code class="docutils literal notranslate"><span class="pre">step</span></code> and per-frame animations baked into SMIL, <code class="docutils literal notranslate"><span class="pre">mp4</span></code>/<code class="docutils literal notranslate"><span class="pre">webm</span></code>/<code class="docutils literal notranslate"><span class="pre">mov</span></code> through ffmpeg</p></td>
 </tr>
 </tbody>
 </table>
@@ -743,7 +743,7 @@ ended; <code class="docutils literal notranslate"><span class="pre">png</span> <
 <td><p>pptx, pdf</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">animation</span></code> <img alt="" src="../_images/animation.png" /></p></td>
-<td><p>a <code class="docutils literal notranslate"><span class="pre">Scene</span></code> in <code class="docutils literal notranslate"><span class="pre">scenes/intro.py</span></code>: a fading title, staggered <code class="docutils literal notranslate"><span class="pre">rise</span></code> dots and a bar grown in <code class="docutils literal notranslate"><span class="pre">update</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Scene</span></code> in <code class="docutils literal notranslate"><span class="pre">scenes/intro.py</span></code>: a fading title, staggered <code class="docutils literal notranslate"><span class="pre">rise</span></code> dots and a bar grown in <code class="docutils literal notranslate"><span class="pre">step</span></code></p></td>
 <td><p>gif, svg</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">social</span></code> <img alt="" src="../_images/social.png" /></p></td>
@@ -802,7 +802,7 @@ notebook needs the <code class="docutils literal notranslate"><span class="pre">
 PowerPoint slides read back as drawings.</p>
 <p>Page functions can be tried without building: <code class="docutils literal notranslate"><span class="pre">project.draw(build,</span> <span class="pre">theme=&quot;dark&quot;)</span></code> draws one on a page
 of the project’s size in its theme, taking control values as the live preview does (a theme name for a
-<code class="docutils literal notranslate"><span class="pre">ThemeChoice</span></code>, a color for a <code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code>), and returns the document, which shows itself in a
+<code class="docutils literal notranslate"><span class="pre">ThemePicker</span></code>, a color for a <code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code>), and returns the document, which shows itself in a
 notebook. <code class="docutils literal notranslate"><span class="pre">project.explore(build)</span></code> puts the same drawing beside a live panel of its controls.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># project = svg.Project.load()</span>
 <span class="c1"># project.explore(build)                    # a panel of every control</span>
@@ -815,7 +815,7 @@ notebook. <code class="docutils literal notranslate"><span class="pre">project.e
 <h2>Animations and components of your own<a class="headerlink" href="#animations-and-components-of-your-own" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">animations/</span></code> folder holds animation presets made with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> (see
 <a class="reference internal" href="animation.html#presets-of-your-own"><span class="std std-ref">the animation guide</span></a>); importing the package registers them, so
-<code class="docutils literal notranslate"><span class="pre">element.animate.rise()</span></code> works anywhere in the project, and <code class="docutils literal notranslate"><span class="pre">element.animate.apply(rise,</span> <span class="pre">height=8)</span></code> calls
+<code class="docutils literal notranslate"><span class="pre">element.animate.rise()</span></code> works anywhere in the project, and <code class="docutils literal notranslate"><span class="pre">element.animate.pipe(rise,</span> <span class="pre">height=8)</span></code> calls
 one with typed options. <code class="docutils literal notranslate"><span class="pre">components/</span></code> holds plain functions that take options and return what they made,
 styled by theme roles so they follow <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>.</p>
 </section>
@@ -982,13 +982,13 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=ad9f9011"></script>
+    <script src="../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

@@ -64,7 +64,7 @@ doc.add(Sticker("tomato"))
 ```
 
 A **converter** covers what `__svgwriter__` cannot: types you don't own (matplotlib figures, PIL images,
-networkx graphs, ...), objects made from a document (`doc.to(name)`), and live targets drawn on
+networkx graphs, ...), objects made from a document (`doc.to_object(name)`), and live targets drawn on
 (`doc.draw_on(target)`). Override `reads` with `read` to take an object in, `to` to make one:
 
 ```python
@@ -124,7 +124,7 @@ svg.registry.converter.unregister("plotter")
 ```python
 @svg.registry.renderer(name="flat")
 def flat(document: svg.Document, seconds: float) -> bytes:
-    return document.at(seconds).export("png")
+    return document.snapshot(seconds).export("png")
 
 
 # svgwriter animate scene.py --renderer flat

@@ -12,7 +12,7 @@ pixels = doc.rasterize()                          # float32 RGBA in 0..1, shape 
 hires = doc.rasterize(scale=4)                    # (400, 800, 4)
 thumb = doc.rasterize(pixels=(64, 64), padding=10)  # exact size, drawing fitted and centered
 flat = doc.rasterize(background="white")
-png = doc.render_png(scale=2)
+png = doc.export("png", scale=2)
 ```
 
 Single elements render on their own, over their stroke-inclusive bounds:

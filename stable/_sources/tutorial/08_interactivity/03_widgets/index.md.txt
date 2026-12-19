@@ -54,7 +54,7 @@ card()
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Widgets
 :width: 174px
 :align: center
 ```
@@ -88,7 +88,7 @@ suits
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Widgets
 :width: 480px
 :align: center
 ```
@@ -104,7 +104,7 @@ sweep
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Widgets
 :width: 174px
 :align: center
 ```
@@ -123,7 +123,7 @@ LABELS = ["C", "±", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", 
     width=svg.widgets.Slider(220, 400, step=10),
     padding=svg.widgets.Slider(8, 40, step=1),
     gap=svg.widgets.Slider(2, 20, step=1, label="key gap"),
-    number=svg.widgets.Text(),
+    number=svg.widgets.TextInput(),
 )
 def calculator(width: float = 260, padding: float = 16, gap: float = 8, number: str = "1,234.5") -> svg.Document:
     """The lesson 6.1 calculator, sized by *width* and spaced by *padding* and *gap*."""
@@ -131,13 +131,13 @@ def calculator(width: float = 260, padding: float = 16, gap: float = 8, number: 
     for label in LABELS:
         role = "accent" if label in OPERATORS else "box"
         keys.append(svg.VStack(svg.text(label, font_size=20).as_role("text"), padding=(12, 16), align="center",
-                               fill=role, radius=10))
+                               fill=role, corner_radius=10))
     keypad = svg.Grid(*keys, columns=4, gap=gap)
     keypad.span(keys[LABELS.index("0")], columns=2)
     display = svg.HStack(svg.Spacer(), svg.text(number, font_size=32).as_role("title"), padding=(10, 14),
-                         fill="surface", radius=10)
+                         fill="surface", corner_radius=10)
     card = svg.VStack(display, keypad, gap=12, padding=padding, align="stretch", width=width,
-                      fill="background", radius=20)
+                      fill="background", corner_radius=20)
     doc = svg.Document(theme="dark")
     doc += card
     return doc
@@ -148,7 +148,7 @@ calculator()
 ```
 
 ```{image} outputs/11-1.png
-:alt: Output of cell 11
+:alt: Figure 4 of Widgets
 :width: 260px
 :align: center
 ```

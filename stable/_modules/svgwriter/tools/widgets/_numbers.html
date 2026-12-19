@@ -6,13 +6,13 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.tools.widgets._numbers - svgwriter 2.40.0</title>
+        <title>svgwriter.tools.widgets._numbers - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -211,7 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -227,10 +226,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -442,7 +442,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SLIDER_STEPS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._control</span><span class="w"> </span><span class="kn">import</span> <span class="n">Control</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"IntSlider"</span><span class="p">,</span> <span class="s2">"Number"</span><span class="p">,</span> <span class="s2">"RangeSlider"</span><span class="p">,</span> <span class="s2">"Slider"</span><span class="p">,</span> <span class="s2">"length_unit"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"NumberInput"</span><span class="p">,</span> <span class="s2">"RangeSlider"</span><span class="p">,</span> <span class="s2">"Slider"</span><span class="p">,</span> <span class="s2">"length_unit"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">length_unit</span><span class="p">(</span><span class="n">units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -550,6 +550,8 @@
 <span class="sd">        drawing function receive a :class:`~svgwriter.Length` in that unit. Defaults to None.</span>
 <span class="sd">    format : str, optional</span>
 <span class="sd">        A format spec for the readout (``".1f"``, ``"{:.0f}°"``). Defaults to None (``:g``).</span>
+<span class="sd">    integer : bool, optional</span>
+<span class="sd">        Whole numbers only; the step defaults to 1. Defaults to False.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -558,7 +560,6 @@
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
-<span class="sd">    IntSlider : Whole numbers.</span>
 <span class="sd">    RangeSlider : A pair of numbers.</span>
 
 <span class="sd">    Examples</span>
@@ -569,14 +570,18 @@
 <span class="sd">    (180.0, '120°')</span>
 <span class="sd">    &gt;&gt;&gt; svg.widgets.Slider(0, 10, units="mm").argument(2.5)</span>
 <span class="sd">    Length(value=2.5, unit=&lt;Unit.MM: 'mm'&gt;)</span>
+<span class="sd">    &gt;&gt;&gt; svg.widgets.Slider(1, 12, integer=True).initial</span>
+<span class="sd">    6</span>
 <span class="sd">    """</span>
 
     <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Length</span>
     <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Length</span>
     <span class="n">step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Length</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">integer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_integer"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
         <span class="n">_range</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_default</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
@@ -588,36 +593,6 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bounded</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 </div>
-
-
-
-<div class="viewcode-block" id="IntSlider">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.IntSlider">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">IntSlider</span><span class="p">(</span><span class="n">Slider</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A whole number between two ends; the step defaults to 1.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    min, max : int</span>
-<span class="sd">        The ends.</span>
-<span class="sd">    step : int, optional</span>
-<span class="sd">        The increment. Defaults to 1.</span>
-<span class="sd">    value : int, optional</span>
-<span class="sd">        The starting value. Defaults to the middle, rounded down.</span>
-
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    Slider : Any number.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.widgets.IntSlider(1, 12).initial</span>
-<span class="sd">    6</span>
-<span class="sd">    """</span>
-
-    <span class="n">_integer</span> <span class="o">=</span> <span class="kc">True</span></div>
 
 
 
@@ -672,10 +647,10 @@
 
 
 
-<div class="viewcode-block" id="Number">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Number">[docs]</a>
+<div class="viewcode-block" id="NumberInput">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.NumberInput">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Number</span><span class="p">(</span><span class="n">_Numeric</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NumberInput</span><span class="p">(</span><span class="n">_Numeric</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A typed-in number, optionally bounded; whole numbers when `value` is an int.</span>
 
 <span class="sd">    Parameters</span>
@@ -690,7 +665,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; count = svg.widgets.Number(5, min=1)</span>
+<span class="sd">    &gt;&gt;&gt; count = svg.widgets.NumberInput(5, min=1)</span>
 <span class="sd">    &gt;&gt;&gt; count.check(8), count.text(8)</span>
 <span class="sd">    (8, '8')</span>
 <span class="sd">    """</span>
@@ -703,14 +678,14 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_integer"</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">))</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">min</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number needs min &lt; max, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"NumberInput needs min &lt; max, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_default</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span>
 
-<div class="viewcode-block" id="Number.check">
-<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.Number.check">[docs]</a>
+<div class="viewcode-block" id="NumberInput.check">
+<a class="viewcode-back" href="../../../../reference/widgets.html#svgwriter.tools.widgets.NumberInput.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bounded</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 </div>
@@ -747,13 +722,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

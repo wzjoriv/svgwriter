@@ -41,7 +41,7 @@ here as a small picture with `rasterize`; the saved files hold the real points.
 ticks = np.arange(50, 500, 50)
 plot.line(40, 370, 480, 370, stroke="#333")
 plot.add(svg.batch.lines(ticks, 370, ticks, 376, stroke="#333"))
-plot.add(svg.batch.texts([str(t) for t in ticks], ticks, 390, font_size=10, text_anchor="middle", fill="#333"))
+plot.add(svg.batch.texts([str(t) for t in ticks], x=ticks, y=390, font_size=10, text_anchor="middle", fill="#333"))
 plot.save("05_scatter.svg")
 plot.save("05_scatter.png")
 svg.Image(plot.rasterize(scale=0.4))

@@ -6,13 +6,13 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.components - svgwriter 2.40.0</title>
+        <title>svgwriter.library.components - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -211,7 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -227,10 +226,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -447,7 +447,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">builtins</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPONENTS</span><span class="p">,</span> <span class="n">FunctionComponent</span><span class="p">,</span> <span class="n">component</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPONENTS</span><span class="p">,</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">browsing</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -491,6 +491,14 @@
 
         <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span> <span class="o">...</span>
 
+    <span class="k">class</span><span class="w"> </span><span class="nc">_FormatsComponents</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The built-in components under ``formats.``."""</span>
+
+        <span class="n">pptx_text</span><span class="p">:</span> <span class="n">Any</span>
+        <span class="n">PptxText</span><span class="p">:</span> <span class="n">Any</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span> <span class="o">...</span>
+
     <span class="k">class</span><span class="w"> </span><span class="nc">_Scene3DComponents</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The built-in components under ``scene3d.``."""</span>
 
@@ -502,16 +510,12 @@
     <span class="n">Arc</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arc</span><span class="p">]</span>
     <span class="n">arrow</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arrow</span><span class="p">]</span>
     <span class="n">Arrow</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arrow</span><span class="p">]</span>
-    <span class="n">box</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Box</span><span class="p">]</span>
-    <span class="n">Box</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Box</span><span class="p">]</span>
     <span class="n">callout</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Callout</span><span class="p">]</span>
     <span class="n">Callout</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Callout</span><span class="p">]</span>
     <span class="n">cascade</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Cascade</span><span class="p">]</span>
     <span class="n">Cascade</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Cascade</span><span class="p">]</span>
     <span class="n">cross</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Cross</span><span class="p">]</span>
     <span class="n">Cross</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Cross</span><span class="p">]</span>
-    <span class="n">dashed_line</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-    <span class="n">dot</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
     <span class="n">gear</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Gear</span><span class="p">]</span>
     <span class="n">Gear</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Gear</span><span class="p">]</span>
     <span class="n">grid</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Grid</span><span class="p">]</span>
@@ -520,9 +524,8 @@
     <span class="n">Heart</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Heart</span><span class="p">]</span>
     <span class="n">hstack</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">HStack</span><span class="p">]</span>
     <span class="n">HStack</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">HStack</span><span class="p">]</span>
-    <span class="n">outline</span><span class="p">:</span> <span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">FunctionComponent</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-    <span class="n">pptx_text</span><span class="p">:</span> <span class="n">Any</span>
-    <span class="n">PptxText</span><span class="p">:</span> <span class="n">Any</span>
+    <span class="n">overlay</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Overlay</span><span class="p">]</span>
+    <span class="n">Overlay</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">Overlay</span><span class="p">]</span>
     <span class="n">regular_polygon</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">RegularPolygon</span><span class="p">]</span>
     <span class="n">RegularPolygon</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">RegularPolygon</span><span class="p">]</span>
     <span class="n">rounded_rect</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">RoundedRect</span><span class="p">]</span>
@@ -540,11 +543,12 @@
     <span class="n">wave</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Wave</span><span class="p">]</span>
     <span class="n">Wave</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Wave</span><span class="p">]</span>
     <span class="n">charts</span><span class="p">:</span> <span class="n">_ChartsComponents</span>
+    <span class="n">formats</span><span class="p">:</span> <span class="n">_FormatsComponents</span>
     <span class="n">scene3d</span><span class="p">:</span> <span class="n">_Scene3DComponents</span>
 <span class="c1"># -- end of built-in component names</span>
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ComponentGroup"</span><span class="p">,</span> <span class="s2">"FunctionComponent"</span><span class="p">,</span> <span class="s2">"categories"</span><span class="p">,</span> <span class="s2">"component"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"categories"</span><span class="p">,</span> <span class="s2">"component"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"swatches"</span><span class="p">]</span>
 
 <span class="n">_UNSORTED</span> <span class="o">=</span> <span class="s2">"other"</span>
 <span class="sd">"""The category of components that declare none."""</span>
@@ -650,8 +654,8 @@
         <span class="k">if</span> <span class="s2">"."</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">entry</span> <span class="ow">and</span> <span class="n">_key</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span> <span class="o">==</span> <span class="n">_key</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">entry</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">local</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">ComponentGroup</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
-    <span class="k">raise</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">missing</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_ComponentGroup</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">_missing</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_listing</span><span class="p">(</span><span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -673,9 +677,7 @@
     <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="ComponentGroup">
-<a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.ComponentGroup">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ComponentGroup</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_ComponentGroup</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The components under a dotted prefix (``svg.components.charts``): read them as attributes.</span>
 
 <span class="sd">    Parameters</span>
@@ -706,8 +708,7 @@
         <span class="k">return</span> <span class="n">_listing</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;components </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="si">}</span><span class="s2">.*: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_listing</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="p">))</span><span class="si">}</span><span class="s2">&gt;"</span></div>
-
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;components </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="si">}</span><span class="s2">.*: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_listing</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="p">))</span><span class="si">}</span><span class="s2">&gt;"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -752,13 +753,13 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

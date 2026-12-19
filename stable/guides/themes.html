@@ -7,13 +7,13 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Themes - svgwriter 2.40.0</title>
+        <title>Themes - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=42988c28" />
     
     
 
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -212,7 +212,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -228,10 +227,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -451,7 +451,7 @@ decides how each role looks. Changing the theme restyles the whole drawing.</p>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>          <span class="c1"># builder shapes carry roles already</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">arrow</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">67</span><span class="p">)</span>
 
-<span class="n">dark</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                                  <span class="c1"># a still of the dark one, to compare</span>
+<span class="n">dark</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                                  <span class="c1"># a still of the dark one, to compare</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="s2">"paper"</span>                               <span class="c1"># restyle everything</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()[:</span><span class="mi">200</span><span class="p">])</span>
 </pre></div>
@@ -504,7 +504,7 @@ values in its inline <code class="docutils literal notranslate"><span class="pre
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">style=</span></code> on the element</p></td>
 <td><p>yes</p></td>
 </tr>
-<tr class="row-odd"><td><p>a fallback a library builder writes for viewers without the sheet (<code class="docutils literal notranslate"><span class="pre">svg.paths.outline</span></code> writes <code class="docutils literal notranslate"><span class="pre">stroke=&quot;black&quot;</span></code>)</p></td>
+<tr class="row-odd"><td><p>a fallback a library builder writes for viewers without the sheet (<code class="docutils literal notranslate"><span class="pre">svg.paths.dashed_line</span></code> writes <code class="docutils literal notranslate"><span class="pre">stroke=&quot;black&quot;</span></code>)</p></td>
 <td><p>no: the role restyles it</p></td>
 </tr>
 <tr class="row-even"><td><p>a plain attribute in a file read with <code class="docutils literal notranslate"><span class="pre">Document.open</span></code></p></td>
@@ -516,6 +516,11 @@ values in its inline <code class="docutils literal notranslate"><span class="pre
 <p>To let the theme decide again, remove the value: <code class="docutils literal notranslate"><span class="pre">el.fill</span> <span class="pre">=</span> <span class="pre">None</span></code>.</p>
 <p>Builder presets work the same way: <code class="docutils literal notranslate"><span class="pre">svg.paths.star(...,</span> <span class="pre">fill=&quot;gold&quot;)</span></code> keeps its gold fill and takes the
 rest of the <code class="docutils literal notranslate"><span class="pre">shape</span></code> role.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> of a defined element with a role works the same way: each copy takes the role, and a copy’s own
+values win. <code class="docutils literal notranslate"><span class="pre">doc.use(star,</span> <span class="pre">(10,</span> <span class="pre">10),</span> <span class="pre">fill=&quot;red&quot;)</span></code> draws a red star while plain uses of the same definition
+stay themed; a value set on the definition itself still wins for every copy. svgwriter writes this by
+moving the role onto each <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> and letting the definition inherit the properties it leaves to the role.
+Roles with an effect, a path effect or properties that do not inherit (<code class="docutils literal notranslate"><span class="pre">opacity</span></code>) stay on the definition.</p>
 </section>
 </section>
 <section id="standard-roles">
@@ -792,7 +797,7 @@ document is written:</p>
 </div>
 <p>Presets that leave colors to the theme work the same way outside roles: <code class="docutils literal notranslate"><span class="pre">svg.gradients.theme()</span></code>,
 <code class="docutils literal notranslate"><span class="pre">svg.gradients.blend()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.gradients.mesh()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters.duotone()</span></code> and effects such as <code class="docutils literal notranslate"><span class="pre">neon</span></code>, <code class="docutils literal notranslate"><span class="pre">glass</span></code> or
-<code class="docutils literal notranslate"><span class="pre">embossed</span></code> remember that they read the theme, and a document with another palette rebuilds them from its own
+<code class="docutils literal notranslate"><span class="pre">embossed_metal</span></code> remember that they read the theme, and a document with another palette rebuilds them from its own
 when it is written. A gradient made outside any <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block is dark in a dark document:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -1160,7 +1165,7 @@ Derived values follow their sources: replacing <code class="docutils literal not
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">saturate(c,</span> <span class="pre">amount)</span></code>, <code class="docutils literal notranslate"><span class="pre">desaturate(c,</span> <span class="pre">amount)</span></code></p></td>
 <td><p>HSL saturation raised or lowered</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hue_shift(c,</span> <span class="pre">degrees)</span></code>, <code class="docutils literal notranslate"><span class="pre">complement(c)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hue_rotate(c,</span> <span class="pre">degrees)</span></code>, <code class="docutils literal notranslate"><span class="pre">complement(c)</span></code></p></td>
 <td><p>hue turned by <code class="docutils literal notranslate"><span class="pre">degrees</span></code>, or by 180</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grayscale(c)</span></code>, <code class="docutils literal notranslate"><span class="pre">invert(c)</span></code></p></td>
@@ -1325,7 +1330,7 @@ so threads and async tasks each keep their own; outside any block the default is
 </section>
 <section id="theme-files">
 <h2>Theme files<a class="headerlink" href="#theme-files" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">theme.save(path)</span></code> writes TOML and <code class="docutils literal notranslate"><span class="pre">svg.Theme.load(path)</span></code> reads it. A file extends a registered theme
+<p><code class="docutils literal notranslate"><span class="pre">theme.save(path)</span></code> writes TOML and <code class="docutils literal notranslate"><span class="pre">svg.Theme.open(path)</span></code> reads it. A file extends a registered theme
 (<code class="docutils literal notranslate"><span class="pre">light</span></code> unless <code class="docutils literal notranslate"><span class="pre">extends</span></code> says otherwise) and holds only literals, references and
 <a class="reference internal" href="#expressions">expressions</a>; nothing in it runs.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"night"</span>
@@ -1356,7 +1361,7 @@ files, relative to the theme file, loaded as an <code class="docutils literal no
 <p><code class="docutils literal notranslate"><span class="pre">extends</span></code> may also name another theme file: a value ending in <code class="docutils literal notranslate"><span class="pre">.toml</span></code> is a path relative to the file
 that holds it, so a dark variant repeats nothing it shares with the main theme. Files chain (a file can
 extend a file that extends <code class="docutils literal notranslate"><span class="pre">paper</span></code>), and a cycle is an error naming every file in it. Only
-<code class="docutils literal notranslate"><span class="pre">svg.Theme.load</span></code> reads such files, since <code class="docutils literal notranslate"><span class="pre">from_toml</span></code> has no folder to resolve against.</p>
+<code class="docutils literal notranslate"><span class="pre">svg.Theme.open</span></code> reads such files, since <code class="docutils literal notranslate"><span class="pre">from_toml</span></code> has no folder to resolve against.</p>
 <p><code class="docutils literal notranslate"><span class="pre">extends</span></code> also takes a list, applied in order with later entries winning: <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">[&quot;dark&quot;,</span> <span class="pre">&quot;roles.toml&quot;]</span></code>
 starts from <code class="docutils literal notranslate"><span class="pre">dark</span></code>, then lays <code class="docutils literal notranslate"><span class="pre">roles.toml</span></code> (a built-in theme name or a <code class="docutils literal notranslate"><span class="pre">.toml</span></code> path relative to the file)
 over it. A listed file contributes only what it sets (and what it extends itself), so a file holding just
@@ -1487,13 +1492,13 @@ new keys change. A theme built directly with <code class="docutils literal notra
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=ad9f9011"></script>
+    <script src="../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

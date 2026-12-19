@@ -7,13 +7,13 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Documents - svgwriter 2.40.0</title>
+        <title>Documents - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=42988c28" />
     
     
 
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -212,7 +212,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -228,10 +227,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -549,7 +549,7 @@ batch with <code class="docutils literal notranslate"><span class="pre">sort(key
 <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;metadata&gt;</span></code>), so <code class="docutils literal notranslate"><span class="pre">to_back()</span></code> never moves anything in front of the definitions. In a layout
 group (<code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, …), these methods change only the drawing order: the child keeps
 its place in the row or grid, and the frame’s background stays behind everything. Use
-<code class="docutils literal notranslate"><span class="pre">stack.move(child,</span> <span class="pre">index)</span></code> to change the place (see the <a class="reference internal" href="layout.html"><span class="std std-doc">layout guide</span></a>). Moving an element
+<code class="docutils literal notranslate"><span class="pre">stack.reorder(child,</span> <span class="pre">index)</span></code> to change the place (see the <a class="reference internal" href="layout.html"><span class="std std-doc">layout guide</span></a>). Moving an element
 that has no parent, or swapping an element with one it contains, raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
 </section>
 <section id="definitions">
@@ -638,7 +638,7 @@ and geopandas geometries are drawn as shapes (see <a class="reference internal" 
 </section>
 <section id="out-to-python-objects">
 <h3>Out to Python objects<a class="headerlink" href="#out-to-python-objects" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">doc.to(name,</span> <span class="pre">**options)</span></code> goes the other way:</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc.to_object(name,</span> <span class="pre">**options)</span></code> goes the other way:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -647,19 +647,19 @@ and geopandas geometries are drawn as shapes (see <a class="reference internal" 
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;numpy&quot;,</span> <span class="pre">scale=2)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;numpy&quot;,</span> <span class="pre">scale=2)</span></code></p></td>
 <td><p>a float32 RGBA array (the options of <code class="docutils literal notranslate"><span class="pre">doc.rasterize</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;matplotlib&quot;)</span></code></p></td>
 <td><p>a new <code class="docutils literal notranslate"><span class="pre">Figure</span></code> sized to the document, the drawing on it as vector artists (needs matplotlib)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;pil&quot;)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;pil&quot;)</span></code></p></td>
 <td><p>a <code class="docutils literal notranslate"><span class="pre">PIL.Image</span></code> in RGBA (needs pillow)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;skia&quot;)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;skia&quot;)</span></code></p></td>
 <td><p>a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> recorded at the document’s size, to replay onto any skia canvas</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;,</span> <span class="pre">tolerance=0.1)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;,</span> <span class="pre">tolerance=0.1)</span></code></p></td>
 <td><p>one shapely geometry of every shape (needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[geo]</span></code>)</p></td>
 </tr>
 </tbody>
@@ -696,7 +696,7 @@ target does the drawing, so every target goes through the one method:</p>
 <span class="n">canvas</span> <span class="o">=</span> <span class="n">surface</span><span class="o">.</span><span class="n">getCanvas</span><span class="p">()</span>
 <span class="n">canvas</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">strip</span><span class="o">.</span><span class="n">draw_on</span><span class="p">(</span><span class="n">canvas</span><span class="p">)</span>
-<span class="n">picture</span> <span class="o">=</span> <span class="n">strip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"skia"</span><span class="p">)</span>                        <span class="c1"># the same drawing, recorded</span>
+<span class="n">picture</span> <span class="o">=</span> <span class="n">strip</span><span class="o">.</span><span class="n">to_object</span><span class="p">(</span><span class="s2">"skia"</span><span class="p">)</span>                        <span class="c1"># the same drawing, recorded</span>
 </pre></div>
 </div>
 <p>On matplotlib axes, shapes become <code class="docutils literal notranslate"><span class="pre">PathPatch</span></code> artists with their fill, stroke, opacity, dashes, caps and
@@ -720,10 +720,10 @@ proportions on screen and centers it in the extent; <code class="docutils litera
 <a class="reference internal image-reference" href="../_images/guides-documents-12-0.svg"><img alt="What the code above draws" src="../_images/guides-documents-12-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;)</span></code> makes the figure for you: it is as large as the document (a physical size such as
+<p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;matplotlib&quot;)</span></code> makes the figure for you: it is as large as the document (a physical size such as
 <code class="docutils literal notranslate"><span class="pre">210</span> <span class="pre">*</span> <span class="pre">svg.mm</span></code> stays in inches, plain user units count 100 per inch) and the drawing sits on the figure itself,
 in figure fractions, with no axes (<code class="docutils literal notranslate"><span class="pre">fig.axes</span></code> is empty). It takes <code class="docutils literal notranslate"><span class="pre">keep_aspect=</span></code>, <code class="docutils literal notranslate"><span class="pre">zorder=</span></code>, <code class="docutils literal notranslate"><span class="pre">fallback=</span></code> and <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> like <code class="docutils literal notranslate"><span class="pre">draw_on</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">to_object</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"badge.pdf"</span><span class="p">)</span>                          <span class="c1"># vector</span>
 </pre></div>
 </div>
@@ -733,7 +733,7 @@ resolution). Text is drawn above the shapes with matplotlib’s fonts. Anything 
 named in one <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code>.</p>
 <p>Add a converter of your own by decorating a <code class="docutils literal notranslate"><span class="pre">svg.Converter</span></code> subclass with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.converter</span></code> (see
 <a class="reference internal" href="extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a>); one that overrides <code class="docutils literal notranslate"><span class="pre">draws_on(target)</span></code> and <code class="docutils literal notranslate"><span class="pre">draw_on(document,</span> <span class="pre">target,</span> <span class="pre">**options)</span></code>
-adds a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on</span></code>. For an element, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(element).to(&quot;pil&quot;)</span></code> makes a picture
+adds a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on</span></code>. For an element, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(element).to_object(&quot;pil&quot;)</span></code> makes a picture
 of just that element.</p>
 </section>
 <section id="your-own-classes">
@@ -773,7 +773,7 @@ can describe its own picture this way:</p>
 </section>
 <section id="matplotlib-both-ways">
 <h3>matplotlib, both ways<a class="headerlink" href="#matplotlib-both-ways" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;matplotlib&quot;)</span></code> makes a figure of a drawing, and <code class="docutils literal notranslate"><span class="pre">doc.draw_on(ax)</span></code> draws onto axes you already have
+<p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;matplotlib&quot;)</span></code> makes a figure of a drawing, and <code class="docutils literal notranslate"><span class="pre">doc.draw_on(ax)</span></code> draws onto axes you already have
 (see <a class="reference internal" href="#drawing-onto-targets">Drawing onto targets</a>), so svgwriter shapes can annotate plots and stay editable there. With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction,
 figures and drawings move both ways.</p>
 </section>
@@ -785,7 +785,7 @@ even-odd), and the <code class="docutils literal notranslate"><span class="pre">
 negated and north stays up; <code class="docutils literal notranslate"><span class="pre">svg.geo.draw(geom,</span> <span class="pre">flip=False)</span></code> keeps y as it is, <code class="docutils literal notranslate"><span class="pre">scale=</span></code> enlarges a map in
 degrees and <code class="docutils literal notranslate"><span class="pre">radius=</span></code> sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
 element id and its properties as <code class="docutils literal notranslate"><span class="pre">data-*</span></code> attributes (<code class="docutils literal notranslate"><span class="pre">name</span></code> also as the label).</p>
-<p><code class="docutils literal notranslate"><span class="pre">doc.to(&quot;shapely&quot;)</span></code> goes back: filled shapes become polygons, unfilled strokes line strings, transforms
+<p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> goes back: filled shapes become polygons, unfilled strokes line strings, transforms
 applied and curves flattened to within <code class="docutils literal notranslate"><span class="pre">tolerance=</span></code> user units; it takes the same <code class="docutils literal notranslate"><span class="pre">flip=</span></code> and <code class="docutils literal notranslate"><span class="pre">scale=</span></code>.
 <code class="docutils literal notranslate"><span class="pre">svg.geo.geometry(doc)</span></code> gives the same as a GeoJSON mapping without shapely.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span><span class="p">,</span> <span class="n">Polygon</span>
@@ -795,7 +795,7 @@ applied and curves flattened to within <code class="docutils literal notranslate
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">road</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"shapely"</span><span class="p">)</span><span class="o">.</span><span class="n">geom_type</span><span class="p">)</span>                <span class="c1"># GeometryCollection</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_object</span><span class="p">(</span><span class="s2">"shapely"</span><span class="p">)</span><span class="o">.</span><span class="n">geom_type</span><span class="p">)</span>                <span class="c1"># GeometryCollection</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>           <span class="c1"># path</span>
 </pre></div>
 </div>
@@ -838,7 +838,7 @@ layer and sublayer by label, including those read from a file.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Sky"</span><span class="p">,</span> <span class="n">locked</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Sky"</span><span class="p">,</span> <span class="n">locked</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Notes"</span><span class="p">):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"draft"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Notes"</span><span class="p">]</span><span class="o">.</span><span class="n">visible</span> <span class="o">=</span> <span class="kc">False</span>       <span class="c1"># hidden in Inkscape and in every export</span>
@@ -985,15 +985,15 @@ the tab keeps its last picture. Two scripts running at once take the next free p
 to a temporary file and its path printed. <code class="docutils literal notranslate"><span class="pre">show()</span></code> never stops a script for want of a screen.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">seconds=</span></code> shows one moment of an animation as a still (<code class="docutils literal notranslate"><span class="pre">doc.show(seconds=1.5)</span></code>), the frame
-<code class="docutils literal notranslate"><span class="pre">doc.at(1.5)</span></code> draws. <code class="docutils literal notranslate"><span class="pre">window=True</span></code> opens a desktop window with the picture as PNG instead of the browser;
+<code class="docutils literal notranslate"><span class="pre">doc.snapshot(1.5)</span></code> draws. <code class="docutils literal notranslate"><span class="pre">window=True</span></code> opens a desktop window with the picture as PNG instead of the browser;
 it needs Tk (<code class="docutils literal notranslate"><span class="pre">python3-tk</span></code> on Debian and Ubuntu, <code class="docutils literal notranslate"><span class="pre">python-tk</span></code> on Homebrew) and blocks until the window is
 closed. <code class="docutils literal notranslate"><span class="pre">viewer=</span></code> takes any function to hand the shown document to, as tests do:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">shown</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">viewer</span><span class="o">=</span><span class="n">shown</span><span class="o">.</span><span class="n">append</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">show()</span></code> shows a drawing; <code class="docutils literal notranslate"><span class="pre">element.animate.show(at=2)</span></code> is different: it makes an element appear two
-seconds into its animation. For controls beside the picture, see <a class="reference internal" href="widgets.html"><span class="doc">Widgets</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">show()</span></code> shows a drawing; <code class="docutils literal notranslate"><span class="pre">element.animate.appear(at=2)</span></code> makes an element appear two seconds into its
+animation. For controls beside the picture, see <a class="reference internal" href="widgets.html"><span class="doc">Widgets</span></a>.</p>
 </section>
 <section id="seeing-objects-in-notebooks">
 <h2>Seeing objects in notebooks<a class="headerlink" href="#seeing-objects-in-notebooks" title="Link to this heading">¶</a></h2>
@@ -1188,13 +1188,13 @@ outline. The original is not changed.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=ad9f9011"></script>
+    <script src="../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

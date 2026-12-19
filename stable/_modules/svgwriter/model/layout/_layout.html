@@ -6,13 +6,13 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.layout._layout - svgwriter 2.40.0</title>
+        <title>svgwriter.model.layout._layout - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -211,7 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -227,10 +226,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -448,7 +448,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._pass</span><span class="w"> </span><span class="kn">import</span> <span class="n">MADE</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutMeasure</span><span class="p">,</span> <span class="n">PaddingLike</span><span class="p">,</span> <span class="n">PaintLike</span><span class="p">,</span> <span class="n">RadiusLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">PaddingLike</span><span class="p">,</span> <span class="n">PaintLike</span><span class="p">,</span> <span class="n">RadiusLike</span><span class="p">,</span> <span class="n">SizingMode</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Layout"</span><span class="p">]</span>
 
@@ -467,7 +467,7 @@
 <span class="sd">    measured and before any output, and never on attribute writes.</span>
 
 <span class="sd">    A new layout subclasses it and defines :meth:`arrange`, which places the flowing children in the</span>
-<span class="sd">    content box and returns its size; the layout adds the padding, the box (`fill`, `stroke`, `radius`,</span>
+<span class="sd">    content box and returns its size; the layout adds the padding, the box (`fill`, `stroke`, `corner_radius`,</span>
 <span class="sd">    `shadow`), size limits and pinned children (:meth:`pin`). Every subclass saves and reopens as</span>
 <span class="sd">    itself; ``@svg.component`` also lists it.</span>
 
@@ -495,20 +495,20 @@
 <span class="sd">        Fill of the layout's :attr:`box`, the rect sized to the layout behind the children: a theme</span>
 <span class="sd">        role name (``"surface"``), a color (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)</span>
 <span class="sd">        or a gradient or pattern. A string that parses as a color is a color; any other string is</span>
-<span class="sd">        a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.</span>
+<span class="sd">        a role name, and so is a role that shares its name with a CSS system color (``"background"``). On a text block it paints the box; the text takes `text_fill`. Defaults to None.</span>
 <span class="sd">    stroke : str, Color or paint, optional</span>
 <span class="sd">        Outline of the box. Defaults to None.</span>
 <span class="sd">    stroke_width : length or sequence of lengths, optional</span>
 <span class="sd">        Outline width of the box: one length, or a width per side like `padding` (``(0, 0, 2, 0)``</span>
 <span class="sd">        strokes the bottom only). Defaults to None.</span>
-<span class="sd">    radius : length or sequence of four lengths, optional</span>
+<span class="sd">    corner_radius : length or sequence of four lengths, optional</span>
 <span class="sd">        Corner radius of the box: one length, or one per corner (top left, top right, bottom right,</span>
 <span class="sd">        bottom left). Defaults to None (square corners, or the shadow role's radius).</span>
 <span class="sd">    shadow : {"card", "raised", "overlay"}, optional</span>
 <span class="sd">        Elevation of the box: the theme's shadow token of that level, from the role of the same name</span>
 <span class="sd">        (soft shadows on ``light``, solid offset ones on ``brutalist``, none on ``print``). Without a</span>
 <span class="sd">        `fill`, the box also takes that role's panel look. Defaults to None.</span>
-<span class="sd">    measure : {"visual", "geometry"}, optional</span>
+<span class="sd">    sizing : {"visual", "geometry"}, optional</span>
 <span class="sd">        The box children take up: ``"visual"`` includes what paints outside the geometry</span>
 <span class="sd">        (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects</span>
 <span class="sd">        keep clear of neighbors, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`.</span>
@@ -537,7 +537,7 @@
 <span class="sd">    ...         x = y = 0.0</span>
 <span class="sd">    ...         for child in children:</span>
 <span class="sd">    ...             box = self.box_of(child)</span>
-<span class="sd">    ...             self.put(child, x, y)</span>
+<span class="sd">    ...             self.put(child, x=x, y=y)</span>
 <span class="sd">    ...             x, y = x + box.width, y + box.height</span>
 <span class="sd">    ...         return x, y</span>
 <span class="sd">    &gt;&gt;&gt; Diagonal(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), padding=2).bbox</span>
@@ -551,7 +551,7 @@
 
 <span class="sd">    A rounded tile; anything the box parameters do not cover goes through :attr:`box`:</span>
 
-<span class="sd">    &gt;&gt;&gt; tile = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", radius=8)</span>
+<span class="sd">    &gt;&gt;&gt; tile = svg.VStack(svg.rect(0, 0, 40, 10), padding=6, fill="white", stroke="#ddd", corner_radius=8)</span>
 <span class="sd">    &gt;&gt;&gt; tile.box.stroke_dasharray = "4 2"</span>
 <span class="sd">    &gt;&gt;&gt; tile.box.rx, tile.box.bbox.width, tile.box.stroke_dasharray</span>
 <span class="sd">    (8.0, 52.0, '4 2')</span>
@@ -572,16 +572,16 @@
         <span class="n">fill</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">stroke</span><span class="p">:</span> <span class="n">PaintLike</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">stroke_width</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">radius</span><span class="p">:</span> <span class="n">RadiusLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">corner_radius</span><span class="p">:</span> <span class="n">RadiusLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">shadow</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">measure</span><span class="p">:</span> <span class="n">LayoutMeasure</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
+        <span class="n">sizing</span><span class="p">:</span> <span class="n">SizingMode</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
         <span class="n">parts</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">MADE</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">measure</span> <span class="o">=</span> <span class="n">measure</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sizing</span> <span class="o">=</span> <span class="n">sizing</span>
         <span class="n">box</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="n">fill</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">:</span> <span class="n">stroke</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="n">check_widths</span><span class="p">(</span><span class="n">stroke_width</span><span class="p">),</span>
-                               <span class="s2">"radius"</span><span class="p">:</span> <span class="n">check_radius</span><span class="p">(</span><span class="n">radius</span><span class="p">),</span> <span class="s2">"shadow"</span><span class="p">:</span> <span class="n">check_shadow</span><span class="p">(</span><span class="n">shadow</span><span class="p">)}</span>
+                               <span class="s2">"corner_radius"</span><span class="p">:</span> <span class="n">check_radius</span><span class="p">(</span><span class="n">corner_radius</span><span class="p">),</span> <span class="s2">"shadow"</span><span class="p">:</span> <span class="n">check_shadow</span><span class="p">(</span><span class="n">shadow</span><span class="p">)}</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">children</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">edges</span><span class="p">(</span><span class="n">padding</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_padding</span> <span class="o">=</span> <span class="n">padding</span>
@@ -661,7 +661,7 @@
             <span class="n">border</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"M0 0Z"</span><span class="p">)</span>
             <span class="n">style_border</span><span class="p">(</span><span class="n">border</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="p">)</span>
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">border</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span>
-        <span class="n">fresh</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"M0 0Z"</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_per_corner</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">))</span> <span class="k">else</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">fresh</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"M0 0Z"</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_per_corner</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"corner_radius"</span><span class="p">))</span> <span class="k">else</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">style_box</span><span class="p">(</span><span class="n">fresh</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="p">)</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">fresh</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span>
 
@@ -769,13 +769,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

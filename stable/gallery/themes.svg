@@ -15,9 +15,9 @@
         <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 93.2339)" style="fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px"/>
         <path d="M206.6055 118.2339 L224.6055 118.2339 M219.4093 121.2339 L224.6055 118.2339 M219.4093 115.2339 L224.6055 118.2339" fill="none" style="fill:none;stroke:#1f2933;stroke-width:2px"/>
         <text transform="translate(252.8286 121.9321)" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#0f766e;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#ffffff;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#0f766e;stroke:none"/>
@@ -37,9 +37,9 @@
         <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#1f2937;stroke:#3d4451;stroke-width:1px"/>
         <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#e5e7eb;stroke-width:2px"/>
         <text transform="translate(252.8286 119.7568)" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#99f6e4;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#042f2e;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#99f6e4;stroke:none"/>
@@ -59,9 +59,9 @@
         <rect x="0" y="0" width="76" height="50" rx="3" transform="translate(228.4102 93.0835)" style="fill:#f3ecdf;stroke:#d5cfc5;stroke-width:1px"/>
         <path d="M205.4102 118.0835 L223.4102 118.0835 M218.214 121.0835 L223.4102 118.0835 M218.214 115.0835 L223.4102 118.0835" fill="none" style="fill:none;stroke:#3b3128;stroke-width:2px"/>
         <text transform="translate(254.2588 121.3135)" style="fill:#3b3128;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#c08a2d;stroke:#8c4a2f;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#c08a2d;stroke:#8c4a2f;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#c08a2d;stroke:#8c4a2f;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#c08a2d;stroke:#8c4a2f;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#c08a2d;stroke:#8c4a2f;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#c08a2d;stroke:#8c4a2f;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#8c4a2f;stroke:none"/>
         <text transform="translate(245.2905 196.7886)" style="fill:#fbf7ef;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#8c4a2f;stroke:none"/>
@@ -80,9 +80,9 @@
         <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(228.4102 93.0835)" style="fill:#f8f8f8;stroke:#d3d3d3;stroke-width:1px"/>
         <path d="M205.4102 118.0835 L223.4102 118.0835 M218.214 121.0835 L223.4102 118.0835 M218.214 115.0835 L223.4102 118.0835" fill="none" style="fill:none;stroke:#222222;stroke-width:2px"/>
         <text transform="translate(254.2588 121.3135)" style="fill:#222222;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#004b8d;stroke:#004b8d;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#004b8d;stroke:#004b8d;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#004b8d;stroke:#004b8d;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#004b8d;stroke:#004b8d;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#004b8d;stroke:#004b8d;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#004b8d;stroke:#004b8d;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#004b8d;stroke:none"/>
         <text transform="translate(245.2905 196.7886)" style="fill:#ffffff;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#004b8d;stroke:none"/>
@@ -102,9 +102,9 @@
         <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(229.6055 91.0586)" style="fill:#ffffff;stroke:#000000;stroke-width:1px"/>
         <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#000000;stroke-width:2px"/>
         <text transform="translate(252.8286 119.7568)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#000000;stroke:#000000;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#000000;stroke:#000000;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#000000;stroke:#000000;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#000000;stroke:#000000;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#000000;stroke:#000000;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#000000;stroke:#000000;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#000000;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#ffffff;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#000000;stroke:none"/>
@@ -124,9 +124,9 @@
         <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#252422;stroke:#33312e;stroke-width:1px"/>
         <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#e3e1dc;stroke-width:2px"/>
         <text transform="translate(252.8286 119.7568)" style="fill:#e3e1dc;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#a4c2f4;stroke:#eae7dc;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#a4c2f4;stroke:#eae7dc;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#a4c2f4;stroke:#eae7dc;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#a4c2f4;stroke:#eae7dc;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#a4c2f4;stroke:#eae7dc;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#a4c2f4;stroke:#eae7dc;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#eae7dc;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#1c1b19;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#eae7dc;stroke:none"/>
@@ -146,9 +146,9 @@
         <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(229.6055 91.0586)" style="fill:#ffffff;stroke:#000000;stroke-width:2px"/>
         <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#000000;stroke-width:2px"/>
         <text transform="translate(252.8286 119.7568)" style="fill:#000000;stroke:none;font-family:Inter, system-ui, sans-serif;font-size:14px;font-weight:500">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#facc15;stroke:#1e40ff;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#facc15;stroke:#1e40ff;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#facc15;stroke:#1e40ff;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#facc15;stroke:#1e40ff;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#facc15;stroke:#1e40ff;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#facc15;stroke:#1e40ff;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#1e40ff;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#ffffff;stroke:none;font-family:Inter, system-ui, sans-serif;font-size:14px;font-weight:800">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#1e40ff;stroke:none"/>
@@ -168,9 +168,9 @@
         <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#44475a;stroke:#595b66;stroke-width:1px"/>
         <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#f8f8f2;stroke-width:2px"/>
         <text transform="translate(252.8286 119.7568)" style="fill:#f8f8f2;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#bd93f9;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#282a36;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#bd93f9;stroke:none"/>
@@ -190,9 +190,9 @@
         <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#f5efd5;stroke:#d3cfbd;stroke-width:1px"/>
         <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#1f1f1f;stroke-width:2px"/>
         <text transform="translate(252.8286 119.7568)" style="fill:#1f1f1f;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#036a96;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#fffbeb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#036a96;stroke:none"/>
@@ -212,9 +212,9 @@
         <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#353b45;stroke:#555c68;stroke-width:1px"/>
         <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#c8cdd5;stroke-width:2px"/>
         <text transform="translate(252.8286 119.7568)" style="fill:#c8cdd5;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#61afef;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#282c34;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#61afef;stroke:none"/>
@@ -234,9 +234,9 @@
         <path rx="4" d="M233.3531 91.1176 L239.6531 92.4301 L245.9531 91.7483 L252.2531 91.1496 L258.5531 91.9661 L264.8531 91.622 L271.1531 91.3217 L277.4531 91.5637 L283.7531 91.2953 L290.0531 91.3886 L296.3531 92.2754 L302.6531 90.5863 L306.6812 94.2554 L306.6547 100.5554 L305.6295 106.8554 L306.6578 113.1554 L306.3533 119.4554 L305.5043 125.7554 L306.4935 132.0554 L305.98 138.3554 L303.0531 141.3349 L296.7531 140.8864 L290.4531 142.1152 L284.1531 141.5517 L277.8531 141.1782 L271.5531 140.7426 L265.2531 141.7492 L258.9531 142.4606 L252.6531 142.1228 L246.3531 141.3986 L240.0531 140.9777 L233.7531 141.9666 L230.8414 138.7553 L230.931 132.4553 L229.7768 126.1553 L229.6404 119.8553 L229.3257 113.5553 L230.6519 107.2553 L230.5747 100.9553 L229.6823 94.6553 Z" style="fill:#fff6d8;stroke:#2e2b28;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round"/>
         <path d="M207.2031 116.2986 L207.9531 116.6605 L208.7031 116.7461 L209.4531 116.3434 L210.2031 116.5233 L210.9531 116.3329 L211.7031 116.2827 L212.4531 116.6438 L213.2031 116.6189 L213.9531 116.6924 L214.7031 116.7021 L215.4531 116.4821 L216.2031 116.3166 L216.9531 116.4402 L217.7031 116.2777 L218.4531 116.6968 L219.2031 116.574 L219.9531 116.7471 L220.7031 116.7075 L221.4531 116.2746 L222.2031 116.4144 L222.9531 116.4292 L223.7031 116.3459 L224.4531 116.751 L225.2031 116.713 M220.0947 119.6574 L220.6241 119.0743 L221.269 118.6912 L221.898 118.2808 L222.5316 117.8782 L223.1385 117.4294 L223.9562 117.3457 L224.4759 116.7458 L225.2914 116.6583 M220.021 113.4811 L220.7373 113.7404 L221.3738 114.138 L221.9108 114.7079 L222.5168 115.1582 L223.1508 115.5601 L223.8891 115.7813 L224.6049 116.0415 L225.2036 116.5045" fill="none" style="fill:none;stroke:#2e2b28;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round"/>
         <text transform="translate(251.8896 120.3267)" style="fill:#2e2b28;stroke:none;font-family:'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#f6d65b;stroke:#2e2b28;stroke-width:1.5px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#f6d65b;stroke:#2e2b28;stroke-width:1.5px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#f6d65b;stroke:#2e2b28;stroke-width:1.5px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#f6d65b;stroke:#2e2b28;stroke-width:1.5px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#f6d65b;stroke:#2e2b28;stroke-width:1.5px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#f6d65b;stroke:#2e2b28;stroke-width:1.5px"/>
         <path d="M233.5074 179.4755 L236.5221 180.2968 L239.5368 179.8892 L242.5515 179.4644 L245.5662 180.3397 L248.5809 179.9101 L251.5956 180.1741 L254.6104 180.3902 L257.6251 180.7077 L260.6398 180.1523 L263.6545 179.2642 L266.6692 180.0046 L269.6839 179.2135 L272.6987 179.5633 L275.7134 180.9563 L278.7281 179.125 L281.7428 179.3152 L284.7575 180.2934 L287.7722 179.6071 L290.9402 179.3595 L293.7531 181.0703 L295.7378 183.5053 L297.2394 185.9966 L298.6562 188.4332 L300.4198 191.1397 L300.7923 194.2551 L298.1568 196.6769 L297.3965 199.6677 L294.6472 201.1129 L292.201 202.5478 L289.3521 203.0877 L286.4926 203.3436 L283.4779 204.5093 L280.4632 203.3678 L277.4484 204.6398 L274.4337 203.9666 L271.419 204.3287 L268.4043 204.6462 L265.3896 204.5911 L262.3748 203.7895 L259.3601 204.5591 L256.3454 203.2437 L253.3307 203.7455 L250.316 204.9423 L247.3013 204.7495 L244.2866 203.0888 L241.2719 203.6161 L238.2572 203.4829 L235.2424 204.7894 L232.2277 203.1453 L229.497 202.7609 L226.8266 201.8284 L223.871 200.9242 L221.343 198.9246 L221.0848 195.6536 L220.3958 192.8039 L220.4446 189.963 L221.331 187.0873 L221.9888 183.8308 L225.2725 182.7772 L227.9252 181.7691 L230.5867 180.4113 Z" style="fill:#2f5d9e;stroke:#2e2b28;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round"/>
         <text transform="translate(240.2764 197.2192)" style="fill:#fdfaf2;stroke:none;font-family:'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;font-size:14px;font-weight:700">done</text>
         <path d="M290.7586 21.6662 L293.054 24.17 L294.1417 27.1396 L295.4309 30.03 L298.6425 29.1963 L301.8156 29.0756 L303.5639 30.6415 L300.7744 32.2225 L297.7654 33.5333 L296.1323 36.5776 L297.0773 39.5982 L298.9455 42.3729 L298.2927 45.7045 L295.8587 43.6458 L293.3961 41.6311 L290.993 39.5245 L287.5299 40.9445 L285.7291 43.9815 L282.7147 45.1436 L282.6179 42.4243 L283.2954 39.3325 L284.1474 36.2871 L283.578 33.5666 L280.8967 31.8524 L278.0621 30.3268 L279.5291 28.5998 L282.7718 30.0099 L285.8495 28.3617 L288.5533 27.6504 L288.5146 24.2465 L289.5899 21.2722 Z" style="fill:#2f5d9e;stroke:#2e2b28;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round"/>
@@ -256,9 +256,9 @@
         <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 93.2339)" style="fill:#ffffff;stroke:#eaecef;stroke-width:1px"/>
         <path d="M206.6055 118.2339 L224.6055 118.2339 M219.4093 121.2339 L224.6055 118.2339 M219.4093 115.2339 L224.6055 118.2339" fill="none" style="fill:none;stroke:#383a42;stroke-width:2px"/>
         <text transform="translate(252.8286 121.9321)" style="fill:#383a42;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400">save</text>
-        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
-        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px" svgwriter:component="dot" svgwriter:params="{&quot;cx&quot;:0,&quot;cy&quot;:0,&quot;r&quot;:5}" svgwriter:hash="cf4d07d4fac11360"/>
+        <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px"/>
+        <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#4078f2;stroke:none"/>
         <text transform="translate(242.5591 197.0039)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#4078f2;stroke:none"/>

@@ -7,13 +7,13 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Text - svgwriter 2.40.0</title>
+        <title>Text - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=42988c28" />
     
     
 
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -212,7 +212,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -228,10 +227,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -602,7 +602,7 @@ into a new <code class="docutils literal notranslate"><span class="pre">&lt;path
 <span class="n">path</span> <span class="o">=</span> <span class="n">word</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span>                       <span class="c1"># glyph outlines as a &lt;path&gt;</span>
 <span class="n">path</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>      <span class="c1"># drawn as outlines only</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="o">.</span><span class="n">exact_bbox</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Outline"</span><span class="p">,</span> <span class="s2">"sans-serif"</span><span class="p">,</span> <span class="mi">36</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Outline"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"sans-serif"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">))</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -620,7 +620,7 @@ sit closer than their plain advances and measured widths match what a browser dr
 <code class="docutils literal notranslate"><span class="pre">layout_glyphs</span></code> take <code class="docutils literal notranslate"><span class="pre">font_kerning=&quot;none&quot;</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tight</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">)</span>
 <span class="n">loose</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">font_kerning</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">36</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">font_kerning</span><span class="o">=</span><span class="s2">"none"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"AVATAR"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">font_kerning</span><span class="o">=</span><span class="s2">"none"</span><span class="p">))</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -728,8 +728,8 @@ upright), then the nearest weight, looking heavier for weights above 500, lighte
 500 first in between. A variable face is set to the exact weight asked for.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bold</span> <span class="o">=</span> <span class="n">sans</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">weight</span><span class="o">=</span><span class="mi">700</span><span class="p">)</span>
 <span class="n">metrics</span> <span class="o">=</span> <span class="n">bold</span><span class="o">.</span><span class="n">metrics</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="mi">18</span><span class="p">)</span>           <span class="c1"># ascent, descent, x_height, cap_height at size 18</span>
-<span class="n">width</span> <span class="o">=</span> <span class="n">bold</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span>       <span class="c1"># shaped advance width</span>
-<span class="n">sans</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">700</span><span class="p">)</span> <span class="o">==</span> <span class="n">width</span>
+<span class="n">width</span> <span class="o">=</span> <span class="n">bold</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>       <span class="c1"># shaped advance width</span>
+<span class="n">sans</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">700</span><span class="p">)</span> <span class="o">==</span> <span class="n">width</span>
 </pre></div>
 </div>
 <p>Measure with the face, then draw with the family: <code class="docutils literal notranslate"><span class="pre">measure</span></code> uses the same shaping and fallback as layout.</p>
@@ -770,7 +770,7 @@ and position but shows the font’s default instance.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sans</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"sans-serif"</span><span class="p">)</span>
 <span class="n">face</span> <span class="o">=</span> <span class="n">sans</span><span class="o">.</span><span class="n">face</span><span class="p">()</span>
 <span class="n">narrow</span> <span class="o">=</span> <span class="n">face</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">axes</span><span class="o">=</span><span class="p">{</span><span class="s2">"wdth"</span><span class="p">:</span> <span class="n">face</span><span class="o">.</span><span class="n">axes</span><span class="p">[</span><span class="s2">"wdth"</span><span class="p">][</span><span class="mi">0</span><span class="p">]})</span> <span class="k">if</span> <span class="s2">"wdth"</span> <span class="ow">in</span> <span class="n">face</span><span class="o">.</span><span class="n">axes</span> <span class="k">else</span> <span class="n">face</span>
-<span class="n">narrow</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">face</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span>
+<span class="n">narrow</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">face</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Typeface.face(weight,</span> <span class="pre">style,</span> <span class="pre">axes={...})</span></code> and <code class="docutils literal notranslate"><span class="pre">Typeface.measure(...,</span> <span class="pre">axes={...})</span></code> take the same mapping,
@@ -814,7 +814,7 @@ of the same name, and every <code class="docutils literal notranslate"><span cla
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Typeface</span><span class="p">(</span><span class="s2">"sans-serif"</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span>          <span class="c1"># any .ttf/.otf path, folder or bytes</span>
 <span class="p">[</span><span class="n">family</span><span class="p">]</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Brand Sans"</span><span class="p">)</span>
 <span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">family</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">text_width</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">font</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"Brand Sans"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -915,13 +915,13 @@ and writing such files. A <code class="docutils literal notranslate"><span class
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=ad9f9011"></script>
+    <script src="../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

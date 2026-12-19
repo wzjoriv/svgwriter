@@ -7,13 +7,13 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>4.6 Presets - svgwriter 2.40.0</title>
+        <title>4.6 Presets - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -212,7 +212,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -228,10 +227,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -447,7 +447,7 @@
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.gradients</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.markers</span></code> hold ready-made looks; <code class="docutils literal notranslate"><span class="pre">list()</span></code> gives the
 names in each. <code class="docutils literal notranslate"><span class="pre">sheet</span></code> lays out one sample per name in a <code class="docutils literal notranslate"><span class="pre">Grid</span></code> (module 6), each with its name under it.
-<code class="docutils literal notranslate"><span class="pre">measure=&quot;geometry&quot;</span></code> sizes the cells by the shapes alone, so a shadow or glow spills over its cell instead of
+<code class="docutils literal notranslate"><span class="pre">sizing=&quot;geometry&quot;</span></code> sizes the cells by the shapes alone, so a shadow or glow spills over its cell instead of
 pushing the others aside.
 Patterns are fills, such as <code class="docutils literal notranslate"><span class="pre">fill=svg.patterns.stripes(angle=45,</span> <span class="pre">gap=6)</span></code>; without a <code class="docutils literal notranslate"><span class="pre">color=</span></code> they follow the
 theme.</p>
@@ -458,10 +458,10 @@ theme.</p>
 <span class="w">    </span><span class="sd">"""A document with each sample above its name, in a grid of *columns*."""</span>
     <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
     <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#475569"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
-                                 <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
+                                 <span class="n">sizing</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
                       <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">samples</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span>
                     <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">justify</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">background</span><span class="p">,</span>
-                    <span class="n">measure</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
+                    <span class="n">sizing</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">doc</span>
 
 
@@ -471,7 +471,7 @@ theme.</p>
 <span class="n">patterns</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-111.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-111.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/03-112.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-112.svg" style="width: 480px;" />
 </a>
 <p>Gradients blend colors smoothly, so <code class="docutils literal notranslate"><span class="pre">blend(&quot;red&quot;,</span> <span class="pre">&quot;blue&quot;)</span></code> stays vivid through the middle.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gradients</span> <span class="o">=</span> <span class="n">sheet</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">CELL</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">CELL</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)())</span>
@@ -480,7 +480,7 @@ theme.</p>
 <span class="n">gradients</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-111.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-111.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/05-112.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-112.svg" style="width: 480px;" />
 </a>
 <p>Filters go straight onto a shape: <code class="docutils literal notranslate"><span class="pre">card.filter</span> <span class="pre">=</span> <span class="pre">svg.filters.long_shadow()</span></code>. Each sample is a square 18
 units inside a clear cell, so shadows and glows have room; <code class="docutils literal notranslate"><span class="pre">goo</span></code> gets three blobs, as it melts shapes
@@ -530,7 +530,7 @@ The sample is drawn once in its own coordinates, from (0, 0) to (<code class="do
 <span class="n">gallery</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-14.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-14.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/09-15.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-15.png" style="width: 480px;" />
 </a>
 <p>Markers go on line ends and corners, and turn with the line. Give one by name, as in lesson 2.1, and it
 takes the line’s color.</p>
@@ -598,13 +598,13 @@ takes the line’s color.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

@@ -33,7 +33,7 @@ Every extension point is one generic `Registry`: `register` (decorator or call),
 "did you mean" errors on unknown names, and plugins loaded lazily from the entry-point group
 `svgwriter.<kind>`. Each kind is reached as `svg.registry.<kind>`: effect, filter, path_effect, animation
 (keyframe and per-frame), shape, size, pattern, gradient, marker, interaction, interpolator, font, event,
-converter, format, theme, renderer, project_preset, component, callout, material, shape_3d, color_space,
+converter, format, theme, renderer, project_preset, component, callout, material, shape3d, color_space,
 profile, clipboard_format.
 
 A third-party package registers through its entry points the same way the built-ins register, so both are
@@ -60,11 +60,11 @@ A **format** is a file format: a `Format` subclass declares its name and extensi
 writes a `Document`, and registers in `svg.registry.format` (`FORMATS`). `doc.save(path)` picks the format
 from the extension or by sniffing the content. A **converter** moves between a `Document` and a foreign
 Python object (a numpy array, a matplotlib figure, a PIL image, a skia picture, a shapely geometry):
-`doc.to(kind)` and `Document.from_object(obj)` go through `svg.registry.converter`.
+`doc.to_object(kind)` and `Document.from_object(obj)` go through `svg.registry.converter`.
 
 ## The layout pass
 
-Layout groups (`VStack`, `HStack`, `Grid`, `Box`, `TextBlock`) are plain `<g>` elements that move their
+Layout groups (`VStack`, `HStack`, `Grid`, `Overlay`, `TextBlock`) are plain `<g>` elements that move their
 children from measured boxes. Arranging is lazy: changing a child, the gap or the size means the group is
 laid out again the next time it is measured or written. The output is ordinary groups with transforms, so
 every exporter keeps the layout. `svg.layout.settle(root)` arranges once; the context manager

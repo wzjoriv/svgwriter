@@ -7,13 +7,13 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Colors - svgwriter 2.40.0</title>
+        <title>Colors - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=42988c28" />
     
     
 
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -212,7 +212,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -228,10 +227,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -490,7 +490,7 @@ matplotlib). Use <a class="reference internal" href="#svgwriter.Color.from_uint8
 <code class="docutils literal notranslate"><span class="pre">oklch(...)</span></code> or <code class="docutils literal notranslate"><span class="pre">color(display-p3</span> <span class="pre">...)</span></code> text keeps exactly what it says. <a class="reference internal" href="#svgwriter.Color.r" title="svgwriter.Color.r"><code class="xref py py-attr docutils literal notranslate"><span class="pre">r</span></code></a>, <a class="reference internal" href="#svgwriter.Color.g" title="svgwriter.Color.g"><code class="xref py py-attr docutils literal notranslate"><span class="pre">g</span></code></a>, <a class="reference internal" href="#svgwriter.Color.b" title="svgwriter.Color.b"><code class="xref py py-attr docutils literal notranslate"><span class="pre">b</span></code></a>,
 <a class="reference internal" href="#svgwriter.Color.rgb" title="svgwriter.Color.rgb"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rgb</span></code></a>, <a class="reference internal" href="#svgwriter.Color.hex" title="svgwriter.Color.hex"><code class="xref py py-attr docutils literal notranslate"><span class="pre">hex</span></code></a> and SVG output are an sRGB view for display, clipped to its gamut and worked out
 once per single color. <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">-</span> <span class="pre">*</span> <span class="pre">/</span></code> act on the channels in the color’s own space (<a class="reference internal" href="#svgwriter.Color.mix" title="svgwriter.Color.mix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mix()</span></code></a> and
-<a class="reference internal" href="#svgwriter.Color.scale" title="svgwriter.Color.scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scale()</span></code></a> blend and scale). <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">hash</span></code> compare the space, the channels (to 9 decimals) and alpha,
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">scale()</span></code> blend and scale). <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">hash</span></code> compare the space, the channels (to 9 decimals) and alpha,
 so a color and the same color converted to another space differ. Iterating one color, or <code class="docutils literal notranslate"><span class="pre">np.asarray</span></code>
 of it, gives its channels, then alpha only when it is set. SVG 1.1 has no alpha in colors, so a translucent
 <code class="docutils literal notranslate"><span class="pre">fill</span></code>/<code class="docutils literal notranslate"><span class="pre">stroke</span></code>/<code class="docutils literal notranslate"><span class="pre">stop-color</span></code>/<code class="docutils literal notranslate"><span class="pre">flood-color</span></code> also writes the matching <code class="docutils literal notranslate"><span class="pre">*-opacity</span></code> attribute.</p>
@@ -653,8 +653,8 @@ that broadcasts against <a class="reference internal" href="#svgwriter.Color.sha
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.Color.clip">
-<span class="sig-name descname"><span class="pre">clip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#svgwriter.Color.clip" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.Color.clamp">
+<span class="sig-name descname"><span class="pre">clamp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#svgwriter.Color.clamp" title="Link to this definition">¶</a></dt>
 <dd><p>The channels clamped to this color’s space (sRGB <code class="docutils literal notranslate"><span class="pre">0..1</span></code>, lightness, chroma above 0), hues wrapped.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -663,7 +663,7 @@ that broadcasts against <a class="reference internal" href="#svgwriter.Color.sha
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">white</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"oklch(1.2 -0.1 400)"</span><span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">()</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">white</span> <span class="o">*</span> <span class="mf">1.5</span><span class="p">)</span><span class="o">.</span><span class="n">clamp</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"oklch(1.2 -0.1 400)"</span><span class="p">)</span><span class="o">.</span><span class="n">clamp</span><span class="p">()</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span>
 <span class="go">('#ffffff', 'oklch(1 0 40)')</span>
 </pre></div>
 </div>
@@ -781,53 +781,29 @@ needs 4.5 for WCAG AA, large text 3.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Color.delta">
-<span class="sig-name descname"><span class="pre">delta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#svgwriter.Color.delta" title="Link to this definition">¶</a></dt>
-<dd><p>The distance to another color in OKLab (ΔE OK).</p>
+<span class="sig-name descname"><span class="pre">delta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">formula</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'ok'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'2000'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ok'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#svgwriter.Color.delta" title="Link to this definition">¶</a></dt>
+<dd><p>The difference to another color.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><em>Color</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The second color. Alpha is ignored.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>other</strong> (<a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><em>Color</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The second color. Alpha is ignored.</p></li>
+<li><p><strong>formula</strong> (<em>{&quot;ok&quot;</em><em>, </em><em>&quot;2000&quot;}</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;ok&quot;</span></code>: the Euclidean distance in OKLab (ΔE OK), 0 for the same color, about 0.02 for a just
+noticeable difference, 1 from black to white. <code class="docutils literal notranslate"><span class="pre">&quot;2000&quot;</span></code>: CIEDE2000 (ΔE00) from the CIE Lab
+values, as print and color science use it; below 1 is hard to see, 2 to 10 is visible at a
+glance, and very different colors reach 100 and more. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;ok&quot;</span></code>.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>float</em> – The Euclidean distance between the exact OKLab values: 0 for the same color, about
-0.02 for a just noticeable difference, 1 from black to white.</p>
+<dd class="field-even"><p><em>float</em> – The difference.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – For an unknown <em>formula</em>.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.Color.delta_e2000" title="svgwriter.Color.delta_e2000"><code class="xref py py-obj docutils literal notranslate"><span class="pre">delta_e2000</span></code></a></dt><dd><p>The CIEDE2000 difference used in print and color science.</p>
-</dd>
-</dl>
-</div>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"black"</span><span class="p">)</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="s2">"white"</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
-<span class="go">1.0</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="s2">"#ff0000"</span><span class="p">)</span>
-<span class="go">0.0</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.Color.delta_e2000">
-<span class="sig-name descname"><span class="pre">delta_e2000</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></span><a class="headerlink" href="#svgwriter.Color.delta_e2000" title="Link to this definition">¶</a></dt>
-<dd><p>The CIEDE2000 difference to another color (ΔE00), from their CIE Lab values.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><em>Color</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The second color. Alpha is ignored.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>float</em> – ΔE00: below 1 is hard to see, 2 to 10 is visible at a glance, and very different
-colors reach 100 and more.</p>
-</dd>
-</dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.Color.delta" title="svgwriter.Color.delta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">delta</span></code></a></dt><dd><p>The simpler OKLab distance.</p>
-</dd>
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">ciede2000</span></code></dt><dd><p>The formula on raw Lab values.</p>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">ciede2000</span></code></dt><dd><p>The CIEDE2000 formula on raw Lab values.</p>
 </dd>
 </dl>
 </div>
@@ -835,7 +811,11 @@ colors reach 100 and more.</p>
 <p>Lab here is CSS Color 4’s (D50 white), so <code class="docutils literal notranslate"><span class="pre">lab(...)</span></code> colors are compared exactly.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"lab(50 2.6772 -79.7751)"</span><span class="p">)</span><span class="o">.</span><span class="n">delta_e2000</span><span class="p">(</span><span class="s2">"lab(50 0 -82.7485)"</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"black"</span><span class="p">)</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="s2">"white"</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">1.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="s2">"#ff0000"</span><span class="p">)</span>
+<span class="go">0.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"lab(50 2.6772 -79.7751)"</span><span class="p">)</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="s2">"lab(50 0 -82.7485)"</span><span class="p">,</span> <span class="n">formula</span><span class="o">=</span><span class="s2">"2000"</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
 <span class="go">2.0425</span>
 </pre></div>
 </div>
@@ -1038,8 +1018,8 @@ white stay put.</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.Color.hue_shift">
-<span class="sig-name descname"><span class="pre">hue_shift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">degrees</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><span class="pre">Color</span></a></span></span><a class="headerlink" href="#svgwriter.Color.hue_shift" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.Color.hue_rotate">
+<span class="sig-name descname"><span class="pre">hue_rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">degrees</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><span class="pre">Color</span></a></span></span><a class="headerlink" href="#svgwriter.Color.hue_rotate" title="Link to this definition">¶</a></dt>
 <dd><p>Turn the HSL hue.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1051,7 +1031,7 @@ white stay put.</p></li>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">hue_shift</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">hue_rotate</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span>
 <span class="go">'#00ff00'</span>
 </pre></div>
 </div>
@@ -1257,12 +1237,12 @@ hue and only lightness and chroma change.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Color.posterize">
-<span class="sig-name descname"><span class="pre">posterize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorSpaceName" title="svgwriter.types.ColorSpaceName"><span class="pre">ColorSpaceName</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'srgb'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><span class="pre">Color</span></a></span></span><a class="headerlink" href="#svgwriter.Color.posterize" title="Link to this definition">¶</a></dt>
-<dd><p>Round every channel to one of <cite>steps</cite> evenly spaced levels.</p>
+<span class="sig-name descname"><span class="pre">posterize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">levels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorSpaceName" title="svgwriter.types.ColorSpaceName"><span class="pre">ColorSpaceName</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'srgb'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><span class="pre">Color</span></a></span></span><a class="headerlink" href="#svgwriter.Color.posterize" title="Link to this definition">¶</a></dt>
+<dd><p>Round every channel to one of <cite>levels</cite> evenly spaced values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>steps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Levels per channel, at least 2; 2 leaves only 0 and 1.</p></li>
+<li><p><strong>levels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Levels per channel, at least 2; 2 leaves only 0 and 1.</p></li>
 <li><p><strong>space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The RGB space whose channels are rounded: <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;srgb-linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;a98-rgb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rec2020&quot;</span></code> or a <code class="docutils literal notranslate"><span class="pre">-linear</span></code> variant. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>.</p></li>
 </ul>
@@ -1271,7 +1251,7 @@ hue and only lightness and chroma change.</p>
 <dd class="field-even"><p><em>Color</em> – The quantized color; alpha is unchanged.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <cite>steps</cite> is below 2, or <cite>space</cite> is not an RGB space.</p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <cite>levels</cite> is below 2, or <cite>space</cite> is not an RGB space.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -1387,27 +1367,6 @@ hue and only lightness and chroma change.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"#806060"</span><span class="p">)</span><span class="o">.</span><span class="n">saturate</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span>
 <span class="go">'#b82828'</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.Color.scale">
-<span class="sig-name descname"><span class="pre">scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Color" title="svgwriter.Color"><span class="pre">Color</span></a></span></span><a class="headerlink" href="#svgwriter.Color.scale" title="Link to this definition">¶</a></dt>
-<dd><p>Multiply the color channels by a factor.</p>
-<p>Alpha is unchanged and channels are clamped to <code class="docutils literal notranslate"><span class="pre">0..1</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>factor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Multiplier; above 1 brightens, below 1 darkens.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Color</em> – The scaled color.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Color</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span>
-<span class="go">'#ff6633'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1868,7 +1827,7 @@ its sRGB fallback and <code class="docutils literal notranslate"><span class="pr
 <li><a class="reference internal" href="#svgwriter.Color.b"><code class="docutils literal notranslate"><span class="pre">Color.b</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.blend"><code class="docutils literal notranslate"><span class="pre">Color.blend()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.channels"><code class="docutils literal notranslate"><span class="pre">Color.channels</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.Color.clip"><code class="docutils literal notranslate"><span class="pre">Color.clip()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Color.clamp"><code class="docutils literal notranslate"><span class="pre">Color.clamp()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.compact"><code class="docutils literal notranslate"><span class="pre">Color.compact()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.complement"><code class="docutils literal notranslate"><span class="pre">Color.complement()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.composite"><code class="docutils literal notranslate"><span class="pre">Color.composite()</span></code></a></li>
@@ -1876,7 +1835,6 @@ its sRGB fallback and <code class="docutils literal notranslate"><span class="pr
 <li><a class="reference internal" href="#svgwriter.Color.copy"><code class="docutils literal notranslate"><span class="pre">Color.copy()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.darken"><code class="docutils literal notranslate"><span class="pre">Color.darken()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.delta"><code class="docutils literal notranslate"><span class="pre">Color.delta()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.Color.delta_e2000"><code class="docutils literal notranslate"><span class="pre">Color.delta_e2000()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.desaturate"><code class="docutils literal notranslate"><span class="pre">Color.desaturate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.expand_dims"><code class="docutils literal notranslate"><span class="pre">Color.expand_dims()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.flatten"><code class="docutils literal notranslate"><span class="pre">Color.flatten()</span></code></a></li>
@@ -1889,7 +1847,7 @@ its sRGB fallback and <code class="docutils literal notranslate"><span class="pr
 <li><a class="reference internal" href="#svgwriter.Color.has_alpha"><code class="docutils literal notranslate"><span class="pre">Color.has_alpha</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.hex"><code class="docutils literal notranslate"><span class="pre">Color.hex</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.hsl"><code class="docutils literal notranslate"><span class="pre">Color.hsl</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.Color.hue_shift"><code class="docutils literal notranslate"><span class="pre">Color.hue_shift()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.Color.hue_rotate"><code class="docutils literal notranslate"><span class="pre">Color.hue_rotate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.in_gamut"><code class="docutils literal notranslate"><span class="pre">Color.in_gamut</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.invert"><code class="docutils literal notranslate"><span class="pre">Color.invert()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.is_dark"><code class="docutils literal notranslate"><span class="pre">Color.is_dark</span></code></a></li>
@@ -1910,7 +1868,6 @@ its sRGB fallback and <code class="docutils literal notranslate"><span class="pr
 <li><a class="reference internal" href="#svgwriter.Color.rgb"><code class="docutils literal notranslate"><span class="pre">Color.rgb</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.rgba"><code class="docutils literal notranslate"><span class="pre">Color.rgba</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.saturate"><code class="docutils literal notranslate"><span class="pre">Color.saturate()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.Color.scale"><code class="docutils literal notranslate"><span class="pre">Color.scale()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.sepia"><code class="docutils literal notranslate"><span class="pre">Color.sepia()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.shade"><code class="docutils literal notranslate"><span class="pre">Color.shade()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.Color.shape"><code class="docutils literal notranslate"><span class="pre">Color.shape</span></code></a></li>
@@ -1947,13 +1904,13 @@ its sRGB fallback and <code class="docutils literal notranslate"><span class="pr
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=ad9f9011"></script>
+    <script src="../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

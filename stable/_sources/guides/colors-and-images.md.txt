@@ -87,7 +87,7 @@ c.to_css(), c.to_css("oklch", precision=3), c.to_css("display-p3")
 c = svg.Color.from_string("#0f766e")
 c.lighten(0.1), c.darken(0.1)          # HSL lightness
 c.saturate(0.2), c.desaturate(0.2)     # HSL saturation
-c.hue_shift(30), c.complement()        # HSL hue
+c.hue_rotate(30), c.complement()        # HSL hue
 c.grayscale(), c.invert()              # same perceived lightness; negative
 c.tint(0.3), c.shade(0.3)              # mixed with white or black in OKLab
 c.mix("white", 0.3, space="oklch")     # mixed in OKLCH (see Mixing spaces below)
@@ -95,7 +95,7 @@ c.posterize(4), c.sepia(0.8)           # 4 levels per channel; the CSS sepia() f
 c.gamma(2.2)                           # every channel to a power, as feFuncX type="gamma"
 c.contrast("white"), c.is_dark         # WCAG ratio; whether white text reads better
 c.readable()                           # black or white, whichever has more contrast on c
-c.delta("#0f7a70"), c.delta_e2000("#0f7a70")   # OKLab distance; CIEDE2000
+c.delta("#0f7a70"), c.delta("#0f7a70", formula="2000")   # OKLab distance; CIEDE2000
 ```
 
 `lighten` and `darken` move HSL lightness: they reach pure white and black at the ends and keep the hue,
@@ -138,7 +138,7 @@ red.mix("blue", space="hsl", hue="longer").hex     # '#00ff00': the long way, by
 A gray has no hue, so mixing with white, black or a gray keeps the other color's hue and only
 changes lightness and chroma, as in CSS.
 
-`delta` is the Euclidean distance in OKLab (about 0.02 is just noticeable); `delta_e2000` is the
+`delta` is the Euclidean distance in OKLab (about 0.02 is just noticeable); `formula="2000"` is the
 CIEDE2000 formula on CIE Lab, the standard in print and color science (about 1 is just noticeable).
 
 ### Ink and profile colors
@@ -245,7 +245,7 @@ sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does.
 
 ```python
 warmer = grid + [0, 0, 20]                               # rotate hues by 20 degrees
-lighter = (svg.Color(["teal", "tomato"]) * 1.2).clip()
+lighter = (svg.Color(["teal", "tomato"]) * 1.2).clamp()
 vivid = svg.Color.from_string("color(display-p3 0 1 0)").to_gamut()
 ```
 
@@ -298,7 +298,7 @@ raw = svg.Color([0.8, 0.4, 0.2], space="p3-icc")
 `hue=` names a channel in degrees, which mixing takes round the wheel, and `css=` the CSS space
 `to_css()` writes such a color in (OKLCH unless you choose another). Built-in spaces cannot be
 replaced; the `svg.colors.spaces` catalog browses them: `list()` shows them all and `get(name)` gives any space as an
-`svg.registry.Space` with its `to_xyz`, `from_xyz` and channel names.
+`svg.types.ColorSpaceDefinition` with its `to_xyz`, `from_xyz` and channel names.
 
 `svg.registry.profile` does the same for ICC profiles, browsed as `svg.colors.profiles`. `"srgb"`,
 `"display-p3"` and `"coated-cmyk"` are built in; `svg.registry.profile(name, profile)` takes a path, the profile bytes or an `lcms2.Profile`, and a file is read

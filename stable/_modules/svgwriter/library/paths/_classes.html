@@ -6,13 +6,13 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.paths._classes - svgwriter 2.40.0</title>
+        <title>svgwriter.library.paths._classes - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -211,7 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -227,10 +226,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -533,7 +533,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    cx, cy : float</span>
 <span class="sd">        Center.</span>
-<span class="sd">    r : float</span>
+<span class="sd">    radius : float</span>
 <span class="sd">        Distance from the center to each corner before rounding.</span>
 <span class="sd">    sides : int</span>
 <span class="sd">        Number of sides, at least 3.</span>
@@ -556,7 +556,7 @@
     <span class="n">_builder</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">regular_polygon</span><span class="p">)</span>
     <span class="n">cx</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"cx"</span><span class="p">,</span> <span class="s2">"Horizontal centre."</span><span class="p">)</span>
     <span class="n">cy</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"cy"</span><span class="p">,</span> <span class="s2">"Vertical centre."</span><span class="p">)</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="s2">"Distance from the centre to each corner."</span><span class="p">)</span>
+    <span class="n">radius</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="s2">"Distance from the centre to each corner."</span><span class="p">)</span>
     <span class="n">sides</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"sides"</span><span class="p">,</span> <span class="s2">"Number of sides."</span><span class="p">)</span>
     <span class="n">rotation</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"rotation"</span><span class="p">,</span> <span class="s2">"Clockwise rotation in degrees."</span><span class="p">)</span>
     <span class="n">corner_radius</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"corner_radius"</span><span class="p">,</span> <span class="s2">"Radius of the fillet at every corner."</span><span class="p">)</span>
@@ -566,7 +566,7 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
-        <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
@@ -577,7 +577,7 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">center</span><span class="p">:</span> <span class="n">PointLike</span><span class="p">,</span>
-        <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="o">/</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
@@ -588,7 +588,7 @@
     <span class="nd">@overload</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="o">/</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
@@ -599,7 +599,7 @@
     <span class="nd">@overload</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
         <span class="o">/</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
@@ -608,12 +608,12 @@
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_construct</span><span class="p">(</span><span class="o">*</span><span class="n">center_call</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">take_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">))),</span> <span class="n">kwargs</span><span class="p">,</span> <span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="s2">"sides"</span><span class="p">)),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_construct</span><span class="p">(</span><span class="o">*</span><span class="n">center_call</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">take_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">))),</span> <span class="n">kwargs</span><span class="p">,</span> <span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="s2">"sides"</span><span class="p">)),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_construct</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_construct</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sides</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
                  <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_from</span><span class="p">({</span><span class="s2">"cx"</span><span class="p">:</span> <span class="n">cx</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">:</span> <span class="n">cy</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">:</span> <span class="n">r</span><span class="p">,</span> <span class="s2">"sides"</span><span class="p">:</span> <span class="n">sides</span><span class="p">,</span> <span class="s2">"rotation"</span><span class="p">:</span> <span class="n">rotation</span><span class="p">,</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_from</span><span class="p">({</span><span class="s2">"cx"</span><span class="p">:</span> <span class="n">cx</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">:</span> <span class="n">cy</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="n">radius</span><span class="p">,</span> <span class="s2">"sides"</span><span class="p">:</span> <span class="n">sides</span><span class="p">,</span> <span class="s2">"rotation"</span><span class="p">:</span> <span class="n">rotation</span><span class="p">,</span>
                          <span class="s2">"corner_radius"</span><span class="p">:</span> <span class="n">corner_radius</span><span class="p">})</span>
 
     <span class="fm">__init__</span><span class="o">.</span><span class="n">__signature__</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">_construct</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span></div>
@@ -782,7 +782,7 @@
 <span class="sd">        Top-left corner.</span>
 <span class="sd">    width, height : float</span>
 <span class="sd">        Size.</span>
-<span class="sd">    radius : length or sequence of 4 lengths, optional</span>
+<span class="sd">    corner_radius : length or sequence of 4 lengths, optional</span>
 <span class="sd">        One radius for every corner, or ``(top_left, top_right, bottom_right, bottom_left)``; radii that do not</span>
 <span class="sd">        fit shrink together, as CSS ``border-radius`` does. Defaults to 0.</span>
 <span class="sd">    **kwargs</span>
@@ -791,10 +791,10 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; card = svg.paths.RoundedRect(0, 0, 80, 40, radius=8)</span>
-<span class="sd">    &gt;&gt;&gt; card.radius = (12, 12, 0, 0)</span>
+<span class="sd">    &gt;&gt;&gt; card = svg.paths.RoundedRect(0, 0, 80, 40, corner_radius=8)</span>
+<span class="sd">    &gt;&gt;&gt; card.corner_radius = (12, 12, 0, 0)</span>
 <span class="sd">    &gt;&gt;&gt; card.width = 100</span>
-<span class="sd">    &gt;&gt;&gt; card.bbox.width, card.radius</span>
+<span class="sd">    &gt;&gt;&gt; card.bbox.width, card.corner_radius</span>
 <span class="sd">    (100.0, (12, 12, 0, 0))</span>
 <span class="sd">    """</span>
 
@@ -803,12 +803,12 @@
     <span class="n">y</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"Top edge."</span><span class="p">)</span>
     <span class="n">width</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="s2">"Width."</span><span class="p">)</span>
     <span class="n">height</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="s2">"Height."</span><span class="p">)</span>
-    <span class="n">radius</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"radius"</span><span class="p">,</span> <span class="s2">"Corner radius, or four: top left, top right, bottom right, bottom left."</span><span class="p">)</span>
+    <span class="n">corner_radius</span> <span class="o">=</span> <span class="n">_parameter</span><span class="p">(</span><span class="s2">"corner_radius"</span><span class="p">,</span> <span class="s2">"Corner radius, or four: top left, top right, bottom right, bottom left."</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
-                 <span class="n">radius</span><span class="p">:</span> <span class="n">RadiusLike</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">corner_radius</span><span class="p">:</span> <span class="n">RadiusLike</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_from</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span> <span class="s2">"radius"</span><span class="p">:</span> <span class="n">radius</span><span class="p">})</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_draw_from</span><span class="p">({</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span> <span class="s2">"corner_radius"</span><span class="p">:</span> <span class="n">corner_radius</span><span class="p">})</span></div>
 
 
 
@@ -1022,13 +1022,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

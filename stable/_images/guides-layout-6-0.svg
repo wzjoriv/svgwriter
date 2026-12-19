@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="618" height="206.3766" viewBox="0 0 618 206.3766" version="1.1" font-family="sans-serif">
-  <style type="text/css">.saf51dc_filtered-1{filter:url(#saf51dc_filter1)}.saf51dc_filtered-2{filter:url(#saf51dc_filter1)}.saf51dc_filtered-3{filter:url(#saf51dc_filter1)}</style>
-  <style id="saf51dc_svgwriter-theme" type="text/css">.saf51dc_role-raised { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
-.saf51dc_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style type="text/css">.sc0c44a_filtered-1{filter:url(#sc0c44a_filter1)}.sc0c44a_filtered-2{filter:url(#sc0c44a_filter1)}.sc0c44a_filtered-3{filter:url(#sc0c44a_filter1)}</style>
+  <style id="sc0c44a_svgwriter-theme" type="text/css">.sc0c44a_role-raised { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.sc0c44a_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <filter id="saf51dc_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="saf51dc_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
-      <feOffset id="saf51dc_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
-      <feColorMatrix id="saf51dc_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
-      <feFlood id="saf51dc_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="saf51dc_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="saf51dc_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="saf51dc_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
-      <feOffset id="saf51dc_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
-      <feFlood id="saf51dc_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="saf51dc_role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="saf51dc_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+    <filter id="sc0c44a_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sc0c44a_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
+      <feOffset id="sc0c44a_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
+      <feColorMatrix id="sc0c44a_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="sc0c44a_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sc0c44a_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sc0c44a_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="sc0c44a_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
+      <feOffset id="sc0c44a_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
+      <feFlood id="sc0c44a_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="sc0c44a_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="sc0c44a_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="feComposite2-out"/>
@@ -23,7 +23,7 @@
   <g>
     <rect x="0" y="0" width="618" height="206.3766" fill="#f5f5f4"/>
     <g transform="translate(25 25)">
-      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="saf51dc_role-raised saf51dc_filtered-1" style="fill:#fde68a;stroke:#1c1917;stroke-width:2" fill="#fde68a" stroke="#1c1917" stroke-width="2"/>
+      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="sc0c44a_role-raised sc0c44a_filtered-1" style="fill:#fde68a;stroke:#1c1917;stroke-width:2" fill="#fde68a" stroke="#1c1917" stroke-width="2"/>
       <g transform="translate(18 12)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:6,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d1410596afe95be6">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:140,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="275d9d9c40e899dd">
           <circle cx="0" cy="0" r="4" fill="white" stroke="#78716c" stroke-width="1" transform="translate(70 4.5)"/>
@@ -61,13 +61,13 @@
           <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(67.2)"/>
         </g>
       </g>
-      <g transform="translate(8 8)" svgwriter:component="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#15803d&quot;,&quot;radius&quot;:3}" svgwriter:hash="e31499f46017fa34">
+      <g transform="translate(8 8)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#15803d&quot;,&quot;corner_radius&quot;:3}" svgwriter:hash="e31499f46017fa34">
         <rect x="0" y="0" width="56" height="17.1719" rx="3" fill="#15803d"/>
         <text letter-spacing="1.5" fill="white" font-size="10" font-weight="800" transform="translate(8 12.0527)">LOCAL</text>
       </g>
     </g>
     <g transform="translate(221 25)">
-      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="saf51dc_role-raised saf51dc_filtered-2" style="fill:#e7d3b1;stroke:#1c1917;stroke-width:2" fill="#e7d3b1" stroke="#1c1917" stroke-width="2"/>
+      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="sc0c44a_role-raised sc0c44a_filtered-2" style="fill:#e7d3b1;stroke:#1c1917;stroke-width:2" fill="#e7d3b1" stroke="#1c1917" stroke-width="2"/>
       <g transform="translate(18 12)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:6,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="265d0505f97f5da1">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:140,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0c52a0af52a83e1d">
           <circle cx="0" cy="0" r="4" fill="white" stroke="#78716c" stroke-width="1" transform="translate(70 4.5)"/>
@@ -105,13 +105,13 @@
           <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(67.2)"/>
         </g>
       </g>
-      <g transform="translate(8 8)" svgwriter:component="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#9a3412&quot;,&quot;radius&quot;:3}" svgwriter:hash="299740acc3add485">
+      <g transform="translate(8 8)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#9a3412&quot;,&quot;corner_radius&quot;:3}" svgwriter:hash="299740acc3add485">
         <rect x="0" y="0" width="56" height="17.1719" rx="3" fill="#9a3412"/>
         <text letter-spacing="1.5" fill="white" font-size="10" font-weight="800" transform="translate(8 12.0527)">FRESH</text>
       </g>
     </g>
     <g transform="translate(417 25)">
-      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="saf51dc_role-raised saf51dc_filtered-3" style="fill:#fef08a;stroke:#1c1917;stroke-width:2" fill="#fef08a" stroke="#1c1917" stroke-width="2"/>
+      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="sc0c44a_role-raised sc0c44a_filtered-3" style="fill:#fef08a;stroke:#1c1917;stroke-width:2" fill="#fef08a" stroke="#1c1917" stroke-width="2"/>
       <g transform="translate(18 12)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:6,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0ce94bdc2d5eead7">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:140,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="46f875f59aefe116">
           <circle cx="0" cy="0" r="4" fill="white" stroke="#78716c" stroke-width="1" transform="translate(70 4.5)"/>
@@ -149,7 +149,7 @@
           <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(67.2)"/>
         </g>
       </g>
-      <g transform="translate(8 8)" svgwriter:component="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#dc2626&quot;,&quot;radius&quot;:3}" svgwriter:hash="72a1d5a09eedc83c">
+      <g transform="translate(8 8)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#dc2626&quot;,&quot;corner_radius&quot;:3}" svgwriter:hash="72a1d5a09eedc83c">
         <rect x="0" y="0" width="47.5" height="17.1719" rx="3" fill="#dc2626"/>
         <text letter-spacing="1.5" fill="white" font-size="10" font-weight="800" transform="translate(8 12.0527)">SALE</text>
       </g>

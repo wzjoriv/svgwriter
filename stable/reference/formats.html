@@ -7,13 +7,13 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Formats - svgwriter 2.40.0</title>
+        <title>Formats - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=42988c28" />
     
     
 
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,10 +195,10 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -212,7 +212,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -228,10 +227,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -440,7 +440,7 @@
           <section id="formats">
 <h1>Formats<a class="headerlink" href="#formats" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">svg.formats</span></code> is the catalog of file formats: <code class="docutils literal notranslate"><span class="pre">list()</span></code>, <code class="docutils literal notranslate"><span class="pre">get(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">find(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">writer(path)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">reader(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">writers()</span></code>, <code class="docutils literal notranslate"><span class="pre">readers()</span></code>, <code class="docutils literal notranslate"><span class="pre">detect(data)</span></code> and <code class="docutils literal notranslate"><span class="pre">identify(data)</span></code> are the methods of the
+<code class="docutils literal notranslate"><span class="pre">reader(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">writers()</span></code>, <code class="docutils literal notranslate"><span class="pre">readers()</span></code> and <code class="docutils literal notranslate"><span class="pre">detect(data)</span></code> are the methods of the
 <code class="docutils literal notranslate"><span class="pre">FormatRegistry</span></code> below. Subclassing <code class="docutils literal notranslate"><span class="pre">Format</span></code> adds a format; see
 <a class="reference internal" href="../guides/extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a> and the <a class="reference internal" href="../guides/export.html"><span class="std std-doc">Export guide</span></a>.</p>
 <dl class="py class">
@@ -830,13 +830,6 @@ conservative: a false positive hides the right format.</p>
 <dd class="field-even"><p><em>Format or None</em> – The format, or None when no format recognizes the content.</p>
 </dd>
 </dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.formats.FormatRegistry.identify" title="svgwriter.formats.FormatRegistry.identify"><code class="xref py py-obj docutils literal notranslate"><span class="pre">identify</span></code></a></dt><dd><p>The same, raising with suggestions instead of returning None.</p>
-</dd>
-</dl>
-</div>
 <p class="rubric">Notes</p>
 <p>Formats are asked in descending <code class="xref py py-attr docutils literal notranslate"><span class="pre">priority</span></code>, then registration order, so a binary
 signature wins over a text heuristic. Plain text is never detected: read it with <code class="docutils literal notranslate"><span class="pre">format=&quot;text&quot;</span></code>.</p>
@@ -846,29 +839,6 @@ signature wins over a text heuristic. Plain text is never detected: read it with
 <span class="go">('pdf', 'dot')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"just words"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
 <span class="go">True</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.formats.FormatRegistry.identify">
-<span class="sig-name descname"><span class="pre">identify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.Format" title="svgwriter.formats._format.Format"><span class="pre">Format</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/_format.html#FormatRegistry.identify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.FormatRegistry.identify" title="Link to this definition">¶</a></dt>
-<dd><p>The readable format of <em>data</em>, like <a class="reference internal" href="#svgwriter.formats.FormatRegistry.detect" title="svgwriter.formats.FormatRegistry.detect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">detect()</span></code></a>, but raising when nothing recognizes it.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) – The file contents.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Format</em> – The detected format.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If no format recognizes the content; the message quotes its start and lists the readers.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="sa">b</span><span class="s2">"@startuml</span><span class="se">\n</span><span class="s2">A -&gt; B</span><span class="se">\n</span><span class="s2">@enduml"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-<span class="go">'plantuml'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -964,7 +934,6 @@ signature wins over a text heuristic. Plain text is never detected: read it with
 <li><a class="reference internal" href="#svgwriter.formats.FormatRegistry.writer"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.writer()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.FormatRegistry.reader"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.reader()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.formats.FormatRegistry.detect"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.detect()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.FormatRegistry.identify"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.identify()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -978,13 +947,13 @@ signature wins over a text heuristic. Plain text is never detected: read it with
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=ad9f9011"></script>
+    <script src="../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

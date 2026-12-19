@@ -6,13 +6,13 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.library.patterns._geometric - svgwriter 2.40.0</title>
+        <title>svgwriter.library.patterns._geometric - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -211,7 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -227,10 +226,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -449,10 +449,10 @@
 <div class="viewcode-block" id="stripes">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.patterns.stripes">[docs]</a>
 <span class="nd">@pattern</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">stripes</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_ANGLE</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_GAP</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">stripes</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_ANGLE</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_GAP</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ROLE</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
             <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pattern</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Parallel bands, *width* thick and *gap* apart, turned by *angle* degrees.</span>
+<span class="w">    </span><span class="sd">"""Parallel bands, *stroke_width* thick and *gap* apart, turned by *angle* degrees.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -460,7 +460,7 @@
 <span class="sd">        Rotation of the bands in degrees; 0 gives vertical bands. Defaults to 45.</span>
 <span class="sd">    gap : float, optional</span>
 <span class="sd">        Space between bands, in user units. Defaults to 6.</span>
-<span class="sd">    width : float, optional</span>
+<span class="sd">    stroke_width : float, optional</span>
 <span class="sd">        Thickness of a band. Defaults to None, which equals `gap`.</span>
 <span class="sd">    color : Color or str, optional</span>
 <span class="sd">        Band color. Defaults to None, which takes the theme `role`.</span>
@@ -488,7 +488,7 @@
 <span class="sd">    &gt;&gt;&gt; bands.get("width"), bands.get("patternTransform")</span>
 <span class="sd">    (8, 'rotate(30)')</span>
 <span class="sd">    """</span>
-    <span class="n">thick</span> <span class="o">=</span> <span class="n">gap</span> <span class="k">if</span> <span class="n">width</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">width</span>
+    <span class="n">thick</span> <span class="o">=</span> <span class="n">gap</span> <span class="k">if</span> <span class="n">stroke_width</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">stroke_width</span>
     <span class="n">period</span> <span class="o">=</span> <span class="n">thick</span> <span class="o">+</span> <span class="n">gap</span>
     <span class="k">return</span> <span class="n">tile</span><span class="p">(</span><span class="n">period</span><span class="p">,</span> <span class="n">period</span><span class="p">,</span> <span class="p">[</span><span class="n">ink</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">thick</span><span class="p">,</span> <span class="n">period</span><span class="p">),</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">)],</span> <span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span>
                 <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -498,7 +498,7 @@
 <div class="viewcode-block" id="hatch">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.patterns.hatch">[docs]</a>
 <span class="nd">@pattern</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">hatch</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_ANGLE</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_GAP</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LINE_WIDTH</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">hatch</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_ANGLE</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_GAP</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LINE_WIDTH</span><span class="p">,</span>
           <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ROLE</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
           <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pattern</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Thin parallel lines, as in a technical drawing's section fill.</span>
@@ -509,7 +509,7 @@
 <span class="sd">        Rotation of the lines in degrees. Defaults to 45.</span>
 <span class="sd">    gap : float, optional</span>
 <span class="sd">        Space between lines. Defaults to 6.</span>
-<span class="sd">    width : float, optional</span>
+<span class="sd">    stroke_width : float, optional</span>
 <span class="sd">        Line thickness. Defaults to 1.</span>
 <span class="sd">    color, role, background, **kwargs</span>
 <span class="sd">        As for :func:`stripes`.</span>
@@ -529,21 +529,21 @@
 <span class="sd">    &gt;&gt;&gt; svg.patterns.hatch(gap=3).get("width")</span>
 <span class="sd">    4.0</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">stripes</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="n">gap</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">stripes</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="n">gap</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">stroke_width</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_lattice</span><span class="p">(</span><span class="n">angle</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_lattice</span><span class="p">(</span><span class="n">angle</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
              <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Pattern</span><span class="p">:</span>
-    <span class="n">period</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">width</span>
-    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">ink</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">period</span><span class="p">),</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">),</span> <span class="n">ink</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">period</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">)]</span>
+    <span class="n">period</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">stroke_width</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">ink</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">,</span> <span class="n">period</span><span class="p">),</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">),</span> <span class="n">ink</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">period</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">),</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">)]</span>
     <span class="k">return</span> <span class="n">tile</span><span class="p">(</span><span class="n">period</span><span class="p">,</span> <span class="n">period</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="crosshatch">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.patterns.crosshatch">[docs]</a>
 <span class="nd">@pattern</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">crosshatch</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_ANGLE</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_GAP</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LINE_WIDTH</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">crosshatch</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_ANGLE</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_GAP</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LINE_WIDTH</span><span class="p">,</span>
                <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ROLE</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pattern</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Thin lines in two perpendicular directions, turned by *angle* degrees.</span>
@@ -554,7 +554,7 @@
 <span class="sd">        Rotation in degrees. Defaults to 45.</span>
 <span class="sd">    gap : float, optional</span>
 <span class="sd">        Space between lines. Defaults to 6.</span>
-<span class="sd">    width : float, optional</span>
+<span class="sd">    stroke_width : float, optional</span>
 <span class="sd">        Line thickness. Defaults to 1.</span>
 <span class="sd">    color, role, background, **kwargs</span>
 <span class="sd">        As for :func:`stripes`.</span>
@@ -574,14 +574,14 @@
 <span class="sd">    &gt;&gt;&gt; len(svg.patterns.crosshatch().children)</span>
 <span class="sd">    2</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">_lattice</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">_lattice</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="grid">
 <a class="viewcode-back" href="../../../../reference/presets.html#svgwriter.library.patterns.grid">[docs]</a>
 <span class="nd">@pattern</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">grid</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">DEFAULT_GAP</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LINE_WIDTH</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">grid</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">DEFAULT_GAP</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LINE_WIDTH</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
          <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">ROLE</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
          <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Pattern</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Graph paper: horizontal and vertical lines *gap* apart.</span>
@@ -590,7 +590,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    gap : float, optional</span>
 <span class="sd">        Cell size between lines. Defaults to 12.</span>
-<span class="sd">    width : float, optional</span>
+<span class="sd">    stroke_width : float, optional</span>
 <span class="sd">        Line thickness. Defaults to 1.</span>
 <span class="sd">    angle : float, optional</span>
 <span class="sd">        Rotation in degrees. Defaults to 0.</span>
@@ -608,7 +608,7 @@
 <span class="sd">    &gt;&gt;&gt; svg.patterns.grid(gap=9).get("height")</span>
 <span class="sd">    10.0</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">_lattice</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">_lattice</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
 
 
 
@@ -715,13 +715,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>

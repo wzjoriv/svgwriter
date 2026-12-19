@@ -93,7 +93,7 @@ A block has the same points as any shape (lesson 1.4), so it lines up with other
 photo = svg.Image.open("assets/fuji.jpg").fit(svg.rect(width=160, height=90), mode="cover")
 note = svg.TextBlock("Snow on the far peaks feeds the river.", width=160, max_lines=2, align="center",
                      font_size=11, font_family=FONT, text_fill="#57534e")
-badge = svg.VStack(photo, note, gap=8, padding=10, fill="white", stroke="#d6d3d1", radius=3)
+badge = svg.VStack(photo, note, gap=8, padding=10, fill="white", stroke="#d6d3d1", corner_radius=3)
 preview = svg.Document(210, 190)
 card = preview.rect(width=210, height=190, fill="white")
 preview.add(badge.clone()).center = card.center

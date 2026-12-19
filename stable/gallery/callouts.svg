@@ -37,7 +37,7 @@
         <text><tspan x="10" y="21.3602">Shelf tags!</tspan></text>
       </g>
     </g>
-    <g font-size="13" transform="translate(263.1431 47.1212)" svgwriter:component="callout" svgwriter:bases="box" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:150,&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;#44403c&quot;,&quot;tail&quot;:&quot;left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[-18,10]}}" svgwriter:hash="9388a111e27b349c">
+    <g font-size="13" transform="translate(263.1431 47.1212)" svgwriter:component="callout" svgwriter:bases="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:150,&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;#44403c&quot;,&quot;tail&quot;:&quot;left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[-18,10]}}" svgwriter:hash="9388a111e27b349c">
       <path d="M0 8 A8 8 0 0 1 8 0 L142 0 A8 8 0 0 1 150 8 L150 54.8 A8 8 0 0 1 142 62.8 L8 62.8 A8 8 0 0 1 0 54.8 L0 50.82 L-18 41.4 L0 31.98 Z" class="role-surface" style="stroke:#44403c"/>
       <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Three things before noon, and the tags come first.&quot;}" svgwriter:hash="b098540ea50f4ebc">
         <text><tspan x="0" y="12.3068">Three things before</tspan><tspan x="0" y="27.9068">noon, and the tags</tspan><tspan x="0" y="43.5068">come first.</tspan></text>

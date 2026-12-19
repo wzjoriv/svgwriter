@@ -17,7 +17,7 @@ import svgwriter as svg
 
 @svg.registry.animation
 def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1) -> svg.Motion:
-    return motion.move_by(0, -height, duration / 2).move_by(0, height, duration / 2, begin=duration / 2)
+    return motion.translate(0, -height, duration=duration / 2).translate(0, height, duration=duration / 2, begin=duration / 2)
 
 
 dot = svg.circle(10, 10, 4)
@@ -43,7 +43,7 @@ class Drifting(svg.Scene):
         doc.circle(10, 20, 6).animate.drift(speed=30)
 
 
-print(Drifting().bake().at(1.0).root.find(svg.Circle).bbox.x)   # moved 30 to the right
+print(Drifting().bake().snapshot(1.0).root.find(svg.Circle).bbox.x)   # moved 30 to the right
 print({"rise", "drift", "fade_in", "wiggle"} <= set(svg.registry.animation.list()))
 svg.registry.animation.unregister("rise")
 svg.registry.animation.unregister("drift")
@@ -58,7 +58,7 @@ Custom events register by name with the SVG 1.1 event they start on; see
 [Animation](../animation.md#started-by-a-click-or-hover).
 
 ```python
-svg.registry.event("longpress", svg="mousedown")
+svg.registry.event("longpress", svg_event="mousedown")
 doc = svg.Document(60, 60)
 doc.circle(30, 30, 20)
 doc[0].animate.on("longpress").fade_out()

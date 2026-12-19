@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" version="1.1">
-  <rect x="0" y="0" width="480" height="270" fill="#ffffff"/>
-  <text x="36" y="64" letter-spacing="2" fill="#2563eb" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="bold">THE ROUTE</text>
-  <text letter-spacing="-0.5" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" transform="translate(35.7129 95.772)">Where</text>
-  <text letter-spacing="-0.5" fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" transform="translate(35.9399 120.5874)">we went</text>
-  <text fill="#6b7280" font-family="Helvetica, Arial, sans-serif" font-size="12" transform="translate(35.9517 143.7661)">Three days, three towns.</text>
-  <g transform="translate(238.5112 197)">
-    <path d="M0 0 L90 12 L165 -18 L180 -78 L132 -126 L48 -114 L-9 -66 L0 0 Z" fill="#e5e7eb" fill-rule="evenodd" stroke="none" stroke-width="1"/>
-    <circle cx="60" cy="-105" r="4" fill="#2563eb" data-geo="point"/>
-    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(67.2627 -102.4487)">Northport</text>
-    <circle cx="147" cy="-27" r="4" fill="#2563eb" data-geo="point"/>
-    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(154.2627 -23.4624)">Mill End</text>
-    <circle cx="30" cy="-18" r="4" fill="#2563eb" data-geo="point"/>
-    <text fill="#0b0f19" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" transform="translate(37.5898 -15.373)">Saltby</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" id="sc51eec_svg1" width="120mm" height="60mm" viewBox="0 0 120 60" version="1.1">
+  <sodipodi:namedview id="sc51eec_namedview1" inkscape:document-units="mm"/>
+  <g id="sc51eec_layer1" inkscape:groupmode="layer" inkscape:label="Background">
+    <rect id="sc51eec_board" x="4" y="4" width="112" height="52" rx="6" inkscape:label="Board" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  </g>
+  <g id="sc51eec_layer2" inkscape:groupmode="layer" inkscape:label="Text">
+    <text id="sc51eec_title" x="60" y="27" inkscape:label="Title" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#92400e">Garden Caf&#233;</text>
+    <text id="sc51eec_hours" x="60" y="42" inkscape:label="Hours" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#b45309">Open 7 &#8211; 18, every day</text>
+  </g>
+  <g transform="matrix(0.6 0 0 0.6 10 10)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/>
+      <path d="M16 10h2a3 3 0 0 1 0 6h-2"/>
+      <path d="M8 2v3M12 2v3"/>
+    </svg>
   </g>
 </svg>

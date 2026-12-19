@@ -70,7 +70,7 @@ cover
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 1 of PowerPoint
 :width: 480px
 :align: center
 ```
@@ -97,7 +97,7 @@ flow
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of PowerPoint
 :width: 480px
 :align: center
 ```
@@ -113,7 +113,7 @@ math
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of PowerPoint
 :width: 480px
 :align: center
 ```
@@ -146,7 +146,7 @@ compare
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of PowerPoint
 :width: 480px
 :align: center
 ```
@@ -167,7 +167,7 @@ quarterly[0]
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 5 of PowerPoint
 :width: 480px
 :align: center
 ```

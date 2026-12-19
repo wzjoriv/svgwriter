@@ -20,7 +20,7 @@ chart.data = {"Q1": 14, "Q2": 11, "Q3": 16, "Q4": 19}   # drawn again with the n
 
 | Chart | Draws |
 | --- | --- |
-| `Bar(data, horizontal=False, stacked=False)` | bars on a zero baseline; several series side by side or stacked |
+| `Bar(data, direction="vertical", stacked=False)` | bars on a zero baseline; several series side by side or stacked |
 | `Line(data, x=None, markers=False)` | one line per series, over categories or numeric `x`; NaN breaks a line |
 | `Area(data, stacked=False)` | lines with the space under them filled |
 | `Scatter(x, y, size=None, color=None)` | dots, sized and colored by values if you like |
@@ -29,7 +29,7 @@ chart.data = {"Q1": 14, "Q2": 11, "Q3": 16, "Q4": 19}   # drawn again with the n
 | `Plot(*layers, right=None)` | several of the charts above, plus `Rule`, `Band` and `Note`, on shared axes |
 
 Every chart takes `width=` and `height=` (360 by 220 by default) for the whole picture, labels included.
-Charts with axes take `x_label=`, `y_label=`, `ticks=` (about how many value ticks), `log=True` and
+Charts with axes take `x_label=`, `y_label=`, `ticks=` (about how many value ticks), `value_scale="log"` and
 `format=` (a format spec such as `",.0f"` or a template such as `"{:.0%}"`); `values=True` writes the value
 on each bar, point or slice.
 
@@ -94,7 +94,7 @@ import svgwriter as svg
 
 axis = svg.charts.Axis((0, 87), size=240, label="Count")
 print([label.text_content for label in axis.find_all("text")][:3])   # ['0', '20', '40']
-log = svg.charts.Axis((1, 5000), log=True, side="left", size=160)
+log = svg.charts.Axis((1, 5000), scale="log", side="left", size=160)
 ```
 
 ## Several kinds on one plot
@@ -123,7 +123,7 @@ doc.add(svg.VStack(plot, plot.legend(direction="horizontal"), gap=6)).translate(
 
 A layer's own size is not used. Its axis titles and formats are, unless the plot sets `x_label=`,
 `y_label=`, `x_format=` or `y_format=`; `x_range=` and `y_range=` fix a value axis to `(low, high)`, and
-`log_x=` / `log_y=` make it logarithmic. Category layers merge their labels in first-seen order, so bars
+`x_scale="log"` / `y_scale="log"` make it logarithmic. Category layers merge their labels in first-seen order, so bars
 and a line over the same months share the bands; numeric and category layers can't share an axis. Setting
 `plot.layers`, or any other parameter, draws the plot again. Its parts are `x_axis`, `y_axis`, `series`
 (holding the layers) and, with a right axis, `right_axis`.
@@ -195,7 +195,7 @@ plot = svg.charts.Plot(svg.charts.Line({"price": price}, x=days),
                        svg.charts.Rule(x=dt.date(2026, 3, 2), label="launch"), y_label="USD")
 ```
 
-Log axes work in every chart with axes (`log=True`, `log_x=`, `log_y=`) and in a plot.
+Log axes work in every chart with axes (`value_scale=`, `x_scale=`, `y_scale=`) and in a plot.
 
 ## Small multiples
 

@@ -11,7 +11,7 @@ Run it from this folder with ``python layout.py``, or open ``layout.ipynb``.
 import svgwriter as svg
 ```
 
-A key is a `VStack` holding one label, centered, with padding and a rounded box (`fill=`, `radius=`). The box
+A key is a `VStack` holding one label, centered, with padding and a rounded box (`fill=`, `corner_radius=`). The box
 is sized to the stack, whatever the label.
 
 ```python
@@ -22,7 +22,7 @@ def key(label: str) -> svg.VStack:
     """One calculator key: the label on a rounded rect, in the accent role for operators."""
     role = "accent" if label in OPERATORS else "box"
     return svg.VStack(svg.text(label, font_size=20).as_role("text"), padding=(12, 16), align="center",
-                      fill=role, radius=10)
+                      fill=role, corner_radius=10)
 
 
 seven = key("7")
@@ -30,7 +30,7 @@ seven
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Layout
 :width: 183px
 :align: center
 ```
@@ -48,7 +48,7 @@ keypad
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 2 of Layout
 :width: 231px
 :align: center
 ```
@@ -58,9 +58,9 @@ edge, and `align="stretch"` makes the display as wide as the keypad.
 
 ```python
 display = svg.HStack(svg.Spacer(), svg.text("1,234.5", font_size=32).as_role("title"),
-                     padding=(10, 14), fill="surface", radius=10)
+                     padding=(10, 14), fill="surface", corner_radius=10)
 card = svg.VStack(display, keypad, gap=12, padding=16, align="stretch",
-                  fill="background", radius=20)
+                  fill="background", corner_radius=20)
 doc = svg.Document(theme="dark")
 doc += card
 doc.save("01_calculator.svg")
@@ -69,7 +69,7 @@ doc
 ```
 
 ```{image} outputs/07-1.png
-:alt: Output of cell 7
+:alt: Figure 3 of Layout
 :width: 260px
 :align: center
 ```
@@ -85,7 +85,7 @@ doc
 ```
 
 ```{image} outputs/09-1.png
-:alt: Output of cell 9
+:alt: Figure 4 of Layout
 :width: 294px
 :align: center
 ```
@@ -99,7 +99,7 @@ doc
 ```
 
 ```{image} outputs/11-1.png
-:alt: Output of cell 11
+:alt: Figure 5 of Layout
 :width: 352px
 :align: center
 ```
@@ -117,13 +117,13 @@ both
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 6 of Layout
 :width: 480px
 :align: center
 ```
 
 Every layout draws its own box: `padding` inside, then `fill`, `stroke`, `radius` and a theme `shadow`
-(`"card"`, `"raised"` or `"overlay"`). A `Box` layers its children in that box, so a `Box` around one
+(`"card"`, `"raised"` or `"overlay"`). A `Overlay` layers its children in that box, so a `Overlay` around one
 column is a card. Here a shelf of price tags: big dollars with small raised cents, a unit price, a barcode
 of thin rects, and a ribbon pinned on each tag's corner with `card.pin`, so it floats over the paper.
 
@@ -143,7 +143,7 @@ def barcode(seed: int) -> svg.HStack:
 
 
 def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str, colour: str,
-        seed: int) -> svg.Box:
+        seed: int) -> svg.Overlay:
     """One shelf tag on colored paper, with its ribbon on the top-left corner."""
     body = svg.VStack(
         svg.VStack(svg.circle(0, 0, 4, fill="white", stroke="#78716c", stroke_width=1),
@@ -155,10 +155,10 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
         barcode(seed),
         gap=6, align="center",
     )
-    label = svg.Box(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
-                    padding=(3, 8), fill=colour, radius=3)
-    card = svg.Box(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
-                   radius=8, shadow="raised")
+    label = svg.Overlay(svg.text(ribbon, font_size=10, font_weight="800", letter_spacing=1.5, fill="white"),
+                    padding=(3, 8), fill=colour, corner_radius=3)
+    card = svg.Overlay(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
+                   corner_radius=8, shadow="raised")
     card.pin(label, "top-left", offset=(8, 8))
     return card
 
@@ -175,7 +175,7 @@ shelf
 ```
 
 ```{image} outputs/15-1.png
-:alt: Output of cell 15
+:alt: Figure 7 of Layout
 :width: 480px
 :align: center
 ```
@@ -185,8 +185,8 @@ without changing the display's size, and a `TextBlock` wraps a long note to the 
 at most two lines.
 
 ```python
-badge = svg.Box(svg.text("M", font_size=11).as_role("text"), padding=(2, 6),
-                fill="accent", radius=8)
+badge = svg.Overlay(svg.text("M", font_size=11).as_role("text"), padding=(2, 6),
+                fill="accent", corner_radius=8)
 display.append(badge)
 display.pin(badge, ("center", "top-right"), offset=(-8, 0))
 note = svg.TextBlock("Memory holds 3.14159265358979; press M again to recall it, or C twice to clear "
@@ -198,7 +198,7 @@ doc
 ```
 
 ```{image} outputs/17-1.png
-:alt: Output of cell 17
+:alt: Figure 8 of Layout
 :width: 352px
 :align: center
 ```
@@ -222,7 +222,7 @@ desk
 ```
 
 ```{image} outputs/19-1.png
-:alt: Output of cell 19
+:alt: Figure 9 of Layout
 :width: 438px
 :align: center
 ```
@@ -242,7 +242,7 @@ kinds
 ```
 
 ```{image} outputs/21-1.svg
-:alt: Output of cell 21
+:alt: Figure 10 of Layout
 :width: 479px
 :align: center
 ```

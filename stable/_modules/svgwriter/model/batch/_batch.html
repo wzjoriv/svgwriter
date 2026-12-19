@@ -6,13 +6,13 @@
         <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter.model.batch._batch - svgwriter 2.40.0</title>
+        <title>svgwriter.model.batch._batch - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=ea057c3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=42988c28" />
     
     
 
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../../index.html"><div class="brand">svgwriter 2.40.0</div></a>
+      <a href="../../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,10 +194,10 @@
     <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter 2.40.0</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.40.0</span>
+  <span class="sidebar-versions-label">2.41.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -211,7 +211,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/extras.html">Optional extras</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../start/quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../start/tutorial.html">Tutorial</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../demos.html">Demos</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
@@ -227,10 +226,11 @@
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_measuring/index.html">2.2 Measuring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_booleans/index.html">2.3 Booleans</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_path_effects/index.html">2.4 Path effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_project_icon_set/index.html">2.5 Project: an icon set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/03_colour_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -441,7 +441,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.cascade</span><span class="w"> </span><span class="kn">import</span> <span class="n">INHERITED</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.names</span><span class="w"> </span><span class="kn">import</span> <span class="n">svg_name</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Category</span><span class="p">,</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Defs</span><span class="p">,</span> <span class="n">Group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._columns</span><span class="w"> </span><span class="kn">import</span> <span class="n">Columns</span><span class="p">,</span> <span class="n">broadcast</span><span class="p">,</span> <span class="n">frozen</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._expand</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_items</span><span class="p">,</span> <span class="n">item_markup_names</span>
@@ -454,17 +454,25 @@
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">SortKey</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._motion</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchMotion</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">np</span> <span class="o">=</span> <span class="n">lazy_numpy</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Batch"</span><span class="p">]</span>
 
+<span class="n">_NOT_ON_PATH</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"transform"</span><span class="p">,</span> <span class="s2">"clip-path"</span><span class="p">})</span>
+<span class="sd">"""Attributes of the ``&lt;g&gt;`` a path made from the batch does not copy: its transform is baked in."""</span>
+
+<span class="n">_BESIDE_ITEMS</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"defs"</span><span class="p">,</span> <span class="s2">"desc"</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">,</span> <span class="s2">"script"</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">})</span>
+<span class="sd">"""Tags of children that draw nothing among the items, so adding one keeps a batch compact."""</span>
+
 
 <div class="viewcode-block" id="Batch">
 <a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.Batch">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Batch</span><span class="p">(</span><span class="n">ItemTransforms</span><span class="p">,</span> <span class="n">ItemMeasures</span><span class="p">,</span> <span class="n">Group</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A ``&lt;g&gt;`` of many similar items (circles, rects, lines, polylines, texts or instances).</span>
+<span class="w">    </span><span class="sd">"""A ``&lt;g&gt;`` of many similar items (circles, ellipses, rects, lines, polylines, polygons, texts or instances).</span>
 
 <span class="sd">    Made by :func:`~svgwriter.model.batch.circles` and the other factories of</span>
 <span class="sd">    :mod:`svgwriter.batch &lt;svgwriter.model.batch&gt;`. While *compact* the items live as numpy</span>
@@ -486,7 +494,10 @@
 <span class="sd">    -----</span>
 <span class="sd">    Exporters that draw shape by shape (PDF, PowerPoint, TikZ, ...) expand a copy; the raster</span>
 <span class="sd">    renderer draws compact batches directly. Style sheet rules that select items individually</span>
-<span class="sd">    (``circle { ... }``) style expanded items only.</span>
+<span class="sd">    (``circle { ... }``) style expanded items only. Tree queries for the items' tag or class</span>
+<span class="sd">    (``find_all("circle")``) expand the batch and return them. Per-item transforms are</span>
+<span class="sd">    :meth:`translate`, :meth:`rotate`, :meth:`scale`, :meth:`skew`, :meth:`flip_x` and</span>
+<span class="sd">    :meth:`flip_y`; the 3D ones (``rotate_x``, ``translate_z``...) act on the whole ``&lt;g&gt;``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -510,18 +521,19 @@
     <span class="n">_offsets</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="n">_content</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="n">_item_z</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_pick</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_create</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="n">Columns</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="n">offsets</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                <span class="n">shape</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Batch</span><span class="p">:</span>
+                <span class="n">shapes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="n">Batch</span><span class="p">:</span>
         <span class="n">batch</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
         <span class="nb">vars</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">_kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">_count</span><span class="o">=</span><span class="n">columns</span><span class="o">.</span><span class="n">count</span><span class="p">,</span> <span class="n">_columns</span><span class="o">=</span><span class="n">columns</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">_matrix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                               <span class="n">_points</span><span class="o">=</span><span class="n">points</span><span class="p">,</span> <span class="n">_offsets</span><span class="o">=</span><span class="n">offsets</span><span class="p">,</span> <span class="n">_content</span><span class="o">=</span><span class="n">content</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">columns</span><span class="o">.</span><span class="n">shared</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">batch</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">shape</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">batch</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Defs</span><span class="p">(</span><span class="n">shape</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">shapes</span><span class="p">:</span>
+            <span class="n">Group</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">Defs</span><span class="p">(</span><span class="o">*</span><span class="n">shapes</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">batch</span>
 
     <span class="nd">@property</span>
@@ -561,6 +573,21 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">INSTANCES</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Defs</span><span class="p">):</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shapes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Every element an instance batch places (in its ``&lt;defs&gt;``, in the order given); empty for other batches.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; marks = svg.batch.instances([svg.rect(0, 0, 4, 4), svg.circle(0, 0, 2)], [0, 10], 0, pick=[1, 0])</span>
+<span class="sd">        &gt;&gt;&gt; [shape.tag for shape in marks.shapes]</span>
+<span class="sd">        ['rect', 'circle']</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">INSTANCES</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Defs</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">items</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
@@ -607,8 +634,202 @@
                     <span class="n">item</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"_z"</span><span class="p">]</span> <span class="o">=</span> <span class="n">depth</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
             <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">_columns</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">_matrix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">_offsets</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">_content</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                                 <span class="n">_item_z</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+                                 <span class="n">_item_z</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">_pick</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_expand_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">child</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Expand before *child* joins the items, so it draws in order among them."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Element</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="ow">in</span> <span class="n">_BESIDE_ITEMS</span> <span class="ow">or</span> <span class="n">child</span><span class="o">.</span><span class="n">category</span> <span class="ow">is</span> <span class="n">Category</span><span class="o">.</span><span class="n">ANIMATION</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
+
+<div class="viewcode-block" id="Batch.union">
+<a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.Batch.union">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">union</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">others</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Area covered by any item (and any of *others*), as one ``&lt;path&gt;`` without overlaps.</span>
+
+<span class="sd">        The items merge pairwise in a balanced tree, so a thousand circles take a fraction of a</span>
+<span class="sd">        second; for a single path where overlaps may stay, :meth:`to_path` is much cheaper.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        *others : PathOperand, PathData or str</span>
+<span class="sd">            Further outlines to add.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Path</span>
+<span class="sd">            A new ``&lt;path&gt;`` styled like the batch's ``&lt;g&gt;``.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        to_path : The items' outlines in one path, unmerged.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.batch.rects([0, 5], 0, 10, 10).union().exact_bbox.width</span>
+<span class="sd">        15.0</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...ops.boolean</span><span class="w"> </span><span class="kn">import</span> <span class="n">union</span>
+
+        <span class="n">merged</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_placed</span><span class="p">(</span><span class="n">union</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_outlined</span><span class="p">()))</span>  <span class="c1"># type: ignore[arg-type]</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_path_of</span><span class="p">(</span><span class="n">union</span><span class="p">(</span><span class="n">merged</span><span class="p">,</span> <span class="o">*</span><span class="n">others</span><span class="p">)</span> <span class="k">if</span> <span class="n">others</span> <span class="k">else</span> <span class="n">merged</span><span class="p">)</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="s2">"fill-rule"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">path</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_outlined</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The items as elements, from an expanded copy while compact."""</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">items</span> <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="s2">"defs"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_placed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">PathData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PathData</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""*data* in the batch's items' coordinates carried through the ``&lt;g&gt;``'s own transform."""</span>
+        <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">transformed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="p">)</span> <span class="k">if</span> <span class="s2">"transform"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span> <span class="k">else</span> <span class="n">data</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_path_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">PathData</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_NOT_ON_PATH</span><span class="p">)</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">path</span>
+
+<div class="viewcode-block" id="Batch.to_path">
+<a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.Batch.to_path">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Every item's outline joined into one ``&lt;path&gt;``, with no boolean merge, and the batch unchanged.</span>
+
+<span class="sd">        Overlapping items stay overlapping subpaths (with the default nonzero fill rule they fill</span>
+<span class="sd">        the same area); per-item styles are dropped and the ``&lt;g&gt;``'s are copied.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Attributes set on the new path, overriding copied ones.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Path</span>
+<span class="sd">            A new ``&lt;path&gt;`` with the batch's own transform baked in.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If an item has no vector outline (an instance of an image, for example).</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        union : Merge the items into one outline without overlaps.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; path = svg.batch.rects([0, 20], 0, 5, 5, fill="teal").to_path()</span>
+<span class="sd">        &gt;&gt;&gt; path.get("fill"), str(path.d)</span>
+<span class="sd">        ('teal', 'M0 0 H5 V5 H0 Z M20 0 H25 V5 H20 Z')</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
+
+        <span class="n">items</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outlined</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_path_of</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_placed</span><span class="p">(</span><span class="n">PathData</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">outline</span><span class="p">()])),</span>  <span class="c1"># type: ignore[attr-defined]</span>
+                             <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_reveal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">match</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Expand when a query for *match* (a tag or class) would find the items; tree queries call it."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_kind</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="n">match</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">match</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_kind</span><span class="o">.</span><span class="n">element</span><span class="p">,</span> <span class="n">match</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
+
+<div class="viewcode-block" id="Batch.append">
+<a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.Batch.append">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">child</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Append a child after the items and return it, expanding the batch first.</span>
+
+<span class="sd">        Titles, descriptions, definitions, style sheets and animations of the ``&lt;g&gt;`` keep the</span>
+<span class="sd">        batch compact; anything drawn expands it, so the child draws above every item and</span>
+<span class="sd">        ``len`` counts it.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        child : Element or str</span>
+<span class="sd">            The child to append.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Element or str</span>
+<span class="sd">            The appended child.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; dots = svg.batch.circles([0, 10], 0, 2)</span>
+<span class="sd">        &gt;&gt;&gt; _ = dots.append(svg.rect(0, 0, 1, 1))</span>
+<span class="sd">        &gt;&gt;&gt; dots.compact, len(dots), [item.tag for item in dots]</span>
+<span class="sd">        (False, 3, ['circle', 'circle', 'rect'])</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_expand_for</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">child</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Batch.insert">
+<a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.Batch.insert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">child</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Insert a child at *index* among the children and return it, expanding as :meth:`append` does.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        index : int</span>
+<span class="sd">            Position among the children (an instance batch's ``&lt;defs&gt;`` counts as the first).</span>
+<span class="sd">        child : Element or str</span>
+<span class="sd">            The child to insert.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Element or str</span>
+<span class="sd">            The inserted child.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; dots = svg.batch.circles([0, 10], 0, 2)</span>
+<span class="sd">        &gt;&gt;&gt; _ = dots.insert(0, svg.rect(0, 0, 1, 1))</span>
+<span class="sd">        &gt;&gt;&gt; [item.tag for item in dots]</span>
+<span class="sd">        ['rect', 'circle', 'circle']</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_expand_for</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">child</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Batch.remove">
+<a class="viewcode-back" href="../../../../reference/batch.html#svgwriter.model.batch.Batch.remove">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">child</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Remove a child, expanding the batch first, or with no argument remove the batch from its parent.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        child : Element or str, optional</span>
+<span class="sd">            The child to remove. Defaults to None, which removes the batch itself.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the child is not present, or the batch has no parent.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; dots = svg.batch.circles([0, 10, 20], 0, 2)</span>
+<span class="sd">        &gt;&gt;&gt; dots.remove(dots[0])</span>
+<span class="sd">        &gt;&gt;&gt; len(dots)</span>
+<span class="sd">        2</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">child</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_expand_for</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">child</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -824,7 +1045,7 @@
             <span class="k">return</span> <span class="bp">self</span>
         <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">_item_z</span> <span class="k">if</span> <span class="n">reverse</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_item_z</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">frozen</span><span class="p">(</span><span class="n">column</span><span class="p">[</span><span class="n">order</span><span class="p">])</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">column</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_columns</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"_item_z"</span><span class="p">,</span> <span class="s2">"_matrix"</span><span class="p">,</span> <span class="s2">"_content"</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"_item_z"</span><span class="p">,</span> <span class="s2">"_matrix"</span><span class="p">,</span> <span class="s2">"_content"</span><span class="p">,</span> <span class="s2">"_pick"</span><span class="p">):</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">frozen</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">order</span><span class="p">])</span>
         <span class="n">bump</span><span class="p">()</span>
@@ -941,13 +1162,13 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=3234d3de"></script>
+</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../../_static/copybutton.js?v=3a14cefc"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../../_static/replay.js?v=ad9f9011"></script>
+    <script src="../../../../_static/replay.js?v=88e9563c"></script>
     </body>
 </html>
