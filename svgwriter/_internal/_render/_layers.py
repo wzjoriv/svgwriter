@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from .._constants import CONTAINERS, NOT_RENDERED, PERCENT, VIEWPORT_FALLBACK
+from .._constants import CONTAINERS, NEAREST_RENDERING, NOT_RENDERED, PERCENT, VIEWPORT_FALLBACK
 from .._numbers import user_units
 
 if TYPE_CHECKING:
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from ...model.pathdata.data import BBox
     from ...model.transform.matrix import Matrix
 
-__all__ = ["ancestry", "drawable_order", "fit_box", "image_matrix", "image_viewport", "pixel_box", "viewport_extent", "viewport_size"]
+__all__ = ["ancestry", "drawable_order", "fit_box", "image_matrix", "image_viewport", "pixel_box", "pixelated", "viewport_extent", "viewport_size"]
 
 
 def drawable_order(root: Element, atomic: Callable[[Element], bool] | None = None) -> list[Element]:
@@ -164,6 +164,32 @@ def fit_box(box_w: float, box_h: float, w: float, h: float, ratio: PreserveAspec
     fx = {"xMin": 0.0, "xMid": 0.5, "xMax": 1.0}[name[:4]]
     fy = {"YMin": 0.0, "YMid": 0.5, "YMax": 1.0}[name[4:]]
     return Matrix.translate((box_w - w * s) * fx, (box_h - h * s) * fy) @ Matrix.scale(s)
+
+
+def pixelated(image: Element) -> bool:
+    """Whether *image* draws its pixels as hard squares (``image-rendering: pixelated``, ``crisp-edges``, ...).
+
+    Parameters
+    ----------
+    image : Element
+        The image, its ``image-rendering`` set on it, inherited or styled.
+
+    Returns
+    -------
+    bool
+        True when neighboring pixels are not blended when the image is scaled.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._render._layers import pixelated
+    >>> pixelated(svg.Image(np.zeros((2, 2, 3)), image_rendering="pixelated"))
+    True
+    """
+    from ...model.attributes.cascade import computed
+
+    return str(computed(image, "image-rendering", "auto")) in NEAREST_RENDERING
 
 
 def image_matrix(image: Image) -> Matrix:

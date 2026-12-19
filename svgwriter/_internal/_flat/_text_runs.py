@@ -62,6 +62,8 @@ class TextRun:
     decorations : frozenset of str
         The ``text-decoration`` lines over the run (``"underline"``, ``"overline"``,
         ``"line-through"``), from its element and every element up to its ``<text>``.
+    stroke_first : bool
+        Whether its ``paint-order`` paints the outline under the fill.
     """
 
     text: str
@@ -81,6 +83,7 @@ class TextRun:
     advances: tuple[float, ...] = field(default=(), compare=False, repr=False)
     ligatures: frozenset[str] = frozenset()
     decorations: frozenset[str] = frozenset()
+    stroke_first: bool = False
 
 
 def _font(source: Element, rules: list[Any]) -> tuple[str, float, bool, bool]:
@@ -129,7 +132,7 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
     with document._prepared():
         width, height = page_size(document)
         view = view_matrix(document, width, height)
-        root = document.root
+        root = text_items(document.root)
         rules = rules_of(root)
         for text in [e for e in root.iter() if isinstance(e, Text)]:
             if str(text.get("display", "")) == "none" or not drawn_flat(text):
@@ -137,6 +140,19 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
             placement, opacity = ancestry(text, root)
             runs += runs_of(text, view @ placement, opacity, rules, color_glyphs=color_glyphs)
     return runs
+
+
+def text_items(root: Element) -> Element:
+    """*root*, or a copy with its compact text batches expanded so every text is a ``<text>`` element."""
+    from ...model.batch import Batch
+    from ...model.elements import Text
+    from .._render._rendering import expand_batches
+
+    if not any(isinstance(e, Batch) and e.compact and e.item_type is Text for e in root.iter()):
+        return root
+    copy = root.clone()
+    expand_batches(copy, keep_shapes=True)
+    return copy
 
 
 def runs_of(text: Element, page: Matrix, opacity: float, rules: list[Any], *, color_glyphs: bool = True,
@@ -232,6 +248,7 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
          face: Any = None) -> TextRun:
     from ...model.attributes.cascade import computed
     from ...model.transform.matrix import Matrix
+    from .._render._paint_order import stroke_first
     from .._typography._shaping import ligature_features
 
     first, last = boxes[0], boxes[-1]
@@ -253,7 +270,7 @@ def _run(boxes: list[Any], page: Matrix, opacity: float, rules: list[Any], font:
                    _text_of(first.source), face, stroke, outline,
                    number(first.source, "stroke-width", 1.0, rules) if stroke is not None else 0.0, advances,
                    frozenset(name for name, on in (features or {}).items() if on),
-                   _decorations(first.source, rules))
+                   _decorations(first.source, rules), stroke is not None and stroke_first(first.source))
 
 
 def _advances(boxes: list[Any]) -> tuple[float, ...]:

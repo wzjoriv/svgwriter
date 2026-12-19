@@ -11,7 +11,7 @@ from .._constants import NONE, PAINT_ORDER, PAINT_ORDER_DEFAULT, PAINT_ORDER_GRO
 if TYPE_CHECKING:
     from ...model.elements.core import Element
 
-__all__ = ["stroke_under_fill"]
+__all__ = ["stroke_first", "stroke_under_fill"]
 
 
 def _order(element: Element) -> list[str]:
@@ -24,6 +24,30 @@ def _order(element: Element) -> list[str]:
             return listed + [part for part in PAINT_ORDER_DEFAULT if part not in listed]
         node = node.parent
     return list(PAINT_ORDER_DEFAULT)
+
+
+def stroke_first(element: Element) -> bool:
+    """Whether the ``paint-order`` of *element*, set on it or inherited, paints the stroke before the fill.
+
+    Parameters
+    ----------
+    element : Element
+        A shape or text.
+
+    Returns
+    -------
+    bool
+        True when the stroke goes under the fill.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._render._paint_order import stroke_first
+    >>> stroke_first(svg.Text("a", attrs={"paint-order": "stroke"})), stroke_first(svg.Text("a"))
+    (True, False)
+    """
+    order = _order(element)
+    return order.index("stroke") < order.index("fill")
 
 
 def stroke_under_fill(root: Element) -> None:

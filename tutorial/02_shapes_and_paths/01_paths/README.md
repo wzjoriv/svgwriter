@@ -103,7 +103,7 @@ pie
 
 <p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="360"></p>
 
-Save both. Next: [2.2 Measuring](../02_measuring/) measures paths and finds points on them.
+Save both. Next: [2.2 Reuse](../02_reuse/) draws a shape once and places copies of it.
 
 ```python
 trail.save("01_trail.svg")

@@ -130,7 +130,7 @@ def _stars(theme: str | None = None) -> svg.Document:
 def test_a_use_paints_a_defined_preset_and_the_role_fills_the_rest():
     pixels = _stars().rasterize()
     teal = svg.themes.get(svg.Theme.current().name).style("shape")["fill"]
-    assert np.allclose(pixels[20, 20][:3], teal.rgb, atol=0.02)
+    assert np.allclose(pixels[20, 20][:3], svg.Color(str(teal)).rgb, atol=0.02)
     assert np.allclose(pixels[20, 60][:3], (1, 0, 0), atol=0.02)
     assert np.allclose(pixels[20, 100][:3], (1, 0, 0), atol=0.02)
 

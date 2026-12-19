@@ -87,7 +87,7 @@ def test_adding_copies_does_not_walk_the_document(monkeypatch):
     assert len(walks) <= 1
     ids = [e.id for e in doc.root.iter() if e.tag in ("g", "rect")]
     assert ids[:4] == ["m", "r", "m-2", "r-2"] and len(set(ids)) == len(ids)
-    assert all(doc.root.get_element_by_id(i) is not None for i in ids)
+    assert all(doc.root.get_element_by_id(str(i)) is not None for i in ids)
 
 
 def test_generated_ids_skip_ids_set_by_hand_between_adds():

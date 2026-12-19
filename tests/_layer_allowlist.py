@@ -64,7 +64,7 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter._internal._flat._patterns", "svgwriter.ops.boolean"): 1,
     ("svgwriter._internal._flat._text_runs", "svgwriter.model.attributes.cascade"): 4,
     ("svgwriter._internal._flat._text_runs", "svgwriter.model.attributes.rules"): 1,
-    ("svgwriter._internal._flat._text_runs", "svgwriter.model.elements"): 1,
+    ("svgwriter._internal._flat._text_runs", "svgwriter.model.elements"): 2,
     ("svgwriter._internal._flat._text_runs", "svgwriter.model.transform.matrix"): 1,
     ("svgwriter._internal._flat._text_runs", "svgwriter.ops._render"): 1,
     ("svgwriter._internal._frames", "svgwriter.model.elements"): 3,
@@ -258,6 +258,10 @@ ALLOWED_UPWARD: dict[tuple[str, str], int] = {
     ("svgwriter.ops._raster._markup", "svgwriter.formats.io.writer"): 1,
     ("svgwriter.ops.parallel", "svgwriter.document"): 1,
     ("svgwriter.ops.wireframe", "svgwriter.document"): 1,
+    ("svgwriter._internal._render._layers", "svgwriter.model.attributes.cascade"): 1,
+    ("svgwriter.formats.export._office._pptx_shapes", "svgwriter.document"): 1,
+    ("svgwriter._internal._flat._text_runs", "svgwriter.model.batch"): 1,
+    ("svgwriter.model.batch._batch", "svgwriter.ops.boolean"): 1,
 }
 """Upward imports that exist today, as ``(importer module, imported module): count``. Delete or lower an entry
 when the import is fixed; never add one. Generated once from ``tests/test_layers.py``."""

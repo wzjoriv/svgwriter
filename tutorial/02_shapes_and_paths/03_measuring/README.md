@@ -68,8 +68,8 @@ doc
 
 <p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="360"></p>
 
-Save it. Next: [2.3 Booleans](../03_booleans/) merges and cuts shapes.
+Save it. Next: [2.4 Booleans](../04_booleans/) merges and cuts shapes.
 
 ```python
-doc.save("02_measuring.svg")
+doc.save("03_measuring.svg")
 ```
