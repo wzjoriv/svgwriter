@@ -60,7 +60,7 @@ svg.Document.open(built[0])
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 1 of Project files
 :width: 480px
 :align: center
 ```
@@ -80,7 +80,7 @@ svg.Document.open(link_card)
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Project files
 :width: 480px
 :align: center
 ```
@@ -103,7 +103,7 @@ svg.Document.open(next(path for path in cards if path.name.endswith("link.svg"))
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Project files
 :width: 480px
 :align: center
 ```
@@ -122,7 +122,7 @@ both
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Project files
 :width: 480px
 :align: center
 ```

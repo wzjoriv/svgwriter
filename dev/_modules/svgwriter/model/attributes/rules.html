@@ -468,7 +468,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Rule"</span><span class="p">,</span> <span class="s2">"RuleSet"</span><span class="p">,</span> <span class="s2">"frozen_rules"</span><span class="p">,</span> <span class="s2">"parse_css"</span><span class="p">,</span> <span class="s2">"rule_set"</span><span class="p">,</span> <span class="s2">"rules_of"</span><span class="p">,</span> <span class="s2">"set_class_rules"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Rule"</span><span class="p">,</span> <span class="s2">"RuleSet"</span><span class="p">,</span> <span class="s2">"forget_rules"</span><span class="p">,</span> <span class="s2">"frozen_rules"</span><span class="p">,</span> <span class="s2">"parse_css"</span><span class="p">,</span> <span class="s2">"rule_set"</span><span class="p">,</span> <span class="s2">"rules_of"</span><span class="p">,</span> <span class="s2">"set_class_rules"</span><span class="p">]</span>
 
 <span class="n">_FROZEN</span><span class="p">:</span> <span class="n">ContextVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Element</span><span class="p">,</span> <span class="n">RuleSet</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="n">ContextVar</span><span class="p">(</span><span class="s2">"svgwriter_frozen_rules"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="sd">"""Each tree's rules for the open block, by root id; the root is kept so a reused id never matches."""</span>
@@ -715,6 +715,34 @@
 
 
 
+<div class="viewcode-block" id="forget_rules">
+<a class="viewcode-back" href="../../../../reference/attributes.html#svgwriter.model.attributes.rules.forget_rules">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">forget_rules</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Drop the rules an open :func:`frozen_rules` block keeps for *root*, after its rules change.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    root : Element</span>
+<span class="sd">        The root of a tree whose sheets or attached class rules were changed.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes.rules import forget_rules, frozen_rules, rules_of</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.io.parse('&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;style&gt;.a{fill:red}&lt;/style&gt;&lt;/svg&gt;')</span>
+<span class="sd">    &gt;&gt;&gt; with frozen_rules():</span>
+<span class="sd">    ...     _ = rules_of(doc)</span>
+<span class="sd">    ...     doc.remove(doc[0])</span>
+<span class="sd">    ...     forget_rules(doc)</span>
+<span class="sd">    ...     len(rules_of(doc))</span>
+<span class="sd">    0</span>
+<span class="sd">    """</span>
+    <span class="n">cache</span> <span class="o">=</span> <span class="n">_FROZEN</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">cache</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">root</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="rules_of">
 <a class="viewcode-back" href="../../../../reference/attributes.html#svgwriter.model.attributes.rules.rules_of">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rules_of</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RuleSet</span><span class="p">:</span>
@@ -828,6 +856,7 @@
 <span class="sd">    'red'</span>
 <span class="sd">    """</span>
     <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">ROOT_RULES</span><span class="p">,</span> <span class="n">rules</span><span class="p">)</span>
+    <span class="n">forget_rules</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
     <span class="n">bump</span><span class="p">()</span></div>
 
 </pre></div>

@@ -210,7 +210,7 @@ explainer
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 1 of Make a short explainer video
 :width: 480px
 :align: center
 ```
@@ -227,7 +227,7 @@ beats
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 2 of Make a short explainer video
 :width: 480px
 :align: center
 ```
@@ -254,7 +254,7 @@ video.at(20.0)
 ```
 
 ```{image} outputs/17-1.png
-:alt: Output of cell 17
+:alt: Figure 3 of Make a short explainer video
 :width: 480px
 :align: center
 ```
@@ -286,7 +286,7 @@ thumbnail
 ```
 
 ```{image} outputs/21-1.png
-:alt: Output of cell 21
+:alt: Figure 4 of Make a short explainer video
 :width: 480px
 :align: center
 ```
@@ -307,7 +307,7 @@ page
 ```
 
 ```{image} outputs/23-1.png
-:alt: Output of cell 23
+:alt: Figure 5 of Make a short explainer video
 :width: 480px
 :align: center
 ```

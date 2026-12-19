@@ -463,7 +463,7 @@ when matplotlib is not installed.</p>
 <span class="n">bars</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-128.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-128.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/03-128.svg"><img alt="Figure 1 of Charts" class="align-center" src="../../../_images/03-128.svg" style="width: 313px;" />
 </a>
 <p>A chart is a component: setting a parameter draws it again. Here new numbers arrive.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bars</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s2">"Q4"</span><span class="p">:</span> <span class="mi">19</span><span class="p">}</span>
@@ -471,7 +471,7 @@ when matplotlib is not installed.</p>
 <span class="n">bars</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-130.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-130.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/05-130.svg"><img alt="Figure 2 of Charts" class="align-center" src="../../../_images/05-130.svg" style="width: 313px;" />
 </a>
 <p>Its pieces are named parts: <code class="docutils literal notranslate"><span class="pre">x_axis</span></code>, <code class="docutils literal notranslate"><span class="pre">y_axis</span></code> and <code class="docutils literal notranslate"><span class="pre">series</span></code>. Edit one like any element and the edit stays
 through every redraw, and in the saved file. Here the value axis fades back and new numbers arrive again.</p>
@@ -484,7 +484,7 @@ through every redraw, and in the saved file. Here the value axis fades back and 
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['x_axis', 'y_axis', 'series'] 0.45
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-133.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-133.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/07-133.svg"><img alt="Figure 3 of Charts" class="align-center" src="../../../_images/07-133.svg" style="width: 313px;" />
 </a>
 <p>Anything else, like deleting a child, would be undone by the next redraw. For free edits take a plain
 copy: ordinary shapes that no longer redraw.</p>
@@ -493,7 +493,7 @@ copy: ordinary shapes that no longer redraw.</p>
 <span class="n">flat</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-128.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-128.svg" style="width: 313px;" />
+<a class="reference internal image-reference" href="../../../_images/09-128.svg"><img alt="Figure 4 of Charts" class="align-center" src="../../../_images/09-128.svg" style="width: 313px;" />
 </a>
 <p>A dict of lists is several series. A line chart over months, with a legend that uses the same colors,
 and a title, put together with the layouts.</p>
@@ -513,14 +513,14 @@ and a title, put together with the layouts.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-126.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-126.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/11-126.svg"><img alt="Figure 5 of Charts" class="align-center" src="../../../_images/11-126.svg" style="width: 480px;" />
 </a>
 <p>Colors come from the document’s theme, so one line switches the whole board to dark.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-116.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-116.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/13-116.svg"><img alt="Figure 6 of Charts" class="align-center" src="../../../_images/13-116.svg" style="width: 480px;" />
 </a>
 <p>Charts with axes are also layers: <code class="docutils literal notranslate"><span class="pre">svg.charts.Plot</span></code> draws several on one pair of axes. Here daily orders
 as dots, their average over the last seven days as a line, and a <code class="docutils literal notranslate"><span class="pre">Rule</span></code> marking the target. The layers stay
@@ -536,7 +536,7 @@ axes included, follows.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">plot</span><span class="o">.</span><span class="n">legend</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-16.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-16.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/15-16.svg"><img alt="Figure 7 of Charts" class="align-center" src="../../../_images/15-16.svg" style="width: 480px;" />
 </a>
 <p>A matplotlib figure still goes straight into <code class="docutils literal notranslate"><span class="pre">add</span></code>, and becomes shapes and text like the rest of the
 drawing: handy for a plot type <code class="docutils literal notranslate"><span class="pre">svg.charts</span></code> does not draw.</p>
@@ -555,7 +555,7 @@ drawing: handy for a plot type <code class="docutils literal notranslate"><span 
 <span class="n">figure_doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/17-12.svg"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-12.svg" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../../_images/17-12.svg"><img alt="Figure 8 of Charts" class="align-center" src="../../../_images/17-12.svg" style="width: 300px;" />
 </a>
 <p>Save them. Next: <a class="reference internal" href="../03_maps/index.html"><span class="std std-doc">10.3 Maps</span></a> draws places from map data.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_dashboard.svg"</span><span class="p">)</span>

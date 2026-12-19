@@ -467,7 +467,7 @@ is sized to the stack, whatever the label.</p>
 <span class="n">seven</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-116.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-116.svg" style="width: 183px;" />
+<a class="reference internal image-reference" href="../../../_images/03-116.svg"><img alt="Figure 1 of Layout" class="align-center" src="../../../_images/03-116.svg" style="width: 183px;" />
 </a>
 <p>The keypad is a <code class="docutils literal notranslate"><span class="pre">Grid</span></code> of four equal columns. <code class="docutils literal notranslate"><span class="pre">&quot;1fr&quot;</span></code> columns without a fixed width take the widest key,
 so every key comes out the same size, and the default <code class="docutils literal notranslate"><span class="pre">&quot;stretch&quot;</span></code> sizes each key to its cell. The zero
@@ -479,7 +479,7 @@ key spans two columns.</p>
 <span class="n">keypad</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-119.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-119.svg" style="width: 231px;" />
+<a class="reference internal image-reference" href="../../../_images/05-119.svg"><img alt="Figure 2 of Layout" class="align-center" src="../../../_images/05-119.svg" style="width: 231px;" />
 </a>
 <p>The card stacks a display above the keypad. In the display a <code class="docutils literal notranslate"><span class="pre">Spacer</span></code> pushes the number to the right
 edge, and <code class="docutils literal notranslate"><span class="pre">align=&quot;stretch&quot;</span></code> makes the display as wide as the keypad.</p>
@@ -494,7 +494,7 @@ edge, and <code class="docutils literal notranslate"><span class="pre">align=&qu
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-18.png"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-18.png" style="width: 260px;" />
+<a class="reference internal image-reference" href="../../../_images/07-18.png"><img alt="Figure 3 of Layout" class="align-center" src="../../../_images/07-18.png" style="width: 260px;" />
 </a>
 <p>One setting re-lays out everything: a wider gap moves the keys and grows the keypad, the display and the card.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">keypad</span><span class="o">.</span><span class="n">gap</span> <span class="o">=</span> <span class="mi">14</span>
@@ -504,7 +504,7 @@ edge, and <code class="docutils literal notranslate"><span class="pre">align=&qu
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-19.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-19.png" style="width: 294px;" />
+<a class="reference internal image-reference" href="../../../_images/09-19.png"><img alt="Figure 4 of Layout" class="align-center" src="../../../_images/09-19.png" style="width: 294px;" />
 </a>
 <p>Changing content works the same way: a longer number widens the display and the card follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text_content</span> <span class="o">=</span> <span class="s2">"3.14159265358979"</span>
@@ -512,7 +512,7 @@ edge, and <code class="docutils literal notranslate"><span class="pre">align=&qu
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-14.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-14.png" style="width: 352px;" />
+<a class="reference internal image-reference" href="../../../_images/11-14.png"><img alt="Figure 5 of Layout" class="align-center" src="../../../_images/11-14.png" style="width: 352px;" />
 </a>
 <p>Put the three states side by side. Each <code class="docutils literal notranslate"><span class="pre">doc.clone()</span></code> above kept a copy of the drawing as it was then, and
 the row is itself an <code class="docutils literal notranslate"><span class="pre">HStack</span></code> of those copies: a whole document lays out like any element.</p>
@@ -524,7 +524,7 @@ the row is itself an <code class="docutils literal notranslate"><span class="pre
 <span class="n">both</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-18.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-18.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/13-18.svg"><img alt="Figure 6 of Layout" class="align-center" src="../../../_images/13-18.svg" style="width: 480px;" />
 </a>
 <p>Every layout draws its own box: <code class="docutils literal notranslate"><span class="pre">padding</span></code> inside, then <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code> and a theme <code class="docutils literal notranslate"><span class="pre">shadow</span></code>
 (<code class="docutils literal notranslate"><span class="pre">&quot;card&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raised&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;overlay&quot;</span></code>). A <code class="docutils literal notranslate"><span class="pre">Box</span></code> layers its children in that box, so a <code class="docutils literal notranslate"><span class="pre">Box</span></code> around one
@@ -576,7 +576,7 @@ of thin rects, and a ribbon pinned on each tag’s corner with <code class="docu
 <span class="n">shelf</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-12.png"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-12.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/15-12.png"><img alt="Figure 7 of Layout" class="align-center" src="../../../_images/15-12.png" style="width: 480px;" />
 </a>
 <p>A layout can float a child, too. <code class="docutils literal notranslate"><span class="pre">display.pin</span></code> puts a memory badge on the display’s top-right corner
 without changing the display’s size, and a <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code> wraps a long note to the card’s width,
@@ -593,7 +593,7 @@ at most two lines.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/17-1.png"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-1.png" style="width: 352px;" />
+<a class="reference internal image-reference" href="../../../_images/17-1.png"><img alt="Figure 8 of Layout" class="align-center" src="../../../_images/17-1.png" style="width: 352px;" />
 </a>
 <p>Two more layouts. A <code class="docutils literal notranslate"><span class="pre">Cascade</span></code> piles its children, each one <code class="docutils literal notranslate"><span class="pre">offset</span></code> further on and turned by an angle from
 the <code class="docutils literal notranslate"><span class="pre">rotate</span></code> range, like notes dropped on a desk. A <code class="docutils literal notranslate"><span class="pre">Callout</span></code> is a speech bubble: its outline fits the text
@@ -611,7 +611,7 @@ the <code class="docutils literal notranslate"><span class="pre">rotate</span></
 <span class="n">desk</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/19-1.png"><img alt="Output of cell 19" class="align-center" src="../../../_images/19-1.png" style="width: 438px;" />
+<a class="reference internal image-reference" href="../../../_images/19-1.png"><img alt="Figure 9 of Layout" class="align-center" src="../../../_images/19-1.png" style="width: 438px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">shape=</span></code> picks the bubble’s outline: <code class="docutils literal notranslate"><span class="pre">&quot;speech&quot;</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">&quot;rect&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;round&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;thought&quot;</span></code> and
 <code class="docutils literal notranslate"><span class="pre">&quot;shout&quot;</span></code>. Each one fits the text and follows the tail, and <code class="docutils literal notranslate"><span class="pre">svg.paths.callout(shape=...)</span></code> draws the same
@@ -625,7 +625,7 @@ that survive saving.</p>
 <span class="n">kinds</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/21-11.svg"><img alt="Output of cell 21" class="align-center" src="../../../_images/21-11.svg" style="width: 479px;" />
+<a class="reference internal image-reference" href="../../../_images/21-11.svg"><img alt="Figure 10 of Layout" class="align-center" src="../../../_images/21-11.svg" style="width: 479px;" />
 </a>
 </section>
 

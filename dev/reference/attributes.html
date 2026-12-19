@@ -930,13 +930,19 @@ mutable mapping that keeps insertion order.</p>
 <dd class="field-odd"><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of decimal places for numbers. Defaults to the library default precision.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>str</em> – Declarations joined by semicolons.</p>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>str</em> – Declarations joined by semicolons. Bare numbers for length-only properties such as</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">font-size</span></code> get a <code class="docutils literal notranslate"><span class="pre">px</span></code> unit, which CSS requires (presentation attributes stay unitless).</p></li>
+</ul>
+</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Style</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span>
 <span class="go">'fill:red;stroke-width:1.5'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Style</span><span class="p">(</span><span class="n">font_size</span><span class="o">=</span><span class="mi">44</span><span class="p">,</span> <span class="n">letter_spacing</span><span class="o">=</span><span class="s2">"2em"</span><span class="p">)</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span>
+<span class="go">'font-size:44px;letter-spacing:2em'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1666,6 +1672,32 @@ presentation attribute. Nothing is inherited.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="svgwriter.model.attributes.rules.forget_rules">
+<span class="sig-name descname"><span class="pre">forget_rules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/attributes/rules.html#forget_rules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.attributes.rules.forget_rules" title="Link to this definition">¶</a></dt>
+<dd><p>Drop the rules an open <a class="reference internal" href="#svgwriter.model.attributes.rules.frozen_rules" title="svgwriter.model.attributes.rules.frozen_rules"><code class="xref py py-func docutils literal notranslate"><span class="pre">frozen_rules()</span></code></a> block keeps for <em>root</em>, after its rules change.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>root</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – The root of a tree whose sheets or attached class rules were changed.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.attributes.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">forget_rules</span><span class="p">,</span> <span class="n">frozen_rules</span><span class="p">,</span> <span class="n">rules_of</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg"&gt;&lt;style&gt;.a{fill:red}&lt;/style&gt;&lt;/svg&gt;'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">frozen_rules</span><span class="p">():</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">rules_of</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">doc</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="n">forget_rules</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">len</span><span class="p">(</span><span class="n">rules_of</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span>
+<span class="go">0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-attributes-40-0-0.svg" />
+</figure>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.model.attributes.rules.frozen_rules">
 <span class="sig-name descname"><span class="pre">frozen_rules</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Generator" title="(in Python v3.15)"><span class="pre">Generator</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/attributes/rules.html#frozen_rules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.attributes.rules.frozen_rules" title="Link to this definition">¶</a></dt>
 <dd><p>Collect each tree’s style rules once for the block, for many lookups while no <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> changes.</p>
@@ -1685,7 +1717,7 @@ presentation attribute. Nothing is inherited.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-attributes-40-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-attributes-41-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1771,7 +1803,7 @@ classes the tree uses, so measuring before output sees the same styles as the ou
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-attributes-43-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-attributes-44-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1798,7 +1830,7 @@ classes the tree uses, so measuring before output sees the same styles as the ou
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-attributes-44-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-attributes-45-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1960,6 +1992,7 @@ classes the tree uses, so measuring before output sees the same styles as the ou
 <li><a class="reference internal" href="#svgwriter.model.attributes.rules.RuleSet.candidates"><code class="docutils literal notranslate"><span class="pre">RuleSet.candidates()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#svgwriter.model.attributes.rules.forget_rules"><code class="docutils literal notranslate"><span class="pre">forget_rules()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.rules.frozen_rules"><code class="docutils literal notranslate"><span class="pre">frozen_rules()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.rules.parse_css"><code class="docutils literal notranslate"><span class="pre">parse_css()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.rules.rule_set"><code class="docutils literal notranslate"><span class="pre">rule_set()</span></code></a></li>

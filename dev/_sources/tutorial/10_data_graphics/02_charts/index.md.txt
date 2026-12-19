@@ -26,7 +26,7 @@ bars
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Charts
 :width: 313px
 :align: center
 ```
@@ -40,7 +40,7 @@ bars
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 2 of Charts
 :width: 313px
 :align: center
 ```
@@ -60,7 +60,7 @@ bars
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 3 of Charts
 :width: 313px
 :align: center
 ```
@@ -75,7 +75,7 @@ flat
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 4 of Charts
 :width: 313px
 :align: center
 ```
@@ -101,7 +101,7 @@ doc
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 5 of Charts
 :width: 480px
 :align: center
 ```
@@ -114,7 +114,7 @@ doc
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 6 of Charts
 :width: 480px
 :align: center
 ```
@@ -136,7 +136,7 @@ svg.HStack(plot, plot.legend(), gap=8, align="center")
 ```
 
 ```{image} outputs/15-1.svg
-:alt: Output of cell 15
+:alt: Figure 7 of Charts
 :width: 480px
 :align: center
 ```
@@ -161,7 +161,7 @@ figure_doc
 ```
 
 ```{image} outputs/17-1.svg
-:alt: Output of cell 17
+:alt: Figure 8 of Charts
 :width: 300px
 :align: center
 ```

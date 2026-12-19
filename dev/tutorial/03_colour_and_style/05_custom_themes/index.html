@@ -487,7 +487,7 @@ theme kept in a TOML file.</p>
 <span class="n">card</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-11.png"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-11.png" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/03-11.png"><img alt="Figure 1 of Custom themes" class="align-center" src="../../../_images/03-11.png" style="width: 320px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">replace</span></code> makes a new theme from an existing one: here the dark theme with a pink main color and a serif font.
 A value starting with <code class="docutils literal notranslate"><span class="pre">=</span></code> works like a spreadsheet formula, so <code class="docutils literal notranslate"><span class="pre">&quot;=readable({palette.primary})&quot;</span></code> picks a text
@@ -512,7 +512,7 @@ the roles <code class="docutils literal notranslate"><span class="pre">arrow.lin
 <span class="n">card</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-11.png"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-11.png" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/05-11.png"><img alt="Figure 2 of Custom themes" class="align-center" src="../../../_images/05-11.png" style="width: 320px;" />
 </a>
 <p>When a nested role looks wrong, ask the theme where its values come from. <code class="docutils literal notranslate"><span class="pre">resolve</span></code> merges the role with its
 parents: <code class="docutils literal notranslate"><span class="pre">chain</span></code> lists the roles it read, nearest last, and <code class="docutils literal notranslate"><span class="pre">origins</span></code> names the role that set each value.</p>
@@ -526,7 +526,7 @@ parents: <code class="docutils literal notranslate"><span class="pre">chain</spa
 {'opacity': 'arrow', 'fill': 'arrow.head', 'stroke': 'arrow.head'}
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-113.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-113.svg" style="width: 305px;" />
+<a class="reference internal image-reference" href="../../../_images/07-113.svg"><img alt="Figure 3 of Custom themes" class="align-center" src="../../../_images/07-113.svg" style="width: 305px;" />
 </a>
 <p>Themes can live in TOML text files. Changing a theme read from a file keeps its comments and only
 rewrites the values you changed.</p>
@@ -571,7 +571,7 @@ effect = {name = "glow", radius = 4, color = "{palette.primary}", opacity = 0.4}
 effect = "none"       # flat cards: no elevation shadow
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-11.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-11.png" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/09-11.png"><img alt="Figure 4 of Custom themes" class="align-center" src="../../../_images/09-11.png" style="width: 320px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> makes a theme the default for every document created inside the block.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">):</span>

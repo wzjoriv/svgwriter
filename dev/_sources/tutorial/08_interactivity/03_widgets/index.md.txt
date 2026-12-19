@@ -54,7 +54,7 @@ card()
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Widgets
 :width: 174px
 :align: center
 ```
@@ -88,7 +88,7 @@ suits
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Widgets
 :width: 480px
 :align: center
 ```
@@ -104,7 +104,7 @@ sweep
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Widgets
 :width: 174px
 :align: center
 ```
@@ -148,7 +148,7 @@ calculator()
 ```
 
 ```{image} outputs/11-1.png
-:alt: Output of cell 11
+:alt: Figure 4 of Widgets
 :width: 260px
 :align: center
 ```

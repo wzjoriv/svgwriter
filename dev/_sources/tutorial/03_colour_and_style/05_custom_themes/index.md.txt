@@ -50,7 +50,7 @@ card("dark")
 ```
 
 ```{image} outputs/03-1.png
-:alt: Output of cell 3
+:alt: Figure 1 of Custom themes
 :width: 320px
 :align: center
 ```
@@ -81,7 +81,7 @@ card(brand)
 ```
 
 ```{image} outputs/05-1.png
-:alt: Output of cell 5
+:alt: Figure 2 of Custom themes
 :width: 320px
 :align: center
 ```
@@ -102,7 +102,7 @@ head
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 3 of Custom themes
 :width: 305px
 :align: center
 ```
@@ -154,7 +154,7 @@ effect = "none"       # flat cards: no elevation shadow
 ```
 
 ```{image} outputs/09-1.png
-:alt: Output of cell 9
+:alt: Figure 4 of Custom themes
 :width: 320px
 :align: center
 ```
