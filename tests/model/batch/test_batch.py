@@ -34,8 +34,10 @@ def pixels(element):
     lambda: svg.batch.points(np.arange(5.5, step=0.5), -1.25, 3, fill="red"),
     lambda: svg.batch.rects(RNG.uniform(0, 99, 8), 2, 5.5, [[1], [2]], rx=1, stroke="navy"),
     lambda: svg.batch.lines(0, 0, RNG.normal(size=6), RNG.normal(size=6), stroke_width=[1, 2, 3, 1, 2, 3]),
-    lambda: svg.batch.polylines([RNG.uniform(0, 9, (k, 2)) for k in (1, 2, 7)], closed=True),
-    lambda: svg.batch.texts(["a", "b & c", "<d>"], [0, 10, 20], 5, font_size=7, text_anchor="middle"),
+    lambda: svg.batch.polygons([RNG.uniform(0, 9, (k, 2)) for k in (1, 2, 7)]),
+    lambda: svg.batch.polylines([RNG.uniform(0, 9, (k, 2)) for k in (3, 4)], fill="none", stroke="black"),
+    lambda: svg.batch.ellipses(RNG.uniform(0, 99, 6), 50, RNG.uniform(1, 9, 6), [[2], [4]][0], fill="teal"),
+    lambda: svg.batch.texts(["a", "b & c", "<d>"], x=[0, 10, 20], y=5, font_size=7, text_anchor="middle"),
 ])
 def test_compact_markup_matches_elements_made_one_by_one(make):
     batch = make()
@@ -47,7 +49,7 @@ def test_compact_markup_matches_elements_made_one_by_one(make):
     lambda: svg.batch.instances(svg.rect(0, 0, 4, 2, id="tile"), [20, 60], 30, angle=[0, 45], scale=3),
     lambda: svg.batch.circles(RNG.uniform(10, 99, 9), 50, 6, fill=["red", "blue", "green"] * 3).rotate(30).scale(
         [1, 2, 1] * 3),
-    lambda: svg.batch.texts(["ab", "cd"], [20, 60], 50, font_size=20).rotate([0, 90]),
+    lambda: svg.batch.texts(["ab", "cd"], x=[20, 60], y=50, font_size=20).rotate([0, 90]),
 ])
 def test_compact_and_expanded_batches_draw_the_same(make):
     batch = make()
@@ -137,7 +139,7 @@ def test_vectorized_transforms_match_element_transforms(about):
 
 
 def test_text_and_instance_items_turn_about_their_anchor_in_both_states():
-    labels = svg.batch.texts(["a", "b"], [0, 10], 5).rotate(90)
+    labels = svg.batch.texts(["a", "b"], x=[0, 10], y=5).rotate(90)
     np.testing.assert_allclose(labels.column("transform"), labels.clone().expand().column("transform"))
     copies = svg.batch.instances(svg.circle(0, 0, 1), [5, 9], 1).scale(2)
     assert copies.bbox == pytest.approx(svg.BBox(3, -1, 8, 4))

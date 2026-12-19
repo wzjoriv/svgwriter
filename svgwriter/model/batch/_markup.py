@@ -40,9 +40,9 @@ def item_markup(batch: Batch, precision: int) -> list[str]:
         assert batch._offsets is not None
         fields.append(("points", point_texts(batch._points, batch._offsets, precision)))
     if batch._kind is INSTANCES:
-        shape = batch.shape
-        assert shape is not None
-        fields.insert(0, ("xlink:href", escape_attribute(shape.iri.svg_value(precision))))
+        links = [escape_attribute(shape.iri.svg_value(precision)) for shape in batch.shapes]
+        pick = batch._pick
+        fields.insert(0, ("xlink:href", links[0] if pick is None else [links[index] for index in pick.tolist()]))
     if batch._matrix is not None:
         fields.append(("transform", matrix_texts(batch._matrix, precision)))
     for name, texts in fields:
