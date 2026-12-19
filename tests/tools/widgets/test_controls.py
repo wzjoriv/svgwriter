@@ -33,7 +33,8 @@ class TestInference:
 
     def test_details(self) -> None:
         assert control((0, 10, 2)).step == 2
-        assert control((0, 10)).integer and control(40).integer and not control((0.0, 1.0)).integer
+        sliders = [control(spec) for spec in [(0, 10), 40, (0.0, 1.0)]]
+        assert [isinstance(s, Slider) and s.integer for s in sliders] == [True, True, False]
         assert control(80).max == 160 and control(-4).min == -100 and control(0).max == 100 and control(0.0).max == 1
         length = control(svg.mm(5))
         assert (length.min, length.max, length.units, length.initial) == (0, 100, "mm", 5)

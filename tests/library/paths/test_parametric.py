@@ -26,6 +26,7 @@ class TestStar:
     def test_edits_survive_saving(self) -> None:
         doc = svg.Document(100, 100)
         star = doc.add(svg.paths.star(50, 50, 40, parametric=True, id="s"))
+        assert isinstance(star, Star)
         star.points, star.twist = 8, 5
         back = svg.Document.from_string(doc.to_string())["s"]
         assert isinstance(back, Star) and back.points == 8 and back.twist == pytest.approx(5)

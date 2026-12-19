@@ -472,6 +472,10 @@ class Output:
 
         return save(self, target, format, **options)  # type: ignore[arg-type]
 
+    @overload
+    def export(self, format: Literal["png", "pdf"], **options: Any) -> bytes: ...
+    @overload
+    def export(self, format: str, **options: Any) -> bytes | str: ...
     def export(self, format: str, **options: Any) -> bytes | str:
         """This document in *format* (``"png"``, ``"pdf"``, ``"tikz"``, ... or an extension).
 
