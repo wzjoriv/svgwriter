@@ -223,10 +223,11 @@ class Path(PathCommands, PathShapes, Shape, tag="path"):
             clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering,
             cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font,
             font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing,
-            font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical,
-            image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start,
-            overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering,
-            unicode_bidi, word_spacing, writing_mode, transform, anchor
+            font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal,
+            glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker,
+            marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color,
+            stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, transform,
+            anchor
         )
         # endregion
         super().__init__(**kwargs)

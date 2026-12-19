@@ -170,8 +170,8 @@ class FeMorphology(SingleInput, tag="feMorphology"):
         if height is not None:
             kwargs["height"] = height
         self._forward_common(
-            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None, None,
-            None, class_, style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None,
+            None, None, class_, style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity,
             stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity,
             display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor,
             alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,
@@ -323,8 +323,8 @@ class FeDisplacementMap(TwoInputs, tag="feDisplacementMap"):
         if height is not None:
             kwargs["height"] = height
         self._forward_common(
-            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None, None,
-            None, class_, style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity,
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None,
+            None, None, class_, style, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity,
             stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity,
             display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor,
             alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters,

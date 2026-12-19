@@ -77,8 +77,8 @@ class Desc(_Descriptive, tag="desc"):
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None, None,
-            None, class_, style
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None,
+            None, None, class_, style
         )
         super().__init__(text, **kwargs)
     # endregion
@@ -132,8 +132,8 @@ class Title(_Descriptive, tag="title"):
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None, None,
-            None, class_, style
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, None, None, None, None, None,
+            None, None, class_, style
         )
         super().__init__(text, **kwargs)
     # endregion

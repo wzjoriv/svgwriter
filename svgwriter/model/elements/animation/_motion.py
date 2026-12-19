@@ -85,8 +85,8 @@ class MPath(XLinkAttributes, ExternalResourcesAttribute, CoreAttributes, tag="mp
             (``inkscape_label``, ``data_*``).
         """
         self._forward_common(
-            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, external_resources_required, None,
-            xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole
+            kwargs, id, attributes, xml_base, xml_lang, xml_space, None, None, None, external_resources_required,
+            None, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole
         )
         # endregion
         super().__init__(href=href, **kwargs)
