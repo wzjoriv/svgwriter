@@ -22,7 +22,7 @@ Examples
 from __future__ import annotations
 
 from ._batch import Batch
-from ._factories import circles, instances, lines, points, polylines, rects, texts
+from ._factories import circles, ellipses, instances, lines, points, polygons, polylines, rects, texts
 from ._motion import BatchMotion
 from ._paint import colormap, colormaps
 
@@ -32,9 +32,11 @@ __all__ = [
     "circles",
     "colormap",
     "colormaps",
+    "ellipses",
     "instances",
     "lines",
     "points",
+    "polygons",
     "polylines",
     "rects",
     "texts",

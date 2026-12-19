@@ -67,7 +67,7 @@ cover.circle(10, fill="#facc15", stroke="#a16207", stroke_width=2).align(body)
 cover
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of PowerPoint" width="480"></p>
 
 A diagram slide: cards, labels and arrows from the theme roles. The first card sits 40 units under the
 title, each next card 36 units right of the one before; the number and the step sit 14 units inside each
@@ -90,7 +90,7 @@ for index, label in enumerate(("listen", "count", "dance")):
 flow
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of PowerPoint" width="480"></p>
 
 A formula from `svg.latex` becomes a real PowerPoint equation you can still edit. It is centered in the
 space under the subtitle.
@@ -102,7 +102,7 @@ math.add(formula.scale(2)).place(WIDTH / 2, 170)
 math
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of PowerPoint" width="480"></p>
 
 A list of documents saves as one slide each, and `Document.open_all` reads every slide back. Side by side,
 in a `Grid` from module 6, the shapes come back as drawn; the equation, a PowerPoint equation now, comes
@@ -131,7 +131,7 @@ compare.save("03_powerpoint.svg")
 compare
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of PowerPoint" width="480"></p>
 
 ## A deck made in PowerPoint
 
@@ -148,4 +148,4 @@ quarterly[0]
 1 slide(s) in quarterly.pptx
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of PowerPoint" width="480"></p>

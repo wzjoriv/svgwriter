@@ -27,7 +27,7 @@ seven = key("7")
 seven
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="183"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Layout" width="183"></p>
 
 The keypad is a `Grid` of four equal columns. `"1fr"` columns without a fixed width take the widest key,
 so every key comes out the same size, and the default `"stretch"` sizes each key to its cell. The zero
@@ -41,7 +41,7 @@ keypad.span(keys[labels.index("0")], columns=2)
 keypad
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="231"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Layout" width="231"></p>
 
 The card stacks a display above the keypad. In the display a `Spacer` pushes the number to the right
 edge, and `align="stretch"` makes the display as wide as the keypad.
@@ -58,7 +58,7 @@ states = [doc.clone()]
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="260"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 3 of Layout" width="260"></p>
 
 One setting re-lays out everything: a wider gap moves the keys and grows the keypad, the display and the card.
 
@@ -70,7 +70,7 @@ states.append(doc.clone())
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="294"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Layout" width="294"></p>
 
 Changing content works the same way: a longer number widens the display and the card follows.
 
@@ -80,7 +80,7 @@ doc.save("01_calculator.pdf")
 doc
 ```
 
-<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="352"></p>
+<p align="center"><img src="outputs/11-1.png" alt="Figure 5 of Layout" width="352"></p>
 
 Put the three states side by side. Each `doc.clone()` above kept a copy of the drawing as it was then, and
 the row is itself an `HStack` of those copies: a whole document lays out like any element.
@@ -94,7 +94,7 @@ both.save("01_layout.svg")
 both
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 6 of Layout" width="480"></p>
 
 Every layout draws its own box: `padding` inside, then `fill`, `stroke`, `radius` and a theme `shadow`
 (`"card"`, `"raised"` or `"overlay"`). A `Overlay` layers its children in that box, so a `Overlay` around one
@@ -148,7 +148,7 @@ shelf.save("01_shelf_tags.svg")
 shelf
 ```
 
-<p align="center"><img src="outputs/15-1.png" alt="Output of cell 15" width="480"></p>
+<p align="center"><img src="outputs/15-1.png" alt="Figure 7 of Layout" width="480"></p>
 
 A layout can float a child, too. `display.pin` puts a memory badge on the display's top-right corner
 without changing the display's size, and a `TextBlock` wraps a long note to the card's width,
@@ -167,7 +167,7 @@ doc.save("01_calculator_note.svg")
 doc
 ```
 
-<p align="center"><img src="outputs/17-1.png" alt="Output of cell 17" width="352"></p>
+<p align="center"><img src="outputs/17-1.png" alt="Figure 8 of Layout" width="352"></p>
 
 Two more layouts. A `Cascade` piles its children, each one `offset` further on and turned by an angle from
 the `rotate` range, like notes dropped on a desk. A `Callout` is a speech bubble: its outline fits the text
@@ -187,7 +187,7 @@ desk.save("01_callouts.svg")
 desk
 ```
 
-<p align="center"><img src="outputs/19-1.png" alt="Output of cell 19" width="438"></p>
+<p align="center"><img src="outputs/19-1.png" alt="Figure 9 of Layout" width="438"></p>
 
 `shape=` picks the bubble's outline: `"speech"` (the default), `"rect"`, `"round"`, `"thought"` and
 `"shout"`. Each one fits the text and follows the tail, and `svg.paths.callout(shape=...)` draws the same
@@ -203,4 +203,4 @@ kinds.save("01_callout_shapes.svg")
 kinds
 ```
 
-<p align="center"><img src="outputs/21-1.svg" alt="Output of cell 21" width="479"></p>
+<p align="center"><img src="outputs/21-1.svg" alt="Figure 10 of Layout" width="479"></p>

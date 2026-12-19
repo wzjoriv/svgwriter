@@ -23,7 +23,7 @@ bars = svg.charts.Bar(sales, values=True, highlight="Q2", y_label="Orders", widt
 bars
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="313"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Charts" width="313"></p>
 
 A chart is a component: setting a parameter draws it again. Here new numbers arrive.
 
@@ -33,7 +33,7 @@ bars.highlight = "Q4"
 bars
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="313"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Charts" width="313"></p>
 
 Its pieces are named parts: `x_axis`, `y_axis` and `series`. Edit one like any element and the edit stays
 through every redraw, and in the saved file. Here the value axis fades back and new numbers arrive again.
@@ -49,7 +49,7 @@ bars
 ['x_axis', 'y_axis', 'series'] 0.45
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="313"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Charts" width="313"></p>
 
 Anything else, like deleting a child, would be undone by the next redraw. For free edits take a plain
 copy: ordinary shapes that no longer redraw.
@@ -60,7 +60,7 @@ del flat[0]              # the axis labels along the bottom, gone for good
 flat
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="313"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Charts" width="313"></p>
 
 A dict of lists is several series. A line chart over months, with a legend that uses the same colors,
 and a title, put together with the layouts.
@@ -82,7 +82,7 @@ doc.add(svg.Overlay(board, padding=(16, 20), fill="background"))
 doc
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Charts" width="480"></p>
 
 Colors come from the document's theme, so one line switches the whole board to dark.
 
@@ -91,7 +91,7 @@ doc.theme = svg.themes.get("dark")
 doc
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="480"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 6 of Charts" width="480"></p>
 
 Charts with axes are also layers: `svg.charts.Plot` draws several on one pair of axes. Here daily orders
 as dots, their average over the last seven days as a line, and a `Rule` marking the target. The layers stay
@@ -109,7 +109,7 @@ trend.data = {"7-day average": weekly + 4}
 svg.HStack(plot, plot.legend(), gap=8, align="center")
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="480"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 7 of Charts" width="480"></p>
 
 A matplotlib figure still goes straight into `add`, and becomes shapes and text like the rest of the
 drawing: handy for a plot type `svg.charts` does not draw.
@@ -130,7 +130,7 @@ if importlib.util.find_spec("matplotlib") is not None:
 figure_doc
 ```
 
-<p align="center"><img src="outputs/17-1.svg" alt="Output of cell 17" width="300"></p>
+<p align="center"><img src="outputs/17-1.svg" alt="Figure 8 of Charts" width="300"></p>
 
 Save them. Next: [10.3 Maps](../03_maps/) draws places from map data.
 

@@ -64,7 +64,7 @@ class Layout(LayoutBounds):
         Fill of the layout's :attr:`box`, the rect sized to the layout behind the children: a theme
         role name (``"surface"``), a color (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)
         or a gradient or pattern. A string that parses as a color is a color; any other string is
-        a role name. On a text block it paints the box; the text takes `text_fill`. Defaults to None.
+        a role name, and so is a role that shares its name with a CSS system color (``"background"``). On a text block it paints the box; the text takes `text_fill`. Defaults to None.
     stroke : str, Color or paint, optional
         Outline of the box. Defaults to None.
     stroke_width : length or sequence of lengths, optional

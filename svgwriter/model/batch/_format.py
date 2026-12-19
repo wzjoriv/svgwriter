@@ -47,8 +47,13 @@ def value_texts(column: np.ndarray, precision: int) -> list[str]:
     if column.dtype.kind in "fiub":
         return number_texts(column, precision)
     known: dict[object, str] = {}
-    return [known[v] if v in known else known.setdefault(v, escape_attribute(format_value(v, precision)))
-            for v in column.tolist()]
+    texts = []
+    for value in column.tolist():
+        key = value if isinstance(value, (str, int, float)) else id(value)
+        if key not in known:
+            known[key] = escape_attribute(format_value(value, precision))
+        texts.append(known[key])
+    return texts
 
 
 def matrix_texts(matrices: np.ndarray, precision: int) -> list[str]:

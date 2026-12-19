@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from ..._internal._lazy import lazy_numpy
 from ..elements.core import Element
-from ..elements.shapes import Circle, Line, Polygon, Polyline, Rect
+from ..elements.shapes import Circle, Ellipse, Line, Polygon, Polyline, Rect
 from ..elements.structure import Use
 from ..elements.text import Text
 
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 else:
     np = lazy_numpy(globals())
 
-__all__ = ["CIRCLES", "INSTANCES", "Kind", "LINES", "POLYGONS", "POLYLINES", "RECTS", "TEXTS", "Geometry"]
+__all__ = ["CIRCLES", "ELLIPSES", "INSTANCES", "Kind", "LINES", "POLYGONS", "POLYLINES", "RECTS", "TEXTS", "Geometry"]
 
 
 @dataclass(frozen=True)
@@ -59,6 +59,11 @@ def _circle_boxes(geometry: Geometry) -> np.ndarray:
     return np.stack([cx - r, cy - r, cx + r, cy + r], axis=1)
 
 
+def _ellipse_boxes(geometry: Geometry) -> np.ndarray:
+    cx, cy, rx, ry = (geometry.columns[name] for name in ("cx", "cy", "rx", "ry"))
+    return np.stack([cx - rx, cy - ry, cx + rx, cy + ry], axis=1)
+
+
 def _rect_boxes(geometry: Geometry) -> np.ndarray:
     x, y, width, height = (geometry.columns[name] for name in ("x", "y", "width", "height"))
     return np.stack([x, y, x + width, y + height], axis=1)
@@ -78,6 +83,7 @@ def _point_boxes(geometry: Geometry) -> np.ndarray:
 
 
 CIRCLES = Kind(Circle, ("cx", "cy", "r"), _circle_boxes)
+ELLIPSES = Kind(Ellipse, ("cx", "cy", "rx", "ry"), _ellipse_boxes)
 RECTS = Kind(Rect, ("x", "y", "width", "height"), _rect_boxes)
 LINES = Kind(Line, ("x1", "y1", "x2", "y2"), _line_boxes)
 POLYLINES = Kind(Polyline, (), _point_boxes)

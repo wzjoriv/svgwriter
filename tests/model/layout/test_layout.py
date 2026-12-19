@@ -93,6 +93,16 @@ def test_box_takes_a_fill_role_and_goes_with_it():
     assert card.box is None and len(card) == 1
 
 
+def test_box_fill_role_wins_over_a_system_color_of_the_same_name():
+    (a,) = boxes((20, 10))
+    card = svg.VStack(a, padding=5, fill="background")
+    box = card.box
+    assert box is not None and box.classes == ["role-background"] and box.get("fill") is None
+    card.fill = "ButtonFace"
+    box = card.box
+    assert box is not None and box.classes == [] and str(box.fill).lower() == "buttonface"
+
+
 def test_text_is_measured_by_its_line_box():
     labels = [svg.text(t, font_size=20) for t in "7-"]
     row = svg.HStack(*labels, gap=4)

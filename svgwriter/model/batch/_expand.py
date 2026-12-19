@@ -67,24 +67,26 @@ def build_items(batch: Batch) -> list[Element]:
     """
     kind = batch._kind
     cls = kind.element
-    shared: dict[str, Any] = {}
-    anchor: tuple[float, float] | None = None
+    hrefs: list[Any] | None = None
+    anchors: list[tuple[float, float]] | None = None
     if kind is INSTANCES:
-        shape = batch.shape
-        assert shape is not None
-        shared["xlink:href"] = shape.iri
-        anchor = batch._shape_anchor()
+        links = [shape.iri for shape in batch.shapes]
+        picks = batch._pick.tolist() if batch._pick is not None else [0] * batch._count
+        hrefs = [links[pick] for pick in picks]
+        anchors = [tuple(row) for row in batch._shape_anchors().tolist()]
     items: list[Element] = []
     content = batch._content.tolist() if batch._content is not None else None
     bounds = batch._offsets.tolist() if batch._offsets is not None else None
     for index, attributes in enumerate(_rows(batch)):
-        item = _blank(cls, {**shared, **attributes}, [content[index]] if content is not None else [], batch)
+        if hrefs is not None:
+            attributes = {"xlink:href": hrefs[index], **attributes}
+        item = _blank(cls, attributes, [content[index]] if content is not None else [], batch)
         if bounds is not None:
             assert batch._points is not None
             item.set("points", np.array(batch._points[bounds[index]:bounds[index + 1]]))
         if kind is TEXTS:
             item.__dict__["_anchor"] = (float(attributes["x"]), float(attributes["y"]))
-        elif anchor is not None:
-            item.__dict__["_anchor"] = anchor
+        elif anchors is not None:
+            item.__dict__["_anchor"] = anchors[index]
         items.append(item)
     return items

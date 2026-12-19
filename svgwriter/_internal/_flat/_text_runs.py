@@ -132,7 +132,7 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
     with document._prepared():
         width, height = page_size(document)
         view = view_matrix(document, width, height)
-        root = document.root
+        root = text_items(document.root)
         rules = rules_of(root)
         for text in [e for e in root.iter() if isinstance(e, Text)]:
             if str(text.get("display", "")) == "none" or not drawn_flat(text):
@@ -140,6 +140,19 @@ def text_runs(document: Document, *, color_glyphs: bool = True) -> list[TextRun]
             placement, opacity = ancestry(text, root)
             runs += runs_of(text, view @ placement, opacity, rules, color_glyphs=color_glyphs)
     return runs
+
+
+def text_items(root: Element) -> Element:
+    """*root*, or a copy with its compact text batches expanded so every text is a ``<text>`` element."""
+    from ...model.batch import Batch
+    from ...model.elements import Text
+    from .._render._rendering import expand_batches
+
+    if not any(isinstance(e, Batch) and e.compact and e.item_type is Text for e in root.iter()):
+        return root
+    copy = root.clone()
+    expand_batches(copy, keep_shapes=True)
+    return copy
 
 
 def runs_of(text: Element, page: Matrix, opacity: float, rules: list[Any], *, color_glyphs: bool = True,
