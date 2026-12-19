@@ -8,6 +8,7 @@ import warnings
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Concatenate, TypeVar
 
+from ..._internal._presets import takes_progress
 from ..._internal._typing import P
 from ._animation import animation_duration
 from ._bake import bake_document, bake_times
@@ -44,12 +45,18 @@ class SceneMotion:
         records its :attr:`~svgwriter.Element.home`. ``element.animate.<name>(...)`` does the same for one
         registered with ``@svg.registry.animation(per_frame=True)``.
 
+        An animation whose second parameter is named ``progress`` gets a number from 0 to 1 instead of
+        seconds: 0 before *begin*, 1 from *begin* + *duration* on. It then takes three more keywords,
+        ``begin`` (seconds, default 0), ``duration`` (seconds, default the scene's) and ``ease`` (a curve,
+        see :class:`~svgwriter.Ease`), which the scene consumes rather than passing on.
+
         Parameters
         ----------
         element : Element
             What the per-frame animation moves; usually already in :attr:`document`.
         animation : callable
-            ``animation(element, seconds, *, option=default, ...)``; it need not be registered.
+            ``animation(element, seconds, *, option=default, ...)`` or, with ``progress`` as the second parameter,
+            ``animation(element, progress, ...)``; it need not be registered.
         *args, **kwargs
             Passed on to *animation* after the element and the time.
 
@@ -77,11 +84,48 @@ class SceneMotion:
         b'\\x89PNG'
         >>> scene.car.matrix.e
         20.0
+
+        With ``progress``, the animation is written once for any duration:
+
+        >>> def grow(element: svg.Element, progress: float, *, width: float = 40) -> None:
+        ...     element.width = 10 + width * progress
+        >>> class Bar(svg.video.Scene):
+        ...     width, height, duration = 60, 20, 2.0
+        ...     def build(self, doc):
+        ...         self.bar = self.attach(doc.rect(0, 5, 10, 10), grow, begin=1, duration=0.5)
+        >>> scene = Bar()
+        >>> [scene.snapshot(t).root[-1].get("width") for t in (0.5, 1.25, 2)]
+        [10.0, 30.0, 50.0]
         """
         if "_home" not in element.__dict__:
             element.__dict__["_home"] = element.clone()
+        if takes_progress(animation):
+            begin, duration, ease = (kwargs.pop(key, default) for key, default in
+                                     (("begin", 0.0), ("duration", None), ("ease", None)))
+            animation = self._progressive(animation, float(begin), duration, ease)  # type: ignore[arg-type]
         self._per_frame.append((element, animation, args, kwargs))
         return element
+
+    def _progressive(self, animation: Callable[..., None], begin: float, duration: float | None,
+                     ease: object) -> Callable[..., None]:
+        """*animation* called with seconds, turned into 0..1 over *duration* from *begin*, eased by *ease*."""
+        from ...model.elements.animation import Ease
+
+        curve = Ease(ease) if ease is not None else None  # type: ignore[arg-type]
+
+        def run(element: Element, seconds: float, *args: Any, **kwargs: Any) -> None:
+            length = duration if duration is not None else self._total()
+            progress = 1.0 if length <= 0 else min(max((seconds - begin) / length, 0.0), 1.0)
+            animation(element, curve(progress) if curve is not None else progress, *args, **kwargs)
+
+        return run
+
+    def _total(self) -> float:
+        """The scene's duration, else the end of its SMIL; raises when it has neither."""
+        length = self.duration or animation_duration(self.document)
+        if length is None:
+            raise ValueError("progress needs a duration: set the scene's duration or pass duration=...")
+        return length
 
     _advancing: bool = False
     """True while rendering moves the scene, so its own step calls do not hold a moment."""

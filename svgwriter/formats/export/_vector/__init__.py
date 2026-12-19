@@ -23,7 +23,7 @@ from ..._constants import (
 from ..._format import Format
 from ..._sniff import text_head
 from .._fallback import FALLBACK_DPI, Fallback
-from ._constants import PDF_LINK_KEY
+from ._constants import PDF_DESTINATION_KEY, PDF_JUMP_KEY, PDF_LINK_KEY
 
 if TYPE_CHECKING:
     from ...._internal._color._icc_output import IccLike, RenderingIntent
@@ -201,23 +201,51 @@ def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[
                 paint_tree(canvas, page.root, lambda text: text, width, height,
                            view=view_matrix(page, width, height), viewport=True, native_text=text, pad_spreads=press)
             if segment is None or segment is plan[0]:
-                _links(canvas, page)
+                _links(canvas, page, pages)
             pdf_document.endPage()
     pdf_document.close()
     return plans
 
 
-def _links(canvas: skia.Canvas, page: Document) -> None:
-    """A clickable URL area over every ``<a href>`` of *page*."""
+def _links(canvas: skia.Canvas, page: Document, pages: Sequence[Document]) -> None:
+    """Clickable areas over the content of every ``<a href>`` of *page*, and the jump targets other links name.
+
+    An ``#id`` link jumps to the named destination written at the top left of that element, on
+    whichever page of *pages* holds it; any other link opens its URL.
+    """
     from ...._internal._render._rendering import page_box
 
+    def copy(text: str) -> skia.Data:
+        # A copy: skia.Data(bytes) borrows the buffer, which is freed before the page is written.
+        return skia.Data.MakeWithCopy(text.encode() + b"\0")
+
+    wanted = set()
+    for other in pages:
+        for anchor in other.root.iter():
+            target = _link_target(anchor)
+            if target.startswith("#"):
+                wanted.add(target[1:])
+    for element in page.root.iter():
+        box, _ = page_box(page, element) if element.get("id") in wanted else (None, 1.0)
+        if box is not None:
+            canvas.drawAnnotation(skia.Rect.MakeXYWH(box.x, box.y, 0, 0), PDF_DESTINATION_KEY, copy(str(element.get("id"))))
     for anchor in [element for element in page.root.iter() if element.tag == "a"]:
-        target = str(anchor.get("href") or anchor.get("xlink:href") or "")
-        box, _ = page_box(page, anchor)
-        if target and box is not None:
-            # A copy: skia.Data(bytes) borrows the buffer, which is freed before the page is written.
-            canvas.drawAnnotation(skia.Rect.MakeXYWH(*box), PDF_LINK_KEY,
-                                  skia.Data.MakeWithCopy(target.encode() + b"\0"))
+        target = _link_target(anchor)
+        if not target:
+            continue
+        internal = target.startswith("#")
+        if internal and target[1:] not in {e.get("id") for p in pages for e in p.root.iter()}:
+            continue
+        for child in anchor:
+            box, _ = page_box(page, child) if hasattr(child, "local_bbox") else (None, 1.0)
+            if box is not None:
+                canvas.drawAnnotation(skia.Rect.MakeXYWH(box.x, box.y, box.width, box.height),
+                                      PDF_JUMP_KEY if internal else PDF_LINK_KEY, copy(target[1:] if internal else target))
+
+
+def _link_target(element: Any) -> str:
+    """The ``href`` of an ``<a>`` element, empty for any other element."""
+    return str(element.get("href") or element.get("xlink:href") or "") if element.tag == "a" else ""
 
 
 def tikz(document: Document, *, standalone: bool = False, text: bool = True, units_per_inch: float = PX_PER_INCH) -> str:

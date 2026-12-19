@@ -20,7 +20,7 @@ from .._constants import (
     SHAPE_3D_LIBRARY,
 )
 from .._registry import Registry
-from ._animations import AnimationPresets, is_per_frame
+from ._animations import AnimationPresets, is_per_frame, takes_progress
 from ._catalog import BROWSING, browsing, catalog, catalog_sheet
 from ._converters import Converter, ConverterPresets
 from ._definitions import DefinitionPresets, _types
@@ -69,6 +69,7 @@ __all__ = [
     "SizePresets",
     "browsing",
     "is_per_frame",
+    "takes_progress",
     "catalog",
     "catalog_sheet",
 ]

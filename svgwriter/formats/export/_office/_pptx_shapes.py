@@ -66,8 +66,6 @@ def freeform(slide: Any, item: Item, place: Place) -> Any:
         frame = image._element.spPr
         frame.replace(frame.find(_a("prstGeom")), oxml.parse_xml(geometry))
         if item.stroke is None or item.stroke_width <= 0:
-            if item.link:
-                image.click_action.hyperlink.address = item.link
             return image
         item = replace(item, shading=None, fill=None)
     shape = slide.shapes.add_shape(shapes_module.MSO_SHAPE.RECTANGLE, left, top, round(width), round(height))
@@ -89,8 +87,6 @@ def freeform(slide: Any, item: Item, place: Place) -> Any:
         shape.line.width = round(item.stroke_width * scale)
         line_style(properties.find(_a("ln")), item.stroke_width, item.dashes, item.linecap, item.linejoin,
                    item.miter_limit)
-    if item.link:
-        shape.click_action.hyperlink.address = item.link
     return shape
 
 

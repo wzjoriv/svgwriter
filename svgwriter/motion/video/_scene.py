@@ -292,13 +292,22 @@ class Scene(SceneMotion, SceneOutput):
         return document_frames(self.document, fps=fps or self.fps, duration=duration or self.duration,
                                renderer=renderer or self._renderer(), update=self._advance)
 
-    def snapshot(self, seconds: float) -> Document:
-        """The scene as it is at *seconds*: per-frame animations and :meth:`step` run, SMIL sampled.
+    def snapshot(self, seconds: float | None = None, *, progress: float | None = None) -> Document:
+        """The scene as it is at *seconds* or *progress*: per-frame animations and :meth:`step` run, SMIL sampled.
 
         Parameters
         ----------
-        seconds : float
+        seconds : float, optional
             The moment, from the start of the scene.
+        progress : float, optional
+            The moment as a fraction of the scene's total duration, ``0..1``; use it instead of *seconds*.
+            The total is the scene's ``duration``, else the end of its SMIL.
+
+        Raises
+        ------
+        ValueError
+            If both or neither of *seconds* and *progress* are given, or *progress* is outside 0..1, or the
+            scene has no duration to take it of.
 
         Returns
         -------
@@ -321,7 +330,17 @@ class Scene(SceneMotion, SceneOutput):
         ...         self.box.width = 1 + seconds
         >>> Grow().snapshot(2).root[-1].get("width")
         3
+        >>> class Slow(Grow):
+        ...     duration = 4.0
+        >>> Slow().snapshot(progress=0.5).root[-1].get("width")
+        3.0
         """
+        if (seconds is None) == (progress is None):
+            raise ValueError("pass seconds or progress, one of them: snapshot(1.5) or snapshot(progress=0.4)")
+        if seconds is None:
+            if not 0 <= progress <= 1:  # type: ignore[operator]
+                raise ValueError(f"progress is a fraction from 0 to 1, not {progress!r}")
+            seconds = progress * self._total()  # type: ignore[operator]
         self._advance(self.document, seconds)
         self._held = seconds
         return self.document.snapshot(seconds)

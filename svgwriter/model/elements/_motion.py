@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, Concatenate, Generic, cast
 from ..._internal._animation._scenes import scene_of
 from ..._internal._constants import MOTION_HELPERS
 from ..._internal._drawable import Drawable
-from ..._internal._presets import ANIMATIONS, is_per_frame
+from ..._internal._presets import ANIMATIONS, is_per_frame, takes_progress
 from ..._internal._typing import P
 from ..theme.theme import motion_defaults
 from ._motion_change import ChangePresets
@@ -229,8 +229,16 @@ class Motion(RevealPresets, ChangePresets, TransformPresets):
 
         try:  # the options only: the scene supplies the element and the time
             signature = inspect.signature(function)
+            options = list(signature.parameters.values())[2:]
+            if takes_progress(function):
+                keyword = inspect.Parameter.KEYWORD_ONLY
+                options = [*(o for o in options if o.kind is not inspect.Parameter.VAR_KEYWORD),
+                           inspect.Parameter("begin", keyword, default=0.0, annotation="float"),
+                           inspect.Parameter("duration", keyword, default=None, annotation="float | None"),
+                           inspect.Parameter("ease", keyword, default=None, annotation="EaseLike | None"),
+                           *(o for o in options if o.kind is inspect.Parameter.VAR_KEYWORD)]
             attach.__signature__ = signature.replace(  # type: ignore[attr-defined]
-                parameters=list(signature.parameters.values())[2:], return_annotation="Motion")
+                parameters=options, return_annotation="Motion")
         except (TypeError, ValueError):  # pragma: no cover - builtins without signatures
             pass
         return attach

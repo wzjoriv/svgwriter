@@ -21,7 +21,7 @@ __all__ = [
 
     "GUIDE_DIGITS", "TEXT_INSETS", "OS2_TABLE", "WIN_METRICS", "THEME_BODY_TYPEFACE", "SHARE_CACHE", "SHRINK_STEPS", "ALIGN_SHARES", "ANCHOR_SHARES", "WORD_SPACE_RE", "TEXT_DIGITS", "ROMAN_NUMERALS",
     "ACCEL_SCALE", "SCHEME_ALIASES", "WORD_THEME_COLORS", "STYLE_LINE_WIDTH", "THEME_RELATIONSHIP", "TITLE_PLACEHOLDERS", "HEADING_FONT", "BODY_FONT", "LEVEL_INDENT", "STAR_INNER_RATIO", "ANIMATION_KEY", "CLICK_EVENTS", "CLICK_START_RE", "TRIGGER_KEY", "A14_NS", "COLOR_ATTRIBUTES", "EFFECT_PRESETS", "MS_PER_SECOND", "P_NS", "PAGE_SIZE_NS", "PAGE_SIZE_URI",
-    "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "BLANK_LAYOUT", "CAPS",
+    "PATH_TOLERANCE", "PERCENT_SCALE", "REPEAT_SCALE", "ALPHA_SCALE", "ANGLE_UNIT", "ASCENT", "A_NS", "R_NS", "BLANK_LAYOUT", "CAPS",
     "DEFAULT_TEXT_PT", "EMU_PER_INCH", "EMU_PER_POINT", "EMU_PER_UNIT", "EQUATION_ID", "Z_ORDER_BASE", "GENERIC_FONTS",
     "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "KERN_NONE", "WORD_KERN_ALL", "WORD_LIGATURES", "W14_NS", "LINE_HEIGHT", "LIST_STYLE", "MARGIN",
     "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "PICTURE_SCALE", "POINTS_PER_UNIT", "QUOTE_STYLES",
@@ -107,6 +107,7 @@ SHARE_CACHE: Final = 256
 GENERIC_FONTS: Final = {"sans-serif": "Arial", "serif": "Times New Roman", "monospace": "Courier New",
                         "system-ui": "Segoe UI", "cursive": "Comic Sans MS"}
 A_NS: Final = "http://schemas.openxmlformats.org/drawingml/2006/main"
+R_NS: Final = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 A14_NS: Final = "http://schemas.microsoft.com/office/drawing/2010/main"
 MC_NS: Final = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 W_NS: Final = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"

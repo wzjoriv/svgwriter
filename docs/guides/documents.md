@@ -402,6 +402,24 @@ wire.redraw()                            # follow the moved circle
 ```
 
 
+## Links
+
+`doc.link(href=...)` (or {class}`~svgwriter.A`) makes what it holds clickable. A URL opens in a browser;
+`href` set to an object, or `"#id"`, jumps to that object. Links work in SVG and HTML, in PDF (a clickable
+area over each child; a jump goes to the object's position, on any page) and in PowerPoint (shapes and text
+runs; a jump goes to the slide holding the object, and a target on no slide is dropped with a warning).
+Raster formats cannot hold links. Reading a PDF or PowerPoint file back wraps the linked content in `A`.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(200, 100)
+target = doc.rect(120, 40, 40, 40, fill="teal")
+doc.link(svg.Text("Docs", x=10, y=30), href="https://example.com")
+doc.link(svg.Text("Jump", x=10, y=70), href=target)
+doc.save("links.pdf")
+```
+
 ## Attributes
 
 Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;

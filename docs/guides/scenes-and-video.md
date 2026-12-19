@@ -159,6 +159,26 @@ about the element's anchor. They share `svg.registry.animation` with the keyfram
 `list()`, one set of names and one unknown-name error cover both, and `name=` and `replace=True` work as
 for any registry.
 
+A per-frame animation whose second parameter is named `progress` gets 0..1 instead of seconds, over the
+call's `duration=` (default: the scene's) from `begin=`, eased by `ease=`; it is 0 before and 1 after:
+
+```python
+@svg.registry.animation(per_frame=True)
+def slide(element: svg.Element, progress: float, *, distance: float = 50) -> None:
+    element.matrix = element.home.matrix
+    element.translate(distance * progress, 0)
+
+
+class Slider(svg.video.Scene):
+    width, height, duration = 120, 30, 4.0
+
+    def build(self, doc):
+        doc.circle(10, 15, 8).animate.slide(distance=80, begin=1, duration=2, ease="ease-out")
+
+middle = Slider().snapshot(progress=0.5)   # the scene's middle, 2 s; seconds and progress are exclusive
+svg.registry.animation.unregister("slide")
+```
+
 ## Baking Python animation into SMIL
 
 `scene.bake()` returns a copy of the document whose SMIL plays what the per-frame animations and `step` do, so

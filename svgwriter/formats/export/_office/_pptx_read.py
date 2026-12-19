@@ -141,7 +141,8 @@ def _read_shape(parent: Any, shape: Any, drawn: dict[int, list[Any]]) -> None:
     if text is not None:
         if shape.rotation:
             text.rotate(shape.rotation, about=(left + width / 2, top + height / 2))
-        parent.add(text)
+        label = None if element is not None else _run_link(shape)
+        parent.add(A(text, href=label) if label else text)
         drawn.setdefault(shape.shape_id, []).append(text)
 
 
@@ -162,6 +163,17 @@ def _link(shape: Any) -> str | None:
         return shape.click_action.hyperlink.address
     except (AttributeError, KeyError, ValueError):
         return None
+
+
+def _run_link(shape: Any) -> str | None:
+    """The hyperlink of the first text run of *shape* that has one, or the shape's own link."""
+    if not getattr(shape, "has_text_frame", False):
+        return _link(shape)
+    for paragraph in shape.text_frame.paragraphs:
+        for run in paragraph.runs:
+            if run.hyperlink.address:
+                return run.hyperlink.address
+    return _link(shape)
 
 
 def _outline(shape: Any, left: float, top: float, width: float, height: float) -> Any:

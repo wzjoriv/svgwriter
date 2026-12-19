@@ -43,7 +43,11 @@ def test_every_shape_round_trips(name: str) -> None:
     assert back.to_string() == text
 
 
-@pytest.mark.parametrize("name", COMPONENTS.list())
+BUILT_IN_COMPONENTS = [name for name in COMPONENTS.list() if not name.startswith("test.")]
+"""Components svgwriter ships; ``test.*`` ones that other test modules register at import are left out."""
+
+
+@pytest.mark.parametrize("name", BUILT_IN_COMPONENTS)
 def test_every_component_round_trips(name: str) -> None:
     made = COMPONENTS.preview(name)
     assert made is not None, f"component {name!r} has no preview to test with"
