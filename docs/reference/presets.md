@@ -1,6 +1,6 @@
 # Preset libraries
 
-Ready-made patterns, gradients, filters, markers, effects, interactions and path effects; see the [Presets guide](../guides/presets.md)
+Ready-made patterns, gradients, filters, markers, effects, interactions, path effects and icons ([Icons guide](../guides/icons.md)); see the [Presets guide](../guides/presets.md)
 for pictures of each. `@svg.registry.pattern`, `filter`, `gradient`, `marker` and `effect` (documented
 under [Composite shapes and effects](paths.md)) add your own to these catalogs' registries; `@svg.registry.interpolator` adds how two values blend.
 
@@ -30,6 +30,9 @@ under [Composite shapes and effects](paths.md)) add your own to these catalogs' 
    :members:
 
 .. automodule:: svgwriter.library.path_effects
+   :members:
+
+.. automodule:: svgwriter.library.icons
    :members:
 ```
 

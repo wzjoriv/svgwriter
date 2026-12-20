@@ -68,6 +68,7 @@ The Guide column links to the section that shows each registry in use.
 | `svg.registry.marker` | a function returning an `svg.Marker` | `svg.markers.<name>()`, `marker_end=` | [Your own marker](../guides/presets.md#your-own-marker) |
 | `svg.registry.filter` | a function returning an `svg.Filter` | `svg.filters.<name>()`, `filter=` | [Your own filter](../guides/filters.md#your-own-filter) |
 | `svg.registry.effect` | `f(element, *, option=default)` styling any element | `el.effect.<name>()`, `el.effect(name)`, `svg.effects` | [Your own effect](../guides/presets.md#your-own-effect) |
+| `svg.registry.icon` | a function drawing on the 24-unit grid, returning its parts by name (`filled=` for a solid variant) | `svg.icon(name)`, `svg.icons` | [Your own icon](../guides/icons.md#your-own-icon) |
 | `svg.registry.path_effect` | `f(data, *, option=default) -> PathData`; `fills=True` for outlines to fill | `el.path_effect(name)`, `svg.path_effects` | [Path effects](../guides/paths.md#path-effects) |
 
 **3D**: meshes and how their faces shade.
