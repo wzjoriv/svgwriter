@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -439,8 +439,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">nullcontext</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
@@ -464,7 +465,9 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._gallery</span><span class="w"> </span><span class="kn">import</span> <span class="n">Preview</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._notebook</span><span class="w"> </span><span class="kn">import</span> <span class="n">headless</span><span class="p">,</span> <span class="n">kernel_object</span><span class="p">,</span> <span class="n">run_notebook</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Preset</span> <span class="k">as</span> <span class="n">_Preset</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SizeChoice</span><span class="p">,</span> <span class="n">create</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">presets</span> <span class="k">as</span> <span class="n">_presets</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
@@ -495,7 +498,7 @@
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    The entry may be a function taking a :class:`~svgwriter.Document`, a :class:`~svgwriter.Scene` class, or a</span>
+<span class="sd">    The entry may be a function taking a :class:`~svgwriter.Document`, a :class:`~svgwriter.video.Scene` class, or a</span>
 <span class="sd">    list of either (one slide or page each), or a dict of them (each page's files named after its key), and may</span>
 <span class="sd">    live in a notebook (``"main.ipynb:build"``). Modules the</span>
 <span class="sd">    project imports, and the animations and sizes they register, are forgotten after each build, so a build</span>
@@ -509,6 +512,11 @@
 <span class="sd">    ...     print([path.name for path in project.build()])</span>
 <span class="sd">    ['card.svg', 'card.png']</span>
 <span class="sd">    """</span>
+
+    <span class="n">presets</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Catalog</span><span class="p">[</span><span class="n">_Preset</span><span class="p">]]</span> <span class="o">=</span> <span class="n">_presets</span>
+<span class="w">    </span><span class="sd">"""The starter folders :meth:`new` takes by name (``svg.Project.presets.list()``)."""</span>
+    <span class="n">Preset</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">_Preset</span><span class="p">]]</span> <span class="o">=</span> <span class="n">_Preset</span>
+<span class="w">    </span><span class="sd">"""A starter folder, as ``svg.registry.project_preset.register(svg.Project.Preset(...))`` takes it."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ProjectConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
@@ -1083,7 +1091,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

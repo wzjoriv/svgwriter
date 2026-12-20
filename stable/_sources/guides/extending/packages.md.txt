@@ -62,7 +62,7 @@ def blush(element: svg.Element, *, color: str = "#fda4af") -> None:
 import svgwriter as svg
 
 
-class Faces(svg.Format, name="faces", extensions=(".faces",), binary=False):
+class Faces(svg.formats.Format, name="faces", extensions=(".faces",), binary=False):
     """One line per face: its mood."""
 
     def write(self, document, **options):

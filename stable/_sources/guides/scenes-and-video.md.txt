@@ -23,7 +23,7 @@ and `scene.snapshot(t)` returns the frame at `t` with per-frame animations, `ste
 ```python
 import svgwriter as svg
 
-class Drift(svg.Scene):
+class Drift(svg.video.Scene):
     width, height, fps = 120, 120, 24     # duration: 2 s, the last SMIL end
 
     def build(self, doc):
@@ -39,7 +39,7 @@ frame = Drift().snapshot(1.0)                   # cx 60 from Python, r 20 from S
 
 ## Video through ffmpeg
 
-`to_video()` draws every frame and pipes it to ffmpeg, returning the video as `svg.Footage`;
+`to_video()` draws every frame and pipes it to ffmpeg, returning the video as `svg.video.Footage`;
 `footage.save(path)` copies it out. A document plays its SMIL; a scene runs its Python too:
 
 ```python
@@ -64,14 +64,14 @@ A stalled ffmpeg is stopped, with every process it started, after two minutes wi
 
 ## Scenes
 
-A `svg.Scene` subclass is one animation: class attributes set `width`, `height`, `fps`, `duration` and
+A `svg.video.Scene` subclass is one animation: class attributes set `width`, `height`, `fps`, `duration` and
 `renderer` (defaults 640 by 360, 30 fps, the SMIL length, `"raster"`), and `theme` the document's
 [theme](themes.md) (`theme = "dark"`; default the current one), `build(doc)` draws into an empty
 document of that size once, and `step(seconds)` sets the state for each frame. SMIL animations in
 the drawing play as well, so a scene can use presets, Python, or both.
 
 ```python
-class Pulse(svg.Scene):
+class Pulse(svg.video.Scene):
     width, height, fps, duration = 120, 120, 24, 2.0
 
     def build(self, doc):
@@ -86,7 +86,7 @@ pulse = Pulse()
 still = pulse.snapshot(1.0).export("png")  # PNG bytes of the frame at 1 s
 pulse.snapshot(1.0)                    # the same frame as a Document
 frames = list(pulse.frames())    # 48 frames, not encoded
-# pulse.to_video()               # the video as svg.Footage, cached
+# pulse.to_video()               # the video as svg.video.Footage, cached
 # pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames
 ```
 
@@ -94,7 +94,7 @@ frames = list(pulse.frames())    # 48 frames, not encoded
 attributes, and `build` holds only drawing code. It runs when the scene is created; keep the elements
 that `step` changes on `self`. `step` gets absolute time, so frames can be drawn in any order. In a
 notebook a scene displays as its animated SVG; once you move it yourself (`scene.step(t)`, `scene.snapshot(t)` or
-`scene.time = t`) it shows that moment as a still, and `scene.time = None` plays it again. `svg.Scene(doc)`
+`scene.time = t`) it shows that moment as a still, and `scene.time = None` plays it again. `svg.video.Scene(doc)`
 animates an existing document as it is.
 
 A file can hold any number of scenes. A class whose name starts with `_` is skipped, so a shared base
@@ -129,7 +129,7 @@ def sway(element: svg.Element, seconds: float, *, angle: float = 10, period: flo
     element.rotate(angle * math.sin(2 * math.pi * seconds / period))
 
 
-class Garden(svg.Scene):
+class Garden(svg.video.Scene):
     width, height, duration = 160, 100, 2.0
 
     def build(self, doc):
@@ -158,6 +158,26 @@ built-in per-frame animations `wiggle`, `bob` and `breathe` (in `svg.video.per_f
 about the element's anchor. They share `svg.registry.animation` with the keyframe animations, so one
 `list()`, one set of names and one unknown-name error cover both, and `name=` and `replace=True` work as
 for any registry.
+
+A per-frame animation whose second parameter is named `progress` gets 0..1 instead of seconds, over the
+call's `duration=` (default: the scene's) from `begin=`, eased by `ease=`; it is 0 before and 1 after:
+
+```python
+@svg.registry.animation(per_frame=True)
+def slide(element: svg.Element, progress: float, *, distance: float = 50) -> None:
+    element.matrix = element.home.matrix
+    element.translate(distance * progress, 0)
+
+
+class Slider(svg.video.Scene):
+    width, height, duration = 120, 30, 4.0
+
+    def build(self, doc):
+        doc.circle(10, 15, 8).animate.slide(distance=80, begin=1, duration=2, ease="ease-out")
+
+middle = Slider().snapshot(progress=0.5)   # the scene's middle, 2 s; seconds and progress are exclusive
+svg.registry.animation.unregister("slide")
+```
 
 ## Baking Python animation into SMIL
 
@@ -200,10 +220,10 @@ last moment.
 
 ## Video in
 
-`svg.Footage(path)` reads a video lazily through ffmpeg: `footage[i]` is frame `i` as an `svg.Image`,
+`svg.video.Footage(path)` reads a video lazily through ffmpeg: `footage[i]` is frame `i` as an `svg.Image`,
 `footage.frame(seconds)` the frame shown at that time, and iterating streams every frame. Slices and
 `footage.trim(start, end)` (in seconds) are views of the same frames, so cutting costs nothing until a
-frame is used; `footage.save(path)` writes a view as a new file. `svg.Footage.from_array(frames, fps=)`
+frame is used; `footage.save(path)` writes a view as a new file. `svg.video.Footage.from_array(frames, fps=)`
 makes footage from a `(count, height, width[, channels])` array or a list of images.
 
 ## Video in a drawing
@@ -240,7 +260,7 @@ A filter on the video applies to every frame in every output, browsers included.
 poster stays until `video.time` changes, so a scene's `step` can drive the footage by hand:
 
 ```python
-class Overlay(svg.Scene):
+class Overlay(svg.video.Scene):
     width, height, duration = 320, 180, 3.0
 
     def build(self, doc):

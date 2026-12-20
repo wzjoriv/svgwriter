@@ -26,7 +26,7 @@ doc
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Animation
 :width: 300px
 :align: center
 ```
@@ -42,7 +42,7 @@ doc
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 2 of Animation
 :width: 300px
 :align: center
 ```
@@ -58,7 +58,7 @@ doc
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 3 of Animation
 :width: 300px
 :align: center
 ```
@@ -75,7 +75,7 @@ doc
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 4 of Animation
 :width: 300px
 :align: center
 ```
@@ -87,7 +87,7 @@ doc.snapshot(3.0)
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 5 of Animation
 :width: 300px
 :align: center
 ```
@@ -139,7 +139,7 @@ presets
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 6 of Animation
 :width: 480px
 :align: center
 ```
@@ -153,18 +153,18 @@ pulses and hides after a while.
 SPEED = 1.0
 blocks = svg.Document(200, 200)
 blade = blocks.add(svg.rect(95, 20, 10, 80, rx=5, fill="steelblue"))
-blade.append(svg.AnimateTransform.spin(100, 100, dur=SPEED))
+blade.add(svg.AnimateTransform.spin(100, 100, dur=SPEED))
 
 track = blocks.define(svg.path().circle(100, 100, 70))
 dot = blocks.add(svg.circle(8, fill="tomato"))
-dot.append(svg.AnimateMotion(svg.MPath(track), dur=SPEED * 2, repeat_count=float("inf")))
-dot.append(svg.Animate(attribute_name="r", values=[6, 10, 6], dur=1, repeat_count=float("inf")))
-dot.append(svg.Set("visibility", "hidden", begin=SPEED * 4, fill=svg.AnimationFill.FREEZE))
+dot.add(svg.AnimateMotion(svg.elements.MPath(track), dur=SPEED * 2, repeat_count=float("inf")))
+dot.add(svg.Animate(attribute_name="r", values=[6, 10, 6], dur=1, repeat_count=float("inf")))
+dot.add(svg.elements.Set("visibility", "hidden", begin=SPEED * 4, fill=svg.types.AnimationFill.FREEZE))
 blocks
 ```
 
 ```{image} outputs/15-1.svg
-:alt: Output of cell 15
+:alt: Figure 7 of Animation
 :width: 200px
 :align: center
 ```

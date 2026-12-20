@@ -53,7 +53,7 @@ def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: s
 
 def photo(path: str, width: float, height: float, *, x: float = 0, focus: float = 0.5) -> svg.Image:
     """A photo cropped to *width* by *height* (no stretching), *focus* picking how far down the crop sits."""
-    pixels = svg.Image.open(path).rgba()
+    pixels = svg.Image.open(path).to_array(alpha=True)
     rows, cols = pixels.shape[:2]
     keep_rows, keep_cols = min(rows, round(cols * height / width)), min(cols, round(rows * width / height))
     top, left = round((rows - keep_rows) * focus), (cols - keep_cols) // 2
@@ -75,7 +75,7 @@ cover
 ```
 
 ```{image} outputs/05-1.png
-:alt: Output of cell 5
+:alt: Figure 1 of Project: a slide deck
 :width: 480px
 :align: center
 ```
@@ -103,7 +103,7 @@ where
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Project: a slide deck
 :width: 480px
 :align: center
 ```
@@ -123,7 +123,7 @@ stat
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Project: a slide deck
 :width: 480px
 :align: center
 ```
@@ -160,7 +160,7 @@ seen
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Project: a slide deck
 :width: 480px
 :align: center
 ```
@@ -179,7 +179,7 @@ speed
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 5 of Project: a slide deck
 :width: 480px
 :align: center
 ```
@@ -201,7 +201,7 @@ said
 ```
 
 ```{image} outputs/15-1.png
-:alt: Output of cell 15
+:alt: Figure 6 of Project: a slide deck
 :width: 480px
 :align: center
 ```
@@ -217,7 +217,7 @@ sheet
 ```
 
 ```{image} outputs/17-1.png
-:alt: Output of cell 17
+:alt: Figure 7 of Project: a slide deck
 :width: 480px
 :align: center
 ```

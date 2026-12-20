@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -802,7 +802,7 @@ the export’s loss warning, while a format of your own can still read the name 
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.FilterLike">
 <span class="sig-name descname"><span class="pre">FilterLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">svgwriter.model.elements.filters._filter.Filter</span> <span class="pre">|</span> <span class="pre">svgwriter.model.elements.filters.base.FilterPrimitive</span></span><a class="headerlink" href="#svgwriter.types.FilterLike" title="Link to this definition">¶</a></dt>
-<dd><p>a whole <code class="xref py py-class docutils literal notranslate"><span class="pre">Filter</span></code> or one primitive (<code class="docutils literal notranslate"><span class="pre">svg.FeGaussianBlur(3)</span></code>).</p>
+<dd><p>a whole <code class="xref py py-class docutils literal notranslate"><span class="pre">Filter</span></code> or one primitive (<code class="docutils literal notranslate"><span class="pre">svg.elements.FeGaussianBlur(3)</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>A filter operand</p>
@@ -1044,6 +1044,19 @@ named for what layouts take it for.</p>
 <dd class="field-odd"><p>A <code class="docutils literal notranslate"><span class="pre">fill</span></code> or <code class="docutils literal notranslate"><span class="pre">stroke</span></code></p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.PaintOrder">
+<span class="sig-name descname"><span class="pre">PaintOrder</span></span><a class="headerlink" href="#svgwriter.types.PaintOrder" title="Link to this definition">¶</a></dt>
+<dd><p>which of fill, stroke and markers paints first (<code class="docutils literal notranslate"><span class="pre">&quot;stroke&quot;</span></code> puts the outline under the fill,
+for outlined text); the parts left out follow in their usual order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">paint-order</span></code></p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘normal’, ‘fill’, ‘stroke’, ‘markers’, ‘fill stroke’, ‘fill markers’, ‘stroke fill’, ‘stroke markers’, ‘markers fill’, ‘markers stroke’, ‘fill stroke markers’, ‘fill markers stroke’, ‘stroke fill markers’, ‘stroke markers fill’, ‘markers fill stroke’, ‘markers stroke fill’]</p>
 </dd></dl>
 
 <dl class="py data">
@@ -1399,6 +1412,7 @@ named for what layouts take it for.</p>
 <li><a class="reference internal" href="#svgwriter.types.OpticalSizing"><code class="docutils literal notranslate"><span class="pre">OpticalSizing</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PaddingLike"><code class="docutils literal notranslate"><span class="pre">PaddingLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PaintLike"><code class="docutils literal notranslate"><span class="pre">PaintLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.PaintOrder"><code class="docutils literal notranslate"><span class="pre">PaintOrder</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PaletteSource"><code class="docutils literal notranslate"><span class="pre">PaletteSource</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PathDataLike"><code class="docutils literal notranslate"><span class="pre">PathDataLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PathLike"><code class="docutils literal notranslate"><span class="pre">PathLike</span></code></a></li>
@@ -1435,7 +1449,7 @@ named for what layouts take it for.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

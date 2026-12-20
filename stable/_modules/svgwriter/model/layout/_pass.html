@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -510,7 +510,7 @@
 
 
 <div class="viewcode-block" id="settle">
-<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.settle">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/ops.html#svgwriter.model.layout.settle">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">settle</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Arrange every layout group under *root* (included) now.</span>
 
@@ -528,7 +528,7 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)</span>
 <span class="sd">    &gt;&gt;&gt; stack = svg.VStack(a, b, gap=5)</span>
-<span class="sd">    &gt;&gt;&gt; svg.layout.settle(stack)</span>
+<span class="sd">    &gt;&gt;&gt; svg.ops.settle(stack)</span>
 <span class="sd">    &gt;&gt;&gt; b.matrix.map(0, 0)</span>
 <span class="sd">    Point(x=0.0, y=15.0)</span>
 <span class="sd">    """</span>
@@ -542,7 +542,7 @@
 
 
 <div class="viewcode-block" id="settled">
-<a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.settled">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/ops.html#svgwriter.model.layout.settled">[docs]</a>
 <span class="nd">@contextmanager</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">settled</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Generator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Arrange every layout group under *root* and keep that arrangement for the block.</span>
@@ -569,7 +569,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; stack = svg.VStack(svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10), gap=5)</span>
-<span class="sd">    &gt;&gt;&gt; with svg.layout.settled(stack):</span>
+<span class="sd">    &gt;&gt;&gt; with svg.ops.settled(stack):</span>
 <span class="sd">    ...     stack.bbox.height</span>
 <span class="sd">    25.0</span>
 <span class="sd">    """</span>
@@ -612,7 +612,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

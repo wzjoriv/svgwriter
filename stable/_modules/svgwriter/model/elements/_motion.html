@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -441,7 +441,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._animation._scenes</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MOTION_HELPERS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">ANIMATIONS</span><span class="p">,</span> <span class="n">is_per_frame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">ANIMATIONS</span><span class="p">,</span> <span class="n">is_per_frame</span><span class="p">,</span> <span class="n">takes_progress</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">motion_defaults</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._motion_change</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChangePresets</span>
@@ -488,7 +488,7 @@
 
 
 <div class="viewcode-block" id="Motion">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Motion</span><span class="p">(</span><span class="n">RevealPresets</span><span class="p">,</span> <span class="n">ChangePresets</span><span class="p">,</span> <span class="n">TransformPresets</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Animation presets for one element; every method adds SMIL children and returns ``self`` to chain.</span>
 
@@ -545,7 +545,7 @@
     <span class="n">_repr_png_</span> <span class="o">=</span> <span class="n">Drawable</span><span class="o">.</span><span class="n">_repr_png_</span>
 
 <div class="viewcode-block" id="Motion.on">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.on">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion.on">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">EventLike</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Triggered</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The presets started by an event instead of the clock: ``el.animate.on("click").pulse()``.</span>
 
@@ -586,7 +586,7 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">animation</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">animation</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">animation</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
@@ -663,14 +663,22 @@
 
         <span class="k">try</span><span class="p">:</span>  <span class="c1"># the options only: the scene supplies the element and the time</span>
             <span class="n">signature</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+            <span class="n">options</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">signature</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">())[</span><span class="mi">2</span><span class="p">:]</span>
+            <span class="k">if</span> <span class="n">takes_progress</span><span class="p">(</span><span class="n">function</span><span class="p">):</span>
+                <span class="n">keyword</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">KEYWORD_ONLY</span>
+                <span class="n">options</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="p">(</span><span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">options</span> <span class="k">if</span> <span class="n">o</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_KEYWORD</span><span class="p">),</span>
+                           <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="s2">"begin"</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="s2">"float"</span><span class="p">),</span>
+                           <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="s2">"duration"</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="s2">"float | None"</span><span class="p">),</span>
+                           <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="s2">"ease"</span><span class="p">,</span> <span class="n">keyword</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="s2">"EaseLike | None"</span><span class="p">),</span>
+                           <span class="o">*</span><span class="p">(</span><span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">options</span> <span class="k">if</span> <span class="n">o</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_KEYWORD</span><span class="p">)]</span>
             <span class="n">attach</span><span class="o">.</span><span class="n">__signature__</span> <span class="o">=</span> <span class="n">signature</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>  <span class="c1"># type: ignore[attr-defined]</span>
-                <span class="n">parameters</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">signature</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">())[</span><span class="mi">2</span><span class="p">:],</span> <span class="n">return_annotation</span><span class="o">=</span><span class="s2">"Motion"</span><span class="p">)</span>
+                <span class="n">parameters</span><span class="o">=</span><span class="n">options</span><span class="p">,</span> <span class="n">return_annotation</span><span class="o">=</span><span class="s2">"Motion"</span><span class="p">)</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>  <span class="c1"># pragma: no cover - builtins without signatures</span>
             <span class="k">pass</span>
         <span class="k">return</span> <span class="n">attach</span>
 
 <div class="viewcode-block" id="Motion.pipe">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.pipe">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion.pipe">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">pipe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">Motion</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="n">Motion</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">args</span><span class="p">,</span>
              <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Run an animation function on this element: ``function(self, *args, **kwargs)``.</span>
@@ -694,7 +702,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; def lift(motion: svg.Motion, *, height: float = 8) -&gt; svg.Motion:</span>
+<span class="sd">        &gt;&gt;&gt; def lift(motion: svg.types.Motion, *, height: float = 8) -&gt; svg.types.Motion:</span>
 <span class="sd">        ...     return motion.translate(0, -height)</span>
 <span class="sd">        &gt;&gt;&gt; dot = svg.circle(0, 0, 2)</span>
 <span class="sd">        &gt;&gt;&gt; dot.animate.pipe(lift, height=3).fade_in().element is dot</span>
@@ -705,7 +713,7 @@
 
 
 <div class="viewcode-block" id="Motion.tween">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.tween">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion.tween">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">tween</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
               <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Change any attribute from *start* to *end* (numbers, lengths, colors, lists).</span>
@@ -736,7 +744,7 @@
 
 
 <div class="viewcode-block" id="Motion.appear">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.appear">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion.appear">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">appear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Hidden until *at* seconds, then shown at once."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"visibility"</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">)</span>
@@ -744,14 +752,14 @@
 
 
 <div class="viewcode-block" id="Motion.disappear">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.disappear">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion.disappear">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">disappear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Shown until *at* seconds, then hidden at once."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add</span><span class="p">(</span><span class="n">Set</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"visibility"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"hidden"</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">at</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"freeze"</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Motion.fade_in">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.fade_in">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion.fade_in">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fade_in</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Opacity from 0 to the element's own opacity (1 when it has none, or has 0)."""</span>
@@ -764,7 +772,7 @@
 
 
 <div class="viewcode-block" id="Motion.fade_out">
-<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.Motion.fade_out">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/elements.html#svgwriter.types.Motion.fade_out">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fade_out</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">begin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">repeat</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">freeze</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">ease</span><span class="p">:</span> <span class="n">EaseLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Motion</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Opacity from the element's own opacity (1 when it has none) to 0."""</span>
@@ -813,7 +821,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

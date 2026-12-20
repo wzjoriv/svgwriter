@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -582,7 +582,7 @@ files change.</p>
 </section>
 <section id="presets">
 <h3><code class="docutils literal notranslate"><span class="pre">presets</span></code><a class="headerlink" href="#presets" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">presets</span></code> lists the project presets with what each makes (<code class="docutils literal notranslate"><span class="pre">svg.project.presets.list()</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">presets</span></code> lists the project presets with what each makes (<code class="docutils literal notranslate"><span class="pre">svg.Project.presets.list()</span></code>).</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>presets
 <span class="go">blank        A canvas with a title component and a project animation; SVG and PNG</span>
 <span class="go">poster       An A4 page in millimeters with a bar chart from a CSV file; PDF, SVG and PNG</span>
@@ -594,7 +594,7 @@ files change.</p>
 <section id="scenes">
 <h2>Scenes<a class="headerlink" href="#scenes" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">SCENE</span></code> is a scene file (<code class="docutils literal notranslate"><span class="pre">.py</span></code>), <code class="docutils literal notranslate"><span class="pre">file.py:Name</span></code>, <code class="docutils literal notranslate"><span class="pre">package.module:Name</span></code>, or an <code class="docutils literal notranslate"><span class="pre">.svg</span></code> file; <code class="docutils literal notranslate"><span class="pre">NAMES</span></code> picks
-the <code class="docutils literal notranslate"><span class="pre">svg.Scene</span></code> subclasses to render (default: all of them). See <a class="reference internal" href="../guides/scenes-and-video.html"><span class="doc">Scenes and video</span></a>.</p>
+the <code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code> subclasses to render (default: all of them). See <a class="reference internal" href="../guides/scenes-and-video.html"><span class="doc">Scenes and video</span></a>.</p>
 <section id="animate">
 <h3><code class="docutils literal notranslate"><span class="pre">animate</span></code><a class="headerlink" href="#animate" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">animate</span> <span class="pre">SCENE</span> <span class="pre">[NAMES</span> <span class="pre">...]</span> <span class="pre">[OPTIONS]</span></code> renders each scene frame by frame and encodes it with
@@ -940,7 +940,7 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

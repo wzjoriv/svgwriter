@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -682,8 +682,9 @@ none. Box properties (<code class="docutils literal notranslate"><span class="pr
 <p>A theme that cannot be resolved: an unknown role or reference, a cycle, or a malformed value.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">Palette</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.b}</span><span class="s2">"</span><span class="p">})</span>
+<span class="gp">... </span>    <span class="n">Palette</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.b}</span><span class="s2">"</span><span class="p">})</span>
 <span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ThemeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">palette.a: unknown reference {palette.b}</span>
@@ -732,7 +733,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 <dt class="sig sig-object py" id="svgwriter.errors.UnknownKeywordError">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownKeywordError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">members</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#svgwriter.errors.UnknownKeywordError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#svgwriter.errors.UnknownAttributeError" title="svgwriter.errors.UnknownAttributeError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownAttributeError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeError</span></code></a></p>
-<p>An unknown keyword argument (likely a typo); custom attributes go in <code class="docutils literal notranslate"><span class="pre">attrs={...}</span></code>.</p>
+<p>An unknown keyword argument (likely a typo); custom attributes go in <code class="docutils literal notranslate"><span class="pre">attributes={...}</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -855,7 +856,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

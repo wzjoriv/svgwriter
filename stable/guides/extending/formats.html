@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
@@ -451,7 +451,7 @@
 </figure>
 <section id="formats">
 <h2>Formats<a class="headerlink" href="#formats" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Count</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"count"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".count"</span><span class="p">,),</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Count</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"count"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".count"</span><span class="p">,),</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The number of top-level elements."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
@@ -470,7 +470,7 @@
 <p>A format that reads can also recognize its files, so <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> finds it without the extension and
 <code class="docutils literal notranslate"><span class="pre">Document.from_string</span></code> without <code class="docutils literal notranslate"><span class="pre">format=</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.formats.detect</span></code> asks every readable format, plugins
 included, in descending <code class="docutils literal notranslate"><span class="pre">priority</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Tally</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"tally"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".tally"</span><span class="p">,),</span> <span class="n">priority</span><span class="o">=</span><span class="mi">50</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Tally</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"tally"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".tally"</span><span class="p">,),</span> <span class="n">priority</span><span class="o">=</span><span class="mi">50</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">recognizes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">"TALLY "</span><span class="p">)</span>
 
@@ -516,7 +516,7 @@ networkx graphs, …), objects made from a document (<code class="docutils liter
 
 
 <span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"swatch"</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">SwatchConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SwatchConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">reads</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Swatch</span><span class="p">)</span>
 
@@ -548,7 +548,7 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
 
 
 <span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"plotter"</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">PlotterConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PlotterConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">draws_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">Plotter</span><span class="p">)</span>
 
@@ -647,7 +647,7 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -504,7 +504,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">Sweep</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A drawing function called with parameters that change over time; :func:`sweep` makes one.</span>
 
-<span class="sd">    A :class:`~svgwriter.Scene`: :meth:`save` writes GIF and MP4 through ffmpeg and bakes SVG, HTML and</span>
+<span class="sd">    A :class:`~svgwriter.video.Scene`: :meth:`save` writes GIF and MP4 through ffmpeg and bakes SVG, HTML and</span>
 <span class="sd">    PowerPoint into SMIL. Each frame redraws the function and carries the result over onto the scene's</span>
 <span class="sd">    drawing, so elements that keep their place change attributes smoothly in the baked SVG.</span>
 
@@ -637,7 +637,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        path : str or path-like, optional</span>
-<span class="sd">            Output file; the extension picks the format as for :meth:`Scene.save &lt;svgwriter.Scene.save&gt;`.</span>
+<span class="sd">            Output file; the extension picks the format as for :meth:`Scene.save &lt;svgwriter.video.Scene.save&gt;`.</span>
 <span class="sd">            Defaults to ``&lt;name&gt;.mp4``.</span>
 <span class="sd">        fps : float, optional</span>
 <span class="sd">            Overrides the sweep's ``fps``.</span>
@@ -771,7 +771,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

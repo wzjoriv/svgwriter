@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -694,7 +694,7 @@
             <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animate</span>
 
             <span class="n">values</span> <span class="o">=</span> <span class="s2">";"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">sign</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.0</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">GLITCH_STEPS</span><span class="p">)</span>
-            <span class="n">moved</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"dx"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">values</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="n">GLITCH_DURATION</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">,</span>
+            <span class="n">moved</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"dx"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">values</span><span class="p">,</span> <span class="n">dur</span><span class="o">=</span><span class="n">GLITCH_DURATION</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">,</span>
                                  <span class="n">calc_mode</span><span class="o">=</span><span class="s2">"discrete"</span><span class="p">))</span>
         <span class="n">primitives</span> <span class="o">+=</span> <span class="p">[</span><span class="n">fill</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">moved</span><span class="p">]</span>
         <span class="n">copies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">moved</span><span class="p">)</span>
@@ -734,7 +734,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

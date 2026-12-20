@@ -8,7 +8,7 @@ What moves, what starts it, and how values blend between keyframes. {doc}`../ani
 `svg.registry.animation` holds two kinds of animation, both reached as `el.animate.<name>()` and sharing
 one set of names, one `list()` and one unknown-name error.
 
-A **keyframe animation** takes the element's `svg.Motion` and returns it. It writes SMIL, so it plays in
+A **keyframe animation** takes the element's `svg.types.Motion` and returns it. It writes SMIL, so it plays in
 any browser:
 
 ```python
@@ -16,7 +16,7 @@ import svgwriter as svg
 
 
 @svg.registry.animation
-def rise(motion: svg.Motion, *, height: float = 8, duration: float = 1) -> svg.Motion:
+def rise(motion: svg.types.Motion, *, height: float = 8, duration: float = 1) -> svg.types.Motion:
     return motion.translate(0, -height, duration=duration / 2).translate(0, height, duration=duration / 2, begin=duration / 2)
 
 
@@ -36,7 +36,7 @@ def drift(element: svg.Element, seconds: float, *, speed: float = 20) -> None:
     element.translate(speed * seconds, 0)
 
 
-class Drifting(svg.Scene):
+class Drifting(svg.video.Scene):
     width, height, duration = 100, 40, 2.0
 
     def build(self, doc):
@@ -47,6 +47,28 @@ print(Drifting().bake().snapshot(1.0).root.find(svg.Circle).bbox.x)   # moved 30
 print({"rise", "drift", "fade_in", "wiggle"} <= set(svg.registry.animation.list()))
 svg.registry.animation.unregister("rise")
 svg.registry.animation.unregister("drift")
+```
+
+Name the second parameter `progress` and the scene passes a number from 0 to 1 instead of seconds, so the
+animation works for any length. It is 0 before the call's `begin=` (seconds, default 0) and 1 from
+`begin + duration` on; `duration=` defaults to the scene's, and `ease=` shapes the curve (the keywords
+are added to the animation's own options). `snapshot(progress=0.5)` shows the middle of the scene:
+
+```python
+@svg.registry.animation(per_frame=True)
+def lengthen(element: svg.Element, progress: float, *, extra: float = 40) -> None:
+    element.width = element.home.width + extra * progress
+
+
+class Growing(svg.video.Scene):
+    width, height, duration = 100, 20, 4.0
+
+    def build(self, doc):
+        doc.rect(0, 5, 10, 10).animate.lengthen(begin=1, duration=2, ease="ease-in-out")
+
+
+print(Growing().snapshot(progress=0.5).root.find(svg.Rect).width)   # 2 s in: halfway, 30
+svg.registry.animation.unregister("lengthen")
 ```
 
 The decorator marks the function with `drift.per_frame = True`; a package that ships a per-frame

@@ -75,6 +75,6 @@ adds presets of your own as more methods, and `Motion.pipe` runs any animation f
 options (see [Preset functions](paths.md#preset-functions)).
 
 ```{eval-rst}
-.. autoclass:: svgwriter.Motion
+.. autoclass:: svgwriter.types.Motion
    :members:
 ```

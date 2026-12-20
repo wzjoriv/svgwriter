@@ -325,7 +325,7 @@ before `icc-color` is drawn:
 
 ```python
 doc = svg.Document(100, 100)
-doc.add(svg.ColorProfile("print", "press.icc", rendering_intent="relative-colorimetric"))
+doc.add(svg.elements.ColorProfile("print", "press.icc", rendering_intent="relative-colorimetric"))
 ink = svg.Color.from_string("#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)")
 doc.rect(10, 10, 80, 80, fill=ink)
 ```

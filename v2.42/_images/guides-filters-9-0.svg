@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" version="1.1">
+  <style type="text/css">.s3e6133_filtered-1{filter:url(#s3e6133_filter1)}.s3e6133_filtered-2{filter:url(#s3e6133_filter2)}.s3e6133_filtered-3{filter:url(#s3e6133_filter3)}</style>
+  <defs>
+    <linearGradient id="s3e6133_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#2b1055"/>
+      <stop offset="0.05" stop-color="#481866"/>
+      <stop offset="0.1" stop-color="#691e72"/>
+      <stop offset="0.15" stop-color="#8c2477"/>
+      <stop offset="0.2" stop-color="#b12a74"/>
+      <stop offset="0.25" stop-color="#d53369"/>
+      <stop offset="0.3" stop-color="#df4365"/>
+      <stop offset="0.35" stop-color="#e85262"/>
+      <stop offset="0.4" stop-color="#f16160"/>
+      <stop offset="0.45" stop-color="#f86f5f"/>
+      <stop offset="0.5" stop-color="#ff7e5f"/>
+      <stop offset="0.55" stop-color="#ff8961"/>
+      <stop offset="0.6" stop-color="#ff9565"/>
+      <stop offset="0.65" stop-color="#ff9f6b"/>
+      <stop offset="0.7" stop-color="#ffaa72"/>
+      <stop offset="0.75" stop-color="#feb47b"/>
+      <stop offset="0.8" stop-color="#ffbd80"/>
+      <stop offset="0.85" stop-color="#ffc786"/>
+      <stop offset="0.9" stop-color="#ffd08d"/>
+      <stop offset="0.95" stop-color="#ffd996"/>
+      <stop offset="1" stop-color="#ffe29f"/>
+    </linearGradient>
+    <filter id="s3e6133_filter1" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.393 0.769 0.189 0 0 0.349 0.686 0.168 0 0 0.272 0.534 0.131 0 0 0 0 0 1 0"/>
+    </filter>
+    <filter id="s3e6133_filter2" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="hueRotate" values="90"/>
+    </filter>
+    <filter id="s3e6133_filter3" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+      <feColorMatrix id="s3e6133_feColorMatrix1" type="matrix" values="0.4745 0.4441 0.1091 0 0.056 0.2015 0.6437 0.097 0 0.056 0.1571 0.3084 0.3232 0 0.056 0 0 0 1 0" result="feColorMatrix1-out"/>
+      <feGaussianBlur id="s3e6133_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.2" result="feGaussianBlur1-out"/>
+      <feColorMatrix id="s3e6133_feColorMatrix2" in="feGaussianBlur1-out" type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1" result="feColorMatrix2-out"/>
+      <feComposite in="feColorMatrix1-out" in2="feColorMatrix2-out" operator="arithmetic" k1="0.35" k2="0.65"/>
+    </filter>
+  </defs>
+  <rect x="10" y="10" width="60" height="40" fill="url(#s3e6133_linearGradient1) #d97871" class="s3e6133_filtered-1"/>
+  <rect x="90" y="10" width="60" height="40" fill="url(#s3e6133_linearGradient1) #d97871" class="s3e6133_filtered-2"/>
+  <rect x="170" y="10" width="60" height="40" fill="url(#s3e6133_linearGradient1) #d97871" class="s3e6133_filtered-3"/>
+</svg>

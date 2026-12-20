@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -519,7 +519,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; class Grow(svg.Scene):</span>
+<span class="sd">    &gt;&gt;&gt; class Grow(svg.video.Scene):</span>
 <span class="sd">    ...     width, height, fps, duration = 40, 40, 4, 1.0</span>
 <span class="sd">    ...     def build(self, doc):</span>
 <span class="sd">    ...         self.dot = doc.circle(20, 20, 4, fill="tomato")</span>
@@ -531,11 +531,11 @@
 <span class="sd">    &gt;&gt;&gt; scene.snapshot(0.5).export("png")[:4]</span>
 <span class="sd">    b'\\x89PNG'</span>
 <span class="sd">    &gt;&gt;&gt; scene.to_video().save("grow.mp4")  # doctest: +SKIP</span>
-<span class="sd">    &gt;&gt;&gt; class Story(svg.Scene):</span>
+<span class="sd">    &gt;&gt;&gt; class Story(svg.video.Scene):</span>
 <span class="sd">    ...     size = "instagram-story"</span>
 <span class="sd">    &gt;&gt;&gt; Story.width, Story.height</span>
 <span class="sd">    (1080.0, 1920.0)</span>
-<span class="sd">    &gt;&gt;&gt; class Night(svg.Scene):</span>
+<span class="sd">    &gt;&gt;&gt; class Night(svg.video.Scene):</span>
 <span class="sd">    ...     theme = "dark"</span>
 <span class="sd">    &gt;&gt;&gt; Night().document.theme.name</span>
 <span class="sd">    'dark'</span>
@@ -572,7 +572,7 @@
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> defines build(), which draws into a new document of the class's size, so it "</span>
                 <span class="sa">f</span><span class="s2">"cannot also take a finished document: create it as </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">() and draw in build(), "</span>
-                <span class="s2">"or animate an existing document with svg.Scene(document) and attach per-frame animations"</span><span class="p">)</span>
+                <span class="s2">"or animate an existing document with svg.video.Scene(document) and attach per-frame animations"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">document</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">document</span> <span class="o">=</span> <span class="p">(</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">theme</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>
                         <span class="k">else</span> <span class="n">Document</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">theme</span><span class="p">))</span>
@@ -601,7 +601,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Card(svg.Scene):</span>
+<span class="sd">        &gt;&gt;&gt; class Card(svg.video.Scene):</span>
 <span class="sd">        ...     width, height = 80, 40</span>
 <span class="sd">        ...     def build(self, doc):</span>
 <span class="sd">        ...         doc.rect(0, 0, 80, 40, fill="navy")</span>
@@ -627,7 +627,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Slide(svg.Scene):</span>
+<span class="sd">        &gt;&gt;&gt; class Slide(svg.video.Scene):</span>
 <span class="sd">        ...     def build(self, doc):</span>
 <span class="sd">        ...         self.box = doc.rect(0, 0, 10, 10)</span>
 <span class="sd">        ...     def step(self, seconds):</span>
@@ -649,7 +649,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Slide(svg.Scene):</span>
+<span class="sd">        &gt;&gt;&gt; class Slide(svg.video.Scene):</span>
 <span class="sd">        ...     width, height, duration = 40, 10, 1.0</span>
 <span class="sd">        ...     def build(self, doc):</span>
 <span class="sd">        ...         self.box = doc.rect(0, 0, 10, 10)</span>
@@ -686,7 +686,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.Scene().document.root.get("viewBox").width</span>
+<span class="sd">        &gt;&gt;&gt; svg.video.Scene().document.root.get("viewBox").width</span>
 <span class="sd">        640.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_document</span>
@@ -723,7 +723,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Blank(svg.Scene):</span>
+<span class="sd">        &gt;&gt;&gt; class Blank(svg.video.Scene):</span>
 <span class="sd">        ...     width, height, duration = 8, 6, 1.0</span>
 <span class="sd">        &gt;&gt;&gt; [(f.width, f.height) for f in Blank().frames(fps=2)]</span>
 <span class="sd">        [(8, 6), (8, 6)]</span>
@@ -734,13 +734,22 @@
 
 <div class="viewcode-block" id="Scene.snapshot">
 <a class="viewcode-back" href="../../../../reference/video.html#svgwriter.motion.video.Scene.snapshot">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The scene as it is at *seconds*: per-frame animations and :meth:`step` run, SMIL sampled.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">progress</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The scene as it is at *seconds* or *progress*: per-frame animations and :meth:`step` run, SMIL sampled.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        seconds : float</span>
+<span class="sd">        seconds : float, optional</span>
 <span class="sd">            The moment, from the start of the scene.</span>
+<span class="sd">        progress : float, optional</span>
+<span class="sd">            The moment as a fraction of the scene's total duration, ``0..1``; use it instead of *seconds*.</span>
+<span class="sd">            The total is the scene's ``duration``, else the end of its SMIL.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If both or neither of *seconds* and *progress* are given, or *progress* is outside 0..1, or the</span>
+<span class="sd">            scene has no duration to take it of.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -755,7 +764,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; class Grow(svg.Scene):</span>
+<span class="sd">        &gt;&gt;&gt; class Grow(svg.video.Scene):</span>
 <span class="sd">        ...     width, height = 10, 10</span>
 <span class="sd">        ...     def build(self, doc):</span>
 <span class="sd">        ...         self.box = doc.rect(0, 0, 1, 1)</span>
@@ -763,7 +772,17 @@
 <span class="sd">        ...         self.box.width = 1 + seconds</span>
 <span class="sd">        &gt;&gt;&gt; Grow().snapshot(2).root[-1].get("width")</span>
 <span class="sd">        3</span>
+<span class="sd">        &gt;&gt;&gt; class Slow(Grow):</span>
+<span class="sd">        ...     duration = 4.0</span>
+<span class="sd">        &gt;&gt;&gt; Slow().snapshot(progress=0.5).root[-1].get("width")</span>
+<span class="sd">        3.0</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">seconds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">progress</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"pass seconds or progress, one of them: snapshot(1.5) or snapshot(progress=0.4)"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">seconds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">progress</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># type: ignore[operator]</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"progress is a fraction from 0 to 1, not </span><span class="si">{</span><span class="n">progress</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">seconds</span> <span class="o">=</span> <span class="n">progress</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total</span><span class="p">()</span>  <span class="c1"># type: ignore[operator]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_advance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_held</span> <span class="o">=</span> <span class="n">seconds</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span></div>
@@ -840,7 +859,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

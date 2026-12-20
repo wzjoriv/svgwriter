@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -464,7 +464,7 @@ frame. <code class="docutils literal notranslate"><span class="pre">&#64;svg.reg
 </div>
 <p>The scene gives each shape its animation in <code class="docutils literal notranslate"><span class="pre">build</span></code>: the gears turn, and the sign uses the built-in
 <code class="docutils literal notranslate"><span class="pre">wiggle</span></code>. <code class="docutils literal notranslate"><span class="pre">step</span></code> still runs on every frame for anything else, here a clock showing the time.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Workshop</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Workshop</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">fps</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mf">2.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -486,7 +486,7 @@ frame. <code class="docutils literal notranslate"><span class="pre">&#64;svg.reg
 <span class="n">workshop</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-124.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-124.svg" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/05-124.svg"><img alt="Figure 1 of Per-frame animations" class="align-center" src="../../../_images/05-124.svg" style="width: 320px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">bake()</span></code> turns the Python motion into animation a browser can play on its own, and saving the scene
 as <code class="docutils literal notranslate"><span class="pre">.svg</span></code> or <code class="docutils literal notranslate"><span class="pre">.pptx</span></code> does the same. Next: <a class="reference internal" href="../03_scenes/index.html"><span class="std std-doc">7.3 Scenes and video</span></a> moves shapes frame by frame
@@ -495,7 +495,7 @@ and renders video.</p>
 <span class="n">baked</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-124.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-124.svg" style="width: 320px;" />
+<a class="reference internal image-reference" href="../../../_images/07-124.svg"><img alt="Figure 2 of Per-frame animations" class="align-center" src="../../../_images/07-124.svg" style="width: 320px;" />
 </a>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">workshop</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_workshop.svg"</span><span class="p">)</span>
@@ -553,7 +553,7 @@ and renders video.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

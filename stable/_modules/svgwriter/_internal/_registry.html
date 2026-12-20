@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -446,7 +446,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Catalogue"</span><span class="p">,</span> <span class="s2">"Registry"</span><span class="p">,</span> <span class="s2">"chainable"</span><span class="p">,</span> <span class="s2">"owner_of"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Catalog"</span><span class="p">,</span> <span class="s2">"Registry"</span><span class="p">,</span> <span class="s2">"chainable"</span><span class="p">,</span> <span class="s2">"owner_of"</span><span class="p">]</span>
 
 <span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">)</span>
 <span class="n">S</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"S"</span><span class="p">)</span>
@@ -474,7 +474,7 @@
 
 
 <div class="viewcode-block" id="Registry">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Registry</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Entries of one kind by name: built-in ones, and user ones that add to or replace them.</span>
 
@@ -530,7 +530,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">T</span><span class="p">],</span> <span class="n">T</span><span class="p">]:</span> <span class="o">...</span>
 
 <div class="viewcode-block" id="Registry.register">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry.register">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.register">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">T</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">T</span><span class="p">],</span> <span class="n">T</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Register *item*, or return a decorator that does.</span>
@@ -600,7 +600,7 @@
         <span class="k">return</span> <span class="n">item</span>
 
 <div class="viewcode-block" id="Registry.seal">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry.seal">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.seal">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">seal</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Make every entry registered so far a built-in one (called once the built-ins are imported)."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">builtins</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
@@ -608,7 +608,7 @@
 
 
 <div class="viewcode-block" id="Registry.unregister">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry.unregister">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.unregister">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">unregister</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Remove the entry registered as *name* and return it; a replaced built-in comes back.</span>
 
@@ -639,7 +639,7 @@
 
 
 <div class="viewcode-block" id="Registry.get">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry.get">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.get">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The entry registered as *name*: the user's if one replaced it, else the built-in.</span>
 
@@ -665,7 +665,7 @@
 
 
 <div class="viewcode-block" id="Registry.find">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry.find">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.find">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">plugins</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The entry registered as *name*, or None; *plugins* loads the entry points on a miss."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_builtins</span><span class="p">()</span>
@@ -680,7 +680,7 @@
 
 
 <div class="viewcode-block" id="Registry.list">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry.list">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.list">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Every registered name: built-in ones first, then the ones registered since.</span>
 
@@ -725,14 +725,14 @@
         <span class="k">return</span> <span class="n">UnknownNameError</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_unknown</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
 
 <div class="viewcode-block" id="Registry.state">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry.state">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.state">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">T</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""A copy of the user entries, for :meth:`restore`."""</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Registry.restore">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Registry.restore">[docs]</a>
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.restore">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">user</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
         <span class="n">bump</span><span class="p">()</span></div>
@@ -776,9 +776,9 @@
 
 
 
-<div class="viewcode-block" id="Catalogue">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Catalogue">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Catalogue</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="n">Drawable</span><span class="p">):</span>
+<div class="viewcode-block" id="Catalog">
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Catalog">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Catalog</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="n">Drawable</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A read-only view of a registry: the entries by name, built-in and registered ones alike.</span>
 
 <span class="sd">    Catalogs (``svg.themes``, ``svg.renderers``) look entries up; adding one goes through the registry</span>
@@ -805,29 +805,29 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">registry</span><span class="p">:</span> <span class="n">Registry</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span> <span class="o">=</span> <span class="n">registry</span>
 
-<div class="viewcode-block" id="Catalogue.get">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Catalogue.get">[docs]</a>
+<div class="viewcode-block" id="Catalog.get">
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Catalog.get">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The entry named *name*; an unknown name raises :class:`UnknownNameError` with the closest names."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Catalogue.find">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Catalogue.find">[docs]</a>
+<div class="viewcode-block" id="Catalog.find">
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Catalog.find">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The entry named *name*, or None."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="Catalogue.list">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Catalogue.list">[docs]</a>
+<div class="viewcode-block" id="Catalog.list">
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Catalog.list">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Every name, built-in and registered."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">list</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="Catalogue.swatches">
-<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.Catalogue.swatches">[docs]</a>
+<div class="viewcode-block" id="Catalog.swatches">
+<a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Catalog.swatches">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">swatches</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A sheet of every entry with its name, as a document (``doc.add(svg.themes.swatches())``).</span>
 
@@ -842,9 +842,9 @@
 <span class="sd">        &gt;&gt;&gt; svg.themes.swatches().width &gt; 0</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">catalogue_sheet</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">catalog_sheet</span>
 
-        <span class="k">return</span> <span class="n">catalogue_sheet</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">catalog_sheet</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
@@ -868,7 +868,7 @@
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2"> catalogue: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">())</span><span class="si">}</span><span class="s2">&gt;"</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2"> catalog: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">())</span><span class="si">}</span><span class="s2">&gt;"</span></div>
 
 
 
@@ -914,7 +914,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

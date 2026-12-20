@@ -24,7 +24,7 @@ doc
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Filters
 :width: 360px
 :align: center
 ```
@@ -37,7 +37,7 @@ doc
 ```
 
 ```{image} outputs/05-1.png
-:alt: Output of cell 5
+:alt: Figure 2 of Filters
 :width: 360px
 :align: center
 ```
@@ -50,7 +50,7 @@ doc
 ```
 
 ```{image} outputs/07-1.png
-:alt: Output of cell 7
+:alt: Figure 3 of Filters
 :width: 360px
 :align: center
 ```
@@ -67,7 +67,7 @@ doc
 ```
 
 ```{image} outputs/09-1.png
-:alt: Output of cell 9
+:alt: Figure 4 of Filters
 :width: 360px
 :align: center
 ```
@@ -78,14 +78,14 @@ A `Filter` chains small steps. Noise (`FeTurbulence`) turned gray (`FeColorMatri
 for the background.
 
 ```python
-noise = svg.FeTurbulence(0.04, 4, seed=7, type=svg.TurbulenceType.FRACTAL_NOISE)
-paper = svg.Filter(noise, svg.FeColorMatrix.saturate(0), x=0, y=0, width="100%", height="100%")
+noise = svg.elements.FeTurbulence(0.04, 4, seed=7, type=svg.types.TurbulenceType.FRACTAL_NOISE)
+paper = svg.Filter(noise, svg.elements.FeColorMatrix.saturate(0), x=0, y=0, width="100%", height="100%")
 background.update(filter=paper, opacity=0.3)
 doc
 ```
 
 ```{image} outputs/11-1.png
-:alt: Output of cell 11
+:alt: Figure 5 of Filters
 :width: 360px
 :align: center
 ```
@@ -94,18 +94,18 @@ Each step can take an earlier step as its input (`in_`). Here the shape's blurre
 (`FeSpecularLighting`), the light is kept inside the shape and added to its color: a shiny ball.
 
 ```python
-bump = svg.FeGaussianBlur(4, in_=svg.StandardInput.SOURCE_ALPHA)
-light = svg.FeSpecularLighting(svg.FePointLight(-50, -100, 200), in_=bump, surface_scale=5,
+bump = svg.elements.FeGaussianBlur(4, in_=svg.types.StandardInput.SOURCE_ALPHA)
+light = svg.elements.FeSpecularLighting(svg.elements.FePointLight(-50, -100, 200), in_=bump, surface_scale=5,
                                specular_constant=0.8, specular_exponent=20, lighting_color="white")
-shine = svg.FeComposite(svg.CompositeOperator.IN, in_=light, in2=svg.StandardInput.SOURCE_ALPHA)
-lit = svg.FeComposite(svg.CompositeOperator.ARITHMETIC, in_=svg.StandardInput.SOURCE_GRAPHIC, in2=shine,
+shine = svg.elements.FeComposite(svg.types.CompositeOperator.IN, in_=light, in2=svg.types.StandardInput.SOURCE_ALPHA)
+lit = svg.elements.FeComposite(svg.types.CompositeOperator.ARITHMETIC, in_=svg.types.StandardInput.SOURCE_GRAPHIC, in2=shine,
                       k1=0, k2=1, k3=1, k4=0)
 doc.circle(50, 170, 30, fill="darkorange", filter=svg.Filter(bump, light, shine, lit))
 doc
 ```
 
 ```{image} outputs/13-1.png
-:alt: Output of cell 13
+:alt: Figure 6 of Filters
 :width: 360px
 :align: center
 ```

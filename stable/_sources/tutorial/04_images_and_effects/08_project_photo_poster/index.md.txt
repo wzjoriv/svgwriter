@@ -23,7 +23,7 @@ columns the second, as in numpy.
 ```python
 WIDTH, HEIGHT, PHOTO = 400, 600, 440
 mountain = svg.Image.open("assets/fuji.jpg")
-crop = mountain.rgba()[40:40 + PHOTO, 200:200 + WIDTH].copy()
+crop = mountain.to_array(alpha=True)[40:40 + PHOTO, 200:200 + WIDTH].copy()
 print(mountain.shape, "->", crop.shape[:2])
 svg.Image(crop)
 ```
@@ -33,7 +33,7 @@ svg.Image(crop)
 ```
 
 ```{image} outputs/03-1.png
-:alt: Output of cell 3
+:alt: Figure 1 of Project: a photo poster
 :width: 404px
 :align: center
 ```
@@ -48,7 +48,7 @@ svg.Image(crop)
 ```
 
 ```{image} outputs/05-1.png
-:alt: Output of cell 5
+:alt: Figure 2 of Project: a photo poster
 :width: 404px
 :align: center
 ```
@@ -67,7 +67,7 @@ poster
 ```
 
 ```{image} outputs/07-1.png
-:alt: Output of cell 7
+:alt: Figure 3 of Project: a photo poster
 :width: 400px
 :align: center
 ```
@@ -83,7 +83,7 @@ poster
 ```
 
 ```{image} outputs/09-1.png
-:alt: Output of cell 9
+:alt: Figure 4 of Project: a photo poster
 :width: 400px
 :align: center
 ```
@@ -99,7 +99,7 @@ poster
 ```
 
 ```{image} outputs/11-1.png
-:alt: Output of cell 11
+:alt: Figure 5 of Project: a photo poster
 :width: 400px
 :align: center
 ```
@@ -114,7 +114,7 @@ poster
 ```
 
 ```{image} outputs/13-1.png
-:alt: Output of cell 13
+:alt: Figure 6 of Project: a photo poster
 :width: 400px
 :align: center
 ```

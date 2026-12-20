@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
@@ -445,13 +445,13 @@
 <h2>Animations<a class="headerlink" href="#animations" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.registry.animation</span></code> holds two kinds of animation, both reached as <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;()</span></code> and sharing
 one set of names, one <code class="docutils literal notranslate"><span class="pre">list()</span></code> and one unknown-name error.</p>
-<p>A <strong>keyframe animation</strong> takes the element’s <code class="docutils literal notranslate"><span class="pre">svg.Motion</span></code> and returns it. It writes SMIL, so it plays in
+<p>A <strong>keyframe animation</strong> takes the element’s <code class="docutils literal notranslate"><span class="pre">svg.types.Motion</span></code> and returns it. It writes SMIL, so it plays in
 any browser:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 
 <span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">rise</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rise</span><span class="p">(</span><span class="n">motion</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Motion</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">duration</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Motion</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">motion</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">height</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 
 
@@ -472,7 +472,7 @@ frame is computed afresh. Saving the scene as SVG or PowerPoint bakes it into ke
     <span class="n">element</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">speed</span> <span class="o">*</span> <span class="n">seconds</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">Drifting</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Drifting</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mf">2.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
@@ -483,6 +483,26 @@ frame is computed afresh. Saving the scene as SVG or PowerPoint bakes it into ke
 <span class="nb">print</span><span class="p">({</span><span class="s2">"rise"</span><span class="p">,</span> <span class="s2">"drift"</span><span class="p">,</span> <span class="s2">"fade_in"</span><span class="p">,</span> <span class="s2">"wiggle"</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">list</span><span class="p">()))</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"rise"</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"drift"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Name the second parameter <code class="docutils literal notranslate"><span class="pre">progress</span></code> and the scene passes a number from 0 to 1 instead of seconds, so the
+animation works for any length. It is 0 before the call’s <code class="docutils literal notranslate"><span class="pre">begin=</span></code> (seconds, default 0) and 1 from
+<code class="docutils literal notranslate"><span class="pre">begin</span> <span class="pre">+</span> <span class="pre">duration</span></code> on; <code class="docutils literal notranslate"><span class="pre">duration=</span></code> defaults to the scene’s, and <code class="docutils literal notranslate"><span class="pre">ease=</span></code> shapes the curve (the keywords
+are added to the animation’s own options). <code class="docutils literal notranslate"><span class="pre">snapshot(progress=0.5)</span></code> shows the middle of the scene:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="p">(</span><span class="n">per_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">lengthen</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">,</span> <span class="n">progress</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">extra</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">40</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">element</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">width</span> <span class="o">+</span> <span class="n">extra</span> <span class="o">*</span> <span class="n">progress</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Growing</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">4.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">):</span>
+        <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">lengthen</span><span class="p">(</span><span class="n">begin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">Growing</span><span class="p">()</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">progress</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">)</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>   <span class="c1"># 2 s in: halfway, 30</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"lengthen"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The decorator marks the function with <code class="docutils literal notranslate"><span class="pre">drift.per_frame</span> <span class="pre">=</span> <span class="pre">True</span></code>; a package that ships a per-frame
@@ -500,7 +520,7 @@ animation through the <code class="docutils literal notranslate"><span class="pr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../../_images/guides-extending-motion-2-0.svg"><img alt="What the code above draws" src="../../_images/guides-extending-motion-2-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../../_images/guides-extending-motion-3-0.svg"><img alt="What the code above draws" src="../../_images/guides-extending-motion-3-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -538,9 +558,9 @@ built-in ones:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../../_images/guides-extending-motion-3-0.svg"><img alt="What the code above draws" src="../../_images/guides-extending-motion-3-0.svg" style="width: 70px;" />
+<a class="reference internal image-reference" href="../../_images/guides-extending-motion-4-0.svg"><img alt="What the code above draws" src="../../_images/guides-extending-motion-4-0.svg" style="width: 70px;" />
 </a>
-<a class="reference internal image-reference" href="../../_images/guides-extending-motion-3-1.svg"><img alt="What the code above draws" src="../../_images/guides-extending-motion-3-1.svg" style="width: 70px;" />
+<a class="reference internal image-reference" href="../../_images/guides-extending-motion-4-1.svg"><img alt="What the code above draws" src="../../_images/guides-extending-motion-4-1.svg" style="width: 70px;" />
 </a>
 </figcaption>
 </figure>
@@ -617,7 +637,7 @@ built-in ones:</p>
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -455,7 +455,7 @@ domain (CC0): “Mount Fuji from Mount Tonmaku” by Alpsdake on Wikimedia Commo
 columns the second, as in numpy.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">PHOTO</span> <span class="o">=</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">440</span>
 <span class="n">mountain</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"assets/fuji.jpg"</span><span class="p">)</span>
-<span class="n">crop</span> <span class="o">=</span> <span class="n">mountain</span><span class="o">.</span><span class="n">rgba</span><span class="p">()[</span><span class="mi">40</span><span class="p">:</span><span class="mi">40</span> <span class="o">+</span> <span class="n">PHOTO</span><span class="p">,</span> <span class="mi">200</span><span class="p">:</span><span class="mi">200</span> <span class="o">+</span> <span class="n">WIDTH</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">crop</span> <span class="o">=</span> <span class="n">mountain</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">40</span><span class="p">:</span><span class="mi">40</span> <span class="o">+</span> <span class="n">PHOTO</span><span class="p">,</span> <span class="mi">200</span><span class="p">:</span><span class="mi">200</span> <span class="o">+</span> <span class="n">WIDTH</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mountain</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">crop</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">crop</span><span class="p">)</span>
 </pre></div>
@@ -463,7 +463,7 @@ columns the second, as in numpy.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(533, 800) -&gt; (440, 400)
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-16.png"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-16.png" style="width: 404px;" />
+<a class="reference internal image-reference" href="../../../_images/03-16.png"><img alt="Figure 1 of Project: a photo poster" class="align-center" src="../../../_images/03-16.png" style="width: 404px;" />
 </a>
 <p>Pixels are numbers, so you can paint with numpy: the bottom of the photo fades into the poster’s ink blue.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">INK</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.06</span><span class="p">,</span> <span class="mf">0.09</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span>
@@ -472,7 +472,7 @@ columns the second, as in numpy.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">crop</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-16.png"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-16.png" style="width: 404px;" />
+<a class="reference internal image-reference" href="../../../_images/05-16.png"><img alt="Figure 2 of Project: a photo poster" class="align-center" src="../../../_images/05-16.png" style="width: 404px;" />
 </a>
 <p>Place the photo on the poster. A vignette filter darkens its edges like an old print, and a warm filter on
 the group around it adds a golden light. One element takes one filter, so the group carries the second.</p>
@@ -485,7 +485,7 @@ the group around it adds a golden light. One element takes one filter, so the gr
 <span class="n">poster</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-17.png"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-17.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../../_images/07-17.png"><img alt="Figure 3 of Project: a photo poster" class="align-center" src="../../../_images/07-17.png" style="width: 400px;" />
 </a>
 <p>A dotted band from <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code> along the bottom, for the small print.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">band</span> <span class="o">=</span> <span class="n">poster</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">-</span> <span class="mi">70</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span>
@@ -495,7 +495,7 @@ the group around it adds a golden light. One element takes one filter, so the gr
 <span class="n">poster</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-17.png"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-17.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../../_images/09-17.png"><img alt="Figure 4 of Project: a photo poster" class="align-center" src="../../../_images/09-17.png" style="width: 400px;" />
 </a>
 <p>The title sits over the bottom of the photo, its foot 10 units below the photo’s bottom edge, and gets a drop
 shadow so it stands out from the photo.</p>
@@ -505,7 +505,7 @@ shadow so it stands out from the photo.</p>
 <span class="n">poster</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-12.png"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-12.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../../_images/11-12.png"><img alt="Figure 5 of Project: a photo poster" class="align-center" src="../../../_images/11-12.png" style="width: 400px;" />
 </a>
 <p>The line 16 units under it snows. The effect keeps it as real text and plays in a browser.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">line</span> <span class="o">=</span> <span class="n">poster</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Come for the winter snow"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Georgia, serif"</span><span class="p">)</span>
@@ -514,7 +514,7 @@ shadow so it stands out from the photo.</p>
 <span class="n">poster</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-12.png"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-12.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../../_images/13-12.png"><img alt="Figure 6 of Project: a photo poster" class="align-center" src="../../../_images/13-12.png" style="width: 400px;" />
 </a>
 <p>Save the poster as an SVG and a PNG; <code class="docutils literal notranslate"><span class="pre">seconds=4</span></code> picks the moment of the snow to print.
 Next: <a class="reference internal" href="../../05_text/01_typography/index.html"><span class="std std-doc">5.1 Typography</span></a> styles text.</p>
@@ -573,7 +573,7 @@ Next: <a class="reference internal" href="../../05_text/01_typography/index.html
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

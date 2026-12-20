@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -445,6 +445,7 @@
     <span class="s2">"EVENT_ATTRIBUTES"</span><span class="p">,</span>
     <span class="s2">"LENGTH_ATTRIBUTES"</span><span class="p">,</span>
     <span class="s2">"PRESENTATION_ATTRIBUTES"</span><span class="p">,</span>
+    <span class="s2">"SVG2_ATTRIBUTES"</span><span class="p">,</span>
     <span class="s2">"UNSUPPORTED_ATTRIBUTES"</span><span class="p">,</span>
     <span class="s2">"py_name"</span><span class="p">,</span>
     <span class="s2">"svg_name"</span><span class="p">,</span>
@@ -506,9 +507,14 @@
                                     <span class="s2">"font-variant-ligatures"</span><span class="p">})</span>
 <span class="sd">"""CSS properties beyond SVG 1.1 that svgwriter honors; elements keep them in the inline ``style``."""</span>
 
+<span class="n">SVG2_ATTRIBUTES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"paint-order"</span><span class="p">})</span>
+<span class="sd">"""SVG 2 presentation attributes svgwriter writes and draws (``paint-order`` in every export)."""</span>
+
 <span class="n">UNSUPPORTED_ATTRIBUTES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">EVENT_ATTRIBUTES</span> <span class="o">|</span> <span class="p">{</span><span class="s2">"contentScriptType"</span><span class="p">}</span>
-<span class="n">KNOWN_ATTRIBUTES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">CAMEL_CASE_ATTRIBUTES</span> <span class="o">|</span> <span class="n">PRESENTATION_ATTRIBUTES</span> <span class="o">|</span> <span class="n">PLAIN_ATTRIBUTES</span> <span class="o">|</span> <span class="n">CSS_PROPERTIES</span>
-<span class="sd">"""Every SVG 1.1 attribute name svgwriter writes (web-only ones excluded), plus :data:`CSS_PROPERTIES`."""</span>
+<span class="n">KNOWN_ATTRIBUTES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">(</span><span class="n">CAMEL_CASE_ATTRIBUTES</span> <span class="o">|</span> <span class="n">PRESENTATION_ATTRIBUTES</span> <span class="o">|</span> <span class="n">PLAIN_ATTRIBUTES</span> <span class="o">|</span> <span class="n">CSS_PROPERTIES</span>
+                           <span class="o">|</span> <span class="n">SVG2_ATTRIBUTES</span><span class="p">)</span>
+<span class="sd">"""Every SVG 1.1 attribute name svgwriter writes (web-only ones excluded), plus :data:`CSS_PROPERTIES` and</span>
+<span class="sd">:data:`SVG2_ATTRIBUTES`."""</span>
 
 <span class="n">_CAMEL_LOOKUP</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span>
     <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span> <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">CAMEL_CASE_ATTRIBUTES</span>
@@ -631,7 +637,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

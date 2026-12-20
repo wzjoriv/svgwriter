@@ -30,7 +30,7 @@ city
 ```
 
 ```{image} outputs/03-1.png
-:alt: Output of cell 3
+:alt: Figure 1 of Photos
 :width: 480px
 :align: center
 ```
@@ -52,7 +52,7 @@ filled
 ```
 
 ```{image} outputs/05-1.png
-:alt: Output of cell 5
+:alt: Figure 2 of Photos
 :width: 480px
 :align: center
 ```
@@ -63,7 +63,7 @@ filled
 the holes. The mountain photo is a little taller, so only its top rows, as many as the city has, are kept.
 
 ```python
-sky = svg.Image(mountain.rgba()[:ROWS]).pixels
+sky = svg.Image(mountain.to_array(alpha=True)[:ROWS]).pixels
 title = svg.text("FUJI", font_size=210, **BOLD)
 title.bottom_center = city.bottom_center - (0, 36)
 poster = svg.Document(COLUMNS, ROWS)
@@ -72,7 +72,7 @@ poster
 ```
 
 ```{image} outputs/07-1.png
-:alt: Output of cell 7
+:alt: Figure 3 of Photos
 :width: 480px
 :align: center
 ```
@@ -93,7 +93,7 @@ print_
 ```
 
 ```{image} outputs/09-1.png
-:alt: Output of cell 9
+:alt: Figure 4 of Photos
 :width: 480px
 :align: center
 ```
@@ -125,7 +125,7 @@ halftone
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 5 of Photos
 :width: 480px
 :align: center
 ```

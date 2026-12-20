@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="79.5989" viewBox="-0.6875 6.4062 47.5234 18.9141" version="1.1">
-  <text x="0" y="20"><tspan visibility="hidden">H<set attributeName="visibility" begin="0s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">i<set attributeName="visibility" begin="0.2s" fill="freeze" to="visible"/></tspan> <tspan fill="tomato"><tspan visibility="hidden">y<set attributeName="visibility" begin="0.6s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">o<set attributeName="visibility" begin="0.8s" fill="freeze" to="visible"/></tspan><tspan visibility="hidden">u<set attributeName="visibility" begin="1s" fill="freeze" to="visible"/></tspan></tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="3 3 14 14" version="1.1">
+  <circle cx="10" cy="10" r="5" fill="red">
+    <animate attributeName="opacity" begin="0s" dur="0.5s" fill="freeze" values="0;1"/>
+    <animateTransform attributeName="transform" from="0 10 10" to="360 10 10" additive="sum" begin="0.5s" dur="2s" fill="freeze" type="rotate"/>
+    <animateTransform attributeName="transform" from="0 0" to="70 0" additive="sum" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1" begin="0s" dur="1s" fill="freeze" type="translate"/>
+  </circle>
 </svg>

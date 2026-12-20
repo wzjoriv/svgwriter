@@ -74,7 +74,7 @@ $ svgwriter preview --port 8010 --no-open
 
 ### `presets`
 
-`svgwriter presets` lists the project presets with what each makes (`svg.project.presets.list()`).
+`svgwriter presets` lists the project presets with what each makes (`svg.Project.presets.list()`).
 
 ```console
 $ svgwriter presets
@@ -86,7 +86,7 @@ poster       An A4 page in millimeters with a bar chart from a CSV file; PDF, SV
 ## Scenes
 
 `SCENE` is a scene file (`.py`), `file.py:Name`, `package.module:Name`, or an `.svg` file; `NAMES` picks
-the `svg.Scene` subclasses to render (default: all of them). See {doc}`../guides/scenes-and-video`.
+the `svg.video.Scene` subclasses to render (default: all of them). See {doc}`../guides/scenes-and-video`.
 
 ### `animate`
 

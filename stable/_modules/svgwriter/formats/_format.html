@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.41.0</span>
+  <span class="sidebar-versions-label">2.42.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
@@ -528,7 +528,7 @@
 
 
 <div class="viewcode-block" id="Format">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.Format">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Format</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A file format: subclass it to add one, and :data:`FORMATS` finds it by name or extension.</span>
 
@@ -605,7 +605,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; class Count(svg.Format, name="count", extensions=(".count",), binary=False):</span>
+<span class="sd">    &gt;&gt;&gt; class Count(svg.formats.Format, name="count", extensions=(".count",), binary=False):</span>
 <span class="sd">    ...     \"\"\"The number of top-level elements.\"\"\"</span>
 <span class="sd">    ...     def write(self, document, **options):</span>
 <span class="sd">    ...         return str(len(document))</span>
@@ -682,7 +682,7 @@
         <span class="k">return</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">lines</span> <span class="k">else</span> <span class="s2">""</span>
 
 <div class="viewcode-block" id="Format.options_for">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.Format.options_for">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format.options_for">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">options_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The write options the extension of *key* (a path, ``".tex"`` or ``"tex"``) implies; empty for a name.</span>
 
@@ -708,7 +708,7 @@
 
 
 <div class="viewcode-block" id="Format.option_names">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.Format.option_names">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format.option_names">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">option_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">way</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"write"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The options :meth:`write` (or :meth:`read`) takes, or None when it passes any on unchecked.</span>
 
@@ -734,7 +734,7 @@
 
 
 <div class="viewcode-block" id="Format.check_options">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.Format.check_options">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format.check_options">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">way</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"write"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Raise when *options* name an option :meth:`write` (or :meth:`read`) lacks or break its ``limits``.</span>
 
@@ -796,7 +796,7 @@
         <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">write</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Format</span><span class="o">.</span><span class="n">write</span>
 
 <div class="viewcode-block" id="Format.recognizes">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.Format.recognizes">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format.recognizes">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">recognizes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Whether *data* looks like this format, from its magic bytes or header; False unless overridden.</span>
 
@@ -824,7 +824,7 @@
 
 
 <div class="viewcode-block" id="Format.read">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.Format.read">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format.read">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Parse file contents into a document (a list of them for a multi-page file with no page chosen).</span>
 
@@ -844,7 +844,7 @@
 
 
 <div class="viewcode-block" id="Format.write">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.Format.write">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format.write">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">Document</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">],</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Serialize *document* (a list of documents for a multi-page format).</span>
 
@@ -882,7 +882,7 @@
 
 
 <div class="viewcode-block" id="FormatRegistry">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.FormatRegistry">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FormatRegistry</span><span class="p">(</span><span class="n">Registry</span><span class="p">[</span><span class="n">Format</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""The registry of :class:`Format` instances, with lookups by name, extension or file path.</span>
 
@@ -898,7 +898,7 @@
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="FormatRegistry.writers">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.FormatRegistry.writers">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.writers">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">writers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The names of the formats that write documents.</span>
 
@@ -911,7 +911,7 @@
 
 
 <div class="viewcode-block" id="FormatRegistry.readers">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.FormatRegistry.readers">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.readers">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">readers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The names of the formats that read documents.</span>
 
@@ -924,7 +924,7 @@
 
 
 <div class="viewcode-block" id="FormatRegistry.writer">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.FormatRegistry.writer">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.writer">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">writer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Format</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The format that writes a name, an extension (``".pdf"``, ``"pdf"``) or a file path.</span>
 
@@ -947,7 +947,7 @@
 
 
 <div class="viewcode-block" id="FormatRegistry.reader">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.FormatRegistry.reader">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.reader">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">reader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Format</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The format that reads a name, an extension (``".svg"``, ``"svg"``) or a file path.</span>
 
@@ -971,7 +971,7 @@
 
 
 <div class="viewcode-block" id="FormatRegistry.detect">
-<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.FormatRegistry.detect">[docs]</a>
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.detect">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Format</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The readable format whose :meth:`~Format.recognizes` accepts *data*, highest priority first.</span>
 
@@ -1105,7 +1105,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=56fb039a"></script>
+</div><script src="../../../_static/documentation_options.js?v=fbab7356"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
