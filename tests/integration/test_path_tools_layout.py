@@ -15,8 +15,8 @@ def test_distribute_follows_a_path_placed_by_a_stack():
     doc += svg.VStack(svg.rect(0, 0, RAIL_LENGTH, 10), rail, gap=OFFSET - 10)
     dots = svg.ops.distribute([doc.circle(0, 0, 2) for _ in range(3)], along=rail)
     boxes = [dot.bbox for dot in dots]
-    centres = [(box.x + 2, box.y + 2) for box in boxes if box is not None]
-    assert centres == [pytest.approx((x, OFFSET)) for x in (0, RAIL_LENGTH / 2, RAIL_LENGTH)]
+    centers = [(box.x + 2, box.y + 2) for box in boxes if box is not None]
+    assert centers == [pytest.approx((x, OFFSET)) for x in (0, RAIL_LENGTH / 2, RAIL_LENGTH)]
 
 
 def test_distributed_group_is_laid_out_by_its_bounds():

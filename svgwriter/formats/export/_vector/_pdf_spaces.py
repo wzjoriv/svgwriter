@@ -61,7 +61,7 @@ def device_color(values: list[float]) -> RGB:
         return (values[0], values[1], values[2])
     if len(values) == 4:
         return cmyk_to_rgb(*values)
-    raise ValueError("unsupported colour operands")
+    raise ValueError("unsupported color operands")
 
 
 def _device(size: int) -> Space:

@@ -218,10 +218,10 @@ def _text(run: Any, rng: random.Random, number: int) -> dict[str, Any]:
     height = size * LINE_HEIGHT
     angle = math.atan2(matrix.b, matrix.a)
     top = -size * ASCENT
-    centre_x = matrix.e + math.cos(angle) * width / 2 - math.sin(angle) * (top + height / 2)
-    centre_y = matrix.f + math.sin(angle) * width / 2 + math.cos(angle) * (top + height / 2)
+    center_x = matrix.e + math.cos(angle) * width / 2 - math.sin(angle) * (top + height / 2)
+    center_y = matrix.f + math.sin(angle) * width / 2 + math.cos(angle) * (top + height / 2)
     family = next((code for word, code in EXPORT_FAMILIES.items() if word in run.family.lower()), 2)
-    return {**_common(rng, number, None), "type": "text", "x": centre_x - width / 2, "y": centre_y - height / 2,
+    return {**_common(rng, number, None), "type": "text", "x": center_x - width / 2, "y": center_y - height / 2,
             "width": width, "height": height, "angle": angle % math.tau, "text": run.text, "originalText": run.text,
             "fontSize": size, "fontFamily": family, "textAlign": "left", "verticalAlign": "top",
             "lineHeight": LINE_HEIGHT, "containerId": None, "autoResize": True,
@@ -290,7 +290,7 @@ def to_excalidraw(document: Document, *, seed: int = 0, fallback: Fallback = "im
                 "points": [[px - x0, py - y0] for px, py in points],
                 "lastCommittedPoint": None, "startArrowhead": None, "endArrowhead": None,
             })
-    lost("gradient drawn as its average colour", "gradients drawn as their average colours", shaded)
+    lost("gradient drawn as its average color", "gradients drawn as their average colors", shaded)
     elements += [_text(run, rng, len(elements) + index) for index, run in enumerate(scene.texts)]
     return json.dumps({"type": "excalidraw", "version": 2, "source": SOURCE, "elements": elements,
                        "appState": {"viewBackgroundColor": "#ffffff"}, "files": files,

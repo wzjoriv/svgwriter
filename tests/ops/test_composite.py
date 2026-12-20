@@ -138,7 +138,7 @@ def test_pixels_composite_with_elements_and_documents() -> None:
         photo.on_grid("not an element")
 
 
-def test_composite_accepts_colours_and_pixels():
+def test_composite_accepts_colors_and_pixels():
     rgb = np.random.default_rng(1).random((3, 4, 3))
     rgba = np.concatenate([rgb, np.ones((3, 4, 1))], axis=-1)
     red = np.array([1.0, 0.0, 0.0, 0.5])
@@ -150,7 +150,7 @@ def test_composite_accepts_colours_and_pixels():
 
 @pytest.mark.parametrize("make", [np.asarray, svg.Color, Pixels.from_array])
 @pytest.mark.parametrize("effect", ["blur", "grayscale", "drop_shadow"])
-def test_images_from_colour_data_take_filters(make, effect):
+def test_images_from_color_data_take_filters(make, effect):
     rgb = np.random.default_rng(2).random((8, 10, 3)).astype(np.float32)
     plain = svg.Document(10, 8)
     plain.add(svg.Image(rgb, filter=getattr(svg.filters, effect)()))
@@ -162,9 +162,9 @@ def test_images_from_colour_data_take_filters(make, effect):
 
 @pytest.mark.parametrize("color", ["orange", svg.Color.from_string("orange"), (1.0, 0.6470588, 0.0), (1.0, 0.6470588, 0.0, 1.0)])
 def test_pixels_composite_onto_a_color(color) -> None:
-    grey = Pixels.from_array(np.full((3, 2, 3), 0.5))
-    expected = grey.composite(np.array([[[1.0, 0.6470588, 0.0, 1.0]]]), "multiply")
-    tinted = grey.composite(color, "multiply")
+    gray = Pixels.from_array(np.full((3, 2, 3), 0.5))
+    expected = gray.composite(np.array([[[1.0, 0.6470588, 0.0, 1.0]]]), "multiply")
+    tinted = gray.composite(color, "multiply")
     assert tinted.shape == (3, 2)
     np.testing.assert_allclose(tinted.rgba(), expected.rgba(), atol=1e-6)
 

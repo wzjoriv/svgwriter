@@ -1,7 +1,7 @@
 """# {{ project_name }}
 
 A line chart drawn with svgwriter's own shapes from `assets/data/visits.csv`: grid, labels, area, line and
-points, every colour from `theme.toml`.
+points, every color from `theme.toml`.
 """
 
 # %%

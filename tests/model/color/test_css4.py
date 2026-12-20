@@ -59,7 +59,7 @@ class TestMix:
         assert red.mix("blue", 0, space="oklch").hex == RED
 
     def test_unknown_space(self) -> None:
-        with pytest.raises(ValueError, match="colour space"):
+        with pytest.raises(ValueError, match="color space"):
             svg.Color.from_string("red").mix("blue", space="linear")  # type: ignore[arg-type]
 
     @pytest.mark.parametrize(("hue", "expected"), [("shorter", "#ff00ff"), ("longer", "#00ff00"),
@@ -99,7 +99,7 @@ class TestMix:
     def test_opaque_mix_is_unchanged_by_premultiplying(self) -> None:
         assert svg.Color.from_string("red").mix("blue", space="oklab").hex == "#8c53a2"
 
-    def test_grey_takes_the_other_hue(self) -> None:
+    def test_gray_takes_the_other_hue(self) -> None:
         tint = svg.Color.from_string("oklch(0.6 0.2 30)").mix("white", 0.5, space="oklch")
         assert tint.to("oklch").channels[2] == pytest.approx(30)
 
@@ -123,9 +123,9 @@ class TestAdjust:
         assert red.hue_rotate(240).hex == "#0000ff" and red.complement().hex == "#00ffff"
         assert red.desaturate(1).hex == "#808080" and red.desaturate(1).saturate(1).hex == RED
 
-    def test_grey_and_invert(self) -> None:
-        grey = svg.Color.from_string("#3366cc").grayscale()
-        assert grey.uint8[0] == grey.uint8[1] == grey.uint8[2]
+    def test_gray_and_invert(self) -> None:
+        gray = svg.Color.from_string("#3366cc").grayscale()
+        assert gray.uint8[0] == gray.uint8[1] == gray.uint8[2]
         assert svg.Color.from_string("white").invert().hex == "#000000"
 
     def test_contrast_and_readable(self) -> None:

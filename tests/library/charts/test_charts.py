@@ -98,7 +98,7 @@ def test_negative_bars_hang_from_the_zero_line() -> None:
     assert up.y + up.height == pytest.approx(down.y)
 
 
-def test_highlight_uses_the_accent_and_greys_the_rest() -> None:
+def test_highlight_uses_the_accent_and_grays_the_rest() -> None:
     chart = svg.charts.Bar({"Q1": 1, "Q2": 3, "Q3": 2}, highlight="Q2")
     roles = [bar.classes for bar in chart.find_all("rect")]
     assert roles.count(["role-chart-highlight"]) == 1 and roles.count(["role-chart-dim"]) == 2

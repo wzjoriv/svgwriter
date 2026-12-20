@@ -119,16 +119,16 @@ class TestValidation:
             layers.from_form(0)
         chips = SwatchPicker(["tomato", "#0ea5e9"])
         assert chips.chips == ("#ff6347", "#0ea5e9") and chips.initial == "tomato"
-        with pytest.raises(ValueError, match="colour"):
-            SwatchPicker(["tomato", "not a colour"])
+        with pytest.raises(ValueError, match="color"):
+            SwatchPicker(["tomato", "not a color"])
 
-    def test_toggles_colours_text(self) -> None:
+    def test_toggles_colors_text(self) -> None:
         assert Toggle().initial is False and Toggle().text(True) == "on"
         with pytest.raises(TypeError):
             Toggle().check(1)
         picker = ColorPicker("tomato")
         assert picker.initial == "#ff6347" and picker.check(svg.Color(0, 0, 1, 0.5)) == "#0000ff80"
-        with pytest.raises(ValueError, match="colour"):
+        with pytest.raises(ValueError, match="color"):
             picker.check("nope")
         assert TextInput("a").check("b") == "b" and TextInput().code("x") == "'x'"
         with pytest.raises(TypeError):
@@ -180,8 +180,8 @@ class TestOptionEdgeCases:
             Dropdown(options)
 
     @pytest.mark.parametrize("colors", [["red", "#f00"], ["#ff0000", "rgb(255, 0, 0)"], ["red", "blue", "RED"]])
-    def test_same_colour_spelled_differently(self, colors) -> None:
-        with pytest.raises(ValueError, match="same colour"):
+    def test_same_color_spelled_differently(self, colors) -> None:
+        with pytest.raises(ValueError, match="same color"):
             SwatchPicker(colors)
 
     def test_spellings(self) -> None:
@@ -234,7 +234,7 @@ class TestDefaultsAreTheSource:
         assert picker.code(picker.initial) == "'#ff6347'"
 
 
-def test_swatches_match_by_colour_and_pass_options_as_given() -> None:
+def test_swatches_match_by_color_and_pass_options_as_given() -> None:
     chips = SwatchPicker({"coral": svg.Color.from_string("#f0603c"), "teal": "#0f9b8e"})
     assert chips.index("#F0603C") == 0 and chips.check("#0f9b8e") == "#0f9b8e"
     assert isinstance(chips.argument(chips.check("#f0603c")), svg.Color)

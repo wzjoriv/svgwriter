@@ -5,7 +5,7 @@ parameters, every keyword of the attribute groups it inherits (the
 cooperative ``__init__`` of each base, plus `PresentationKeywords` for
 presentation elements) and ``**kwargs``. The generated code forwards the
 keywords that were given into ``kwargs`` and hands over to the existing
-initialisation, so behaviour does not change; editors, ``help`` and the
+initialization, so behavior does not change; editors, ``help`` and the
 stubs see the full list.
 
 Generated code sits between ``# region generated`` and ``# endregion``

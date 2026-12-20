@@ -28,7 +28,7 @@ PLAIN = "Hello, wörld ✓"
 
 pytestmark = pytest.mark.skipif(
     not color_font(font_for(EMOJI_PROBE, "sans-serif", 16).getTypeface()),
-    reason="no colour emoji font installed (Segoe UI Emoji, Apple Color Emoji or fonts-noto-color-emoji)")
+    reason="no color emoji font installed (Segoe UI Emoji, Apple Color Emoji or fonts-noto-color-emoji)")
 
 
 def _doc(text: str = LINE, **attributes: Any) -> svg.Document:
@@ -54,12 +54,12 @@ def test_each_emoji_is_one_cluster() -> None:
     assert len(boxes[EMOJI.index(KEYCAP)].color.glyphs) == 1
 
 
-def test_emoji_have_no_outline_and_plain_text_no_colour() -> None:
+def test_emoji_have_no_outline_and_plain_text_no_color() -> None:
     assert not any(len(box.outline) for box in svg.Text(SKIN, x=0, y=20).glyph_boxes())
     assert _color_boxes(PLAIN) == []
 
 
-def test_png_draws_emoji_in_colour() -> None:
+def test_png_draws_emoji_in_color() -> None:
     pixels = _doc(SMILE).rasterize()
     assert _chroma(pixels) > 0.5
 
@@ -85,7 +85,7 @@ def test_plain_text_pixels_unchanged_by_emoji_beside_it() -> None:
     assert np.array_equal(both.rasterize()[:50], alone.rasterize()[:50])
 
 
-def test_plain_text_render_tree_has_no_colour_layer() -> None:
+def test_plain_text_render_tree_has_no_color_layer() -> None:
     doc = _doc(PLAIN)
     copy = renderable_copy(doc.root, color_glyphs=True)
     assert not any(element.tag == "text" for element in copy.iter())
@@ -119,7 +119,7 @@ def test_tikz_draws_cells_and_keeps_text() -> None:
 
 @pytest.mark.parametrize("name", ["dxf", "hpgl"])
 def test_outline_formats_warn(name: str) -> None:
-    with pytest.warns(UserWarning, match="colour emoji"):
+    with pytest.warns(UserWarning, match="color emoji"):
         export(_doc(), name)
 
 

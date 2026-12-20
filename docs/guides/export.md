@@ -228,7 +228,7 @@ same but are shapes. Only raster formats turn text into pixels.
 | format | kept as text | drawn as outlines |
 | --- | --- | --- |
 | SVG, SVGZ, HTML | everything | nothing |
-| PDF | plain-coloured text in scripts that need no shaper (Latin, Greek, Cyrillic, CJK, ...), in an embedded font subset | gradient or pattern paint, filters, masks, shaped scripts (Devanagari, Arabic, ...) |
+| PDF | plain-colored text in scripts that need no shaper (Latin, Greek, Cyrillic, CJK, ...), in an embedded font subset | gradient or pattern paint, filters, masks, shaped scripts (Devanagari, Arabic, ...) |
 | TikZ | everything, as `\node` with size, family kind (serif, sans, monospace; a named font in a trailing `% font-family:` comment, read back), weight, style, color, opacity and rotation | nothing |
 | EPS | ASCII text in Helvetica, Times or Courier | other characters |
 | PowerPoint | everything, as text boxes with font, size, weight, style, color, opacity and rotation | nothing |

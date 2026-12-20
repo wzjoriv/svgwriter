@@ -79,8 +79,8 @@ class MatrixText:
                 shift = "" if zero(dx) and zero(dy) else (
                     f"translate({num(dx)}) " if zero(dy) else f"translate({num(dx)} {num(dy)}) ")
                 return f"{shift}rotate({num(angle)} {num(px)} {num(py)})"
-            centre = "" if zero(cx) and zero(cy) else f" {num(cx)} {num(cy)}"
-            return f"rotate({num(angle)}{centre})"
+            center = "" if zero(cx) and zero(cy) else f" {num(cx)} {num(cy)}"
+            return f"rotate({num(angle)}{center})"
         parts = []
         if not (zero(tx) and zero(ty)):
             parts.append(f"translate({num(tx)})" if zero(ty) else f"translate({num(tx)} {num(ty)})")

@@ -311,16 +311,16 @@ def _equation(shape: Any, left: float, top: float, group: Any) -> Any:
     body = shape.text_frame._txBody  # noqa: SLF001 - equations are not exposed by python-pptx
     sizes = [int(node.get("sz")) for node in body.iter(_a("rPr")) if node.get("sz")]
     size_units = (sizes[0] / PPTX_SIZE_SCALE if sizes else DEFAULT_TEXT_PT) / POINTS_PER_UNIT
-    centre_x = left + shape.width / EMU_PER_UNIT / 2
-    centre_y = top + shape.height / EMU_PER_UNIT / 2
+    center_x = left + shape.width / EMU_PER_UNIT / 2
+    center_y = top + shape.height / EMU_PER_UNIT / 2
     try:
         formula = latex(omml_to_latex(body), display=True)
         scale = size_units / float(formula.get(MATH_SIZE) or size_units)
     except Exception:  # noqa: BLE001 - any typesetting failure falls back to the plain characters
-        group.add(Text(_math_text(body), x=centre_x, y=centre_y + size_units * (ASCENT - LINE_HEIGHT / 2),
+        group.add(Text(_math_text(body), x=center_x, y=center_y + size_units * (ASCENT - LINE_HEIGHT / 2),
                        font_size=math.floor(size_units * 100) / 100, text_anchor="middle"))
         return group
-    return formula.scale(scale).place(centre_x, centre_y)
+    return formula.scale(scale).place(center_x, center_y)
 
 
 def _math_text(element: Any) -> str:

@@ -45,7 +45,7 @@ def test_screen_pdf_writes_ink_as_device_cmyk() -> None:
     assert b"/ColorSpace /DeviceCMYK" in pdf and b"/C0 [0 0.6 0.9 0]" in pdf
 
 
-def test_profile_colour_is_iccbased_on_screen() -> None:
+def test_profile_color_is_iccbased_on_screen() -> None:
     doc = svg.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill=svg.Color([1, 0, 0], profile=lcms2.Profile.srgb()))
     pdf = doc.export("pdf")
@@ -132,7 +132,7 @@ def test_cmyk_image_keeps_its_ink_in_a_press_pdf() -> None:
     assert expected in _streams(pdf)
 
 
-def test_tikz_defines_ink_colours_in_cmyk() -> None:
+def test_tikz_defines_ink_colors_in_cmyk() -> None:
     text = _document().export("tikz")
     text = text.decode() if isinstance(text, bytes) else text
     assert "{cmyk}{0,0.6,0.9,0}" in text and "{cmyk}{0,0,0,1}" in text

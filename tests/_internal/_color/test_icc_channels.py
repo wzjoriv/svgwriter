@@ -7,7 +7,7 @@ from svgwriter._internal._color._icc import channel_index, channel_names, colora
 lcms2 = pytest.importorskip("lcms2")
 
 
-def test_ink_ranges_are_normalised_but_lab_keeps_lcms2s():
+def test_ink_ranges_are_normalized_but_lab_keeps_lcms2s():
     assert normalized_domain(lcms2.spaces.cmyk) == [(0.0, 1.0)] * 4
     assert normalized_domain(lcms2.Profile("Coated CMYK")) == [(0.0, 1.0)] * 4
     assert normalized_domain(lcms2.spaces.lch)[0] == (0.0, 100.0)

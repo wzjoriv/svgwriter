@@ -1,4 +1,4 @@
-"""Timing the colour hot paths: single colours, colour arrays and profile conversions."""
+"""Timing the color hot paths: single colors, color arrays and profile conversions."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def _per_call(function: Callable[[], object], calls: int) -> float:
 
 
 def run(count: int = ARRAY) -> list[tuple[str, float, str]]:
-    """Each benchmark as ``(name, value, unit)``; *count* colours in the array benchmarks."""
+    """Each benchmark as ``(name, value, unit)``; *count* colors in the array benchmarks."""
     from svgwriter._internal._color._icc import coated_cmyk, srgb_to_values, values_to_srgb
 
     found: list[tuple[str, float, str]] = []
@@ -45,12 +45,12 @@ def run(count: int = ARRAY) -> list[tuple[str, float, str]]:
     found.append((f"array {count} lighten", _per_call(lambda: colors.lighten(0.1), 3) / 1e3, "ms"))
     found.append((f"array {count} rgb", _per_call(lambda: colors.rgb, 3) / 1e3, "ms"))
     found.append((f"array {count} times 0.5", _per_call(lambda: colors * 0.5, 3) / 1e3, "ms"))
-    found.append((f"array {count} == colour", _per_call(lambda: colors == single, 3) / 1e3, "ms"))
+    found.append((f"array {count} == color", _per_call(lambda: colors == single, 3) / 1e3, "ms"))
     coated = coated_cmyk()
     ink = np.array([0.0, 0.8, 1.0, 0.0])
     values_to_srgb(coated, ink)
-    found.append(("cmyk to srgb 1 colour", _per_call(lambda: values_to_srgb(coated, ink), 200), "us"))
-    found.append(("srgb to cmyk 1 colour", _per_call(lambda: srgb_to_values(coated, ink[:3]), 200), "us"))
+    found.append(("cmyk to srgb 1 color", _per_call(lambda: values_to_srgb(coated, ink), 200), "us"))
+    found.append(("srgb to cmyk 1 color", _per_call(lambda: srgb_to_values(coated, ink[:3]), 200), "us"))
     inks = np.random.default_rng(1).uniform(0, 1, (count, 4))
     found.append((f"cmyk to srgb {count}", _per_call(lambda: values_to_srgb(coated, inks), 2) / 1e3, "ms"))
     return found

@@ -73,11 +73,11 @@ def grain(amount: float = GRAIN_AMOUNT, *, frequency: float = GRAIN_FREQUENCY, s
     4
     """
     noise = FeTurbulence(frequency, 2, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
-    grey = FeColorMatrix(ColorMatrixType.SATURATE, 0, in_=noise)
-    mixed = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=grey, k2=1, k3=amount,
+    gray = FeColorMatrix(ColorMatrixType.SATURATE, 0, in_=noise)
+    mixed = FeComposite(CompositeOperator.ARITHMETIC, in_=StandardInput.SOURCE_GRAPHIC, in2=gray, k2=1, k3=amount,
                         k4=-amount / 2)
     inside = FeComposite(CompositeOperator.IN, in_=mixed, in2=StandardInput.SOURCE_ALPHA)
-    return region(noise, grey, mixed, inside, margin="0%", extent="100%", **kwargs)
+    return region(noise, gray, mixed, inside, margin="0%", extent="100%", **kwargs)
 
 
 @filter

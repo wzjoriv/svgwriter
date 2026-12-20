@@ -47,9 +47,9 @@ def bars(x: np.ndarray, y: np.ndarray, w: np.ndarray, h: np.ndarray, index: int,
 
 
 def value_axes(log: bool, low: float, high: float, label: str | None, format: str | None,  # noqa: A002
-                ticks: int, grid: bool = True, labelled: bool = False) -> Axes:
+                ticks: int, grid: bool = True, labeled: bool = False) -> Axes:
     """The value axis from *low* to *high*; *labeled* leaves headroom past the ends for value labels."""
-    if labelled and not log:
+    if labeled and not log:
         pad = (high - low) * VALUE_HEADROOM
         low, high = (low - pad if low < 0 else low), (high + pad if high > 0 else high)
     if log:
@@ -172,7 +172,7 @@ class Bar(Chart):
     def _axes(self) -> tuple[Axes | None, Axes | None]:
         table, _, _, low, high = self._levels()
         value = value_axes(self._log, low, high, self.x_label if self._horizontal else self.y_label, self.format,
-                            self.ticks, labelled=self.values)
+                            self.ticks, labeled=self.values)
         category = Axes("category", table.categories, self.y_label if self._horizontal else self.x_label,
                         gap=BAR_GAP)
         return (value, category) if self._horizontal else (category, value)
@@ -194,7 +194,7 @@ class Bar(Chart):
             raise ValueError("Bar needs a category axis; it can't share a plot with numeric x values")
         if self._log:
             starts = np.full_like(starts, value_scale.low)  # type: ignore[attr-defined]
-        centres = locate(band, table.categories)
+        centers = locate(band, table.categories)
         slot = band.band if self.stacked else band.band / count
         thickness = slot * (1 - (0 if self.stacked or count == 1 else GROUP_GAP))
         radius = min(BAR_RADIUS, thickness / 4)
@@ -205,7 +205,7 @@ class Bar(Chart):
             shown = np.isfinite(values[index]) & (values[index] != 0 if self.stacked else True)
             a = value_scale.map(starts[index][shown])
             b = value_scale.map(ends[index][shown])
-            across = centres[shown] + offset - thickness / 2
+            across = centers[shown] + offset - thickness / 2
             if self._horizontal:
                 rects = (frame.left + np.minimum(a, b), frame.top + across, np.abs(b - a),
                          np.full(a.shape, thickness))
@@ -228,19 +228,19 @@ class Bar(Chart):
             marks.append(role(LineShape(frame.left, frame.top + zero, frame.left + frame.width, frame.top + zero),
                               "chart.axis"))
         if self.values:
-            marks += self._value_labels(table, frame, value_scale, centres, starts, ends, slot, count)
+            marks += self._value_labels(table, frame, value_scale, centers, starts, ends, slot, count)
         return marks
 
-    def _value_labels(self, table: Table, frame: Frame, scale: Scale, centres: np.ndarray, starts: np.ndarray,
+    def _value_labels(self, table: Table, frame: Frame, scale: Scale, centers: np.ndarray, starts: np.ndarray,
                       ends: np.ndarray, slot: float, count: int) -> list[Element]:
         size = font_size("chart.value")
         if self.stacked:
             totals = np.nansum(table.values, axis=0)
-            spots = [(float(centres[i]), float(max(ends[:, i].max(), 0) if totals[i] >= 0 else ends[:, i].min()),
-                      float(totals[i])) for i in range(len(centres))]
+            spots = [(float(centers[i]), float(max(ends[:, i].max(), 0) if totals[i] >= 0 else ends[:, i].min()),
+                      float(totals[i])) for i in range(len(centers))]
         else:
-            spots = [(float(centres[i] - (count * slot) / 2 + slot * (s + 0.5)), float(ends[s, i]),
-                      float(table.values[s, i])) for s in range(count) for i in range(len(centres))
+            spots = [(float(centers[i] - (count * slot) / 2 + slot * (s + 0.5)), float(ends[s, i]),
+                      float(table.values[s, i])) for s in range(count) for i in range(len(centers))
                      if np.isfinite(table.values[s, i])]
         labels: list[Element] = []
         for across, end, value in spots:
@@ -360,7 +360,7 @@ class Line(Chart):
              else Axes("time" if times_of(self.x) is not None else "linear", (float(np.nanmin(xs)),
                        float(np.nanmax(xs))), self.x_label, nice=False))
         _, _, (low, high) = self._levels(table)
-        return x, value_axes(self._log, low, high, self.y_label, self.format, self.ticks, labelled=self.values)
+        return x, value_axes(self._log, low, high, self.y_label, self.format, self.ticks, labeled=self.values)
 
     def _room(self) -> tuple[float, float]:
         return (font_size("chart.value") * VALUE_ROOM if self.values else 0.0), 0.0

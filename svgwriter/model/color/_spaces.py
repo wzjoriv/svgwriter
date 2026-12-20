@@ -190,8 +190,8 @@ def oklab_to_oklch(oklab: Sequence[float]) -> Triple:
 def hwb_to_srgb(hue: float, white: float, black: float) -> Triple:
     """HWB (hue in degrees, whiteness and blackness in 0..1) to sRGB."""
     if white + black >= 1:
-        grey = white / (white + black)
-        return (grey, grey, grey)
+        gray = white / (white + black)
+        return (gray, gray, gray)
     r, g, b = colorsys.hls_to_rgb((hue % DEGREES) / DEGREES, 0.5, 1.0)
     return (r * (1 - white - black) + white, g * (1 - white - black) + white, b * (1 - white - black) + white)
 
@@ -284,7 +284,7 @@ REGISTERED: dict[str, Any] = {}
 
 def _lineage(space: str) -> list[str]:
     if space not in TREE and space != WHITE_POINT_ROOT:
-        raise ValueError(f"unknown colour space {space!r}; expected one of {sorted({*TREE, WHITE_POINT_ROOT})}")
+        raise ValueError(f"unknown color space {space!r}; expected one of {sorted({*TREE, WHITE_POINT_ROOT})}")
     chain = [space]
     while chain[-1] in TREE:
         chain.append(TREE[chain[-1]][0])
@@ -307,14 +307,14 @@ def color_space(name: str) -> str:
     if key in REGISTERED:
         return key
     if not isinstance(key, str):
-        raise ValueError(f"unknown colour space {name!r}; expected one of {sorted(COLOR_SPACE_NAMES)}")
+        raise ValueError(f"unknown color space {name!r}; expected one of {sorted(COLOR_SPACE_NAMES)}")
     from ._registry import SPACES
 
     entry = SPACES.find(key.lower())
     if key.lower() in REGISTERED:
         return key.lower()
     if entry is not None:
-        raise ValueError(f"colour space {name!r} holds device values; this takes a CSS or registered space")
+        raise ValueError(f"color space {name!r} holds device values; this takes a CSS or registered space")
     raise SPACES._missing(name)
 
 

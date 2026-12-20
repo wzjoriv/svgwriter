@@ -351,7 +351,7 @@ with a profile (`icc=`), see [Print and color](print-and-color.md#color-profiles
 `alpha`, which is the scalar `1.0` when the
 image is opaque, a float when it is uniform, and otherwise a float32 array that broadcasts against the
 pixels, kept in the shape given (a row, column or full grid) with a trailing axis. `img.color` is the
-pixels as a `(H, W)` `svg.Color` with their alpha, for color maths.
+pixels as a `(H, W)` `svg.Color` with their alpha, for color math.
 
 ```python
 import numpy as np

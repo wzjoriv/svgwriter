@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 else:
     np = lazy_numpy(globals())
 
-__all__ = ["VectorMaths"]
+__all__ = ["VectorMath"]
 
 ArrayOperation = Callable[["np.ndarray", "np.ndarray"], "np.ndarray"]
 
@@ -102,7 +102,7 @@ def gamut_map(oklch: np.ndarray, gamut: ColorSpaceName | ColorSpace) -> np.ndarr
     return result
 
 
-class VectorMaths:
+class VectorMath:
     """Arithmetic and compositing of color arrays, overriding the single-color forms."""
 
     __slots__ = ()
@@ -163,8 +163,8 @@ class VectorMaths:
 
 _NUMPY: dict[str, str] = {"_add": "add", "_subtract": "subtract", "_multiply": "multiply", "_divide": "divide"}
 """The numpy name of the array form of each single-color channel operation."""
-_MIXED: dict[str, str] = {"_add": "cannot add a {other} colour to a {mine} colour",
-                          "_subtract": "cannot subtract a {other} colour from a {mine} colour",
-                          "_multiply": "cannot multiply a {mine} colour by a {other} colour",
-                          "_divide": "cannot divide a {mine} colour by a {other} colour"}
+_MIXED: dict[str, str] = {"_add": "cannot add a {other} color to a {mine} color",
+                          "_subtract": "cannot subtract a {other} color from a {mine} color",
+                          "_multiply": "cannot multiply a {mine} color by a {other} color",
+                          "_divide": "cannot divide a {mine} color by a {other} color"}
 """What each channel operation says when the two colors are in different spaces."""

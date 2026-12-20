@@ -9,12 +9,12 @@ from numbers import Real
 from typing import TYPE_CHECKING, Any
 
 from ._channels import ColorChannels
-from ._vector_maths import VectorMaths, mixed_spaces
+from ._vector_math import VectorMath, mixed_spaces
 
 if TYPE_CHECKING:
     from ...types import ArrayLike, ColorLike, ColorSpaceName
 
-__all__ = ["ColorMaths"]
+__all__ = ["ColorMath"]
 
 Operation = Callable[[float, float], float]
 
@@ -35,7 +35,7 @@ def _divide(a: float, b: float) -> float:
     return a / b
 
 
-class ColorMaths(ColorChannels, VectorMaths):
+class ColorMath(ColorChannels, VectorMath):
     """Arithmetic and compositing shared by :class:`~svgwriter.model.color.Color` and color arrays."""
 
     __slots__ = ()
@@ -44,7 +44,7 @@ class ColorMaths(ColorChannels, VectorMaths):
         from .color import Color, as_color
 
         if self._channels.ndim != 1:
-            return VectorMaths._arithmetic(self, other, operation, reflected)
+            return VectorMath._arithmetic(self, other, operation, reflected)
         if isinstance(other, str):
             other = as_color(other)
         space = self._space
@@ -58,7 +58,7 @@ class ColorMaths(ColorChannels, VectorMaths):
                 raise mixed_spaces(operation, other._space, space)
             theirs = other._values()
         elif isinstance(other, Color) or hasattr(other, "__len__") or hasattr(other, "__array__"):
-            return VectorMaths._arithmetic(self, other, operation, reflected)
+            return VectorMath._arithmetic(self, other, operation, reflected)
         else:
             return NotImplemented
         pairs = zip(theirs, mine, strict=True) if reflected else zip(mine, theirs, strict=True)
@@ -122,7 +122,7 @@ class ColorMaths(ColorChannels, VectorMaths):
         >>> (svg.colors.white * 1.5).clamp().hex, svg.Color.from_string("oklch(1.2 -0.1 400)").clamp().to_css("oklch")
         ('#ffffff', 'oklch(1 0 40)')
         """
-        return VectorMaths.clamp(self)
+        return VectorMath.clamp(self)
 
     def to_gamut(self, gamut: ColorSpaceName = "srgb") -> Any:
         """The color brought inside an RGB gamut by the CSS Color 4 algorithm: chroma reduced in OKLCH.
@@ -144,7 +144,7 @@ class ColorMaths(ColorChannels, VectorMaths):
         >>> p3.in_gamut, p3.to_gamut().in_gamut, p3.to_gamut().hex
         (False, True, '#00fb29')
         """
-        return VectorMaths.to_gamut(self, gamut)
+        return VectorMath.to_gamut(self, gamut)
 
     def composite(self, backdrop: Any, operator: str = "over", *, k: Sequence[float] = (),
                   opacity: ArrayLike | None = None) -> Any:
@@ -181,7 +181,7 @@ class ColorMaths(ColorChannels, VectorMaths):
         >>> svg.colors.red.composite(svg.colors.blue.with_alpha(0.5), "in").hex
         '#ff000080'
         """
-        return VectorMaths.composite(self, backdrop, operator, k=k, opacity=opacity)
+        return VectorMath.composite(self, backdrop, operator, k=k, opacity=opacity)
 
     def over(self, backdrop: ColorLike | Any, *, opacity: ArrayLike | None = None) -> Any:
         """This color drawn over *backdrop* (source-over), the common case of :meth:`composite`.
@@ -224,4 +224,4 @@ class ColorMaths(ColorChannels, VectorMaths):
         >>> svg.Color.from_string("#808080").blend("#ff8000", "multiply").hex
         '#804000'
         """
-        return VectorMaths.composite(self, backdrop, mode, opacity=opacity)
+        return VectorMath.composite(self, backdrop, mode, opacity=opacity)

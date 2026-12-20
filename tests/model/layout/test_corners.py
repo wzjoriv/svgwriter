@@ -56,7 +56,7 @@ def test_empty_box_has_no_outline():
     assert box_outline(0, 10, (1, 1, 1, 1)) == ""
 
 
-def test_border_is_centred_on_the_edge():
+def test_border_is_centerd_on_the_edge():
     ring = svg.path(border_outline(20, 10, (0, 0, 0, 0), Edges(2, 4, 6, 8)))
     assert ring.bbox == svg.BBox(-4, -1, 26, 14)
 

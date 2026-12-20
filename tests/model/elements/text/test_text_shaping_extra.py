@@ -13,8 +13,8 @@ URDU = "\u06c1\u06cc\u0644\u0648"
 def test_rtl_anchor_follows_the_text_direction(anchor: str, side: str) -> None:
     box = svg.text(URDU, x=100, y=40, font_size=24, direction="rtl", text_anchor=anchor).bbox
     assert box is not None
-    centre = box.x + box.width / 2
-    assert (centre < 100 - box.width / 4) if side == "right" else (centre > 100 + box.width / 4)
+    center = box.x + box.width / 2
+    assert (center < 100 - box.width / 4) if side == "right" else (center > 100 + box.width / 4)
 
 
 def test_ltr_anchor_is_unchanged() -> None:

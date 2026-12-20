@@ -13,7 +13,7 @@ INITIAL = "{{ project_name }}"[:1].upper()
 
 # %% [markdown]
 # `logo` draws the mark once on the project's 512 x 512 square; `svgwriter.toml` lists the outputs: PNG
-# `sizes` writes one file per width, and `webmanifest` lists those PNGs as the app's icons, coloured from the
+# `sizes` writes one file per width, and `webmanifest` lists those PNGs as the app's icons, colored from the
 # theme. Keep the mark simple and bold: it has to read at 16 pixels.
 
 # %%

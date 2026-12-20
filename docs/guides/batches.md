@@ -3,7 +3,7 @@
 Every svgwriter element is a Python object, which is what makes it easy to edit, query and animate. A
 scatter plot of 100,000 points, a particle field or a grid of tiles does not need that per shape: the
 shapes share a kind and differ only in numbers. `svg.batch` makes them from numpy arrays in one call and
-keeps them as columns, so building, moving, recolouring and writing them are a few array operations.
+keeps them as columns, so building, moving, recoloring and writing them are a few array operations.
 
 ```python
 import numpy as np

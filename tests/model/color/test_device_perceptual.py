@@ -43,7 +43,7 @@ def test_black_only_on_a_named_ink_profile():
     assert _black_only(black.lighten(0.2)) and _black_only(black.tint(0.5))
 
 
-def test_colours_stay_in_their_space_and_change_lightness():
+def test_colors_stay_in_their_space_and_change_lightness():
     lighter = ORANGE.lighten(0.1)
     assert lighter.space == "cmyk"
     assert lighter.to("oklab").channels[0] > ORANGE.to("oklab").channels[0]
@@ -51,21 +51,21 @@ def test_colours_stay_in_their_space_and_change_lightness():
     assert ORANGE.saturate(0.1).space == "cmyk" and ORANGE.grayscale().space == "cmyk"
 
 
-def test_mix_converts_the_other_colour_into_this_space():
+def test_mix_converts_the_other_color_into_this_space():
     assert svg.Color.from_string("white").mix(BLACK).space == "srgb"
     assert BLACK.mix(svg.Color.from_string("white")).space == "cmyk"
 
 
-def test_arrays_match_single_colours():
+def test_arrays_match_single_colors():
     inks = svg.Color(np.array([[0, 0, 0, 0.8], [0, 0.6, 0.9, 0]]), space="cmyk")
     np.testing.assert_allclose(inks.lighten(0.1).channels[0], BLACK.lighten(0.1).channels, atol=1e-6)
     np.testing.assert_allclose(inks.lighten(0.1).channels[1], ORANGE.lighten(0.1).channels, atol=1e-6)
     np.testing.assert_allclose(inks.mix("white", 0.25).channels[0], BLACK.mix("white", 0.25).channels, atol=1e-6)
 
 
-def test_grey_mix_in_oklab_stays_neutral():
-    grey = svg.Color.from_string("#808080").mix("white", 0.5, space="oklab").to("oklab").channels
-    assert grey[1:] == pytest.approx([0, 0], abs=1e-6)
+def test_gray_mix_in_oklab_stays_neutral():
+    gray = svg.Color.from_string("#808080").mix("white", 0.5, space="oklab").to("oklab").channels
+    assert gray[1:] == pytest.approx([0, 0], abs=1e-6)
 
 
 def test_gradient_of_inks_interpolates_ink():

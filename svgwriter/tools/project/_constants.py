@@ -112,7 +112,7 @@ VIDEO_TYPES: Final = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video
 TEMPLATES: Final = Path(__file__).resolve().parent / "templates"
 BUILTIN_PRESETS: Final = {
     "blank": ("A canvas with a title component and a project animation; SVG and PNG", None),
-    "poster": ("An A4 page in millimetres with a bar chart from a CSV file; PDF, SVG and PNG", "blank"),
+    "poster": ("An A4 page in millimeters with a bar chart from a CSV file; PDF, SVG and PNG", "blank"),
     "slides": ("A 16:9 deck of scenes on a shared base slide, animations as effects; PowerPoint and PDF", "blank"),
     "animation": ("A Scene with SMIL presets and per-frame updates; GIF and animated SVG", "blank"),
     "social": ("Social media cards from one design: 1200x630 link preview and 1080x1080 square; PNG and SVG",

@@ -16,7 +16,7 @@ What it shows:
   (`components/pixels.py`), and the pines one `svg.batch.polygons`.
 - `svg.effects` on ranges of a line: `line[start:end].effect("fire")` styles only those letters, and the
   title stays live, selectable text.
-- Layout and placement: a `VStack` centres the title, the menu window and the prompt on the panel with
+- Layout and placement: a `VStack` centers the title, the menu window and the prompt on the panel with
   `place(..., at="center")`; the knight keeps to the menu's left with `left_of(window, keep=True)`, and the
   version tag sits at the panel's bottom-left with `place(frame.bottom_left + (24, -18), at="bottom_left")`.
 - Project animation presets (`animations/`): `scroll` slides a tiled layer by whole periods so the loop has

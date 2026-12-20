@@ -106,7 +106,7 @@ def test_a_marker_preset_name_takes_the_line_stroke_and_still_shares():
     assert pixels[15, 88][2] > 0.8 > pixels[15, 88][0] and pixels[5, 88][0] > 0.8 > pixels[5, 88][2]
 
 
-def test_a_marker_preset_keeps_its_theme_colour_without_a_plain_stroke():
+def test_a_marker_preset_keeps_its_theme_color_without_a_plain_stroke():
     doc = svg.Document(100, 20)
     doc.line(0, 5, 90, 5, marker_end="arrow")
     doc.line(0, 9, 90, 9, stroke="none", marker_end="arrow", stroke_width=2)

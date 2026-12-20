@@ -2,7 +2,7 @@
 [project]
 name = "{{ project_name }}"
 entry = "main:build"      # module:function that draws into a document of this size and theme
-size = "a4"               # millimetres: the drawing's coordinates are mm; try "a3", "letter" or "a4-landscape"
+size = "a4"               # millimeters: the drawing's coordinates are mm; try "a3", "letter" or "a4-landscape"
 theme = "theme.toml"
 
 [outputs]
@@ -12,7 +12,7 @@ png = { dpi = 150 }       # print resolution for the preview image
 # `svgwriter preview` settings; every key is optional and shown at its default.
 # [preview]
 # pages = ["name", "name-Scene"]  # pages and scenes to show, in order (default: all)
-# background = "checker"          # "checker", "light", "dark" or a colour
+# background = "checker"          # "checker", "light", "dark" or a color
 # layout = "auto"                 # controls on the "right", at the "bottom", or "auto"
 # fit = "contain"                 # scale the drawing to fit, or "actual" size
 # port = 8000

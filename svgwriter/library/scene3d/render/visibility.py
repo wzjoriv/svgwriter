@@ -45,8 +45,8 @@ def facing(polygons: np.ndarray, camera: Camera, *, double_sided: bool = False) 
     from ..camera import PerspectiveCamera
 
     normals = unit(face_normals(polygons))
-    centres = polygons.mean(axis=1)
-    toward = -centres if isinstance(camera, PerspectiveCamera) else np.array([0.0, 0.0, 1.0])
+    centers = polygons.mean(axis=1)
+    toward = -centers if isinstance(camera, PerspectiveCamera) else np.array([0.0, 0.0, 1.0])
     front = (normals * toward).sum(axis=-1) > 0
     keep = np.ones(len(front), dtype=bool) if double_sided else front
     return keep, np.where(front[:, None], normals, -normals)

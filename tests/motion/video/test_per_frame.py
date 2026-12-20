@@ -171,7 +171,7 @@ class TestBuiltins:
         scene.snapshot(0.0).export("png")
         assert scene.box.matrix.is_identity
 
-    def test_turns_about_the_centre(self) -> None:
+    def test_turns_about_the_center(self) -> None:
         scene = Stage()
         scene.attach(scene.box, wiggle, angle=90, period=4)
         scene.snapshot(1.0).export("png")

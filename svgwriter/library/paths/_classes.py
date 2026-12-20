@@ -123,9 +123,9 @@ class RegularPolygon(_Parametric, Path):
     """
 
     _builder = staticmethod(regular_polygon)
-    cx = _parameter("cx", "Horizontal centre.")
-    cy = _parameter("cy", "Vertical centre.")
-    radius = _parameter("radius", "Distance from the centre to each corner.")
+    cx = _parameter("cx", "Horizontal center.")
+    cy = _parameter("cy", "Vertical center.")
+    radius = _parameter("radius", "Distance from the center to each corner.")
     sides = _parameter("sides", "Number of sides.")
     rotation = _parameter("rotation", "Clockwise rotation in degrees.")
     corner_radius = _parameter("corner_radius", "Radius of the fillet at every corner.")
@@ -213,8 +213,8 @@ class Gear(_Parametric, Polygon):
     """
 
     _builder = staticmethod(gear)
-    cx = _parameter("cx", "Horizontal centre.")
-    cy = _parameter("cy", "Vertical centre.")
+    cx = _parameter("cx", "Horizontal center.")
+    cy = _parameter("cy", "Vertical center.")
     radius = _parameter("radius", "Outer radius of the teeth.")
     teeth = _parameter("teeth", "Number of teeth.")
 
@@ -309,8 +309,8 @@ class Heart(_Parametric, Path):
     """
 
     _builder = staticmethod(heart)
-    cx = _parameter("cx", "Horizontal centre.")
-    cy = _parameter("cy", "Vertical centre.")
+    cx = _parameter("cx", "Horizontal center.")
+    cy = _parameter("cy", "Vertical center.")
     size = _parameter("size", "Width and height.")
 
     @overload
@@ -392,8 +392,8 @@ class Spiral(_Parametric, Path):
     """
 
     _builder = staticmethod(spiral)
-    cx = _parameter("cx", "Horizontal centre.")
-    cy = _parameter("cy", "Vertical centre.")
+    cx = _parameter("cx", "Horizontal center.")
+    cy = _parameter("cy", "Vertical center.")
     turns = _parameter("turns", "Number of turns.")
     start_radius = _parameter("start_radius", "Radius at the start.")
     end_radius = _parameter("end_radius", "Radius at the end.")
@@ -502,8 +502,8 @@ class Cross(_Parametric, Polygon):
     """
 
     _builder = staticmethod(cross)
-    cx = _parameter("cx", "Horizontal centre.")
-    cy = _parameter("cy", "Vertical centre.")
+    cx = _parameter("cx", "Horizontal center.")
+    cy = _parameter("cy", "Vertical center.")
     size = _parameter("size", "Width and height.")
     thickness = _parameter("thickness", "Width of the bars, or None for a third of the size.")
 

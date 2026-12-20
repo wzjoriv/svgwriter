@@ -22,7 +22,7 @@ svgwriter build      # writes every output listed in svgwriter.toml into output/
 
 ## Changing it
 
-- Colours and fonts: edit `theme.toml`, never the code. Shapes and text take a role
+- Colors and fonts: edit `theme.toml`, never the code. Shapes and text take a role
   (`.as_role("accent")`), and the theme decides what each role looks like; add your own under `[roles.name]`.
 - Size and outputs: edit `svgwriter.toml`; `svgwriter sizes` lists the named sizes, and
   `svgwriter build --format pdf` writes one format.

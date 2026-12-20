@@ -322,12 +322,12 @@ class TestToArrayMode:
         assert np.array_equal(img.to_array(mode=mode.upper()), out)  # type: ignore[arg-type]
 
     @pytest.mark.parametrize("kind", ["grey", "grey_alpha"])
-    def test_grey_repeats_into_rgb(self, kind: str) -> None:
+    def test_gray_repeats_into_rgb(self, kind: str) -> None:
         out = self.SOURCES[kind]().to_array(mode="rgba")
         assert np.allclose(out[..., :3], 0.25)
         assert np.allclose(self.SOURCES[kind]().to_array(mode="l"), 0.25)
 
-    def test_colour_to_grey_is_lightness(self) -> None:
+    def test_color_to_gray_is_lightness(self) -> None:
         img = self.SOURCES["rgb"]()
         assert np.allclose(img.to_array(mode="l"), img.grayscale().to_array())
         assert np.allclose(img.to_array(mode="rgba")[..., :3], [1.0, 0.0, 0.0])

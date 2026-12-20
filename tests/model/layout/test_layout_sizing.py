@@ -113,7 +113,7 @@ class TestAspectRatio:
 
 
 class TestOverlay:
-    def test_children_stack_and_centre(self):
+    def test_children_stack_and_center(self):
         dot = square()
         box = svg.Overlay(square(40), dot)
         assert box.bbox.width == 40

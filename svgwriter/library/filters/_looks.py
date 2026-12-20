@@ -211,9 +211,9 @@ def mosaic(size: float = MOSAIC_SIZE, **kwargs: Any) -> Filter:
     cell = FeComposite(in_=dot, in2=dot, width=size, height=size)
     grid = FeTile(in_=cell)
     samples = FeComposite(CompositeOperator.IN, in_=StandardInput.SOURCE_GRAPHIC, in2=grid)
-    centred = FeOffset(size / 2, size / 2, in_=samples)
-    cells = FeMorphology(MorphologyOperator.DILATE, (size - MOSAIC_DOT) / 2, in_=centred)
-    return region(dot, cell, grid, samples, centred, cells, margin="0%", extent="100%", **kwargs)
+    centerd = FeOffset(size / 2, size / 2, in_=samples)
+    cells = FeMorphology(MorphologyOperator.DILATE, (size - MOSAIC_DOT) / 2, in_=centerd)
+    return region(dot, cell, grid, samples, centerd, cells, margin="0%", extent="100%", **kwargs)
 
 
 @filter

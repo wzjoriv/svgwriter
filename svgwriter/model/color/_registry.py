@@ -187,7 +187,7 @@ class SpaceRegistry(Registry[ColorSpaceDefinition]):
                 raise ValueError("give profile= or to_xyz=/from_xyz=, not both")
             space = profile_space(name, profile, channels, ranges, hue, css)
         elif to_xyz is None or from_xyz is None or channels is None:
-            raise TypeError("a colour space needs to_xyz=, from_xyz= and channels=, or profile=")
+            raise TypeError("a color space needs to_xyz=, from_xyz= and channels=, or profile=")
         else:
             space = ColorSpaceDefinition(name, to_xyz, from_xyz, tuple(channels), None if ranges is None else tuple(ranges), hue, css)
         return self._add(name, space, replace=replace)
@@ -195,16 +195,16 @@ class SpaceRegistry(Registry[ColorSpaceDefinition]):
     def _name_of(self, item: object) -> str:
         if isinstance(item, ColorSpaceDefinition):
             return item.name
-        raise TypeError("colour spaces register as svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)")
+        raise TypeError("color spaces register as svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)")
 
     def _add(self, name: str, item: ColorSpaceDefinition, *, replace: bool = False) -> ColorSpaceDefinition:
         """Store the :class:`ColorSpaceDefinition` *item* as *name* and make every ``space=`` take it."""
         if not isinstance(item, ColorSpaceDefinition):
-            raise TypeError(f"a colour space is a svg.types.ColorSpaceDefinition, not {type(item).__name__}")
+            raise TypeError(f"a color space is a svg.types.ColorSpaceDefinition, not {type(item).__name__}")
         key = name.replace("_", "-").lower()
         self._builtins()
         if key in self.builtins or key in COLOR_SPACE_NAMES:
-            raise ValueError(f"colour space {key!r} is built in and cannot be replaced")
+            raise ValueError(f"color space {key!r} is built in and cannot be replaced")
         _check(key, item)
         if item.name != key:
             item = dataclasses.replace(item, name=key)
@@ -260,7 +260,7 @@ def profile_space(name: str, profile: Any, channels: Sequence[str] | None = None
     if len(names) != COLOR_CHANNELS:
         kind = str(getattr(loaded.color_space, "value", loaded.color_space)).strip()
         raise ValueError(f"profile {str(loaded.description or kind)!r} has {len(names)} channels ({kind}); only "
-                         f"{COLOR_CHANNELS}-channel profiles become colour spaces. Register it with "
+                         f"{COLOR_CHANNELS}-channel profiles become color spaces. Register it with "
                          "svg.registry.profile and use profile= instead")
     xyz = spaces.xyz_d65
 
@@ -277,13 +277,13 @@ def profile_space(name: str, profile: Any, channels: Sequence[str] | None = None
 
 def _check(name: str, space: ColorSpaceDefinition) -> None:
     if len(space.channels) != COLOR_CHANNELS:
-        raise ValueError(f"colour space {name!r} needs {COLOR_CHANNELS} channel names, got {len(space.channels)}")
+        raise ValueError(f"color space {name!r} needs {COLOR_CHANNELS} channel names, got {len(space.channels)}")
     if space.ranges is not None and len(space.ranges) != COLOR_CHANNELS:
-        raise ValueError(f"colour space {name!r} needs one range per channel, got {len(space.ranges)}")
+        raise ValueError(f"color space {name!r} needs one range per channel, got {len(space.ranges)}")
     if space.hue is not None and space.hue not in range(COLOR_CHANNELS):
         raise ValueError(f"hue= is a channel index 0..{COLOR_CHANNELS - 1}, got {space.hue!r}")
     if space.css.replace("_", "-") not in COLOR_SPACE_NAMES:
-        raise ValueError(f"css={space.css!r} is not a CSS colour space; expected one of {sorted(COLOR_SPACE_NAMES)}")
+        raise ValueError(f"css={space.css!r} is not a CSS color space; expected one of {sorted(COLOR_SPACE_NAMES)}")
     if not (callable(space.to_xyz) and callable(space.from_xyz)):
         raise TypeError("to_xyz and from_xyz must be functions of a (..., 3) array")
 
@@ -314,7 +314,7 @@ def _space_builtins() -> None:
     SPACES._add_builtin("cmyk", _cmyk_entry())
 
 
-SPACES = SpaceRegistry("colour space", _space_builtins, group="svgwriter.color_space", adds="svg.registry.color_space")
+SPACES = SpaceRegistry("color space", _space_builtins, group="svgwriter.color_space", adds="svg.registry.color_space")
 """Every color space by name (``svg.registry.color_space``; browsed as ``svg.colors.spaces``)."""
 
 

@@ -203,7 +203,7 @@ def test_copy_is_clone() -> None:
     assert svg.Rect.copy is svg.Rect.clone and r.copy() is not r and r.copy(linked=True).tag == "use"
 
 
-def test_element_rasterize_size_fits_and_centres():
+def test_element_rasterize_size_fits_and_centers():
     import svgwriter as svg
 
     pixels = svg.rect(0, 0, 8, 4, fill="red").rasterize(pixels=32)

@@ -46,12 +46,12 @@ def test_shape_text_follows_its_alignment_and_anchor(tmp_path):
     doc = svg.Document.open(_deck(tmp_path, build))
     block = next(e for e in doc.root.iter() if isinstance(e, svg.TextBlock))
     box = next(e for e in block.iter() if e.tag == "text").bbox
-    centre_x, centre_y = (1 + 2) * 96, (1 + 1) * 96
+    center_x, center_y = (1 + 2) * 96, (1 + 1) * 96
     middle = block.matrix.map(box.x + box.width / 2, box.y + box.height / 2)
-    assert abs(middle.x - centre_x) < 2 and abs(middle.y - centre_y) < 6
+    assert abs(middle.x - center_x) < 2 and abs(middle.y - center_y) < 6
 
 
-def test_theme_colours_follow_their_brightness(tmp_path):
+def test_theme_colors_follow_their_brightness(tmp_path):
     from pptx.enum.dml import MSO_THEME_COLOR
 
     def build(slide):

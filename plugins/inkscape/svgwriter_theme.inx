@@ -18,7 +18,7 @@
   </param>
   <param name="theme-file" type="path" mode="file" filetypes="toml" gui-text="Or a theme.toml:"></param>
   <param name="role" type="string" gui-text="Give the selection the role (optional):"></param>
-  <label>Objects with svgwriter roles (box, shape, accent, text, title, line, ...) take the theme's colours and fonts.</label>
+  <label>Objects with svgwriter roles (box, shape, accent, text, title, line, ...) take the theme's colors and fonts.</label>
   <effect needs-live-preview="true">
     <object-type>all</object-type>
     <effects-menu>

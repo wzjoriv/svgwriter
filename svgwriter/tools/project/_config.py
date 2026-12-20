@@ -243,7 +243,7 @@ def _background(source: Path, value: object) -> str:
         parse_color(str(value))
     except (TypeError, ValueError):
         raise ProjectError(f"{source}: preview.background is one of {', '.join(map(repr, BACKGROUNDS))} "
-                           f"or a colour, not {value!r}") from None
+                           f"or a color, not {value!r}") from None
     return str(value)
 
 

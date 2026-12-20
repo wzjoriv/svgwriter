@@ -260,9 +260,9 @@ def text_box(run: Any, share: float | None = None) -> tuple[float, float, float,
     width, height = max(run.width * stretch, 1.0), size * LINE_HEIGHT
     turn = math.radians(angle)
     top = -height * (ascent_share(run.family, bold=run.bold, italic=run.italic) if share is None else share)
-    centre_x = matrix.e + math.cos(turn) * width / 2 - math.sin(turn) * (top + height / 2)
-    centre_y = matrix.f + math.sin(turn) * width / 2 + math.cos(turn) * (top + height / 2)
-    return centre_x - width / 2, centre_y - height / 2, width, height, angle, size
+    center_x = matrix.e + math.cos(turn) * width / 2 - math.sin(turn) * (top + height / 2)
+    center_y = matrix.f + math.sin(turn) * width / 2 + math.cos(turn) * (top + height / 2)
+    return center_x - width / 2, center_y - height / 2, width, height, angle, size
 
 
 def equation_box(slide: Any, equation: Equation, place: Place) -> None:

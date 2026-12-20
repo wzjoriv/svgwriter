@@ -225,10 +225,10 @@ def _order(chart: Flowchart, rank: dict[str, int]) -> list[list[str]]:
     layers: list[list[str]] = [[] for _ in range(max(rank.values(), default=0) + 1)]
     for node in chart.nodes:
         layers[rank[node]].append(node)
-    neighbours: dict[str, list[str]] = {n: [] for n in chart.nodes}
+    neighbors: dict[str, list[str]] = {n: [] for n in chart.nodes}
     for edge in chart.edges:
-        neighbours[edge.source].append(edge.target)
-        neighbours[edge.target].append(edge.source)
+        neighbors[edge.source].append(edge.target)
+        neighbors[edge.target].append(edge.source)
     for sweep in range(SWEEPS):
         indices = range(1, len(layers)) if sweep % 2 == 0 else range(len(layers) - 2, -1, -1)
         for index in indices:
@@ -237,11 +237,11 @@ def _order(chart: Flowchart, rank: dict[str, int]) -> list[list[str]]:
 
             current = {node: i for i, node in enumerate(layers[index])}
 
-            def centre(node: str, position: dict[str, int] = position, current: dict[str, int] = current) -> float:
-                linked = [position[n] for n in neighbours[node] if n in position]
+            def center(node: str, position: dict[str, int] = position, current: dict[str, int] = current) -> float:
+                linked = [position[n] for n in neighbors[node] if n in position]
                 return sum(linked) / len(linked) if linked else float(current[node])
 
-            layers[index].sort(key=centre)
+            layers[index].sort(key=center)
     return layers
 
 

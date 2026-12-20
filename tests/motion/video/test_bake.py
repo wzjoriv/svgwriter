@@ -135,7 +135,7 @@ class TestElementsAndTransforms:
         assert [baked.snapshot(seconds)[1].get("visibility") for seconds in (0.0, 0.5, 0.9)] == ["hidden", "visible",
                                                                                             "hidden"]
 
-    def test_turning_about_the_centre_is_one_rotation(self) -> None:
+    def test_turning_about_the_center_is_one_rotation(self) -> None:
         def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.attach(doc.rect(40, 20, 20, 20), wiggle, angle=30, period=1)
 

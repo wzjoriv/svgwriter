@@ -92,7 +92,7 @@ def test_unknown_and_refused_spaces(doubled):
         svg.registry.color_space("doubled", to_xyz=abs, from_xyz=abs, channels=("a", "b", "c"))
     with pytest.raises(ValueError, match="3 channel names"):
         svg.registry.color_space("two", to_xyz=abs, from_xyz=abs, channels=("a", "b"))
-    with pytest.raises(ValueError, match="CSS colour space"):
+    with pytest.raises(ValueError, match="CSS color space"):
         svg.registry.color_space("odd", to_xyz=abs, from_xyz=abs, channels=("a", "b", "c"), css="doubled")
     with pytest.raises(UnknownNameError):
         svg.registry.color_space.unregister("oklab")

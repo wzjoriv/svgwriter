@@ -55,7 +55,7 @@ class TestT:
 
 
 class TestAnchor:
-    def test_default_is_bbox_centre_and_follows_geometry(self) -> None:
+    def test_default_is_bbox_center_and_follows_geometry(self) -> None:
         r = svg.Rect(0, 0, 10, 20)
         assert r.anchor == (5, 10)
         r.width = 30
@@ -81,7 +81,7 @@ class TestAnchor:
         c = svg.Circle(10, 0, 1).rotate(90, about=(0, 0))
         assert close(c.position, (0, 10))
 
-    def test_group_anchor_is_children_centre(self) -> None:
+    def test_group_anchor_is_children_center(self) -> None:
         g = svg.Group(svg.Rect(0, 0, 10, 10), svg.Rect(20, 0, 10, 10).translate(0, 10))
         assert g.anchor == (15, 10)
 
@@ -427,7 +427,7 @@ class TestPageLengths:
 
     @pytest.mark.parametrize("move", MOVES)
     @pytest.mark.parametrize("before", [True, False])
-    def test_millimetres_are_page_units(self, move, before) -> None:
+    def test_millimeters_are_page_units(self, move, before) -> None:
         doc = svg.Document(100 * svg.mm, 50 * svg.mm)
         moved = svg.rect(0, 0, 4, 2)
         if not before:
@@ -445,7 +445,7 @@ class TestPageLengths:
         doc.rect(width=20, height=10).translate(5 * svg.mm, 0)
         assert 'transform="translate(5)"' in doc.to_string()
 
-    def test_inches_on_a_millimetre_page_and_pixel_pages(self) -> None:
+    def test_inches_on_a_millimeter_page_and_pixel_pages(self) -> None:
         doc = svg.Document(size="a4")
         assert str(doc.rect(width=1, height=1).translate(svg.inch(1)).matrix) == "translate(25.4)"
         assert str(svg.Document(100, 50).rect(width=1, height=1).translate(svg.inch(1)).matrix) == "translate(96)"
