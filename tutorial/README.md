@@ -22,8 +22,8 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 1. [1.1 Your first drawing](01_basics/01_first_drawing/)
 2. [1.4 Alignment and points](01_basics/04_alignment/)
 3. [2.1 Paths](02_shapes_and_paths/01_paths/)
-4. [3.1 Paint](03_colour_and_style/01_paint/)
-5. [3.4 Themes](03_colour_and_style/04_themes/)
+4. [3.1 Paint](03_color_and_style/01_paint/)
+5. [3.4 Themes](03_color_and_style/04_themes/)
 6. [4.5 Filters](04_images_and_effects/05_filters/)
 7. [5.1 Typography](05_text/01_typography/)
 8. [6.1 Layout](06_layout/01_layout/)
@@ -47,17 +47,17 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 2.4 | [Booleans](02_shapes_and_paths/04_booleans/) | A flower sticker with a hole and a cut-out letter |
 | 2.5 | [Path effects](02_shapes_and_paths/05_path_effects/) | A hand-drawn treasure map |
 | 2.6 | [Project: icon set](02_shapes_and_paths/06_project_icon_set/) | Four matching map icons on one sheet |
-| **3** | **[Color and style](03_colour_and_style/)** | |
-| 3.1 | [Paint](03_colour_and_style/01_paint/) | A sunset through a round window, with gradients, a pattern, a mask and a clip |
-| 3.2 | [Colors](03_colour_and_style/02_colours/) | A palette card with tints, OKLCH blends and readable labels |
-| 3.3 | [Color spaces and profiles](03_colour_and_style/03_colour_spaces/) | A gamut card: a wide-gamut green brought into sRGB, screen colors beside press ink, and a color space of your own |
-| 3.4 | [Themes](03_colour_and_style/04_themes/) | One diagram in every built-in theme |
-| 3.5 | [Custom themes](03_colour_and_style/05_custom_themes/) | Your own brand theme with nested roles, and one kept in a TOML file |
-| 3.6 | [Project: themed card](03_colour_and_style/06_project_themed_card/) | A recipe card in three themes |
+| **3** | **[Color and style](03_color_and_style/)** | |
+| 3.1 | [Paint](03_color_and_style/01_paint/) | A sunset through a round window, with gradients, a pattern, a mask and a clip |
+| 3.2 | [Colors](03_color_and_style/02_colors/) | A palette card with tints, OKLCH blends and readable labels |
+| 3.3 | [Color spaces and profiles](03_color_and_style/03_color_spaces/) | A gamut card: a wide-gamut green brought into sRGB, screen colors beside press ink, and a color space of your own |
+| 3.4 | [Themes](03_color_and_style/04_themes/) | One diagram in every built-in theme |
+| 3.5 | [Custom themes](03_color_and_style/05_custom_themes/) | Your own brand theme with nested roles, and one kept in a TOML file |
+| 3.6 | [Project: themed card](03_color_and_style/06_project_themed_card/) | A recipe card in three themes |
 | **4** | **[Images and effects](04_images_and_effects/)** | |
 | 4.1 | [Pixels](04_images_and_effects/01_pixels/) | A plasma picture beside shapes, cut, masked and tinted |
 | 4.2 | [Photos](04_images_and_effects/02_photos/) | A word filled with a city, a knockout poster, a duotone and a halftone |
-| 4.3 | [Photo colors](04_images_and_effects/03_photo_colours/) | An astronaut's portrait recolored in OKLCH: gray, bolder, softer, hue-turned and one color kept |
+| 4.3 | [Photo colors](04_images_and_effects/03_photo_colors/) | An astronaut's portrait recolored in OKLCH: gray, bolder, softer, hue-turned and one color kept |
 | 4.4 | [Photo editing](04_images_and_effects/04_photo_editing/) | The same portrait edited as an array of colors: a crop and mask, a wash and a color map |
 | 4.5 | [Filters](04_images_and_effects/05_filters/) | A button with a shadow and a glow on a paper texture |
 | 4.6 | [Presets](04_images_and_effects/06_presets/) | Sheets of ready-made patterns, gradients, filters and markers |

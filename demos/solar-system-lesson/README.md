@@ -23,7 +23,7 @@ What it shows:
 - One PowerPoint deck for all scenes (`pptx = { deck = true }` in `svgwriter.toml`): animations become slide
   effects, and the quiz answers use click triggers (`animate.on("click", card)`).
 - Baking: the SVG of each slide plays in a browser like the GIF.
-- The theme (`theme.toml`): the Sun is the primary colour, and Betelgeuse's gradient comes from palette
+- The theme (`theme.toml`): the Sun is the primary color, and Betelgeuse's gradient comes from palette
   entries (`star_surface`, `accent`, `star_core`); `data.py` reads the planet table (`assets/data`, found through the project) and
   `components/counter.py` is the rolling counter.
 

@@ -73,7 +73,7 @@ doc
 
 <p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Paint" width="480"></p>
 
-Save it. Next: [3.2 Colors](../02_colours/) names, mixes and checks colors.
+Save it. Next: [3.2 Colors](../02_colors/) names, mixes and checks colors.
 
 ```python
 doc.save("01_paint.svg")

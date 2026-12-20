@@ -63,7 +63,7 @@ doc.ellipse(MIDDLE, HEIGHT / 2, 230, 140, fill="none", stroke="#1e293b", stroke_
 doc
 
 # %% [markdown]
-# Save it. Next: [3.2 Colors](../02_colours/colours.py) names, mixes and checks colors.
+# Save it. Next: [3.2 Colors](../02_colors/colors.py) names, mixes and checks colors.
 
 # %%
 doc.save("01_paint.svg")

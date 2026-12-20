@@ -99,7 +99,7 @@ sheet
 <p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Project: an icon set" width="464"></p>
 
 Save the sheet and each icon as its own small file, ready for a website or an app.
-Next: [3.1 Paint](../../03_colour_and_style/01_paint/) fills shapes with gradients, patterns and masks.
+Next: [3.1 Paint](../../03_color_and_style/01_paint/) fills shapes with gradients, patterns and masks.
 
 ```python
 sheet.save("06_icon_set.svg")

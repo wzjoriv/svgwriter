@@ -14,7 +14,7 @@ import svgwriter as svg
 astronaut = svg.Image.open("assets/astronaut.jpg")
 
 # %% [markdown]
-# A small helper from [4.3 Photo colors](../03_photo_colours/photo_colours.py) puts pictures in a row, each
+# A small helper from [4.3 Photo colors](../03_photo_colors/photo_colors.py) puts pictures in a row, each
 # named underneath, on a light strip.
 
 # %%
@@ -95,4 +95,4 @@ math
 # Save it. Next: [4.5 Filters](../05_filters/filters.py) adds shadows and glows.
 
 # %%
-math.save("04_colour_maths.svg")
+math.save("04_color_math.svg")

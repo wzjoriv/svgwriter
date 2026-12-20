@@ -19,6 +19,6 @@ After this module you can:
 
 **Needs:** Nothing extra. Builds on the modules before it.
 
-Next module: [3 Color and style](../03_colour_and_style/).
+Next module: [3 Color and style](../03_color_and_style/).
 
 Each lesson folder holds a script, a notebook of the same name and its sample files. Run a script from its folder, for example `python paths.py`.

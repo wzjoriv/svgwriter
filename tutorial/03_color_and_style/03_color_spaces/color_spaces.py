@@ -3,7 +3,7 @@
 You will build: a gamut card that shows a screen color too vivid for most screens brought into range, and
 bright screen colors beside how a printing press would show them, plus a color space of your own.
 
-Run it from this folder with ``python colour_spaces.py``, or open ``colour_spaces.ipynb``.
+Run it from this folder with ``python color_spaces.py``, or open ``color_spaces.ipynb``.
 """
 
 import numpy as np
