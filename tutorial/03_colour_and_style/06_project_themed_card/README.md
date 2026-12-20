@@ -55,7 +55,7 @@ def recipe(theme: svg.Theme | str = "light") -> svg.Document:
 recipe()
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="260"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Project: a themed card" width="260"></p>
 
 The same card in the dark theme. Nothing in `recipe` changed.
 
@@ -63,7 +63,7 @@ The same card in the dark theme. Nothing in `recipe` changed.
 recipe("dark")
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="260"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Project: a themed card" width="260"></p>
 
 A theme of your own: the light theme with a deep tomato red (dark enough for white ink), an accent mixed in
 OKLCH and a serif font.
@@ -83,7 +83,7 @@ tomato = svg.themes.get("light").replace(
 recipe(tomato)
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="260"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Project: a themed card" width="260"></p>
 
 All three side by side on a gray sheet, in an `HStack` (module 6) with 16 units between them. Each card is a
 whole document and keeps its own theme on the sheet.
@@ -96,7 +96,7 @@ sheet += svg.HStack(*(recipe(theme) for theme in THEMES), gap=GAP, padding=GAP, 
 sheet
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Project: a themed card" width="480"></p>
 
 Save the sheet, each card and your theme as TOML for later.
 Next: [4.1 Pixels](../../04_images_and_effects/01_pixels/) mixes pictures made of pixels with shapes.

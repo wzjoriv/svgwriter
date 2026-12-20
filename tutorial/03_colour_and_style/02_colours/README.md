@@ -27,7 +27,7 @@ row
 #ff6347 (1.0, 0.38823529411764707, 0.2784313725490196, 1.0)
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="320"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Colors" width="320"></p>
 
 `svg.Color.from_string` reads any color text: hex, `rgb(...)`, `hsl(...)` or `oklch(...)`. OKLCH is lightness,
 chroma (how colorful) and hue (the angle round the color wheel), so it is easy to reason about.
@@ -53,7 +53,7 @@ for index, amount in enumerate((0.75, 0.5, 0.25, 0, 0.25, 0.5, 0.75)):
 steps
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="336"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Colors" width="336"></p>
 
 `mix` blends two colors. In the default `srgb` space the middle of tomato and royal blue turns a dull
 purple; mixing in `oklch` keeps the colors bright all the way.
@@ -67,7 +67,7 @@ for column in range(11):
 blend
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="330"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Colors" width="330"></p>
 
 Text needs ink that reads on its background. `readable()` gives black or white, whichever contrasts more,
 and `contrast` gives the ratio (4.5 or more is good for small text).
@@ -86,7 +86,7 @@ chips
 {'tomato': 2.9, 'gold': 1.4, 'seagreen': 4.2, 'royalblue': 4.8, 'orchid': 2.9}
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Colors" width="320"></p>
 
 A theme has a palette too. `doc.theme.palette` names the colors by job (`primary`, `background`,
 `on_primary` for ink on the primary color), so drawings can use the theme's colors by role.
@@ -128,7 +128,7 @@ blend.below(tones[0], gap=16, align="left")
 card
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="360"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 5 of Colors" width="360"></p>
 
 Save the card. Next: [3.3 Color spaces and profiles](../03_colour_spaces/) converts colors
 between spaces and checks what a printer can reach.

@@ -23,7 +23,7 @@ doc.line(FLOWER, (160, 290), stroke="#15803d", stroke_width=6)
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="320"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Transforms" width="320"></p>
 
 One leaf: an ellipse to the right of the stem, tilted up with `rotate(angle, about=point)`. A negative angle
 turns counterclockwise; `about` is the point it turns around, here where the leaf meets the stem.
@@ -35,7 +35,7 @@ doc.add(leaf)
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="320"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Transforms" width="320"></p>
 
 `flip_x(about=point)` mirrors a shape left to right across a point. A mirrored copy (`clone()`) of the leaf
 gives the other side of the stem.
@@ -45,7 +45,7 @@ doc.add(leaf.clone().flip_x(about=(160, 230)))
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="320"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Transforms" width="320"></p>
 
 Draw one petal straight above the flower's center.
 
@@ -54,7 +54,7 @@ petal = doc.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=svg.LinearGradient.v
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="320"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Transforms" width="320"></p>
 
 Eleven more, each turned a further 30 degrees about the center, make a ring of twelve. These are linked
 clones, `clone(linked=True)`: each one shows the first petal rather than holding a copy of it. A yellow disc
@@ -67,7 +67,7 @@ doc.circle(FLOWER, r=24, fill="#fde047")
 doc
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="320"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Transforms" width="320"></p>
 
 Because the clones are linked, changing the first petal changes all twelve. The leaf's mirror image, a plain
 `clone()`, is a separate shape, so the leaf would change alone.
@@ -77,7 +77,7 @@ petal.fill = svg.LinearGradient.vertical("#93c5fd", "#4338ca")
 doc
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="320"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 6 of Transforms" width="320"></p>
 
 `place(x, y)` moves a shape so its center lands on a point. The pot is drawn around (0, 0), where it is easy
 to think about, then placed at the foot of the stem.
@@ -88,7 +88,7 @@ doc.add(pot.place(160, 295))
 doc
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="320"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 7 of Transforms" width="320"></p>
 
 A label 8 units under the pot: `below` says where it goes, so no coordinates are needed. Placing shapes
 next to each other like this is the subject of the next lesson.
@@ -99,7 +99,7 @@ label.below(pot, gap=8)
 doc
 ```
 
-<p align="center"><img src="outputs/17-1.svg" alt="Output of cell 17" width="320"></p>
+<p align="center"><img src="outputs/17-1.svg" alt="Figure 8 of Transforms" width="320"></p>
 
 ## Turning in 3D
 
@@ -126,7 +126,7 @@ cards += svg.HStack(flat, door, tipped, both, gap=24, padding=20, align="center"
 cards
 ```
 
-<p align="center"><img src="outputs/19-1.svg" alt="Output of cell 19" width="466"></p>
+<p align="center"><img src="outputs/19-1.svg" alt="Figure 9 of Transforms" width="466"></p>
 
 A card turned more than 90 degrees shows its back. `backface_visible = False` hides a shape whose back faces
 you, so a front and a back stacked together make a card that flips: here turned 30 and 150 degrees.
@@ -145,7 +145,7 @@ flips += svg.HStack(flip_card(30), flip_card(150), gap=24, padding=20, align="ce
 flips
 ```
 
-<p align="center"><img src="outputs/21-1.svg" alt="Output of cell 21" width="223"></p>
+<p align="center"><img src="outputs/21-1.svg" alt="Figure 10 of Transforms" width="223"></p>
 
 Save an SVG and a PNG at twice the size. Next: [1.4 Alignment and points](../04_alignment/) lines shapes
 up with each other.

@@ -24,7 +24,7 @@ shape.update(fill="#bbf7d0", stroke="#15803d", stroke_width=2)
 svg.Document.from_object(shape)
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="380"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Maps" width="380"></p>
 
 Maps point north up, but SVG's y grows downwards, so `draw` flips y for you. `scale=60` makes one degree
 60 units wide, since a map in degrees would be tiny.
@@ -63,7 +63,7 @@ world.rect(box.min_x, box.min_y, box.width, box.height, fill="#e0f2fe").to_back(
 world
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="440"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Maps" width="440"></p>
 
 Save the map as an SVG, and the towns as GeoJSON that other map tools open. Each top-level shape becomes
 one feature, named by its label, and `scale=60` turns units back into degrees. Reading the file draws

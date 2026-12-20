@@ -26,7 +26,7 @@ doc
 Point(x=180.0, y=146.0) Point(x=100.0, y=36.0) Point(x=260.0, y=256.0)
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="360"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Alignment" width="360"></p>
 
 Every box has nine named points: its corners, the middles of its edges and its center. On a copy of the
 picture, a dot and the name mark each one. `box.point(name)` looks a point up by its name.
@@ -44,7 +44,7 @@ for name in ("top_left", "top_center", "top_right", "center_left", "center", "ce
 points
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="360"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Alignment" width="360"></p>
 
 To see where each piece lands, `guide` shows a copy of the drawing with a red ring on the points used.
 
@@ -74,7 +74,7 @@ doc.circle(7, fill="#fbbf24").center = shade.bottom_center
 guide(card.top_center, shade.bottom_center, stem.bottom_center)
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="360"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Alignment" width="360"></p>
 
 To put one shape next to another, say so: `title.below(photo, gap=14, align="left")` sets the title 14 units
 under the photo with their left edges lined up, and the price goes under the title the same way. The button
@@ -89,7 +89,7 @@ doc.text("Add to cart", font_size=13, font_weight="bold", fill="white", font_fam
 guide(photo.bottom_left, card.bottom_center)
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="360"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Alignment" width="360"></p>
 
 A point can be set from any other point: the "NEW" sticker's `center` goes right on the card's `top_right`
 corner, so it hangs half off the card.
@@ -101,7 +101,7 @@ doc.text("NEW", font_size=12, font_weight="bold", fill="#451a03", font_family=FO
 guide(card.top_right)
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="360"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Alignment" width="360"></p>
 
 Whole groups line up the same way. `doc.group(...)` gathers everything after the background into one
 `product`; on a shelf, the first copy goes in 24 units from the left and each next copy goes 20 units
@@ -118,7 +118,7 @@ for _ in range(2):
 shelf
 ```
 
-<p align="center"><img src="outputs/15-1.svg" alt="Output of cell 15" width="480"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 6 of Alignment" width="480"></p>
 
 Save both. Next: [1.5 Project: name badge](../05_project_name_badge/) puts this module together in a
 name badge.

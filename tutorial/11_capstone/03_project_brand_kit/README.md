@@ -47,7 +47,7 @@ for hue in HUES:
 preview
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="430"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Project: a brand kit" width="430"></p>
 
 The logo: a round loaf cut with three scores, drawn from the theme like the logo in lesson 2.
 
@@ -68,7 +68,7 @@ def logo(theme: svg.Theme, size: float = 100) -> svg.Document:
 logo(brand(40))
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="100"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Project: a brand kit" width="100"></p>
 
 The brand sheet: logo, palette swatches, a business card and a web banner, all from `brand(hue)`.
 `doc.add(logo(...))` puts a whole logo document on the sheet as a group, so it stays sharp vector art and
@@ -116,7 +116,7 @@ def sheet(hue: float = 40) -> svg.Document:
 sheet()
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Project: a brand kit" width="480"></p>
 
 Explore other hues with the slider (`pip install "pysvgwriter[widget]"`), or try one directly.
 
@@ -130,7 +130,7 @@ sheet(hue=150)
 Controls for hue; they appear while the notebook runs.
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Project: a brand kit" width="480"></p>
 
 Save the sheet, an animation that sweeps through the hues, and the app icons of the logo.
 This is the last lesson of the course: the [demos](https://github.com/wzjoriv/svgwriter/tree/main/demos) show

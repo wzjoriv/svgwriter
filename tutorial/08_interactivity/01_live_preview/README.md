@@ -33,11 +33,11 @@ for size in (40, 70, 100):
     frame.show()
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="120"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Live preview" width="120"></p>
 
-<p align="center"><img src="outputs/03-2.svg" alt="Output of cell 3" width="120"></p>
+<p align="center"><img src="outputs/03-2.svg" alt="Figure 2 of Live preview" width="120"></p>
 
-<p align="center"><img src="outputs/03-3.svg" alt="Output of cell 3" width="120"></p>
+<p align="center"><img src="outputs/03-3.svg" alt="Figure 3 of Live preview" width="120"></p>
 
 `svg.show(a, b, c)` puts several pictures side by side in one view, handy for comparing versions.
 
@@ -45,7 +45,7 @@ for size in (40, 70, 100):
 svg.show(badge(80, "#2563eb"), badge(80, "#16a34a"), badge(80, "#dc2626"))
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 4 of Live preview" width="480"></p>
 
 An animation can be shown at one moment: `seconds=` picks the time. The badge spins once a second, so at
 0.125 seconds it has turned an eighth of the way.
@@ -57,7 +57,7 @@ spinner.animate.spin(duration=1, repeat="indefinite")
 doc.show(seconds=0.125)
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="120"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 5 of Live preview" width="120"></p>
 
 `explore` adds controls to one shape: sliders for its numbers and a color picker for its paint. Every
 change is applied to the shape, and `.code()` gives the call that makes it as it is now. In a notebook the
@@ -87,4 +87,4 @@ doc.save("01_spinner.svg")
 dot
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="200"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 6 of Live preview" width="200"></p>

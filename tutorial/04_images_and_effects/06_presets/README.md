@@ -36,7 +36,7 @@ patterns.save("06_patterns.svg")
 patterns
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="480"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Presets" width="480"></p>
 
 Gradients blend colors smoothly, so `blend("red", "blue")` stays vivid through the middle.
 
@@ -47,7 +47,7 @@ gradients.save("06_gradients.svg")
 gradients
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Presets" width="480"></p>
 
 Filters go straight onto a shape: `card.filter = svg.filters.long_shadow()`. Each sample is a square 18
 units inside a clear cell, so shadows and glows have room; `goo` gets three blobs, as it melts shapes
@@ -71,7 +71,7 @@ filters.save("06_filters.svg")
 filters
 ```
 
-<p align="center"><img src="outputs/07-1.png" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.png" alt="Figure 3 of Presets" width="480"></p>
 
 The same sample under every filter, to compare looks: a little landscape (a photo stand-in), a shape and text.
 The sample is drawn once in its own coordinates, from (0, 0) to (`TILE`, `TILE`), and every cell gets a copy.
@@ -101,7 +101,7 @@ gallery.save("06_filter_gallery.svg")
 gallery
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Presets" width="480"></p>
 
 Markers go on line ends and corners, and turn with the line. Give one by name, as in lesson 2.1, and it
 takes the line's color.
@@ -117,6 +117,6 @@ markers.save("06_markers.svg")
 markers
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="420"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Presets" width="420"></p>
 
 Next: [4.7 Effects](../07_effects/) makes words burn, smoke and snow.

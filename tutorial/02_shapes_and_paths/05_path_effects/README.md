@@ -25,7 +25,7 @@ doc.add(island.roughen(12, 5, seed=3))
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="420"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Path effects" width="420"></p>
 
 `dash` cuts a line into real dashes (pieces of path), and `stamp` repeats a small shape along it. Here an
 arrow head every 40 units shows the way.
@@ -38,7 +38,7 @@ doc.add(trail.clone().update(fill=INK).stamp(arrow, 40, offset=20))
 doc
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="420"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Path effects" width="420"></p>
 
 `taper` makes a brush stroke that changes width along the line: thin, thick, then thin again.
 
@@ -48,7 +48,7 @@ doc.add(river.taper(1, 9, 3))
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="420"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Path effects" width="420"></p>
 
 Make your own path effect with `@svg.registry.path_effect`: a function from path data to new path data.
 This one turns any outline into a star of spikes round its center; `fills=True` says the result is a shape
@@ -75,7 +75,7 @@ north.bottom_center = compass.top_center - (0, 4)
 doc
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="420"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Path effects" width="420"></p>
 
 Mark the treasure with an X, roughened like the rest so it looks drawn with the same pen.
 
@@ -85,7 +85,7 @@ for dx in (-1, 1):
 doc
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="420"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Path effects" width="420"></p>
 
 Save the map. Next: [2.6 Project: icon set](../06_project_icon_set/) puts this module together in an
 icon set.

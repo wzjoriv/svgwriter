@@ -27,7 +27,7 @@ doc.text("export me", x=WIDTH / 2, y=32, font_size=24, font_family="Arial, Helve
 doc
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="320"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Formats" width="320"></p>
 
 `doc.save` picks the format from the file name. A PNG turns everything, text included, into pixels.
 
@@ -113,4 +113,4 @@ measures in millimeters for print.
 svg.Document.open(formats / "drawing.pdf")
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="320"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 2 of Formats" width="320"></p>

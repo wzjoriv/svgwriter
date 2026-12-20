@@ -47,7 +47,7 @@ written.save("04_hand.svg")
 written
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Making fonts" width="480"></p>
 
 An icon font holds small drawings instead of letters. The rocket's fins start inside the body's
 bottom corners and `|` joins them into one outline, so they stay attached at any size.
@@ -88,7 +88,7 @@ row.save("04_icons.svg")
 row
 ```
 
-<p align="center"><img src="outputs/08-1.svg" alt="Output of cell 8" width="360"></p>
+<p align="center"><img src="outputs/08-1.svg" alt="Figure 2 of Making fonts" width="360"></p>
 
 The cheatsheet lists every icon with its name. The handwriting above it, in a `VStack`, makes one sheet of
 both fonts. Next: [5.5 Math](../05_math/) typesets equations.
@@ -99,7 +99,7 @@ sheet.save("04_cheatsheet.svg")
 sheet
 ```
 
-<p align="center"><img src="outputs/10-1.svg" alt="Output of cell 10" width="480"></p>
+<p align="center"><img src="outputs/10-1.svg" alt="Figure 3 of Making fonts" width="480"></p>
 
 ```python
 both = svg.Document()
@@ -108,4 +108,4 @@ both.save("04_fonts.svg")
 both
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Making fonts" width="480"></p>

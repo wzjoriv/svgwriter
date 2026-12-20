@@ -23,7 +23,7 @@ sign
 ['Background', 'Text', 'Notes']
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="480"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Import" width="480"></p>
 
 Inkscape lets its user name objects (the names in its Objects panel). `sign["name"]` finds an element by
 its id or that name, so you can edit the parts the author named. Remove the draft notes layer, change the
@@ -39,7 +39,7 @@ sign["Hours"].fill = "#b45309"
 sign
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Import" width="480"></p>
 
 `Document.from_string` reads SVG text, such as an icon copied from a website. Adding a document to another
 puts in a copy as one group, so it can be scaled and placed like any shape.
@@ -55,7 +55,7 @@ icon.align(sign["Board"], "top_left", offset=(6, 6))
 sign
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Import" width="480"></p>
 
 PDF files open the same way, as shapes and text you can edit again; `page=` picks a page. Save the sign as
 a PDF, as a printer would get it, and read it back beside the edited drawing.
@@ -71,7 +71,7 @@ svg.show(sign, proof)
 8 text elements came back
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Import" width="480"></p>
 
 Saving writes the sign back with its layers and names, so it still opens as an Inkscape drawing. PowerPoint
 decks open slide by slide with `Document.open_all`, as in [9.3 PowerPoint](../03_powerpoint/).

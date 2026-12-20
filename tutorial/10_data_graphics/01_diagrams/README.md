@@ -19,7 +19,7 @@ flow = svg.Document.open("assets/pipeline.mmd")
 flow
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="480"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Diagrams and graphs" width="480"></p>
 
 It also reads Excalidraw whiteboard sketches. Like the flowchart, it arrives as ordinary shapes you can
 restyle and save in any format.
@@ -29,7 +29,7 @@ sketch = svg.Document.open("assets/sketch.excalidraw")
 sketch
 ```
 
-<p align="center"><img src="outputs/05-1.png" alt="Output of cell 5" width="340"></p>
+<p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Diagrams and graphs" width="340"></p>
 
 A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colors it. For formulas,
 see [5.5 Math](../../05_text/05_math/).
@@ -46,7 +46,7 @@ if importlib.util.find_spec("networkx") is not None:
 graph_doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="260"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Diagrams and graphs" width="260"></p>
 
 Save all three. Next: [10.2 Charts](../02_charts/) draws charts from numbers.
 
