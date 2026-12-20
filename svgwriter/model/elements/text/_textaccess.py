@@ -306,12 +306,15 @@ class TextAccess(_Host):
         >>> len(t.run_outlines())
         2
         """
+        return self._run_outlines(self.glyph_boxes())
+
+    def _run_outlines(self, boxes: list[GlyphBox]) -> list[Path]:
+        """:meth:`run_outlines` from glyph boxes already laid out."""
         from ...pathdata.data import PathData
 
         paths: list[Path] = []
         current: Element | None = None
         data = lines = PathData()
-        boxes = self.glyph_boxes()
         for index, box in enumerate(boxes):
             if box.source is not current and (len(data) or len(lines)):
                 paths += self._run_paths(data, lines, current)

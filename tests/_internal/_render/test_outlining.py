@@ -5,6 +5,7 @@ import pytest
 import svgwriter as svg
 from svgwriter._internal._render._rendering import renderable_copy
 from svgwriter.model.attributes import rules
+from svgwriter.ops._text_ops import GlyphBox
 
 SHEET = '<style>.big { font-size: 40px }</style>'
 
@@ -29,3 +30,17 @@ def test_outlined_text_keeps_its_sheet_size() -> None:
     copy = renderable_copy(doc.root)
     big, small = [group.bbox for group in copy.find_all(svg.Group) if group.children]
     assert big.height > small.height * 2
+
+
+def test_rendering_lays_each_text_out_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    doc = _page('<text x="0" y="50" class="big">Hi</text><text x="0" y="90">there</text>')
+    laid: list[str] = []
+    real = svg.Text.glyph_boxes
+
+    def counting(self: svg.Text) -> list[GlyphBox]:
+        laid.append(self.text_content)
+        return real(self)
+
+    monkeypatch.setattr(svg.Text, "glyph_boxes", counting)
+    renderable_copy(doc.root, color_glyphs=True)
+    assert sorted(laid) == ["Hi", "there"]
