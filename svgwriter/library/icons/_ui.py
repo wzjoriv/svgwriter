@@ -276,3 +276,31 @@ def more() -> dict[str, Element]:
     """Three dots in a row."""
     return {"dots": dots([(5.5, 12), (12, 12), (18.5, 12)], 2)}
 
+
+
+@ICONS.register(name="ui.signal")
+def signal() -> dict[str, Element]:
+    """Four bars rising left to right, the strength of a cellular signal."""
+    return {"bars": outline("".join(f"M{number(4.5 + 5 * step)} 19.5V{number(16 - 3.5 * step)}" for step in range(4)))}
+
+
+@ICONS.register(name="ui.wifi")
+def wifi() -> dict[str, Element]:
+    """Three arcs fanning up from a dot, a wireless network."""
+    arcs = []
+    for radius in (4.5, 9.0, 13.5):
+        reach = radius * math.sqrt(0.5)
+        arcs.append(f"M{number(12 - reach)} {number(19.5 - reach)}"
+                    f"A{number(radius)} {number(radius)} 0 0 1 {number(12 + reach)} {number(19.5 - reach)}")
+    return {"arcs": outline("".join(arcs)), "dot": dots([(12, 19.5)], 1.5)}
+
+
+@ICONS.register(name="ui.battery")
+def battery(*, filled: bool = False) -> dict[str, Element]:
+    """A battery lying on its side; the solid variant shows its charge."""
+    parts: dict[str, Element] = {
+        "body": outline("M5 7H17a2.5 2.5 0 0 1 2.5 2.5V14.5a2.5 2.5 0 0 1-2.5 2.5H5a2.5 2.5 0 0 1-2.5-2.5V9.5A2.5 2.5 0 0 1 5 7Z"),
+        "terminal": outline("M22 10.5V13.5")}
+    if filled:
+        parts["charge"] = Rect(5.5, 10, 11, 4, rx=0.75, fill=INK, stroke="none")
+    return parts

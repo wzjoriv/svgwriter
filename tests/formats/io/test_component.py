@@ -616,3 +616,33 @@ def test_layout_parameters_saved_before_the_rename_still_open() -> None:
     assert "radius&quot;:2" in text and "corner_radius" not in text
     stack = svg.Document.from_string(text).root[0]
     assert isinstance(stack, svg.VStack) and stack.corner_radius == 2 and stack.sizing == "geometry"
+
+
+def test_a_reopened_component_leaves_no_stale_clip_paths(tmp_path: Path) -> None:
+    @svg.component("doc.clipped")
+    def clipped(width: float = 10) -> svg.Group:
+        return svg.Group(svg.Group(svg.rect(0, 0, width, width)).clip(svg.circle(5, 5, 5)))
+
+    try:
+        doc = svg.Document(50, 50)
+        doc.add(clipped(20))
+        doc.save(tmp_path / "first.svg")
+        svg.Document.open(tmp_path / "first.svg").save(tmp_path / "second.svg")
+        assert (tmp_path / "second.svg").read_text() == (tmp_path / "first.svg").read_text()
+    finally:
+        svg.registry.component.unregister("doc.clipped")
+
+
+def test_a_cloned_function_component_points_at_its_own_children() -> None:
+    @svg.component("doc.boxed")
+    def boxed(content: svg.Element) -> svg.Group:
+        return svg.Group(svg.rect(0, 0, 10, 10), content)
+
+    try:
+        made = boxed(svg.circle(5, 5, 2))
+        copy = made.clone()
+        doc = svg.Document(20, 20)
+        doc.add(copy)
+        assert '"$child"' in doc.to_string().replace("&quot;", '"')
+    finally:
+        svg.registry.component.unregister("doc.boxed")
