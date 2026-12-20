@@ -114,6 +114,7 @@ DEMO_GALLERY = {
     "hero-banner": DemoPicture("hero-banner", "gif", "hero-banner.gif", {"fps": 8, "scale": 0.4}),
     "beach-cleanup-poster": DemoPicture("beach-cleanup-poster", "png", "beach-cleanup-poster.png", {"dpi": 72}, (
         DemoVariant({"theme": "night"}, scale=0.8), DemoVariant(), DemoVariant({"theme": "mint"}, scale=0.8))),
+    "weather-app": DemoPicture("weather-app", "gif", "weather-app.gif", {"fps": 8, "scale": 0.35}),
 }
 
 
