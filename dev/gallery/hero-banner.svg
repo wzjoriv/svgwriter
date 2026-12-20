@@ -63,7 +63,7 @@
     </filter>
   </defs>
   <rect x="0" y="0" width="1200" height="2115.6904" class="role-background"/>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;width&quot;:1200,&quot;gap&quot;:64,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="37252cfa46c7fa67">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;width&quot;:1200,&quot;gap&quot;:64,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fe835ee35e3300c6">
     <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,56]},&quot;width&quot;:1200,&quot;gap&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="730632785c3fd660">
       <a xlink:href="https://example.org" target="_top" transform="translate(56 25.5)">
         <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1cae26029c80703f">
@@ -122,7 +122,7 @@
         </g>
       </g>
     </g>
-    <g transform="translate(69.375 652)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:72,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9472bcb20cac479a">
+    <g transform="translate(69.75 652)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:72,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="371177fb2049f4aa">
       <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:36,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="167700dc3a7ba6bb">
         <text style="font-size:36px;font-weight:bold" class="role-heading" transform="translate(338.2354 32.5898)">Everything in one flow</text>
         <g transform="translate(0 76.2188)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:24,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="5c8a5d472198784a">
@@ -186,7 +186,7 @@
         <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
         <g transform="translate(588 57.4236)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" svgwriter:hash="ad7cb22e3b7113bd">
           <text style="font-size:15px" class="role-caption" transform="translate(0 14.2529)">Pictures drawn each week, in thousands</text>
-          <g transform="translate(0 27.6294)" svgwriter:component="charts.area" svgwriter:bases="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;W1&quot;:8,&quot;W2&quot;:11,&quot;W3&quot;:10,&quot;W4&quot;:15,&quot;W5&quot;:14,&quot;W6&quot;:19,&quot;W7&quot;:23},&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:420,&quot;height&quot;:170,&quot;markers&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:3,&quot;colors&quot;:null,&quot;stacked&quot;:false}" svgwriter:hash="54d32ab1dc674ef3">
+          <g transform="translate(0 27.6294)" svgwriter:component="charts.area" svgwriter:bases="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;W1&quot;:8,&quot;W2&quot;:11,&quot;W3&quot;:10,&quot;W4&quot;:15,&quot;W5&quot;:14,&quot;W6&quot;:19,&quot;W7&quot;:23},&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:420,&quot;height&quot;:170,&quot;markers&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:3,&quot;label_every&quot;:null,&quot;colors&quot;:null,&quot;stacked&quot;:false}" svgwriter:hash="54d32ab1dc674ef3">
             <g transform="translate(23.7969 148)">
               <text x="27.5859" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W1</text>
               <text x="82.7578" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W2</text>
@@ -213,21 +213,21 @@
           </g>
         </g>
       </g>
-      <g transform="translate(2.25 767.6953)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:1056,&quot;gap&quot;:56,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="cbd972cc8e9e9f53">
-        <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:32}" svgwriter:hash="8c98febe39ccdcf7">
-          <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" svgwriter:hash="271a240c712f708c">
-            <g font-size="18" transform="translate(0.75 0.75)" svgwriter:component="callout" svgwriter:bases="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:26,&quot;fill&quot;:&quot;quote&quot;,&quot;corner_radius&quot;:20,&quot;tail&quot;:&quot;bottom-left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[40,18]}}" svgwriter:hash="1682cc62b7223977">
-              <path d="M0 20 A20 20 0 0 1 20 0 L492 0 A20 20 0 0 1 512 20 L512 86 A20 20 0 0 1 492 106 L55.9 106 L40 124 L24.1 106 L20 106 A20 20 0 0 1 0 86 Z" class="role-quote"/>
-              <g style="font-size:18px" class="role-text" transform="translate(26 26)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:460.0,&quot;text&quot;:&quot;It replaced three tools in our design review. Everything lines up without a single pixel nudge.&quot;,&quot;line_height&quot;:1.5}" svgwriter:hash="89e598cb42621b7c">
+      <g transform="translate(2.25 767.6953)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:1056,&quot;gap&quot;:56,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="ff495403b9e053f3">
+        <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:32}" svgwriter:hash="6489d0b74d9efd36">
+          <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" svgwriter:hash="c7d49ea2f705d4f3">
+            <g font-size="18" transform="translate(0.75 0.75)" svgwriter:component="callout" svgwriter:bases="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:26,&quot;fill&quot;:&quot;quote&quot;,&quot;corner_radius&quot;:20,&quot;tail&quot;:&quot;bottom-left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[40,18]}}" svgwriter:hash="4ef9c80feb96d25b">
+              <path d="M0 20 A20 20 0 0 1 20 0 L490.5 0 A20 20 0 0 1 510.5 20 L510.5 86 A20 20 0 0 1 490.5 106 L55.9 106 L40 124 L24.1 106 L20 106 A20 20 0 0 1 0 86 Z" class="role-quote"/>
+              <g style="font-size:18px" class="role-text" transform="translate(26 26)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:458.5,&quot;text&quot;:&quot;It replaced three tools in our design review. Everything lines up without a single pixel nudge.&quot;,&quot;line_height&quot;:1.5}" svgwriter:hash="89e598cb42621b7c">
                 <text><tspan x="0" y="20.0259">It replaced three tools in our design review. Everything</tspan><tspan x="0" y="47.0259">lines up without a single pixel nudge.</tspan></text>
               </g>
             </g>
             <text style="font-size:16px;font-weight:bold" class="role-caption" transform="translate(0 154.8594)">Ana Ruiz, design lead</text>
           </g>
-          <g transform="translate(545.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" svgwriter:hash="de97e10b84d583e3">
-            <g font-size="18" transform="translate(0.75 0.75)" svgwriter:component="callout" svgwriter:bases="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:26,&quot;fill&quot;:&quot;quote&quot;,&quot;corner_radius&quot;:20,&quot;tail&quot;:&quot;bottom-left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[40,18]}}" svgwriter:hash="9f90dc8e149d66eb">
-              <path d="M0 20 A20 20 0 0 1 20 0 L492 0 A20 20 0 0 1 512 20 L512 86 A20 20 0 0 1 492 106 L55.9 106 L40 124 L24.1 106 L20 106 A20 20 0 0 1 0 86 Z" class="role-quote"/>
-              <g style="font-size:18px" class="role-text" transform="translate(26 26)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:460.0,&quot;text&quot;:&quot;We rebuilt the whole brand kit in an afternoon, and it exports to every format we need.&quot;,&quot;line_height&quot;:1.5}" svgwriter:hash="2387f9fa5b206e88">
+          <g transform="translate(544)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" svgwriter:hash="bf4b8ddb303dd06f">
+            <g font-size="18" transform="translate(0.75 0.75)" svgwriter:component="callout" svgwriter:bases="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:26,&quot;fill&quot;:&quot;quote&quot;,&quot;corner_radius&quot;:20,&quot;tail&quot;:&quot;bottom-left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[40,18]}}" svgwriter:hash="a311ce212f0f9482">
+              <path d="M0 20 A20 20 0 0 1 20 0 L490.5 0 A20 20 0 0 1 510.5 20 L510.5 86 A20 20 0 0 1 490.5 106 L55.9 106 L40 124 L24.1 106 L20 106 A20 20 0 0 1 0 86 Z" class="role-quote"/>
+              <g style="font-size:18px" class="role-text" transform="translate(26 26)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:458.5,&quot;text&quot;:&quot;We rebuilt the whole brand kit in an afternoon, and it exports to every format we need.&quot;,&quot;line_height&quot;:1.5}" svgwriter:hash="2387f9fa5b206e88">
                 <text><tspan x="0" y="20.0259">We rebuilt the whole brand kit in an afternoon, and it</tspan><tspan x="0" y="47.0259">exports to every format we need.</tspan></text>
               </g>
             </g>
@@ -247,7 +247,7 @@
         </g>
       </g>
     </g>
-    <g transform="translate(72 1896.0156)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1056,&quot;gap&quot;:28,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="6420a78d37fc0154">
+    <g transform="translate(72 1896.0156)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1056,&quot;gap&quot;:28,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="5bbef38b33e91d1e">
       <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:80}" svgwriter:hash="4ca089ad795720a8">
         <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" svgwriter:hash="c90b1ae810e888db">
           <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Product</text>
@@ -304,7 +304,7 @@
           </g>
         </g>
       </g>
-      <line x1="0" y1="0" x2="1056" y2="0" class="role-rule" transform="translate(0.75 137.8203)"/>
+      <line x1="0" y1="0" x2="1056" y2="0" class="role-rule" transform="translate(0 137.8203)"/>
       <a xlink:href="https://example.org" target="_top" transform="translate(-0.123 176.7559)">
         <text style="font-size:14px" class="role-caption">© 2026 Driftwell, Inc. A made-up product for a demo.</text>
       </a>

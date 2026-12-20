@@ -465,6 +465,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">transform_points</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">HiddenFaces</span><span class="p">,</span> <span class="n">Point3DLike</span><span class="p">,</span> <span class="n">Visibility3D</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.camera</span><span class="w"> </span><span class="kn">import</span> <span class="n">Camera</span>
@@ -511,13 +513,17 @@
 <span class="sd">    seam : float, optional</span>
 <span class="sd">        Width in user units of the same-color stroke around opaque faces that hides hairline gaps</span>
 <span class="sd">        between neighbors; 0 for none. See-through faces never get it. Defaults to 0.25.</span>
+<span class="sd">    fit : bool, Node or list of Node, optional</span>
+<span class="sd">        Move the camera before drawing so the world (``True``) or the given nodes fill the view, looking the</span>
+<span class="sd">        same way it does (see :meth:`Camera.fit_to &lt;svgwriter.scene3d.Camera.fit_to&gt;`; it changes the camera).</span>
+<span class="sd">        Defaults to False.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Presentation, core and other SVG attributes of the group in Python spelling (``id``, ``opacity``...).</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the size is not positive, the seam is negative or a mode is unknown.</span>
+<span class="sd">        If the size is not positive, the seam is negative, a mode is unknown, or `fit` finds nothing to frame.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -536,6 +542,13 @@
 <span class="sd">    &gt;&gt;&gt; filled.bbox</span>
 <span class="sd">    BBox(x=0.0, y=0.0, width=200.0, height=150.0)</span>
 
+<span class="sd">    ``fit=True`` frames the world from the camera's direction, however far away it stood:</span>
+
+<span class="sd">    &gt;&gt;&gt; far = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=40)</span>
+<span class="sd">    &gt;&gt;&gt; framed = scene3d.View3D(world, far, width=200, height=150, fit=True)</span>
+<span class="sd">    &gt;&gt;&gt; round(framed.bbox.height)   # 150 less the 5% margin above and below</span>
+<span class="sd">    135</span>
+
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
 <span class="sd">    A saved file keeps the world, the camera and the options next to the face paths, so opening it gives</span>
@@ -552,7 +565,7 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">:</span> <span class="n">Node</span><span class="p">,</span> <span class="n">camera</span><span class="p">:</span> <span class="n">Camera</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_WIDTH</span><span class="p">,</span>
                  <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_HEIGHT</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">visibility</span><span class="p">:</span> <span class="n">Visibility3D</span> <span class="o">=</span> <span class="s2">"exact"</span><span class="p">,</span> <span class="n">hidden</span><span class="p">:</span> <span class="n">HiddenFaces</span> <span class="o">=</span> <span class="s2">"drop"</span><span class="p">,</span> <span class="n">seam</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SEAM_WIDTH</span><span class="p">,</span>
-                 <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">fit</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Node</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_modes</span><span class="p">,</span> <span class="n">render</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.render.emit</span><span class="w"> </span><span class="kn">import</span> <span class="n">face_path</span>
 
@@ -562,6 +575,8 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">seam</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"seam is a width of 0 or more, got </span><span class="si">{</span><span class="n">seam</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">check_modes</span><span class="p">(</span><span class="n">visibility</span><span class="p">,</span> <span class="n">hidden</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span>
+            <span class="n">camera</span><span class="o">.</span><span class="n">fit_to</span><span class="p">(</span><span class="n">world</span> <span class="k">if</span> <span class="n">fit</span> <span class="ow">is</span> <span class="kc">True</span> <span class="k">else</span> <span class="n">fit</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="n">across</span> <span class="o">/</span> <span class="n">down</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">paint</span> <span class="o">=</span> <span class="n">background</span> <span class="k">if</span> <span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="s2">"background"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">faces</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">visibility</span><span class="o">=</span><span class="n">visibility</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="n">hidden</span><span class="p">,</span> <span class="n">seam</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">seam</span><span class="p">))</span>

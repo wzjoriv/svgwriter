@@ -836,8 +836,8 @@ Objects panel) matches is returned.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.Document.add">
-<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a></span></span><a class="headerlink" href="#svgwriter.Document.add" title="Link to this definition">¶</a></dt>
-<dd><p>Add <em>element</em> at the insertion point and return it.</p>
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#svgwriter.Document.add" title="Link to this definition">¶</a></dt>
+<dd><p>Add elements at the insertion point and return them.</p>
 <p>Python objects go through <code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code>: matplotlib figures and objects with
 <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (plots, diagrams, formulas) are parsed and added as a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> holding their
 <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, so they can be moved and scaled like any group; graphs are drawn; PIL images, numpy
@@ -845,19 +845,22 @@ arrays and <code class="docutils literal notranslate"><span class="pre">_repr_pn
 <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> its drawing. A converter of your own adds more.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – The element, or an object a converter reads.</p>
+<dd class="field-odd"><p><strong>*elements</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) – The elements, or objects a converter reads, in order.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Element</em> – The added element; a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> when a foreign object was converted.</p>
+<dd class="field-even"><p><em>Element or list of Element</em> – The added element for one (a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> when a foreign object was converted), or a list
+of the added elements for several.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If a <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> object returns no SVG.</p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If no element is given, or a <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> object returns no SVG.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
 <dt><a class="reference internal" href="#svgwriter.Document.define" title="svgwriter.Document.define"><code class="xref py py-obj docutils literal notranslate"><span class="pre">define</span></code></a></dt><dd><p>Add to <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> instead.</p>
+</dd>
+<dt><a class="reference internal" href="#svgwriter.Document.add_all" title="svgwriter.Document.add_all"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_all</span></code></a></dt><dd><p>Add the elements of an iterable.</p>
 </dd>
 </dl>
 </div>
@@ -867,6 +870,8 @@ arrays and <code class="docutils literal notranslate"><span class="pre">_repr_pn
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rect</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rect</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="n">doc</span><span class="o">.</span><span class="n">root</span>
 <span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+<span class="go">2</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">

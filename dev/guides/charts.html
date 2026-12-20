@@ -560,7 +560,9 @@ index as <code class="docutils literal notranslate"><span class="pre">labels</sp
 <p>Value axes put ticks on nice numbers: steps of 1, 2, 2.5 or 5 times a power of ten, about <code class="docutils literal notranslate"><span class="pre">ticks=</span></code> of them,
 with the ends rounded out to a tick. Bar and area charts always include zero; big numbers are written short
 (<code class="docutils literal notranslate"><span class="pre">25k</span></code>, <code class="docutils literal notranslate"><span class="pre">1.5M</span></code>). A log axis puts ticks on powers of ten. Category labels too wide to sit side by side
-slant, and the plot makes room for them.</p>
+slant, and the plot makes room for them; labels too close to read, level or slanted, are thinned to every
+n-th category. <code class="docutils literal notranslate"><span class="pre">label_every=</span></code> sets the step yourself (<code class="docutils literal notranslate"><span class="pre">label_every=3</span></code> labels every third hour), on <code class="docutils literal notranslate"><span class="pre">Bar</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Line</span></code>, <code class="docutils literal notranslate"><span class="pre">Area</span></code>, a category <code class="docutils literal notranslate"><span class="pre">Scatter</span></code>, a <code class="docutils literal notranslate"><span class="pre">Plot</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.charts.Axis</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">svg.charts.Axis</span></code> draws an axis on its own, for diagrams of your own:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
