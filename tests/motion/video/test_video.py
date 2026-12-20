@@ -204,7 +204,7 @@ class TestEncoding:
         target = Grow().save(tmp_path / "grow.gif")
         footage = svg.video.Footage(target)
         assert len(footage) == 3 and footage.width == 16
-        assert (footage[-1]._rgba()[..., 1] < 0.5).sum() > (footage[0]._rgba()[..., 1] < 0.5).sum()
+        assert (footage[-1].to_array(mode="rgba")[..., 1] < 0.5).sum() > (footage[0].to_array(mode="rgba")[..., 1] < 0.5).sum()
 
     def test_document_saves_video_through_the_formats(self, tmp_path: Path) -> None:
         doc = _doc()

@@ -17,10 +17,11 @@ if TYPE_CHECKING:
     from ._pixels import Pixels
 
     PixelSpace: TypeAlias = ColorSpaceName | Literal["cmyk"]
+    PixelMode: TypeAlias = Literal["rgba", "rgb", "la", "l"]
 else:
     np = lazy_numpy(globals())
 
-__all__ = ["PixelArrays", "PixelSpace"]
+__all__ = ["PixelArrays", "PixelMode", "PixelSpace"]
 
 
 class PixelArrays:
@@ -161,7 +162,7 @@ class PixelArrays:
         return cast("Pixels", cls(np.ascontiguousarray(color), _compact_alpha(embedded)))
 
     def to_array(self, space: PixelSpace | None = None, *, alpha: bool = False, profile: bytes | None = None,
-                 channel: str | None = None) -> np.ndarray:
+                 channel: str | None = None, mode: PixelMode | None = None) -> np.ndarray:
         """Read the pixels back as an array in a color space.
 
         Parameters
@@ -178,6 +179,11 @@ class PixelArrays:
             Return just this channel as an ``(H, W)`` plane, by name and in any case: ``"k"`` for CMYK, ``"l"`` or
             ``"lightness"`` for OKLCH, an ink such as ``"PANTONE 185 C"`` for an nCLR `profile`. Defaults to None,
             all channels.
+        mode : {"rgba", "rgb", "la", "l"}, optional
+            Return sRGB in exactly these channels, in any case: color and alpha (``"rgba"``), color
+            (``"rgb"``), grey and alpha (``"la"``) or grey (``"l"``). Gray is a gray source's own channel,
+            else the perceived (OKLab) lightness; missing alpha reads as 1 and a gray source repeats into
+            ``"rgb"``. Defaults to None, the pixels' own channels. Excludes `space`, `alpha`, `profile` and `channel`.
 
         Returns
         -------
@@ -188,7 +194,7 @@ class PixelArrays:
         Raises
         ------
         ValueError
-            If the space or profile is unknown.
+            If the space, profile or mode is unknown, or `mode` is combined with another selector.
         KeyError
             If `channel` is not a channel of the space; the message lists the names.
 
@@ -203,7 +209,15 @@ class PixelArrays:
         [[[0.  1.  1.  0.  0.5]]]
         >>> print(px.to_array("cmyk", channel="k").round(2))
         [[0.]]
+        >>> svg.Pixels.from_array([[0.25]]).to_array(mode="RGBA").tolist()
+        [[[0.25, 0.25, 0.25, 1.0]]]
+        >>> svg.Pixels.from_array([[[1.0, 0.0, 0.0]]], alpha=0.5).to_array(mode="la").round(2).tolist()
+        [[[0.63, 0.5]]]
         """
+        if mode is not None:
+            if space is not None or alpha or profile is not None or channel is not None:
+                raise ValueError("mode cannot be combined with space, alpha, profile or channel")
+            return self._layout(mode)
         from ...color import space_of
 
         own = self._space
@@ -225,6 +239,20 @@ class PixelArrays:
             return values
         plane = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), values.shape[:2] + (1,))
         return np.concatenate([values, plane], axis=2)
+
+    def _layout(self, mode: str) -> np.ndarray:
+        name = str(mode).lower()
+        if name not in ("rgba", "rgb", "la", "l"):
+            raise ValueError(f"mode must be 'rgba', 'rgb', 'la' or 'l', got {mode!r}")
+        if name in ("rgba", "rgb"):
+            rgba = self.rgba()
+            return rgba if name == "rgba" else np.ascontiguousarray(rgba[..., :3])
+        own = self._space == SRGB_SPACE and self._raw().shape[2] == 1
+        grey = self._raw() if own else self.grayscale()._raw()
+        if name == "l":
+            return np.array(grey, dtype=np.float32)
+        plane = np.broadcast_to(np.asarray(self.alpha, dtype=np.float32), grey.shape[:2] + (1,))
+        return np.concatenate([grey, plane], axis=2)
 
     def grayscale(self) -> Pixels:
         """The gray of the same perceived lightness, pixel by pixel, as one channel.

@@ -54,7 +54,7 @@ def test_display_p3_converts_the_pixels_and_embeds_the_profile(name):
 
 def test_a_p3_png_reads_back_as_the_same_srgb_color():
     doc = formats.reader(".png").read(red().export("png", icc="display-p3"))
-    pixels = np.asarray(doc[0]._rgba())
+    pixels = np.asarray(doc[0].to_array(mode="rgba"))
     assert pixels[0, 0, :3] * 255 == pytest.approx([255, 0, 0], abs=3)
 
 
