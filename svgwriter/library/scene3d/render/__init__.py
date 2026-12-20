@@ -36,7 +36,7 @@ if TYPE_CHECKING:
     from ..world import Node
     from .emit import Face
 
-__all__ = ["VISIBILITY_MODES", "HIDDEN_MODES", "render"]
+__all__ = ["VISIBILITY_MODES", "HIDDEN_MODES", "render", "to_viewport"]
 
 VISIBILITY_MODES = ("exact", "sort")
 HIDDEN_MODES = ("drop", "keep")
@@ -158,7 +158,7 @@ def render(root: Node, camera: Camera, width: float, height: float, *, visibilit
         fragments = fragments.take(paint_order(np.stack([farthest, centre], axis=-1)))
     if not len(fragments):
         return []
-    flat = Polygons(_to_viewport(fragments.points, camera, aspect, width, height), fragments.counts, fragments.source)
+    flat = Polygons(to_viewport(fragments.points, camera, aspect, width, height), fragments.counts, fragments.source)
     pieces = np.bincount(flat.source, minlength=total)
     if hidden == "drop":
         from .occlusion import hidden as covered
@@ -228,7 +228,35 @@ def _perspective(camera: Camera) -> bool:
     return isinstance(camera, PerspectiveCamera)
 
 
-def _to_viewport(points: np.ndarray, camera: Camera, aspect: float, width: float, height: float) -> np.ndarray:
+def to_viewport(points: np.ndarray, camera: Camera, aspect: float, width: float, height: float) -> np.ndarray:
+    """Project camera-space points onto a *width* by *height* viewport, y down.
+
+    Parameters
+    ----------
+    points : numpy.ndarray
+        Points in the camera's space, shape (N, 3).
+    camera : Camera
+        The camera that projects them.
+    aspect : float
+        The viewport's width divided by its height.
+    width : float
+        The viewport width in user units.
+    height : float
+        The viewport height in user units.
+
+    Returns
+    -------
+    numpy.ndarray
+        Viewport points, shape (N, 2).
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from svgwriter.library.scene3d.camera import OrthographicCamera
+    >>> from svgwriter.library.scene3d.render import to_viewport
+    >>> to_viewport(np.zeros((1, 3)), OrthographicCamera(), 1.0, 100, 100).tolist()
+    [[50.0, 50.0]]
+    """
     flat = camera.project(points, aspect)
     return np.stack([(flat[:, 0] + 1.0) / 2.0 * width, (1.0 - flat[:, 1]) / 2.0 * height], axis=-1)
 
@@ -241,6 +269,6 @@ def _whole_faces(world: Polygons, sources: list[int], view: np.ndarray, camera: 
     faces = world.take(np.array(sources))
     faces = clip(Polygons(transform_points(view, faces.points), faces.counts, faces.source), view_planes(camera, aspect),
                  epsilon)
-    points = _to_viewport(faces.points, camera, aspect, width, height)
+    points = to_viewport(faces.points, camera, aspect, width, height)
     outlines = np.split(points, np.cumsum(faces.counts)[:-1]) if len(faces) else []
     return dict(zip(faces.source.tolist(), outlines, strict=True))

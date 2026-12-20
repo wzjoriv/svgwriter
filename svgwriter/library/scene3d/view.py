@@ -256,11 +256,11 @@ class View3D(Group):
         Point(x=110.0, y=50.0)
         """
         from ._math import as_point_3d
-        from .render import _to_viewport
+        from .render import to_viewport
 
         across, down = self._size
         eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), as_point_3d(point)[None])
-        x, y = _to_viewport(eye, self._camera, across / down, across, down)[0]
+        x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
         return self.matrix.map(float(x), float(y))
 
 
