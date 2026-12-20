@@ -1,14 +1,59 @@
-# Lava-lamp colours on a soft dark ground: white ink on a violet button, and a white glint.
 name = "hero-banner"
 extends = "dark"
 
 [palette]
 background = "#1a1033"
+foreground = "#f5f1ff"
+muted = "#b9aedb"
 primary = "#ff5d8f"
 secondary = "#ffb347"
 accent = "#7c5cff"
-glint = "#ffffff"      # the highlight on the large blob
-on_accent = "#ffffff"  # the button label; readable() picks black on this violet by a hair, white reads better
+surface = "#271a4a"
+border = "#3d2d6b"
+light = "#ffffff"
+on_light = "#1a1033"
+glint = "#ffffff"
+on_accent = "#ffffff"
+series_1 = "#ffb347"
+
+[fonts]
+family = "Helvetica, Arial, sans-serif"
+
+[fonts.sizes]
+title = 58
+subtitle = 20
+heading = 28
+text = 17
+caption = 16
+
+[roles.title]
+stroke = "none"
+fill = "{palette.foreground}"
+
+[roles.subtitle]
+stroke = "none"
+fill = "{palette.muted}"
+
+[roles.heading]
+stroke = "none"
+fill = "{palette.foreground}"
+
+[roles.text]
+stroke = "none"
+fill = "{palette.muted}"
+
+[roles.caption]
+stroke = "none"
+fill = "{palette.muted}"
+
+[roles.link]
+fill = "{palette.secondary}"
+
+[roles."nav.link"]
+fill = "{palette.muted}"
+
+[roles.logo]
+fill = "{palette.primary}"
 
 [roles.button]
 fill = "{palette.accent}"
@@ -17,6 +62,59 @@ stroke = "none"
 [roles."button.label"]
 fill = "{palette.on_accent}"
 
+[roles."button.small"]
+fill = "{palette.primary}"
+stroke = "none"
+
+[roles."button.small.label"]
+fill = "{palette.on_accent}"
+
+[roles."button.light"]
+fill = "{palette.light}"
+stroke = "none"
+
+[roles."button.light.label"]
+fill = "{palette.on_light}"
+
 [roles.glint]
 fill = "{palette.glint}"
 opacity = 0.35
+
+[roles.card]
+fill = "{palette.surface}"
+stroke = "{palette.border}"
+stroke-width = 1.5
+
+[roles.badge]
+fill = "{palette.accent}"
+stroke = "none"
+
+[roles.icon]
+stroke = "{palette.light}"
+stroke-width = 2.5
+stroke-linecap = "round"
+stroke-linejoin = "round"
+
+[roles.panel]
+fill = "{palette.surface}"
+stroke = "{palette.border}"
+stroke-width = 1.5
+
+[roles.stat]
+stroke = "none"
+fill = "{palette.secondary}"
+
+[roles.quote]
+fill = "{palette.surface}"
+stroke = "{palette.border}"
+stroke-width = 1.5
+
+[roles.band]
+fill = "{palette.accent}"
+
+[roles."band.title"]
+fill = "{palette.on_accent}"
+
+[roles.rule]
+stroke = "{palette.border}"
+stroke-width = 1.5

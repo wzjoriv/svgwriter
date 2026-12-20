@@ -1,6 +1,12 @@
-"""The parts of the banner: the goo of blobs with its glint, and the hero's words."""
+"""The parts of the home page: the nav bar, the hero with its goo, the features, the numbers, the words of
+others and the footer."""
 
+from .features import features
+from .footer import footer
 from .goo import glint, goo
-from .hero_copy import cta_button, headline_block
+from .hero import cta_button, hero_copy
+from .nav import nav
+from .stats import stats
+from .testimonials import testimonials
 
-__all__ = ["cta_button", "glint", "goo", "headline_block"]
+__all__ = ["cta_button", "features", "footer", "glint", "goo", "hero_copy", "nav", "stats", "testimonials"]
