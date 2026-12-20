@@ -73,7 +73,7 @@ def _frames(exporter: Format, document: Document | Sequence[Document], seconds: 
         if not document:
             raise ValueError("no documents to export")
         if not exporter.multipage:
-            several = ", ".join(name for name in FORMATS.writers() if FORMATS.get(name).multipage)
+            several = ", ".join(sorted(name for name in FORMATS.writers() if FORMATS.get(name).multipage))
             raise ValueError(f"the {exporter.name} format holds one document; save or export each on its own, "
                              f"or several to one file of a multi-page format: {several}")
         return [page.snapshot(seconds) if seconds is not None else page for page in document]
