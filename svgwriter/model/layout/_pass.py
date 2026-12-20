@@ -112,7 +112,9 @@ def settle(root: Element) -> None:
 
 
 def _arrange(root: Element) -> None:
-    with layout_pass():
+    from ..._internal._typography._embedded import document_fonts
+
+    with layout_pass(), document_fonts(root.root):
         for element in root.iter():
             if getattr(type(element), "_arranges_children", False):
                 cast("Any", element).settle()
