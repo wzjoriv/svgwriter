@@ -90,10 +90,10 @@ class TestPresets:
         assert all("#123456" in path.read_text(encoding="utf-8").lower() for path in written if path.suffix == ".svg")
 
     def test_fonts_are_registered(self, tmp_path: Path) -> None:
-        from tests.ops.test_fonts import _box_font
+        from tests.conftest import box_font
 
         project = svg.Project.new(tmp_path / "typed")
-        (project.root / "assets" / "fonts" / "box.ttf").write_bytes(_box_font("ProjectBoxTest"))
+        (project.root / "assets" / "fonts" / "box.ttf").write_bytes(box_font("ProjectBoxTest"))
         project.build(["svg"])
         assert "ProjectBoxTest" in svg.registry.font
 
