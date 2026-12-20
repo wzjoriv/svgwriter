@@ -1,0 +1,11 @@
+# The poster after dark.
+name = "beach-cleanup-night"
+extends = "theme.toml"
+
+[palette]
+background = "#0f1b24"
+foreground = "#eef2f4"
+muted = "#9fb0b8"
+border = "#33505f"
+sand = "#3a372b"
+trail = "#f2c14e"

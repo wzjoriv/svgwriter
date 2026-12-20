@@ -1,0 +1,13 @@
+# The poster in mint and green.
+name = "beach-cleanup-mint"
+extends = "theme.toml"
+
+[palette]
+background = "#eaf6ef"
+foreground = "#17342a"
+muted = "#58786a"
+border = "#b6d6c4"
+primary = "#1b7f5c"
+secondary = "#d9822b"
+accent = "#f2c14e"
+sand = "#e3e8c4"

@@ -1,21 +1,19 @@
-"""The invitation itself: the title block on the sky and the date panel under it."""
+"""The invitation itself: the kicker, title and tagline on the sky, and the date panel under them."""
 
 import svgwriter as svg
 
 
-def header(title: str, *, date: str, time: str, place: str, x: float, width: float,
-           display: svg.Typeface, family: svg.Typeface) -> svg.Group:
-    """The kicker, *title* and tagline at *x* mm, then a panel *width* mm wide with the date, time and place."""
-    group = svg.Group()
-    group += svg.text("YOU'RE INVITED", x=x + 1, y=26, font_family=family, font_size=4.5, letter_spacing=2.2,
+def header(title: str, *, date: str, time: str, place: str, display: svg.Typeface,
+           family: svg.Typeface) -> svg.VStack:
+    """A column of the kicker, *title*, tagline and a panel holding the date, time and place."""
+    kicker = svg.text("YOU'RE INVITED", font_family=family, font_size=4.5, letter_spacing=1.1,
                       font_weight="bold").as_role("on_photo")
-    group += svg.text(title, x=x, y=50, font_family=display, font_style="italic").as_role("title")
-    group += svg.text("Help keep our coast clean. All ages welcome.", x=x + 1, y=62,
-                      font_family=family).as_role("subtitle", "on_photo")
-    when = svg.rect(x, 70, width, 18).as_role("panel")
-    when.interact.hover(opacity=0.9)
-    group += when
-    group += svg.text(f"{date}  ·  {time}", x=x + 5, y=78, font_family=family,
-                      font_weight="bold").as_role("subtitle", "on_photo")
-    group += svg.text(place, x=x + 5, y=84.5, font_family=family).as_role("caption", "on_photo")
-    return group
+    heading = svg.text(title, font_family=display, font_style="italic",
+                       font_variant_ligatures="normal").as_role("title")
+    tagline = svg.text("Help keep our coast clean. All ages welcome.", font_family=family).as_role(
+        "subtitle", "on_photo")
+    when = svg.text(f"{date}  ·  {time}", font_family=family, font_weight="bold").as_role("subtitle", "on_photo")
+    where = svg.text(place, font_family=family).as_role("caption", "on_photo")
+    panel = svg.VStack(when, where, gap=2, padding=(5, 6), fill="panel", corner_radius=3)
+    panel.interact.hover(opacity=0.9)
+    return svg.VStack(kicker, heading, tagline, panel, gap=4, padding=(0, 1))

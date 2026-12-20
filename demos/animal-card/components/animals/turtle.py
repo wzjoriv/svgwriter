@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a turtle from the side: a domed shell with plates, a round head, short legs and a tail."""
     shell, rim, plate, skin = "#16a34a", "#15803d", "#4ade80", "#86efac"
     for x in (26, 48, 70):

@@ -13,4 +13,4 @@ def schedule(width: float, *, family: svg.Typeface, gap: float) -> svg.Grid:
     for row in rows:
         cells += [svg.text(row["time"], font_family=family, font_weight="bold").as_role("text"),
                   svg.text(row["activity"], font_family=family).as_role("text")]
-    return svg.Grid(*cells, columns=["1fr", "4fr"], gap=(gap, 0), width=width, align="start")
+    return svg.Grid(*cells, columns=["auto", "1fr"], gap=(8, gap), width=width, align="start")

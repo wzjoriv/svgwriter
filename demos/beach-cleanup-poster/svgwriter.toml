@@ -5,6 +5,12 @@ entry = "main:poster"
 size = "a4"               # 210 x 297 mm; every coordinate in main.py is a millimetre
 theme = "theme.toml"
 
+[themes]
+day = "theme.toml"
+night = "theme-night.toml"
+blueprint = "theme-blueprint.toml"
+mint = "theme-mint.toml"
+
 [outputs]
 formats = ["pdf", "png", "svg"]
 png = { dpi = 300, expected_losses = ["hover", "links"] }   # a print has no hover or clicks
@@ -14,6 +20,6 @@ pdf = { expected_losses = ["hover"] }
 [tool.demo-notebooks]
 stills = [
     {theme = "night"},
-    {theme = "mint", title = "Dune Planting", date = "Sunday 5 April 2026"},
-    {hue = 120, time = "14:00 – 17:00"},
+    {theme = "mint", title = "Dune Planting", date = "Sunday, April 5, 2026"},
+    {hue = 120, time = "2:00 pm – 5:00 pm"},
 ]

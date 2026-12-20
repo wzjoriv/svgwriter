@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK, WHITE
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a penguin: a black body with a white front, flippers, an orange beak and feet."""
     orange = "#f59e0b"
     for x in (48, 72):

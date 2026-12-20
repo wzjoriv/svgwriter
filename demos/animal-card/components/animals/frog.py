@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK, WHITE
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a frog's face: a wide green head, two bulging eyes, rosy cheeks and a long smile."""
     green, light = "#22c55e", "#bbf7d0"
     for x in (34, 86):

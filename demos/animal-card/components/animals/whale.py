@@ -5,7 +5,7 @@ import svgwriter as svg
 from ._colors import INK
 
 
-def draw(doc: svg.Document) -> None:
+def draw(doc: svg.Group) -> None:
     """Draw a whale from the side: a round blue body, a pale belly, a tail fluke and a spout."""
     blue, belly, spray = "#3b82f6", "#bfdbfe", "#93c5fd"
     doc.path("M8 72 Q10 34 56 34 Q96 34 102 64 L118 48 L114 70 L118 92 L102 78 Q94 100 56 100 Q8 100 8 72 Z",
