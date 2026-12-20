@@ -311,6 +311,8 @@ svg.registry.size.unregister("poster-50x70")
 `svg.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
 (`svg.sizes.slide_16_9`, `svg.sizes.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
 turn it. `Document(size=...)`, `Scene.size` and a project's `size` take a name or a `PageSize`.
+`svg.sizes.list()` lists them, as above; `svg.registry.size.unregister(name)` removes yours, and packages ship sizes
+through the `svgwriter.size` entry-point group (see [Write an extension](extending/packages.md)).
 
 | Kind | Names |
 |---|---|
