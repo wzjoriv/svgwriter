@@ -9,12 +9,9 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+from tests.library.charts._helpers import texts
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr"]
-
-
-def _texts(element: svg.Element) -> list[str]:
-    return [text.text_content for text in element.find_all("text")]
 
 
 def _combo(**options: Any) -> svg.charts.Plot:
@@ -26,15 +23,15 @@ def _combo(**options: Any) -> svg.charts.Plot:
 def test_layers_share_merged_value_and_category_axes() -> None:
     plot = svg.charts.Plot(svg.charts.Line([1, 2, 3], labels=["a", "b", "c"]),
                            svg.charts.Line([10, 20], labels=["c", "d"]))
-    ticks = _texts(plot.parts.x_axis)
+    ticks = texts(plot.parts.x_axis)
     assert ticks == ["a", "b", "c", "d"]
-    assert "20" in _texts(plot.parts.y_axis)
+    assert "20" in texts(plot.parts.y_axis)
 
 
 def test_numeric_layers_take_the_widest_range() -> None:
     plot = svg.charts.Plot(svg.charts.Scatter([0, 1], [0, 1]), svg.charts.Line([5, 50], x=[2, 9]))
-    assert "50" in _texts(plot.parts.y_axis)
-    assert _texts(plot.parts.x_axis)[0] == "0"
+    assert "50" in texts(plot.parts.y_axis)
+    assert texts(plot.parts.x_axis)[0] == "0"
 
 
 def test_later_layers_take_the_next_series_colours() -> None:
@@ -58,16 +55,16 @@ def test_right_axis_by_layer_or_position() -> None:
     rate = svg.charts.Line({"rate": [0.1, 0.3, 0.2, 0.4]}, labels=MONTHS)
     plot = svg.charts.Plot(bars, rate, right=rate, right_label="Rate")
     assert plot.right == [1]
-    assert "Rate" in _texts(plot.parts.right_axis)
-    assert "0.4" in _texts(plot.parts.right_axis)
-    assert "0.4" not in _texts(plot.parts.y_axis)
+    assert "Rate" in texts(plot.parts.right_axis)
+    assert "0.4" in texts(plot.parts.right_axis)
+    assert "0.4" not in texts(plot.parts.y_axis)
     assert "right_axis" not in _combo().parts
 
 
 def test_plot_options_override_the_layers() -> None:
     plot = _combo(y_label="Orders", y_range=(0, 20), ticks=4)
-    assert "Orders" in _texts(plot.parts.y_axis)
-    assert _texts(plot.parts.y_axis)[-2] == "20"
+    assert "Orders" in texts(plot.parts.y_axis)
+    assert texts(plot.parts.y_axis)[-2] == "20"
 
 
 def test_saves_and_reopens_as_a_plot() -> None:
@@ -80,13 +77,13 @@ def test_saves_and_reopens_as_a_plot() -> None:
     assert type(again) is svg.charts.Plot
     assert again.series_names() == ["orders", "rate"]
     assert again.right == [1]
-    assert _texts(again) == _texts(plot)
+    assert texts(again) == texts(plot)
 
 
 def test_setting_a_parameter_redraws() -> None:
     plot = _combo()
     plot.layers = [svg.charts.Line([1, 2, 3, 99])]
-    assert "100" in _texts(plot.parts.y_axis)
+    assert "100" in texts(plot.parts.y_axis)
 
 
 def test_many_points_stay_one_batch() -> None:
@@ -129,7 +126,7 @@ def test_share_joins_category_axes_in_first_seen_order() -> None:
     first = svg.charts.Bar([1, 2], labels=["a", "b"])
     panels = svg.charts.share(first, svg.charts.Bar([5, 1], labels=["c", "a"]))
     assert [panel.x_range for panel in panels] == [["a", "b", "c"], ["a", "b", "c"]]
-    assert [_texts(panel.parts.x_axis) for panel in panels] == [["a", "b", "c"]] * 2
+    assert [texts(panel.parts.x_axis) for panel in panels] == [["a", "b", "c"]] * 2
     assert panels[0].y_range == panels[1].y_range
     assert first.plot is None and panels[0].layers[0] is not first
 
@@ -140,7 +137,7 @@ def test_layers_are_children_and_redraw_the_plot() -> None:
     assert line.plot is plot and line.parent is plot.parts.series
     assert line.find("text") is None
     line.data = [1, 30, 2]
-    assert "30" in _texts(plot.parts.y_axis)
+    assert "30" in texts(plot.parts.y_axis)
     assert plot.parts.series[0] is line
 
 
@@ -166,7 +163,7 @@ def test_a_cloned_plot_holds_its_own_layers() -> None:
     copy.layers[1].data = {"rate": [9, 9, 9, 9]}
     assert copy.layers[1].plot is copy and copy.layers[1].parent is copy.parts.series
     assert plot.layers[1].data == {"rate": [0.1, 0.3, 0.2, 0.4]}
-    assert "9" not in _texts(plot)
+    assert "9" not in texts(plot)
 
 
 def test_legend_keeps_a_layers_highlight() -> None:

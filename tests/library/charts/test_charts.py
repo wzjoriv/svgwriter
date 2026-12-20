@@ -9,6 +9,7 @@ import pytest
 
 import svgwriter as svg
 from svgwriter.library.charts._scale import format_tick, nice_ticks
+from tests.library.charts._helpers import texts
 
 SERIES = {"North": [4, 7, 5], "South": [6, 3, 8]}
 LABELS = ["Q1", "Q2", "Q3"]
@@ -28,10 +29,6 @@ KINDS = {
 }
 
 
-def _texts(element: svg.Element) -> list[str]:
-    return [text.text_content for text in element.find_all("text")]
-
-
 @pytest.mark.parametrize("kind", KINDS)
 def test_every_kind_saves_and_reopens_with_the_same_parameters(kind: str) -> None:
     chart = KINDS[kind]()
@@ -42,7 +39,7 @@ def test_every_kind_saves_and_reopens_with_the_same_parameters(kind: str) -> Non
         again = svg.Document.from_string(doc.to_string())[0]
     assert type(again) is type(chart)
     assert again.to_params() == chart.to_params() or kind == "scatter"
-    assert _texts(again) == _texts(chart)
+    assert texts(again) == texts(chart)
 
 
 def test_charts_are_listed_with_examples_on_the_swatch_sheet() -> None:
@@ -59,8 +56,8 @@ def test_charts_are_listed_with_examples_on_the_swatch_sheet() -> None:
 ])
 def test_one_series_from_lists_arrays_and_dicts(data: object) -> None:
     chart = svg.charts.Bar(data, labels=None if isinstance(data, dict) else LABELS, values=True)
-    assert _texts(chart)[-3:] == ["4", "7", "5"]
-    assert "Q2" in _texts(chart)
+    assert texts(chart)[-3:] == ["4", "7", "5"]
+    assert "Q2" in texts(chart)
 
 
 def test_several_series_from_dicts_and_2d_arrays() -> None:
@@ -88,8 +85,8 @@ def test_nice_ticks_and_short_labels() -> None:
 
 
 def test_bars_start_at_zero_and_axes_can_be_log() -> None:
-    assert _texts(svg.charts.Bar([50, 60, 70], labels=LABELS))[3:5] == ["0", "20"]
-    labels = _texts(svg.charts.Line([1, 80, 5000], value_scale="log", labels=LABELS))
+    assert texts(svg.charts.Bar([50, 60, 70], labels=LABELS))[3:5] == ["0", "20"]
+    labels = texts(svg.charts.Line([1, 80, 5000], value_scale="log", labels=LABELS))
     assert labels[3:7] == ["1", "10", "100", "1,000"]
     with pytest.raises(ValueError, match="above zero"):
         svg.charts.Line([0, -1], value_scale="log")
@@ -114,7 +111,7 @@ def test_highlight_uses_the_accent_and_greys_the_rest() -> None:
 def test_legend_entries_match_the_series_and_their_roles() -> None:
     chart = svg.charts.Bar(SERIES, labels=LABELS)
     legend = chart.legend()
-    assert _texts(legend) == ["North", "South"]
+    assert texts(legend) == ["North", "South"]
     assert [rect.classes for rect in legend.find_all("rect")] == [["role-chart-series-1"], ["role-chart-series-2"]]
     assert svg.charts.Pie({"a": 1, "b": 2}).legend().names == ["a", "b"]
     with pytest.raises(ValueError, match="without a name"):
