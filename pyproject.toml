@@ -287,6 +287,6 @@ drop = ["image/png", "text/html"]
 outputs = "svgwriter_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
-source = "tutorial.11_capstone.02_logo.logo:logo"
+source = "tutorial.12_capstone.02_logo.logo:logo"
 variants = { dark = { theme = "dark" }, mono = { theme = "mono" } }
 output = "docs/_static/logo"

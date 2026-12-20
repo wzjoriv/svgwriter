@@ -119,8 +119,8 @@ baked = title.bake()
 baked
 
 # %% [markdown]
-# Save an animated SVG and a small GIF. Next: [8.1 Live preview](../../08_interactivity/01_live_preview/live_preview.py)
-# redraws a picture every time you save.
+# Save an animated SVG and a small GIF. Next: [8.1 Your first 3D scene](../../08_3d/01_first_scene/first_scene.py)
+# draws in three dimensions.
 
 # %%
 if __name__ == "__main__":

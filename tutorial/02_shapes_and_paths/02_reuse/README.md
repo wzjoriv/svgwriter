@@ -52,7 +52,7 @@ sky
 <p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Reuse" width="400"></p>
 
 For thousands of copies, `svg.batch.instances` places them all in one call from arrays of positions,
-sizes, turns and colors (lesson 9.5 covers batches in full). Fifteen hundred sparkles, from a seeded random
+sizes, turns and colors (lesson 10.5 covers batches in full). Fifteen hundred sparkles, from a seeded random
 generator so the picture comes out the same every run. Pictures this busy are shown here as pixels with
 `rasterize`; the saved files hold the real shapes.
 
@@ -81,7 +81,7 @@ Four ways to draw many of the same thing, with rough numbers for 10,000 small st
 | `svg.batch.instances` | thousands of copies of any drawing | instant | 0.7 MB | one item in a batch | place, size, turn, color, opacity | as other batches; written as `<use>` |
 
 Copying a whole group with `copy()` works like the loop but makes the biggest file; prefer `use` for a group.
-Lesson 9.5 goes deeper into batches.
+Lesson 10.5 goes deeper into batches.
 
 ## A deep field
 

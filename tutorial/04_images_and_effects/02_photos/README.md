@@ -108,7 +108,7 @@ halftone
 
 <p align="center"><img src="outputs/11-1.svg" alt="Figure 5 of Photos" width="480"></p>
 
-Save them. Next: [4.3 Photo colors](../03_photo_colours/) changes a photo's colors in OKLCH.
+Save them. Next: [4.3 Photo colors](../03_photo_colors/) changes a photo's colors in OKLCH.
 
 ```python
 filled.save("02_filled.svg")
