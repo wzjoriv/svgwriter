@@ -61,6 +61,62 @@ They are also in `svg.registry.shape3d` (`svg.shapes3d.list()` lists them); regi
 `@svg.registry.shape3d`, remove it with `svg.registry.shape3d.unregister(name)`. Packages ship these through the `svgwriter.shape3d` entry-point group (see [Write an extension](extending/packages.md)).
 `mesh.transformed(matrix)` returns a copy with a matrix baked into its vertices.
 
+## Layout in 3D
+
+Layouts are groups that place their children from their bounds, the 3D side of `svg.HStack`,
+`svg.VStack` and `svg.Grid`. They take the same `gap=` and `align=` (`"start"`, `"center"`, `"end"`;
+there is no `"stretch"`, since meshes are not resized) and center what they hold on their own origin, as
+the primitives do. They arrange again whenever they are drawn, so adding, removing or scaling a child, or
+setting `layout.gap`, moves the others. Where a layout puts a child comes on top of the child's own
+transform: a child can still turn or rise in its slot, and `node.bounds` reports where it really is.
+
+- `scene3d.Stack3D(*nodes, axis="x", gap=0)` lines nodes up along one axis: a row from left to right
+  (`"x"`), a pile from the bottom up (`"y"`) or a line from back to front (`"z"`). `align=` places them on
+  the other two axes: `"start"` lines up their bottoms and backs.
+- `scene3d.Grid3D(*nodes, columns=, gap=0, plane="xz")` fills rows of *columns* cells, each column as
+  wide as its widest node. `"xz"` lays the grid on the floor, rows from back to front; `"xy"` stands it
+  up facing the front, rows from top to bottom. A `gap=(columns, rows)` pair sets the two gaps apart.
+- `scene3d.Arc3D(*nodes, radius=1, axis="y")` sets nodes along an arc about an axis, each turned to face
+  out (`face=False` only moves them). Neighbors keep `gap=` between their bounds along the arc, or give
+  `step=` (degrees between neighbors) or `span=` (degrees from first to last); `span=360` spaces them
+  around a full circle. `axis="y"` makes a ring on the floor, `axis="z"` a fan held up facing the front.
+  `align=` picks the part of each node that sits on the radius: its inner side, middle or outer side.
+
+```python
+import svgwriter as svg
+from svgwriter import scene3d
+
+world = scene3d.World(background="#f4f1ea")
+world.add(scene3d.plane(8, 8, material=scene3d.Lambert("#c9c3b5", double_sided=True)))
+row = world.add(scene3d.Stack3D(*(scene3d.box(0.6, height, 0.6, material=scene3d.Lambert("tomato"))
+                                  for height in (0.4, 0.8, 1.2, 0.8, 0.4)), gap=0.25, align="start"))
+row.translate(0, 0.6, -1.5)
+ring = world.add(scene3d.Arc3D(*(scene3d.sphere(0.25, material=scene3d.Lambert("#5b8def")) for _ in range(8)),
+                               radius=1.6, span=360)).translate(0, 0.25, 1)
+camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=25, elevation=30, distance=10, target=(0, 0.3, 0))
+doc = svg.Document(640, 420)
+doc.add(scene3d.View3D(world, camera, width=640, height=420))
+```
+
+The row stands on the floor because `align="start"` lines up the boxes' bottoms at the stack's lowest
+point, 0.6 below its origin, and the stack is raised by that much. The table from the start of this page
+needs no leg arithmetic with a grid:
+
+```python
+table = scene3d.Group3D(name="table")
+table.add(scene3d.box(2, 0.1, 1, name="top")).translate(0, 0.75, 0)
+legs = table.add(scene3d.Grid3D(*(scene3d.box(0.08, 0.75, 0.08) for _ in range(4)), columns=2, gap=(1.72, 0.72)))
+legs.translate(0, 0.375, 0)
+```
+
+Empty nodes take up a point, so a layout of plain `scene3d.Node()`s works out positions to hang other
+things on: a fan of card spots, read back with `node.world_matrix`.
+
+```python
+fan = scene3d.Arc3D(*(scene3d.Node() for _ in range(5)), axis="z", radius=1.2, step=11)
+spots = [node.world_matrix for node in fan]
+```
+
 ## Materials
 
 - `scene3d.Flat(color)` paints every face one color, for silhouettes and flat-design looks.
