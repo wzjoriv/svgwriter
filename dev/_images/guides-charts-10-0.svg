@@ -5,7 +5,7 @@
 .sd6cad2_role-chart-label { fill:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
 .sd6cad2_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
   <defs>
-    <linearGradient id="sd6cad2_linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
+    <linearGradient id="sd6cad2_linearGradient3" x1="0.5" y1="1" x2="0.5" y2="0">
       <stop offset="0" stop-color="#3b4cc0"/>
       <stop offset="0.1" stop-color="#007fcb"/>
       <stop offset="0.2" stop-color="#00a9b8"/>
@@ -466,7 +466,7 @@
         </g>
       </g>
       <g transform="translate(372 30)" svgwriter:component="charts.colorbar" svgwriter:params="{&quot;ramp&quot;:{&quot;$ramp&quot;:[{&quot;$color&quot;:[0.23137254901960785,0.2980392156862745,0.7529411764705882,1.0],&quot;name&quot;:null},{&quot;$color&quot;:[0.9647058823529412,0.8862745098039215,0.47843137254901963,1.0],&quot;name&quot;:null},{&quot;$color&quot;:[0.8509803921568627,0.2823529411764706,0.23137254901960785,1.0],&quot;name&quot;:null}],&quot;stops&quot;:[-10.0,10.0,30.0],&quot;space&quot;:&quot;oklch&quot;,&quot;name&quot;:null},&quot;domain&quot;:{&quot;$tuple&quot;:[-14.46705001889286,36.58399613315906]},&quot;size&quot;:160,&quot;thickness&quot;:10.0,&quot;direction&quot;:&quot;vertical&quot;,&quot;ticks&quot;:5,&quot;format&quot;:&quot;{:.0f}&#176;&quot;,&quot;label&quot;:null}" svgwriter:hash="4752a63c61180f7f">
-        <rect x="0" y="0" width="10" height="160" rx="2" fill="url(#sd6cad2_linearGradient1) #97a172"/>
+        <rect x="0" y="0" width="10" height="160" rx="2" fill="url(#sd6cad2_linearGradient3) #97a172"/>
         <g transform="translate(10)">
           <text x="6" y="118.5086" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sd6cad2_role-chart-tick">0&#176;</text>
           <text x="6" y="55.8262" fill="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="sd6cad2_role-chart-tick">20&#176;</text>

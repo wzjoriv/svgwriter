@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="521.0291" height="952.6816" viewBox="0 0 521.0291 952.6816" version="1.1">
-  <g transform="translate(6.9297 19.5938)">
-    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">icon (62)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="521.6995" height="952.6816" viewBox="0 0 521.6995 952.6816" version="1.1">
+  <g transform="translate(11.2649 19.5938)">
+    <text x="0" y="0" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="16">icon (65)</text>
     <g>
       <g transform="translate(2.4706 4.4706) scale(1.6471)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
@@ -450,7 +450,41 @@
       <text x="378" y="589" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">ui.more</text>
     </g>
     <g>
-      <g transform="translate(430 516) scale(1.3333)">
+      <g transform="translate(422.4706 506.8235) scale(1.6471)">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
+          <g transform="scale(2)">
+            <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+      <text x="462" y="589" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">ui.signal</text>
+    </g>
+    <g>
+      <g transform="translate(10.1517 597.5084) scale(1.327)">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
+          <g transform="scale(2)">
+            <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95" stroke="currentColor"/>
+            <g>
+              <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <text x="42" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">ui.wifi</text>
+    </g>
+    <g>
+      <g transform="translate(94.093 600.7442) scale(1.3023)">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
+          <g transform="scale(2)">
+            <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z" stroke="currentColor"/>
+            <path d="M22 10.5 V13.5" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+      <text x="126" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">ui.battery</text>
+    </g>
+    <g>
+      <g transform="translate(178 600) scale(1.3333)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M19.5 12 L21.5 12 M17.3 17.3 L18.72 18.72 M12 19.5 L12 21.5 M6.7 17.3 L5.28 18.72 M4.5 12 L2.5 12 M6.7 6.7 L5.28 5.28 M12 4.5 L12 2.5 M17.3 6.7 L18.72 5.28" stroke="currentColor"/>
@@ -458,30 +492,30 @@
           </g>
         </g>
       </g>
-      <text x="462" y="589" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.sun</text>
+      <text x="210" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.sun</text>
     </g>
     <g>
-      <g transform="translate(8.2291 595.0899) scale(1.4752)">
+      <g transform="translate(260.2291 595.0899) scale(1.4752)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M19.89 13.88 A8.5 8.5 0 1 1 10.93 4.02 A7 7 0 0 0 19.89 13.88 Z" stroke="currentColor"/>
           </g>
         </g>
       </g>
-      <text x="42" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.moon</text>
+      <text x="294" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.moon</text>
     </g>
     <g>
-      <g transform="translate(92.5734 599.2208) scale(1.3662)">
+      <g transform="translate(344.5734 599.2208) scale(1.3662)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M6.5 19 A3.5 3.5 0 1 1 7.23 12.08 A5.5 5.5 0 1 1 17.97 11.03 A4 4 0 0 1 17.5 19 L6.5 19 Z" stroke="currentColor"/>
           </g>
         </g>
       </g>
-      <text x="126" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.cloud</text>
+      <text x="378" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.cloud</text>
     </g>
     <g>
-      <g transform="translate(178.1794 601.4918) scale(1.2828)">
+      <g transform="translate(430.1794 601.4918) scale(1.2828)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M11.57 6.72 A4.25 4.25 0 1 1 19.88 8.5 A2.5 2.5 0 0 1 19.75 13.5 L19.37 13.5" stroke="currentColor"/>
@@ -489,10 +523,10 @@
           </g>
         </g>
       </g>
-      <text x="210" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.clouds</text>
+      <text x="462" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.clouds</text>
     </g>
     <g>
-      <g transform="translate(263.232 602.8066) scale(1.2935)">
+      <g transform="translate(11.232 686.8066) scale(1.2935)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M3.69 11.2 L2.07 11.87 M3.69 6.8 L2.07 6.13 M6.8 3.69 L6.13 2.07 M11.2 3.69 L11.87 2.07" stroke="currentColor"/>
@@ -501,10 +535,10 @@
           </g>
         </g>
       </g>
-      <text x="294" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.partly_cloudy</text>
+      <text x="42" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.partly_cloudy</text>
     </g>
     <g>
-      <g transform="translate(346.1233 602.6214) scale(1.3017)">
+      <g transform="translate(94.1233 686.6214) scale(1.3017)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M15.99 2.07 A7 7 0 0 1 22 9 A7 7 0 0 1 19.79 14.1 M14.96 8.51 A6 6 0 0 0 16.5 4.5 A6 6 0 0 0 15.99 2.07" stroke="currentColor"/>
@@ -512,10 +546,10 @@
           </g>
         </g>
       </g>
-      <text x="378" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.cloudy_night</text>
+      <text x="126" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.cloudy_night</text>
     </g>
     <g>
-      <g transform="matrix(1.41 0 0 1.41 426.7942 596.5511)">
+      <g transform="matrix(1.41 0 0 1.41 174.7942 680.5511)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" stroke="currentColor"/>
@@ -523,10 +557,10 @@
           </g>
         </g>
       </g>
-      <text x="462" y="673" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.rain</text>
+      <text x="210" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.rain</text>
     </g>
     <g>
-      <g transform="translate(8.0754 680.8222) scale(1.3587)">
+      <g transform="translate(260.0754 680.8222) scale(1.3587)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" stroke="currentColor"/>
@@ -534,10 +568,10 @@
           </g>
         </g>
       </g>
-      <text x="42" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.drizzle</text>
+      <text x="294" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.drizzle</text>
     </g>
     <g>
-      <g transform="translate(91.2319 680.6437) scale(1.3924)">
+      <g transform="translate(343.2319 680.6437) scale(1.3924)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" stroke="currentColor"/>
@@ -551,10 +585,10 @@
           </g>
         </g>
       </g>
-      <text x="126" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.snow</text>
+      <text x="378" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.snow</text>
     </g>
     <g>
-      <g transform="translate(176.0754 680.8222) scale(1.3587)">
+      <g transform="translate(428.0754 680.8222) scale(1.3587)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" stroke="currentColor"/>
@@ -566,10 +600,10 @@
           </g>
         </g>
       </g>
-      <text x="210" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.sleet</text>
+      <text x="462" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.sleet</text>
     </g>
     <g>
-      <g transform="translate(259.2319 680.6437) scale(1.3924)">
+      <g transform="translate(7.2319 764.6437) scale(1.3924)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" stroke="currentColor"/>
@@ -581,10 +615,10 @@
           </g>
         </g>
       </g>
-      <text x="294" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.hail</text>
+      <text x="42" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.hail</text>
     </g>
     <g>
-      <g transform="translate(343.618 680.734) scale(1.3753)">
+      <g transform="translate(91.618 764.734) scale(1.3753)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M6.55 14.97 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 0 1 19.35 14.47" stroke="currentColor"/>
@@ -592,30 +626,30 @@
           </g>
         </g>
       </g>
-      <text x="378" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.storm</text>
+      <text x="126" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.storm</text>
     </g>
     <g>
-      <g transform="translate(428.3291 684.8101) scale(1.4177)">
+      <g transform="translate(176.3291 768.8101) scale(1.4177)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M3 9 H13.5 a2.75 2.75 0 1 0 -2.75 -2.75 M3 13 H18 a2.75 2.75 0 1 1 -2.75 2.75 M3 17 H10" stroke="currentColor"/>
           </g>
         </g>
       </g>
-      <text x="462" y="757" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.wind</text>
+      <text x="210" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.wind</text>
     </g>
     <g>
-      <g transform="matrix(1.4 0 0 1.4 8.4 765)">
+      <g transform="matrix(1.4 0 0 1.4 260.4 765)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M5 6.5 H17 M3 10.5 H14 M17.5 10.5 H21 M6 14.5 H20 M4 18.5 H9.5 M13 18.5 H18" stroke="currentColor"/>
           </g>
         </g>
       </g>
-      <text x="42" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.fog</text>
+      <text x="294" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.fog</text>
     </g>
     <g>
-      <g transform="translate(92.4118 766.402) scale(1.3995)">
+      <g transform="translate(344.4118 766.402) scale(1.3995)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M12 3 L17.36 10.83 A6.5 6.5 0 1 1 6.64 10.83 Z" stroke="currentColor"/>
@@ -623,20 +657,20 @@
           </g>
         </g>
       </g>
-      <text x="126" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.humidity</text>
+      <text x="378" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.humidity</text>
     </g>
     <g>
-      <g transform="matrix(1.4 0 0 1.4 176.4 766.4)">
+      <g transform="matrix(1.4 0 0 1.4 428.4 766.4)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M12 12 L12 3 M12 6 l1.77 -1.77 M12 6 l-1.77 -1.77 M12 12 L19.79 7.5 M17.2 9 l2.41 0.65 M17.2 9 l0.65 -2.41 M12 12 L19.79 16.5 M17.2 15 l0.65 2.41 M17.2 15 l2.41 -0.65 M12 12 L12 21 M12 18 l-1.77 1.77 M12 18 l1.77 1.77 M12 12 L4.21 16.5 M6.8 15 l-2.41 -0.65 M6.8 15 l-0.65 2.41 M12 12 L4.21 7.5 M6.8 9 l-0.65 -2.41 M6.8 9 l-2.41 0.65" stroke="currentColor"/>
           </g>
         </g>
       </g>
-      <text x="210" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.snowflake</text>
+      <text x="462" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.snowflake</text>
     </g>
     <g>
-      <g transform="matrix(1.4 0 0 1.4 260.4 766.4)">
+      <g transform="matrix(1.4 0 0 1.4 8.4 850.4)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M3 21 H21" stroke="currentColor"/>
@@ -646,10 +680,10 @@
           </g>
         </g>
       </g>
-      <text x="294" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.sunrise</text>
+      <text x="42" y="925" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.sunrise</text>
     </g>
     <g>
-      <g transform="matrix(1.4 0 0 1.4 344.4 766.4)">
+      <g transform="matrix(1.4 0 0 1.4 92.4 850.4)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M3 21 H21" stroke="currentColor"/>
@@ -659,10 +693,10 @@
           </g>
         </g>
       </g>
-      <text x="378" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.sunset</text>
+      <text x="126" y="925" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.sunset</text>
     </g>
     <g>
-      <g transform="translate(428.8148 766.4691) scale(1.3827)">
+      <g transform="translate(176.8148 850.4691) scale(1.3827)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M10 13.25 V5 a2 2 0 0 1 4 0 V13.25 a4.25 4.25 0 1 1 -4 0 Z" stroke="currentColor"/>
@@ -670,10 +704,10 @@
           </g>
         </g>
       </g>
-      <text x="462" y="841" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.thermometer</text>
+      <text x="210" y="925" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.thermometer</text>
     </g>
     <g>
-      <g transform="matrix(1.4 0 0 1.4 8.4 850.4)">
+      <g transform="matrix(1.4 0 0 1.4 260.4 850.4)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M3 12 a9 9 0 0 1 18 0 a3 3 0 0 0 -6 0 a3 3 0 0 0 -6 0 a3 3 0 0 0 -6 0 Z" stroke="currentColor"/>
@@ -681,17 +715,17 @@
           </g>
         </g>
       </g>
-      <text x="42" y="925" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.umbrella</text>
+      <text x="294" y="925" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.umbrella</text>
     </g>
     <g>
-      <g transform="matrix(1.4 0 0 1.4 92.4 849)">
+      <g transform="matrix(1.4 0 0 1.4 344.4 849)">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#334155">
           <g transform="scale(2)">
             <path d="M3 4.5 H21 M5 8.5 H18 M8 12.5 H17 M10 16.5 H15 M11 20.5 H13" stroke="currentColor"/>
           </g>
         </g>
       </g>
-      <text x="126" y="925" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.tornado</text>
+      <text x="378" y="925" fill="#1e1e1e" font-family="Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">weather.tornado</text>
     </g>
   </g>
 </svg>

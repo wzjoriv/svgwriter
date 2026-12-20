@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1285" height="899" viewBox="-2.5 -2.5 1285 899" version="1.1" font-family="sans-serif">
+  <style id="sca7177_svgwriter-theme" type="text/css">.sca7177_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.sca7177_role-frame-screen { fill:#ffffff;stroke:none }
+.sca7177_role-frame-chrome { fill:#edeeef;stroke:none }
+.sca7177_role-frame-toolbar { fill:#ffffff;stroke:none }
+.sca7177_role-frame-field { fill:#f2f2f3;stroke:none }
+.sca7177_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:400 }
+.sca7177_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:400 }
+.sca7177_role-frame-control { fill:#bcbfc2;stroke:none }</style>
+  <defs>
+    <clipPath id="sca7177_clipPath1">
+      <rect x="0" y="82" width="1280" height="812" rx="12"/>
+    </clipPath>
+  </defs>
+  <g svgwriter:component="frames.browser" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[5,1,0]},&quot;url&quot;:&quot;https://example.org/docs&quot;,&quot;tabs&quot;:[&quot;Docs&quot;,&quot;Blog&quot;]}" svgwriter:hash="3857290c4a6d40d2">
+    <rect x="0" y="0" width="1280" height="894" rx="12" class="sca7177_role-frame-chrome" fill="#edeeef" stroke="none"/>
+    <rect x="0" y="42" width="1280" height="52" class="sca7177_role-frame-toolbar" fill="#ffffff" stroke="none"/>
+    <g>
+      <path d="M75 42 Q84 42 84 33 V17 Q84 8 93 8 H311 Q320 8 320 17 V33 Q320 42 329 42 Z" class="sca7177_role-frame-toolbar" fill="#ffffff" stroke="none"/>
+      <text x="98" y="29.55" style="font-size:13px" class="sca7177_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="13.0">Docs</text>
+      <g class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(294 19)">
+          <g transform="scale(0.5)">
+            <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+      <text x="334" y="29.55" style="font-size:13px" class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="13.0">Blog</text>
+      <g class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(530 19)">
+          <g transform="scale(0.5)">
+            <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+      <g class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(569.8 17.8)">
+          <g transform="scale(0.6)">
+            <path d="M12 5 V19 M5 12 H19" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g class="sca7177_role-frame-control" fill="#bcbfc2" stroke="none">
+      <circle cx="22" cy="21" r="6"/>
+      <circle cx="42" cy="21" r="6"/>
+      <circle cx="62" cy="21" r="6"/>
+    </g>
+    <g>
+      <g class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(18 59)">
+          <g transform="scale(0.75)">
+            <path d="M19.5 12 L4.5 12" stroke="currentColor"/>
+            <path d="M11 18.5 L4.5 12 L11 5.5" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+      <g class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(50 59)">
+          <g transform="scale(0.75)">
+            <path d="M4.5 12 L19.5 12" stroke="currentColor"/>
+            <path d="M13 5.5 L19.5 12 L13 18.5" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+      <g class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(82 59)">
+          <g transform="scale(0.75)">
+            <path d="M19.25 15.38 A8 8 0 1 1 16.59 5.45" stroke="currentColor"/>
+            <path d="M12.65 6.14 L16.59 5.45 L15.89 1.51" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+      <rect x="112" y="51" width="1116" height="34" rx="17" class="sca7177_role-frame-field" fill="#f2f2f3" stroke="none"/>
+      <g class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(126 61)">
+          <g transform="scale(0.5833)">
+            <path d="M7.5 10.5 V7.5 a4.5 4.5 0 0 1 9 0 V10.5" stroke="currentColor"/>
+            <path d="M7 10.5 H17 a2.5 2.5 0 0 1 2.5 2.5 V18 a2.5 2.5 0 0 1 -2.5 2.5 H7 A2.5 2.5 0 0 1 4.5 18 V13 A2.5 2.5 0 0 1 7 10.5 Z" stroke="currentColor"/>
+            <path d="M12 14.5 V16.5" stroke="currentColor"/>
+          </g>
+        </g>
+      </g>
+      <text x="148" y="72.55" font-size="13"><tspan class="sca7177_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">example.org</tspan><tspan class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">/docs</tspan></text>
+      <g class="sca7177_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="400">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1244 59)">
+          <g transform="scale(0.75)">
+            <g>
+              <circle cx="5.5" cy="12" r="2" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+              <circle cx="18.5" cy="12" r="2" fill="currentColor" stroke="none"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g clip-path="url(#sca7177_clipPath1)">
+      <rect x="0" y="94" width="1280" height="800" class="sca7177_role-frame-screen" fill="#ffffff" stroke="none"/>
+      <g transform="translate(0 94)">
+        <rect x="0" y="0" width="1280" height="800" fill="#eef2ff"/>
+      </g>
+    </g>
+    <rect x="0" y="93" width="1280" height="1" class="sca7177_role-frame-control" fill="#bcbfc2" stroke="none"/>
+    <rect x="0" y="0" width="1280" height="894" rx="12" class="sca7177_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+  </g>
+</svg>
