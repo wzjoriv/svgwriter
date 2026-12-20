@@ -50,7 +50,7 @@ written
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 1 of Making fonts
 :width: 480px
 :align: center
 ```
@@ -95,7 +95,7 @@ row
 ```
 
 ```{image} outputs/08-1.svg
-:alt: Output of cell 8
+:alt: Figure 2 of Making fonts
 :width: 360px
 :align: center
 ```
@@ -110,7 +110,7 @@ sheet
 ```
 
 ```{image} outputs/10-1.svg
-:alt: Output of cell 10
+:alt: Figure 3 of Making fonts
 :width: 480px
 :align: center
 ```
@@ -123,7 +123,7 @@ both
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Making fonts
 :width: 480px
 :align: center
 ```

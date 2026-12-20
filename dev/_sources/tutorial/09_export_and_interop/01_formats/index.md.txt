@@ -30,7 +30,7 @@ doc
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Formats
 :width: 320px
 :align: center
 ```
@@ -120,7 +120,7 @@ svg.Document.open(formats / "drawing.pdf")
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 2 of Formats
 :width: 320px
 :align: center
 ```

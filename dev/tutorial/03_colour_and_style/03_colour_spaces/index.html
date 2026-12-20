@@ -491,7 +491,7 @@ chroma until it fits, which keeps the hue and lightness.</p>
 color(display-p3 0.4515 0.9712 0.3319) True
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/07-112.svg"><img alt="Output of cell 7" class="align-center" src="../../../_images/07-112.svg" style="width: 200px;" />
+<a class="reference internal image-reference" href="../../../_images/07-112.svg"><img alt="Figure 1 of Color spaces and profiles" class="align-center" src="../../../_images/07-112.svg" style="width: 200px;" />
 </a>
 <p>Print uses ink, not light. <code class="docutils literal notranslate"><span class="pre">to(&quot;cmyk&quot;)</span></code> gives the cyan, magenta, yellow and black amounts, and the color’s
 <code class="docutils literal notranslate"><span class="pre">hex</span></code> is then a preview of the printed ink. Bright screen colors come out duller on paper: the press cannot
@@ -507,7 +507,7 @@ reach them.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>device-cmyk(0.9129 0.4811 0 0)
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-112.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-112.svg" style="width: 388px;" />
+<a class="reference internal image-reference" href="../../../_images/09-112.svg"><img alt="Figure 2 of Color spaces and profiles" class="align-center" src="../../../_images/09-112.svg" style="width: 388px;" />
 </a>
 <p>A press is described by an ICC profile. <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code> lists the ones registered by name, and
 <code class="docutils literal notranslate"><span class="pre">to(profile=...)</span></code> converts through one. <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(&quot;press&quot;,</span> <span class="pre">&quot;press.icc&quot;)</span></code> adds the profile your
@@ -518,7 +518,7 @@ printer gives you, and every <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['srgb', 'display-p3', 'coated-cmyk']
-#e64a22 icc-color(coated-cmyk-0f4f64, 0, 0.8729, 1, 0)
+#e64a22 icc-color(coated-cmyk-b325c0, 0, 0.8729, 1, 0)
 </pre></div>
 </div>
 <section id="a-color-space-of-your-own">
@@ -543,7 +543,7 @@ functions take whole arrays, so one call converts a whole image.</p>
                          <span class="n">ranges</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)])</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-14.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-14.svg" style="width: 200px;" />
+<a class="reference internal image-reference" href="../../../_images/13-14.svg"><img alt="Figure 3 of Color spaces and profiles" class="align-center" src="../../../_images/13-14.svg" style="width: 200px;" />
 </a>
 <p>The name now works anywhere a space does. Holding brightness <code class="docutils literal notranslate"><span class="pre">y</span></code> fixed and stepping the red difference <code class="docutils literal notranslate"><span class="pre">cr</span></code>
 gives a row of colors that differ only in their red-green balance.</p>
@@ -552,7 +552,7 @@ gives a row of colors that differ only in their red-green balance.</p>
 <span class="n">balance</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-13.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-13.svg" style="width: 464px;" />
+<a class="reference internal image-reference" href="../../../_images/15-13.svg"><img alt="Figure 4 of Color spaces and profiles" class="align-center" src="../../../_images/15-13.svg" style="width: 464px;" />
 </a>
 <p>Everything on one card. Next: <a class="reference internal" href="../04_themes/index.html"><span class="std std-doc">3.4 Themes</span></a> restyles a whole drawing at once.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
@@ -564,7 +564,7 @@ gives a row of colors that differ only in their red-green balance.</p>
 <span class="n">card</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/17-11.svg"><img alt="Output of cell 17" class="align-center" src="../../../_images/17-11.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/17-11.svg"><img alt="Figure 5 of Color spaces and profiles" class="align-center" src="../../../_images/17-11.svg" style="width: 480px;" />
 </a>
 </section>
 </section>

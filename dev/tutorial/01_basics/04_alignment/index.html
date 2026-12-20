@@ -465,7 +465,7 @@ edges (plain numbers), while <code class="docutils literal notranslate"><span cl
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Point(x=180.0, y=146.0) Point(x=100.0, y=36.0) Point(x=260.0, y=256.0)
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/03-12.svg"><img alt="Output of cell 3" class="align-center" src="../../../_images/03-12.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/03-12.svg"><img alt="Figure 1 of Alignment" class="align-center" src="../../../_images/03-12.svg" style="width: 360px;" />
 </a>
 <p>Every box has nine named points: its corners, the middles of its edges and its center. On a copy of the
 picture, a dot and the name mark each one. <code class="docutils literal notranslate"><span class="pre">box.point(name)</span></code> looks a point up by its name.</p>
@@ -481,7 +481,7 @@ picture, a dot and the name mark each one. <code class="docutils literal notrans
 <span class="n">points</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/05-13.svg"><img alt="Output of cell 5" class="align-center" src="../../../_images/05-13.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/05-13.svg"><img alt="Figure 2 of Alignment" class="align-center" src="../../../_images/05-13.svg" style="width: 360px;" />
 </a>
 <p>To see where each piece lands, <code class="docutils literal notranslate"><span class="pre">guide</span></code> shows a copy of the drawing with a red ring on the points used.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">guide</span><span class="p">(</span><span class="o">*</span><span class="n">spots</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Point</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
@@ -507,7 +507,7 @@ base’s <code class="docutils literal notranslate"><span class="pre">top_center
 <span class="n">guide</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">top_center</span><span class="p">,</span> <span class="n">shade</span><span class="o">.</span><span class="n">bottom_center</span><span class="p">,</span> <span class="n">stem</span><span class="o">.</span><span class="n">bottom_center</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/09-13.svg"><img alt="Output of cell 9" class="align-center" src="../../../_images/09-13.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/09-13.svg"><img alt="Figure 3 of Alignment" class="align-center" src="../../../_images/09-13.svg" style="width: 360px;" />
 </a>
 <p>To put one shape next to another, say so: <code class="docutils literal notranslate"><span class="pre">title.below(photo,</span> <span class="pre">gap=14,</span> <span class="pre">align=&quot;left&quot;)</span></code> sets the title 14 units
 under the photo with their left edges lined up, and the price goes under the title the same way. The button
@@ -520,7 +520,7 @@ sits on the card’s <code class="docutils literal notranslate"><span class="pre
 <span class="n">guide</span><span class="p">(</span><span class="n">photo</span><span class="o">.</span><span class="n">bottom_left</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">bottom_center</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/11-12.svg"><img alt="Output of cell 11" class="align-center" src="../../../_images/11-12.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/11-12.svg"><img alt="Figure 4 of Alignment" class="align-center" src="../../../_images/11-12.svg" style="width: 360px;" />
 </a>
 <p>A point can be set from any other point: the “NEW” sticker’s <code class="docutils literal notranslate"><span class="pre">center</span></code> goes right on the card’s <code class="docutils literal notranslate"><span class="pre">top_right</span></code>
 corner, so it hangs half off the card.</p>
@@ -530,7 +530,7 @@ corner, so it hangs half off the card.</p>
 <span class="n">guide</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">top_right</span><span class="p">)</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/13-11.svg"><img alt="Output of cell 13" class="align-center" src="../../../_images/13-11.svg" style="width: 360px;" />
+<a class="reference internal image-reference" href="../../../_images/13-11.svg"><img alt="Figure 5 of Alignment" class="align-center" src="../../../_images/13-11.svg" style="width: 360px;" />
 </a>
 <p>Whole groups line up the same way. <code class="docutils literal notranslate"><span class="pre">doc.group(...)</span></code> gathers everything after the background into one
 <code class="docutils literal notranslate"><span class="pre">product</span></code>; on a shelf, the first copy goes in 24 units from the left and each next copy goes 20 units
@@ -545,7 +545,7 @@ right of the one before with <code class="docutils literal notranslate"><span cl
 <span class="n">shelf</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-11.svg"><img alt="Output of cell 15" class="align-center" src="../../../_images/15-11.svg" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/15-11.svg"><img alt="Figure 6 of Alignment" class="align-center" src="../../../_images/15-11.svg" style="width: 480px;" />
 </a>
 <p>Save both. Next: <a class="reference internal" href="../05_project_name_badge/index.html"><span class="std std-doc">1.5 Project: name badge</span></a> puts this module together in a
 name badge.</p>

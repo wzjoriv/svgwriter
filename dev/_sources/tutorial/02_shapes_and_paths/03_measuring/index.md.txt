@@ -25,7 +25,7 @@ doc
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Measuring
 :width: 360px
 :align: center
 ```
@@ -54,7 +54,7 @@ doc
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Measuring
 :width: 360px
 :align: center
 ```
@@ -77,7 +77,7 @@ doc
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Measuring
 :width: 360px
 :align: center
 ```

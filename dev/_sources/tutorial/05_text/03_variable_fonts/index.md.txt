@@ -54,7 +54,7 @@ weights
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 1 of Fonts and variable fonts
 :width: 420px
 :align: center
 ```
@@ -72,7 +72,7 @@ widths
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Fonts and variable fonts
 :width: 420px
 :align: center
 ```
@@ -92,7 +92,7 @@ ramp
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Fonts and variable fonts
 :width: 420px
 :align: center
 ```
@@ -126,7 +126,7 @@ specimen
 ```
 
 ```{image} outputs/13-1.svg
-:alt: Output of cell 13
+:alt: Figure 4 of Fonts and variable fonts
 :width: 460px
 :align: center
 ```

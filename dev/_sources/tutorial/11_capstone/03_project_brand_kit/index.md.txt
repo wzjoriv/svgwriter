@@ -50,7 +50,7 @@ preview
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Project: a brand kit
 :width: 430px
 :align: center
 ```
@@ -75,7 +75,7 @@ logo(brand(40))
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 2 of Project: a brand kit
 :width: 100px
 :align: center
 ```
@@ -127,7 +127,7 @@ sheet()
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 3 of Project: a brand kit
 :width: 480px
 :align: center
 ```
@@ -145,7 +145,7 @@ Controls for hue; they appear while the notebook runs.
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 4 of Project: a brand kit
 :width: 480px
 :align: center
 ```

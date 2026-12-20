@@ -27,7 +27,7 @@ svg.Document.from_object(shape)
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Maps
 :width: 380px
 :align: center
 ```
@@ -70,7 +70,7 @@ world
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Maps
 :width: 440px
 :align: center
 ```

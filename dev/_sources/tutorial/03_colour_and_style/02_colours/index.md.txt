@@ -30,7 +30,7 @@ row
 ```
 
 ```{image} outputs/03-1.svg
-:alt: Output of cell 3
+:alt: Figure 1 of Colors
 :width: 320px
 :align: center
 ```
@@ -60,7 +60,7 @@ steps
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Colors
 :width: 336px
 :align: center
 ```
@@ -78,7 +78,7 @@ blend
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Colors
 :width: 330px
 :align: center
 ```
@@ -101,7 +101,7 @@ chips
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Colors
 :width: 320px
 :align: center
 ```
@@ -147,7 +147,7 @@ card
 ```
 
 ```{image} outputs/15-1.svg
-:alt: Output of cell 15
+:alt: Figure 5 of Colors
 :width: 360px
 :align: center
 ```

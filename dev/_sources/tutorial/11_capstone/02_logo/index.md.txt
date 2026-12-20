@@ -55,7 +55,7 @@ logo()
 ```
 
 ```{image} outputs/05-1.svg
-:alt: Output of cell 5
+:alt: Figure 1 of Logo
 :width: 480px
 :align: center
 ```
@@ -67,7 +67,7 @@ logo("dark")
 ```
 
 ```{image} outputs/07-1.svg
-:alt: Output of cell 7
+:alt: Figure 2 of Logo
 :width: 480px
 :align: center
 ```
@@ -79,7 +79,7 @@ logo("mono")
 ```
 
 ```{image} outputs/09-1.svg
-:alt: Output of cell 9
+:alt: Figure 3 of Logo
 :width: 480px
 :align: center
 ```
@@ -91,7 +91,7 @@ logo(svg.themes.get("light").replace(palette={"primary": "#7c3aed", "accent": "#
 ```
 
 ```{image} outputs/11-1.svg
-:alt: Output of cell 11
+:alt: Figure 4 of Logo
 :width: 480px
 :align: center
 ```

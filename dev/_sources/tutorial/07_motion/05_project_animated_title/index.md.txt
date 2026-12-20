@@ -112,7 +112,7 @@ title.snapshot(3.0)
 :align: center
 ```
 
-A still of any moment with `at(seconds)`: here the first half second, while the ring is drawing.
+A still of any moment with `snapshot(seconds)`: here the first half second, while the ring is drawing.
 
 ```python
 title.snapshot(0.5)
