@@ -6,6 +6,7 @@ import builtins
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Final, TypeVar
 
+from .._constants import SHEET_LIMIT
 from .._registry import Registry
 
 if TYPE_CHECKING:
@@ -40,12 +41,12 @@ BROWSING: Final = ("get", "list", "swatches")
 """The browsing functions every catalog module has: ``list()``, ``get(name)`` and ``swatches()``."""
 
 
-def catalog_sheet(registry: Registry[Any]) -> Document:
-    """A document showing each entry of *registry* under its name, sized to fit."""
+def catalog_sheet(registry: Registry[Any], *, limit: int | None = SHEET_LIMIT) -> Document:
+    """A document showing each entry of *registry* under its name, sized to fit; at most *limit* (None: all)."""
     from ...document import Document
     from .._previews import registry_picture
 
-    picture = registry_picture(registry)
+    picture = registry_picture(registry, limit=limit)
     box = picture.visual_bbox
     margin = 8
     doc = Document(box.width + 2 * margin, box.height + 2 * margin)
@@ -54,14 +55,14 @@ def catalog_sheet(registry: Registry[Any]) -> Document:
     return doc
 
 
-def browsing(registry: Registry[T], module: str, path: str | None = None) -> tuple[
+def browsing(registry: Registry[T], module: str, path: str | None = None, *, limit: int | None = SHEET_LIMIT) -> tuple[
         Callable[[], list[str]], Callable[[str], T], Callable[[], Document]]:
     """``list``, ``get`` and ``swatches`` for the catalog module *module* over *registry*.
 
     Every catalog module (``svg.patterns``, ``svg.filters``, ``svg.paths``, ...) browses the same way as
     ``svg.colors`` and ``svg.themes``: ``list()`` names the entries, ``get(name)`` looks one up from a variable
     and ``swatches()`` is a sheet of them all. *path* is the module's name under ``svg`` when it is not the last
-    part of *module* (``scene3d.materials``).
+    part of *module* (``scene3d.materials``). The sheet shows at most *limit* entries (None: all).
     """
     short = path or module.rsplit(".", 1)[-1]
     kind = registry.kind.replace("_", " ")
@@ -73,7 +74,7 @@ def browsing(registry: Registry[T], module: str, path: str | None = None) -> tup
         return registry.get(name)
 
     def swatches() -> Document:
-        return catalog_sheet(registry)
+        return catalog_sheet(registry, limit=limit)
 
     list_.__doc__ = f"""Every {kind} name, built-in and registered, alphabetically.
 

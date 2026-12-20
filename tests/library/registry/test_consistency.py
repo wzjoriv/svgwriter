@@ -34,6 +34,7 @@ CATALOGS: dict[str, Callable[[], Any]] = {
     "filter": lambda: svg.filters,
     "format": lambda: svg.formats,
     "gradient": lambda: svg.gradients,
+    "icon": lambda: svg.icons,
     "interaction": lambda: svg.interactions,
     "marker": lambda: svg.markers,
     "path_effect": lambda: svg.path_effects,

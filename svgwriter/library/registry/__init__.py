@@ -6,14 +6,15 @@ materials register by decorator (bare, or with ``name=`` and ``replace=``), them
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
-(``svg.registry.profile(name, path)``), color ramps by a call (``svg.registry.ramp(ramp, name="heat")``), events by a call
+(``svg.registry.profile(name, path)``), color ramps by a call (``svg.registry.ramp(ramp, name="heat")``), icons by decorator
+(``@svg.registry.icon(name="brand.logo")``), events by a call
 (``svg.registry.event(name, svg_event="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);
 components (``svg.registry.component``) are element subclasses, which join when the class is defined; each has ``list()``, ``get(name)`` and ``unregister(name)``. A
 taken name raises an error naming its owner, built-in presets included; ``replace=True`` replaces one on
 purpose. Registered patterns, filters, gradients, markers and effects join their catalogs
 (``svg.patterns``, ``svg.filters``, ``svg.gradients``, ``svg.markers``, ``svg.effects``) beside the
 built-in ones, and registered themes, renderers and formats join ``svg.themes``, ``svg.renderers`` and
-``svg.formats``; registered ramps join ``svg.colors.ramps``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
+``svg.formats``; registered ramps join ``svg.colors.ramps`` and registered icons ``svg.icons``. Packages add presets through the ``svgwriter.<kind>`` entry-point groups (see
 :class:`~svgwriter.registry.Registry`).
 
 Example
@@ -66,6 +67,7 @@ if TYPE_CHECKING:
     from ...motion.video._animation import RENDERERS as renderer
     from ...tools.clipboard import ClipboardFormats
     from ...tools.project import Preset
+    from ..icons._registry import ICONS as icon
     from ..paths import OUTLINES as callout
 
     format: FormatRegistry  # noqa: A001
@@ -77,6 +79,7 @@ _LAZY: Final = {
     "theme": ("svgwriter.model.theme.theme", "THEMES"),
     "renderer": ("svgwriter.motion.video._animation", "RENDERERS"),
     "callout": ("svgwriter.library.paths", "OUTLINES"),
+    "icon": ("svgwriter.library.icons._registry", "ICONS"),
     "clipboard_format": ("svgwriter.tools.clipboard._format", "CLIPBOARD_FORMATS"),
     "project_preset": ("svgwriter.tools.project._presets", "PROJECT_PRESETS"),
 }
@@ -94,6 +97,7 @@ __all__ = [
     "font",
     "format",
     "gradient",
+    "icon",
     "interaction",
     "interpolator",
     "marker",
