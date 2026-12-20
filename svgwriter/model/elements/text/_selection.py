@@ -12,7 +12,9 @@ from ...._internal._pictured import Pictured
 from ._character import CharacterRange
 
 if TYPE_CHECKING:
+    from ...._internal._typing import Self
     from ....types import FontKerning, FontVariantLigatures, LengthLike, PaintLike
+    from ...pathdata.data import BBox
     from .._accessors import PathEffects, SelectionEffects, SelectionInteractions
     from .._motion import Motion
     from ..shapes import Path
@@ -57,7 +59,7 @@ class SelectionMotion:
     __slots__ = ("motions",)
 
     def __init__(self, motions: Sequence[Motion]) -> None:
-        self.motions = tuple(motions)
+        self.motions: tuple[Motion, ...] = tuple(motions)
 
     def __call__(self, name: str, /, *args: Any, **options: Any) -> SelectionMotion:
         """Run the animation registered as *name* on every run: ``sel.animate("fade_in", 1)``."""
@@ -278,6 +280,95 @@ class CharacterSelection:
         path = text._styled_path(data, boxes[0].source if boxes else None)
         path.update(**kwargs)
         return path
+
+    @property
+    def bbox(self) -> BBox | None:
+        """Tight box around every selected character, in the text's parent coordinates.
+
+        Returns
+        -------
+        BBox or None
+            ``None`` when no selected character has an outline.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> line = svg.text("Hello", x=0, y=20, font_size=20)
+        >>> line[[0, 4]].bbox.width > line[0].bbox.width
+        True
+        """
+        boxes = [box for run in self.ranges if (box := run.bbox) is not None]
+        return functools.reduce(lambda total, box: total.union(box), boxes) if boxes else None
+
+    def translate(self, dx: float, dy: float = 0.0) -> Self:
+        """Move only the selected characters, as :meth:`CharacterRange.translate` does for each run.
+
+        Parameters
+        ----------
+        dx : float
+            Horizontal shift in user units.
+        dy : float, optional
+            Vertical shift in user units. Defaults to 0.
+
+        Returns
+        -------
+        CharacterSelection
+            This selection, for chaining.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> t = svg.text("abc", x=0, y=10)
+        >>> _ = t[[0, 2]].translate(0, -4)
+        >>> t.dy
+        (-4.0, 4.0, -4.0)
+        """
+        for run in self.ranges:
+            run.translate(dx, dy)
+        return self
+
+    def rotate(self, degrees: float) -> Self:
+        """Rotate each selected character about its own baseline origin.
+
+        Parameters
+        ----------
+        degrees : float
+            Rotation to add, clockwise in degrees.
+
+        Returns
+        -------
+        CharacterSelection
+            This selection, for chaining.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> t = svg.text("abc", x=0, y=10)
+        >>> _ = t[[0, 2]].rotate(20)
+        >>> t.rotate_
+        (20.0, 0.0, 20.0)
+        """
+        for run in self.ranges:
+            run.rotate(degrees)
+        return self
+
+    def isolate(self) -> list[Text]:
+        """Move each run onto its own copy of the text, as :meth:`CharacterRange.isolate` does, and return the copies.
+
+        Returns
+        -------
+        list of Text
+            One copy per run, in text order.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 40)
+        >>> line = doc.text("Hello world", x=0, y=30)
+        >>> [layer.tag for layer in line[[0, 6]].isolate()]
+        ['text', 'text']
+        """
+        return [run.isolate() for run in self.ranges]
 
     def __repr__(self) -> str:
         return f"CharacterSelection({self.chars!r}, runs={len(self.ranges)})"

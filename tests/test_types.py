@@ -289,6 +289,8 @@ import numpy as np
 import svgwriter as svg
 
 moving = typing.cast(svg.types.Drawable, svg.circle(0, 0, 5))
+line = svg.text("Hello world", x=0, y=30)
+dot = svg.circle(0, 0, 5)
 """
 SWEEP = [
     ('reveal_type(svg.Color("red"))', '"Color"'),
@@ -303,8 +305,16 @@ SWEEP = [
     ("reveal_type(moving.home.matrix)", '"Matrix"'),
     ("reveal_type(moving.translate(1, 2))", '"Transformable"'),
     ("reveal_type(moving.place(1, 2))", '"Transformable"'),
+    ("reveal_type(line[0:5])", '"CharacterRange"'),
+    ("reveal_type(line[:5].translate(1))", '"CharacterRange"'),
+    ("reveal_type(line[::2])", "CharacterSelection"),
+    ("reveal_type(line[[0, 2]].translate(1, 2))", '"CharacterSelection"'),
+    ("reveal_type(line[[0, 2]].bbox)", '"BBox | None"'),
+    ("reveal_type(line[[0, 2]].isolate())", '"list[Text]"'),
+    ("reveal_type(dot.cx)", '"float | Length | None"'),
+    ('dot.cx = "5mm"', ""),
 ]
-"""Each line of the editor sweep and what its ``reveal_type`` shows; None means the line must be a type error."""
+"""Each line of the editor sweep and what its ``reveal_type`` shows; "" means it type-checks, None that it must not."""
 
 
 @pytest.mark.skipif(_pyright() is None, reason="pyright not installed")
@@ -317,8 +327,10 @@ def test_editor_sweep(tmp_path):
     (tmp_path / "pyrightconfig.json").write_text(json.dumps({
         "extraPaths": [str(root)], "pythonVersion": f"{sys.version_info[0]}.{sys.version_info[1]}",
     }), encoding="utf-8")
+    pyright = _pyright()
+    assert pyright is not None
     result = subprocess.run(
-        [_pyright(), "--outputjson", "--pythonpath", sys.executable, str(check)],
+        [pyright, "--outputjson", "--pythonpath", sys.executable, str(check)],
         capture_output=True, text=True, cwd=tmp_path, timeout=300,
     )
     found: dict[int, list[dict]] = {}
@@ -333,6 +345,10 @@ def test_editor_sweep(tmp_path):
                 problems.append(f"{line}: expected a type error")
             continue
         revealed = [d["message"] for d in seen if "Type of" in d["message"]]
+        if not expected:
+            if errors:
+                problems.append(f"{line}: {errors}")
+            continue
         if errors or not revealed or expected not in revealed[0] or "Unknown" in revealed[0]:
             problems.append(f"{line}: {errors or revealed}")
     assert not problems, "\n".join(problems)

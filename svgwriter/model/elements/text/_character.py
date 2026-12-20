@@ -14,6 +14,7 @@ from ._isolate import RangeEffects
 from ._textlayout import collect, number_list
 
 if TYPE_CHECKING:
+    from ...._internal._typing import Self
     from ....ops._text_ops import GlyphBox
     from ....types import FontKerning, FontVariantLigatures, LengthLike, PaintLike
     from ...pathdata.data import BBox
@@ -29,6 +30,10 @@ class _Characters(RangeEffects):
     """Shared behavior of the characters ``[start, stop)`` of a text."""
 
     __slots__ = ("start", "stop", "text")
+
+    text: Text
+    start: int
+    stop: int
 
     fill: PaintLike
     stroke: PaintLike
@@ -106,7 +111,7 @@ class _Characters(RangeEffects):
             values.pop()
         self.text.set(name, tuple(values) if values else None)
 
-    def translate(self, dx: float, dy: float = 0.0) -> Any:
+    def translate(self, dx: float, dy: float = 0.0) -> Self:
         """Move only these characters, leaving the rest where they are.
 
         The move is written into the text's ``dx`` and ``dy`` lists, so the
@@ -140,7 +145,7 @@ class _Characters(RangeEffects):
             self._shift("dy", dy)
         return self
 
-    def rotate(self, degrees: float) -> Any:
+    def rotate(self, degrees: float) -> Self:
         """Rotate each of these characters about its own baseline origin.
 
         The angle is added to the text's per-character ``rotate`` list.
