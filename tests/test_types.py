@@ -391,12 +391,12 @@ def test_public_modules_list_no_private_names():
     import importlib
     import pkgutil
 
+    modules = [importlib.import_module(info.name) for info in pkgutil.walk_packages(svg.__path__, "svgwriter.")]
     leaks = {}
-    for info in pkgutil.walk_packages(svg.__path__, "svgwriter."):
-        if any(part.startswith("_") for part in info.name.split(".")):
+    for module in modules:
+        if any(part.startswith("_") for part in module.__name__.split(".")):
             continue
-        module = importlib.import_module(info.name)
         hidden = [name for name in dir(module) if name.startswith("_") and not name.startswith("__")]
         if hidden:
-            leaks[info.name] = hidden
+            leaks[module.__name__] = hidden
     assert not leaks, leaks
