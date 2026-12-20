@@ -9,7 +9,7 @@ from collections.abc import Callable, Container, Iterable, Iterator, Mapping
 from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast
 
-from ...._internal._constants import FOLLOWERS, HOVER_STYLE
+from ...._internal._constants import FOLLOWERS, HOVER_STYLE, LINK_WRAPPER
 from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT
 from ._categories import ContentModel
@@ -377,6 +377,10 @@ class TreeEditing(_Host):
         elif isinstance(child, Element):
             if ContentModel.ELEMENTS not in self.content:
                 raise TypeError(f"<{self.tag}> cannot contain elements")
+            wrapper = child.parent
+            if wrapper is not None and wrapper.parent is None and LINK_WRAPPER in wrapper.__dict__:
+                self.add(wrapper)
+                return child  # type: ignore[return-value]
             if child.parent is not None:
                 check_same_document(child, self)  # type: ignore[arg-type]
                 child.parent.remove(child)

@@ -14,6 +14,7 @@ __all__ = [
     "ROLE_FILTER_KEY",
     "MULTI_ROWS",
     "FOLLOWERS",
+    "LINK_WRAPPER",
     "ISOLATED_LAYERS",
     "PART_LAYER",
     "ROLE_CLASS_RE",
@@ -713,6 +714,8 @@ TIMING_ATTRIBUTE_RE: Final = re.compile(r'(?<![\w-])(begin|end)="([^"]*)"')
 
 FOLLOWERS: Final = "_followers"
 """Where a parentless element keeps the elements that join its parent right after it (isolated text layers)."""
+LINK_WRAPPER: Final = "_link_wrapper"
+"""Marks the ``<a>`` that ``link`` put around a parentless element, so adding the element adds the link."""
 ISOLATED_LAYERS: Final = "_isolated_layers"
 PART_LAYER: Final = "_part_layer"
 """Set on the small ``<text>`` holding one letter, word or line of a staggered text."""

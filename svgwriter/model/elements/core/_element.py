@@ -24,6 +24,7 @@ from ._construct import Construction
 from ._display import Displayable
 from ._factory import _Shortcut
 from ._forward import forward_common
+from ._linking import Linking
 from ._order import DrawingOrder
 from ._query import Queryable
 from ._tree import TreeEditing
@@ -67,7 +68,7 @@ _RENAMED: Final = {"append": ".add(child)", "extend": ".add_all(children)", "z":
                    "definitions": ".defs", "rgba": ".to_array(alpha=True)"}
 """Former element methods and properties, with what to write instead."""
 
-class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryable, Displayable, Composable):
+class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryable, Displayable, Composable, Linking):
     """Base class for every SVG element.
 
     Attributes are kept in ``attributes`` under their SVG names; keyword
