@@ -90,7 +90,7 @@ print(len(halftone[-1]), "circles")
 halftone
 
 # %% [markdown]
-# Save them. Next: [4.3 Photo colors](../03_photo_colours/photo_colours.py) changes a photo's colors in OKLCH.
+# Save them. Next: [4.3 Photo colors](../03_photo_colors/photo_colors.py) changes a photo's colors in OKLCH.
 
 # %%
 filled.save("02_filled.svg")
