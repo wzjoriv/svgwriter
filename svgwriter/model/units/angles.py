@@ -132,7 +132,24 @@ class Angle(Pictured):
         return math.radians(self.degrees)
 
     def to(self, unit: str) -> Angle:
-        """The same angle in another unit (``"deg"``, ``"rad"``, ``"grad"``, ``"turn"`` or a spelled-out name)."""
+        """The same angle in another unit.
+
+        Parameters
+        ----------
+        unit : str
+            ``"deg"``, ``"rad"``, ``"grad"``, ``"turn"`` or a spelled-out name (``"degrees"``).
+
+        Returns
+        -------
+        Angle
+            An equal angle measured in *unit*.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> str(svg.deg(180).to("turn"))
+        '0.5turn'
+        """
         unit = Angle(0, unit).unit
         return Angle(self.degrees / DEGREES_PER[unit], unit)
 
@@ -245,15 +262,36 @@ class Angle(Pictured):
         return start.to(self.unit) if before < after else end.to(self.unit)
 
     def sin(self) -> float:
-        """The sine of this angle."""
+        """The sine of this angle.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> round(svg.deg(90).sin(), 6)
+        1.0
+        """
         return math.sin(self.radians)
 
     def cos(self) -> float:
-        """The cosine of this angle."""
+        """The cosine of this angle.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> round(svg.deg(90).cos(), 6)
+        0.0
+        """
         return math.cos(self.radians)
 
     def tan(self) -> float:
-        """The tangent of this angle."""
+        """The tangent of this angle.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> round(svg.deg(45).tan(), 6)
+        1.0
+        """
         return math.tan(self.radians)
 
     def arc_length(self, radius: Length | float) -> Length:
@@ -417,7 +455,24 @@ class Angle(Pictured):
         return self.value >= self._value(other)
 
     def svg_value(self, precision: int = DEFAULT_PRECISION) -> str:
-        """The angle as SVG writes it: degrees, without a unit."""
+        """The angle as SVG writes it: degrees, without a unit.
+
+        Parameters
+        ----------
+        precision : int, optional
+            Most decimal places written. Defaults to 4.
+
+        Returns
+        -------
+        str
+            The degrees as text.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.turn(0.25).svg_value()
+        '90'
+        """
         return format_number(self.degrees, precision)
 
     def __str__(self) -> str:

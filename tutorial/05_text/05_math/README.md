@@ -24,7 +24,7 @@ euler.scale(2)
 ('tex', 'ziamath', 'mathtext')
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="200"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Math" width="200"></p>
 
 Three formulas on a card: a `VStack` (module 6) centers them in a column, each in its own color.
 
@@ -43,7 +43,7 @@ formulas += svg.VStack(*(svg.math.latex(source, display=True).update(fill=color)
 formulas
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="420"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Math" width="420"></p>
 
 ## Other ways to write math
 
@@ -56,7 +56,7 @@ energy = svg.math.mathml("<math><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><m
 svg.HStack(quadratic.scale(1.6), energy.scale(1.6), gap=40, align="center")
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="253"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Math" width="253"></p>
 
 Each equation remembers what it was written in and converts to the other notations, so a formula typed in
 AsciiMath can go into a LaTeX paper or a web page.
@@ -97,7 +97,7 @@ sheet += svg.VStack(svg.text("Formula sheet", font_size=22, font_weight="bold", 
 sheet
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="227"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Math" width="227"></p>
 
 Save both. Next: [5.6 Project: book cover](../06_project_book_cover/) puts this module together in
 a book cover.

@@ -44,6 +44,8 @@ class DocumentFaces:
 
 NO_FACES: DocumentFaces = DocumentFaces()
 DOCUMENT_FACES: ContextVar[DocumentFaces | None] = ContextVar("svgwriter_document_faces", default=None)
+FACES_ROOT: ContextVar[Element | None] = ContextVar("svgwriter_document_faces_root", default=None)
+"""The root whose faces are in effect, so a nested block for it does not read its style sheets again."""
 """The faces of the document being drawn; None outside :func:`document_fonts`."""
 
 
@@ -156,7 +158,9 @@ def document_fonts(root: Element) -> Iterator[None]:
 
     ``data:`` URLs, file paths relative to the document's file and ``file:`` URLs are read; other
     addresses are skipped. A document face wins over a registered or installed family of the same
-    name, and only while this document is drawn or measured.
+    name, and only while this document is drawn or measured. The faces are in effect even when there are
+    none, and a block nested in one for the same root keeps them, so the texts of a document being drawn
+    or laid out do not each read its style sheets again.
 
     Parameters
     ----------
@@ -175,10 +179,12 @@ def document_fonts(root: Element) -> Iterator[None]:
     ...     document_faces().families
     {}
     """
-    faces = _faces(root)
-    token = DOCUMENT_FACES.set(faces) if faces.key else None
+    if FACES_ROOT.get() is root:
+        yield
+        return
+    token, held = DOCUMENT_FACES.set(_faces(root)), FACES_ROOT.set(root)
     try:
         yield
     finally:
-        if token is not None:
-            DOCUMENT_FACES.reset(token)
+        FACES_ROOT.reset(held)
+        DOCUMENT_FACES.reset(token)

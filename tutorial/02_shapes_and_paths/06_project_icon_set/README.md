@@ -37,7 +37,7 @@ house = (house - svg.rect(20, 28, 8, 14)).update(fill=INK)
 show(house)
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="96"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Project: an icon set" width="96"></p>
 
 **Map pin.** A circle merged with a triangle makes the drop shape, and a smaller circle punches the hole.
 
@@ -48,7 +48,7 @@ pin = (head.union(tip) - svg.circle(24, 18, 5)).update(fill=INK)
 show(pin)
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="96"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Project: an icon set" width="96"></p>
 
 **Route.** A curvy path with four evenly spaced stops, found with `at_length`. The line is turned into
 a filled shape with `stroked`, so the whole icon is filled like the others.
@@ -63,7 +63,7 @@ for index in range(4):
 show(stops)
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="96"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Project: an icon set" width="96"></p>
 
 **Cloud.** Three circles and a bar between them merge into one puffy outline with a flat bottom.
 
@@ -73,7 +73,7 @@ cloud.update(fill=INK)
 show(cloud)
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="96"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Project: an icon set" width="96"></p>
 
 The sheet: each icon in its own tile with its name underneath. The first tile sits `GAP` in from the
 sheet's top-left corner and each next one goes `GAP` right of the one before.
@@ -96,7 +96,7 @@ for name, icon in ICONS.items():
 sheet
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="464"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Project: an icon set" width="464"></p>
 
 Save the sheet and each icon as its own small file, ready for a website or an app.
 Next: [3.1 Paint](../../03_colour_and_style/01_paint/) fills shapes with gradients, patterns and masks.

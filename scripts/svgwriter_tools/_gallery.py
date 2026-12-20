@@ -98,9 +98,7 @@ class DemoPicture(NamedTuple):
 
 
 DEMO_GALLERY = {
-    "animal-card": DemoPicture("animal-card", "png", "animal-card.png", {"scale": 1}, (
-        DemoVariant({"animal": "Owl", "accent": "#7c3aed"}, scale=0.72), DemoVariant(),
-        DemoVariant({"animal": "Whale", "accent": "#e11d48", "rare": True}, scale=0.72))),
+    "animal-card": DemoPicture("animal-card", "gif", "animal-card-table.gif", {"fps": 8, "scale": 0.5}),
     "keyboard-kit": DemoPicture("keyboard-kit", "png", "keyboard-kit.png", {"scale": 1}, (
         DemoVariant({"theme": "dark", "layout": "60%", "backlight": True, "highlight": "WASD", "accent": "#5b5bd6",
                      "shot": False},

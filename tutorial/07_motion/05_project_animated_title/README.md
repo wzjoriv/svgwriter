@@ -106,7 +106,7 @@ title.snapshot(3.0)
 
 <p align="center"><img src="outputs/07-1.svg" alt="Figure 1 of Project: an animated title" width="400"></p>
 
-A still of any moment with `at(seconds)`: here the first half second, while the ring is drawing.
+A still of any moment with `snapshot(seconds)`: here the first half second, while the ring is drawing.
 
 ```python
 title.snapshot(0.5)

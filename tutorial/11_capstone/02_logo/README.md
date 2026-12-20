@@ -52,7 +52,7 @@ The default light variant.
 logo()
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Logo" width="480"></p>
 
 The dark variant.
 
@@ -60,7 +60,7 @@ The dark variant.
 logo("dark")
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="480"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 2 of Logo" width="480"></p>
 
 The mono variant, a single path.
 
@@ -68,7 +68,7 @@ The mono variant, a single path.
 logo("mono")
 ```
 
-<p align="center"><img src="outputs/09-1.svg" alt="Output of cell 9" width="480"></p>
+<p align="center"><img src="outputs/09-1.svg" alt="Figure 3 of Logo" width="480"></p>
 
 Any theme works, including a variant made on the spot.
 
@@ -76,7 +76,7 @@ Any theme works, including a variant made on the spot.
 logo(svg.themes.get("light").replace(palette={"primary": "#7c3aed", "accent": "#f472b6"}))
 ```
 
-<p align="center"><img src="outputs/11-1.svg" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 4 of Logo" width="480"></p>
 
 Every file a project needs comes from that one function: SVG versions, PNGs at many sizes, a favicon
 and app icons. Next: [11.3 Project: brand

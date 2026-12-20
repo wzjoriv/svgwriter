@@ -200,3 +200,24 @@ They combine with the operators above: `svg.filters.sepia() >> svg.filters.grain
   `frosted`, `watercolor`) take a `seed=` for a different but repeatable pattern.
 - `sharpen` and `sketch` use a pixel kernel, which browsers run on screen pixels, so their strength shifts a
   little with zoom.
+
+## Your own filter
+
+Register a function that returns an `svg.Filter` with `@svg.registry.filter`. It joins `svg.filters` and
+`el.effect` under its name, and its options are the keyword arguments you give it.
+
+```python
+@svg.registry.filter
+def haze(amount: float = 2) -> svg.Filter:
+    return svg.Filter(svg.elements.FeGaussianBlur(amount))
+
+
+scene = svg.Document(120, 60)
+scene.circle(40, 30, 20, fill="#0ea5e9", filter=svg.filters.haze(1))
+scene.circle(90, 30, 20, fill="#0ea5e9").effect.haze(3)
+print("haze" in svg.filters.list())
+svg.registry.filter.unregister("haze")
+```
+
+A taken name raises `ValueError` unless you pass `replace=True`. Packages ship filters through the
+`svgwriter.filter` entry-point group (see [Write an extension](extending/packages.md)); [Registries](../development/registries.md) explains how every registry works.

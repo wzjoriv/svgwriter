@@ -48,71 +48,75 @@ A taken name raises `ValueError` naming the function or module that owns it, bui
 `unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)`.
 
 A package adds entries for everyone who installs it through entry points in the group
-`svgwriter.<kind>`; see {doc}`../guides/extending/packages`.
+`svgwriter.<kind>`; see {doc}`../guides/extending/packages`. The kind is singular on purpose, matching
+`svg.registry.<kind>` (`svgwriter.theme`, `svgwriter.format`), while the catalogs you browse are plural
+(`svg.themes`, `svg.formats`).
 
 ## Every registry
+
+The Guide column links to the section that shows each registry in use.
 
 **Drawing**: things to draw and ways to dress them.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.shape` | a function returning an element | `svg.registry.shape.get(name)`, `svgwriter shapes`, `svgwriter draw` | {doc}`../guides/extending/drawing` |
-| `svg.registry.callout` | `outline(box, tail, radius)` returning a path | `svg.Callout(shape=name)`, `svg.paths.callout(shape=name)`, `svg.callouts` | {doc}`../guides/layout` |
-| `svg.registry.component` | an element class or function saved with its arguments and rebuilt on opening (`@svg.component`) | `svg.components`, reopened files | {doc}`../guides/components` |
-| `svg.registry.pattern` | a function returning an `svg.Pattern` | `svg.patterns.<name>()`, `fill=` | {doc}`../guides/extending/drawing` |
-| `svg.registry.gradient` | a function returning a gradient | `svg.gradients.<name>()`, `fill=` | {doc}`../guides/presets` |
-| `svg.registry.marker` | a function returning an `svg.Marker` | `svg.markers.<name>()`, `marker_end=` | {doc}`../guides/presets` |
-| `svg.registry.filter` | a function returning an `svg.Filter` | `svg.filters.<name>()`, `filter=` | {doc}`../guides/filters` |
-| `svg.registry.effect` | `f(element, *, option=default)` styling any element | `el.effect.<name>()`, `el.effect(name)`, `svg.effects` | {doc}`../guides/extending/index` |
-| `svg.registry.path_effect` | `f(data, *, option=default) -> PathData`; `fills=True` for outlines to fill | `el.path_effect(name)`, `svg.path_effects` | {doc}`../guides/presets` |
+| `svg.registry.shape` | a function returning an element | `svg.registry.shape.get(name)`, `svgwriter shapes`, `svgwriter draw` | [Shapes](../guides/paths.md#several-shapes-in-one-path) |
+| `svg.registry.callout` | `outline(box, tail, radius)` returning a path | `svg.Callout(shape=name)`, `svg.paths.callout(shape=name)`, `svg.callouts` | [Callouts](../guides/layout.md#callouts) |
+| `svg.registry.component` | an element class or function saved with its arguments and rebuilt on opening (`@svg.component`) | `svg.components`, reopened files | [Components from packages](../guides/components.md#components-from-packages) |
+| `svg.registry.pattern` | a function returning an `svg.Pattern` | `svg.patterns.<name>()`, `fill=` | [Your own pattern](../guides/presets.md#your-own-pattern) |
+| `svg.registry.gradient` | a function returning a gradient | `svg.gradients.<name>()`, `fill=` | [Your own gradient](../guides/presets.md#your-own-gradient) |
+| `svg.registry.marker` | a function returning an `svg.Marker` | `svg.markers.<name>()`, `marker_end=` | [Your own marker](../guides/presets.md#your-own-marker) |
+| `svg.registry.filter` | a function returning an `svg.Filter` | `svg.filters.<name>()`, `filter=` | [Your own filter](../guides/filters.md#your-own-filter) |
+| `svg.registry.effect` | `f(element, *, option=default)` styling any element | `el.effect.<name>()`, `el.effect(name)`, `svg.effects` | [Your own effect](../guides/presets.md#your-own-effect) |
+| `svg.registry.path_effect` | `f(data, *, option=default) -> PathData`; `fills=True` for outlines to fill | `el.path_effect(name)`, `svg.path_effects` | [Path effects](../guides/paths.md#path-effects) |
 
 **3D**: meshes and how their faces shade.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`) | `svg.scene3d.<name>()`, saved views, `svg.shapes3d` | {doc}`../guides/3d` |
-| `svg.registry.material` | a material class, or a function returning a material (`flat`, `lambert`) | `material="name"` on meshes, saved views, `svg.scene3d.materials` | {doc}`../guides/3d` |
+| `svg.registry.shape3d` | a function returning a 3D mesh (`box`, `sphere`, `plane`) | `svg.scene3d.<name>()`, saved views, `svg.shapes3d` | [Meshes](../guides/3d.md#meshes) |
+| `svg.registry.material` | a material class, or a function returning a material (`flat`, `lambert`) | `material="name"` on meshes, saved views, `svg.scene3d.materials` | [Materials](../guides/3d.md#materials) |
 
 **Motion**: what moves, what starts it, and how values blend.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.animation` | a keyframe animation `f(motion, *, option=default) -> Motion`, or with `per_frame=True` a per-frame one `f(element, seconds, *, option=default)` | `el.animate.<name>()`, `svg.animations` | {doc}`../guides/extending/motion` |
-| `svg.registry.event` | an `svg.types.Event`: a name and the SVG 1.1 event it starts on (`svg.registry.event(name, svg_event="mousedown")`) | `el.animate.on(name)`, `svg.events` | {doc}`../guides/extending/motion` |
-| `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer | `el.interact.<name>()`, `svg.interactions` | {doc}`../guides/extending/drawing` |
-| `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` (a class) or `attribute=` (names) | `svg.ops.interpolate`, `el.animate.tween`, morphs, `svg.interpolators` | {doc}`../guides/extending/motion` |
+| `svg.registry.animation` | a keyframe animation `f(motion, *, option=default) -> Motion`, or with `per_frame=True` a per-frame one `f(element, seconds, *, option=default)` | `el.animate.<name>()`, `svg.animations` | [Presets of your own](../guides/animation.md#presets-of-your-own) |
+| `svg.registry.event` | an `svg.types.Event`: a name and the SVG 1.1 event it starts on (`svg.registry.event(name, svg_event="mousedown")`) | `el.animate.on(name)`, `svg.events` | [Started by a click or hover](../guides/animation.md#started-by-a-click-or-hover) |
+| `svg.registry.interaction` | `f(element, *, option=default)` making an element respond to the pointer | `el.interact.<name>()`, `svg.interactions` | [Started by a click or hover](../guides/animation.md#started-by-a-click-or-hover) |
+| `svg.registry.interpolator` | `f(a, b, t) -> value` for a `kind=` (a class) or `attribute=` (names) | `svg.ops.interpolate`, `el.animate.tween`, morphs, `svg.interpolators` | [Tweening and morphing](../guides/animation.md#tweening-and-morphing) |
 
 **Style**: the look of a whole document.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.theme` | an `svg.Theme` | `Document(theme=name)`, `svg.themes` | {doc}`../guides/themes` |
-| `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`) | `font_family=`; measuring, outlines and PNG, PDF and EPS text; `svg.fonts` | {doc}`../guides/extending/drawing` |
-| `svg.registry.size` | a page size (`svg.registry.size(name, width, height)`) | `Document(size=name)`, `svg.sizes`, `svgwriter sizes` | {doc}`../guides/extending/drawing` |
+| `svg.registry.theme` | an `svg.Theme` | `Document(theme=name)`, `svg.themes` | [Your own theme](../guides/themes.md#your-own-theme) |
+| `svg.registry.font` | font families from files, folders or bytes (`svg.registry.font(path, name=None)`) | `font_family=`; measuring, outlines and PNG, PDF and EPS text; `svg.fonts` | [Registering fonts by name](../guides/text.md#registering-fonts-by-name) |
+| `svg.registry.size` | a page size (`svg.registry.size(name, width, height)`) | `Document(size=name)`, `svg.sizes`, `svgwriter sizes` | [Page sizes](../guides/export.md#page-sizes) |
 
 **Input and output**: files, Python objects and frames.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.format` | an `svg.formats.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | {doc}`../guides/extending/formats` |
-| `svg.registry.converter` | an `svg.formats.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `svg.converters` | {doc}`../guides/extending/formats` |
-| `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | {doc}`../guides/extending/formats` |
-| `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`) | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | {doc}`../guides/clipboard` |
+| `svg.registry.format` | an `svg.formats.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | [Your own formats](../guides/export.md#your-own-formats) |
+| `svg.registry.converter` | an `svg.formats.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `svg.converters` | [Your own classes](../guides/documents.md#your-own-classes) |
+| `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | [Renderers](../guides/extending/formats.md#renderers) |
+| `svg.registry.clipboard_format` | an `svg.clipboard.ClipboardFormat`: a MIME type, its names on Windows, macOS and Linux, a writer and converters (`svg.registry.clipboard_format(mime, write=, converts=)`) | `svg.clipboard.copy`, `clip.to(T)`, `svg.clipboard.known` | [Formats of your own](../guides/clipboard.md#formats-of-your-own) |
 
 **Color**: spaces and ICC profiles, browsed as `svg.colors.spaces` and `svg.colors.profiles`.
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.color_space` | an `svg.types.ColorSpaceDefinition`: conversions to and from CIE XYZ (D65) and channel names (`svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)`), or a 3-channel ICC profile (`profile=`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array`; `svg.colors.spaces` | {doc}`../guides/colors-and-images` |
-| `svg.registry.profile` | an ICC profile: a path, bytes or `lcms2.Profile`, read on first use (`svg.registry.profile(name, profile)`) | every `profile=` and `icc=`: `Color(..., profile=)`, `color.to(profile=)`, `doc.save(..., icc=)`, PDF/X output intents; `svg.colors.profiles` | {doc}`../guides/colors-and-images` |
+| `svg.registry.color_space` | an `svg.types.ColorSpaceDefinition`: conversions to and from CIE XYZ (D65) and channel names (`svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)`), or a 3-channel ICC profile (`profile=`) | every `space=`: `Color(..., space=)`, `color.to(name)`, `mix`, `tint`, `shade`, `convert_array`; `svg.colors.spaces` | [Your own color spaces and profiles](../guides/colors-and-images.md#your-own-color-spaces-and-profiles) |
+| `svg.registry.profile` | an ICC profile: a path, bytes or `lcms2.Profile`, read on first use (`svg.registry.profile(name, profile)`) | every `profile=` and `icc=`: `Color(..., profile=)`, `color.to(profile=)`, `doc.save(..., icc=)`, PDF/X output intents; `svg.colors.profiles` | [Your own color spaces and profiles](../guides/colors-and-images.md#your-own-color-spaces-and-profiles) |
 
 **Tools**
 
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
-| `svg.registry.project_preset` | an `svg.Project.Preset` starter folder | `svgwriter new --preset`, `svg.Project.presets` | {doc}`../guides/extending/project-presets` |
+| `svg.registry.project_preset` | an `svg.Project.Preset` starter folder | `svgwriter new --preset`, `svg.Project.presets` | [Presets](../guides/projects.md#presets) |
 
-Each registry's entry-point group is `svgwriter.<kind>` (`svgwriter.theme`, `svgwriter.format`, ...).
+Each registry's entry-point group is `svgwriter.<kind>`, singular like `svg.registry.<kind>` (`svgwriter.theme`, `svgwriter.format`, ...).
 Component names from a package start with the package's import name (`avatar.face`); fonts take a path,
 paths, or a function returning them. The {doc}`API reference <../reference/registry>` documents `Registry`
 and every decorator.

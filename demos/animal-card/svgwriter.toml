@@ -1,19 +1,20 @@
-# The animal card: `svgwriter preview` shows the controls beside the card, `svgwriter build` writes the
-# card at its starting values and the sweep through the animals.
+# The animal cards: `svgwriter preview` shows the controls beside the card; `svgwriter build` writes the card at
+# its starting values, every card as a flat file of its own, the card back, the sweep through the animals and
+# the table scene.
 [project]
 name = "animal-card"
-entry = "main:outputs"    # the card page and the sweep scene
+entry = "main:outputs"    # a dict: the card pages by name, then the sweep and the table scenes
 theme = "theme.toml"
 
 [outputs]
 formats = ["svg", "png", "pdf", "gif"]
 png = { scale = 2 }
-gif = { fps = 12 }
+gif = { fps = 10 }
 
 # The stills the generated notebook shows below its live panel: control values, one table per picture.
 [tool.demo-notebooks]
 stills = [
     {animal = "Owl", accent = "#7c3aed"},
     {animal = "Turtle", accent = "#0284c7", radius = 4},
-    {animal = "Whale", accent = "#e11d48", rare = true},
+    {animal = "Whale", accent = "#e11d48", rarity = "legendary"},
 ]

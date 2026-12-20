@@ -83,6 +83,9 @@ class Layout(LayoutBounds):
         (stroke, markers, shadows, glows; see :attr:`~svgwriter.Rect.visual_bbox`) so effects
         keep clear of neighbors, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`.
         Defaults to ``"visual"``.
+    parts : mapping, optional
+        Attribute edits per named part (``{"box": {"fill": "red"}}``), as a saved layout records
+        them; None removes the attribute. Defaults to None.
     **kwargs
         Presentation, core and other ``<g>`` attributes in Python spelling.
 

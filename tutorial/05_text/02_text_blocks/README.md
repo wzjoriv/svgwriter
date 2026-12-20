@@ -30,7 +30,7 @@ page
 ['Every spring the river wakes up. Snow', 'melts on the hills, streams join one by', 'one, and the water rises over the old']
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="260"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Text blocks" width="260"></p>
 
 `align` lines each line up at the `"start"`, `"center"` or `"end"`, and `line_height` sets the space between
 lines as a multiple of the font size.
@@ -52,7 +52,7 @@ for align in ("start", "center", "end"):
 quotes
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="480"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Text blocks" width="480"></p>
 
 `max_lines` stops after a number of lines and ends the last one with an ellipsis (…), so a caption never
 runs out of its box.
@@ -70,7 +70,7 @@ short
 ['Every spring the river wakes up. Snow', 'melts on the hills, streams join one by…']
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="260"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Text blocks" width="260"></p>
 
 A block has the same points as any shape (lesson 1.4), so it lines up with others: a small photo
 (lesson 4.2) and a two-line caption stacked in a card with slightly rounded corners.
@@ -86,7 +86,7 @@ preview.add(badge.clone()).center = card.center
 preview
 ```
 
-<p align="center"><img src="outputs/09-1.png" alt="Output of cell 9" width="210"></p>
+<p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Text blocks" width="210"></p>
 
 The whole page: the headline across the top, the story in two columns under it with the photo card beside
 them, and the quote under a rule. Each piece is placed from the one before it with `below` and `right_of`
@@ -114,7 +114,7 @@ magazine.add(svg.TextBlock(QUOTE, width=rule.bbox.width, align="center", font_si
 magazine
 ```
 
-<p align="center"><img src="outputs/11-1.png" alt="Output of cell 11" width="480"></p>
+<p align="center"><img src="outputs/11-1.png" alt="Figure 5 of Text blocks" width="480"></p>
 
 Save the page. Next: [5.3 Fonts and variable fonts](../03_variable_fonts/) bends one font from thin
 to bold and from narrow to wide.

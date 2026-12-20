@@ -40,7 +40,7 @@ class Dial(svg.Group):
 Dial(0.72)
 ```
 
-<p align="center"><img src="outputs/03-1.svg" alt="Output of cell 3" width="200"></p>
+<p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Components" width="200"></p>
 
 Change a parameter and the dial draws itself again. Its named parts take any edit, and the edit stays
 through every redraw: here the label turns bold, then the value changes.
@@ -52,7 +52,7 @@ dial.value = 0.85
 dial
 ```
 
-<p align="center"><img src="outputs/05-1.svg" alt="Output of cell 5" width="200"></p>
+<p align="center"><img src="outputs/05-1.svg" alt="Figure 2 of Components" width="200"></p>
 
 Use it like any shape: put a few in a row, add the row to a document and save the file.
 
@@ -66,7 +66,7 @@ doc.save("02_dials.svg")
 doc
 ```
 
-<p align="center"><img src="outputs/07-1.svg" alt="Output of cell 7" width="322"></p>
+<p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Components" width="322"></p>
 
 Open the file again: the dials come back as `Dial` objects, with their values, not a pile of circles.
 Every other program sees an ordinary SVG group.
@@ -124,7 +124,7 @@ tags
 2 tags saved with their arguments
 ```
 
-<p align="center"><img src="outputs/13-1.svg" alt="Output of cell 13" width="213"></p>
+<p align="center"><img src="outputs/13-1.svg" alt="Figure 4 of Components" width="213"></p>
 
 Your own classes can also draw themselves without subclassing: a `__svgwriter__` method returns what to
 draw, and `add` accepts the object.
@@ -167,7 +167,7 @@ board.add(svg.HStack(Thermometer(28), Swatch(), picture, dials[2].clone(), gap=2
 board
 ```
 
-<p align="center"><img src="outputs/17-1.png" alt="Output of cell 17" width="398"></p>
+<p align="center"><img src="outputs/17-1.png" alt="Figure 5 of Components" width="398"></p>
 
 Save the board. Next: [6.3 Shared definitions](../03_shared_definitions/) writes arrows and
 gradients once and reuses them.

@@ -15,6 +15,7 @@ from ._codec_constants import (
     GIF_BLOCK_SIZE,
     GIF_CENTISECONDS,
     GIF_DISPOSE_BACKGROUND,
+    GIF_DISPOSE_NONE,
     GIF_EXTENSION,
     GIF_FLAG_TRANSPARENT,
     GIF_GRAPHIC_CONTROL,
@@ -185,8 +186,12 @@ def _check_gif_size(rows: int, columns: int) -> None:
         raise ValueError(f"GIF dimensions must be 1..{GIF_MAX_DIMENSION}, got {columns}x{rows}")
 
 
-def _gif_frame(pixels: np.ndarray, *, delay: int, local: bool) -> tuple[bytes, int, bytes]:
-    """Quantize one frame: its color table, table bits and the extension + image blocks."""
+def _gif_frame(pixels: np.ndarray, *, delay: int, local: bool, at: tuple[int, int] = (0, 0),
+               keep: bool = False) -> tuple[bytes, int, bytes]:
+    """Quantize one frame: its color table, table bits and the extension + image blocks.
+
+    *at* is the frame's top-left corner on the screen; with *keep* it stays on screen under the next frame.
+    """
     rows, columns = pixels.shape[:2]
     indices, palette, transparent = _quantize(pixels)
     bits = max(int(np.ceil(np.log2(max(len(palette), GIF_MIN_PALETTE)))), 1)
@@ -195,11 +200,12 @@ def _gif_frame(pixels: np.ndarray, *, delay: int, local: bool) -> tuple[bytes, i
     min_code_size = max(bits, GIF_MIN_CODE_SIZE)
     control = b""
     if transparent is not None or delay:
-        flags = (GIF_FLAG_TRANSPARENT if transparent is not None else 0) | (GIF_DISPOSE_BACKGROUND if local else 0)
+        disposal = GIF_DISPOSE_NONE if keep else GIF_DISPOSE_BACKGROUND if local else 0
+        flags = (GIF_FLAG_TRANSPARENT if transparent is not None else 0) | disposal
         control = struct.pack("<BBBBHBB", GIF_EXTENSION, GIF_GRAPHIC_CONTROL, GIF_GRAPHIC_CONTROL_SIZE,
                               flags, delay, transparent or 0, 0)
     packed = (GIF_PALETTE_FLAG | (bits - 1)) if local else 0
-    descriptor = struct.pack("<BHHHHB", GIF_IMAGE_SEPARATOR, 0, 0, columns, rows, packed)
+    descriptor = struct.pack("<BHHHHB", GIF_IMAGE_SEPARATOR, at[0], at[1], columns, rows, packed)
     compressed = _lzw(indices.tobytes(), min_code_size)
     blocks = b"".join(
         bytes([len(chunk)]) + chunk
@@ -207,6 +213,14 @@ def _gif_frame(pixels: np.ndarray, *, delay: int, local: bool) -> tuple[bytes, i
     )
     image = descriptor + (table.tobytes() if local else b"") + bytes([min_code_size]) + blocks + b"\x00"
     return table.tobytes(), bits, control + image
+
+
+def _changed(previous: np.ndarray, pixels: np.ndarray) -> tuple[int, int, int, int]:
+    """``(top, bottom, left, right)`` of the pixels that differ between two frames; one pixel when none do."""
+    rows, columns = np.nonzero((previous != pixels).any(axis=2))
+    if not len(rows):
+        return 0, 1, 0, 1
+    return int(rows.min()), int(rows.max()) + 1, int(columns.min()), int(columns.max()) + 1
 
 
 def encode_gif_animation(frames: Sequence[np.ndarray], fps: float, *, loop: int = 0) -> bytes:
@@ -231,6 +245,11 @@ def encode_gif_animation(frames: Sequence[np.ndarray], fps: float, *, loop: int 
     ValueError
         If there are no frames or their sizes differ.
 
+    Notes
+    -----
+    When every frame is opaque, each frame after the first stores only the rectangle that changed and leaves
+    the rest of the previous frame on screen, so a mostly still animation stays small.
+
     Examples
     --------
     >>> import numpy as np
@@ -248,9 +267,18 @@ def encode_gif_animation(frames: Sequence[np.ndarray], fps: float, *, loop: int 
     looping = (bytes([GIF_EXTENSION, GIF_APPLICATION, GIF_APPLICATION_SIZE]) + GIF_NETSCAPE
                + struct.pack("<BBHB", GIF_LOOP_BLOCK_SIZE, 1, loop, 0))
     parts = [GIF_HEADER, screen, looping]
-    for frame in frames:
-        pixels = _check_rgba(frame)
+    checked = [_check_rgba(frame) for frame in frames]
+    for pixels in checked:
         if pixels.shape[:2] != (rows, columns):
             raise ValueError(f"frame size {pixels.shape[1]}x{pixels.shape[0]} differs from {columns}x{rows}")
-        parts.append(_gif_frame(pixels, delay=delay, local=True)[2])
+    opaque = all(bool((pixels[..., 3] >= GIF_OPAQUE_THRESHOLD).all()) for pixels in checked)
+    previous = None
+    for pixels in checked:
+        if opaque and previous is not None:
+            top, bottom, left, right = _changed(previous, pixels)
+            parts.append(_gif_frame(pixels[top:bottom, left:right], delay=delay, local=True, at=(left, top),
+                                    keep=True)[2])
+        else:
+            parts.append(_gif_frame(pixels, delay=delay, local=True, keep=opaque)[2])
+        previous = pixels
     return b"".join(parts) + GIF_TRAILER

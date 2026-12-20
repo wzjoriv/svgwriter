@@ -280,7 +280,7 @@ def tag(box, tail, radius):
 svg.Callout("Sale", shape="tag", fill="#fde68a")
 ```
 
-Packages add outlines through the `svgwriter.callout` entry-point group.
+`svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("tag")` removes one, and packages add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
 
 ## Your own layout
 
