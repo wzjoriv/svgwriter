@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="420" height="820" viewBox="0 0 420 820" version="1.1">
-  <style id="sfe1295_svgwriter-theme" type="text/css">.sfe1295_role-frame-bezel-dark { fill:#0c111b;stroke:#3a3e46;stroke-width:1px }
-.sfe1295_role-frame-screen-dark { fill:#0e1014;stroke:none }
-.sfe1295_role-frame-status-dark { fill:#f2f3f5;color:#f2f3f5;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:700 }
-.sfe1295_role-frame-camera { fill:#0b0c0f;stroke:none }</style>
+  <style id="sc2b292_svgwriter-theme" type="text/css">.sc2b292_role-frame-bezel-dark { fill:#0c111b;stroke:#3a3e46;stroke-width:1px }
+.sc2b292_role-frame-screen-dark { fill:#0e1014;stroke:none }
+.sc2b292_role-frame-status-dark { fill:#f2f3f5;color:#f2f3f5;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:700 }
+.sc2b292_role-frame-camera { fill:#0b0c0f;stroke:none }</style>
   <defs>
-    <clipPath id="sfe1295_clipPath1">
+    <clipPath id="sc2b292_clipPath1">
       <rect x="14" y="14" width="360" height="760" rx="46.8"/>
     </clipPath>
   </defs>
-  <g transform="translate(16 16)" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;dark&quot;:true}" svgwriter:hash="822e9f0903e1c6f1">
-    <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="sfe1295_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
-    <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="sfe1295_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
-    <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="sfe1295_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
-    <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="sfe1295_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
-    <rect x="0" y="0" width="388" height="788" rx="60.8" class="sfe1295_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
-    <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="sfe1295_role-frame-camera" fill="#0b0c0f" stroke="none"/>
-    <g clip-path="url(#sfe1295_clipPath1)">
-      <rect x="14" y="14" width="360" height="760" rx="46.8" class="sfe1295_role-frame-screen-dark" fill="#0e1014" stroke="none"/>
+  <g transform="translate(16 16)" svgwriter:component="frames.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[6,1,0]},&quot;dark&quot;:true}" svgwriter:hash="c2d9a0cc91ac65f1">
+    <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="sc2b292_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
+    <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="sc2b292_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
+    <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="sc2b292_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
+    <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="sc2b292_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
+    <rect x="0" y="0" width="388" height="788" rx="60.8" class="sc2b292_role-frame-bezel-dark" fill="#0c111b" stroke="#3a3e46" stroke-width="1px"/>
+    <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="sc2b292_role-frame-camera" fill="#0b0c0f" stroke="none"/>
+    <g clip-path="url(#sc2b292_clipPath1)">
+      <rect x="14" y="14" width="360" height="760" rx="46.8" class="sc2b292_role-frame-screen-dark" fill="#0e1014" stroke="none"/>
       <g transform="translate(14 14)">
         <rect x="0" y="0" width="360" height="760" fill="#0f172a"/>
       </g>
       <g>
-        <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="sfe1295_role-frame-camera" fill="#0b0c0f" stroke="none"/>
+        <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="sc2b292_role-frame-camera" fill="#0b0c0f" stroke="none"/>
         <circle cx="229.4" cy="39" r="5.5" fill="#1c2230"/>
         <circle cx="229.4" cy="39" r="2.475" fill="#34486b"/>
       </g>
-      <g class="sfe1295_role-frame-status-dark" fill="#f2f3f5" color="#f2f3f5" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="700">
+      <g class="sc2b292_role-frame-status-dark" fill="#f2f3f5" color="#f2f3f5" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="700">
         <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
         <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)">
           <g transform="scale(0.75)">
-            <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5" stroke="currentColor"/>
+            <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
           </g>
         </g>
         <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(284.2 35.5)">
           <g transform="scale(0.75)">
-            <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95" stroke="currentColor"/>
+            <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
             <g>
               <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
             </g>
@@ -42,13 +42,13 @@
         </g>
         <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(306.2 32)">
           <g transform="scale(1.0833)">
-            <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z" stroke="currentColor"/>
-            <path d="M22 10.5 V13.5" stroke="currentColor"/>
+            <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
+            <path d="M22 10.5 V13.5"/>
             <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
           </g>
         </g>
       </g>
-      <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="sfe1295_role-frame-status-dark" fill="#f2f3f5" color="#f2f3f5" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="700"/>
+      <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="sc2b292_role-frame-status-dark" fill="#f2f3f5" color="#f2f3f5" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="700"/>
     </g>
   </g>
 </svg>
