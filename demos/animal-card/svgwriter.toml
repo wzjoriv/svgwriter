@@ -9,7 +9,7 @@ theme = "theme.toml"
 [outputs]
 formats = ["svg", "png", "pdf", "gif"]
 png = { scale = 2 }
-gif = { fps = 12 }
+gif = { fps = 10 }
 
 # The stills the generated notebook shows below its live panel: control values, one table per picture.
 [tool.demo-notebooks]

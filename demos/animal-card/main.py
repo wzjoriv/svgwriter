@@ -143,7 +143,7 @@ def table(doc: svg.Document, *, t: float = timeline.LOOP) -> svg.Document:
 # %%
 sweep = svg.sweep(card, animal=["Fox", "Owl", "Panda", "Whale", "Penguin"], accent=list(ACCENTS.values()), duration=5,
                   fps=12, name="sweep")
-table_loop = svg.sweep(table, t=(0, timeline.LOOP), duration=timeline.LOOP, fps=12, name="table")
+table_loop = svg.sweep(table, t=(0, timeline.LOOP), duration=timeline.LOOP, fps=10, name="table")
 outputs = {"card": card, **{name.lower(): flat_card(name) for name in ANIMALS}, "back": back,
            "sweep": sweep, "table": table_loop}
 

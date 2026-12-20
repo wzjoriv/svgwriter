@@ -5,15 +5,15 @@ The loop starts on a full table, so its first and last frames match: the cards f
 one, the active card turns face up and rises, and a glint crosses it.
 """
 
-LOOP = 8.0
+LOOP = 6.4
 """Seconds before the animation repeats."""
-CLEAR = (0.9, 0.6)
+CLEAR = (0.5, 0.5)
 """When the dealt cards fade away, and for how long."""
-FIRST_DEAL, DEAL_STEP, FLIGHT = 1.7, 0.42, 0.55
+FIRST_DEAL, DEAL_STEP, FLIGHT = 1.1, 0.36, 0.5
 """When the first card leaves its deck, the time between two cards, and how long one is in the air."""
-FLIP = (5.3, 0.6)
-LIFT = (6.1, 0.5)
-GLINT = (6.7, 1.0)
+FLIP = (4.3, 0.5)
+LIFT = (4.95, 0.4)
+GLINT = (5.4, 0.85)
 """When the active card turns face up, rises, and catches the light, and how long each takes."""
 
 
