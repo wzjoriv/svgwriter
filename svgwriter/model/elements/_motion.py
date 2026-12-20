@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, Concatenate, Generic, cast
 from ..._internal._animation._scenes import scene_of
 from ..._internal._constants import MOTION_HELPERS
 from ..._internal._drawable import Drawable
-from ..._internal._numbers import clamp01
+from ..._internal._numbers import unit_fraction
 from ..._internal._presets import ANIMATIONS, is_per_frame, takes_progress
 from ..._internal._typing import P
 from ..theme.theme import motion_defaults
@@ -49,12 +49,10 @@ def _opacity(element: Element) -> float:
     value = element.get("opacity")
     if value is None:
         return 1.0
-    text = str(value).strip()
     try:
-        number = float(text[:-1]) / 100 if text.endswith("%") else float(text)
+        return unit_fraction(value)
     except ValueError:
         return 1.0
-    return clamp01(number)
 
 
 
