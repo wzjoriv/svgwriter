@@ -23,7 +23,7 @@ BRASS = "#d97706"
 
 
 @svg.registry.animation(per_frame=True)
-def turn(element: svg.Element, seconds: float, *, speed: float = 90.0) -> None:
+def turn(element: svg.types.Drawable, seconds: float, *, speed: float = 90.0) -> None:
     """Turn about the anchor at *speed* degrees per second."""
     element.matrix = element.home.matrix
     element.rotate(speed * seconds)

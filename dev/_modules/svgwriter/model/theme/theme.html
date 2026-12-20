@@ -445,8 +445,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROLE_CLASS_PREFIX</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span><span class="p">,</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThemeError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..attributes.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span><span class="p">,</span> <span class="n">StyleSheet</span>
@@ -544,7 +544,7 @@
 
 
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ResolvedRole</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ResolvedRole</span><span class="p">(</span><span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A role's style after inheritance, with the role each value came from (:meth:`Theme.resolve`).</span>
 
 <span class="sd">    Attributes</span>
@@ -591,7 +591,7 @@
 
 <div class="viewcode-block" id="Theme">
 <a class="viewcode-back" href="../../../../reference/theme.html#svgwriter.model.theme.Theme">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Theme</span><span class="p">(</span><span class="n">ThemeFiles</span><span class="p">,</span> <span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Theme</span><span class="p">(</span><span class="n">ThemeFiles</span><span class="p">,</span> <span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Colors, fonts and the styles of named roles, applied to documents as CSS classes.</span>
 
 <span class="sd">    Parameters</span>
@@ -1257,6 +1257,11 @@
         <span class="k">if</span> <span class="n">role</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">roles</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"as_role(</span><span class="si">{</span><span class="n">role</span><span class="si">!r}</span><span class="s2">): theme </span><span class="si">{</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> has no role </span><span class="si">{</span><span class="n">role</span><span class="si">!r}</span><span class="s2">"</span>
                              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">suggest</span><span class="p">(</span><span class="n">role</span><span class="p">,</span><span class="w"> </span><span class="n">theme</span><span class="o">.</span><span class="n">roles</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
+
+<span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
 </pre></div>
         </article>
       </div>

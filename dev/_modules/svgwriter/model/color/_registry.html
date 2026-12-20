@@ -450,8 +450,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">BUILTIN_PROFILES</span><span class="p">,</span>
@@ -481,7 +481,7 @@
 <div class="viewcode-block" id="ColorSpaceDefinition">
 <a class="viewcode-back" href="../../../../reference/types.html#svgwriter.model.color._registry.ColorSpaceDefinition">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ColorSpaceDefinition</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ColorSpaceDefinition</span><span class="p">(</span><span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A color space: how its three channels convert to and from CIE XYZ (D65), and what they are called.</span>
 
 <span class="sd">    Parameters</span>

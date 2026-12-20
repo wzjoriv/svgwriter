@@ -1273,7 +1273,7 @@ element-wise like numpy: <code class="docutils literal notranslate"><span class=
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.transform.TransformOp">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TransformOp</span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/ops.html#TransformOp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.TransformOp" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/abc.html#abc.ABC" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/abc.html#abc.ABC" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
 <p>One entry of a <code class="docutils literal notranslate"><span class="pre">transform</span></code> list.</p>
 <p>Base class of the six SVG transform functions. Each operation knows its
 keyword and arguments and can be turned into a <cite>Matrix</cite>.</p>
@@ -1459,7 +1459,7 @@ keyword and arguments and can be turned into a <cite>Matrix</cite>.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.transform.Matrix">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MatrixConstructors</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">MatrixText</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MatrixConstructors</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">MatrixText</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
 <p>An affine transform <code class="docutils literal notranslate"><span class="pre">[a</span> <span class="pre">c</span> <span class="pre">e;</span> <span class="pre">b</span> <span class="pre">d</span> <span class="pre">f;</span> <span class="pre">0</span> <span class="pre">0</span> <span class="pre">1]</span></code>.</p>
 <p>Matrices compose with <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> in SVG order: <code class="docutils literal notranslate"><span class="pre">m1</span> <span class="pre">&#64;</span> <span class="pre">m2</span></code> applies <code class="docutils literal notranslate"><span class="pre">m2</span></code>
 first, matching <code class="docutils literal notranslate"><span class="pre">transform=&quot;m1</span> <span class="pre">m2&quot;</span></code>. Instances are immutable.</p>
@@ -1611,6 +1611,46 @@ verb that changes an element.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.from_array">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.from_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.from_array" title="Link to this definition">¶</a></dt>
+<dd><p>Build a matrix from a 3x3 (or 2x3) array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>array</strong> (<em>array_like</em>) – Array in <code class="docutils literal notranslate"><span class="pre">[[a,</span> <span class="pre">c,</span> <span class="pre">e],</span> <span class="pre">[b,</span> <span class="pre">d,</span> <span class="pre">f]]</span></code> layout; a third row is ignored.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Matrix</em> – The matrix with those entries.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the array is not 2x3 or 3x3.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">Matrix</span><span class="o">.</span><span class="n">from_array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]))</span>
+<span class="go">'translate(5 6)'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.to_tuple">
+<span class="sig-name descname"><span class="pre">to_tuple</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.to_tuple"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.to_tuple" title="Link to this definition">¶</a></dt>
+<dd><p>Return the entries as <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">d,</span> <span class="pre">e,</span> <span class="pre">f)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple of float</em> – The six matrix entries in SVG <code class="docutils literal notranslate"><span class="pre">matrix()</span></code> order.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_tuple</span><span class="p">()</span>
+<span class="go">(1.0, 0.0, 0.0, 1.0, 5.0, 6.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.flip_x">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flip_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#svgwriter.model.transform.Matrix.flip_x" title="Link to this definition">¶</a></dt>
 <dd><p>Return a mirror across a vertical line.</p>
@@ -1665,24 +1705,24 @@ verb that changes an element.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.from_array">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.from_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.from_array" title="Link to this definition">¶</a></dt>
-<dd><p>Build a matrix from a 3x3 (or 2x3) array.</p>
+<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.isclose">
+<span class="sig-name descname"><span class="pre">isclose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-09</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.isclose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.isclose" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether another transform is equal within a tolerance.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>array</strong> (<em>array_like</em>) – Array in <code class="docutils literal notranslate"><span class="pre">[[a,</span> <span class="pre">c,</span> <span class="pre">e],</span> <span class="pre">[b,</span> <span class="pre">d,</span> <span class="pre">f]]</span></code> layout; a third row is ignored.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>other</strong> (<a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.Matrix"><em>Matrix</em></a><em> or </em><a class="reference internal" href="#svgwriter.model.transform.Transform" title="svgwriter.model.transform.Transform"><em>Transform</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – What to compare with; a <cite>Transform</cite> or transform text is converted to a matrix.</p></li>
+<li><p><strong>tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Largest allowed difference between corresponding entries. Defaults to 1e-9.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Matrix</em> – The matrix with those entries.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the array is not 2x3 or 3x3.</p>
+<dd class="field-even"><p><em>bool</em> – True if every entry is within <cite>tolerance</cite>.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">Matrix</span><span class="o">.</span><span class="n">from_array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]))</span>
-<span class="go">'translate(5 6)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="s2">"rotate(90)"</span><span class="p">)</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1848,46 +1888,6 @@ converts as in SVG (96 user units per inch); move elements with
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.to_tuple">
-<span class="sig-name descname"><span class="pre">to_tuple</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.to_tuple"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.to_tuple" title="Link to this definition">¶</a></dt>
-<dd><p>Return the entries as <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">d,</span> <span class="pre">e,</span> <span class="pre">f)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>tuple of float</em> – The six matrix entries in SVG <code class="docutils literal notranslate"><span class="pre">matrix()</span></code> order.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">to_tuple</span><span class="p">()</span>
-<span class="go">(1.0, 0.0, 0.0, 1.0, 5.0, 6.0)</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.isclose">
-<span class="sig-name descname"><span class="pre">isclose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.matrix.Matrix"><span class="pre">Matrix</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-09</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.isclose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.isclose" title="Link to this definition">¶</a></dt>
-<dd><p>Return whether another transform is equal within a tolerance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>other</strong> (<a class="reference internal" href="#svgwriter.model.transform.Matrix" title="svgwriter.model.transform.Matrix"><em>Matrix</em></a><em> or </em><a class="reference internal" href="#svgwriter.model.transform.Transform" title="svgwriter.model.transform.Transform"><em>Transform</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – What to compare with; a <cite>Transform</cite> or transform text is converted to a matrix.</p></li>
-<li><p><strong>tolerance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Largest allowed difference between corresponding entries. Defaults to 1e-9.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>bool</em> – True if every entry is within <cite>tolerance</cite>.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Matrix</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="s2">"rotate(90)"</span><span class="p">)</span>
-<span class="go">True</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.transform.Matrix.decompose">
 <span class="sig-name descname"><span class="pre">decompose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.transform.Decomposition" title="svgwriter.model.transform.matrix.Decomposition"><span class="pre">Decomposition</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/matrix.html#Matrix.decompose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Matrix.decompose" title="Link to this definition">¶</a></dt>
 <dd><p>Decompose into translation, rotation, skew and scale.</p>
@@ -1910,7 +1910,7 @@ converts as in SVG (96 user units per inch); move elements with
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.transform.Transform">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.model.transform.TransformOp" title="svgwriter.model.transform.ops.TransformOp"><span class="pre">TransformOp</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/transform/transform.html#Transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Transform" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TransformBuilders</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TransformBuilders</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
 <p>An ordered list of transform operations.</p>
 <p>Builder methods append and return <code class="docutils literal notranslate"><span class="pre">self</span></code>; called on the class they
 start a new list. <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> concatenates in SVG order (the right operand is
@@ -2189,6 +2189,26 @@ applied first) and also accepts single operations and matrices.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.transform.Transform.svg_value">
+<span class="sig-name descname"><span class="pre">svg_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/transform.html#Transform.svg_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Transform.svg_value" title="Link to this definition">¶</a></dt>
+<dd><p>Serialize the list as <code class="docutils literal notranslate"><span class="pre">transform</span></code> attribute text.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of decimal places. Defaults to the library default precision.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em> – Space-separated operations; empty for an empty list.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transform</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Transform</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mf">1.23456</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">45</span><span class="p">)</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">'translate(1.23) rotate(45)'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.transform.Transform.translate">
 <span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ty</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.model.transform.Transform.translate" title="Link to this definition">¶</a></dt>
 <dd><p>Append a translation.</p>
@@ -2207,26 +2227,6 @@ applied first) and also accepts single operations and matrices.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transform</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">Transform</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="go">'translate(10 5)'</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.transform.Transform.svg_value">
-<span class="sig-name descname"><span class="pre">svg_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/transform/transform.html#Transform.svg_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.transform.Transform.svg_value" title="Link to this definition">¶</a></dt>
-<dd><p>Serialize the list as <code class="docutils literal notranslate"><span class="pre">transform</span></code> attribute text.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of decimal places. Defaults to the library default precision.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>str</em> – Space-separated operations; empty for an empty list.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transform</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Transform</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mf">1.23456</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">45</span><span class="p">)</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="go">'translate(1.23) rotate(45)'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2561,7 +2561,7 @@ are read as <code class="docutils literal notranslate"><span class="pre">center<
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.CenterArc">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CenterArc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweep</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/arc.html#CenterArc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.CenterArc" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
 <p>An elliptical arc in center parameterization.</p>
 <p>Describes the arc by the ellipse center, radii and rotation plus a start
 angle and a signed sweep, which is easier to sample than the endpoint form.</p>
@@ -3399,7 +3399,7 @@ to the bad command. Defaults to False.</p></li>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathCommand">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PathCommand</span></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/_command_forms.html#PathCommand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathCommand" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CommandForms</span></code>, <a class="reference external" href="https://docs.python.org/3/library/abc.html#abc.ABC" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CommandForms</span></code>, <a class="reference external" href="https://docs.python.org/3/library/abc.html#abc.ABC" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
 <p>One segment of path data.</p>
 <p>Base class of the ten SVG path commands. Each command knows its letter, its
 numeric arguments and where it leaves the pen, and can be converted from
@@ -3564,7 +3564,7 @@ when relative).</p></li>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PathData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commands</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.model.pathdata.PathCommand" title="svgwriter.model.pathdata._command_forms.PathCommand"><span class="pre">PathCommand</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#PathData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathData" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">PathGeometry</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code>, <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference internal" href="#svgwriter.model.pathdata.PathCommand" title="svgwriter.model.pathdata._command_forms.PathCommand"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathCommand</span></code></a>]</p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">PathGeometry</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code>, <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference internal" href="#svgwriter.model.pathdata.PathCommand" title="svgwriter.model.pathdata._command_forms.PathCommand"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathCommand</span></code></a>]</p>
 <p>A parsed, immutable sequence of path commands.</p>
 <p>Supports indexing, slicing, iteration, concatenation with <code class="docutils literal notranslate"><span class="pre">+</span></code> and
 transformation with <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>. Instances are hashable and compare by their commands.</p>
@@ -3613,6 +3613,32 @@ transformation with <code class="docutils literal notranslate"><span class="pre"
 <span class="go">BBox(x=0.0, y=0.0, width=10.0, height=10.0)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">PathData</span><span class="p">()</span><span class="o">.</span><span class="n">bbox</span> <span class="ow">is</span> <span class="kc">None</span>
 <span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.svg_value">
+<span class="sig-name descname"><span class="pre">svg_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#PathData.svg_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathData.svg_value" title="Link to this definition">¶</a></dt>
+<dd><p>Serialize the path as text for the <code class="docutils literal notranslate"><span class="pre">d</span></code> attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of decimal places. Defaults to the library default precision.</p></li>
+<li><p><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Drop repeated command letters and unneeded spaces. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em> – The path data text.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">PathData</span><span class="p">(</span><span class="s2">"M0 0.5 L1.25 -0.5 L3 3"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span>
+<span class="go">'M0 0.5 L1.25 -0.5 L3 3'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">'M0 .5 1.25-.5 3 3'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -3833,32 +3859,6 @@ node has both coordinates.</p>
 </div>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.svg_value">
-<span class="sig-name descname"><span class="pre">svg_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">compact</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#PathData.svg_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathData.svg_value" title="Link to this definition">¶</a></dt>
-<dd><p>Serialize the path as text for the <code class="docutils literal notranslate"><span class="pre">d</span></code> attribute.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>precision</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Maximum number of decimal places. Defaults to the library default precision.</p></li>
-<li><p><strong>compact</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Drop repeated command letters and unneeded spaces. Defaults to False.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>str</em> – The path data text.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">PathData</span><span class="p">(</span><span class="s2">"M0 0.5 L1.25 -0.5 L3 3"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span>
-<span class="go">'M0 0.5 L1.25 -0.5 L3 3'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="n">compact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">'M0 .5 1.25-.5 3 3'</span>
-</pre></div>
-</div>
-</dd></dl>
-
 </dd></dl>
 
 </section>
@@ -4018,17 +4018,17 @@ node has both coordinates.</p>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.is_identity"><code class="docutils literal notranslate"><span class="pre">Matrix.is_identity</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.inverse"><code class="docutils literal notranslate"><span class="pre">Matrix.inverse()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.map"><code class="docutils literal notranslate"><span class="pre">Matrix.map()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.from_array"><code class="docutils literal notranslate"><span class="pre">Matrix.from_array()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.to_tuple"><code class="docutils literal notranslate"><span class="pre">Matrix.to_tuple()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.flip_x"><code class="docutils literal notranslate"><span class="pre">Matrix.flip_x()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.flip_y"><code class="docutils literal notranslate"><span class="pre">Matrix.flip_y()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.from_array"><code class="docutils literal notranslate"><span class="pre">Matrix.from_array()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.isclose"><code class="docutils literal notranslate"><span class="pre">Matrix.isclose()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.rotate"><code class="docutils literal notranslate"><span class="pre">Matrix.rotate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.scale"><code class="docutils literal notranslate"><span class="pre">Matrix.scale()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.skew_x"><code class="docutils literal notranslate"><span class="pre">Matrix.skew_x()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.skew_y"><code class="docutils literal notranslate"><span class="pre">Matrix.skew_y()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.svg_value"><code class="docutils literal notranslate"><span class="pre">Matrix.svg_value()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.translate"><code class="docutils literal notranslate"><span class="pre">Matrix.translate()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.to_tuple"><code class="docutils literal notranslate"><span class="pre">Matrix.to_tuple()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.transform.Matrix.isclose"><code class="docutils literal notranslate"><span class="pre">Matrix.isclose()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Matrix.decompose"><code class="docutils literal notranslate"><span class="pre">Matrix.decompose()</span></code></a></li>
 </ul>
 </li>
@@ -4044,8 +4044,8 @@ node has both coordinates.</p>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.show"><code class="docutils literal notranslate"><span class="pre">Transform.show()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.skew_x"><code class="docutils literal notranslate"><span class="pre">Transform.skew_x()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.skew_y"><code class="docutils literal notranslate"><span class="pre">Transform.skew_y()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.transform.Transform.translate"><code class="docutils literal notranslate"><span class="pre">Transform.translate()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.transform.Transform.svg_value"><code class="docutils literal notranslate"><span class="pre">Transform.svg_value()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.transform.Transform.translate"><code class="docutils literal notranslate"><span class="pre">Transform.translate()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.ArcTo"><code class="docutils literal notranslate"><span class="pre">ArcTo</span></code></a><ul>
@@ -4196,6 +4196,7 @@ node has both coordinates.</p>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData"><code class="docutils literal notranslate"><span class="pre">PathData</span></code></a><ul>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.bbox"><code class="docutils literal notranslate"><span class="pre">PathData.bbox</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.svg_value"><code class="docutils literal notranslate"><span class="pre">PathData.svg_value()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.count"><code class="docutils literal notranslate"><span class="pre">PathData.count()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.extremes"><code class="docutils literal notranslate"><span class="pre">PathData.extremes()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.index"><code class="docutils literal notranslate"><span class="pre">PathData.index()</span></code></a></li>
@@ -4207,7 +4208,6 @@ node has both coordinates.</p>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.transformed"><code class="docutils literal notranslate"><span class="pre">PathData.transformed()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.walk"><code class="docutils literal notranslate"><span class="pre">PathData.walk()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.with_nodes"><code class="docutils literal notranslate"><span class="pre">PathData.with_nodes()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.pathdata.PathData.svg_value"><code class="docutils literal notranslate"><span class="pre">PathData.svg_value()</span></code></a></li>
 </ul>
 </li>
 </ul>

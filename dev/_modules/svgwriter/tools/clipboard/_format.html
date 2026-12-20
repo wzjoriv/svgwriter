@@ -443,7 +443,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">PLATFORMS</span>
 
@@ -456,7 +456,7 @@
 <div class="viewcode-block" id="ClipboardFormat">
 <a class="viewcode-back" href="../../../../reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ClipboardFormat</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClipboardFormat</span><span class="p">(</span><span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One clipboard format: its MIME type, its name on each system, its writer and what it converts to.</span>
 
 <span class="sd">    Registered in ``svg.registry.clipboard_format`` and listed (read only) in ``svg.clipboard.known``.</span>

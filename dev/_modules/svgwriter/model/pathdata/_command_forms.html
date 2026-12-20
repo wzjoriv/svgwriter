@@ -443,8 +443,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_number</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Self</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
 
@@ -554,7 +554,7 @@
 
 <div class="viewcode-block" id="PathCommand">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.PathCommand">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">PathCommand</span><span class="p">(</span><span class="n">CommandForms</span><span class="p">,</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PathCommand</span><span class="p">(</span><span class="n">CommandForms</span><span class="p">,</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One segment of path data.</span>
 
 <span class="sd">    Base class of the ten SVG path commands. Each command knows its letter, its</span>

@@ -443,8 +443,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_number</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"MatrixOp"</span><span class="p">,</span> <span class="s2">"Rotate"</span><span class="p">,</span> <span class="s2">"Scale"</span><span class="p">,</span> <span class="s2">"SkewX"</span><span class="p">,</span> <span class="s2">"SkewY"</span><span class="p">,</span> <span class="s2">"TransformOp"</span><span class="p">,</span> <span class="s2">"Translate"</span><span class="p">]</span>
@@ -452,7 +452,7 @@
 
 <div class="viewcode-block" id="TransformOp">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.TransformOp">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">TransformOp</span><span class="p">(</span><span class="n">ABC</span><span class="p">,</span> <span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformOp</span><span class="p">(</span><span class="n">ABC</span><span class="p">,</span> <span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One entry of a ``transform`` list.</span>
 
 <span class="sd">    Base class of the six SVG transform functions. Each operation knows its</span>

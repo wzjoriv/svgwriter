@@ -444,7 +444,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">NORMAL_WEIGHT</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._drawable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">FONTS</span> <span class="k">as</span> <span class="n">_FONTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._font_constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">FONT_FILE_SUFFIXES</span><span class="p">,</span>
@@ -483,7 +483,7 @@
 
 <div class="viewcode-block" id="Typeface">
 <a class="viewcode-back" href="../../../reference/ops.html#svgwriter.Typeface">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Typeface</span><span class="p">(</span><span class="n">Drawable</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Typeface</span><span class="p">(</span><span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A font family: the faces (weights, styles, widths) that share one name.</span>
 
 <span class="sd">    Use it wherever a family name goes (``font_family=``, ``font=``, theme</span>
@@ -918,6 +918,11 @@
             <span class="k">yield from</span> <span class="n">_entries</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not a font source: </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
+
+<span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
 </pre></div>
         </article>
       </div>

@@ -548,6 +548,11 @@
 <span class="n">_DEFINITIONS</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"defs"</span><span class="p">,</span> <span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"clipPath"</span><span class="p">,</span> <span class="s2">"mask"</span><span class="p">,</span> <span class="s2">"marker"</span><span class="p">,</span> <span class="s2">"symbol"</span><span class="p">,</span> <span class="s2">"linearGradient"</span><span class="p">,</span>
                           <span class="s2">"radialGradient"</span><span class="p">,</span> <span class="s2">"filter"</span><span class="p">})</span>
 <span class="sd">"""Containers whose children are not drawn in place, so they get no bounding box."""</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
+
+<span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
 </pre></div>
         </article>
       </div>
