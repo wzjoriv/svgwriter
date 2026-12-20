@@ -1,7 +1,6 @@
-"""The parts of the card: the animal drawings (one module each), the stat bars and the card face that holds them."""
+"""The parts of the demo: the animal drawings (one module each), the card (``card/``) and the table (``table/``)."""
 
 from .animals import DRAWINGS
-from .card import MARGIN, Animal, card_face
-from .stats import stat_bar
+from .card import MARGIN, RARITIES, Animal, card_back, card_face
 
-__all__ = ["DRAWINGS", "MARGIN", "Animal", "card_face", "stat_bar"]
+__all__ = ["DRAWINGS", "MARGIN", "RARITIES", "Animal", "card_back", "card_face"]
